@@ -20,9 +20,7 @@
 .svg-viewport-group {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 999px;
+  border-radius: 5px;
   border: 1px solid var(--border);
   background: var(--surface2);
 }
@@ -102,5 +100,7 @@
 /* Touch screens: a vertical swipe over a diagram scrolls the page, a sideways drag still pans it. Without this,
    a diagram that fills the screen traps the page with no way to scroll past it. */
 @media (pointer: coarse) {
-  .svg-viewport-canvas { touch-action: pan-y; }
+  .svg-viewport-canvas {
+    touch-action: pan-y;
+  }
 }
