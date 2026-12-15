@@ -1,5 +1,8 @@
 const MOD = 1000000007n
 
+// This statement adds one rule to 3930: consecutive k values differ by less than 10.
+const MAX_K_STEP = 9
+
 export function parseInput(text) {
   const input = JSON.parse(text)
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Use an object with nums, p and queries.')
@@ -8,10 +11,13 @@ export function parseInput(text) {
   if (!Number.isInteger(p) || p < 0 || p > 9) throw new Error('p is an integer from 0 to 9.')
   if (!Array.isArray(queries) || queries.length < 1 || queries.length > 6) throw new Error('queries lists 1 to 6 [value, k] pairs.')
   let size = nums.length
+  let previousK = null
   for (const q of queries) {
     if (!Array.isArray(q) || q.length !== 2 || !Number.isInteger(q[0]) || q[0] < 0 || q[0] > 9) throw new Error('Each query is [value 0 to 9, k].')
     size += 1
     if (!Number.isInteger(q[1]) || q[1] < 1 || q[1] > size) throw new Error('k must be between 1 and the number of elements after the insert.')
+    if (previousK !== null && Math.abs(q[1] - previousK) > MAX_K_STEP) throw new Error('Consecutive k values must differ by less than 10.')
+    previousK = q[1]
   }
   return { nums, p, queries }
 }
@@ -29,7 +35,8 @@ function powMod(base, exp) {
 }
 
 // Keep the elements in a sorted list. After each insert, the k-th largest is the element at index size - k.
-// Then p is replaced by p raised to that element, modulo 1000000007.
+// Then p is replaced by p raised to that element, modulo 1000000007. The k-step rule is enforced by the parser;
+// the loop itself does not depend on it.
 export function buildTrace({ nums, p, queries }) {
   const arr = [...nums].sort((a, b) => a - b)
   const frames = []

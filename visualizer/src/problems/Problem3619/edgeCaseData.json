@@ -5,7 +5,7 @@
   "approaches": [
     {
       "id": "main",
-      "name": "Flood fill with per-island totals",
+      "name": "Flood fill each island",
       "isMain": true
     }
   ],
@@ -36,9 +36,9 @@
       "origin": "requirements",
       "approach": null,
       "tag": "Diagonal",
-      "derivationTrace": "Requirement: islands connect only through shared sides, not corners",
-      "inputExample": "{\"grid\":[[5,1],[1,5]],\"k\":5}",
-      "description": "Two diagonal cells must not merge into one island.",
+      "derivationTrace": "Requirement: islands connect only through shared sides, not corners; zero cells are water and separate them",
+      "inputExample": "{\"grid\":[[5,0],[0,5]],\"k\":5}",
+      "description": "Two diagonal non-zero cells, with water between them, must not merge into one island.",
       "testCriteria": "Two islands are reported and each total is checked separately.",
       "patterns": [
         "flood-fill",

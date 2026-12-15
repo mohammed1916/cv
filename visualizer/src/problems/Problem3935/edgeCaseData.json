@@ -12,14 +12,15 @@
   "tags": [
     "Empty Start",
     "Base One",
-    "Largest Element"
+    "Largest Element",
+    "k Step"
   ],
   "cases": [
     {
       "id": "req-empty",
       "title": "Empty starting array",
       "origin": "requirements",
-      "approach": null,
+      "approach": "main",
       "tag": "Empty Start",
       "derivationTrace": "Requirement: nums may be empty",
       "inputExample": "{\"nums\":[],\"p\":3,\"queries\":[[2,1]]}",
@@ -33,14 +34,29 @@
       "id": "req-base1",
       "title": "Base one stays one",
       "origin": "requirements",
-      "approach": null,
+      "approach": "main",
       "tag": "Base One",
       "derivationTrace": "Requirement: p can be 1, and 1 raised to any power is 1",
       "inputExample": "{\"nums\":[1,2],\"p\":1,\"queries\":[[9,2],[0,1]]}",
-      "description": "Whatever the exponent is, the running value stays 1.",
-      "testCriteria": "Outputs must be 1 after every query.",
+      "description": "Whatever the exponent is, raising the base to any power leaves it unchanged, so the running value never moves.",
+      "testCriteria": "Each output must equal the starting base, unchanged by every query.",
       "patterns": [
         "modular-power"
+      ]
+    },
+    {
+      "id": "req-k-step",
+      "title": "A large jump in k is ruled out",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "k Step",
+      "derivationTrace": "Requirement: consecutive k values differ by less than 10, so a wide jump in k never appears in a valid input",
+      "inputExample": "{\"nums\":[3,4,5,6,7,8],\"p\":2,\"queries\":[[1,1],[2,8]]}",
+      "description": "Two queries whose k values are close together keep the rule satisfied, so the solver runs the normal insert and select loop for both.",
+      "testCriteria": "The parser must accept the input, and each output must come from the array after its own insert.",
+      "patterns": [
+        "sorted-insert",
+        "k-step-rule"
       ]
     },
     {

@@ -1,6 +1,6 @@
 // Evaluate a valid nested expression.
 // Grammar: expr := signed integer | op "(" expr "," expr ")" with op one of add, sub, mul, div.
-// Division is exact. The parser is recursive descent; each call pushes a frame onto a stack of open calls,
+// Division is exact, so truncation and floor agree on valid input; both use truncation toward zero. The parser is recursive descent; each call pushes a frame onto a stack of open calls,
 // and the stack is shown while its arguments are read.
 
 const CODE_TEXT = `FUNCTION evaluate(text)
@@ -64,7 +64,8 @@ def evaluate(text):
             return left * right
         if right == 0:
             raise ValueError("division by zero")
-        return left // right
+        q = abs(left) // abs(right)
+        return q if (left < 0) == (right < 0) else -q
 
     result = expr()
     if pos != len(text):

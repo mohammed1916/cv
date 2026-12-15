@@ -31,7 +31,7 @@ const answers = [] // let answers be an empty list
 for (const [a, b] of queries) { // for each query [a, b]
   const weights = pathWeights(a, b) // collect the weights along the path from a up to the meeting point and from b up to it
   const freq = new Map(); for (const w of weights) freq.set(w, (freq.get(w) ?? 0) + 1) // count how many times each weight appears on the path
-  answers.push(weights.length - Math.max(...freq.values())) // the path length minus the highest count is the cost
+  answers.push(weights.length - Math.max(0, ...freq.values())) // the path length minus the highest count is the cost; an empty path costs 0
 } // append the cost to answers
 return answers // return answers`.split('\n').map((text, index) => ({ line: index + 1, text }))
 const L = s => code.findIndex(c => c.text.includes(s)) + 1

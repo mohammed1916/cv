@@ -23,8 +23,8 @@
       "tag": "Path",
       "derivationTrace": "Requirement: a query can start and end at the same node",
       "inputExample": "{\"n\":2,\"edges\":[[0,1,3]],\"queries\":[[0,0]]}",
-      "description": "The path has no edges, so no edge needs changing.",
-      "testCriteria": "The cost must be zero, and the empty path must not produce an invalid maximum.",
+      "description": "The path has no edges, so the weight map is empty. The solver's top count falls back to a default of zero for an empty map, so the cost is the no-change value rather than an invalid maximum.",
+      "testCriteria": "The solver must report no changes needed for the empty path and must not produce a negative-infinity or invalid result from the maximum over an empty map.",
       "patterns": [
         "tree-path-query",
         "empty-path"

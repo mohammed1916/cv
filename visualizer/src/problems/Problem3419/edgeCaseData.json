@@ -5,7 +5,7 @@
   "approaches": [
     {
       "id": "main",
-      "name": "Binary search with reverse BFS",
+      "name": "Binary search on the threshold",
       "isMain": true
     }
   ],
@@ -75,6 +75,21 @@
       "patterns": [
         "binary-search-answer",
         "reverse-bfs"
+      ]
+    },
+    {
+      "id": "strat-threshold",
+      "title": "Largest threshold does not change the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold limit",
+      "derivationTrace": "Strategy: the threshold bounds outgoing edges per node, and the parent-edge check meets any threshold of 1 or more",
+      "inputExample": "{\"n\":4,\"edges\":[[1,0,4],[2,1,4],[3,0,8]],\"threshold\":3}",
+      "description": "The threshold is at its largest allowed value, n - 1. Each node only needs one outgoing edge toward node 0, so a larger threshold allows the same answer as a threshold of 1.",
+      "testCriteria": "The solver must return the same answer whether threshold is 1 or n - 1 for this graph. Check it by comparing the two runs, not by typing a number into the data.",
+      "patterns": [
+        "threshold-bound",
+        "parent-edge-tree"
       ]
     }
   ]

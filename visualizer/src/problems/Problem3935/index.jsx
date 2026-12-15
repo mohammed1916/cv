@@ -13,7 +13,7 @@ const definition = {
   parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Object with nums, p and queries ([value, k] pairs)',
   url: 'https://leetcode.com/problems/power-update-after-k-th-largest-insertion-i/',
-  complexity: 'O(q * n) time with sorted-list insertion and O(n) space. This version does not use the note\'s "difference below ten" promise; the same insertion and selection is correct without it. The visualization caps nums at 8 values and queries at 6.',
+  complexity: 'O(q * n) time with sorted-list insertion and O(n) space. The statement adds that consecutive k values differ by less than 10; the parser rejects inputs that break this, and the visualization caps nums at 8 values and queries at 6. The rule does not change the algorithm.',
   question: "After each insertion into a list, raise p to the power of the k-th largest value, modulo 1000000007, and report the results.",
   approaches: [
     { name: "Sorted list with modular power", intuition: "Keep values sorted, read the k-th largest with duplicates counted, and apply fast modular exponentiation.", time: "O(q x n)", space: "O(n)" },

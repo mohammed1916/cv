@@ -39,7 +39,7 @@
       "tag": "Zero Digit",
       "derivationTrace": "Requirement: n can contain zeros",
       "inputExample": "{\"n\":1000000000}",
-      "description": "Zeros dominate the count, so the least frequent digit is found only among digits that appear.",
+      "description": "Zeros dominate the count. The solver counts zero like any other digit, and only digits that appear are candidates.",
       "testCriteria": "The solver must count zeros and pick the digit that occurs least, not the digit with the most copies.",
       "patterns": [
         "digit-tally",
@@ -69,7 +69,7 @@
       "tag": "Repeated Digits",
       "derivationTrace": "Strategy: a number with a dominant repeated digit leaves several singletons to compare",
       "inputExample": "{\"n\":90949}",
-      "description": "Several digits appear once, so the smallest of them is chosen.",
+      "description": "One digit dominates, and two other digits appear once each. The smaller of those singletons is chosen.",
       "testCriteria": "The solver must pick the smallest digit among the least frequent.",
       "patterns": [
         "digit-tally",

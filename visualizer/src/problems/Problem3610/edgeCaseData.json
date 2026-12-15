@@ -5,7 +5,7 @@
   "approaches": [
     {
       "id": "main",
-      "name": "Fewest-prime table over sums",
+      "name": "Unbounded DP over primes",
       "isMain": true
     }
   ],
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: one prime already equals the target",
       "inputExample": "11",
       "description": "The smallest count is one, so the table fill should reach the answer on the first prime.",
-      "testCriteria": "The count is one and the chosen prime is the target.",
+      "testCriteria": "The count is the minimum possible for a single prime, and the chosen prime is the target.",
       "patterns": [
         "dp-table"
       ]
@@ -62,14 +62,14 @@
     },
     {
       "id": "main-even",
-      "title": "Even target from repeated 2",
+      "title": "Even target as a sum of two odd primes",
       "origin": "strategy",
       "approach": "main",
       "tag": "Parity",
-      "derivationTrace": "Strategy: repeated 2 can build any even number that is at least 4",
+      "derivationTrace": "Strategy: an even target can be a sum of two odd primes, which can beat repeated 2s; the table keeps the smaller count",
       "inputExample": "20",
-      "description": "Building an even sum from copies of 2 is a useful reference point for how the table fills.",
-      "testCriteria": "The table records a count that uses 2 more than once.",
+      "description": "Repeated 2s are a valid sum but not the fewest. The table should keep the shorter two-prime route that avoids 2.",
+      "testCriteria": "The table records a two-prime answer for the target, reached through a pair of odd primes rather than repeated 2s.",
       "patterns": [
         "dp-table"
       ]

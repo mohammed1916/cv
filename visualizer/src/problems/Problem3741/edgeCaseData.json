@@ -21,7 +21,7 @@
       "id": "req-no-triple",
       "title": "No value repeats three times",
       "origin": "requirements",
-      "approach": null,
+      "approach": "main",
       "tag": "No triple",
       "derivationTrace": "Requirement: a triple needs three equal values",
       "inputExample": "{\"nums\":[1,2,3,4,5,6]}",
@@ -29,14 +29,14 @@
       "testCriteria": "The solver must report the no-triple result.",
       "patterns": [
         "group-positions",
-        "early-exit"
+        "sentinel-result"
       ]
     },
     {
       "id": "req-exact-triple",
       "title": "Exactly three equal values in a longer array",
       "origin": "requirements",
-      "approach": null,
+      "approach": "main",
       "tag": "Exact triple",
       "derivationTrace": "Requirement: the array may be longer, but only one value repeats three times",
       "inputExample": "{\"nums\":[7,1,2,7,3,4,7]}",
@@ -66,7 +66,7 @@
       "id": "req-interleaved-long",
       "title": "Four values interleaved over sixteen positions",
       "origin": "requirements",
-      "approach": null,
+      "approach": "main",
       "tag": "Interleaved values",
       "derivationTrace": "Requirement: the array can have up to sixteen entries, so several groups may compete",
       "inputExample": "{\"nums\":[1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4]}",
@@ -81,7 +81,7 @@
       "id": "req-value-bounds",
       "title": "Values at both ends of the range",
       "origin": "requirements",
-      "approach": null,
+      "approach": "main",
       "tag": "Value bounds",
       "derivationTrace": "Requirement: values are from 1 to 9",
       "inputExample": "{\"nums\":[9,1,9,9,1,1,9]}",

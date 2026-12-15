@@ -45,6 +45,21 @@
       ]
     },
     {
+      "id": "req-visual-size-cap",
+      "title": "Six people is the largest group the visual runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: the task allows up to twelve people, but the visual's solver caps n at six",
+      "inputExample": "{\"n\":6,\"k\":3,\"m\":1,\"time\":[1,2,3,4,5,6],\"mul\":[1]}",
+      "description": "This is the largest group the visual accepts. Inputs with more people are rejected by the parser, so this case tests the top of the supported range, not the task's full limit of twelve.",
+      "testCriteria": "The parser must accept six entries for time, and the search must finish with a result or -1 like any smaller case.",
+      "patterns": [
+        "capacity-limit",
+        "size-cap"
+      ]
+    },
+    {
       "id": "strat-stage-wrap",
       "title": "A long crossing moves the stage",
       "origin": "strategy",

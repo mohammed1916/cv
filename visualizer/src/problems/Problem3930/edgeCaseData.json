@@ -19,7 +19,7 @@
       "id": "req-empty",
       "title": "Array can start empty",
       "origin": "requirements",
-      "approach": null,
+      "approach": "main",
       "tag": "Empty Start",
       "derivationTrace": "Requirement: nums may have zero entries before the first query",
       "inputExample": "{\"nums\":[],\"p\":2,\"queries\":[[5,1]]}",
@@ -33,12 +33,12 @@
       "id": "req-zero-base",
       "title": "Base zero stays zero",
       "origin": "requirements",
-      "approach": null,
+      "approach": "main",
       "tag": "Zero Base",
       "derivationTrace": "Requirement: p can be 0",
       "inputExample": "{\"nums\":[4,4],\"p\":0,\"queries\":[[0,2],[9,1]]}",
       "description": "Raising zero to a positive power keeps it zero, while raising it to the zero power is a separate question.",
-      "testCriteria": "Outputs must track 0 raised to the chosen exponent.",
+      "testCriteria": "Each output must equal the base raised to the chosen exponent, reduced by the modulus.",
       "patterns": [
         "modular-power"
       ]

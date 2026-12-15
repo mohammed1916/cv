@@ -11,7 +11,7 @@ const definition = {
     { id: 'done', label: 'Complete', description: 'Report how many islands qualify.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
-  inputLabel: 'JSON object with grid (values 0-9, 0 is land) and k',
+  inputLabel: 'JSON object with grid (values 0-9, non-zero cells are land) and k',
   url: 'https://leetcode.com/problems/count-islands-with-total-value-divisible-by-k/',
   complexity: 'O(m * n) time and space for the flood fill. The visualization caps the grid at 8 by 8.',
   question: "Count the islands in a grid whose total value is divisible by k.",
@@ -37,7 +37,7 @@ export default function CountIslandsDivisibleByK() {
       blocked: (r, c) => grid[r][c] === 0,
     }
     return <>
-      <GraphTraversalView title="Grid (values, 0 is land)" grid={view} current={step.current} visited={step.visited} showFrontier={false} />
+      <GraphTraversalView title="Grid (values, non-zero cells are land)" grid={view} current={step.current} visited={step.visited} showFrontier={false} />
       <output aria-label="Island total">{`Island total so far: ${step.total}. Islands counted: ${step.count}`}</output>
     </>
   }} renderReasoning={() => <>

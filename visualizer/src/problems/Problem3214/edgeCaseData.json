@@ -5,7 +5,7 @@
   "approaches": [
     {
       "id": "main",
-      "name": "Lag join over yearly totals",
+      "name": "Group and pair by hashing",
       "isMain": true
     }
   ],
@@ -14,7 +14,8 @@
     "Single year",
     "Year boundary",
     "Rounding",
-    "Ordering"
+    "Ordering",
+    "Zero prior"
   ],
   "cases": [
     {
@@ -55,7 +56,7 @@
       "derivationTrace": "Strategy: the yearly total must add every transaction of the product in that year first",
       "inputExample": "{\"user_transactions\":[{\"transaction_id\":1,\"product_id\":5,\"spend\":20,\"transaction_date\":\"2022-01-10\"},{\"transaction_id\":2,\"product_id\":5,\"spend\":30,\"transaction_date\":\"2022-08-19\"},{\"transaction_id\":3,\"product_id\":5,\"spend\":25,\"transaction_date\":\"2023-02-11\"}]}",
       "description": "Two 2022 rows must add to one yearly total before the join compares it with 2023.",
-      "testCriteria": "The yearly frame should show a single 2022 total of 50 before pairing.",
+      "testCriteria": "The yearly frame should show a single 2022 total that adds every 2022 row before pairing.",
       "patterns": [
         "sql-lag-join",
         "group-then-join"
@@ -89,6 +90,21 @@
       "patterns": [
         "sql-lag-join",
         "ordering-output"
+      ]
+    },
+    {
+      "id": "str-zero-prior",
+      "title": "Prior year total of zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero prior",
+      "derivationTrace": "Strategy: the growth step divides by the prior year total, so a zero prior total must be guarded; the solver currently has no guard",
+      "inputExample": "{\"user_transactions\":[{\"transaction_id\":1,\"product_id\":6,\"spend\":0,\"transaction_date\":\"2022-06-01\"},{\"transaction_id\":2,\"product_id\":6,\"spend\":25,\"transaction_date\":\"2023-06-01\"}]}",
+      "description": "The prior year sums to zero, so the percentage change has no defined value. This case documents the missing guard in the solver.",
+      "testCriteria": "The growth step must not divide by a zero prior total. The current solver divides without a check, so this case is a known solver gap rather than a passing check.",
+      "patterns": [
+        "sql-lag-join",
+        "division-guard"
       ]
     }
   ]

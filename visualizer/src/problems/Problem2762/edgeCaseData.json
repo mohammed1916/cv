@@ -5,7 +5,7 @@
   "approaches": [
     {
       "id": "main",
-      "name": "Expand from each start, tracking distinct values and adjacent pairs",
+      "name": "Sliding window with monotonic max and min deques",
       "isMain": true
     }
   ],
@@ -13,7 +13,7 @@
     "Single element",
     "Equal values",
     "Spread exactly two",
-    "Adjacent values"
+    "Front expiry"
   ],
   "cases": [
     {
@@ -40,10 +40,10 @@
       "derivationTrace": "Requirement: the spread between largest and smallest is zero",
       "inputExample": "[7,7,7,7]",
       "description": "Equal values always keep the spread at zero, so every subarray is valid. It checks that repeated values do not break the window.",
-      "testCriteria": "The trace must show each start extending to the end without rejection.",
+      "testCriteria": "The trace must show the window never shrinking, so each right end adds its full length.",
       "patterns": [
         "sliding-window",
-        "count-subarrays"
+        "monotonic-deque"
       ]
     },
     {
@@ -52,28 +52,28 @@
       "origin": "strategy",
       "approach": "main",
       "tag": "Spread exactly two",
-      "derivationTrace": "Strategy: the rule compares max minus min against two",
+      "derivationTrace": "Strategy: the while loop compares the front of the max deque minus the front of the min deque against two",
       "inputExample": "[3,5,4,6]",
-      "description": "A spread of two is still valid, while three is not. The example places both kinds of subarray near each other.",
-      "testCriteria": "The trace must show the subarrays with a spread of two being counted and the ones with a larger spread being excluded.",
+      "description": "A window with spread two is kept, while a window with spread three is shrunk from the left. The example shows both outcomes as the right end moves.",
+      "testCriteria": "The trace must show the window staying put at spread two and moving its left end once the spread reaches three.",
       "patterns": [
         "sliding-window",
         "spread-limit"
       ]
     },
     {
-      "id": "strat-adjacent",
-      "title": "Adjacent values change the count",
+      "id": "strat-front-expiry",
+      "title": "Left end passes an expired deque front",
       "origin": "strategy",
       "approach": "main",
-      "tag": "Adjacent values",
-      "derivationTrace": "Strategy: the subtraction in the total uses the number of adjacent pairs",
-      "inputExample": "[2,3,4,5]",
-      "description": "Values that differ by one are next to each other in sorted order, and the solver tracks those pairs. It checks the adjacent-value bookkeeping.",
-      "testCriteria": "The trace must show the adjacent-pair count rising and falling as values enter and leave the subarray.",
+      "tag": "Front expiry",
+      "derivationTrace": "Strategy: when left moves past an index stored at a deque front, that front must be removed from the deque",
+      "inputExample": "[4,1,2,3]",
+      "description": "The large first value sits at the front of the max deque. When a small value arrives, left must move past it, and the front is dropped before the count is added.",
+      "testCriteria": "The trace must show the max-deque front being removed as left advances, and the window then counting only the remaining values.",
       "patterns": [
         "sliding-window",
-        "distinct-count"
+        "monotonic-deque"
       ]
     }
   ]

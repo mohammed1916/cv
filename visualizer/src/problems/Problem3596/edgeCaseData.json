@@ -64,13 +64,13 @@
       "origin": "strategy",
       "approach": "main",
       "tag": "Parity",
-      "derivationTrace": "Strategy: parity is tracked per cell, so the same cell can be reached in two different states",
+      "derivationTrace": "Strategy: alternation keeps every reachable cell on one parity, so the search exhausts before the corner is settled",
       "inputExample": "{\"rows\":3,\"cols\":3}",
-      "description": "Each cell holds two states, one for an even and one for an odd move count, and the search must keep both.",
-      "testCriteria": "The visualization must show two parity entries for a cell when both are reached, and must not merge them.",
+      "description": "Only the start and its two first moves are ever reached: the start holds an even state and the two neighbours hold odd states, and the alternation sends every move back to a visited cell.",
+      "testCriteria": "The trace must show that no cell is reached with both parities, that the bottom right corner is never settled, and that the answer -1 comes from the search running out of unsettled states.",
       "patterns": [
         "parity-state",
-        "two-states-per-cell"
+        "unreached-corner"
       ]
     }
   ]

@@ -43,6 +43,7 @@ export default function MinimizeMaximumEdgeWeight() {
     <p>{step.limit === null ? 'Choosing a limit' : `Current limit: ${step.limit}`}</p>
   </>} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
+    <p>Each node keeps one outgoing edge, the one that leads toward node 0. That meets any threshold of 1 or more, so the threshold never changes the answer.</p>
     <p>Binary search works because a larger limit keeps every edge a smaller limit kept, so reachability to node 0 can only improve.</p>
   </>} />
 }

@@ -4,7 +4,7 @@ export function parseInput(text) {
   if (!Array.isArray(grid) || grid.length < 1 || grid.length > 8 || !Array.isArray(grid[0])) throw new Error('grid is a table of 1 to 8 rows.')
   const cols = grid[0].length
   if (cols < 1 || cols > 8) throw new Error('Each row has 1 to 8 cells.')
-  if (grid.some(row => !Array.isArray(row) || row.length !== cols || row.some(v => !Number.isInteger(v) || v < 0 || v > 9))) throw new Error('Every cell is an integer from 0 to 9; 0 is land.')
+  if (grid.some(row => !Array.isArray(row) || row.length !== cols || row.some(v => !Number.isInteger(v) || v < 0 || v > 9))) throw new Error('Every cell is an integer from 0 to 9; non-zero cells are land.')
   if (!Number.isInteger(k) || k < 1 || k > 20) throw new Error('k is an integer from 1 to 20.')
   return { grid, k }
 }

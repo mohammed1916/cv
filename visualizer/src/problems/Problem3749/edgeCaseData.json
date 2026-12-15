@@ -48,16 +48,16 @@
     },
     {
       "id": "strat-div-truncates",
-      "title": "Negative division rounds toward zero",
+      "title": "Exact negative quotient keeps its sign",
       "origin": "strategy",
       "approach": "main",
       "tag": "Division",
-      "derivationTrace": "Strategy: the division branch decides how a negative quotient is rounded",
-      "inputExample": "\"div(-7,2)\"",
-      "description": "The solver truncates the quotient toward zero, which differs from floor division for negative operands. This case checks that the reference answer follows algorithm.js.",
-      "testCriteria": "Take the value from algorithm.js and confirm the combine step uses truncation, not floor division. Do not type the number into the data.",
+      "derivationTrace": "Strategy: the division branch applies the sign of each operand to the quotient, and both the JS solver and the Python reference use the same truncation rule",
+      "inputExample": "\"div(-12,4)\"",
+      "description": "The statement guarantees exact division, so this quotient is a whole number. The negative dividend must flip the sign of the result, and the Python reference and the JS solver must give the same value.",
+      "testCriteria": "The combine step must apply truncation toward zero to the negative quotient. The check is that algorithm.js and the Python reference agree; do not type the number into the data.",
       "patterns": [
-        "truncated-division",
+        "exact-division",
         "sign-handling"
       ]
     },

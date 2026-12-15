@@ -24,22 +24,22 @@
       "tag": "Minimum n",
       "derivationTrace": "Requirement: n = 1 is the lower bound",
       "inputExample": "{\"n\":1}",
-      "description": "The smallest allowed input.",
-      "testCriteria": "The answer must be the first valid number at or above 1 under the solver rule.",
+      "description": "The smallest allowed input. The solver scans strictly above n, so n itself is never a candidate.",
+      "testCriteria": "The answer must be the first valid number strictly above the input under the solver's rule.",
       "patterns": [
         "upward-scan"
       ]
     },
     {
       "id": "strat-digit-rule",
-      "title": "Digit count rule",
+      "title": "Palindrome with a wrong digit count is skipped",
       "origin": "strategy",
       "approach": "main",
       "tag": "Digit rule",
-      "derivationTrace": "Strategy: the test counts each digit, so a near miss must be rejected",
-      "inputExample": "{\"n\":21}",
-      "description": "The number reads the same both ways in a near case but its digit counts differ.",
-      "testCriteria": "The solver must reject it under its digit-count test.",
+      "derivationTrace": "Strategy: the test counts each digit, so a palindrome whose digit counts fail must be rejected and the scan must continue",
+      "inputExample": "{\"n\":10}",
+      "description": "The next candidate reads the same both ways, but its digit 1 appears twice rather than once, so the solver rejects it and keeps scanning. A digit 0 can never pass the rule, because a digit that appears must appear as many times as its value.",
+      "testCriteria": "The solver must reject a palindrome whose digit counts fail the rule and must not return it; it must keep scanning upward.",
       "patterns": [
         "upward-scan",
         "digit-count"
@@ -47,14 +47,14 @@
     },
     {
       "id": "strat-boundary",
-      "title": "Crossing a power of ten",
+      "title": "Starting exactly at a power of ten",
       "origin": "strategy",
       "approach": "main",
       "tag": "Boundary power",
-      "derivationTrace": "Strategy: the scan crosses a digit-length boundary",
+      "derivationTrace": "Strategy: the start is a power of ten, so the scan begins at the first value of a new digit length",
       "inputExample": "{\"n\":1000}",
-      "description": "The start is at a digit-length boundary.",
-      "testCriteria": "The scan must continue into the next length correctly.",
+      "description": "The start is a power of ten, so the first candidate is the next value with the same digit length and the scan proceeds through the candidates of that length.",
+      "testCriteria": "The scan must start from the value after the boundary and keep counting until it finds a valid number, whatever digit length that number has.",
       "patterns": [
         "upward-scan"
       ]

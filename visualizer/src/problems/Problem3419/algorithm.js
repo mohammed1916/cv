@@ -70,6 +70,8 @@ function reachesZero(n, edges, limit) {
 }`.split('\n').map((text, index) => ({ line: index + 1, text }))
 const L = text => code.findIndex(c => c.text.includes(text)) + 1
 
+// threshold caps each node's outgoing edges. The check keeps one parent edge per node, which meets any
+// threshold of 1 or more, so the answer does not depend on threshold. It is still validated for the statement's range.
 export function parseInput(text) {
   const data = typeof text === 'string' ? JSON.parse(text) : text
   if (!data || typeof data !== 'object') throw new Error('Use a JSON object with n, edges and threshold.')

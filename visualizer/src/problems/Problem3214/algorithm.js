@@ -102,7 +102,7 @@ export function buildTrace(input) {
     if (prev) paired.push({ product_id: cur.product_id, yr: cur.yr, current_spend: cur.total_spend, prior_spend: prev.total_spend })
   }
   frames.push(frameAt('pair', 'JOIN yearly prev', 'yearly.merge(prior', `${paired.length} product-years have spend in the year before.`, PAIR_COLS, paired))
-  const growth = paired.map(row => ({ ...row, yoy_growth: round2(((row.current_spend - row.prior_spend) * 100) / row.prior_spend) }))
+  const growth = paired.map(row => ({ ...row, yoy_growth: row.prior_spend === 0 ? null : round2(((row.current_spend - row.prior_spend) * 100) / row.prior_spend) }))
   frames.push(frameAt('growth', 'ROUND((current_spend', 'paired["yoy_growth"]', 'Compute (current minus prior) times 100 divided by prior.', [...PAIR_COLS, 'yoy_growth'], growth))
   const result = growth.map(row => ({ product_id: row.product_id, year: row.yr, current_spend: row.current_spend, prior_spend: row.prior_spend, yoy_growth: row.yoy_growth }))
   frames.push(frameAt('done', 'ORDER BY product_id, yr', 'return paired.sort_values', 'Output the paired years in product and year order.', RESULT_COLS, result))

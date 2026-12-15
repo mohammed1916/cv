@@ -13,22 +13,22 @@
     "Zero",
     "Sign",
     "Duplicates",
-    "Equality"
+    "Near Miss"
   ],
   "cases": [
     {
       "id": "req-zero",
-      "title": "Zero pairs with anything",
+      "title": "Zero paired with a nonzero value",
       "origin": "requirements",
       "approach": null,
       "tag": "Zero",
-      "derivationTrace": "Requirement: values can be zero, where the two differences coincide",
+      "derivationTrace": "Requirement: values can be zero, which makes the smaller absolute value zero",
       "inputExample": "{\"nums\":[0,5,-3]}",
-      "description": "A zero makes the two differences equal the absolute value of the other entry, so the bounds meet exactly.",
-      "testCriteria": "The solver must treat each pair with a zero by the same inequality as any other pair.",
+      "description": "With a zero in the pair, the smaller absolute value is zero, so the lower-difference bound can hold only when the other value is also zero. A zero paired with a nonzero value therefore fails.",
+      "testCriteria": "The solver must apply the same two-inequality check to pairs containing zero, with no special case, and reject a zero paired with a nonzero value.",
       "patterns": [
-        "boundary-equality",
-        "pairwise-check"
+        "pairwise-check",
+        "boundary-zero"
       ]
     },
     {
@@ -37,9 +37,9 @@
       "origin": "requirements",
       "approach": null,
       "tag": "Sign",
-      "derivationTrace": "Requirement: negative values change which of sum or difference is larger",
+      "derivationTrace": "Requirement: negative values change which of sum or difference is the small one",
       "inputExample": "{\"nums\":[4,-4,7,-7]}",
-      "description": "Pairs with opposite signs make the sum small and the difference large, which exercises both branches of the min and max.",
+      "description": "Pairs with opposite signs make the sum the small absolute value and the difference the large one, while same-sign pairs reverse that, so both branches of the min and max are exercised.",
       "testCriteria": "Both min and max must be taken over |a-b| and |a+b| rather than assuming an order.",
       "patterns": [
         "pairwise-check",
@@ -47,33 +47,33 @@
       ]
     },
     {
-      "id": "str-equality",
-      "title": "Equality at the bounds still counts",
+      "id": "str-near-miss",
+      "title": "Pair beyond the bound is rejected",
       "origin": "strategy",
       "approach": "main",
-      "tag": "Equality",
-      "derivationTrace": "Strategy: the check uses non-strict bounds, so equality must pass",
+      "tag": "Near Miss",
+      "derivationTrace": "Strategy: the check uses non-strict bounds, so a pair must be tested just beyond the limit to confirm it is rejected",
       "inputExample": "{\"nums\":[2,6]}",
-      "description": "The pair is tested exactly at the limit where the lower and upper bounds coincide with the absolute values.",
-      "testCriteria": "The solver must report the same verdict as its own inequality for an equality case.",
+      "description": "The smaller absolute value is 2 and the larger is 6. The gap of 4 is larger than 2, so the lower-difference bound fails and the pair is not perfect.",
+      "testCriteria": "The solver must report a false verdict for this pair under its own inequality.",
       "patterns": [
-        "boundary-equality",
+        "bound-check",
         "pairwise-check"
       ]
     },
     {
       "id": "str-dup",
-      "title": "Duplicate values produce a zero difference",
+      "title": "Repeated values still count every index pair",
       "origin": "strategy",
       "approach": "main",
       "tag": "Duplicates",
-      "derivationTrace": "Strategy: equal values give a zero difference, a special case of the low-difference bound",
+      "derivationTrace": "Strategy: the solver adds one to its count for each perfect index pair, so equal values in different positions each count",
       "inputExample": "{\"nums\":[3,3,3]}",
-      "description": "Repeated values stress the distinct-pair interpretation, which the solver flags as needing confirmation.",
-      "testCriteria": "The solver must show every index pair and state how repeated value pairs are counted.",
+      "description": "Three equal values give three index pairs, and each pair is perfect on its own. Each one adds to the count, so the answer is three rather than one.",
+      "testCriteria": "The solver must count each of the three index pairs separately and report a total of three, with no deduplication by value.",
       "patterns": [
         "pairwise-check",
-        "distinct-value-pairs"
+        "index-pair-count"
       ]
     }
   ]
