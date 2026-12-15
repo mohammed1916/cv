@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { bfsTutorial } from './tutorial'
 import {bfsVisuals} from './visuals'
@@ -24,11 +25,26 @@ const definition = {
   ],
 }
 
+// Shows every legacy visual for the step, so the guided trace stage has the same picture as the old walkthrough.
+const renderVisualStep = ({ run, step }) => <>{bfsVisuals.map(item => <section key={item.id} aria-label={item.title}>
+  <h4>{item.title}</h4>{item.render({ run, step, focused: false, focusKeys: [] })}
+</section>)}</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1971Visualizer() {
-  return <AlgorithmWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
+    edgeCases={edgeCases}
     tutorial={bfsTutorial}
     visuals={bfsVisuals}
+    renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <p>{step.message}</p>}
   />
 }

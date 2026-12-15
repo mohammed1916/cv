@@ -1,7 +1,7 @@
 import { serverTutorial } from './tutorial';
 
 import { useMemo, useState } from 'react';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import TabSwitch from '../../components/shared/TabSwitch';
 import BusiestServersVisual from './BusiestServersVisual';
 import {
@@ -13,6 +13,7 @@ import {
   alternativeCode,
   alternativePython,
 } from './algorithm';
+import edgeCaseData from './edgeCaseData.json'
 import './BusiestServersVisual.css';
 
 import { examples } from './presets.js';
@@ -145,6 +146,14 @@ function Reasoning({ approach }) {
   );
 }
 
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <BusiestServersVisual input={run.input} step={run.frames.at(-1)} />,
+}
+
 export default function BusiestServers() {
   const [approach, setApproach] = useState('bisect');
   const definition = useMemo(
@@ -156,9 +165,10 @@ export default function BusiestServers() {
     <div className="bs-page">
       <TabSwitch label="Choose solution" value={approach} onChange={setApproach}
         options={[{value:'bisect',label:'Solution 1 · Binary search'},{value:'virtual',label:'Solution 2 · Virtual keys'}]} />
-      <AlgorithmWorkspace
+      <GuidedProblemWorkspace
         key={approach}
         definition={definition}
+        edgeCases={edgeCases}
         tutorial={serverTutorial}
         narration={`1606-${approach}`}
         renderVisual={({ run, step }) => (

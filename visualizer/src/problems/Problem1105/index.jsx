@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { shelfTutorial } from './tutorial'
@@ -13,7 +14,20 @@ const definition = {
   url: `https://leetcode.com/problems/${meta.slug}/`, complexity, examples,
 }
 
+// Shows every legacy visual for the step, so the guided trace stage has the same picture as the old walkthrough.
+const renderVisualStep = ({ run, step }) => <>{shelfVisuals.map(item => <section key={item.id} aria-label={item.title}>
+  <h4>{item.title}</h4>{item.render({ run, step, focused: false, focusKeys: [] })}
+</section>)}</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function BookshelfVisual() {
-  return <AlgorithmWorkspace definition={definition} tutorial={shelfTutorial} visuals={shelfVisuals}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} tutorial={shelfTutorial} visuals={shelfVisuals} renderVisual={renderVisualStep}
     renderReasoning={() => <p>Books keep their order. Price each possible last shelf using the solved prefix before it.</p>} />
 }

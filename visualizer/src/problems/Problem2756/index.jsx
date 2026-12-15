@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import { batchTutorial } from './tutorial'
 import { examples } from './presets.js'
@@ -32,10 +33,20 @@ const definition = {
   examples,
 }
 
-export default function QueryBatchingPractice() {
-  return <AlgorithmWorkspace definition={definition} tutorial={batchTutorial} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="values" length={step.values.length} valueAt={index => step.values[index]} active={step.index}
       roleAt={index => (index <= step.index ? `batch ${step.batchOf[index]}` : '')} />
     <output aria-label="Batch sums">{`Sums so far: [${step.sums.join(', ')}] · open batch ${step.current}`}</output>
-  </>} renderReasoning={() => <p>Each batch is closed when it reaches k items, so its sum is complete before the next batch starts.</p>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function QueryBatchingPractice() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} tutorial={batchTutorial} renderVisual={renderVisualStep} renderReasoning={() => <p>Each batch is closed when it reaches k items, so its sum is complete before the next batch starts.</p>} />
 }

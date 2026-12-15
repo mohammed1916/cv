@@ -57,7 +57,8 @@ export default function StepModeWorkspace({ definition, renderVisual, ...rest })
     };
   }, [definition]);
   // Narration uses the shared speech path; the narration id is only a label now that recorded clips are gone.
+  // A caller's own tutorial or visuals (legacy walkthroughs) take precedence over the generated ones.
   return <AlgorithmWorkspace narration={rest.narration ?? String(definition.number ?? 'graph-step')}
     {...rest} definition={definition} renderVisual={renderVisual}
-    visuals={stepMode.visuals} tutorial={stepMode.tutorial} />;
+    visuals={rest.visuals ?? stepMode.visuals} tutorial={rest.tutorial ?? stepMode.tutorial} />;
 }

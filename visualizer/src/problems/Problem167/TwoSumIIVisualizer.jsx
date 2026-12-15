@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { useTutorialScene } from '../../components/shared/TutorialScene'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { twoSumTutorial } from './tutorial'
 import authoredExamples from '../../config/examples/two-sum-ii.js'
@@ -82,9 +83,18 @@ function TwoSumView({ run, step }) {
     : <FullTwoSum step={step} numbers={numbers} />
 }
 
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <TwoSumView run={run} step={run.frames.at(-1)} />,
+}
+
 export default function TwoSumIIVisualizer() {
-  return <AlgorithmWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
+    edgeCases={edgeCases}
     tutorial={twoSumTutorial}
     renderVisual={({ run, step }) => <TwoSumView run={run} step={step} />}
     renderReasoning={({ step }) => <>

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import ReparentView from './ReparentView'
 import { sizeTutorial } from './tutorial'
@@ -63,8 +64,7 @@ const definition = {
 
 const LAST_LABEL = 'Nearest same-letter ancestor (last)'
 
-export default function SubtreeSizesAfterChanges() {
-  return <AlgorithmWorkspace definition={definition} tutorial={sizeTutorial} narration="3331" renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const entries = Object.entries(step.last ?? {})
     return <>
       <ReparentView root={run.root} parents={step.effective ?? run.input.parent} original={run.input.parent} focus={step.node} />
@@ -80,7 +80,18 @@ export default function SubtreeSizesAfterChanges() {
       </section>
       <output aria-label="Subtree sizes">{`Sizes: [${(step.sizes ?? run.result).join(', ')}]`}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SubtreeSizesAfterChanges() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} tutorial={sizeTutorial} narration="3331" renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A node's new parent is its nearest ancestor with the same letter; if there is none, it keeps its original parent.</p>
     <p>The DFS keeps the latest node for each letter on the current path, so each node's candidate parent is available when it is entered.</p>

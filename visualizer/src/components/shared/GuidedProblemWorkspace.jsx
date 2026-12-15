@@ -11,7 +11,9 @@ import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } fro
 // and the implementation trace. The trace stage reuses the problem's own renderVisual at each recorded frame.
 // traceNarration(run) (optional) returns one narration per recorded frame; without it the trace uses each frame's message.
 // edgeCases (optional): { requirements, strategy, tags, build(input) -> run, renderVisual(item, run) } adds an edge-cases stage.
-export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual, renderReasoning, traceNarration, edgeCases, renderOverview }) {
+// Legacy walkthrough props (tutorial, visuals, narration, storyguide, getLearningSteps, renderLearningScene) are accepted too:
+// a caller's own version replaces the generated one, so problems with bespoke walkthroughs can use this wrapper.
+export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual = () => null, renderReasoning, traceNarration, edgeCases, renderOverview, storyguide: customStoryguide, getLearningSteps: customSteps, renderLearningScene: customScene, ...passThrough }) {
   const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives, edgeCases: edgeCases ? true : undefined, stateFlow: definition.stateFlow ? true : undefined }), [definition, alternatives, edgeCases]);
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
   const getLearningSteps = ({ scene, run, approach }) => guideBeats(scene, { definition, alternatives, approach, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });
@@ -45,5 +47,6 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
   };
   // The compare choice lives above the scenes, so the Similar and Template scenes share one selection.
   return <TemplateCompareProvider><StepModeWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning}
-    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={renderLearningScene} /></TemplateCompareProvider>;
+    storyguide={customStoryguide ?? storyguide} getLearningSteps={customSteps ?? getLearningSteps} renderLearningScene={customScene ?? renderLearningScene}
+    {...passThrough} /></TemplateCompareProvider>;
 }

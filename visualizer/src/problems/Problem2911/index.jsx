@@ -1,9 +1,10 @@
 
 import React from "react";
+import edgeCaseData from "./edgeCaseData.json";
 import storyguide from "./storyguide.json";
 import LearningScenes, { getLearningSteps } from "./LearningScenes";
 
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { useTutorialScene } from "../../components/shared/TutorialScene";
 import MinimumChangesVisualizer from "./MinimumChangesVisualizer";
 import SemiPalindromeScene from "./SemiPalindromeScene";
@@ -146,10 +147,19 @@ const definition = {
   ]
 };
 
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => <MinimumChangesBody run={run} step={run.frames.at(-1)} />,
+}
+
 export default function Problem2911() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
+      edgeCases={edgeCases}
       tutorial={semiPalindromeTutorial}
       storyguide={storyguide}
       getLearningSteps={getLearningSteps}
