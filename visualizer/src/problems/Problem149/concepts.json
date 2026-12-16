@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of points that lie on one straight line.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fix an anchor and group the other points by slope, then keep the largest group.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Points with the same slope from the anchor share a line with it.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of integer x and y pairs.",
+      "visual": "grid"
+    },
+    {
+      "text": "Points are unique.",
+      "visual": "grid"
+    }
+  ]
+}

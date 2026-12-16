@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the horizontal line that splits the total square area into two equal halves.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Binary search the height and measure the area of squares below the line.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A square cut by the line counts only its lower part.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with squares.",
+      "visual": "grid"
+    },
+    {
+      "text": "There are 1 to 6 squares, each [x, y, l].",
+      "visual": "grid"
+    },
+    {
+      "text": "x and y are from 0 to 10 and l is from 1 to 5.",
+      "visual": "grid"
+    }
+  ]
+}

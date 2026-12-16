@@ -1,18 +1,32 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Bit Manipulation',
-  pattern: 'Binary search on divisor',
-  templateName: 'problem1283-main',
-  title: 'Find the Smallest Divisor Given a Threshold',
-  similarProblems: [],
+  category: "Binary Search",
+  pattern: "Binary search on the answer",
+  templateName: "problem1283-main",
+  title: "Find the Smallest Divisor Given a Threshold",
+  similarProblems: [
+    {
+      "number": 875,
+      "title": "Koko Eating Bananas",
+      "relation": "similar_to",
+      "pattern": "binary search with a ceiling sum"
+    },
+    {
+      "number": 1011,
+      "title": "Capacity To Ship Packages Within D Days",
+      "relation": "similar_to",
+      "pattern": "monotone feasibility check"
+    }
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Test a guessed divisor by summing ceilings, and narrow the range by binary search.' },
+    { name: "Different cost", text: "Change the check function to match the new cost." },
+    { name: "Search bounds", text: "Use 1 and the maximum value as bounds." },
   ],
   patterns: [
-    { name: 'Binary search on divisor', text: 'Test a guessed divisor by summing ceilings, and narrow the range by binary search.' },
+    { name: "Monotone predicate", text: "Increasing the divisor never raises the sum." },
+    { name: "Ceiling division", text: "Round each quotient up." },
   ],
 };

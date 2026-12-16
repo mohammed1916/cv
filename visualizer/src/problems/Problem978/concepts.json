@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest stretch where each comparison between neighbours flips direction.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each neighbouring pair and either extend the current run or restart it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal neighbours break the run.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a list of 1 to 16 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

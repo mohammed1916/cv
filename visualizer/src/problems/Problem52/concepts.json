@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to place n non-attacking queens.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place a queen row by row and count each completed board.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Only the count is needed, not the boards.",
+      "visual": "grid"
+    },
+    {
+      "text": "Some sizes give zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 6 in this view.",
+      "visual": "grid"
+    }
+  ]
+}

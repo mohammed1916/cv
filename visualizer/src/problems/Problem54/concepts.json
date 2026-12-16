@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Read a grid in spiral order, from the outside inward.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk one side, then shrink that boundary and turn.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single row or column is read straight.",
+      "visual": "grid"
+    },
+    {
+      "text": "Boundaries must be rechecked after each side.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is a rectangle of at most 10 by 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from -100 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

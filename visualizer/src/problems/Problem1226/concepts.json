@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replay hungry philosophers so no two neighbours hold the same fork and deadlock is avoided.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "next": {
+    "text": "Take forks in a fixed global order so a circular wait cannot form.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "boundaries": [
+    {
+      "text": "A philosopher finishes by releasing both forks.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 6.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    },
+    {
+      "text": "events is 1 to 20 entries of hungry or finish with a valid philosopher index.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ]
+}

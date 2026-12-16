@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest balls from the hand needed to clear the whole board.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try inserting each hand color at each position, collapse runs, and search the new boards.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the hand cannot clear the board the answer is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with board and hand strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The board has 1 to 16 balls.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The hand has 1 to 5 balls.",
+      "visual": "sequence"
+    }
+  ]
+}

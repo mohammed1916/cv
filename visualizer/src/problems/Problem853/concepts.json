@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many car fleets arrive at the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort cars from nearest the target, compute arrival times, and start a new fleet when a car is slower.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A car that would catch a fleet slows down to join it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "target is an integer and position and speed are arrays of the same length.",
+      "visual": "sequence"
+    }
+  ]
+}

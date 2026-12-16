@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count nodes whose value equals the sum of their descendants.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute subtree sums bottom-up and compare.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A leaf matches only when its value is zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is given in level order.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root cannot be null.",
+      "visual": "tree"
+    }
+  ]
+}

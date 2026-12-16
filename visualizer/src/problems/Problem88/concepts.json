@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge two sorted arrays into the first one, in place.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill from the back, taking the larger of the two last values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Leftover values from the second array are copied over.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Writing from the back avoids overwriting unread values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 are arrays with counts m and n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums1 has m plus n slots and m plus n is 1 to 200.",
+      "visual": "sequence"
+    }
+  ]
+}

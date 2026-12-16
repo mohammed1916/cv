@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the longest palindrome by joining some of the two-letter words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pair each word with its reverse, and use at most one mirror-word like gg in the centre.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word with two equal letters can pair with another copy or sit in the middle once.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Words whose reverse is not present are unused.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 40 two-letter lowercase words.",
+      "visual": "sequence"
+    }
+  ]
+}

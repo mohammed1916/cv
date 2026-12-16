@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the servers that share a row or column with at least one other server.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Tally servers per row and per column, then test each server against both tallies.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A lone server in its row and column does not count.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is a table up to 6 by 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

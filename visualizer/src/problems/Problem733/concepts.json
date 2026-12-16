@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recolour the connected region of equal colour that contains the starting cell.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Spread from the start to equal-coloured neighbours and repaint them.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the new colour equals the old one nothing changes.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the image, the start row and column and the new colour.",
+      "visual": "grid"
+    }
+  ]
+}

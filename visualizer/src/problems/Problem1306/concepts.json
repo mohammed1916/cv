@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether jumps by the array values can reach an index holding zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "From the current index try both jump directions and skip any index already seen.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Jumps off either end are ignored.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 30 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "start is a valid index in arr.",
+      "visual": "sequence"
+    }
+  ]
+}

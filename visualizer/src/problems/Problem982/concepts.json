@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count ordered triples of positions whose values combine with bitwise AND to zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count every pairwise AND once, then test each count against each third value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Positions may repeat, so equal indices still form a triple.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 integers from 0 to 65535.",
+      "visual": "sequence"
+    }
+  ]
+}

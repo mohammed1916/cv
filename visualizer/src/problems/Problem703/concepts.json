@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the kth largest value after every new number arrives.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Keep only the k largest values so far; the smallest of them is the answer.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Until k values exist, the answer is not defined, so the start list must supply enough.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 200.",
+      "visual": "bars"
+    },
+    {
+      "text": "The start list holds at most 200 integers and enough values to answer.",
+      "visual": "bars"
+    }
+  ]
+}

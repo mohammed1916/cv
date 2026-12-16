@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "goal": { "text": "Walk a nested list one integer at a time as if it were flat.", "visual": "sequence" },
+  "next": { "text": "Keep a stack of lists and unwrap the top until an integer is ready to return.", "visual": "sequence" },
+  "boundaries": [
+    { "text": "Empty inner lists are skipped without producing a value.", "visual": "sequence" }
+  ],
+  "inputRules": [
+    { "text": "Every element is an integer in range or another list.", "visual": null, "note": "Input check is about values, so no listed visual fits." }
+  ]
+}

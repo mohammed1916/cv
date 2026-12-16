@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that the only shortest supersequence of the sequences is the given order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build a graph from consecutive pairs and run a topological sort; the queue must always hold one node.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "More than one available node means the order is not unique.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is JSON with org and seqs arrays.",
+      "visual": "sequence"
+    }
+  ]
+}

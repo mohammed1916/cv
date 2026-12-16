@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the largest string from the letters without repeating any letter more than a limit in a row.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Take the largest letter up to the limit, then insert one smaller letter, and repeat.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If no smaller letter is left, stop.",
+      "visual": "bars"
+    },
+    {
+      "text": "Only the order matters, not the count of each beyond the limit.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 24 lowercase letters.",
+      "visual": "bars"
+    },
+    {
+      "text": "limit is an integer from 1 to 6.",
+      "visual": "bars"
+    }
+  ]
+}

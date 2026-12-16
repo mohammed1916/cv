@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every set of k distinct digits from 1 to 9 that adds up to n.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Choose digits in increasing order, recurse, and undo the choice after returning.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Stop a branch once the running sum passes n or the set has k digits.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is a whole number from 2 to 9 and n a positive whole number.",
+      "visual": "sequence"
+    }
+  ]
+}

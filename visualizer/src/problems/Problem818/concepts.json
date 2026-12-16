@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest instructions for a car to reach a target position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a table of best counts, trying to overshoot then reverse, or stop short then back up.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A target of the form 2^k - 1 is reached by accelerating alone.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The target is an integer from 1 to 2000.",
+      "visual": "sequence"
+    }
+  ]
+}

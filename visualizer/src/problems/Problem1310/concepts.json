@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer each range XOR query on the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use the prefix XOR at both ends of the range and combine them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single-element range returns that element.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 40 integers from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries are valid index pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

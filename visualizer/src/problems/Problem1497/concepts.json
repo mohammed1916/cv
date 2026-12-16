@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the numbers can be paired so each pair sum divides by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each remainder modulo k, then match remainder r with k minus r.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Negative numbers need their remainder normalised to the range zero to k minus one.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Remainder zero and the half remainder must have even counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"arr\": [2, 4, 1, 5], \"k\": 6}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "arr is an even-length list of 2 to 12 integers from -1000 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "k is an integer from 1 to 10.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

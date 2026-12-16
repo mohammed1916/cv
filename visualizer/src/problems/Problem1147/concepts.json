@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a string into the most chunks so that mirrored chunks from the two ends are equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the shortest equal prefix and suffix, peel both off, and repeat on the middle.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any leftover middle counts as one more chunk.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "text has 1 to 40 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "text uses lowercase English letters only.",
+      "visual": "sequence"
+    }
+  ]
+}

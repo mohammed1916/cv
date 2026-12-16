@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each prefix of a bit list, tell whether its binary value is divisible by five.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep only the remainder modulo five as each new bit arrives.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the remainder is stored, so large values never appear.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a list of 1 to 24 bits.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays whose least common multiple is exactly k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend from each start and update the running LCM, stopping when it passes k or stops dividing k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An LCM that no longer divides k can never return to k.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are small positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

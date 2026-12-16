@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the longest arithmetic subsequence of the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For every pair, extend the best sequence ending at the earlier index with the same difference.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any two elements already form a sequence of length two.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 40 integers of magnitude at most 10,000.",
+      "visual": "sequence"
+    }
+  ]
+}

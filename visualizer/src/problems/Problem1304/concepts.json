@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Produce n distinct integers that add up to zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add pairs of opposite numbers and include zero when n is odd.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "n equal to 1 gives just zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

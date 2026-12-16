@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the last index can be reached.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track the farthest reachable index and fail if the current index passes it.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A zero stops movement unless it is passed over.",
+      "visual": "bars"
+    },
+    {
+      "text": "One element is always reachable.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a non-empty array of non-negative integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "The array fits the visual limit.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evaluate the product of n down to 1 using a repeating cycle of multiply, divide, add and subtract.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply the operators in order, using a stack so multiplication and division bind first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Division rounds toward zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give n from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

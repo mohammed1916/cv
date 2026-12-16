@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest ship capacity that moves all packages, in order, within the allowed days.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the capacity and test it by greedily filling each day.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The capacity can never be less than the heaviest package.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 weights from 1 to 100 and days from 1 up to the package count.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the array into k parts so the largest part sum is as small as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Guess a limit and greedily count the parts that fit under it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The limit lies between the largest element and the total.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "numbers on line 1, with 0 to 1000000 per value, at most 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k on line 2.",
+      "visual": "sequence"
+    }
+  ]
+}

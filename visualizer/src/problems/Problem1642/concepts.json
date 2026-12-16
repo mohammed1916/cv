@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reach the farthest building, paying for height rises with bricks or ladders.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use ladders on the largest rises so far, with a min heap; when it exceeds the ladders, pay the smallest from bricks.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If bricks go negative the climb stops at that building.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "heights has 1 to 12 buildings.",
+      "visual": "bars"
+    },
+    {
+      "text": "Heights are 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

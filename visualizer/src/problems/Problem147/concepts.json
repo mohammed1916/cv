@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort a linked list by inserting each node into the sorted prefix.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Take the next node and find where it fits in the sorted part, then splice it in.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A node smaller than the head becomes the new head.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of integers.",
+      "visual": "graph"
+    },
+    {
+      "text": "Values are from -5000 to 5000.",
+      "visual": "graph"
+    }
+  ]
+}

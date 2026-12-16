@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the numbers split into k groups with equal sums.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place the largest numbers first and backtrack when a group cannot take one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Buckets with equal sums are interchangeable, so only the first is tried.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is at most the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

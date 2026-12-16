@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest product among pairs whose bitwise AND is zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check every pair and keep the best product that passes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair is valid only when no bit is shared.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an array of 2 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are from 1 to 1000000.",
+      "visual": "sequence"
+    }
+  ]
+}

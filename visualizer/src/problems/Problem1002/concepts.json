@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the letters that appear in every word, repeated as often as they appear in all of them.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the minimum count of each letter across the words.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter missing from any word is dropped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 6 words of 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge several sorted chains into one sorted chain.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the smallest current head from a min-heap and push that chain next node.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Empty chains contribute nothing.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The heap holds at most one node per chain.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of sorted lists.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each list has at most 500 integers in range.",
+      "visual": "sequence"
+    }
+  ]
+}

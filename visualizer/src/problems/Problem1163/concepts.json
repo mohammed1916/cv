@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest suffix of a string in dictionary order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep two candidate starts and compare their suffixes, skipping blocks that cannot win.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is a suffix, since a longer substring from the same start always ranks higher.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters, in an object with exactly one key.",
+      "visual": "sequence"
+    }
+  ]
+}

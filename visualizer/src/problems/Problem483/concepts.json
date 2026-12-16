@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest base in which n is written with only ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try the longest possible digit count first and binary search the base for it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no longer form fits, the base n minus one always works.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a decimal whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is at least 3 and at most 10^18.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cut one edge of the tree so the product of the two resulting sums is as large as possible.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute every subtree sum in one pass, then try each as one side against the total minus it.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The root cannot be cut off from itself, so only non-root subtree sums count.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tree is a level-order array of 2 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are integers from 1 to 20, or null.",
+      "visual": "tree"
+    },
+    {
+      "text": "The tree has at least two real nodes.",
+      "visual": "tree"
+    }
+  ]
+}

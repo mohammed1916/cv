@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number that appears on a card back but never on any front after flips.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Poison every number whose front and back match, then pick the smallest unpoisoned face.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If every face is poisoned the answer is 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Fronts and backs are equal-length arrays of 1 to 50 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

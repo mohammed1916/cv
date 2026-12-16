@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign distinct digits to letters so the words add up to the result.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Try a digit for the next letter and prune when the weighted sum cannot reach zero.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "No word may start with the digit zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words is 1 to 4 uppercase words of up to 4 letters.",
+      "visual": "tree"
+    },
+    {
+      "text": "result is an uppercase word of up to 5 letters.",
+      "visual": "tree"
+    }
+  ]
+}

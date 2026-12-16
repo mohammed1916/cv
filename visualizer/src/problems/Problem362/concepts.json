@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count hits in the last five minutes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a queue of timestamps and drop those that are too old.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A hit at the cutoff edge is excluded.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a list of timestamps of hits.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

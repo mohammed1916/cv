@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a car with limited seats can finish all trips without exceeding capacity.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Record passenger changes at each stop, then walk the stops with a running total.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Passengers drop off at the end point before new ones board there.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "capacity is an integer from 1 to 10.",
+      "visual": "bars"
+    },
+    {
+      "text": "trips has 1 to 8 triples of passengers, start, end.",
+      "visual": "bars"
+    }
+  ]
+}

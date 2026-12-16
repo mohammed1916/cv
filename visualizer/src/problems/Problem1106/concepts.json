@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evaluate a boolean expression made of t, f, not, and, or.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Parse with a stack and combine operands when a closing parenthesis appears.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Operators can nest, so the innermost group is evaluated first.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "expression is 1 to 60 characters.",
+      "visual": "tree"
+    },
+    {
+      "text": "Only t, f, !, &, |, parentheses and commas are allowed.",
+      "visual": "tree"
+    }
+  ]
+}

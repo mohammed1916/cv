@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the byte list is valid UTF-8.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the leading bits to find the character length, then check the continuation bytes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A continuation byte cannot start a character.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 20000 integers, each a byte.",
+      "visual": "sequence"
+    }
+  ]
+}

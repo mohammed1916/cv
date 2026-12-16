@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder one array to win as many position comparisons as possible against another.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort both; beat the weakest remaining opponent when possible, else sacrifice against the strongest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The output must keep the original positions of the opponent array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The two arrays have equal length and integers from 0 to 1,000,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

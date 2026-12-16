@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the two diagonals of a square matrix.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Add the main and anti diagonal for each row, and remove the centre once when the size is odd.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The centre belongs to both diagonals in an odd size.",
+      "visual": "grid"
+    },
+    {
+      "text": "An even size has no shared cell.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1 to 8 rows.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

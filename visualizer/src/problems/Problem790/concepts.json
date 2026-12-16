@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to tile a two by n strip with dominoes and trominoes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the count for each width from the counts of the smaller widths.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The counts grow quickly and are reduced by a large modulus.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is the width n.",
+      "visual": "sequence"
+    }
+  ]
+}

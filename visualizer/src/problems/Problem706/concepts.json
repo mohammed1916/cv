@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support put, get and remove on integer key and value pairs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Send the key to bucket key mod 10, then scan that chain for the pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Put on an existing key replaces its value instead of adding a pair.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Get on a missing key answers -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each operation is put, get or remove with integer arguments.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Keys and values are integers from 0 to 1,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

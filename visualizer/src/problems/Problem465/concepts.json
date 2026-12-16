@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest transactions that settle all the debts.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute each person's net balance, then match positive with negative ones by backtracking.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "People with zero net balance are ignored.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter transactions as JSON triples [from, to, amount].",
+      "visual": "sequence"
+    }
+  ]
+}

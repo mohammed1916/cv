@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the final character in a bit stream must be the one-bit kind.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from the left, jumping one or two positions depending on the current bit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The walk ends on the last bit exactly when that bit is a one-bit character.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of zeros and ones.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the triple sum that lies closest to a target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix one value, sweep two pointers, and keep the smallest gap seen.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An exact hit ends the search early.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The answer is the sum, not the triple.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 3 to 500 integers in range.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer in range.",
+      "visual": "sequence"
+    }
+  ]
+}

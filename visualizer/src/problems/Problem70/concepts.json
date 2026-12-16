@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to climb n steps taking one or two at a time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "The count for step i is the sum of the counts for the two steps before it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Step one has one way and step two has two.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The sequence grows like Fibonacci numbers.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 45.",
+      "visual": "sequence"
+    }
+  ]
+}

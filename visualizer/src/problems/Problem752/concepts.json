@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest wheel turns to reach a target code on a four-wheel lock while avoiding forbidden codes.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Search outward one turn at a time, skipping forbidden and visited codes.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If the start code is forbidden the lock cannot be opened.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds deadend codes and a target code.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest string in a list that is not a subsequence of any other string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try the strings from longest down and check they are not a subsequence of any other.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicated strings cannot be answers, since they match each other.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 2 to 50 strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each string has 1 to 10 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

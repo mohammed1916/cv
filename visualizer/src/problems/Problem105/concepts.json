@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild the tree that produced the two given traversals.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Take the next preorder value as root and split the inorder list around it.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty inorder slice means there is no child on that side.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with preorder and inorder lists.",
+      "visual": "tree"
+    },
+    {
+      "text": "Both lists have the same length, from 1 to 20.",
+      "visual": "tree"
+    }
+  ]
+}

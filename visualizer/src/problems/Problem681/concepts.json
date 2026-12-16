@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reuse the digits of a time to make the next later valid time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each larger digit that makes a valid time, working from the last position to the first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no later time exists, wrap to the smallest time.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The time is HH:MM with a valid hour and minute.",
+      "visual": "sequence"
+    }
+  ]
+}

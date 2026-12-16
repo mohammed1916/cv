@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest pigs that can find the poisoned bucket in the time given.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the rounds, then find the smallest number of pigs whose state space covers all buckets.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With one bucket, no pigs are needed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter buckets, minutesToDie and minutesToTest, all positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value that appears more than half the time.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Keep a candidate and a counter; matching values add and others subtract.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "When the counter reaches zero the next value becomes the candidate.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 30 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "The list has a value that appears more than half the time.",
+      "visual": "bars"
+    }
+  ]
+}

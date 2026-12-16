@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Interleave the two halves of the array into one shuffled array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the value at index i and the value at index i plus n and place them side by side.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The array has exactly 2n values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The first half supplies the even output positions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and n, such as {\"nums\": [1, 2, 3, 4], \"n\": 2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "n is an integer from 1 to 500.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums must hold 2n integers from 1 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

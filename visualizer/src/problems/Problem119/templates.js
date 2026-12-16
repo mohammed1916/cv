@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 118, title: "Pascal's Triangle", relation: "similar_to", pattern: "build every row" },
+  { number: 120, title: "Triangle", relation: "similar_to", pattern: "row by row table with a rolling array" },
+  { number: 62, title: "Unique Paths", relation: "similar_to", pattern: "the same additive grid" },
+];
+
 export const template = {
-  category: 'Array',
-  pattern: 'In-place row update',
-  templateName: 'problem119-main',
-  title: 'Pascal\\',
-  similarProblems: [],
+  category: "Dynamic programming",
+  pattern: "One rolling row",
+  templateName: "pascal-rolling-row",
+  title: "Pascal's Triangle II",
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Update one row from right to left so each entry adds the two values above it.' },
+    { name: "Direction of update", text: "Update from right to left, or the left neighbour is already overwritten." },
+    { name: "Formula route", text: "Use the binomial coefficient to compute a single cell directly." },
   ],
   patterns: [
-    { name: 'In-place row update', text: 'Update one row from right to left so each entry adds the two values above it.' },
+    { name: "In-place row", text: "One array holds the previous row while it becomes the next." },
+    { name: "Add left neighbour", text: "Each new cell is the old cell plus the old cell before it." },
   ],
 };

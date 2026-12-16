@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ones in the first n characters of the self-describing magical string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the next run length from the string itself and append that many copies of the other digit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Keep the generator ahead of the reader so the next length is always known.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is at most 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

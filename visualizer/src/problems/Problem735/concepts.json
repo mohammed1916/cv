@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate asteroids moving along a line where a larger one destroys a smaller one it meets.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push each asteroid on a stack and resolve collisions with the top while directions face each other.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal sizes destroy each other, and asteroids moving apart never meet.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds an array of signed sizes.",
+      "visual": "sequence"
+    }
+  ]
+}

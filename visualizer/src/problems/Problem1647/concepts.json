@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete the fewest characters so every letter has a different nonzero count.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the letters, sort or scan counts, and lower each duplicate to the next free count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A count that reaches zero is removed and stops conflicting.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a string of lowercase letters.",
+      "visual": "bars"
+    }
+  ]
+}

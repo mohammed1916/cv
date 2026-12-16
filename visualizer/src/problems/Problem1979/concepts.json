@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the greatest common divisor of the smallest and largest value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the minimum and maximum, then run Euclid's steps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values give that value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has at least two values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are whole numbers in range.",
+      "visual": "sequence"
+    }
+  ]
+}

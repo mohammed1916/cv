@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rewire the tree into a single right-leaning chain in preorder.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Attach the right subtree under the rightmost node of the left subtree, then move the left subtree to the right.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node with no left child is already in place and the walk just moves right.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array, or an object with a root array.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from -100 to 100, or null.",
+      "visual": "tree"
+    }
+  ]
+}

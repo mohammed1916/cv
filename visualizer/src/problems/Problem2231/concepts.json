@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make a number as large as possible by swapping digits of the same parity.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the odd digits and the even digits separately, then refill each position from its own group.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Digits of different parity never swap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with num.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num is a positive integer up to one billion.",
+      "visual": "sequence"
+    }
+  ]
+}

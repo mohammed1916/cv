@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest shared prefix between neighbouring words after removing each word in turn.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Precompute neighbour prefix lengths and use prefix and suffix maxima around each removal.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Removing a word creates one new neighbouring pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "words has 1 to 8 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 5 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

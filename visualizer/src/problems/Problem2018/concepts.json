@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a word fits a crossword slot.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Scan each row and column for a slot of the right length.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A slot must be bounded by blockers.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The board uses letters, spaces and #.",
+      "visual": "grid"
+    },
+    {
+      "text": "Rows have the same length.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many full staircase rows n coins can build.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search for the largest k where k(k+1)/2 is at most n.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero coins build zero rows.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number up to 2^31 - 1.",
+      "visual": "sequence"
+    }
+  ]
+}

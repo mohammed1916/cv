@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the original strings that could have produced the typed word, with length at least k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count all ways to shorten each run, then subtract those that end up shorter than k using a table over lengths.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each run keeps at least one letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with word and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "word is lowercase letters only.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 1 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

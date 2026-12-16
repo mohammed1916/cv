@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to combine elements by multiplying, dividing or skipping to reach k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep every reachable value as a reduced fraction with its count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each element is used at most once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 8 values from 1 to 6.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

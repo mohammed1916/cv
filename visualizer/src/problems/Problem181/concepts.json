@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List employees who earn more than their own manager.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Join each employee to the manager row by manager id and compare salaries.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An employee without a manager has no row to compare with.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter rows with id, name, salary and managerId.",
+      "visual": "grid"
+    },
+    {
+      "text": "id values are unique.",
+      "visual": "grid"
+    }
+  ]
+}

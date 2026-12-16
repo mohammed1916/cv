@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the rectangle with a given area whose width and length are as close as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start at the square root and walk down to the first divisor of the area.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prime area gives one side equal to one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "area is a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "area is from 1 to 10^7.",
+      "visual": "sequence"
+    }
+  ]
+}

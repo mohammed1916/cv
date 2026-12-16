@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List each sale row with the product name looked up from the product table.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "next": {
+    "text": "Join each sale to its product by product id and pick the name, year and price.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "boundaries": [
+    {
+      "text": "A sale row must have a matching product to appear in the result.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Sales and Product tables each have 1 to 12 rows with the expected columns.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ]
+}

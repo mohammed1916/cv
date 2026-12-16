@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count numbers up to n that change when each digit is rotated by half a turn and stay valid.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check every digit of each number against the valid and changing sets.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers using only digits that rotate to themselves do not count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an integer n.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the nodes whose child subtrees all have the same size.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute subtree sizes bottom-up and compare the sizes of each node's children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A leaf has no children, so it is good.",
+      "visual": "tree"
+    },
+    {
+      "text": "A node with one child is good.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with an edges list.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each edge is a pair of node labels from 0 to n-1.",
+      "visual": "tree"
+    },
+    {
+      "text": "The edges form one connected tree with no self loops.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most 12 nodes are accepted.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest non-zero product reachable using bit swaps, modulo a prime.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Pair the extreme values and raise the middle value to a power.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "p equal to one has no swaps.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "p is a small number of bits.",
+      "visual": "bars"
+    },
+    {
+      "text": "The answer is reported modulo the usual large prime.",
+      "visual": "bars"
+    }
+  ]
+}

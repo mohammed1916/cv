@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild the tree that produced the given inorder and postorder lists.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Take the last postorder value as root, build the right side first, then the left.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The right subtree must be built before the left because postorder is read from the end.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with inorder and postorder lists.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each list has 1 to 20 distinct integers of the same length.",
+      "visual": "tree"
+    }
+  ]
+}

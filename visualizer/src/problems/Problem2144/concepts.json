@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Buy every candy at the lowest cost when two paid candies let you take one free candy that costs no more.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort from highest cost, pay for two and take the third free, repeating.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Free candy must not cost more than the cheaper of the two paid.",
+      "visual": "bars"
+    },
+    {
+      "text": "The cheapest leftovers are paid for if fewer than three remain.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 100 integer costs from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

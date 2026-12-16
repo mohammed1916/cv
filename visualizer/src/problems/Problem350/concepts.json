@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the shared values, keeping each as many times as it appears in both.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count one array and spend the counts while scanning the other.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Repeats are limited by the smaller count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is two arrays of integers from 0 to 1000.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

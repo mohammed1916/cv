@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Describe street segments by floored average building height.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sweep the boundaries and keep a height total and a count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Gaps with no building are skipped.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each building is a start, an end and a height.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual limits the buildings.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each employee, add up the salary of each month and the two months before it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each employee and month, sum the salaries of that month and the two calendar months before.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The latest recorded month of each employee is left out.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A missing month adds nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of rows with id, month and salary.",
+      "visual": "sequence"
+    }
+  ]
+}

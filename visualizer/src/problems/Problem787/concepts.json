@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest price from a source to a destination using at most k stops.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Expand states by cost with a priority queue, tracking the number of stops used.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If the destination is not reachable within the limit the answer is minus one.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the flights, source, destination and stop limit.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort the numbers in a range by their power value, and return the kth one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Memoize the steps each number needs to reach one, then sort by that count with the value as a tie-break.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal powers are ordered by the number itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "lo is from 1 to 1000 and hi is from lo to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The range has fewer than 60 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to the number of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs where an earlier value is more than twice a later value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "During merge sort, count qualifying pairs between the sorted halves before merging.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Count cross pairs before merging, because merging destroys the needed order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the array as JSON.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 50000 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value fits in a 32-bit signed integer.",
+      "visual": "sequence"
+    }
+  ]
+}

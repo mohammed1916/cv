@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest swaps to balance a bracket string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the running balance and count unmatched closing brackets.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An already balanced string needs no swaps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has only [ and ].",
+      "visual": "sequence"
+    },
+    {
+      "text": "It has equal numbers of each bracket.",
+      "visual": "sequence"
+    }
+  ]
+}

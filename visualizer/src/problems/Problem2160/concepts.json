@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split four digits into two numbers using every digit once, with the smallest possible sum.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "next": {
+    "text": "Sort the digits and deal them alternately into the tens places and the ones places.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "boundaries": [
+    {
+      "text": "Smaller digits go into the tens places.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    },
+    {
+      "text": "Each new number has exactly two digits.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a four-digit number from 1000 to 9999.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ]
+}

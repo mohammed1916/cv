@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest span of days in which tiring days outnumber non-tiring ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn days into plus or minus one, use prefix sums, and remember the first index of each sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prefix sum above zero covers the whole prefix.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "hours has 1 to 40 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 16.",
+      "visual": "sequence"
+    }
+  ]
+}

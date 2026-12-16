@@ -1,18 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Math',
-  pattern: 'Digit count, then binary search',
-  templateName: 'problem483-main',
-  title: 'Smallest Good Base',
-  similarProblems: [],
+  category: "Math",
+  pattern: "Digit count, then binary search",
+  templateName: "digit-count-then-binary-search",
+  title: "Smallest Good Base",
+  similarProblems: [
+    { number: 69, title: "Sqrt(x)", relation: 'similar_to', pattern: "digit count, then binary search" },
+    { number: 367, title: "Valid Perfect Square", relation: 'similar_to', pattern: "digit count, then binary search" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Try the largest digit count first, because more digits force a smaller base. For each count, binary search the base whose all-ones sum equals n. Fall back to n - 1 when no longer form fits.' },
+    { name: "Allowed digits", text: "Change the digit pattern and the geometric sum formula changes with it." },
+    { name: "Search bound", text: "The base for m digits is at most the m-1 th root of n." },
   ],
   patterns: [
-    { name: 'Digit count, then binary search', text: 'Try the largest digit count first, because more digits force a smaller base. For each count, binary search the base whose all-ones sum equals n. Fall back to n - 1 when no longer form fits.' },
+    { name: "Geometric series", text: "All-ones in base b of length m equals the sum of powers of b." },
+    { name: "Binary search the base", text: "For each length the sum grows with b, so the base is found by halving." },
   ],
 };

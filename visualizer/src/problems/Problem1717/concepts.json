@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove ab and ba pairs for the best score, taking the higher valued pair first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a stack: first remove the higher valued pattern, then remove the other pattern from what remains.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Order matters because removals expose new pairs.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

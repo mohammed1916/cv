@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence whose neighbours differ by a given step.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each value, set the best length to the best length of value minus the step, plus one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A new value with no earlier predecessor starts at length one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr holds 1 to 12 integers from -10 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "difference is an integer from -5 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

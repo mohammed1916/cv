@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn each word into a letter from its weighted sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sum the weights of the letters, take the result modulo 26 and map it in reverse alphabet order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Weights are looked up by letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with words and weights.",
+      "visual": "sequence"
+    },
+    {
+      "text": "words has 1 to 10 words of 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "weights has exactly 26 values from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

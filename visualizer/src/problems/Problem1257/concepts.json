@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest region that contains both named regions.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Mark every region above the first name, then climb from the second name until a marked region appears.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A region contains itself, so one name can be the answer.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "regions lists 1 to 8 rows.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each row is a parent followed by its child regions.",
+      "visual": "tree"
+    }
+  ]
+}

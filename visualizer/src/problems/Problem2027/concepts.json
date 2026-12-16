@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Convert all X characters with the fewest moves.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take a window of three at each X.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No X needs zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has X and O.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find where a shorter text first appears inside a longer one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the start position and compare letters until a full match or a mismatch.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No match gives minus one.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An empty needle is not part of the input.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both values are strings of lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each string has at most 10000 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a three by three board could appear in a real game.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the marks and check any winning line agrees with who played last.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Both players cannot have won, and counts must differ by at most one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is three strings of three characters.",
+      "visual": "grid"
+    }
+  ]
+}

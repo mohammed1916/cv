@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove repeated values from a sorted chain so each appears once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Skip the next node while its value equals the current one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only links change.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An empty chain stays empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list is a JSON array of integers in ascending order.",
+      "visual": "sequence"
+    },
+    {
+      "text": "It fits the node limit with values within the allowed range.",
+      "visual": "sequence"
+    }
+  ]
+}

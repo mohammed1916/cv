@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Minimise the second robot's score on a two-row grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try every column where the first robot turns down.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Two columns give a tiny choice.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has two rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Both rows have equal length.",
+      "visual": "grid"
+    }
+  ]
+}

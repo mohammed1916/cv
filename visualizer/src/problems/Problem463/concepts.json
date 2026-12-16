@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the perimeter of the island.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each land cell add four, then subtract two for each shared edge.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "There is exactly one island.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 100 rows and columns of 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge the values of two search trees into one sorted list.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Read each tree in order, then take the smaller front value from the two lists.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty side simply passes the other list through.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each tree is a level-order list of up to 31 entries.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each tree has at most 10 nodes.",
+      "visual": "tree"
+    }
+  ]
+}

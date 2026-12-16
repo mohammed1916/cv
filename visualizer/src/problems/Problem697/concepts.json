@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest subarray that has the same degree as the whole array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the count, first position and last position of each value, then compare spans.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The degree is the largest count of any value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are integers from 0 to 49999.",
+      "visual": "sequence"
+    }
+  ]
+}

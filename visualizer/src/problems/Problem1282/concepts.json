@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group people so each person lands in a group of their requested size.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put the next person into the open group for their size and close it when it is full.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A size that appears too few times to fill a group is invalid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "sizes has 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each size is between 1 and the number of people.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose heights under per-tower caps, shaped like a mountain, with the largest total.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try each peak and expand left and right while keeping every height under its cap.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The peak may be at either end.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "maxHeights holds a short list of positive integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each cap is a small positive integer.",
+      "visual": "bars"
+    }
+  ]
+}

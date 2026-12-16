@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make a fair 1 to 10 number generator from a fair 1 to 7 generator.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Draw two rand7 values, turn them into one of 49 pair numbers, and keep it only if it is 40 or less.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Pair numbers 41 to 49 are rejected and the draw repeats.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each result from 1 to 10 owns exactly four accepted pairs.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is the number of samples and is a positive integer within the allowed size.",
+      "visual": "bars"
+    }
+  ]
+}

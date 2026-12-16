@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a binary tree from a string of numbers and parentheses.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Read a number, then recursively read up to two bracketed subtrees.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node with only one child always puts it in the first bracket as the left child.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use only digits, minus signs and parentheses.",
+      "visual": "tree"
+    },
+    {
+      "text": "The brackets must be balanced.",
+      "visual": "tree"
+    }
+  ]
+}

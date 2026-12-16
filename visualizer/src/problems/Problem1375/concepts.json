@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the moments when every bit from the left up to the current step is on and nothing after it is.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the largest flipped position, and count a step when that largest equals the step number.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every step with a gap before the maximum is not counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "flips is a non-empty list of at most 50 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "It is a permutation of 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

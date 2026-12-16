@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest price to buy the needed items using offers and list prices.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each offer that does not overbuy and remember the cost of every leftover need.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An offer that buys more than needed is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "price, needs and special follow the stated sizes.",
+      "visual": "sequence"
+    }
+  ]
+}

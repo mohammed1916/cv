@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report how much new length each day's painting adds, ignoring parts that are already painted.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the painted segments and subtract the overlap for each new interval.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A day that is entirely painted adds zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Painted segments merge when they touch.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 15 days.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each day is start and end with 0 <= start < end <= 60.",
+      "visual": "sequence"
+    }
+  ]
+}

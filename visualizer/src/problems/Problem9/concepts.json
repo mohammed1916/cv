@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a number reads the same forwards and backwards.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move the last digit onto a reversed half until the halves meet, then compare.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Negative numbers are never palindromes.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A number ending in zero only qualifies if it is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The input fits in a 32-bit signed integer.",
+      "visual": "sequence"
+    }
+  ]
+}

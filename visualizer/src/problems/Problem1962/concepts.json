@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove stones from the largest pile k times to leave the smallest total.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Take the largest pile, halve it rounded up, and put it back.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If k is large, every pile shrinks toward one.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Piles are positive integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is a positive count.",
+      "visual": "bars"
+    }
+  ]
+}

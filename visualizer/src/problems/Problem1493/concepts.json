@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of ones after deleting exactly one element.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window that holds at most one zero, and subtract one from its length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the array is all ones, one element still must be deleted.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The window shrinks when it has a second zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"nums\": [1, 1, 0, 1]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums is a list of 1 to 20 values, each 0 or 1.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

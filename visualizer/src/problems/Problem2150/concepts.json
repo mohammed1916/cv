@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the values that appear exactly once and have no neighbouring integer in the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each value and check that value minus one and plus one are absent.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears twice is never lonely.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A neighbour is a value one less or one more.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 40 integers from 0 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

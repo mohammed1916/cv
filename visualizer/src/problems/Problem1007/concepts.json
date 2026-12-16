@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest domino rotations that make one whole row show a single value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test the two values on the first domino as candidates and count the rotations each needs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If neither candidate works everywhere the answer is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give tops and bottoms of equal length, 1 to 12 values from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

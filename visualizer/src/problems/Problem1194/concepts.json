@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the top scorer in each group by adding each player's points from both sides of every match.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "next": {
+    "text": "Add points from both sides, then rank within each group and keep the first, ties going to the lowest id.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "boundaries": [
+    {
+      "text": "Players with no matches count as zero points.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "players and matches arrays are required.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    },
+    {
+      "text": "player_id is unique and matches name known players.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ]
+}

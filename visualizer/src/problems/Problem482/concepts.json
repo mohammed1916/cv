@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reformat a license key into groups of k, with the first group possibly shorter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Strip dashes, uppercase the letters, and regroup from the right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Dashes are removed and never counted in a group.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give the key on line 1 and k on line 2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The key has only letters, digits and dashes.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number of at least 1.",
+      "visual": "sequence"
+    }
+  ]
+}

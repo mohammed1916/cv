@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run where each value is larger than the one before.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the window when the next value is larger, and restart it otherwise.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run restarts at the current index when order breaks.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list has integers within the stated range.",
+      "visual": "sequence"
+    }
+  ]
+}

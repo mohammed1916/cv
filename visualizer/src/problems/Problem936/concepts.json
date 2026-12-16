@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a target string can be made by stamping a pattern over a string of wildcards, and give the stamp positions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Work backwards from the target, un-stamping windows that match while treating wildcards as free.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no window can be removed before the target is cleared, the answer is empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The stamp and target are lowercase, with the stamp no longer than the target and the target at most 30 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

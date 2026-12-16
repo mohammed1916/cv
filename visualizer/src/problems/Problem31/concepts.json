@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange numbers into the next larger ordering, or the smallest if none.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the last rise, swap with the next larger tail value, then reverse the tail.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A fully descending array wraps to ascending.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The change is made in place.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of 1 to 100 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

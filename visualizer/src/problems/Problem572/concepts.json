@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one tree appears as a subtree of another.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "At each node of the big tree, test whether the subtree matches exactly.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A match must include every descendant, not only the top.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with root and subRoot level-order arrays.",
+      "visual": "tree"
+    },
+    {
+      "text": "Both trees have at least one node.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the time needed to tell every employee the news, starting at the head.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Follow the manager links and add each manager's inform time down every chain, taking the longest chain.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An employee with no reports adds no further time.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 employees.",
+      "visual": "tree"
+    },
+    {
+      "text": "headID is a valid employee number.",
+      "visual": "tree"
+    },
+    {
+      "text": "manager has n entries, with -1 for the head.",
+      "visual": "tree"
+    },
+    {
+      "text": "informTime has n integers from 0 to 100.",
+      "visual": "tree"
+    }
+  ]
+}

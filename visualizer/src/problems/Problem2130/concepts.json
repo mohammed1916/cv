@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of nodes that are equally far from the two ends of an even-length list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the middle, reverse the second half, then add matching nodes from both halves.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first node pairs with the last, the second with the second to last, and so on.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list length is always even.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an even number of node values, 2 to 40, each from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways a digit string can be split into valid letter codes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each position adds the count from one digit back and, if valid, from two digits back.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero must pair with the digit before it.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A leading zero gives no decoding.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is one to 100 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only the digits 0 to 9 are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

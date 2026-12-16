@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support adding numbers and removing the oldest while reporting mean, median and mode.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the numbers in order of arrival and recompute the three statistics on each query.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The median takes the larger middle value on an even count.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The mode takes the smallest value on a tie.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with a calls list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 30 calls.",
+      "visual": "sequence"
+    },
+    {
+      "text": "addNumber takes one integer from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Other calls take no argument and need a non-empty tracker.",
+      "visual": "sequence"
+    }
+  ]
+}

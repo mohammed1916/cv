@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Paint a row of houses with three colours at minimum cost, never repeating a colour on neighbours.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each house, add its colour cost to the cheaper of the other two colours from the house before.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The first house has no neighbour to its left, so its costs are used directly.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row is exactly three costs: red, blue, green.",
+      "visual": "grid"
+    }
+  ]
+}

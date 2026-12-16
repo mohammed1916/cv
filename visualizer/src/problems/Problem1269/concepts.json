@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the walks that return to position 0 after the given number of steps.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each step, add the ways from staying, from the left neighbour and from the right neighbour.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The pointer can never leave the array.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "steps is an integer from 1 to 12.",
+      "visual": "grid"
+    },
+    {
+      "text": "arr_len is an integer from 1 to 12.",
+      "visual": "grid"
+    }
+  ]
+}

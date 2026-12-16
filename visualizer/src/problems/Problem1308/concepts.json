@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Show each gender running total of scores by day.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "next": {
+    "text": "Sum scores per day for each gender, then accumulate those sums in date order.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "boundaries": [
+    {
+      "text": "Totals restart for each gender.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "scores is an array of rows.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    },
+    {
+      "text": "score_points is a number.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ]
+}

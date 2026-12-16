@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a binary search tree into two trees, one of values up to a target and one of larger values.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Recurse down the tree, cutting links so each node goes to the correct tree.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A target below the smallest value leaves the first tree empty.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a level-order tree and a target value.",
+      "visual": "tree"
+    }
+  ]
+}

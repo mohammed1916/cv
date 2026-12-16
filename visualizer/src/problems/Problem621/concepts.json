@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest time to run all tasks when equal tasks need a cooldown.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each task, find the most frequent, and size the skeleton of cooldown blocks.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Idle time is only added when the other tasks cannot fill the gaps.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tasks are single capital letters and n is the cooldown.",
+      "visual": "bars"
+    }
+  ]
+}

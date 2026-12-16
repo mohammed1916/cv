@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder letters and digits so no two of the same kind are neighbors.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Separate the letters and digits, then alternate starting with the kind that has more.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the counts differ by more than one, there is no answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text has 1 to 500 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only lowercase letters and digits are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

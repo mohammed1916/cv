@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return a uniformly random node value from a linked list of unknown length.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "next": {
+    "text": "At the i-th node, replace the kept value with probability 1 over i.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "boundaries": [
+    {
+      "text": "A single-node list always returns its value.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values must be 1 to 10000 integers.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ]
+}

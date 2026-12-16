@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the first word in order that reads the same forwards and backwards.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each word from the front and stop at the first palindrome.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no word is a palindrome, the answer is the empty string.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A single letter counts as a palindrome.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 lowercase words of 1 to 12 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

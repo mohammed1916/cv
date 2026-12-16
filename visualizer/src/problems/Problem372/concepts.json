@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute a to the power of a huge number modulo 1337.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Process the exponent digit by digit with fast modular exponentiation.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Reducing the base modulo 1337 first keeps numbers small.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a base, a semicolon, then exponent digits.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

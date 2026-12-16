@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a tree from a list where each root is the largest value of its range.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Find the largest value of a range, make it the root, and build the two sides.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The left side holds the values before the largest and the right side the values after.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are distinct integers.",
+      "visual": "tree"
+    }
+  ]
+}

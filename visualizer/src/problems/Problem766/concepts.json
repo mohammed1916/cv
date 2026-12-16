@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that every diagonal in a matrix holds a single repeated value.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare each cell with its upper-left neighbour.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A matrix with one row or one column is trivially valid.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a matrix of integers.",
+      "visual": "grid"
+    }
+  ]
+}

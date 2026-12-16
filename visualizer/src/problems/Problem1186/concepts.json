@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of a non-empty subarray after deleting at most one element.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the best sum with no deletion and the best with one deletion at every index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Deleting an element lets two neighbouring runs join.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 40 integers with absolute value at most 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

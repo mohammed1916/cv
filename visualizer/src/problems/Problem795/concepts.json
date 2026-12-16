@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count contiguous runs whose largest value lies between two bounds.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan once, tracking the last position of a value in range and the last value above the range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values above the upper bound reset the count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the array and the two bounds.",
+      "visual": "sequence"
+    }
+  ]
+}

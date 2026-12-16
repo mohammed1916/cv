@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a height-balanced search tree from a sorted array.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Use the middle element as root and build each side from the half it splits off.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty half has no node, so the recursion stops there.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a sorted array of 1 to 15 integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are strictly increasing, from -10000 to 10000.",
+      "visual": "tree"
+    }
+  ]
+}

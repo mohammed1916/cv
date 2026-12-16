@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many groups of four seated people can fit in the cinema rows, given the reserved seats.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Turn each reserved row into a mask, then see which of three four-seat blocks are free.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A row with no reservations fits two groups.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a row count from 1 to 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "reserved_seats lists up to 60 [row, seat] pairs of integers.",
+      "visual": "grid"
+    },
+    {
+      "text": "Rows run from 1 to n and seats from 1 to 10.",
+      "visual": "grid"
+    }
+  ]
+}

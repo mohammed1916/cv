@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pawns a rook can capture in one move along its row or column.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Look from the rook in each of the four directions until something blocks the line.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A bishop or the board edge stops the look in that direction.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give eight strings of eight characters from dot, R, B and p, with exactly one rook.",
+      "visual": "grid"
+    }
+  ]
+}

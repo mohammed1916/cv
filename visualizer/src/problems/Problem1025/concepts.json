@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the player who moves first wins a game of repeatedly subtracting a divisor.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a win table from small to large, marking a number winning if some move leaves a losing number.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The number 1 is a loss for the player to move.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give n from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

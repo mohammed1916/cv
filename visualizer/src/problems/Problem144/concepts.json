@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the node values in node, left, right order.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit the node, then walk its left side, then its right side.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty child is skipped and the walk backs up.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "The first entry is the root and cannot be null.",
+      "visual": "tree"
+    }
+  ]
+}

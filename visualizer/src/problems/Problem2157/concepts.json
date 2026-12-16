@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group strings whose letter sets differ by adding, deleting or replacing one letter, and count the groups.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Union each letter set with its one-edit neighbours and count the components.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Connections are on letter sets, so order does not matter.",
+      "visual": "graph"
+    },
+    {
+      "text": "The answer also reports the size of the largest group.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 words.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each word has 1 to 8 lowercase letters with no repeats.",
+      "visual": "graph"
+    }
+  ]
+}

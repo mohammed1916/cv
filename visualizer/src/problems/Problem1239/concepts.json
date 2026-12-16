@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick words whose joined letters are all different and make the result as long as possible.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "For each word in turn, either skip it or add it when it shares no letter with what was chosen.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A word that repeats a letter inside itself can never be used.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list holds 1 to 10 words.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each word is 1 to 26 lowercase letters.",
+      "visual": "tree"
+    }
+  ]
+}

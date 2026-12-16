@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise the matrix sum when two neighbouring entries may flip sign together.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count negatives; an odd count leaves the smallest absolute value negative.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A matrix with no negatives is already best.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is square.",
+      "visual": "grid"
+    },
+    {
+      "text": "Entries are integers in a small range.",
+      "visual": "grid"
+    }
+  ]
+}

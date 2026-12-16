@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the alphabetically smallest string of length n whose letter values add to k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill from the right with the largest letter that still leaves room of at least one per earlier position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each remaining position needs at least value 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

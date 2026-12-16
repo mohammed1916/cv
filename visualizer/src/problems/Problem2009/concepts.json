@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make the array consecutive with the fewest changes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort and deduplicate, then slide a window.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Already consecutive needs zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are whole numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

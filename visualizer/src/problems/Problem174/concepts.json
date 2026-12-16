@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest starting health that gets from the top left to the bottom right alive.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill the table from the bottom right, using the smaller needed health of the two next cells.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Health needed is never less than one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a rectangular JSON array of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each room value is from -1000 to 1000.",
+      "visual": "grid"
+    }
+  ]
+}

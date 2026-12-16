@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Connect every computer by moving as few cables as possible, or report that it is impossible.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Join computers that already share a cable, count the groups, and count the spare cables.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "With fewer than n - 1 cables, the answer is -1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 computers and distinct cables between two different computers.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join all sticks into one with the smallest total cost, where each join costs the sum of the two lengths.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Repeatedly join the two shortest sticks and push the result back.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "One stick needs no joins and costs zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "sticks is an array of positive integers up to the visualization limit.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each length is a whole number from 1 up to the limit.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest contiguous block that appears in both arrays.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table where each cell extends the block ending at the previous pair of positions.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A table cell is zero whenever the two current values differ.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds two integer arrays.",
+      "visual": "grid"
+    }
+  ]
+}

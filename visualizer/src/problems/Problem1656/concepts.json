@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Insert values with ids out of order and release consecutive runs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a pointer to the next expected id and release while the slot is filled.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The pointer only moves forward.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

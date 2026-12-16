@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the widths of all subsequences, where width is largest minus smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort, then credit each value with plus 2^i as a maximum and minus 2^(n-1-i) as a minimum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The total is reduced modulo 10^9 + 7.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 200 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

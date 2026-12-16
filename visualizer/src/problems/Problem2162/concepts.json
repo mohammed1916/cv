@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to type a cooking time using the keypad, counting finger moves and pushes.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "next": {
+    "text": "Try the two ways of splitting the target into minutes and seconds and price each digit sequence.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "boundaries": [
+    {
+      "text": "The target may be typed with leading zeros dropped.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    },
+    {
+      "text": "Seconds can go above 59 when minutes is lower.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "startAt is a digit from 0 to 9.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    },
+    {
+      "text": "moveCost and pushCost are integers from 1 to 100.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    },
+    {
+      "text": "targetSeconds is an integer from 1 to 6039.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ]
+}

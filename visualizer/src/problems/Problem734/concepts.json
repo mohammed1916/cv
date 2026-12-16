@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two sentences match word by word using a list of similar pairs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each word pair and accept it if the words are equal or the pair is listed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Similarity does not chain through other pairs, and sentences of different length never match.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds two sentences and a list of similar pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

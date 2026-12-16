@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the order of words in a character array in place.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Reverse the whole array, then reverse each word back to normal.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word ends at a space or at the end of the array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use text of lowercase letters and spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The text has at most 100000 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

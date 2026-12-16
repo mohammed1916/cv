@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest perfect squares that add up to n.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each value, try subtracting each square and take the best result plus one.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Zero needs no squares, and every number is reachable with ones.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter n from 1 to 100 for the visual.",
+      "visual": "sequence"
+    }
+  ]
+}

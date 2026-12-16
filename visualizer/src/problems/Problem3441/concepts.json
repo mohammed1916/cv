@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reshape a caption by letter shifts so every run is at least three long, at the least cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build a table over positions, the letter used and the run length, then pick the cheapest result.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no arrangement is possible the answer is empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with a caption string.",
+      "visual": "sequence"
+    },
+    {
+      "text": "caption has 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

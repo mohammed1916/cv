@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the stack pushes and pops that build the target sequence from the numbers one through n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push every number from the stream, and pop it again when it is not in the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Stop once the last target value is pushed.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A target that skips a number needs a push and a pop for it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object like {\"target\": [1,3], \"n\": 3}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "n must be between 1 and 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "target needs between 1 and n values.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

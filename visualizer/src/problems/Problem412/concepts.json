@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List 1 to n, replacing multiples of 3 and 5 by words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each number, test 15, then 3, then 5.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Multiples of both come first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

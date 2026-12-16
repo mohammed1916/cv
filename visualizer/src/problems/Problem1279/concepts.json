@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide, for each arriving car, whether the light must switch before it crosses.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "next": {
+    "text": "Process the next arrival and switch the green road only if the car is on the red one.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "boundaries": [
+    {
+      "text": "A car on the green road crosses without a switch.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arrivals lists 1 to 20 triples.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    },
+    {
+      "text": "roadId 1 uses directions 1 or 2 and roadId 2 uses 3 or 4.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ]
+}

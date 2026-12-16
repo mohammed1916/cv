@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest chain of consecutive values in a tree, going up or down.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "At each node combine the increasing and decreasing chains from both children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A chain can bend through a node, so combine the two sides.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order array.",
+      "visual": "tree"
+    },
+    {
+      "text": "There must be a root value.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are whole numbers.",
+      "visual": "tree"
+    }
+  ]
+}

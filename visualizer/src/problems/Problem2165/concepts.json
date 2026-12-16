@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange the digits of a number into the smallest value without a leading zero, keeping the sign.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "next": {
+    "text": "Sort the digits; for a positive number swap the first non-zero digit to the front, for a negative one sort descending.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "boundaries": [
+    {
+      "text": "Zero cannot lead a positive result.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    },
+    {
+      "text": "A negative number is smallest with the digits in descending order.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an integer with at most 12 digits, optionally negative.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ]
+}

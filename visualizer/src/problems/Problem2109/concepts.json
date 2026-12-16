@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Insert a space before each listed index of the original string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the characters and add a space whenever the next listed index is reached.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An index of zero puts the space at the very front.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The indices are in increasing order, so one pointer walks the list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 English letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "spaces lists increasing indices inside s.",
+      "visual": "sequence"
+    }
+  ]
+}

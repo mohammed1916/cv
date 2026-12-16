@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the smallest string reachable using the allowed swaps.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Group indices that can swap into components, sort the letters in each component and put them back in order.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Indices that appear in no pair stay as they are.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters.",
+      "visual": "graph"
+    },
+    {
+      "text": "pairs has at most 40 entries of valid index pairs.",
+      "visual": "graph"
+    }
+  ]
+}

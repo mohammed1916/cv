@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the regions into which slash characters divide a square grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Split each cell into four triangles and union the pieces that touch.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A blank cell joins all four of its pieces into one region.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a grid of 1 to 5 strings of slashes and spaces.",
+      "visual": "grid"
+    }
+  ]
+}

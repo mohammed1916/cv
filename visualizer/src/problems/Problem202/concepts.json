@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether repeatedly summing squared digits reaches one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Replace n with the sum of its squared digits and watch for a repeat.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Seeing a value twice means a loop that never reaches one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a whole number from 1 to 2147483647.",
+      "visual": "sequence"
+    }
+  ]
+}

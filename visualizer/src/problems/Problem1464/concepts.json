@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise the product of two different elements after each is reduced by one.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find the two largest values and multiply their reduced versions.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The two values must come from different positions.",
+      "visual": "bars"
+    },
+    {
+      "text": "Equal values are allowed when they appear twice.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 2 to 500 integers from 1 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

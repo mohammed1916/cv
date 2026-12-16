@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the shortest all-ones number divisible by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the remainder of 1, 11, 111 and so on, stopping at remainder zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If a remainder repeats, no answer exists.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 2 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

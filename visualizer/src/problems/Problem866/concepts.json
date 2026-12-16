@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest palindrome at least n that is also prime.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build odd-length palindromes from left halves in increasing order and test each for primality.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Even-length palindromes above 11 are divisible by 11, so they are skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 100,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

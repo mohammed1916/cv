@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose single peak sits within k of both ends.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Mark the peaks and count start and end choices around each one.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A subarray must contain exactly one peak.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums and k.",
+      "visual": "bars"
+    },
+    {
+      "text": "nums has 1 to 14 values from 0 to 9.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is from 0 to 4.",
+      "visual": "bars"
+    }
+  ]
+}

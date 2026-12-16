@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List all numbers in the range whose digits rise by one each place.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window over the digits 123456789 for each length and keep values in range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers outside the range are dropped even if their digits fit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "low and high are integers from 1 to 1000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "low is at most high.",
+      "visual": "sequence"
+    }
+  ]
+}

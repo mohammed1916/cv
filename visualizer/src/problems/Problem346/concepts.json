@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the average of the last few numbers as values stream in.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a queue and a running sum, dropping the oldest value when it is full.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Before the window fills, the average uses fewer values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a window size and a list of values to add.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

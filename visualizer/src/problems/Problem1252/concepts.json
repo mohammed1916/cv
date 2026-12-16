@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the cells that end up odd after row and column increments.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Apply the next row-and-column increment to the grid and update each affected cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell hit by both its row and its column goes up twice and stays even.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m and n are integers from 1 to 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each index pair names an existing row and column.",
+      "visual": "grid"
+    }
+  ]
+}

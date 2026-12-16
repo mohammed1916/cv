@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise points by taking a value, which also removes its neighbours by value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Total the points per value, then decide for each value whether to take it or skip it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Taking a value forbids taking the one just below it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of small positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

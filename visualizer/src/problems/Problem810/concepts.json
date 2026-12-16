@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the first player wins the chalkboard erasing game.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the XOR of all numbers; the first player wins if it is 0 or the count is even.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An odd count with non-zero XOR loses for the first player.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 24 integers from 0 to 65535.",
+      "visual": "sequence"
+    }
+  ]
+}

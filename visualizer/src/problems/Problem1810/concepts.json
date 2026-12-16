@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest cost route in a hidden grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Explore with DFS to rebuild the grid then run Dijkstra.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The robot starts on an open cell.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 8 rows of equal length with digits 0 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

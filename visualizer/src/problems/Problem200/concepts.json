@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the separate groups of connected land cells in a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Scan the grid and flood-fill each unvisited land cell, counting once per fill.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Water cells and cells already visited are skipped.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter one row per line using 0 for water and 1 for land.",
+      "visual": "grid"
+    },
+    {
+      "text": "All rows must have the same length, up to 300 by 300.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that every path from the source ends at the destination and none loops forever.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run a depth-first search that marks nodes in progress, finished, or unvisited.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A cycle or a dead end other than the destination makes the answer false.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is the number of nodes, numbered from 0.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges is a list of directed pairs of limited length.",
+      "visual": "graph"
+    }
+  ]
+}

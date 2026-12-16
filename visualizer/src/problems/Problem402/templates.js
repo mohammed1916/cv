@@ -1,18 +1,51 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
+// The template is this problem's own solution; similar problems share its core pattern.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Greedy',
-  pattern: 'Monotonic stack with greedy pops',
-  templateName: 'problem402-main',
-  title: 'Remove K Digits',
-  similarProblems: [],
-  code: python,
-  commonChanges: [
-    { name: 'Main approach', text: 'While a removal remains and the top digit is larger than the current digit, pop it. Digits left on the stack are non-decreasing, so any leftover removals come off the end.' },
+  "category": "Stack",
+  "pattern": "Monotonic stack",
+  "templateName": "problem402-remove-k-digits",
+  "title": "Remove K Digits",
+  "similarProblems": [
+    {
+      "number": 316,
+      "title": "Remove Duplicate Letters",
+      "relation": "similar_to",
+      "pattern": "monotonic stack for the smallest ordering"
+    },
+    {
+      "number": 321,
+      "title": "Create Maximum Number",
+      "relation": "similar_to",
+      "pattern": "monotonic stack selecting digits"
+    },
+    {
+      "number": 739,
+      "title": "Daily Temperatures",
+      "relation": "similar_to",
+      "pattern": "monotonic stack"
+    }
   ],
-  patterns: [
-    { name: 'Monotonic stack with greedy pops', text: 'While a removal remains and the top digit is larger than the current digit, pop it. Digits left on the stack are non-decreasing, so any leftover removals come off the end.' },
+  "code": python,
+  "commonChanges": [
+    {
+      "name": "Largest result",
+      "text": "Flip the comparison to build the largest number."
+    },
+    {
+      "name": "Leftover removals",
+      "text": "Remove from the end if removals remain after the scan."
+    }
   ],
+  "patterns": [
+    {
+      "name": "Pop while worse",
+      "text": "Pop earlier digits that are larger than the next one."
+    },
+    {
+      "name": "Budget",
+      "text": "A counter limits how many digits may be removed."
+    }
+  ]
 };

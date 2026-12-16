@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Paint a row of houses with k colours at minimum cost with no matching neighbours.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the cheapest and second cheapest totals from the previous house.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the best colour of the previous house matches, use the second best.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each house is an array of integer costs, all rows the same length.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a start cell can reach a target on a huge grid with few blocked cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Breadth-first search from each end and stop once enough cells prove it is not enclosed.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A small group of blocks can only wall off a limited area.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give blocked cells, a source and a target, all inside the grid.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the third string can be woven from the first two while keeping each string in order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark which prefix pairs can reach the current third-string prefix.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell is reachable only through the cell above or the cell to its left with a matching letter.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with s1, s2 and s3.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use lowercase letters only.",
+      "visual": "grid"
+    },
+    {
+      "text": "s1 and s2 have at most 20 letters each.",
+      "visual": "grid"
+    }
+  ]
+}

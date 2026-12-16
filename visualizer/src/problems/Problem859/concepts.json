@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether swapping exactly two letters in one string gives the other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect the mismatch positions; two mismatches that cross-match work, or equal strings with a repeated letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal strings need a repeated letter, since the swap is mandatory.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both strings have 1 to 200 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

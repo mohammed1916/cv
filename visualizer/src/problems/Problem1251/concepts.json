@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the average selling price of each product from sales and date-ranged prices.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "next": {
+    "text": "Match each sale to the price row whose date range contains it, then divide total revenue by total units.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "boundaries": [
+    {
+      "text": "A product with no sales gets an average of zero.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "prices has 1 to 12 rows.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    },
+    {
+      "text": "units_sold has at most 12 rows.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ]
+}

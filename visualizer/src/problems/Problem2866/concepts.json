@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best capped mountain total for a long list without redoing every peak.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use monotonic stacks to keep running left and right sums for each peak.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The peak may be at either end.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "maxHeights holds a short list of positive integers here.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each cap is a small positive integer here.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays with more ones than zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the running balance and count earlier smaller values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "All zeros give none.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 0 and 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

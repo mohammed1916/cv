@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th number missing from a sorted array, counting from its first value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count missing numbers before each index and binary search for where the k-th falls.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer may lie beyond the last element when k is large.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a sorted list of non-negative integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

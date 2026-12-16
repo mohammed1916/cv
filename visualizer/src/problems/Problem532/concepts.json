@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count distinct pairs of values that differ by exactly k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the values, then for each distinct value look for value plus k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When k is zero, only values that occur twice or more count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 10000 values.",
+      "visual": "sequence"
+    }
+  ]
+}

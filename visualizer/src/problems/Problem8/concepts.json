@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Read a leading integer from text, ignoring junk after the number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Skip spaces, read an optional sign, then take digits until something else appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Text with no digits gives zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Results are clamped to the 32-bit range.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a string of at most 200 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only letters, digits, spaces, dots, plus and minus are used.",
+      "visual": "sequence"
+    }
+  ]
+}

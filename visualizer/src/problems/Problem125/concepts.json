@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that the text reads the same both ways after keeping only letters and digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move two pointers inward, skipping other characters, and compare letters ignoring case.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The scan ends when the pointers cross.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a string field s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The text has at most 200 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

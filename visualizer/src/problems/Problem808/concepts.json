@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the chance that soup A runs out first, counting a tie as half.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Split the amount into units of 25, then average the four serving outcomes with memoisation.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "For large amounts the answer is within tolerance of 1, so a cutoff applies.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 0 to 10,000.",
+      "visual": "bars"
+    }
+  ]
+}

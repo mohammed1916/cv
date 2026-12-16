@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge consecutive days with the same outcome into periods for 2019.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "next": {
+    "text": "Combine failed and succeeded days, then group consecutive days with a row-number trick.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "boundaries": [
+    {
+      "text": "A missing day or a changed outcome closes the period.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "failed and succeeded each hold at most 12 rows.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    },
+    {
+      "text": "Dates use YYYY-MM-DD and each date has one outcome.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ]
+}

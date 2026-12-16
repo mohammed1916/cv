@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each value in the first list, find the next larger value to its right in the second.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the second list with a stack and record each popped value's greater neighbor.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values with no larger value to the right get minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums1 and nums2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both are integer arrays and nums1 is no longer than nums2.",
+      "visual": "sequence"
+    }
+  ]
+}

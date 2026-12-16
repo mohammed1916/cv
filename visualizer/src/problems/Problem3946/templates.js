@@ -1,4 +1,4 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
+// Template for the guided pipeline’s Similar, Template, Changes and Patterns stages.
 // The template is a budget table: each item type has a fixed payoff per copy, and a table over the budget chooses the best mix.
 import { python } from './algorithm';
 
@@ -17,7 +17,7 @@ export const template = {
   code: python,
   commonChanges: [
     { name: 'Unbounded copies', text: 'Allow any number of copies of each type and let the table repeat the same item.' },
-    { name: 'Limited copies', text: 'Process each type's copies in a separate inner loop, one copy at a time.' },
+    { name: 'Limited copies', text: 'Process each type’s copies in a separate inner loop, one copy at a time.' },
     { name: 'Recover the choice', text: 'Store the choice that gave each table entry and walk back to list the mix.' },
   ],
   patterns: [

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of positions whose values multiply to something divisible by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group values by gcd with k and match groups whose gcds multiply to a multiple of k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the gcd with k matters for each value.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The pair must be in different positions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 values from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many different nonempty substrings a string has.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect all substrings in a set, or use a suffix structure to count them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Repeats are counted once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

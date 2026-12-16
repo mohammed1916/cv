@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether you can reach the target before any ghost can.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare your distance to the target with every ghost's distance.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If any ghost is as close as you or closer you cannot escape.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the ghost positions and the target.",
+      "visual": "sequence"
+    }
+  ]
+}

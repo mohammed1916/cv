@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest cost to move all chips to one position when a two-step move is free and a one-step move costs one.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count chips on even and odd positions and return the smaller count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "All chips of the same parity can gather free of charge.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 20 chip positions.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each position is an integer from 0 to 30.",
+      "visual": "bars"
+    }
+  ]
+}

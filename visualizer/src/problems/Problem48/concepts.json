@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rotate a square grid a quarter turn clockwise in place.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Transpose the grid, then reverse every row.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The grid is square.",
+      "visual": "grid"
+    },
+    {
+      "text": "No extra grid is used.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is square with 1 to 20 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from -1000 to 1000.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group the numbers from 1 to n by digit sum, and count the groups that tie for the largest size.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compute each number's digit sum and count how many numbers share it.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers with the same digit sum fall in one group.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 10000.",
+      "visual": "bars"
+    }
+  ]
+}

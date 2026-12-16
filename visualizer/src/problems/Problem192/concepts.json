@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how often each word appears and list them from most frequent to least.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Split the text into words, tally each one, then sort by count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Empty input gives an empty result.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Words must be printable ASCII without spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual shows only a limited number of words.",
+      "visual": "sequence"
+    }
+  ]
+}

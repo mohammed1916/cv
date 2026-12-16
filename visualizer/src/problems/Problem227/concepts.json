@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evaluate an arithmetic expression with plus, minus, multiply and divide.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a stack of terms and apply multiply or divide to the top at once.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Division truncates toward zero, and the final answer is the sum of the stack.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use only digits, spaces and the four operators, starting and ending with a number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Two operators in a row are not allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

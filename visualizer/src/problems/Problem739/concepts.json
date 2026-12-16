@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each day find how many days until a warmer one.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Keep a decreasing stack of day indices and resolve waiting days when a warmer day arrives.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A day with no warmer day later gets zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of temperatures.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply a quadratic to a sorted array and return the result sorted.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use two pointers from the ends, since the largest values lie at the extremes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the leading coefficient is negative the result fills from the front.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a sorted array and three integer coefficients.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

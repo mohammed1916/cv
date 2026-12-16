@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a number has only 2, 3 and 5 as prime factors.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Divide out 2, then 3, then 5, and check whether one is left.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero and negative numbers are never ugly.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an integer, or a one-item array containing it.",
+      "visual": "sequence"
+    }
+  ]
+}

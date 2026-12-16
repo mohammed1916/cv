@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer many shortest-distance queries between two words in a word list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store the positions of each word and merge two position lists with two pointers.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both words must appear in the list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [words, word1, word2] as JSON.",
+      "visual": "sequence"
+    }
+  ]
+}

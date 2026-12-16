@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximize the score of reaching the last index with jumps up to k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a monotonic deque of the best recent scores.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Index zero is always included.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 16 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

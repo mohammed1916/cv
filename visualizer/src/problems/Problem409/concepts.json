@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest palindrome that can be built from the letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use every pair of letters, and add one centre letter if any odd count exists.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Case matters, so a and A are different letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use English letters only, up to 2000 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

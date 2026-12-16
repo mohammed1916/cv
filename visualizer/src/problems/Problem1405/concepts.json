@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the longest string using at most a, b and c copies of the letters with no three equal letters in a row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Always add the letter with the most copies left, unless that would make a triple.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When the most plentiful letter is blocked, use the next one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "a, b and c are integers from 0 to 20, not all zero.",
+      "visual": "sequence"
+    }
+  ]
+}

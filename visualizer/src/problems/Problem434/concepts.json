@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the segments of non-space characters in a string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count a segment each time a non-space follows a space or the start.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty or all-space string has no segments.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use allowed printable characters and plain spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

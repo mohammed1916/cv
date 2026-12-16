@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the best affordable pair of machines by capacity.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by cost and pair each machine with the best earlier one in budget.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both machines must fit in the budget together.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with costs, capacity and budget.",
+      "visual": "sequence"
+    },
+    {
+      "text": "costs and capacity have equal length from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are from 1 to 30 and budget from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

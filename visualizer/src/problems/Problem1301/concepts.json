@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best score and the number of paths that reach it across the board.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each cell take the best score among its three next cells and add up the path counts that tie.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Obstacle cells carry no paths.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "board has 2 to a limited number of rows and is square.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are digits, X, E or S.",
+      "visual": "grid"
+    }
+  ]
+}

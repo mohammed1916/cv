@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a move makes a legal line in some direction.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each of the eight directions from the move cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A line must end at the mover's own colour after opposing pieces.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The board is eight rows of eight characters.",
+      "visual": "grid"
+    },
+    {
+      "text": "The move is a cell inside the board.",
+      "visual": "grid"
+    }
+  ]
+}

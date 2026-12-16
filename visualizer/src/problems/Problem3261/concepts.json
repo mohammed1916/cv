@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query range, count the substrings that have at most k zeros or at most k ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window over the string and use the farthest valid start to count substrings for each end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A query range is inclusive at both ends.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a binary string of 1 to 12 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 0 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 5 queries, each a pair l <= r inside s.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return one row of the triangle by its index.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Update a single row from right to left so each cell adds its left neighbour.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Going right to left keeps the old values needed for the sums.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an integer row index.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The index is from 0 to 33.",
+      "visual": "sequence"
+    }
+  ]
+}

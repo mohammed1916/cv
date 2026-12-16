@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder values into those below a pivot, those equal to it and those above it, keeping each group in original order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill three lists in one pass and join them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values sit in the middle.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The order inside each group is stable.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 30 integers with absolute value up to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "pivot is an integer from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

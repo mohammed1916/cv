@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a window of length k whose every value is greater than threshold divided by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a monotonic stack to find how far each value is the smallest, then test its window.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any one qualifying window is enough.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and threshold.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums holds small positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "threshold is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

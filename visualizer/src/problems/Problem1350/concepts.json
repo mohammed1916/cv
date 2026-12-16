@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the students whose department id matches no department.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "next": {
+    "text": "Look up each student's department id in the department table and keep those with no match.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "boundaries": [
+    {
+      "text": "A student with a missing department id is skipped here.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "departments and students are lists, at most 10 and 12 rows.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    },
+    {
+      "text": "Each department has an integer id and a name.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    },
+    {
+      "text": "Each student has an integer id and a name.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ]
+}

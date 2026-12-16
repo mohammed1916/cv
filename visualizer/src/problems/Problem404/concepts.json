@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the values of leaves that are left children.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the tree and add a node when it is a left child with no children.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A root alone is not a left leaf.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is a JSON object with val, left and right, at most 1000 nodes.",
+      "visual": "sequence"
+    }
+  ]
+}

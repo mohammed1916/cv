@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect every page on the start host that the concurrent crawler must eventually visit.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Replay the single-threaded visit order, adding each unseen same-host link as it is found.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Pages on a different host are skipped.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "start is a lowercase-host http or https address.",
+      "visual": "graph"
+    },
+    {
+      "text": "links maps each page to a list of addresses.",
+      "visual": "graph"
+    }
+  ]
+}

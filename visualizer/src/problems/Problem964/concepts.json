@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Express a target using only one number x and the four arithmetic operators, with the fewest operators.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the target in base x and, for each digit, choose between adding it or borrowing from the next place.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The units place costs more per term than higher places because it needs x divided by x.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give x from 2 to 100 and a target from 1 to 1,000,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

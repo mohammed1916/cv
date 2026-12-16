@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort a permutation using only reversals of a prefix, and report the reversal lengths.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Flip the largest unsorted value to the front, then flip it into its final place.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value already in place needs no flips.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 values forming a permutation of 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

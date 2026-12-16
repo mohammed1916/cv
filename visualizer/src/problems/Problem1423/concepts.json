@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Take exactly k cards from either end of the row to maximize the total.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start with k from the front, then swap one front card for one back card at a time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Taking all cards gives their full sum.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "cards has 1 to 1000 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to the number of cards.",
+      "visual": "sequence"
+    }
+  ]
+}

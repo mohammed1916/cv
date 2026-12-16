@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 178, title: "Rank Scores", relation: "similar_to", pattern: "window ordering" },
+  { number: 182, title: "Duplicate Emails", relation: "similar_to", pattern: "group rows by a key" },
+  { number: 128, title: "Longest Consecutive Sequence", relation: "similar_to", pattern: "runs of consecutive values" },
+];
+
 export const template = {
-  category: 'Database',
-  pattern: 'Sort by id and track the run',
-  templateName: 'problem180-main',
-  title: 'Consecutive Numbers',
-  similarProblems: [],
+  category: "SQL windows",
+  pattern: "Lead or self join",
+  templateName: "consecutive-rows",
+  title: "Consecutive Numbers",
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Walk the rows in id order and extend a run while the next id matches the same num. Record the num when a run reaches three.' },
+    { name: "Run length", text: "Change the number of joined rows to find longer runs." },
+    { name: "Gaps in ids", text: "Use a row number instead of id if ids may skip." },
   ],
   patterns: [
-    { name: 'Sort by id and track the run', text: 'Walk the rows in id order and extend a run while the next id matches the same num. Record the num when a run reaches three.' },
+    { name: "Three-way self join", text: "Join the table to itself on id plus one and id plus two." },
+    { name: "Distinct result", text: "Return each repeated value once." },
   ],
 };

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of dominoes that are equal after possibly turning one around.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Normalize each domino so the smaller number is first, and count equal keys.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The count of pairs for a key of size m is m times m minus one, halved.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "dominoes has 1 to 40 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each domino is a pair of integers from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

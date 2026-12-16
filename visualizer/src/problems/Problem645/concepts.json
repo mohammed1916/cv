@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value that appears twice and the value that is missing.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how many times each value from 1 to n appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Exactly one value is duplicated and one is missing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are integers from 1 to the array length.",
+      "visual": "sequence"
+    }
+  ]
+}

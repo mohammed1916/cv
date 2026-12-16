@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the kth number in dictionary order from 1 to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the numbers under the current prefix, then skip it or go deeper.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If k is within the prefix subtree, go deeper; else move to the next prefix.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is JSON with integer fields n and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is between 1 and 10^9.",
+      "visual": "sequence"
+    }
+  ]
+}

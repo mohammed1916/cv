@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder a string so its letters follow a custom order given by another string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the letters, output them in the custom order and append the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Letters missing from the order go at the end in any order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds an order string and the text.",
+      "visual": "sequence"
+    }
+  ]
+}

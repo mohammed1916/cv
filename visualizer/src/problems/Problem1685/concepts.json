@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each index of a sorted array give the sum of absolute differences to every other value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split into left and right parts and use prefix sums to compute both contributions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Sorting guarantees which side is larger.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Array has 2 to 12 integers from -100 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Array is non decreasing.",
+      "visual": "sequence"
+    }
+  ]
+}

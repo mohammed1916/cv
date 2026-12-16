@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Attend as many events as possible, one per day, where each event can be attended on any day in its range.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk the days in order, adding events that start today to a heap by end day, then attend the one that ends soonest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Events whose last day has already passed are dropped.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "events has 1 to 8 entries.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each event is a [start, end] pair of integers from 1 to 30 with start at most end.",
+      "visual": "bars"
+    }
+  ]
+}

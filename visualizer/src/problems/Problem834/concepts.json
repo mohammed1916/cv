@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For every node, find the sum of distances to all other nodes in a tree.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Compute subtree sizes and distance sums upward, then re-root the answer downward to each child.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A single node has distance sum 0.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 12.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges form a tree on nodes 0 to n-1.",
+      "visual": "graph"
+    }
+  ]
+}

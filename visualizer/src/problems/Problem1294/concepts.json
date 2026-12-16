@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Label each country as Cold, Warm or Hot from its average November temperature.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "next": {
+    "text": "Filter to November readings, average per country, and map the average to a label.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "boundaries": [
+    {
+      "text": "Countries without November readings do not appear.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "countries and weather are arrays.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    },
+    {
+      "text": "Each reading names a known country.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ]
+}

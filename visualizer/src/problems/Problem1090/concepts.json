@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick at most a number of items with the largest values, respecting a per-label usage limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort items by value descending and take each if its label has not hit the limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Taking fewer items than wanted is fine if no more items fit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values has 1 to 12 entries and labels has the same length.",
+      "visual": "sequence"
+    }
+  ]
+}

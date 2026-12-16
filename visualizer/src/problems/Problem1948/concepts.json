@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete every folder whose subtree matches another folder's subtree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Serialize each subtree, count repeats, then keep the unique ones.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A single folder with no match stays.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each path is a list of lowercase folder names.",
+      "visual": "tree"
+    },
+    {
+      "text": "The visual limits the number of paths.",
+      "visual": "tree"
+    }
+  ]
+}

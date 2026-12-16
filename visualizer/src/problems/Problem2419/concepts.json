@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray whose bitwise AND is as large as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "The best AND equals the maximum value, so find the longest run of that value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Single values count as subarrays.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a small positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

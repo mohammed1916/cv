@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find each cell's distance to the nearest zero.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Start a multi-source BFS from every zero at once and spread outward.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A zero has distance zero, and unreachable cells do not occur here.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a matrix of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same length and cells are 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

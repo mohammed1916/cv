@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find users who made two requests at most a day apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort each user's request times and compare neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Exactly twenty-four hours apart still counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row has a user id, a timestamp and a status.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual accepts a small number of rows.",
+      "visual": "sequence"
+    }
+  ]
+}

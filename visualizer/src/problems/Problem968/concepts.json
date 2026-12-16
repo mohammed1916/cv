@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place the fewest cameras so that every node is watched by itself, its parent or a child.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Process children before parents and label each node as covered, holding a camera, or needing cover.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A root still needing cover gets a camera of its own.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 1 to 15 entries with a non-null root and integer values.",
+      "visual": "tree"
+    }
+  ]
+}

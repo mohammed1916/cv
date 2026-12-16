@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the fewest letters so no three in a row are equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a letter unless the last two kept letters match it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run of two stays unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

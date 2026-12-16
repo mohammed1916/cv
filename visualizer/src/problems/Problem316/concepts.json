@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove duplicate letters to get the smallest possible result in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a stack that pops larger letters when they appear again later.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each letter appears exactly once in the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a lowercase string of 1 to 10000 letters.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

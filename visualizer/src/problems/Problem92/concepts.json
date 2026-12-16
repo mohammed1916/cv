@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse a section of a chain between two positions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk to the node before the section and move each next node to the front of the section.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The section may start at the head.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Left equals right changes nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has a list, left and right.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list has 1 to 500 nodes and the positions are integers.",
+      "visual": "sequence"
+    }
+  ]
+}

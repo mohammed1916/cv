@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest number of one-letter changes from the start word to the end word.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Expand the words in the queue level by level using pattern buckets.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A word seen before is skipped, so each word is visited once.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with beginWord, endWord and wordList.",
+      "visual": "graph"
+    },
+    {
+      "text": "wordList has 1 to 10 distinct short words.",
+      "visual": "graph"
+    }
+  ]
+}

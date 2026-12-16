@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct strings that are some block written twice in a row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each half length, compare the two halves with rolling hashes and collect new blocks.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The same block found twice counts once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

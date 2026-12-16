@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Two players remove stones from either end; find the best score difference.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill an interval table: dp[l][r] is the best difference from the remaining stones.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An interval with one stone gives a score of zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "stones has 1 to 16 integers from 1 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

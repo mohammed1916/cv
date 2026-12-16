@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value that appears once while all others appear three times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each bit position modulo three and keep the bits that remain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A bit set in a triple cancels to zero modulo three.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter integers as a JSON array or a comma list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list may not be empty.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the array splits into four parts with equal sums using three removed cut elements.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix the middle cut, collect equal left sums, and match them against the right side.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The cut elements themselves are excluded from every sum.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the array as JSON.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are whole numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the nth number whose prime factors all come from a given list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep one pointer per prime and take the smallest next product each time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first number is always one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is n and a list of primes, n up to 100000 and up to 100 primes.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest and latest round in which two chosen players meet.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Simulate or search the pairings of each round for the min and max rounds.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Two players meet in the round where they are paired.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 2 to 8.",
+      "visual": "tree"
+    },
+    {
+      "text": "first and second are different players.",
+      "visual": "tree"
+    }
+  ]
+}

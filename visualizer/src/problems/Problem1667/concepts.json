@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Capitalize each name properly and order the rows by user id.",
+    "visual": null,
+    "note": "SQL table problem; no listed visual fits rows and columns."
+  },
+  "next": {
+    "text": "Convert the first letter to upper case and the rest to lower case, then sort by id.",
+    "visual": null,
+    "note": "SQL table problem; no listed visual fits rows and columns."
+  },
+  "boundaries": [
+    {
+      "text": "Names are letters only.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Rows have an integer user_id of at least 1.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    },
+    {
+      "text": "There are 1 to 30 rows.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    }
+  ]
+}

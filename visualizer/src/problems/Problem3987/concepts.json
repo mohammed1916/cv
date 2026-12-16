@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Total the escalating refill prices needed for a series of demands.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Drain the tank for each demand and buy a refill only when it cannot cover it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each refill costs more than the last.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with demands and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "demands has 1 to 10 values from 1 to 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

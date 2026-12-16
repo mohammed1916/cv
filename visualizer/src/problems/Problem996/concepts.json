@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct orderings of the numbers where every neighbouring pair sums to a perfect square.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Backtrack over unused values, keeping only those whose sum with the last value is a square.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values give identical orderings, so each ordering is counted once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 8 integers from 0 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the primes strictly below n.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Mark multiples of each prime as composite, starting from its square.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers below two are never prime.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n must be a whole number; the visual traces only a small n.",
+      "visual": "bars"
+    }
+  ]
+}

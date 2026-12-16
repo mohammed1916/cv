@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair each student with a seat so the total walking distance is smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort seats and students, then pair them in order and add the gaps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal positions cost nothing.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Sorting both lists makes the k-th student take the k-th seat.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "seats and students have the same length, 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every position is a whole number from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

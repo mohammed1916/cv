@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild a two-row binary matrix from the row sums and the column sums.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill columns with sum two in both rows, then give each single column to the row that still needs ones.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the totals do not match, no matrix exists and the answer is empty.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "upper and lower are integers from 0 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "colsum has 1 to 20 entries.",
+      "visual": "grid"
+    }
+  ]
+}

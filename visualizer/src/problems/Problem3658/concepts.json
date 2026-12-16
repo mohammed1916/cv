@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the gcd of the sum of n odd numbers and the sum of n even numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute n squared and n times n+1, then take their gcd, which is n.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The gcd always equals n.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 1 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

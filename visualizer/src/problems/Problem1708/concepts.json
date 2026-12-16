@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest window of length k in lexicographic order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Since the values are distinct, the best window starts at the largest value among the first n - k + 1 positions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Window start must leave room for k values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 16 distinct integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

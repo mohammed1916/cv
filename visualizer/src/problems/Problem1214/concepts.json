@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one value from each of two binary search trees sums to the target.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Read both trees in order, then walk two pointers from opposite ends.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Smaller than the target moves the left pointer; larger moves the right.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each tree is a level-order array of 1 up to the limit entries with a root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each tree must be a valid binary search tree.",
+      "visual": "tree"
+    }
+  ]
+}

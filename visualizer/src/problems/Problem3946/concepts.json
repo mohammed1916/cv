@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose purchases to get the most items using bought types and their free grants.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run a budget table over first copies and extra copies.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each type earns grants once per multiple.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with factors, prices and budget.",
+      "visual": "sequence"
+    },
+    {
+      "text": "factors and prices have equal length from 1 to 8.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "budget is from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

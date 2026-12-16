@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove exactly k items to leave as few distinct values as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value, then remove whole groups starting from the smallest counts.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A group is removed only if the budget covers all of it.",
+      "visual": "bars"
+    },
+    {
+      "text": "The answer is the number of groups left.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with an arr list and an integer k.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "arr must have 1 to 60 values in this visualization.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every arr value must be an integer.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

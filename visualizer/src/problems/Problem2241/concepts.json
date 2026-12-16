@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate deposits and withdrawals, always using the largest notes first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the denominations from largest down, taking what fits, and commit only if the amount reaches zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A withdrawal that cannot be paid exactly changes nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with an ops list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each call is a deposit of five counts or a withdraw with an amount.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The number of calls is small.",
+      "visual": "sequence"
+    }
+  ]
+}

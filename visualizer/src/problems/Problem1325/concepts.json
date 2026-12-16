@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove leaves holding a target value, and keep removing any parent that becomes such a leaf.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Handle both children first, then drop the node if it is a leaf with the target value.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If the root becomes a removed leaf, the tree is empty.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array of 1 to 15 values from 1 to 4 and a target from 1 to 4.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Search a rotated sorted array that may contain duplicates.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "When ends and middle are equal, shrink both sides by one; otherwise pick the sorted half.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicates can hide which half is sorted.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The worst case scans linearly.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has nums and a target.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums is a non-empty array within the limits.",
+      "visual": "sequence"
+    }
+  ]
+}

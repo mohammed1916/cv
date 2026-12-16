@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every number of the form x to the i plus y to the j that is at most a bound, without repeats.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Generate the powers of x and of y below the bound and collect their sums in a set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A base of 1 has only one power, so its loop must stop at once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give integers x, y and bound within the limits shown in the input form.",
+      "visual": "sequence"
+    }
+  ]
+}

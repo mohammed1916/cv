@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the shortest string that contains every given word as a substring.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute how much each word overlaps the end of every other word, then choose the order that keeps the most overlap.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With a single word, the answer is that word.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 8 unique lowercase words of 1 to 12 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

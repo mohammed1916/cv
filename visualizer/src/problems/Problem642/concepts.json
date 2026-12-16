@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Suggest the three most used sentences for the typed prefix.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add each typed character to the prefix and list the best matches, with # saving the sentence.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal counts are ordered by plain text order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Sentences are lowercase letters and spaces with counts from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

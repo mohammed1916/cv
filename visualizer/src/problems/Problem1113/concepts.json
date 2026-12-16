@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the daily reports for a given reason.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "next": {
+    "text": "Filter posts by reason and group by date.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "boundaries": [
+    {
+      "text": "Each post counts once per day.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Tables are lists of row objects within the stated maximum row counts.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ]
+}

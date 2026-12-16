@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest turns for a printer that prints one repeated letter over a range.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill dp[i][j] by printing the first letter alone, then merging with matching letters later in the range.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A later matching letter can share the same turn.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 lowercase letters.",
+      "visual": "grid"
+    }
+  ]
+}

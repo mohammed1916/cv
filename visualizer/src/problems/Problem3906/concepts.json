@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the numbers in a range whose route digits never decrease on a 4 by 4 grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run a digit-by-digit table that remembers the last route digit.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The range endpoints are included.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input has l, r and directions.",
+      "visual": "grid"
+    },
+    {
+      "text": "l and r are decimal strings with 0 <= l <= r < 10^16.",
+      "visual": "grid"
+    },
+    {
+      "text": "directions has three D and three R.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List all n-bit codes where neighbours differ by one bit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mirror the shorter list and set the new high bit on the mirrored half.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first code is zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The last code also differs from the first by one bit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 16.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual shows n up to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

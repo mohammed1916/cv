@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of songs whose total duration is a multiple of 60.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count durations by remainder modulo 60 and match each remainder with its complement.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Remainders 0 and 30 pair with themselves, so they need a pair count formula.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 24 durations from 1 to 500.",
+      "visual": "sequence"
+    }
+  ]
+}

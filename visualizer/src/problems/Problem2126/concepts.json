@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a planet can absorb every asteroid in some order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the asteroids and absorb them from smallest, growing the mass each time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the mass is smaller than the next asteroid, the planet is destroyed.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Absorbing the smallest first keeps the mass growing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mass is an integer from 1 to 100000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "asteroids holds 1 to 30 integers from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

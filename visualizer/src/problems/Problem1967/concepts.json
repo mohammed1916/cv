@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many patterns occur inside the word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each pattern against the word.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty-looking pattern cannot occur since patterns are non-empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The word is lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The patterns are lowercase strings.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count distinct leads and partners per date and make.",
+    "visual": null,
+    "note": "SQL table problem; no listed visual fits rows and columns."
+  },
+  "next": {
+    "text": "Group by date and make, counting distinct values in each column.",
+    "visual": null,
+    "note": "SQL table problem; no listed visual fits rows and columns."
+  },
+  "boundaries": [
+    {
+      "text": "Duplicates in a group count once.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 30 rows.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    },
+    {
+      "text": "date_id looks like 2026-01-31.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    }
+  ]
+}

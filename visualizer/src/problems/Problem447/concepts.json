@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ordered triples where one point is equally far from two others.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each point, group others by squared distance and count ordered pairs in each group.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Order matters, so a group of m gives m(m-1).",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Points is a JSON array of [x, y] pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

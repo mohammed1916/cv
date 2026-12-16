@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the smallest group of people who together have every required skill.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Encode skills as bits and run DP over skill masks, keeping the smallest team for each.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A person with no required skill never helps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "req_skills lists 1 to 6 distinct skill names.",
+      "visual": "sequence"
+    },
+    {
+      "text": "people has 1 to 8 skill lists.",
+      "visual": "sequence"
+    }
+  ]
+}

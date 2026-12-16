@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flip every bit of a number below its highest set bit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build a mask of ones as wide as the number and xor it with the number.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only bits up to the highest one are flipped, never the leading zeros.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a decimal whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num is at least 1 and below 2^31.",
+      "visual": "sequence"
+    }
+  ]
+}

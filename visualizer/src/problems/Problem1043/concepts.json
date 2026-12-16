@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the array into blocks of at most k values, make every block equal to its maximum, and maximize the total.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each prefix, try every last-block length up to k and reuse the best total of the shorter prefix.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A block can never be longer than k or reach before the start of the array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 12 values, each an integer from 0 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

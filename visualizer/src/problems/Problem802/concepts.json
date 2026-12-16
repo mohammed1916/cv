@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every node from which all paths end in a terminal node.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Reverse the edges and peel off nodes whose out-neighbours are all safe.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Nodes on a cycle are never safe.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an adjacency list.",
+      "visual": "graph"
+    }
+  ]
+}

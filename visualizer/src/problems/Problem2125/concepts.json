@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count laser beams between each pair of consecutive rows that contain devices.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Skip empty rows and multiply the device counts of neighbouring non-empty rows.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rows with no device are ignored.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each pair of non-empty rows adds the product of their counts.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row is a binary string of the same length.",
+      "visual": "grid"
+    }
+  ]
+}

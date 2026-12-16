@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each user, return their second most recent activity, or their only one.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "next": {
+    "text": "Rank each user's activities by start date, newest first, and keep the one with rank two, or rank one when it is the only one.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "boundaries": [
+    {
+      "text": "A user with one activity returns that activity.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "UserActivity has 1 to 12 rows.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    },
+    {
+      "text": "username and activity are text.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    },
+    {
+      "text": "Dates use YYYY-MM-DD and the start is not after the end.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ]
+}

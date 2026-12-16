@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the capital letters in a word follow an allowed pattern.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the capitals and compare with the three allowed shapes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single letter is always fine.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The word has 1 to 100 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only English letters are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

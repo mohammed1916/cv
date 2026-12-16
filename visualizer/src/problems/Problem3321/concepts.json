@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the x-sum of every length-k window, counting only the x most frequent values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count values in each window, rank by count then value, and add up the kept occurrences.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal counts are broken in favour of the larger value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums, k and x.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 40 values from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k runs from 1 to the length of nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x runs from 1 to k.",
+      "visual": "sequence"
+    }
+  ]
+}

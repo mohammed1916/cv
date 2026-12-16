@@ -1,17 +1,26 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
+// Method: Zig-zag from both ends.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 932, title: 'Beautiful Array', relation: 'similar_to', pattern: 'constructs an order with a difference rule' },
+  { number: 526, title: 'Beautiful Arrangement', relation: 'similar_to', pattern: 'builds a permutation under a rule' },
+  { number: 60, title: 'Permutation Sequence', relation: 'similar_to', pattern: 'builds a specific ordering of 1 to n' },
+];
+
 export const template = {
-  category: "Array",
-  pattern: "Zig-zag between range ends",
-  templateName: "beautiful-arrangement-ii",
-  title: "Beautiful Arrangement II",
-  similarProblems: [],
+  category: 'Construction',
+  pattern: 'Zig-zag from both ends',
+  templateName: 'zig-zag-two-ends',
+  title: 'Beautiful Arrangement II',
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Reverse', text: 'Reverse the zig-zag for a decreasing finish.' },
+    { name: 'Other count', text: 'Change k to get other numbers of distinct differences.' },
+  ],
   patterns: [
-    { name: "Zig-zag between range ends", text: "Alternate between the two ends of an unused range to produce k distinct differences, then finish in order." },
+    { name: 'Alternate ends', text: 'Take the smallest then the largest remaining to shrink the gaps by one each time.' },
+    { name: 'Fill the rest', text: 'Remaining values go in order with difference one.' },
   ],
 };

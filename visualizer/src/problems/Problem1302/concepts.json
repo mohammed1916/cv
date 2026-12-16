@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the values of the deepest level of leaves in a tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Process the tree one level at a time and keep the sum of the last level.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A single-node tree returns its own value.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is a level-order list of 1 to 15 entries.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root is not null and values are from 1 to 100.",
+      "visual": "tree"
+    }
+  ]
+}

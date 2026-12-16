@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cutoff score for each school.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Check how many students meet each score for the school capacity.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A school with no fit has no cutoff.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Schools have an id and a capacity.",
+      "visual": "bars"
+    },
+    {
+      "text": "Exam rows have a score and a count.",
+      "visual": "bars"
+    }
+  ]
+}

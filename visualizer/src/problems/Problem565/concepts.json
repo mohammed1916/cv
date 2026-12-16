@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest cycle by following each index to its value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Follow each unvisited index until it returns, marking visited cells.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every index belongs to exactly one cycle.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The length is 1 to 10^5 and values are from 0 to n minus 1.",
+      "visual": "sequence"
+    }
+  ]
+}

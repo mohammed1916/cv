@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest start shared by every word in a list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the first word as the candidate and trim it until the next word starts with it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty word makes the shared start empty.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A one-word list returns that word.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list holds 1 to 200 strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each string has 0 to 200 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

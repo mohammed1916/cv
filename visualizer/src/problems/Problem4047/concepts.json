@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to make the total XOR zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search level by level, replacing one value by its XOR with another.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The search stops at the first zero total.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 4 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 0 to 7.",
+      "visual": "sequence"
+    }
+  ]
+}

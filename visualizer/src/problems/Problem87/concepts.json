@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one string can be turned into another by swapping children in a split tree.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try every split and compare with and without a swap, remembering results.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Both strings need the same letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "A string of one letter only matches itself.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both strings use lowercase letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "They have equal length of at most 30.",
+      "visual": "grid"
+    }
+  ]
+}

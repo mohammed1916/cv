@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence that appears k times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build candidates and test each against the repeated string.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No candidate returns empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string is lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a small count.",
+      "visual": "sequence"
+    }
+  ]
+}

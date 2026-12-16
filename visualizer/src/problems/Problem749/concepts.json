@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Contain the most threatening infected region each day with walls until no region can spread.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find regions, pick the one threatening most cells, wall it off, then spread the others.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Walls are counted per threatened border, so a cell touched twice needs two walls.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a grid of zeros and ones.",
+      "visual": "grid"
+    }
+  ]
+}

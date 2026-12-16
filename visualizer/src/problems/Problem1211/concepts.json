@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute each query's average quality and the percentage of poor ratings.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "next": {
+    "text": "Group by query name, average rating over position and count ratings below three.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "boundaries": [
+    {
+      "text": "Rows with a null query name are ignored.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "queries is a list of at most 40 rows.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    },
+    {
+      "text": "position is positive and rating is non-negative.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ]
+}

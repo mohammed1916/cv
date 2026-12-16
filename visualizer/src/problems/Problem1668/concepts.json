@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many times a word can be repeated consecutively inside the text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each k, build the word repeated k times and test whether it occurs in the text; the largest successful k is the answer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the word is never found, the answer is 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "sequence and word are strings.",
+      "visual": "sequence"
+    }
+  ]
+}

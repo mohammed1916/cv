@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest top-left to bottom-right path moving right or down.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each cell adds its cost to the smaller of the cost from above and from the left.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The first row and column have only one way in.",
+      "visual": "grid"
+    },
+    {
+      "text": "Costs are never negative.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is a non-empty rectangle of costs.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cost is from 0 to 200 and the grid is at most 200 by 200.",
+      "visual": "grid"
+    }
+  ]
+}

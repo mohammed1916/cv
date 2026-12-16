@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Spend exactly k increments to make the product of a list as large as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Always increment the smallest value so the values stay balanced.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero value is lifted first because it zeroes the product.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums holds a few small non-negative integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a small non-negative integer.",
+      "visual": "sequence"
+    }
+  ]
+}

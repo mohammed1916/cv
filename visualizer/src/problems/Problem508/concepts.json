@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the subtree sums that occur most often.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute each subtree sum bottom up and count it in a map.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Several sums can tie for the highest count, so return all of them.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order list with null for missing children.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root must be a number.",
+      "visual": "tree"
+    },
+    {
+      "text": "Entries are integers or null.",
+      "visual": "tree"
+    }
+  ]
+}

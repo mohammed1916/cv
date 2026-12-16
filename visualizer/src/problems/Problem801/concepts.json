@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest index swaps between two arrays that make both strictly increasing.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the best cost with and without a swap at each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A swap exchanges the values at the same index in both arrays.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds two integer arrays.",
+      "visual": "sequence"
+    }
+  ]
+}

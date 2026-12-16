@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Smash stones against each other and find the smallest possible weight left at the end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the stones into two groups with sums as close as possible, using a reachable-sums table.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is the total minus twice the largest reachable sum up to half the total.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 stones as a JSON array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each weight is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

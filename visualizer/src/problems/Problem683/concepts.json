@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first day two lit bulbs have exactly k dark bulbs between them.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn bulbs on each day and check the nearest lit neighbours of the new bulb.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every bulb between the two must still be off.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "bulbs lists each position exactly once.",
+      "visual": "sequence"
+    }
+  ]
+}

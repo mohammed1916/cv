@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join the binary forms of 1 to n and return the value modulo the prime.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Shift the result left by the bit length of i, then add i; grow the length when i is a power of two.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The bit length increases at every power of two.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

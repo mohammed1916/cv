@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a string with wildcards can be a valid parenthesis string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the lowest and highest possible count of open brackets.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The lowest count never goes below zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s uses only (, ) and *.",
+      "visual": "sequence"
+    }
+  ]
+}

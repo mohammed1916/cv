@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Accept a booking unless it would make three bookings overlap at the same time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the list of bookings and the list of double bookings, rejecting any new interval that hits a double.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A new interval touching only the end of a double is still allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of start and end pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

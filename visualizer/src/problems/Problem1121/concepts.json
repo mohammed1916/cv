@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a sorted array can be split into increasing sequences each of at least length k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the maximum count of any value and check that count times k fits within the length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values must go into different sequences.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the maximum length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers within the stated range.",
+      "visual": "sequence"
+    }
+  ]
+}

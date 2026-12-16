@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a circle and an axis-aligned rectangle overlap.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Clamp the circle centre onto the rectangle, and compare the distance to that point with the radius.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A centre inside the rectangle gives distance zero.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "radius is from 1 to 100.",
+      "visual": "graph"
+    },
+    {
+      "text": "left is not greater than right, and bottom is not greater than top.",
+      "visual": "graph"
+    }
+  ]
+}

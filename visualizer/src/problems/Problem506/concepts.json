@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace scores with their rank, using medals for the top three.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the scores with their positions, then give each position a rank label.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ranks beyond three are plain numbers.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter at least one score.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Scores are non-negative integers up to 10^6.",
+      "visual": "sequence"
+    }
+  ]
+}

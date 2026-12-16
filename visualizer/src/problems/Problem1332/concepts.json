@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest removals of palindromic subsequences needed to empty a string of a and b.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check for empty, check if the string is a palindrome, and otherwise answer 2.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty string needs 0 removals.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has at most 20 characters, each a or b.",
+      "visual": "sequence"
+    }
+  ]
+}

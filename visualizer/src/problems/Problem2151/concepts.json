@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest group of people who can all be truthful without contradicting any other truthful person.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try every subset of people as truth-tellers and keep the largest consistent one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A good person always tells the truth.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A statement about someone outside the group is not checked.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix has 2 to 6 people and is square.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are 0, 1 or 2, and the diagonal is 2.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find which dictionary words can be traced through adjacent cells of a letter grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Search from every cell while following a prefix tree of the words, so dead ends stop early.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A cell cannot be used twice in one word.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the board rows, then the word list, both as JSON.",
+      "visual": "grid"
+    }
+  ]
+}

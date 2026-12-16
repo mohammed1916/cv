@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every word that is built from two or more other words in the list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each word, run a word-break check using the other words as pieces.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word cannot use itself as its only piece.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A piece may be used more than once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a non-empty list of non-empty words.",
+      "visual": "sequence"
+    }
+  ]
+}

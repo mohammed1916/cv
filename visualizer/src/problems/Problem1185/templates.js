@@ -1,13 +1,25 @@
-import { meta } from './meta';
-import { python } from './algorithm';
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
+import { python as SOLUTION } from './algorithm';
 
-// Template stub for the guided pipeline: this folder's own Python solution. No similar problems are authored yet,
-// so the Similar and Compare stages list none.
+const SIMILAR = [
+  { number: 1154, title: 'Day of the Year', relation: 'similar_to', pattern: 'day offset modulo seven' },
+  { number: 1360, title: 'Number of Days Between Two Dates', relation: 'similar_to', pattern: 'day offset modulo seven' },
+  { number: 1507, title: 'Reformat Date', relation: 'similar_to', pattern: 'day offset modulo seven' },
+];
+
 export const template = {
-  category: meta.tags?.[0] ?? 'General',
-  pattern: meta.description,
-  templateName: meta.slug,
-  title: meta.title,
-  similarProblems: [],
-  code: python,
+  category: 'Math',
+  pattern: 'Day offset modulo seven',
+  templateName: 'day-offset-mod7',
+  title: 'Day of the Week',
+  similarProblems: SIMILAR,
+  code: SOLUTION,
+  commonChanges: [
+    { name: 'Anchor date', text: 'Change the reference date and weekday.' },
+    { name: 'Calendar', text: 'Change leap rules for another calendar.' },
+  ],
+  patterns: [
+    { name: 'Count then mod', text: 'Total days modulo seven selects the weekday.' },
+    { name: 'Month length table', text: 'Sum months before the target month.' },
+  ],
 };

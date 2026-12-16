@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two axis-aligned rectangles share an area larger than zero.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check that their x ranges overlap and their y ranges overlap strictly.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rectangles that only touch at an edge or corner do not overlap.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each rectangle is [x1, y1, x2, y2] with x1 < x2 and y1 < y2.",
+      "visual": "grid"
+    }
+  ]
+}

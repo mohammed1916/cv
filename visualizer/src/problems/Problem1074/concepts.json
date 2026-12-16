@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the rectangles inside a grid whose values add up to a target.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fix a top and bottom row, compress to column sums, and count subarrays that reach the target by prefix sums.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Negative values are allowed, so a sliding window would not work.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix has 1 to 6 rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "target is an integer.",
+      "visual": "grid"
+    }
+  ]
+}

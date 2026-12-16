@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick two disjoint palindromic subsequences to maximise the product of lengths.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each way to assign letters to the two groups.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every letter can go in one group.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string is lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

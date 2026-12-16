@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the letters of a string can be rearranged into a palindrome.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each letter and check how many have an odd count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "At most one letter may have an odd count.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a string of up to 60 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

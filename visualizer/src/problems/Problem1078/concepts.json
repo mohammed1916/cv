@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect the word that comes right after every occurrence of two given words in a row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of three words and record the third when the first two match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Matches may overlap, so the window moves one word at a time.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "text is 1 to 30 lowercase words separated by spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "first and second are lowercase words.",
+      "visual": "sequence"
+    }
+  ]
+}

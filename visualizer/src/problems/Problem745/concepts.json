@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer queries for the word with the largest index that has a given prefix and suffix.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store every suffix and prefix combination as a key, then answer each query with one lookup.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A query with no matching word returns minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the word list and the query pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the next palindrome after n in which each digit d appears exactly d times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test numbers upward for both the palindrome and the digit count rule.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Digit 0 may not appear.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 1 to 5000.",
+      "visual": "sequence"
+    }
+  ]
+}

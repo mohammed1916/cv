@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the kth smallest fraction made from pairs of values in a sorted list of primes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start with the smallest fraction from each denominator and pop the smallest k minus one times.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each pop advances the numerator of that fraction.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a sorted array and k.",
+      "visual": "sequence"
+    }
+  ]
+}

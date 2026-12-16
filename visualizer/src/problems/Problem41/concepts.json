@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest positive integer missing from an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place each value v at index v minus one by swapping, then scan for the first mismatch.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values below one or above the length are ignored.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The answer lies between one and length plus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of 1 to 100000 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value fits in a 32-bit signed integer.",
+      "visual": "sequence"
+    }
+  ]
+}

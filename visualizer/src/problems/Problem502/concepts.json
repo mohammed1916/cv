@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose at most k projects to maximize final capital, where each needs enough capital to start.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Among affordable projects take the most profitable one using a heap, then repeat.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no project is affordable the process stops early.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with k, w, profits and capital.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 0 to 10^5 and w from 0 to 10^9.",
+      "visual": "sequence"
+    }
+  ]
+}

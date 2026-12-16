@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of equal length substrings, one from each string, that differ in exactly one position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Align every start pair, extend while counting mismatches, and add one whenever the count is exactly one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Once a pair has two mismatches it can be stopped early.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are strings.",
+      "visual": "sequence"
+    }
+  ]
+}

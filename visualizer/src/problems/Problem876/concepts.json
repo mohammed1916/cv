@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the middle node of a linked list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Advance a slow pointer one step and a fast pointer two steps until fast reaches the end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With two middle nodes, the second one is returned.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list has 1 to 100 integer values.",
+      "visual": "sequence"
+    }
+  ]
+}

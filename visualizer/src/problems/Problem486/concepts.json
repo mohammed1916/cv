@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the first player can end with at least as many points as the second.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the best score difference for each range with both players playing well.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single number is taken wholly by the first player.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 20 numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every grid cell ordered by its Manhattan distance from a chosen centre.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compute each cell distance and sort the cells by it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The centre itself is always first with distance 0.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give rows, columns, and a centre inside the grid, with at most 400 cells.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the smallest set of elements whose sum is strictly larger than the sum of the rest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort in descending order and take elements until the chosen sum exceeds the remainder.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The set is returned in non-increasing order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 16 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

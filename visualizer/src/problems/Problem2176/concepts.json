@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of equal values whose index product is divisible by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group indices by value and test each pair's index product against k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pairs must have different indices.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Equal values are required first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

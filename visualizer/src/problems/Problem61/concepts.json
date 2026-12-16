@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rotate a chain to the right by k places.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Close the chain into a loop, then cut it at the new tail.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only k modulo the length matters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An empty chain is unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has a list of integers and a k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list has at most 500 nodes and k is non-negative.",
+      "visual": "sequence"
+    }
+  ]
+}

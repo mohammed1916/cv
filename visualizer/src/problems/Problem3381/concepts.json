@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best sum of a subarray whose length is a multiple of k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the prefix sums and remember the lowest earlier prefix for each index residue modulo k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Matching residues mean the length between them is divisible by k.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 12 values from -10 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k runs from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

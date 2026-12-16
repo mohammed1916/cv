@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the one value that appears once while all others appear twice.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "XOR every value so pairs cancel and the single value remains.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "XOR with zero leaves a value unchanged and a pair of equal values gives zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter integers as a JSON array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every value is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

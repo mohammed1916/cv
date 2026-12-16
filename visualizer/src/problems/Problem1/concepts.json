@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the two positions whose values add up to the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Look up the needed partner in a remembered table, then store the current value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The same position cannot be used twice.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An answer exists, so the scan always ends with a pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a list of integers within the stated size range.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is a single integer within the stated range.",
+      "visual": "sequence"
+    }
+  ]
+}

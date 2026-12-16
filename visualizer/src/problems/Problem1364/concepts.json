@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For every invoice, report its customer's name, total contacts and trusted contacts.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "next": {
+    "text": "Count each customer's contacts, flag those whose email belongs to a customer, and join onto each invoice.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "boundaries": [
+    {
+      "text": "A customer with no contacts shows zero.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "customers, contacts and invoices are lists, at most 8, 10 and 8 rows.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    },
+    {
+      "text": "customer_id is a unique integer.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    },
+    {
+      "text": "Each customer needs a name and an email.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ]
+}

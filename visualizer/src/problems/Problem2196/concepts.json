@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the binary tree described by parent, child and side triples.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Link each child to its parent on the given side and find the node that is never a child.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The root is the one node that is never a child.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each child appears only once.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 9 descriptions of three entries each.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are distinct integers from 1 to 15 and the side is 0 for left or 1 for right.",
+      "visual": "tree"
+    }
+  ]
+}

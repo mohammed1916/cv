@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Change one letter of a palindrome so the result is the smallest string that is no longer a palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Change the first letter that is not a in the first half to a, or the last letter to b if all are a.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A one-letter palindrome cannot be broken, so the answer is empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text is a lowercase palindrome of 1 to 30 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

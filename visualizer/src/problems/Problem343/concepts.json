@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a number into at least two positive parts to maximize their product.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Fill a table using the best split of every smaller number, or use threes.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Two and three are the small special cases.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an integer from 2 to 58.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

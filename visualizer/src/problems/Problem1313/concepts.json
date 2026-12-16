@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Expand a list of count and value pairs into the full list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the next pair and repeat its value that many times.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each pair adds at least one copy.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has an even length from 2 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Counts and values are from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

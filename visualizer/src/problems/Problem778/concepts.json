@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest time at which a path from the top left to the bottom right is open.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Binary search the time and test reachability with a search through cells at most that high.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is at least the height of the start and the end cell.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a square grid of distinct heights.",
+      "visual": "grid"
+    }
+  ]
+}

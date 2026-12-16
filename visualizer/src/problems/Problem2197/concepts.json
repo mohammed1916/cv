@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge neighbouring numbers that share a common factor into their least common multiple until none remain.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a stack: push each number and merge with the top while the two are not coprime.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Merging may create a new pair that merges again.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The final order of the stack is the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 10 values from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

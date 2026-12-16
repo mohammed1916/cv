@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build, for each position, the product of every other element without dividing.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Multiply the prefix product on the left by the suffix product on the right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero in the array zeroes every other position.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter at least two integers as a JSON array.",
+      "visual": "sequence"
+    }
+  ]
+}

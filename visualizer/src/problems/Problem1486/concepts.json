@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Combine the generated values with XOR to get one number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build each value as start plus twice its index and fold it into a running XOR.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The values are all of the same parity.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n equal to one returns the start.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with integers n and start, such as {\"n\":4,\"start\":2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "n must be from 1 to 60 in this visualization.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "start must be from 0 to 1000 in this visualization.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

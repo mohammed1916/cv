@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays with an odd value whose even-to-odd ratio is at most a over b.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend each start rightward while keeping even and odd counts and compare by cross-multiplying.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ratios are compared without division.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums, a and b.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 12 values from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "a and b are from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

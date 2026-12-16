@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group all ones into one block of a circular array using the fewest swaps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window as wide as the count of ones around the circle and find the fewest zeros inside.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The array wraps around, so the window can cross the end.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Swaps equal the zeros inside the best window.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 30 values, each 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

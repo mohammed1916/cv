@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to reach the top when each step has a fee and you climb one or two steps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the cheapest cost to reach each step from the two before it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "You may start on either of the first two steps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of step costs.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest budget that wins the guessing game whatever the hidden number is.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each range, try every first guess and keep the cheapest worst case.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A range of one number or none costs nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 200.",
+      "visual": "sequence"
+    }
+  ]
+}

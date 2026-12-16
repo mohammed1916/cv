@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Put an array of integers in increasing order.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Split the range in half, sort each half, then merge by taking the smaller front value.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A range of one element is already sorted and needs no merge.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 64 integers between -50000 and 50000.",
+      "visual": "sequence"
+    }
+  ]
+}

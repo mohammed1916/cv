@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the numbers that have an even number of digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the digits of the next number and add one to the total when the count is even.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number such as 100000 has six digits and counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 500 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a path exists from the top-left to the bottom-right cell following the open sides of each street.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Search from the start and move to a neighbor only when both cells have open sides facing each other.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell must connect back to the one you came from.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 8 rows and 1 to 8 columns, all rows the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each street type is an integer from 1 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

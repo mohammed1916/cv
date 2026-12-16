@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild a binary search tree from its preorder listing.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Insert each value in order, using a lower and an upper bound to decide where it belongs.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A value outside the current bounds belongs higher in the tree.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give distinct integers from 1 to 100 in preorder.",
+      "visual": "tree"
+    }
+  ]
+}

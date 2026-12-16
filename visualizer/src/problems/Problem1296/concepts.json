@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether all numbers can be split into groups of k consecutive values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the smallest remaining number and remove it with the k minus one numbers after it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If a needed number is missing, the answer is false.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 40 integers from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number.",
+      "visual": "sequence"
+    }
+  ]
+}

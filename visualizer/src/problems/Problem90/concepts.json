@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every subset of numbers that may repeat, without duplicate subsets.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Sort, and at each level skip a value equal to its earlier sibling.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values at one depth start the same branch.",
+      "visual": "tree"
+    },
+    {
+      "text": "The empty set is included once.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of 1 to 10 integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each value is from -10 to 10, and the view shows at most 8.",
+      "visual": "tree"
+    }
+  ]
+}

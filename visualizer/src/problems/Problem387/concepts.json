@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the index of the first letter that appears only once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count every letter, then scan left to right for a count of one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Return -1 when every letter repeats.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use lowercase letters a to z, at least one.",
+      "visual": "sequence"
+    }
+  ]
+}

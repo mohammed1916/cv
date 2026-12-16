@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves from the first index to the last, stepping one place or jumping to an equal value.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Search level by level, and after using a value group once, clear it so it is never scanned again.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A one-element array needs zero moves.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 12 integers.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each value is an integer from -1000 to 1000.",
+      "visual": "graph"
+    }
+  ]
+}

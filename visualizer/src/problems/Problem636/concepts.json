@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how long each function runs, not counting the functions it calls.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Charge each time slice to the function on top of the call stack.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An end log counts through its own tick.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each log has a function id, start or end, and a time.",
+      "visual": "sequence"
+    }
+  ]
+}

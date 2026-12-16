@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the index of a target in a sorted array, or report that it is missing.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the middle value with the target and discard the half that cannot hold it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When the window becomes empty, the target is not present.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a non-empty array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

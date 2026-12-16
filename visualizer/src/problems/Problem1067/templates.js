@@ -1,17 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
-  category: "Math",
-  pattern: "Digit-position counting",
-  templateName: "digit-count-in-range",
-  title: "Digit Count in Range",
-  similarProblems: [],
+  category: "Digit counting",
+  pattern: "Count by position",
+  templateName: "problem1067-count-by-position",
+  title: "Digit count in range",
+  similarProblems: [
+    { number: 233, title: "Number of Digit One", relation: 'similar_to', pattern: "count a digit across positions" },
+    { number: 902, title: "Numbers At Most N Given Digit Set", relation: 'similar_to', pattern: "count by digit position" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Digit zero", text: "Zero needs a leading-zero rule." },
+    { name: "Range", text: "Answer for high minus the answer for low minus one." },
+  ],
   patterns: [
-    { name: "Digit-position counting", text: "For each decimal place, count each digit from the full cycles and the remainder of the bounds." },
+    { name: "Per-position count", text: "Split each position into high, current and low parts." },
+    { name: "Prefix difference", text: "Counting up to a bound twice gives a range." },
   ],
 };

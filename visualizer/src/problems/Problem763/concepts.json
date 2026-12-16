@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a string into the most parts so that each letter appears in only one part.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record each letter's last position and cut whenever the scan reaches the farthest last position seen.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string using one letter throughout is a single part.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a lowercase string.",
+      "visual": "sequence"
+    }
+  ]
+}

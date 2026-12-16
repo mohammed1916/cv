@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Halve the sum of a list using as few single-value halvings as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Always halve the current largest value and track the remaining sum until it drops far enough.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each halving may produce a fractional value that stays in play.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of positive integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "The list stays within the visualization length and value caps.",
+      "visual": "bars"
+    }
+  ]
+}

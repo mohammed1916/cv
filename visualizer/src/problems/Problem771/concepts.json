@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many stones are also jewels.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put the jewel letters in a set and count stones found in it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Case matters, so a lowercase letter is not the same as an uppercase one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds a jewel string and a stone string.",
+      "visual": "sequence"
+    }
+  ]
+}

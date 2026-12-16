@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the deepest nesting of parentheses.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add one for an open bracket and subtract one for a close bracket, keeping the maximum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only brackets change the depth.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The string is a valid expression.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an expression of 1 to 60 characters.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Use digits, + - * /, parentheses and spaces only.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "A closing parenthesis appears before its opening partner.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

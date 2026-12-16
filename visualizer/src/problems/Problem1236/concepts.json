@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every page reachable from the start page that stays on the same host.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Take the next page from the queue, then add each unseen link that has the same hostname.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Links to other hostnames are never followed.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "startUrl is an http or https address.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges maps each page to a list of links.",
+      "visual": "graph"
+    }
+  ]
+}

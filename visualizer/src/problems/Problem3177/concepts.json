@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence with at most k places where neighbours differ.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a table over last value and changes used, extending with equal or different values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k equal to zero means the subsequence must be one repeated value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a short list of small positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a small non-negative integer.",
+      "visual": "sequence"
+    }
+  ]
+}

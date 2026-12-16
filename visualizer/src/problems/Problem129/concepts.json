@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the numbers formed by every root-to-leaf path of digits.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pass the number built so far down by multiplying by ten and adding the digit.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A number is added only when a leaf is reached.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a tree as a level-order array.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are single digits from 0 to 9.",
+      "visual": "tree"
+    }
+  ]
+}

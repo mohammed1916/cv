@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest arrangement that is smaller than the current one using exactly one swap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the right for a value larger than its right neighbor, then swap it with the largest smaller value to its right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the array is already the smallest arrangement, it is returned unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 40 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

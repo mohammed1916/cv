@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join the strings in a loop and cut to get the lexicographically largest string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Flip each string to its larger orientation, then try each cut point of each string.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each string may be reversed before joining.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of lowercase strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The walkthrough shows up to 5 strings.",
+      "visual": "sequence"
+    }
+  ]
+}

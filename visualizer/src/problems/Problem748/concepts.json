@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest word that contains every letter of a licence plate, ignoring case and counting repeats.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the plate letters, then check each word's counts against them and keep the shortest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ties go to the earliest word in the list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds a licence plate and a word list.",
+      "visual": "sequence"
+    }
+  ]
+}

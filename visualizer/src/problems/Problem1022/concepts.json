@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the binary numbers read along each path from the root to a leaf.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Carry the value down, doubling it and adding the node bit at each step.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Only a leaf closes a number.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    }
+  ]
+}

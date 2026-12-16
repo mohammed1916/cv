@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate a robot on a grid and report the farthest squared distance from the start.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read each command: turn, or move step by step until an obstacle blocks it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A blocked step leaves the robot in place and the rest of the command is dropped.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "commands and obstacles are arrays, with obstacles as [x, y] points.",
+      "visual": "grid"
+    }
+  ]
+}

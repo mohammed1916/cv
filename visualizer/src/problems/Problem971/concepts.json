@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest child swaps that make the preorder walk match a given sequence, or report that it is impossible.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk in preorder and swap a node whose left child does not match the next expected value.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If the next expected value is not a child of the current node, the answer is impossible.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 1 to 15 entries with distinct values 1 to n and a sequence listing each value once.",
+      "visual": "tree"
+    }
+  ]
+}

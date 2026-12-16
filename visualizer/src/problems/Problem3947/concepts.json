@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Spend the budget on item copies to get the largest total with free copies.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run a knapsack table over budget and the available types.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Free copies cost nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with budget and types.",
+      "visual": "sequence"
+    },
+    {
+      "text": "budget is from 0 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "types has 1 to 6 pairs [price 1 to 9, factor 1 to 12].",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick three non-overlapping windows of length k with the largest total sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Precompute the best window to the left and right of each middle window start.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ties choose the smaller index.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k satisfies 3k at most the length.",
+      "visual": "sequence"
+    }
+  ]
+}

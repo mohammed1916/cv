@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track travellers and report the average time between two stations.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store each check-in by customer, and on check-out add the trip time to its route's total and count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The average is the total divided by the count of trips.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "operations has 1 to 40 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "checkIn takes a customer id, a station and a time.",
+      "visual": "sequence"
+    },
+    {
+      "text": "checkOut takes a customer id, a station and a time.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Customer ids are integers from 1 to 1000000.",
+      "visual": "sequence"
+    }
+  ]
+}

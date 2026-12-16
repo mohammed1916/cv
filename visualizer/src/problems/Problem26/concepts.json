@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep one copy of each value in a sorted array, in place, and report the new length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write a value only when it differs from the last kept one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first value is always kept.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values past the new length do not matter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array is sorted in non-decreasing order.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers in the allowed range and the length is limited.",
+      "visual": "sequence"
+    }
+  ]
+}

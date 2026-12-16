@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the order of the words and clean up the spaces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the end, collect each word, and join the words with single spaces.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Leading, trailing and repeated spaces are dropped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter letters, digits and spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The text must contain at least one word.",
+      "visual": "sequence"
+    }
+  ]
+}

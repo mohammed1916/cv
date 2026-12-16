@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a root-to-leaf path adds up to the target.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Subtract the node value from the target while moving to each child.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Only a leaf can finish a path, so a matching value at an inner node does not count.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a level-order root and an integer target.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers or null.",
+      "visual": "tree"
+    }
+  ]
+}

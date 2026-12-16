@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the valid orders of n pickup and delivery pairs, with each pickup before its delivery.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "next": {
+    "text": "Add one order at a time, placing its pickup in the free gaps and its delivery after it.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "boundaries": [
+    {
+      "text": "One order has exactly one valid sequence.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 8.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ]
+}

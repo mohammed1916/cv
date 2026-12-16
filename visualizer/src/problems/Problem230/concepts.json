@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the kth smallest value in a binary search tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree in order and stop when the kth node is visited.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "k counts from one at the smallest value.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object with root as a level-order array and an integer k.",
+      "visual": "tree"
+    }
+  ]
+}

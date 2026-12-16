@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Shift every grid cell forward by k places in reading order, wrapping at the end.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Flatten the grid, rotate the line by k, and fold it back into rows.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A shift of k is the same as k modulo the cell count.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 6 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has 1 to 6 values.",
+      "visual": "grid"
+    }
+  ]
+}

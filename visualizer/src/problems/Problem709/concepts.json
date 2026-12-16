@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn every capital letter in a string into its small form.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read one character; if it is a capital, shift it by 32, otherwise keep it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Digits, symbols and small letters pass through unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON string of 1 to 100 printable ASCII characters.",
+      "visual": "sequence"
+    }
+  ]
+}

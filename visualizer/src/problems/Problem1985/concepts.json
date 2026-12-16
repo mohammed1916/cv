@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the kth largest value among number strings.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Order by length then lexicographically and take the kth.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k equal to the count returns the smallest.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each entry is a digit string with no leading zeros.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Entries are short.",
+      "visual": "sequence"
+    }
+  ]
+}

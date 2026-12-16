@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that no letter a appears after any letter b.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan once and fail as soon as an a follows a b.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string of only one letter is valid.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Once a b is seen, only b may follow.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 100 letters, each a or b.",
+      "visual": "sequence"
+    }
+  ]
+}

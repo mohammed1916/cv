@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the key whose press lasted the longest, using the gap between consecutive release times.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk the releases, compute each duration, and keep the key with the longest time, preferring the larger letter on ties.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The first press starts at time zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "releaseTimes and keysPressed have the same length.",
+      "visual": "bars"
+    },
+    {
+      "text": "keysPressed is lowercase letters.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every strobogrammatic number of a given length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build from the inside out by wrapping valid digit pairs around the shorter results.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Outer zeros are not allowed, except for the single number zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 14.",
+      "visual": "sequence"
+    }
+  ]
+}

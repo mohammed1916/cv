@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the longest substring that appears at least twice in the text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search on length and use a set of seen substrings to detect repeats.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A length that has a repeat guarantees every shorter length has one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a non-empty string within the length limit.",
+      "visual": "sequence"
+    }
+  ]
+}

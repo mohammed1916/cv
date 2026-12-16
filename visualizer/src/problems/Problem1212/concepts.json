@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute each team's tournament points: 3 for a win, 1 for a draw and 0 for a loss.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "next": {
+    "text": "Score each side of every match, add per team, and keep teams with no matches at zero.",
+    "visual": null,
+    "note": "No listed visual fits this view; the problem page draws it."
+  },
+  "boundaries": [
+    {
+      "text": "Order the result by points descending then team id.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "teams has 1 to 8 rows with unique team_id.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    },
+    {
+      "text": "matches has at most 12 rows with an integer match_id.",
+      "visual": null,
+      "note": "No listed visual fits this view; the problem page draws it."
+    }
+  ]
+}

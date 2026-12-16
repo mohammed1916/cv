@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of one repeated letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan once, extend the current run when the letter repeats, otherwise restart at one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string with no repeats has an answer of one.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The best run is updated at every step.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 200 lowercase letters with no spaces.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

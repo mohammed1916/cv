@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every unique phrase made by merging two phrases where the last word of one equals the first word of the other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare every ordered pair, merge when the ends match, and sort the distinct results.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A phrase may not be merged with itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of 1 up to the limit of phrases.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each phrase is lowercase words separated by single spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

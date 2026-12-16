@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest positive gain from an earlier smaller value to a later larger one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the running minimum and compare each later value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If nothing rises the answer is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has at least two values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

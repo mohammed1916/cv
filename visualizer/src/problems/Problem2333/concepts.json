@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reduce the sum of squared differences between two lists using a limited budget of changes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Lower the largest absolute differences first, level by level.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Once every difference is zero, spare budget changes nothing.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums1, nums2, k1 and k2.",
+      "visual": "bars"
+    },
+    {
+      "text": "nums1 and nums2 have the same length.",
+      "visual": "bars"
+    },
+    {
+      "text": "Values and budgets are small non-negative integers.",
+      "visual": "bars"
+    }
+  ]
+}

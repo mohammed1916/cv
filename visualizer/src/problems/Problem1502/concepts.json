@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the values can be reordered into equal steps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the array and check that every neighbouring difference is the same.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two values always form a valid progression.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Equal differences may be zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"arr\": [7, 1, 5, 9]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "arr is a list of 2 to 12 integers from -100 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

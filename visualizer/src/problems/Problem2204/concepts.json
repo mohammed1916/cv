@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how far every vertex is from the single cycle of a connected graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Peel leaf vertices layer by layer, then count each vertex by the layer it was peeled in.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Vertices on the cycle have distance zero.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n and edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "A connected graph with one cycle has exactly n edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edges join different nodes, are unique, and keep the graph connected.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the split where the left sum matches the right-side product.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a running left sum and a suffix product, capping products that grow too large.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Large products can never match again.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 30 values from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

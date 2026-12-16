@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep a set of covered ranges that supports adding, removing and asking whether a range is covered.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each operation to the sorted list of disjoint intervals, merging or splitting as needed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ranges are half open, so touching intervals can merge but never overlap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of operations with their bounds.",
+      "visual": "sequence"
+    }
+  ]
+}

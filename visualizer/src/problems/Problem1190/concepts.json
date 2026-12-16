@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the text in each pair of parentheses, innermost first, and drop the brackets.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push characters on a stack and reverse the top segment at each closing bracket.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Nested pairs flip the text an even or odd number of times.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 2000 lowercase letters and parentheses.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Brackets must be matched.",
+      "visual": "sequence"
+    }
+  ]
+}

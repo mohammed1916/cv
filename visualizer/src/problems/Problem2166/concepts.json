@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maintain a bit row that supports set, clear, flip all and counting ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Handle flip by toggling a flag that reinterprets every bit, not by changing each bit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A flip is a single flag change.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Counting ones depends on the flag.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "size is an integer from 1 to 16.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 24 operations, each starting with a name.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Index operations need one index from 0 to size minus one.",
+      "visual": "sequence"
+    }
+  ]
+}

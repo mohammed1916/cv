@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the seven-day moving average of daily payments.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add up payments by date, then slide a seven-day window across the dates.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first six dates produce no row, because they have no seven days behind them.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The table holds at most 12 rows with a date and an integer amount.",
+      "visual": "sequence"
+    }
+  ]
+}

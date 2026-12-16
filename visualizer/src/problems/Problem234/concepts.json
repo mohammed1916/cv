@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a linked list reads the same forwards and backwards.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the middle, reverse the second half, and compare the two halves.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A one-node list is always a palindrome.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter at least one node value as a JSON array.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest time at which all people are connected by friendship.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Sort logs by time and union each pair, stopping when one group remains.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If the people never all join, the answer is minus one.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 8 people.",
+      "visual": "graph"
+    },
+    {
+      "text": "logs has at most 12 entries of [time, a, b].",
+      "visual": "graph"
+    }
+  ]
+}

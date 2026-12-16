@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many different binary search trees hold n distinct values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For tree size i, add left size times right size over every root position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Size zero and size one both count as exactly one tree.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter n as a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 1 to 19.",
+      "visual": "sequence"
+    }
+  ]
+}

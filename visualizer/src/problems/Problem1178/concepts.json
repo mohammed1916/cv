@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the words that fit each puzzle: all word letters are in the puzzle and its first letter is included.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Encode words as bitmasks, then check each puzzle's subsets that keep its first letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each puzzle has seven distinct letters, so there are 64 subsets with the first letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each word is 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each puzzle is 7 distinct lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

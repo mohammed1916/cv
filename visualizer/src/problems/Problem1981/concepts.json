@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick one value per row so the total is closest to the target.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Build the set of reachable sums row by row.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single row picks the closest value.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix holds small positive integers.",
+      "visual": "grid"
+    },
+    {
+      "text": "The visual limits the size.",
+      "visual": "grid"
+    }
+  ]
+}

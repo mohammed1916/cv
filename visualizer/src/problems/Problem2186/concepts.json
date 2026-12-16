@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest appended letters needed to make two strings anagrams.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each letter in both strings and add the absolute differences.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Letters in both strings cancel.",
+      "visual": "bars"
+    },
+    {
+      "text": "Only the surplus on either side needs appending.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both strings are lowercase letters, 1 to 16 long.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the node values in left, node, right order.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Go as far left as possible, visit the node, then move to its right child.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty child means the walk backs up to the last saved node.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most 100 nodes with values from -100 to 100.",
+      "visual": "tree"
+    }
+  ]
+}

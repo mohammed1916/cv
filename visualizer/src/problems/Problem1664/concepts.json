@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count indices whose removal makes odd and even position sums equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep prefix sums by parity; after removal the suffix swaps parity, so combine left and right sums.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Removal flips the parity of every later index.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

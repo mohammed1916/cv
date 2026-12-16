@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the node values one level at a time from top to bottom.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Take the current queue size, process exactly that many nodes, and queue their children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The level ends when the counted nodes are used up, even if more are queued.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most 15 entries with values from -1000 to 1000.",
+      "visual": "tree"
+    }
+  ]
+}

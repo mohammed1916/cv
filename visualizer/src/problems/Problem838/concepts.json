@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the final state of dominoes pushed from the left, the right, or not at all.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep from the left for right-pushing force and from the right for left force, then compare.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal forces from both sides leave a domino standing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a string of 1 to 60 characters using only L, R and a dot.",
+      "visual": "sequence"
+    }
+  ]
+}

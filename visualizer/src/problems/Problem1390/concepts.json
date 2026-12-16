@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the divisors of every number that has exactly four divisors.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "next": {
+    "text": "For each number, test candidates up to its square root and stop if more than four divisors appear.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "boundaries": [
+    {
+      "text": "Numbers whose divisors are not four are skipped.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    },
+    {
+      "text": "Each is from 1 to 10000.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ]
+}

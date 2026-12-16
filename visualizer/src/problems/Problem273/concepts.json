@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write a non-negative integer in English words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Process three digits at a time and add a scale word such as thousand or million.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero is the only number that prints the word zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an integer, or an array holding one.",
+      "visual": "sequence"
+    }
+  ]
+}

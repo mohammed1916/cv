@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the most active reviewer and the best-rated movie of one month, breaking ties by name and title.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "next": {
+    "text": "Count ratings per user for the first answer, then average February ratings per movie for the second.",
+    "visual": null,
+    "note": "No listed visual fits this table or arithmetic step."
+  },
+  "boundaries": [
+    {
+      "text": "Ties are broken alphabetically, so equal counts or averages still give one answer.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "movies, users and ratings are lists, with at most 8 movies, 8 users and 20 ratings.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    },
+    {
+      "text": "Each rating is an integer from 1 to 5.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    },
+    {
+      "text": "Each rating has a date in YYYY-MM-DD form.",
+      "visual": null,
+      "note": "No listed visual fits this table or arithmetic step."
+    }
+  ]
+}

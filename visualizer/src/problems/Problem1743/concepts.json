@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Restore an array from unordered adjacent pairs.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Build a neighbour map, start at a value with one neighbour and walk the chain.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Endpoints have a single neighbour.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 12 pairs of distinct integers.",
+      "visual": "graph"
+    }
+  ]
+}

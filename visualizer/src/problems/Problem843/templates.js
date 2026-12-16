@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 375, title: "Guess Number Higher or Lower II", relation: 'similar_to', pattern: "search with a cost for wrong guesses" },
+  { number: 374, title: "Guess Number Higher or Lower", relation: 'similar_to', pattern: "narrow candidates using feedback" },
+  { number: 299, title: "Bulls and Cows", relation: 'similar_to', pattern: "compare a guess to a secret" },
+];
+
 export const template = {
-  category: 'String',
-  pattern: 'Minimise the worst bucket',
-  templateName: 'problem843-main',
-  title: 'Guess the Word',
-  similarProblems: [],
+  category: "Search",
+  pattern: "Pick a guess that splits candidates",
+  templateName: "guess-the-word",
+  title: "Guess the Word",
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Guess the candidate whose worst-case group of remaining words is smallest, then keep only words that match the reply.' },
+    { name: "Feedback", text: "The match count is the feedback signal." },
+    { name: "Guess choice", text: "Pick a random word or the one that minimises the worst remaining set." },
   ],
   patterns: [
-    { name: 'Minimise the worst bucket', text: 'Guess the candidate whose worst-case group of remaining words is smallest, then keep only words that match the reply.' },
+    { name: "Filter by feedback", text: "Keep only words with the same match count to the guess." },
+    { name: "Minimax choice", text: "Choose the guess whose worst case is smallest." },
   ],
 };

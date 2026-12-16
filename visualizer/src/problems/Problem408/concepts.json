@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the abbreviation matches the word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk both strings, reading a number as a skip over the word.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number cannot start with zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the word and abbreviation on two lines.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The word is lowercase letters; the abbreviation lowercase letters and digits.",
+      "visual": "sequence"
+    }
+  ]
+}

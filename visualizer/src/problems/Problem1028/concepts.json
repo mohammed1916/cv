@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild a binary tree from a preorder string where the dashes before a number give its depth.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Read each number and its dash count, and keep a stack of the current path.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node with only one child stores it as the left child.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a traversal string of digits and dashes with at most 15 values.",
+      "visual": "tree"
+    }
+  ]
+}

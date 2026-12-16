@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count characters weaker than another in both attack and defence.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by attack and track the best defence seen.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal attacks cannot make each other weak.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each character is an attack and a defence.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the number of characters.",
+      "visual": "sequence"
+    }
+  ]
+}

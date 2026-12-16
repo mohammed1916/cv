@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest steps to cut every tree in height order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk the shortest path from the current spot to the next tree in height order.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A blocked cell cannot be crossed.",
+      "visual": "grid"
+    },
+    {
+      "text": "If any tree is unreachable the answer is impossible.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Cells are 0 for blocked, 1 for open or a tree height.",
+      "visual": "grid"
+    }
+  ]
+}

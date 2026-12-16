@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count strobogrammatic numbers between a low and a high bound.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Generate every length from low to high and count those inside the bounds.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "For lengths strictly between the bounds, all generated numbers count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter two bounds separated by a comma, low not above high.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Bounds have no leading zeros and at most 15 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

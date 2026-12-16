@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the value of an expression written in postfix form.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push numbers on a stack and apply each operator to the top two values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Division truncates toward zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of tokens as strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Tokens are operators or integers, and each operator needs two values.",
+      "visual": "sequence"
+    }
+  ]
+}

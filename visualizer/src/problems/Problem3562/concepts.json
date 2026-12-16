@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick which employees buy stock with a budget to maximise profit, with a discount when the boss buys.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Combine child budget tables bottom-up, once with and once without the boss buying.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A boss buying makes the direct report cheaper.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input has n, present, future, hierarchy and budget.",
+      "visual": "tree"
+    },
+    {
+      "text": "n is from 1 to 10.",
+      "visual": "tree"
+    },
+    {
+      "text": "Prices are whole numbers within the shown limits.",
+      "visual": "tree"
+    },
+    {
+      "text": "hierarchy lists n-1 boss and employee pairs with one boss each.",
+      "visual": "tree"
+    }
+  ]
+}

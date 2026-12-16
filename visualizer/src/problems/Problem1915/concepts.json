@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count substrings with at most one odd letter count.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track a parity mask and count prior masks and one bit variants.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Empty prefix mask counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 16 letters from a to j.",
+      "visual": "sequence"
+    }
+  ]
+}

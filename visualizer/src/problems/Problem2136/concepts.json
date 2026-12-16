@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Plant all seeds and make every flower bloom as early as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Plant the seeds with the longest growth time first.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Planting is one seed at a time; growing runs in parallel.",
+      "visual": "bars"
+    },
+    {
+      "text": "The answer is the latest bloom day.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "plantTime and growTime have the same length, 1 to 12.",
+      "visual": "bars"
+    },
+    {
+      "text": "Times are integers from 1 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

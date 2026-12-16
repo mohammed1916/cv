@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Accept a booking only when it does not overlap any accepted booking, where touching ends are fine.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each new interval with the accepted ones and keep it only if no pair overlaps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two half-open ranges overlap exactly when each starts before the other ends.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of start and end pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

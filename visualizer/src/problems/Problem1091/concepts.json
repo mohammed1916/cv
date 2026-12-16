@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest clear path from the top-left to the bottom-right of a grid, moving in eight directions.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run a breadth-first search from the start, expanding one distance level at a time.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the start or end cell is blocked, no path exists.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is a square of 1 to 8 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every cell is 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

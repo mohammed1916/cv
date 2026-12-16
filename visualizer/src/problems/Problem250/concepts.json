@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subtrees in which every node has the same value.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Check children first, then mark the node as univalue if both children agree with it.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Leaves are univalue subtrees of size one.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order array of integers and nulls.",
+      "visual": "tree"
+    }
+  ]
+}

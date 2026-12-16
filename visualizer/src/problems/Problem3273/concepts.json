@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the order of defeating enemies that takes the least total damage.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort enemies by hits needed relative to damage and add up the damage taken while each is alive.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An enemy needs several hits when its health exceeds the power.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with power, damage and health.",
+      "visual": "sequence"
+    },
+    {
+      "text": "power is from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "damage and health have the same length, 1 to 6.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Damage is 1 to 20 and health is 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

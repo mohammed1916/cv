@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two strings can be matched letter for letter with a consistent one-to-one mapping.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk both strings together and check each letter against both maps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter mapping to two different letters, or two letters sharing one target, fails.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are on separate lines, have the same length and use ASCII characters.",
+      "visual": "sequence"
+    }
+  ]
+}

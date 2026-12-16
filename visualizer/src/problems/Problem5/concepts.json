@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest stretch of text that reads the same in both directions.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Grow each centre outward, or fill a table of which spans are mirrored.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single character is always a mirror.",
+      "visual": "grid"
+    },
+    {
+      "text": "Equal-length answers may be ties.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text has 1 to 1000 characters.",
+      "visual": "grid"
+    },
+    {
+      "text": "Only digits and English letters are allowed.",
+      "visual": "grid"
+    }
+  ]
+}

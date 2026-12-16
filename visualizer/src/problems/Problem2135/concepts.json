@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count target words that can be made by adding one letter to a start word and rearranging.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn each word into a letter bitmask and test each target with one letter removed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The added letter must not already be in the start word.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Letters inside a word are all distinct.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "startWords has 1 to 12 words with no repeated letter.",
+      "visual": "sequence"
+    },
+    {
+      "text": "targetWords has 1 to 12 words with no repeated letter.",
+      "visual": "sequence"
+    }
+  ]
+}

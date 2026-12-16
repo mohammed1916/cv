@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a hidden word within a limited number of guesses.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Guess the word that splits candidates best, read the match count, and keep matching words.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A match count of the word length means the secret is found.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words are 1 to 30 distinct lowercase strings of the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The secret is one of the words and the guess limit is given.",
+      "visual": "sequence"
+    }
+  ]
+}

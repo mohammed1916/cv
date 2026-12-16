@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every ten-letter DNA window that occurs more than once in the strand.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the window one letter, look it up in the seen set, and report it the first time it repeats.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A strand shorter than the window has no windows, so the answer is empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The strand must be non-empty and use only the letters A, C, G and T.",
+      "visual": "sequence"
+    }
+  ]
+}

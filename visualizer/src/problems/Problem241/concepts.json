@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every result of adding parentheses to an arithmetic expression in all possible ways.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Split at each operator, solve both sides, and combine every pair of results.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A piece with no operator is just its number.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use numbers 0 to 99 joined by +, - or *.",
+      "visual": "sequence"
+    }
+  ]
+}

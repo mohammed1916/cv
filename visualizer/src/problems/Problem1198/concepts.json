@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest value that appears in every row of a sorted matrix.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep one pointer per row and advance the rows whose front is smaller than the largest front.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If a row runs out, no common value exists.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is rectangular with 1 up to the limit rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row is strictly increasing with values from 0 to the limit.",
+      "visual": "grid"
+    }
+  ]
+}

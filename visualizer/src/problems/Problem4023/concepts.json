@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Serve all requested floors with the lowest waiting cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the visited interval one end at a time and charge distance times waiting requests.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The visited floors always form one interval.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with start and floors.",
+      "visual": "sequence"
+    },
+    {
+      "text": "start is from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "floors has 1 to 8 values from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

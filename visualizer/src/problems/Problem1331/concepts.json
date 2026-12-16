@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each number with its rank among the distinct values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the distinct values, give them ranks starting at 1, and map each number to its rank.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty array gives an empty result.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use at most 12 integers from -20 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove every copy of a value from an array in place and report the new length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Copy each element that is not the target value to the write position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Order of kept values may stay the same.",
+      "visual": "sequence"
+    },
+    {
+      "text": "If nothing matches, the array is unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an integer array within the size limit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "val is an integer within its range.",
+      "visual": "sequence"
+    }
+  ]
+}

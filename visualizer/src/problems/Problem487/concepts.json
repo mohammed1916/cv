@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of ones if at most one zero can be flipped.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window that holds no more than one zero and track its largest width.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An array of all ones needs no flip.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 12 entries of 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

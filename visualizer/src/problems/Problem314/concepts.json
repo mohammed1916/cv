@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List node values column by column from left to right.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Run a breadth-first search while tracking each node's column number.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Nodes in the same row and column keep top-to-bottom order.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a level-order array of integers and nulls.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most A characters that n key presses can produce.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each count, try pressing A or pasting a block copied earlier.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Select all and copy together cost two presses.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a positive integer within the shown limit.",
+      "visual": "sequence"
+    }
+  ]
+}

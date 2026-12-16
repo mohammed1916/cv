@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group odd-position nodes first, then even-position nodes, keeping order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk two chains in one pass and link the odd chain to the even head.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A list with fewer than three nodes is unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a list of at most 10000 node values.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

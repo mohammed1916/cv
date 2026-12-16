@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Read the binary value stored in a linked list of bits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Double the running value and add the bit in the current node.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single node returns its own bit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "head has 1 to 20 bits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each bit is 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

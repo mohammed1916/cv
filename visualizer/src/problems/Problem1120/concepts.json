@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest average value of any subtree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Return sum and count from each node post-order and track the best average.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A leaf subtree has an average equal to its own value.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array of 1 to the maximum nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "The first entry is not null; values are non-negative integers or null.",
+      "visual": "tree"
+    }
+  ]
+}

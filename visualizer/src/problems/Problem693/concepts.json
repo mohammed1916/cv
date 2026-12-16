@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the bits of n alternate between 0 and 1.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write n in binary and compare each pair of neighbouring bits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two equal neighbouring bits end the check.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a positive integer within the limit.",
+      "visual": "sequence"
+    }
+  ]
+}

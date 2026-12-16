@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the tail reversal of a digit string that gives the best result.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Price every tail reversal in one sweep, since only its link into the prefix changes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Reversing nothing is allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is 1 to 30 decimal digits, with or without quotes.",
+      "visual": "sequence"
+    }
+  ]
+}

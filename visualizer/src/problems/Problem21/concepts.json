@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join two sorted chains into one sorted chain.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Attach the smaller front node and advance that chain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When one chain ends the other is attached whole.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Either chain may be empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each list is a sorted JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each list has at most 50 nodes with values from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

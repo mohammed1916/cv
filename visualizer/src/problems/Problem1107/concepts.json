@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many users had their first login on each date within a window.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "next": {
+    "text": "Find each user's first login date and group by it.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "boundaries": [
+    {
+      "text": "Only first logins count, not repeated ones.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The Traffic table has 1 to 12 rows with the expected columns.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ]
+}

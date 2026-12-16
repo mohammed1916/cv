@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep the best non-adjacent sum while the list changes one value at a time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "After each update, recompute the best sum with a pick or skip table across positions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty choice is allowed, so the sum is never negative.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds a few small integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [position, value] with the position inside nums.",
+      "visual": "sequence"
+    }
+  ]
+}

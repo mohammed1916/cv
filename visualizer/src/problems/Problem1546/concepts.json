@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the largest number of disjoint subarrays with the target sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan with prefix sums in a set, and close a subarray when a needed earlier prefix is present, then reset the set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Subarrays may not overlap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "After a closed subarray, only later prefixes may be used.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"nums\": [1, 2, 3], \"target\": 3}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums is a list of 1 to 30 integers from -9 to 9.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "target is an integer from -20 to 20.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

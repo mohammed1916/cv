@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the values of nodes whose grandparent has an even value.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk down carrying the parent and grandparent, and add the node when the grandparent is even.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Nodes in the top two levels have no grandparent.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is a level-order list of 1 to 15 entries.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are from 1 to 100 or null.",
+      "visual": "tree"
+    }
+  ]
+}

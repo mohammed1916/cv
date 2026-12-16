@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the chain in blocks of k nodes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check k nodes are ahead, reverse that block, and join it to the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A final block shorter than k stays in order.",
+      "visual": "sequence"
+    },
+    {
+      "text": "With k of one nothing changes.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has a list of integers and a k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is between 1 and the list length.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that every two neighbouring ones are separated by at least k zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remember the index of the last one, and compare the gap at each new one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first one has no earlier one to check.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k equal to zero always passes.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object like {\"nums\": [1,0,1], \"k\": 2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums must have between 1 and 30 entries.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every entry of nums must be 0 or 1.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build every distinct binary search tree that uses the values 1 to n.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pick each value in a range as the root and combine every left and right subtree shape.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty range yields a single empty subtree, so every root choice still combines.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter n as a whole number.",
+      "visual": "tree"
+    },
+    {
+      "text": "n is from 1 to 8.",
+      "visual": "tree"
+    }
+  ]
+}

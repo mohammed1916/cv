@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Repeat local rise and fall rules until the array stops changing and report the final array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the next round from the old round for every interior cell at once.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first and last cells never change.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has a limited number of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a bounded integer.",
+      "visual": "sequence"
+    }
+  ]
+}

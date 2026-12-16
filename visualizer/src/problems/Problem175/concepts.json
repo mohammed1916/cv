@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Show every person with their address, leaving the address blank if none exists.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Join each person to the matching address row by person id.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A person without an address still appears with empty address fields.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with person and address arrays.",
+      "visual": "grid"
+    },
+    {
+      "text": "personId values in person are unique integers.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every point that lies on the boundary of the smallest fence around all points.",
+    "visual": null,
+    "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+  },
+  "next": {
+    "text": "Sort the points, then build the lower and upper hull, keeping points on the same line.",
+    "visual": null,
+    "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+  },
+  "boundaries": [
+    {
+      "text": "Collinear points on an edge stay on the fence.",
+      "visual": null,
+      "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+    },
+    {
+      "text": "A turn the wrong way removes the last kept point.",
+      "visual": null,
+      "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a non-empty list of distinct integer [x, y] points.",
+      "visual": null,
+      "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+    }
+  ]
+}

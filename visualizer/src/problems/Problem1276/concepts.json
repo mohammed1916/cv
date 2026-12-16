@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many jumbo and small burgers use all tomato and cheese exactly.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Solve the two linear equations and check that both counts are nonnegative whole numbers.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If no whole solution exists, the answer is empty.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tomatoSlices is an integer from 0 to 1000000.",
+      "visual": "bars"
+    },
+    {
+      "text": "cheeseSlices is an integer from 0 to 1000000.",
+      "visual": "bars"
+    }
+  ]
+}

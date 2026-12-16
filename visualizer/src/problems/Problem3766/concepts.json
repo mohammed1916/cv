@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find, for each value, the fewest steps to a binary palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search nearby values in both directions for the closest binary palindrome.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value already palindromic costs zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 12 values from 1 to 200.",
+      "visual": "sequence"
+    }
+  ]
+}

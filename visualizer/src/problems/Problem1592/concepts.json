@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Spread the spaces evenly between the words and put the extras at the end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the spaces and words, divide the spaces by the gaps, and add the remainder at the end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single word gets all spaces at the end.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The output has the same length as the input.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the text as a string.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "The text must be 1 to 100 characters long.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Use lowercase letters and spaces only.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

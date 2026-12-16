@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Trace the outline formed by overlapping rectangular buildings, listing each change in height.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sweep over building edges and keep a max-heap of active heights.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A key point is emitted only when the maximum active height changes.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter buildings as triples [left, right, height].",
+      "visual": "sequence"
+    }
+  ]
+}

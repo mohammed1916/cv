@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Finish all laps in the least total time, choosing when to change tires with a fixed penalty.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the best time for each stretch on one tire, then combine stretches with dynamic programming.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A tire slows down geometrically after each lap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A change costs a fixed amount and starts a new stretch.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 3 tire types, each with a first-lap time from 1 to 5 and a growth of 2 or 3.",
+      "visual": "sequence"
+    },
+    {
+      "text": "changeTime is from 1 to 10 and the laps are limited.",
+      "visual": "sequence"
+    }
+  ]
+}

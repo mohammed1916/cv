@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect as many candies as possible by opening boxes you can reach.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Open the next box in the queue, take its candies and keys, and queue the boxes inside.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A locked box waits until a key for it appears.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "This view accepts 1 to 24 boxes.",
+      "visual": "graph"
+    },
+    {
+      "text": "The input has status, candies, keys, containedBoxes and initialBoxes.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a binary string that differs from every given string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Flip the diagonal bit of each string.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One string of length one gives its opposite.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each string is binary.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are as many strings as the length.",
+      "visual": "sequence"
+    }
+  ]
+}

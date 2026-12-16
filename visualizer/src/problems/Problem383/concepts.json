@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the note can be built from the magazine letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the magazine letters, then spend one for each note letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty note can always be built.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both strings use lowercase letters a to z only.",
+      "visual": "sequence"
+    }
+  ]
+}

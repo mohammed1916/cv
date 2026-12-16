@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Link cities that share a divisor above the threshold, then say whether each query pair is in the same group.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "For every divisor d above the threshold, union d with each of its multiples, then compare roots for each query.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "With threshold 0 every city shares divisor 1 and all merge together.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 1 to 30.",
+      "visual": "graph"
+    },
+    {
+      "text": "threshold is 0 to n.",
+      "visual": "graph"
+    },
+    {
+      "text": "There are 1 to 10 queries.",
+      "visual": "graph"
+    }
+  ]
+}

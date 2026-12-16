@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose how far down each column is painted so the white cells beside painted ones add up to the most.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try every set of column heights and score each one by the white cells touching a taller neighbour.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Heights run from 0 (untouched) to n rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "A painted cell never scores itself.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object holding a square grid.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid is n by n with n from 1 to 5.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is a whole number from 0 to 99.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support moves on a board and report a winner as soon as a line fills.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep row, column and diagonal counters per player and check after each move.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A move updates only its own row, column and diagonals.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a board size n and a list of [row, col, player] moves.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

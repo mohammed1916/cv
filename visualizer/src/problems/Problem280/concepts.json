@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder an array so it zigzags: low, high, low, high.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan once and swap a pair whenever the required order is broken.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Fixing a pair never breaks the earlier pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of at least one value.",
+      "visual": "sequence"
+    }
+  ]
+}

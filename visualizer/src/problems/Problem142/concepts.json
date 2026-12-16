@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the node where the cycle begins.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "After the pointers meet, restart one at the head and move both one step at a time.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "They meet again exactly at the cycle entrance.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a values array and a cycle position.",
+      "visual": "graph"
+    },
+    {
+      "text": "The values array may not be empty.",
+      "visual": "graph"
+    }
+  ]
+}

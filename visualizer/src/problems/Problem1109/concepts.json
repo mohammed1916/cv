@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the total seats booked on each flight from range bookings.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add seats at the start of each booking and subtract just after the end, then sum prefixes.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The range is inclusive, so the subtraction goes one position past the end.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 40.",
+      "visual": "bars"
+    },
+    {
+      "text": "bookings has 1 to 20 entries.",
+      "visual": "bars"
+    }
+  ]
+}

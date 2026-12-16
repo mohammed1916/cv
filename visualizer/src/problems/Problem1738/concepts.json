@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the kth largest XOR over origin anchored rectangles.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Build a 2D prefix XOR and sort or heap the values.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Every cell value is a rectangle from the origin.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 6 rows and columns.",
+      "visual": "grid"
+    }
+  ]
+}

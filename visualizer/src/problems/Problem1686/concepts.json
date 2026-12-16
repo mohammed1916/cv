@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Two players choose stones with different personal values; decide who ends higher.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort stones by combined value and alternate taking from the top.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal totals give a draw.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "alice and bob are equal length lists of 1 to 16 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

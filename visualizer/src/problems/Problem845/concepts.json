@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest stretch that rises to a peak and then falls.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the rising run into each index and the falling run out of it, then join them at peaks.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A mountain needs at least one step up and one step down.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 60 integers from 0 to 10000.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add one letter to a string to create as many copies of a two-letter subsequence as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the matches, then compare inserting the first pattern letter at the front against the second at the end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When both pattern letters are equal, the count comes from choosing pairs.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with text and pattern.",
+      "visual": "sequence"
+    },
+    {
+      "text": "text is lowercase letters only.",
+      "visual": "sequence"
+    },
+    {
+      "text": "pattern is exactly two lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

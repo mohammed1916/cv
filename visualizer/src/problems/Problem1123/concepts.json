@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest common ancestor of all of the deepest leaves.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Return depth and node from each subtree, and choose the parent when both depths match.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If one side is deeper, the answer comes from that side alone.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array of 1 to 15 entries starting with a value.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are unique integers from 0 to 99, or null.",
+      "visual": "tree"
+    }
+  ]
+}

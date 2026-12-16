@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count words that use only allowed letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Make a set of allowed letters and test each word letter by letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty set accepts no nonempty word.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "allowed and words are lowercase strings.",
+      "visual": "sequence"
+    }
+  ]
+}

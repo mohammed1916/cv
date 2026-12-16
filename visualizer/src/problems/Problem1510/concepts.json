@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the first player wins a stone game where each move removes a square number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each count of stones, mark it winning if some square leaves a losing count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero stones is a losing position for the player to move.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A position is winning if any move reaches a losing one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a whole number of stones, from 1 to 60.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Enter a number of stones from 1 to 60.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

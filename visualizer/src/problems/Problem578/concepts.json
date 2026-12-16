@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the question with the highest answer rate.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count submissions and answers per question, then divide and pick the top rate.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A question with no submissions has a rate of zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Equal rates are broken by the smaller id.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has a questions list and an answers list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Question ids are unique.",
+      "visual": "sequence"
+    }
+  ]
+}

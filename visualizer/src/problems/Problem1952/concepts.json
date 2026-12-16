@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a number has exactly three divisors.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count divisors up to the square root.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One has a single divisor.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The number is a small positive integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the maximum.",
+      "visual": "sequence"
+    }
+  ]
+}

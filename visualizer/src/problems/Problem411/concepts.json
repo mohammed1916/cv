@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest abbreviation of the word that no dictionary word shares.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try masks of letters kept, shortest first, and test them against the dictionary.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only dictionary words of the same length can clash.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Word on the first line, dictionary words on later lines, lowercase only.",
+      "visual": "sequence"
+    }
+  ]
+}

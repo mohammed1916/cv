@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many stones the first player can collect when both players play best.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each remaining suffix and take limit, try every allowed take and keep the best result.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The take limit grows to the larger of itself and the number just taken.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "piles holds 1 to 10 pile sizes.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each pile is a whole number from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

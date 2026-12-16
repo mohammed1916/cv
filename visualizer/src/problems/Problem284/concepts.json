@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add a peek operation to an iterator without losing the next value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Cache one upcoming value so peek reads it and next consumes it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Calling next after the last value is not allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a list of values plus a list of operations, at most 1000 values.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to make all elements equal, where each move adds 1 to n-1 elements.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Treat each move as lowering one element and sum the gaps to the minimum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An array of equal values needs zero moves.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Write comma-separated integers, at least one.",
+      "visual": "sequence"
+    }
+  ]
+}

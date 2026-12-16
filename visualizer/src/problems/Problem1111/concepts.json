@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a valid bracket string into two valid ones so the deepest nesting is as small as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Give each bracket to group 0 or 1 by the parity of its depth.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Alternating by depth balances the two groups.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has 2 to 100 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only ( and ) may appear and they must be balanced.",
+      "visual": "sequence"
+    }
+  ]
+}

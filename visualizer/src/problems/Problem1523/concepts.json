@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the odd numbers between two bounds.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use the count of odd values up to each bound and subtract.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both bounds are included.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The count up to n is the integer half of n plus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"low\": 3, \"high\": 7}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "low and high must be integers.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Use integers with 0 <= low <= high <= 1000000000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

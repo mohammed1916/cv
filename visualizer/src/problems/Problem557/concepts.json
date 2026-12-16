@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the letters of each word while keeping word order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find each word boundary and reverse inside it with two pointers.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Spaces stay where they are.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has printable characters only.",
+      "visual": "sequence"
+    },
+    {
+      "text": "No leading or trailing space.",
+      "visual": "sequence"
+    }
+  ]
+}

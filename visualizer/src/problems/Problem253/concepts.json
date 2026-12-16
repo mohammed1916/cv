@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest rooms needed to hold all meetings.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by start and keep a min-heap of end times, reusing a room when the earliest ending is free.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The heap size at its largest is the answer.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [start, end] pairs as a JSON array.",
+      "visual": "sequence"
+    }
+  ]
+}

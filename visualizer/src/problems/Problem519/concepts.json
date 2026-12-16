@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flip a random zero cell of a matrix and support resetting.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Map a random index to a cell, swapping the used slot to the end of the virtual list.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Reset clears the swap record so all cells are available again.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with m, n and a draws list.",
+      "visual": "grid"
+    },
+    {
+      "text": "m and n are at least 1.",
+      "visual": "grid"
+    },
+    {
+      "text": "The picture limits m times n.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the area of the biggest piece left after all the cuts.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort each set of cuts with the edges added; the answer is the biggest horizontal gap times the biggest vertical gap.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The edges of the cake count as cuts.",
+      "visual": "bars"
+    },
+    {
+      "text": "The area can be large, so it is reduced by a modulus.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with h, w, horizontalCuts and verticalCuts.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "h and w are integers from 2 to 1000000000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

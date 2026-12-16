@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a binary tree from leaf values in order so the sum of internal values is as small as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a monotonic stack and merge each smaller leaf with its smaller neighbor.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each internal value is the product of the largest leaves of its two subtrees.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "leaves has 2 to 30 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each leaf is an integer from 1 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

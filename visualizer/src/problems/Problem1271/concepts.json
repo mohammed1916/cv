@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a decimal number into its hexspeak string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Convert to uppercase hexadecimal and map 0 to O and 1 to I.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any digit from 2 to 9 makes the answer an error.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a positive decimal string with no leading zero.",
+      "visual": "sequence"
+    }
+  ]
+}

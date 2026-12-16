@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group hydrogen and oxygen arrivals into molecules of two hydrogens and one oxygen.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use semaphores that admit at most two H and one O per molecule round.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A molecule must complete before atoms of the next one pass the gate.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON object with a water key.",
+      "visual": "sequence"
+    },
+    {
+      "text": "water must be a string.",
+      "visual": "sequence"
+    }
+  ]
+}

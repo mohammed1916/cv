@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete every subtree whose values sum to zero and count what is left.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit children first, add their sums, and drop a subtree whose total is zero.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A subtree with a zero total disappears even if it holds non-zero values.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "parent and value arrays have the same length.",
+      "visual": "tree"
+    },
+    {
+      "text": "parent[0] is -1 for the root.",
+      "visual": "tree"
+    }
+  ]
+}

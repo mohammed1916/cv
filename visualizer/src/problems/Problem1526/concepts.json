@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest range increments to reach the target from zeros.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add every rise from one value to the next, since each rise needs new increments.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The first value counts as a rise from zero.",
+      "visual": "bars"
+    },
+    {
+      "text": "Falls do not add operations.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1 to 12 integers from 0 to 50.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

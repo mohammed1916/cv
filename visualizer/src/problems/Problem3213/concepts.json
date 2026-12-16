@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a target string from words at the lowest total cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Match words at every position and keep the cheapest cost for each reachable prefix.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no word can continue a prefix, the target is unreachable.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with target, words and costs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target and words are short lowercase strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "costs has one positive integer per word.",
+      "visual": "sequence"
+    }
+  ]
+}

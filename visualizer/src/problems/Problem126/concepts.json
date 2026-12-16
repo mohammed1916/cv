@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every shortest chain of one-letter changes from the start word to the end word.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Build a breadth-first level graph, then walk back from the end word along shortest parents.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Words that do not appear in the list cannot be used as steps.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with beginWord, endWord and wordList.",
+      "visual": "graph"
+    },
+    {
+      "text": "Words are 1 to 5 lowercase letters of equal length.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that every node of the tree holds the same value.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit each node and compare it with the root value.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A tree of one node is uniform.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order list of 1 to 31 entries with null for a missing node.",
+      "visual": "tree"
+    }
+  ]
+}

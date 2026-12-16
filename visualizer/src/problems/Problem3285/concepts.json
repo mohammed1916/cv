@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the mountain positions whose left neighbour is taller than the threshold.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Scan from index 1 and compare the previous height with the threshold.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Index 0 has no left neighbour, so it is never stable.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with height and threshold.",
+      "visual": "bars"
+    },
+    {
+      "text": "height has 3 to 12 values from 1 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "threshold is from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

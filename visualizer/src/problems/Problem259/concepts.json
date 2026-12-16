@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the triples whose sum is below a target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix one index, then move two pointers inward on the sorted rest, counting whole ranges at once.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the smallest and largest pair is below target, every middle choice counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [nums, target] as a JSON array.",
+      "visual": "sequence"
+    }
+  ]
+}

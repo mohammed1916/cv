@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the nodes reachable within a move budget in a graph with subdivided edges.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run Dijkstra over original nodes, then count how many subdivision nodes each edge gives from both ends.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "An edge cannot give more subdivision nodes than it holds.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 12.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges are [u, v, count] and maxMoves is a non-negative integer.",
+      "visual": "graph"
+    }
+  ]
+}

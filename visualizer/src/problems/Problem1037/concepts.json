@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that three points are distinct and not on one straight line.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare the cross product of the two edge vectors to zero.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Two equal points make the three points collinear.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give exactly three [x, y] points.",
+      "visual": "grid"
+    }
+  ]
+}

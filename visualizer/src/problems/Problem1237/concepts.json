@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every positive pair whose hidden increasing function value equals the target.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Start with x small and y large, and move whichever pointer brings the function closer to the target.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The function grows in both arguments, which is why two pointers work.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "z is an integer from 1 to 100.",
+      "visual": "grid"
+    },
+    {
+      "text": "operation is sum or product.",
+      "visual": "grid"
+    }
+  ]
+}

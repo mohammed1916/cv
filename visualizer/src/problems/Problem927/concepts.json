@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a list of zeros and ones into three parts that all read the same binary value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the ones, split them into three equal groups, and check the three parts match from each first one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If there are no ones, any valid split works.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 3 to 100 values, each 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

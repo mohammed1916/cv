@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether every index can be linked when values share a prime factor.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Union each index with the primes of its value and check for one component.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A single value needs no links, and a value of 1 can connect to nothing.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of integers from 1 to 100.",
+      "visual": "graph"
+    },
+    {
+      "text": "The list is short.",
+      "visual": "graph"
+    }
+  ]
+}

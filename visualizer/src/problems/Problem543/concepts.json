@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest path between any two nodes of a tree, counted in edges.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute each node's height and update the best sum of the two child heights.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The longest path may skip the root.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order array with null for missing children.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root is not null.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from -100 to 100.",
+      "visual": "tree"
+    }
+  ]
+}

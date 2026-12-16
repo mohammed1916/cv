@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the highest altitude along the route starting from zero.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add each gain to a running altitude and keep the maximum.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The start altitude counts.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 40 gains from -100 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

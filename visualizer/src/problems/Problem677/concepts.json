@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add the values of all keys that start with a prefix.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the latest value per key and sum the keys that begin with the prefix.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Inserting a key again replaces its value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Insert needs a lowercase word and a value; sum needs a prefix.",
+      "visual": "sequence"
+    }
+  ]
+}

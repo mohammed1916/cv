@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest subtree that contains all the deepest nodes.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Return depth and a candidate from each child, and pick the node where depths are equal.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If one child is deeper, the answer is inside that side.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is a level-order array of 1 to 63 integers or null, and the root is not null.",
+      "visual": "tree"
+    }
+  ]
+}

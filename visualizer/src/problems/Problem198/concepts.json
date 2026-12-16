@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick non-adjacent houses to rob for the largest total.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each house, take the better of skipping it or adding it to the best from two houses back.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "One house means the answer is its value.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 100 house values as a JSON array.",
+      "visual": "sequence"
+    }
+  ]
+}

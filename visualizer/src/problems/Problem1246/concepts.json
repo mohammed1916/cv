@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest removal moves needed to clear the array when each move deletes a palindromic block.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill the table by range length, pairing equal ends after the middle is cleared.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A range of one element costs one move.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has a limited number of integers.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every value is an integer.",
+      "visual": "grid"
+    }
+  ]
+}

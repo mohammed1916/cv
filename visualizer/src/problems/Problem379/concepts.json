@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Hand out free slot numbers, check one, and take slots back.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "next": {
+    "text": "Take the next number from the free pool and mark it used.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "boundaries": [
+    {
+      "text": "Releasing a slot that is already free changes nothing.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "maxNumbers is an integer from 1 to 10000.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    },
+    {
+      "text": "operations is an array of get, check or release calls.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ]
+}

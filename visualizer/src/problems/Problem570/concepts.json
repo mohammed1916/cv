@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the managers who have at least five direct reports.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group employees by manager and keep groups with enough members.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Employees without a manager are not counted.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row is id, name, managerId.",
+      "visual": "grid"
+    },
+    {
+      "text": "Id is an integer.",
+      "visual": "grid"
+    }
+  ]
+}

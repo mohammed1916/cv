@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Map each position of one array to a position of its anagram copy.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record the positions of each value in the second array and look up every value of the first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicate values can reuse any valid position of the second array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds two arrays, the second a shuffle of the first.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of words in any one sentence.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the words of each sentence and keep the biggest count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Words are separated by single spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The count of words is the number of spaces plus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 sentences.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each sentence is lowercase words separated by single spaces, at most 40 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

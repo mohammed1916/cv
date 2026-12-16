@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the k values farthest from the median, breaking ties by the larger value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort, find the median, then take from the two ends comparing their distance.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The median is the middle value of the sorted array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Equal distances prefer the larger value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with arr and k.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "arr is a list of 1 to 1000 integers from -1000 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "k is an integer from 1 to the length of arr.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

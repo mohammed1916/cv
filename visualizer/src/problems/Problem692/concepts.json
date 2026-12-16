@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the k most frequent words, ordered by count then alphabetically.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each word, sort by count and then by letters, and keep the first k.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Equal counts are ordered alphabetically.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Words are lowercase and k is at most the number of distinct words.",
+      "visual": "bars"
+    }
+  ]
+}

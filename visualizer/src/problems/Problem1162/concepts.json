@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the water cell whose nearest land is as far away as possible.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Start from every land cell at once and expand outward one ring at a time.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the grid is all land or all water the answer is minus one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is square, 1 to 6 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every cell is 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

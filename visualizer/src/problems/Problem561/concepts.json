@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair up numbers to maximize the sum of the smaller number in each pair.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort and add every second element starting from the first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Sorting puts the closest values together so the smaller ones lose least.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The length is even.",
+      "visual": "sequence"
+    }
+  ]
+}

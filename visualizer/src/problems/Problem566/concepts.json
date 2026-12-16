@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reshape a matrix into a new row and column count if possible.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read cells in row order and write them into the new shape.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the cell counts differ, return the original.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with mat, r and c.",
+      "visual": "grid"
+    },
+    {
+      "text": "mat has 1 to 100 rows and columns.",
+      "visual": "grid"
+    }
+  ]
+}

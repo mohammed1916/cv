@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick equally long nonempty subsequences from two arrays to make the dot product as large as possible.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table where each cell takes the best of pairing the two values, or skipping one side.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Both subsequences must be nonempty, so negatives can force a negative answer.",
+      "visual": "grid"
+    },
+    {
+      "text": "Pairing a cell may start fresh or extend the diagonal.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"nums1\": [...], \"nums2\": [...]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums1 is a list of 1 to 12 integers from -10 to 10.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums2 is a list of 1 to 12 integers from -10 to 10.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

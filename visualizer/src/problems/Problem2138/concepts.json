@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cut a string into groups of size k and pad the last group with a fill letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take k letters at a time and fill the last group when it is short.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the last group can be shorter than k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "If the length divides evenly, no fill is used.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "fill is a single lowercase letter.",
+      "visual": "sequence"
+    }
+  ]
+}

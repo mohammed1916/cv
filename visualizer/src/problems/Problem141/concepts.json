@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether following next pointers ever loops back.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Move a slow pointer by one and a fast pointer by two.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If the fast pointer reaches the end, there is no cycle.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give values and an optional cycle position.",
+      "visual": "graph"
+    },
+    {
+      "text": "The position is an integer or means no cycle.",
+      "visual": "graph"
+    }
+  ]
+}

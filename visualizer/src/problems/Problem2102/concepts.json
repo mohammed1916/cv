@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the locations in rank order, one more each time a get is asked, while new locations keep joining.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "On a get, take the next best location after the ones already returned.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The k-th get returns the k-th best of everything added so far.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Ties on score break by name order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to the operation limit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each add has a unique lowercase name and a score; a get needs at least one location added first.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a word has an abbreviation that no other dictionary word shares.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the short form of the query and compare it against a map of abbreviations.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word equal to the dictionary word that owns the abbreviation still counts as unique.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a dictionary and a list of queries, all lowercase words.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

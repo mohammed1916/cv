@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect the most cherries on a trip down and back across a grid with obstacles.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Treat it as two walkers moving together down the grid and fill a table over steps and rows.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the end cell is unreachable the answer is zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a grid of one, zero and minus one.",
+      "visual": "grid"
+    }
+  ]
+}

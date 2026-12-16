@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the difference between the largest and smallest value of every contiguous subarray.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Rewrite the sum as the total of maxima minus the total of minima, using monotonic stacks.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A single element has range zero.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each element counts as the maximum or minimum for a block of subarrays.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 30 integers between -1000 and 1000.",
+      "visual": "bars"
+    }
+  ]
+}

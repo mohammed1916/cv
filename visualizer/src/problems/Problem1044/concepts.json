@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring that occurs at least twice in the text, with overlaps allowed.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search on the length, checking whether any substring of that length repeats.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If a length works, every shorter length works too, which is why binary search is valid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text is a JSON string of 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

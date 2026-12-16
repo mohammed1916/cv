@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Minimise the spread of the array after changing up to three values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort and compare the four ways to remove some from the left and the rest from the right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With four or fewer values, the answer is zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Removing from both ends gives only four useful choices.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1 to 20 integers from -1000 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

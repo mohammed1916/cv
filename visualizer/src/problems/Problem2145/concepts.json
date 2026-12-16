@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many starting values keep every hidden value within the lower and upper bounds.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build prefix sums of the differences and compare their spread with the allowed range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The sequence shape is fixed once the first value is chosen.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The count is the allowed range minus the spread, never below zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "differences holds 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "lower and upper are integers with lower no more than upper.",
+      "visual": "sequence"
+    }
+  ]
+}

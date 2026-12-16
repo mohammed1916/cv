@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest rectangle sum that does not exceed k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fix two rows, collapse to column sums, then search prefix sums with an ordered set.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If a rectangle equals k exactly, stop early.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a matrix and an integer k.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

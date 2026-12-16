@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the widest level of the tree, counting missing nodes between the ends.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Number nodes like a complete tree and subtract the first from the last at each level.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Missing nodes in the middle still count toward the width.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is given in level-order form with nulls.",
+      "visual": "tree"
+    }
+  ]
+}

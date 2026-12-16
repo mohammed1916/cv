@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add two numbers written in base minus two and return the sum in the same base.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add digit by digit from the right, and fold the carry with its negative-base rule.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The result must not have leading zeros except for the value zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each array has 1 to the maximum digits, with only 0 and 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "No number has leading zeros unless it is a single digit.",
+      "visual": "sequence"
+    }
+  ]
+}

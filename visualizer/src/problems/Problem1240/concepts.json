@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cover an n by m rectangle with the fewest squares of whole-number sides.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place the largest fitting square in the first empty cell, backtrack over smaller sizes, and prune branches that cannot beat the best.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A square rectangle needs just one tile.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and m are whole numbers from 1 to 8.",
+      "visual": "grid"
+    }
+  ]
+}

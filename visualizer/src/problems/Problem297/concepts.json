@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a binary tree into a string and rebuild the same tree from it.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Write nodes in preorder with markers for empty children, then read them back in order.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty tree becomes just the empty marker.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a level-order array of integers and nulls.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

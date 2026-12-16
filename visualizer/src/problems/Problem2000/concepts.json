@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the prefix up to the first match of a letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the first match and reverse that segment.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No match leaves the word unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The word is lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The target is one lowercase letter.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest refuelling stops needed to reach the target.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Drive as far as fuel allows, pushing passed stations into a max-heap, and refuel with the largest when stuck.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If the heap is empty when fuel runs out, the target is unreachable.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "target, start fuel and stations [position, fuel] are integers.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a stack using only queues.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "After each push, rotate the queue so the newest item is at the front.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pop and top read the front, and empty checks the queue size.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter calls such as [[\"push\",4],[\"top\"],[\"pop\"]], at most 100.",
+      "visual": "sequence"
+    }
+  ]
+}

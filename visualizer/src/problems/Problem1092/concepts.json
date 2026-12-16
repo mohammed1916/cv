@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the shortest string that contains both given strings as subsequences.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the longest common subsequence table, then walk it to merge the strings.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Shared letters are written once, and the rest are inserted in order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "str1 and str2 are 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

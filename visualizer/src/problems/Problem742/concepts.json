@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the leaf nearest to a node with a given value.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Add parent links, then search outward from the target level by level until a leaf appears.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If the target is itself a leaf the answer is the target.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a level-order tree and the target value.",
+      "visual": "tree"
+    }
+  ]
+}

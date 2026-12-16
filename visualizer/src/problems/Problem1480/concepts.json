@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the running total after each element.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a running sum and write it after every value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first output equals the first input.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Negative values lower the running total.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 1 to 200 integers.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every value must be an integer.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every value must be from -1000 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

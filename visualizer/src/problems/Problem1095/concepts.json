@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest index of a target in a mountain array using as few reads as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the peak by binary search, then binary search each side.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the target is not present, the answer is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mountain holds 3 to 40 integers from 0 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

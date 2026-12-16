@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Give each score a dense rank, with the highest score ranked first.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Order by score descending and increase the rank only when the score changes.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Equal scores share a rank and the next rank has no gap.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter rows with an integer id and a numeric score.",
+      "visual": "grid"
+    },
+    {
+      "text": "id values are unique.",
+      "visual": "grid"
+    }
+  ]
+}

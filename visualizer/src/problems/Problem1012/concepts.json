@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the numbers up to n that contain at least one repeated digit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the numbers with all distinct digits, then subtract that from n.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers with fewer digits than n are counted by position choices.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give n from 1 to 1,000,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

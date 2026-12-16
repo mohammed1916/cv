@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most gold collectible on a path that never revisits a cell and starts anywhere with gold.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run depth-first search from every gold cell, marking visited cells and unmarking on return.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Cells with no gold cannot be entered.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 5 rows and 1 to 5 columns, all rows of equal width.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is a whole number from 0 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

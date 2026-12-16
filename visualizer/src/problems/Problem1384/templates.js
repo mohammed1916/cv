@@ -16,7 +16,7 @@ export const template = {
   similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Daily amount', text: 'Divide each period's total by its number of days to get a daily rate, then sum by year.' },
+    { name: 'Daily amount', text: 'Divide the total of each period by its number of days to get a daily rate, then sum by year.' },
     { name: 'Leap years', text: 'Use the actual day count of each year rather than 365 for the split.' },
     { name: 'Recursive calendar', text: 'Generate the dates with a recursive CTE before joining.' },
   ],

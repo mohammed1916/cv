@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a start point can reach a target by adding one coordinate to the other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Work backwards from the target, replacing the larger coordinate with its remainder.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The target must never shrink below the start in either coordinate.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the start and target coordinates.",
+      "visual": "sequence"
+    }
+  ]
+}

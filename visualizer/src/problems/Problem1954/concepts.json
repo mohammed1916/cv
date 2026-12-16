@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest square garden that holds enough apples.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Add each ring of apples and stop once the total is enough.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A small target is met by the first ring.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The target is a positive integer.",
+      "visual": "grid"
+    },
+    {
+      "text": "The visual accepts a large range using a formula.",
+      "visual": "grid"
+    }
+  ]
+}

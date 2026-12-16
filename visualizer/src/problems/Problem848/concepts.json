@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Shift each letter by the sum of the shifts at its position and after it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from the right keeping a running shift total modulo 26 and rotate each letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Letters wrap from z back to a.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 40 lowercase letters and shifts has one value per letter.",
+      "visual": "sequence"
+    }
+  ]
+}

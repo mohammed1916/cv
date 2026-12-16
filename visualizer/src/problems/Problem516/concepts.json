@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the longest palindromic subsequence of a string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a table over ranges, extending when ends match and otherwise taking the better inner range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single letter is a palindrome of length one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use at least one lowercase letter.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only letters a to z are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

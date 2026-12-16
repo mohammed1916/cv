@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the fewest distinct values so that removing all their copies deletes at least half the array.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value, then take the most frequent values first until the removed total reaches half.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Stop as soon as the removed count reaches half the length.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has an even length from 2 to 14.",
+      "visual": "bars"
+    },
+    {
+      "text": "Every value is an integer from 1 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

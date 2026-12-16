@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the total area covered by a set of rectangles, counting overlaps once.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Cut at every x edge into slabs and merge the covered y ranges inside each slab.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The area can be large, so it is reduced modulo 10^9 + 7.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 rectangles [x1, y1, x2, y2] with x1 < x2 and y1 < y2.",
+      "visual": "grid"
+    }
+  ]
+}

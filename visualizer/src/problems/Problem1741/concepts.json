@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum each employee time spent in the office per day.",
+    "visual": null,
+    "note": "SQL table problem; no listed visual fits rows and columns."
+  },
+  "next": {
+    "text": "Group by employee and day and sum out minus in.",
+    "visual": null,
+    "note": "SQL table problem; no listed visual fits rows and columns."
+  },
+  "boundaries": [
+    {
+      "text": "Multiple visits in one day add together.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 30 rows with emp_id and event_day.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    }
+  ]
+}

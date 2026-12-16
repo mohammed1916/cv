@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most frequent values in a binary search tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree in order so equal values come together, and track the current run length.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicates sit next to each other in order, so one pass without a map works.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order array with null for missing children.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root is not null.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from -10^5 to 10^5.",
+      "visual": "tree"
+    }
+  ]
+}

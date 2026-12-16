@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add two binary strings and return the sum as a binary string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the current bits plus carry, write one bit, and carry the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A leftover carry adds one bit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Strings may differ in length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each string has 1 to 10000 bits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only zeros and ones are used, with no leading zero.",
+      "visual": "sequence"
+    }
+  ]
+}

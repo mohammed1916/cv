@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Score a guess by counting exact position matches and right-digit wrong-position matches.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count exact hits first, then use digit counts for the remaining matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A digit counts at most as many times as it appears in both strings.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a secret and a guess of digits separated by a comma, same length.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

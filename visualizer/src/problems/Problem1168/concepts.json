@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to supply water to every house with wells and pipes.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Add a virtual well node linked to each house at its well cost, then build a spanning tree on the cheapest edges.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each house is connected either by its own well or through pipes to a house that has water.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "wells holds the well cost for each house.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each pipe is [house, house, cost].",
+      "visual": "graph"
+    }
+  ]
+}

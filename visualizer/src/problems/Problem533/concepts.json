@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count black pixels in columns with exactly N blacks whose rows match.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "A column qualifies when it has N blacks and every row with a black there is identical.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The shared row pattern must also hold N blacks.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with picture and N.",
+      "visual": "grid"
+    },
+    {
+      "text": "N is a positive integer.",
+      "visual": "grid"
+    }
+  ]
+}

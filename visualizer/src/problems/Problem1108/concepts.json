@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rewrite an address by replacing every dot with a bracketed dot.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the characters and replace each dot as you copy.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only dots change; digits stay as they are.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "value is a JSON string of four dot-separated digit groups.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use at most 15 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest leading queries that can bring every element to exactly zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each prefix of queries with a subset-sum table per element.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no prefix works the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums and queries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 6 values from 0 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 8 queries, each [l, r, val] inside nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "val is from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

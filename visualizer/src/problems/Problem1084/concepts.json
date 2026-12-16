@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find products sold only within a given date window.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "next": {
+    "text": "Group sales per product and keep those whose earliest and latest dates fall inside the window.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "boundaries": [
+    {
+      "text": "A single sale outside the window removes the product.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Product and Sales tables each have 1 to 12 rows with the expected columns.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ]
+}

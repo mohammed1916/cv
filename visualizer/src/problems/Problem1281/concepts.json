@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the digit product minus the digit sum of a number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the next digit and update both the running product and the running sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single digit gives a difference of zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

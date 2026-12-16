@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the child arrays describe exactly one valid binary tree on all n nodes.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Find the one node that is nobody's child, then walk down from it and count the nodes reached.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A node with two parents makes the structure invalid.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 12.",
+      "visual": "graph"
+    },
+    {
+      "text": "leftChild and rightChild each have n entries.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each child is -1 or a node index from 0 to n - 1.",
+      "visual": "graph"
+    }
+  ]
+}

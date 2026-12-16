@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest single-step moves to make all elements equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move every element to the median and sum the distances.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any median works when the count is even.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 100000 integers within 10^9 in absolute value.",
+      "visual": "sequence"
+    }
+  ]
+}

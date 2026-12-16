@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the fewest brackets so the remaining brackets are balanced.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right with a stack of open positions and mark any close bracket that has no partner.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Letters are never removed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has 1 to 40 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "It uses only lowercase letters and parentheses.",
+      "visual": "sequence"
+    }
+  ]
+}

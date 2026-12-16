@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the subarrays of odd length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each element, count the odd length subarrays containing it and add its value times that count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The count uses the number of choices to the left and right.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Odd lengths come from picking both sides of the same parity.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"arr\": [2, 1, 3]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "arr is a list of 1 to 30 integers from -100 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

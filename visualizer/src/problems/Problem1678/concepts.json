@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Translate a command made of G, () and (al) into the intended string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the command and for each G append G, for each () append o, and for each (al) append al.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The tokens are matched in order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The command is up to 100 characters made only of G, (), and (al).",
+      "visual": "sequence"
+    }
+  ]
+}

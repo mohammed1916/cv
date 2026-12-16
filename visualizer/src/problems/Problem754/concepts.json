@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to reach a target on a number line where move i has length i and either direction.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add moves until the sum passes the target with matching parity of the surplus.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The target can be taken as its absolute value by symmetry.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is one integer target.",
+      "visual": "sequence"
+    }
+  ]
+}

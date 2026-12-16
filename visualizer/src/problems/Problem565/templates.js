@@ -1,13 +1,22 @@
-import { meta } from './meta';
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 import { python } from './algorithm';
 
-// Template stub for the guided pipeline: this folder's own Python solution. No similar problems are authored yet,
-// so the Similar and Compare stages list none.
 export const template = {
-  category: meta.tags?.[0] ?? 'General',
-  pattern: meta.description,
-  templateName: meta.slug,
-  title: meta.title,
-  similarProblems: [],
+  category: "Cycle detection",
+  pattern: "Visited marking along chains",
+  templateName: "visited-marking-along-chains",
+  title: "Array Nesting",
+  similarProblems: [
+    { number: 287, title: "Find the Duplicate Number", relation: 'similar_to', pattern: "visited marking along chains" },
+    { number: 41, title: "First Missing Positive", relation: 'similar_to', pattern: "visited marking along chains" },
+  ],
   code: python,
+  commonChanges: [
+    { name: "Marking", text: "Mark visited cells in place to save space." },
+    { name: "Start", text: "Each unvisited cell starts a new cycle walk." },
+  ],
+  patterns: [
+    { name: "Permutation cycles", text: "The array is a permutation, so every chain loops." },
+    { name: "Each cell once", text: "Visited cells are skipped, giving linear time." },
+  ],
 };

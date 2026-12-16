@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first day every room has been visited.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Simulate visits with a count of previous returns.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last room gives the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nextVisit entries are earlier rooms.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the rooms.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k values closest to x in a sorted list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search for the left end of the window of k values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ties prefer the smaller value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list is sorted and k is within range.",
+      "visual": "sequence"
+    }
+  ]
+}

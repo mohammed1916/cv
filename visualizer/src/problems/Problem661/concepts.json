@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each pixel by the rounded-down average of itself and its neighbours.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each cell, add the existing neighbours in a 3 by 3 box and divide by their count.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Border cells have fewer neighbours.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The image is a rectangle of values from 0 to 255.",
+      "visual": "grid"
+    }
+  ]
+}

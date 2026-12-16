@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest letter replacements in the second string that make it an anagram of the first.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the letters of both strings and add up how many of each letter the first string has beyond the second.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Strings that are already anagrams need zero changes.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are lowercase strings of the same length from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

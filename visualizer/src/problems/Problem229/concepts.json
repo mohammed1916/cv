@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every value that appears more than a third of the time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run a Boyer-Moore vote with two candidates, then count both to confirm.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "At most two values can pass the one-third threshold.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a non-empty JSON array of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

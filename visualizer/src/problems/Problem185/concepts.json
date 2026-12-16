@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Show employees in the top three distinct salaries of each department.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Rank salaries per department by dense rank and keep ranks one to three.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Employees with the same salary share a rank, so they all stay.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with employees and departments arrays.",
+      "visual": "grid"
+    },
+    {
+      "text": "Ids are integers and names are text.",
+      "visual": "grid"
+    }
+  ]
+}

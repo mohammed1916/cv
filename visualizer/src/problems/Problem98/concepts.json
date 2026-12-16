@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that every node sits strictly inside the bounds set by its ancestors.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pass a low and high bound down and tighten one of them at each child.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node equal to a bound is invalid because duplicates are not allowed.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "The first entry must be the root value.",
+      "visual": "tree"
+    }
+  ]
+}

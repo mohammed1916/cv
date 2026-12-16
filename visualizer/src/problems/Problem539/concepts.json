@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest time gap in minutes between any two clock times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Convert to minutes, sort, and compare neighbors plus the wrap from last to first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A day has 1440 minutes, so the wrap gap is the first plus 1440 minus the last.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of HH:MM strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are at least two and at most 20000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest slice whose maximum and minimum differ by at most the limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the window to the right, and shrink from the left while the spread is too large.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single element always has a spread of zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The window keeps both a maximum and a minimum queue.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object like {\"nums\": [4,2,5], \"limit\": 3}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums must have between 1 and 30 entries.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every entry must be an integer from 0 to 99.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

@@ -1,18 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Database',
-  pattern: 'Join and group in SQL',
-  templateName: 'problem1083-main',
-  title: 'Sales Analysis II',
-  similarProblems: [],
+  category: "SQL grouping",
+  pattern: "Group and condition",
+  templateName: "problem1083-group-and-condition",
+  title: "Sales analysis II",
+  similarProblems: [
+    { number: 1084, title: "Sales Analysis III", relation: 'similar_to', pattern: "group and filter by condition" },
+    { number: 1045, title: "Customers Who Bought All Products", relation: 'similar_to', pattern: "group and test coverage" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Collect buyers of each product, then exclude buyers of the second product.' },
+    { name: "Condition", text: "Use conditional counts for each product." },
+    { name: "Exclusion", text: "Require the count of the excluded product to be zero." },
   ],
   patterns: [
-    { name: 'Join and group in SQL', text: 'Collect buyers of each product, then exclude buyers of the second product.' },
+    { name: "Group then having", text: "Use HAVING with conditional sums." },
+    { name: "Join to product", text: "Join the sales table to the product table." },
   ],
 };

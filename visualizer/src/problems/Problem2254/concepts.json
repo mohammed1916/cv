@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Operate a small video platform that stores, watches, likes and reports videos.",
+    "visual": null,
+    "note": "The state is a table of videos, not one of the five shared views."
+  },
+  "next": {
+    "text": "Apply each operation in order, reusing freed ids first.",
+    "visual": null,
+    "note": "The state is a table of videos, not one of the five shared views."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with an ops list.",
+      "visual": null,
+      "note": "The state is a table of videos, not one of the five shared views."
+    },
+    {
+      "text": "Each operation is one of the supported calls.",
+      "visual": null,
+      "note": "The state is a table of videos, not one of the five shared views."
+    },
+    {
+      "text": "upload needs short lowercase content and other calls need a video id.",
+      "visual": null,
+      "note": "The state is a table of videos, not one of the five shared views."
+    }
+  ]
+}

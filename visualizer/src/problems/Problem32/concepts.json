@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of brackets that closes correctly.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a stack of positions and measure the distance back to the last unmatched index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An unmatched closer resets the base position.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An empty string gives zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text contains only opening and closing round brackets.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The text fits the visual character limit.",
+      "visual": "sequence"
+    }
+  ]
+}

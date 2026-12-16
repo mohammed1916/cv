@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place n queens so none attack each other and list each board.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place a queen in the next row and prune columns and diagonals already used.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "No two queens share a column or diagonal.",
+      "visual": "grid"
+    },
+    {
+      "text": "Some sizes have no solution.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "The visual limits n so the trace stays readable.",
+      "visual": "grid"
+    }
+  ]
+}

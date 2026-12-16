@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick k scores with the smallest spread.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the scores and slide a window of length k.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "k of one gives a spread of zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are at least k scores.",
+      "visual": "bars"
+    },
+    {
+      "text": "Scores are non-negative integers.",
+      "visual": "bars"
+    }
+  ]
+}

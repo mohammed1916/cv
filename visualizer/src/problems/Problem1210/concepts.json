@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves for a two-cell snake to reach its target using slides and rotations.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run breadth-first search over the tail cell and orientation.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A rotation needs the two cells beside the snake to be clear.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is a square of 2 to 6 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are 0 for empty or 1 for blocked.",
+      "visual": "grid"
+    }
+  ]
+}

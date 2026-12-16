@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest stretch of the first string that contains the second as a subsequence.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Match the second string forward to find a window end, then walk backward to tighten the start.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the second string cannot be matched the answer is empty.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds two strings.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the negative numbers in a grid whose rows and columns both never increase.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk from one corner along the edge between negatives and non-negatives, adding a whole row or column at each step.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A grid with no negative cells counts zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 8 rows with 1 to 8 values each, all the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every value is an integer from -100 to 100.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row and each column does not increase.",
+      "visual": "grid"
+    }
+  ]
+}

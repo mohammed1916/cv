@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place letters on lines of width 100 and report the line count and the last line width.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the next letter width; if it overflows the line, start a new line with that letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter never splits across lines.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "widths holds 26 integers from 2 to 10, one per letter.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The string has 1 to 100 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

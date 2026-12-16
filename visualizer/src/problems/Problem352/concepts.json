@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep a stream of numbers summarized as disjoint intervals.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the neighbours of the new value and merge or insert an interval.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value already covered changes nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is up to 40 integers from 0 to 10000.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

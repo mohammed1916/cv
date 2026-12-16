@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep the values that appear in every sorted array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Advance pointers together and keep a value when all arrays show it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One array returns that array itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is one to five sorted arrays of positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every array is strictly increasing.",
+      "visual": "sequence"
+    }
+  ]
+}

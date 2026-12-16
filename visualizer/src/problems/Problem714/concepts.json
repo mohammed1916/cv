@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise profit over a price list when every completed trade pays a fee.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Carry two running best values, one while holding and one while free, updating them each day.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With a single price there is no trade and the profit is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds a price array and a fee.",
+      "visual": "sequence"
+    }
+  ]
+}

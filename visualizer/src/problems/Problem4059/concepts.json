@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order the elements so the longest bit runs stay unbroken.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Greedily place the element that keeps the most still-set bits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Bits are compared position by position.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 10 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 0 to 32767.",
+      "visual": "sequence"
+    }
+  ]
+}

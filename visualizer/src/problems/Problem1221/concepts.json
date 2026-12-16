@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a string of L and R into the most balanced pieces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track a running balance and cut each time it returns to zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The whole string must itself have equal counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 2 to 200 letters, only L and R.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The counts of L and R are equal.",
+      "visual": "sequence"
+    }
+  ]
+}

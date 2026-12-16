@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the least time to visit points in order, moving one step in any of eight directions per second.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each leg, take the larger of the horizontal and vertical gaps.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "One point needs zero time.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "points has 1 to 10 entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each point is [x, y] with integers from -100 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

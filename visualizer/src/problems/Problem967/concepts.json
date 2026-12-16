@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every number with n digits where neighbouring digits differ by exactly k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend each prefix with its last digit plus k and minus k when the result stays in 0 to 9.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When k is 0 the two choices are the same digit, so add it only once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give n from 2 to 5 and k from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

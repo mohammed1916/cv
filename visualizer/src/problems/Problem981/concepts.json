@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Store timestamped values and answer each read with the value at the latest time not after the query.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep each key list of timestamps in order and binary search it for a read.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A read earlier than the first timestamp returns an empty value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 30 operations, keys and values of 1 to 5 lowercase letters, and timestamps from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

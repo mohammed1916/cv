@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest string that is a subsequence of one string but not the other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "If the two strings differ the longer one wins, and if they are equal there is none.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal strings give minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter two strings as a JSON array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each has 1 to 100 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

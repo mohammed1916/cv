@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write the text in a zigzag over a number of rows, then read it row by row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move the row index down and up, dropping each character into its row.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With one row the text is unchanged.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The direction flips at the top and bottom rows.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text has 1 to 1000 characters from the allowed set.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The row count is a whole number from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

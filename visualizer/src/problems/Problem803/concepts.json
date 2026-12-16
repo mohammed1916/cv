@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many bricks fall after each hit in an ordered list of hits.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Remove all hits first, then add bricks back in reverse with union find to count what stays connected.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A hit on an empty cell drops nothing.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds a grid and an ordered hit list.",
+      "visual": "grid"
+    }
+  ]
+}

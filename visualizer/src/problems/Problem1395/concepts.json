@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the triples of soldiers whose ratings strictly rise or strictly fall by position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Treat each soldier as the middle one, and multiply the smaller-on-left by larger-on-right counts, and the reverse.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal ratings never form a team.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "rating has 3 to 50 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each is from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

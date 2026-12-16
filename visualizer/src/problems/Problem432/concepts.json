@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep string counts under inc and dec and report a max or min key quickly.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "next": {
+    "text": "Move the key from its count bucket to the neighbouring one.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "boundaries": [
+    {
+      "text": "An empty structure returns an empty key.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Operations is a JSON array such as [[\"inc\",\"a\"],[\"getMaxKey\"]].",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ]
+}

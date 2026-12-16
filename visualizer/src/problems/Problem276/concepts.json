@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to paint a row of posts so no three in a row share a colour.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Combine the ways where the last post differs from the previous with the ways where it matches.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "For one post there are k ways, and for two posts there are k squared.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the number of posts and colours, with posts at most 50.",
+      "visual": "sequence"
+    }
+  ]
+}

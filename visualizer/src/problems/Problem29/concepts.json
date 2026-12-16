@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Divide two integers without using multiplication, division or remainder.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Double the divisor while it still fits, subtract, and add the matching multiple.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The result is clamped to the 32-bit range.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The sign is decided separately from the size.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both numbers are 32-bit signed integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The divisor is not zero.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Read a grid in zigzag order and keep every other visited cell.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk row by row, flip direction on each row, and keep cells at even positions of the walk.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Odd rows run right to left.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with a rectangular grid.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid has 1 to 6 rows and 1 to 6 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cell values are from 1 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

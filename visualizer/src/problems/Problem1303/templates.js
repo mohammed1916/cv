@@ -1,18 +1,32 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Database',
-  pattern: 'Count per team, then join',
-  templateName: 'problem1303-main',
-  title: 'Find the Team Size',
-  similarProblems: [],
+  category: "Database",
+  pattern: "Window count per group",
+  templateName: "problem1303-main",
+  title: "Find the Team Size",
+  similarProblems: [
+    {
+      "number": 1633,
+      "title": "Percentage of Users Attended a Contest",
+      "relation": "similar_to",
+      "pattern": "count and group"
+    },
+    {
+      "number": 1280,
+      "title": "Students and Examinations",
+      "relation": "similar_to",
+      "pattern": "join and count"
+    }
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Count the employees in each team once, then look up that count for every employee.' },
+    { name: "Join version", text: "Join to a grouped count of each team." },
+    { name: "Other window", text: "Use a different window function such as a rank." },
   ],
   patterns: [
-    { name: 'Count per team, then join', text: 'Count the employees in each team once, then look up that count for every employee.' },
+    { name: "Window count", text: "COUNT over a partition attaches the group size to each row." },
+    { name: "Group then join", text: "Aggregate first then join back." },
   ],
 };

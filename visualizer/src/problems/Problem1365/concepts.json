@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each entry, count how many other values are smaller.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how many times each value appears, then add up the counts of all smaller values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values do not count as smaller.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a whole number from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

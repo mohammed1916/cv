@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest zigzag path in the tree, alternating left and right child steps.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "At each node, combine the run starting left and the run starting right with the opposite runs of the children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A single node has a zigzag length of zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tree is a level-order array of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from 0 to 9, or null.",
+      "visual": "tree"
+    }
+  ]
+}

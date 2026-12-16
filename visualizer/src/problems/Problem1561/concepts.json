@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise your coins when picking from triples of piles.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the piles, and take every second pile from the top part while the smallest ones go to the third person.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "You always take the second largest of each chosen triple.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only a third of the piles are smallest and discarded.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"piles\": [2, 4, 1, 2, 7, 8]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "piles is a list of 3 to 30 values whose length is a multiple of 3.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Each pile is an integer from 1 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

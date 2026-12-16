@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether integer multiples of the array values can add up to one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fold the next value into the running greatest common divisor.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A running divisor of 1 settles the answer early.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

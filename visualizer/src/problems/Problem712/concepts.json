@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest set of deletions, by character code total, that makes two strings equal.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of costs for every pair of prefixes from smaller prefixes.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Deleting everything from one string costs the sum of the other prefix.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object holding two strings.",
+      "visual": "grid"
+    }
+  ]
+}

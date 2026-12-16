@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the first player can win a game of taking piles from either end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Interval DP of the best score lead for the player to move on every sub-row.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With an even number of piles and an odd total, the first player always wins.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "piles has an even length from 2 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

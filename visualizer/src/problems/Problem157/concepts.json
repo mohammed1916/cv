@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Read up to n characters using a helper that returns four at a time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Call the helper into a buffer and copy as many characters as are still needed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The helper may return fewer than four near the end of the file.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a file text and n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 0 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

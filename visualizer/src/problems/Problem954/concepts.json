@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the array can be regrouped into pairs where one value is exactly double the other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Process values by increasing magnitude and match each with its double using a count table.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero can only pair with zero, so its count must be even.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give an even number, 2 to 30, of integers between -1000 and 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

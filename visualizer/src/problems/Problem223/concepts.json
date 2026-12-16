@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the total area covered by two axis-aligned rectangles.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Add both areas and subtract the overlapping rectangle if there is one.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rectangles that only touch or do not meet have zero overlap.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter eight integers: two corners for each rectangle, within 10000 in size.",
+      "visual": "sequence"
+    }
+  ]
+}

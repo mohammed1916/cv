@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Take the most books from a range of shelves, taking strictly more on each shelf to the right.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a stack of earlier shelves so each shelf takes its best arithmetic run.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A shelf that cannot support the run ends it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with books.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each shelf holds a small non-negative count.",
+      "visual": "sequence"
+    }
+  ]
+}

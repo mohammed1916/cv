@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest cells to flip so that the two islands become connected.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark one island, then grow it layer by layer until it touches the other.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Cells of the first island are all at distance 0 when the search begins.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a square grid of 2 to 12 rows with only 0 and 1 and exactly two islands.",
+      "visual": "grid"
+    }
+  ]
+}

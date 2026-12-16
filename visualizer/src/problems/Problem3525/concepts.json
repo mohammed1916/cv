@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "After each overwrite, count end positions whose subarray product has remainder x modulo k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply the update, then track the set of remainders reachable from the start index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each overwrite is permanent.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums, k and queries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has up to 12 values from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to 5.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are up to 6 queries [index, value, start, x] with valid positions.",
+      "visual": "sequence"
+    }
+  ]
+}

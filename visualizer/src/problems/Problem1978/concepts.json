@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List low-paid employees whose manager is missing from the company.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each manager id against the list of employees.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An employee with no manager id is left out.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Rows hold an id, a name, a manager id or null, and a salary.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the number of rows.",
+      "visual": "sequence"
+    }
+  ]
+}

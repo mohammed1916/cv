@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add the digits of a number repeatedly until one digit remains.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Replace the number by its digit sum until it is below ten, or use the modulo 9 shortcut.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero stays zero; any other multiple of nine ends at nine.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter one non-negative integer up to the 32-bit limit.",
+      "visual": "sequence"
+    }
+  ]
+}

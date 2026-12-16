@@ -1,17 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
-  category: "General",
-  pattern: "Ones split and match",
-  templateName: "three-equal-parts",
+  category: "Array",
+  pattern: "Count and compare",
+  templateName: "problem927-count-and-compare",
   title: "Three Equal Parts",
-  similarProblems: [],
+  similarProblems: [
+    { number: 1013, title: "Partition Array Into Three Parts With Equal Sum", relation: 'similar_to', pattern: "three equal parts by a running total" },
+    { number: 724, title: "Find Pivot Index", relation: 'similar_to', pattern: "compare totals either side of a split" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Equal parts", text: "The number of ones must split evenly into three groups, else the answer is none." },
+    { name: "Trailing zeros", text: "Zeros after the last one must fit in every part." },
+  ],
   patterns: [
-    { name: "Ones split and match", text: "Ones must divide evenly among the parts; the first part's start is fixed by its first one, and the trailing zeros must match." },
+    { name: "Anchor on ones", text: "Locate the first one of each third and walk the three in step." },
+    { name: "Trailing zero gap", text: "The zeros after the last one set how far the cuts may slide." },
   ],
 };

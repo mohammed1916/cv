@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place each letter at its destination index to rebuild the string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write the letter at position i into the result at the index it points to.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The indices form a permutation of the positions.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every position is filled exactly once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"s\": \"abc\", \"indices\": [2, 0, 1]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "s is 1 to 12 lowercase letters.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "indices must hold each number from 0 to length-1 exactly once, one per letter.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

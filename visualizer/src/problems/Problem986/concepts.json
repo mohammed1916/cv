@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every overlap between two sorted lists of disjoint intervals.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the front intervals, record any overlap, and advance the interval that ends first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Intervals that only touch at one point overlap in that single point.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give at most 12 [start, end] intervals per list, from 0 to 100, sorted and disjoint.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the k weakest rows, where a row is weaker when it has fewer soldiers, with ties going to the lower row index.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the leading ones in each row, then take the k rows with the smallest counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rows with the same soldier count are ordered by row index.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mat has 1 to 12 rows and 1 to 12 columns, all rows the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every cell is 0 or 1.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 1 to the number of rows.",
+      "visual": "grid"
+    }
+  ]
+}

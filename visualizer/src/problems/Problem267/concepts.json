@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every palindrome that can be built from the letters of a string.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Check the odd-count rule, then arrange half of the letters and mirror them.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If more than one letter has an odd count, there is no answer.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a string of at most nine characters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every ordering of distinct numbers.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pick an unused number for the next slot and go deeper, then free it.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each number appears once per ordering.",
+      "visual": "tree"
+    },
+    {
+      "text": "There are n factorial results.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has 1 to 6 distinct integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are from -10 to 10.",
+      "visual": "tree"
+    }
+  ]
+}

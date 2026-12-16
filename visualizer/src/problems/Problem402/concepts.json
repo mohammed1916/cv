@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove k digits to make the smallest number possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pop larger earlier digits while the new digit is smaller and removals remain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Strip leading zeros; an empty result becomes 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a digit string without leading zeros.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k cannot exceed the length of num.",
+      "visual": "sequence"
+    }
+  ]
+}

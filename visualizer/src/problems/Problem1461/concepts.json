@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that every binary string of length k appears as a window of the text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of length k and collect each distinct window; compare the count with 2 to the k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the string is too short, the answer is no.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The target is 2 to the power k distinct windows.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"s\": \"0110\", \"k\": 2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "s is 1 to 300 characters, each 0 or 1.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "k is an integer from 1 to 12 in this visualizer.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

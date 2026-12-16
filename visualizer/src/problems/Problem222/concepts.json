@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the nodes of a complete binary tree faster than visiting every node.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compare the left and right edge depths; if equal, the subtree is perfect and counted by formula.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A tree with no nodes counts zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a non-negative node count up to 50000.",
+      "visual": "sequence"
+    }
+  ]
+}

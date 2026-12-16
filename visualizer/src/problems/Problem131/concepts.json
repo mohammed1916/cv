@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every way to cut the string into palindromic pieces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each prefix that is a palindrome and recurse on the remainder.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prefix that is not a palindrome is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a string field s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The string has 1 to 16 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

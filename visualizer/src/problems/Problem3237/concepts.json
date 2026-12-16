@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Show the order of open windows after a series of activations.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move each activated window to the front and leave the others in their current order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Activating the front window changes nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with windows and activations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "windows is a count from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "At most 30 activations, each a window id from 1 to windows.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count substrings that contain at least one a, one b and one c.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each end position, use the earliest of the last a, b and c to count the valid starts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Before all three letters have appeared, an end position adds nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 30 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only the letters a, b and c are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

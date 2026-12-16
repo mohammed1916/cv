@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Swap two digits at most once to get the largest number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record the last position of each digit, then find the first digit that has a bigger one later.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The swap uses the last position of the larger digit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a non-negative integer within the limit.",
+      "visual": "sequence"
+    }
+  ]
+}

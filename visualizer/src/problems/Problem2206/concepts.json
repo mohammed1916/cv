@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a list can be split into pairs of equal values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each value and check that every count is even.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An odd count for any value makes pairing impossible.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list has even length.",
+      "visual": "sequence"
+    }
+  ]
+}

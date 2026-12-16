@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect every unique triple of values that sums to zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix one value and sweep two pointers over the sorted rest, skipping repeats.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values must not produce the same triple twice.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Fewer than three values give no triple.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a list of 3 to 3000 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is within the allowed range.",
+      "visual": "sequence"
+    }
+  ]
+}

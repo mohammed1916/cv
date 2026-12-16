@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a start value into a target using only doubling and subtracting one, in the fewest steps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Work backwards from the target: halve it when even and add one when odd.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Once the target is not above the start, only subtraction remains.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give both values as integers from 1 to 1,000,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

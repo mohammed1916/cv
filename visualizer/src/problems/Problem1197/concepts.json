@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest knight moves between two squares on an infinite board.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Expand knight moves ring by ring with breadth-first search until the target appears.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "By symmetry the search can work with positive coordinates only.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "x and y are integers within the visualization limit.",
+      "visual": "grid"
+    }
+  ]
+}

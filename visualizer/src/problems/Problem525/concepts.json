@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray with equal numbers of zeros and ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Treat zeros as minus one and find the earliest repeat of a running sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A running balance of zero at the start counts as a seen sum.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 0 and 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 100000 values.",
+      "visual": "sequence"
+    }
+  ]
+}

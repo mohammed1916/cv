@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Measure the length of the final word in a string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Skip trailing spaces, then count letters back to the previous space.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Trailing spaces are ignored.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A text with one word returns its length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Text uses only English letters and spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "It holds at least one word.",
+      "visual": "sequence"
+    }
+  ]
+}

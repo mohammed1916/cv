@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Combine every group of overlapping ranges into one range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by start and extend the last merged range or begin a new one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Touching ranges count as overlapping.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Input order does not matter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of start and end pairs of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Starts are non-negative and never exceed their ends.",
+      "visual": "sequence"
+    }
+  ]
+}

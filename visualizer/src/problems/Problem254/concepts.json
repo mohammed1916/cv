@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every way to write n as a product of factors greater than one.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Choose factors in non-decreasing order and recurse on the quotient.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The trivial pair of one and n is not allowed.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter one positive integer n, capped for the visual.",
+      "visual": "sequence"
+    }
+  ]
+}

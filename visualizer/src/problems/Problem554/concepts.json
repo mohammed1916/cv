@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Draw a line through a brick wall that cuts the fewest bricks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how often each internal edge position occurs, then pick the most common.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The wall edge itself is not a valid line.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter rows as JSON arrays of widths.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There is at least one row, and widths are positive.",
+      "visual": "sequence"
+    }
+  ]
+}

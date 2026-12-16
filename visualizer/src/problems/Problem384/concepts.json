@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reset the array on demand and return a uniformly random permutation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Swap each position with a random one at or after it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Reset restores the original order exactly.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an array of integers, at most 50 values.",
+      "visual": "sequence"
+    }
+  ]
+}

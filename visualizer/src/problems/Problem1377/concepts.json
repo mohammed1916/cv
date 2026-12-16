@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the chance the frog is at the target vertex after exactly t seconds.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Spread the chance evenly among unvisited neighbors level by level, and stop when time runs out.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "The frog stays put at a leaf, so its chance carries on.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 20 and t is from 1 to 20.",
+      "visual": "graph"
+    },
+    {
+      "text": "There are n - 1 edges connecting all vertices.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge joins two different vertices from 1 to n.",
+      "visual": "graph"
+    }
+  ]
+}

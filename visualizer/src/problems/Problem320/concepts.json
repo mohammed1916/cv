@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every way to replace some letters of a word by their count as an abbreviation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Decide for each letter whether to keep it or fold it into a running count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word of length n has two to the n abbreviations.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a nonempty English word within the visual length limit.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

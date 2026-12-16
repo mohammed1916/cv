@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count arrays of length n with values up to m that have exactly k equal adjacent pairs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Choose which pairs match with a binomial coefficient and multiply the choices for the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first value has m choices, and each differing pair has m-1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m is from 1 to 6.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 0 to n-1.",
+      "visual": "sequence"
+    }
+  ]
+}

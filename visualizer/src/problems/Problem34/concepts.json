@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first and last positions of a value in a sorted array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run a binary search for the left edge, then another for the right edge.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A missing value gives minus one twice.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Duplicates make the two edges differ.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a sorted array of integers within the limit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer in range.",
+      "visual": "sequence"
+    }
+  ]
+}

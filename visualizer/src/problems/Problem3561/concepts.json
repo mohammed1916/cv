@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove adjacent letter pairs that are neighbours in the alphabet, wrapping around, and return what is left.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push letters on a stack and pop when the new letter pairs with the top.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "a and z count as neighbours.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the unlocked brackets can be changed so the whole string becomes balanced.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right keeping the range of possible open counts, then do the same from the right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Locked brackets keep their value.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An odd length can never balance.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and locked have equal length from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s holds only ( and ), locked holds only 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

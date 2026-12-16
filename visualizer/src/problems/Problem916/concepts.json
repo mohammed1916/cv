@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every word in the first list that contains all the letters needed by every word in the second list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Merge the second list into one maximum count per letter, then test each word in the first list against it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the second list asks for nothing a word lacks, every word passes.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both lists hold 1 to 30 words made of 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill the missing entries with one of two chosen values to minimise the biggest neighbouring difference.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect values next to gaps and try candidate pairs, keeping the best largest gap.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Missing entries are marked -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 2 to 8 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry is -1 or a positive whole number.",
+      "visual": "sequence"
+    }
+  ]
+}

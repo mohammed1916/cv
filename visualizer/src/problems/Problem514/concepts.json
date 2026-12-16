@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest steps to spell a key on a rotating ring.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each key letter, try every matching ring position and keep the cheapest total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The cost to move between positions goes the shorter way around the ring.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the ring then the key, separated by space or newline.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both are 1 to 100 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every key letter appears on the ring.",
+      "visual": "sequence"
+    }
+  ]
+}

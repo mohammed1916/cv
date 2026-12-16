@@ -1,18 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Tree',
-  pattern: 'Post-order depth comparison',
-  templateName: 'problem1123-main',
-  title: 'Lowest Common Ancestor of Deepest Leaves',
-  similarProblems: [],
+  category: "Tree DFS",
+  pattern: "Depth with node",
+  templateName: "problem1123-depth-with-node",
+  title: "Lowest common ancestor of deepest leaves",
+  similarProblems: [
+    { number: 236, title: "Lowest Common Ancestor of a Binary Tree", relation: 'similar_to', pattern: "combine results from both children" },
+    { number: 865, title: "Smallest Subtree with all the Deepest Nodes", relation: 'similar_to', pattern: "same task" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Return each subtree' },
+    { name: "Depth pairs", text: "Return depth and node together." },
+    { name: "Tie", text: "Equal depths make the current node the answer." },
   ],
   patterns: [
-    { name: 'Post-order depth comparison', text: 'Return each subtree' },
+    { name: "Post-order", text: "Return depth with a candidate." },
+    { name: "Compare", text: "Choose the deeper side or this node." },
   ],
 };

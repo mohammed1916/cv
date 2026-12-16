@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute how full a glass is after pouring into a pyramid of glasses.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Simulate row by row, passing the overflow of each glass half to each glass below.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A glass holds at most one unit and the rest overflows.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the poured amount and a glass position.",
+      "visual": "bars"
+    }
+  ]
+}

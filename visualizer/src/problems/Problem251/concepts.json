@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Iterate over a list of lists as if it were one flat list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a row and column pointer and skip empty rows before each read.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Empty inner lists must be skipped when looking for the next value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of arrays of numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

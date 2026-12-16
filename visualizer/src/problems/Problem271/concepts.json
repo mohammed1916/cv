@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Encode a list of strings into one string and decode it back exactly.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write each string with its length and a marker so decoding knows where each piece ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Empty strings and strings containing the marker must still decode.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of strings.",
+      "visual": "sequence"
+    }
+  ]
+}

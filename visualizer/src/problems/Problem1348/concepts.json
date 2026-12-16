@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer queries that count tweets for a name in fixed minute, hour or day buckets over a time range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep each name's times sorted, then for every bucket binary search its start and end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last bucket is cut off at the end time, even if it is shorter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "ops has 1 to 12 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "record takes a name and a time from 0 to 200.",
+      "visual": "sequence"
+    },
+    {
+      "text": "query takes minute, hour or day, a name, and start and end times from 0 to 200 with start at most end.",
+      "visual": "sequence"
+    }
+  ]
+}

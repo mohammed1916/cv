@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Convert a Roman numeral into its integer value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each symbol with the next one: smaller before larger is subtracted.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A smaller symbol before a larger one means subtraction.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The last symbol is always added.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input uses only the letters I V X L C D M.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The numeral is valid and between 1 and 3999.",
+      "visual": "sequence"
+    }
+  ]
+}

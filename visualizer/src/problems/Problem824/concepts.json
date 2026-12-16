@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rewrite a sentence into goat form word by word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each word apply the vowel rule, add ma, then add as many a letters as its position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word starting with a vowel keeps its first letter, otherwise that letter moves to the end.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The sentence has 1 to 150 characters, words of letters separated by single spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

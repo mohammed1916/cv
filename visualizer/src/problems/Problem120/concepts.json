@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest sum on a path from the top to the bottom of the triangle.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Work upward and add the smaller of the two cells below to each cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The bottom row has no children, so it is the base of the table.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the triangle as a JSON array of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row is one cell longer than the previous.",
+      "visual": "grid"
+    }
+  ]
+}

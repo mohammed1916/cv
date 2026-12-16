@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many students are not standing at the height they would have in a sorted line.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort a copy of the heights and compare it with the original position by position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal heights are interchangeable, so only positions with different values count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "heights has 1 to 30 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each height is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

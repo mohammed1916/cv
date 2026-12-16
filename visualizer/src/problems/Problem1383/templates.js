@@ -1,18 +1,26 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
+// Pattern: Fix the minimum, keep the best k.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 857, title: "Minimum Cost to Hire K Workers", relation: "similar_to", pattern: "sort by a ratio and keep k in a heap" },
+  { number: 2542, title: "Maximum Subsequence Score", relation: "similar_to", pattern: "a sum multiplied by a minimum" },
+  { number: 502, title: "IPO", relation: "similar_to", pattern: "a heap of the best available choices" },
+];
+
 export const template = {
-  category: 'Greedy',
-  pattern: 'Sort by efficiency with min-heap',
-  templateName: 'problem1383-main',
-  title: 'Maximum Performance of a Team',
-  similarProblems: [],
+  category: "Sort and Heap",
+  pattern: "Fix the minimum, keep the best k",
+  templateName: "fix-the-minimum-keep-the-best-k",
+  title: "Maximum Performance of a Team",
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Walk engineers from highest efficiency and keep the k fastest with a min-heap.' },
+    { name: "Objective", text: "Use a sum of values times the minimum, or other products." },
+    { name: "Heap type", text: "Use a max heap for the opposite aim." },
   ],
   patterns: [
-    { name: 'Sort by efficiency with min-heap', text: 'Walk engineers from highest efficiency and keep the k fastest with a min-heap.' },
+    { name: "Fix the minimum", text: "Sorting makes the current item the smallest." },
+    { name: "Heap of k", text: "The heap keeps the best k of those seen." },
   ],
 };

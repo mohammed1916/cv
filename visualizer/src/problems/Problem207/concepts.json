@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether all courses can be finished given prerequisite pairs.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Remove courses with no remaining prerequisites in turn and count how many are removed.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A cycle leaves courses that can never start.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Line one is the number of courses; line two is the pairs as JSON.",
+      "visual": "graph"
+    }
+  ]
+}

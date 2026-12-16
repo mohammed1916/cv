@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the highest average of a subarray with at least k values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Guess an average, subtract it from every value, and test for a long enough non-negative sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The search ends when the guesses are close enough.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Up to 30 integers and k within range.",
+      "visual": "sequence"
+    }
+  ]
+}

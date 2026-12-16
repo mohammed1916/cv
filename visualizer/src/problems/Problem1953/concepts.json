@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many weeks of work are possible without repeating a project back to back.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare the largest project with the sum of the rest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If the largest project is not too big, all milestones can be done.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each project has a positive number of milestones.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual limits the number of projects.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest alternating sum over any non-empty contiguous subarray.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the best sum ending here when the next sign is plus and when it is minus.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first element of the chosen subarray always gets a plus.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A single element is a valid subarray.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 60 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a whole number between -100000 and 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

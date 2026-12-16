@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort every top-left to bottom-right diagonal of a matrix in increasing order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Collect each diagonal, sort it, and write the values back along it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Cells in a single row or column are their own diagonals.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix has at most 6 rows and 6 columns with integers from 1 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

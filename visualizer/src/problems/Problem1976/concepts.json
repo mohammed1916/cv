@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the shortest routes from the first city to the last.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run a shortest-path search and add path counts on ties.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A longer route adds nothing to the count.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The city count is small.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each road has two cities and a time.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find where a value is, or where it would be inserted, in a sorted array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search for the first position not smaller than the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value larger than all goes at the end.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A value smaller than all goes at index zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a non-empty sorted array of distinct integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer in range.",
+      "visual": "sequence"
+    }
+  ]
+}

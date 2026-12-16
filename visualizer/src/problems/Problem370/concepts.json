@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply many range additions to a zero array and report the final values.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add at the start and subtract after the end in a difference array, then take prefix sums.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "An update ending at the last index needs no subtract.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a length and a list of updates.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

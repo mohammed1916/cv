@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest word that can be built one letter at a time from other words in the list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the words so prefixes come first, then keep a word only if its prefix was kept.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Among words of equal length the alphabetically smaller one wins.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds an array of lowercase words.",
+      "visual": "sequence"
+    }
+  ]
+}

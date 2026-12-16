@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair each element of one array with an element of another to minimize the XOR sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use bitmask DP where the mask records which second array positions are used.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each position is used once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Two equal length arrays.",
+      "visual": "sequence"
+    }
+  ]
+}

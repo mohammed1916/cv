@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find an index whose value is larger than both neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the middle with its right neighbour and move toward the larger side.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Neighbours outside the array count as smaller, so an end can be a peak.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1 to 1000 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Neighbours must differ.",
+      "visual": "sequence"
+    }
+  ]
+}

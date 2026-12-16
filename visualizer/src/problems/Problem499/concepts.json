@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest rolling path that reaches the hole, with the lexicographically smallest moves.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use Dijkstra over stop points, rolling until a wall or until the ball falls into the hole.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The ball falls in if it passes over the hole, so rolling stops there.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with maze, ball and hole.",
+      "visual": "grid"
+    },
+    {
+      "text": "All rows have the same width, at most 100 by 100.",
+      "visual": "grid"
+    }
+  ]
+}

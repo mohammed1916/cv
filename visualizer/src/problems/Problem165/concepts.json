@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide which of two version strings is larger.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the revision numbers in order, treating a missing one as zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Leading zeros are ignored when numbers are compared.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with version1 and version2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use digits and dots only, with no empty revisions.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return a uniformly random point inside a circle.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Draw a random radius and angle, with the radius scaled by a square root.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Drawing the radius directly would crowd points near the center.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with radius, x_center and y_center.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Radius is positive.",
+      "visual": "sequence"
+    }
+  ]
+}

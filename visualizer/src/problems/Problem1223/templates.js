@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
-import { python } from './algorithm';
+import { python as SOLUTION } from './algorithm';
+
+const SIMILAR = [
+  { number: 552, title: 'Student Attendance Record II', relation: 'similar_to', pattern: 'count by face and run length' },
+  { number: 935, title: 'Knight Dialer', relation: 'similar_to', pattern: 'count by face and run length' },
+  { number: 1220, title: 'Count Vowels Permutation', relation: 'similar_to', pattern: 'count by face and run length' },
+];
 
 export const template = {
-  category: 'Problem',
-  pattern: 'Run-length DP',
-  templateName: 'problem1223-main',
-  title: 'Problem1223',
-  similarProblems: [],
-  code: python,
+  category: 'Dynamic Programming',
+  pattern: 'Count by face and run length',
+  templateName: 'face-run-dp',
+  title: 'Dice Roll Simulation',
+  similarProblems: SIMILAR,
+  code: SOLUTION,
   commonChanges: [
-    { name: 'Main approach', text: 'Track counts by last face and current run length, and extend or switch faces each roll.' },
+    { name: 'Limits', text: 'Change the per-face run limit.' },
+    { name: 'State', text: 'Add run length or last two faces to the key.' },
   ],
   patterns: [
-    { name: 'Run-length DP', text: 'Track counts by last face and current run length, and extend or switch faces each roll.' },
+    { name: 'State by last and run', text: 'Remember the face and how long it repeated.' },
+    { name: 'Modulo', text: 'Reduce every addition.' },
   ],
 };

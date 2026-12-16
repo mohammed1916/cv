@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Hide the private parts of an email address or a phone number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Decide which kind it is, then mask the name middle or all but the last four digits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A phone number keeps a country code prefix of stars when it has extra digits.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a string of 8 to 40 characters, either an email or a phone number.",
+      "visual": "sequence"
+    }
+  ]
+}

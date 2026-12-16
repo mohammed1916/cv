@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group words that share the same canonical pair of rotated even and odd letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split each word by parity, rotate each part to its smallest form and group by the pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Even and odd parts rotate independently.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an array of 1 to 8 words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two decimal strings, possibly with repeating parts, name the same number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Convert each string to an exact fraction and compare the two fractions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Different spellings can be equal, such as a repeating nine and the next whole number.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Write digits with an optional point, optional digits, and an optional repeating part in parentheses.",
+      "visual": "sequence"
+    }
+  ]
+}

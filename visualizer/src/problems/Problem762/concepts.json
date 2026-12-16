@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the numbers in a range whose count of one bits is a prime number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the set bits of each number and check that count against a small prime set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Counts of zero and one are not prime.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the left and right bounds.",
+      "visual": "sequence"
+    }
+  ]
+}

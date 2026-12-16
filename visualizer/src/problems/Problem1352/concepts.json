@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer the product of the last k numbers added, after any number of additions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep running products since the last zero, so the product of the last k is one division.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Adding a zero resets the products, and a request that reaches back to a zero returns 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The operations list has 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "add takes an integer from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "getProduct takes k from 1 to the number of values added so far.",
+      "visual": "sequence"
+    }
+  ]
+}

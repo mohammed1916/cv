@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value closest to zero, preferring the larger one on a tie.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each value distance with the best so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal distance on both sides picks the positive value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums is a short list of small integers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise the number of ones on a board when every square window of a given size has a limit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count how often each position inside a window repeats across the board, and choose the most frequent positions.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The total of the largest counts up to the allowed ones is the answer.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "width, height, sideLength and maxOnes are integers within the stated ranges.",
+      "visual": "grid"
+    },
+    {
+      "text": "maxOnes is at most sideLength squared.",
+      "visual": "grid"
+    }
+  ]
+}

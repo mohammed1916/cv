@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value that makes up more than a quarter of a sorted array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each value with the value a quarter of the length ahead.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values sit together, so a matching pair at that distance proves the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 100 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "It is sorted in non-decreasing order.",
+      "visual": "sequence"
+    }
+  ]
+}

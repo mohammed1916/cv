@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cover the requested time intervals with enough active bulbs at the lowest cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Merge the intervals and charge the cost once per distinct time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Bulbs also light their neighbours.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with bulbs, brightness and intervals.",
+      "visual": "sequence"
+    },
+    {
+      "text": "bulbs is from 1 to 12 and brightness from 1 to bulbs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 8 intervals [start, end] within 0 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

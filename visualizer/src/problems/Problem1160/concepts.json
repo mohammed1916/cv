@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the lengths of all words that can be spelled from a bag of letters, each letter used once per word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the bag's letters, then compare each word's letter counts against them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word needing one letter more than the bag holds is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words has 1 to 6 lowercase words of 1 to 6 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "chars is 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

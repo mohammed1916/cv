@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse at most one subarray so the total of neighbouring absolute differences is as large as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start from the current total and add the best gain from a boundary change or an interior pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If reversing helps nothing, the answer is the original total.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 2 to 50 integers with absolute value up to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

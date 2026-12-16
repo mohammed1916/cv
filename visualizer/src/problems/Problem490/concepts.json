@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a ball rolling until it hits a wall can stop at the destination.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "From each stop point, roll in four directions and visit the new stop points.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Only cells where the ball stops count as nodes, not cells it passes.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with maze, start and destination.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are 0 for empty and 1 for wall.",
+      "visual": "grid"
+    }
+  ]
+}

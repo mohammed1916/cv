@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse only the vowels of a string, keeping other characters fixed.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move two pointers to the next vowels and swap them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string with one vowel or none is unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a nonempty string of printable ASCII characters.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

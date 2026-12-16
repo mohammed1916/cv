@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest difference between any two values in a binary search tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk in order and compare each value with the one visited just before it.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A tree with two nodes has a single difference.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a level-order tree.",
+      "visual": "tree"
+    }
+  ]
+}

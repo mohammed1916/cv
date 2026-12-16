@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the distinct values found in only one of two lists, for each list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn both lists into sets and take the difference in each direction.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Repeated values count once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums1 and nums2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each list is non-empty with small non-negative integers.",
+      "visual": "sequence"
+    }
+  ]
+}

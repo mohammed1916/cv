@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count distinct palindromes of length three that are subsequences.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each letter take first and last positions, then count distinct letters between.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Outer letter needs two occurrences.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

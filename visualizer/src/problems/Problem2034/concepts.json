@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep the latest price for every timestamp and answer current, highest and lowest price queries.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "After each update, replace any older price at that timestamp and track the newest timestamp.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A later update at an old timestamp corrects the earlier price.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Current always follows the largest timestamp, not the last update.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 40 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An update carries a timestamp of at least 1 and a price from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Queries are only current, maximum or minimum.",
+      "visual": "sequence"
+    }
+  ]
+}

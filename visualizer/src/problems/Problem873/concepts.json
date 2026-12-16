@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence whose terms follow the Fibonacci rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each ending pair, extend the chain whose previous term is the difference of the pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A chain needs at least three terms to count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 3 to 16 strictly increasing positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

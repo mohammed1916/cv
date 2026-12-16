@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a digit string into a Fibonacci-like sequence of at least three numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each prefix as the next number and recurse, requiring each number to equal the sum of the last two.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers with leading zeros and those above 32 bits are rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a string of 1 to 30 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

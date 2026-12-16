@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest contiguous run of numbers whose sum reaches the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the right end, then shrink the left end while the sum still reaches the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no window ever reaches the target the answer is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Write the target, a comma, then the list of positive numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Target must be a positive whole number and at least one number is required.",
+      "visual": "sequence"
+    }
+  ]
+}

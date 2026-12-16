@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every email that appears more than once.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group rows by email and keep groups with a count above one.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An email seen once is dropped.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter rows with an integer id and a text email.",
+      "visual": "grid"
+    },
+    {
+      "text": "id values are unique.",
+      "visual": "grid"
+    }
+  ]
+}

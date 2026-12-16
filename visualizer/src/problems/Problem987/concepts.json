@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group node values by column from left to right, with each column read top to bottom.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Record each node row and column during a traversal, then sort by column, row and value.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Nodes sharing both row and column are ordered by value.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 1 to 15 entries with a non-null root and values from -100 to 100.",
+      "visual": "tree"
+    }
+  ]
+}

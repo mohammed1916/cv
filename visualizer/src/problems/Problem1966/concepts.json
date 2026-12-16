@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count values a binary search always finds, whatever pivot it picks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "A value qualifies when everything left is smaller and everything right is bigger.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single element always qualifies.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The values are distinct.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

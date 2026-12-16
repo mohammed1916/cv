@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count index quadruplets where three earlier values sum to the fourth.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix the last index and count earlier pair sums in a map.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Fewer than four values give zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has at least four values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are small positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

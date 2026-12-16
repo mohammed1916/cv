@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count split points where both sides have the same number of different letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count distinct letters in the prefix going right and in the suffix with a second pass, then compare.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both sides must be nonempty.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A split counts when the two distinct counts are equal.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 200 lowercase letters a to z.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

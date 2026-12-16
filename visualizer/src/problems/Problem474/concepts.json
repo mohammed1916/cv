@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the most strings that fit within a budget of zeros and ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each string, update the table from large budgets down to small so it is used once.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string needing more zeros or ones than the budget can never be chosen.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a strs list and budgets m and n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "strs holds at least one string.",
+      "visual": "sequence"
+    }
+  ]
+}

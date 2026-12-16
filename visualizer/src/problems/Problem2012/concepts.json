@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the beauty of each interior element.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare each element with prefix and suffix extremes.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The end elements are skipped.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has at least three values.",
+      "visual": "bars"
+    },
+    {
+      "text": "Values are whole numbers.",
+      "visual": "bars"
+    }
+  ]
+}

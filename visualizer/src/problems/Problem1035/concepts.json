@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of non-crossing lines joining equal values of two arrays.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a longest common subsequence table over the two arrays.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Lines may not cross, so the order of matches must be preserved.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give two arrays of 1 to 20 integers from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

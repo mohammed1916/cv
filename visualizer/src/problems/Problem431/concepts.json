@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Encode an N-ary tree as a binary tree and decode it back.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Link the first child on the left and the next sibling on the right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each value appears at most once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Start with one root value; values are from 0 to 9999 and unique.",
+      "visual": "sequence"
+    }
+  ]
+}

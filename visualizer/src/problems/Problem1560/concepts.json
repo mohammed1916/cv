@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the sectors visited most when running around a circular track.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Only the start and end matter, so mark the sectors from the first to the last in order, wrapping around.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The run may wrap past the last sector.",
+      "visual": "grid"
+    },
+    {
+      "text": "If the start is not after the end, a simple range covers it.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"n\": 4, \"rounds\": [1, 3, 1, 2]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "n is an integer from 2 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "rounds is a list of 2 to 50 sectors.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

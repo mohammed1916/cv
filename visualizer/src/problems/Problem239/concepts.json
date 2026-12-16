@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the maximum of every window of size k as it slides.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a deque of indices with decreasing values so the front is always the window maximum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Drop the front index when it leaves the window.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object with nums and k, k from 1 to the length.",
+      "visual": "sequence"
+    }
+  ]
+}

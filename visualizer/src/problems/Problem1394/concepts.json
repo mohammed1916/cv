@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value whose frequency equals the value itself, or -1.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value, then pick the largest where the count matches.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "No match gives -1.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 500 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each is from 1 to 500.",
+      "visual": "bars"
+    }
+  ]
+}

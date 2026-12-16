@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose at most k buy-sell trades on a price list to make the largest total profit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a best-cash and best-holding value per trade count and update them price by price.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "When k is at least half the days, the limit stops mattering and every rise can be taken.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k must be a whole number from 0 to 100 and prices a list of non-negative numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

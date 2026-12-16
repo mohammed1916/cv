@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest Fibonacci numbers that add up to k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the largest Fibonacci number not above what is left, and repeat.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An exact Fibonacci number needs one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 1,000,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

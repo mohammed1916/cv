@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support adding words and searching with dot wildcards.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Follow letters down the trie and branch into every child at a dot.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A dot matches any one letter but never an empty slot.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Write operations separated by semicolons as add word or search pattern.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Words are lowercase letters, up to 25 long; patterns may also use dots.",
+      "visual": "sequence"
+    }
+  ]
+}

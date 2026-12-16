@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the average of each student's five best scores.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group scores by student, sort descending, and average the top five using integer division.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Students are listed in order of their id.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to the maximum number of [studentId, score] records.",
+      "visual": "sequence"
+    },
+    {
+      "text": "studentId is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

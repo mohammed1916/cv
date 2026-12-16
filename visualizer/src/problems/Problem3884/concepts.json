@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first index whose character equals its mirror partner.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each position with the one at the opposite end and stop at the first match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Indices are compared from the left.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s has 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

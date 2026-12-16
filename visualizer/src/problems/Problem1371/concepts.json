@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring in which each vowel appears an even number of times.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track a five-bit parity mask while scanning, and compare each mask with its first position.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A mask seen before means the part between the two positions has all even counts.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 200 lowercase letters.",
+      "visual": "bars"
+    }
+  ]
+}

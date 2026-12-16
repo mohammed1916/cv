@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best profit using at most two trades.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Update four running values for the first buy, first sell, second buy and second sell on each day.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A second trade can start only after the first one has been sold.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of numeric prices.",
+      "visual": "bars"
+    },
+    {
+      "text": "The array may not be empty.",
+      "visual": "bars"
+    }
+  ]
+}

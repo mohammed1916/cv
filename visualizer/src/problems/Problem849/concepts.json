@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose an empty seat that is as far as possible from the nearest occupied seat.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Measure the empty gaps: edge gaps count in full, inner gaps count half.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty gap at either end is not halved.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 2 to 60 seats of 0 or 1, with at least one empty and one taken.",
+      "visual": "sequence"
+    }
+  ]
+}

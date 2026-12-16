@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find days whose temperature is higher than the day before.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Pair each row with the row for the previous calendar day and compare temperatures.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A day with no row for the previous date has nothing to compare with.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Rows need id, recordDate and temperature, with unique dates.",
+      "visual": "grid"
+    }
+  ]
+}

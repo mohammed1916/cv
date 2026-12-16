@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose non-overlapping jobs to earn the largest total profit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort jobs by end time, then for each job take the better of skipping it or adding it to the best compatible earlier total.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A job may start exactly when another ends.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 10 jobs.",
+      "visual": "bars"
+    },
+    {
+      "text": "Start, end and profit lists have equal length.",
+      "visual": "bars"
+    }
+  ]
+}

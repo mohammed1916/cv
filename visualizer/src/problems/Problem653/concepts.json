@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two nodes of a search tree add up to k.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Read the tree in order to get sorted values, then move two pointers.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The two nodes must be different.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is given in level-order form and k is an integer.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a robot that repeats one movement program forever stays within a bounded area.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run the program four times in a row; the robot is bounded exactly when it ends back at the start.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Turns change the heading, so the position after a pass depends on which way the robot faces.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The program uses only the letters G, L and R, from 1 to 100 characters.",
+      "visual": "grid"
+    }
+  ]
+}

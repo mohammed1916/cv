@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find which chair a chosen friend sits in when each takes the smallest free one.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Process arrivals in time order and free chairs on departures.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A chair freed at the exact arrival time may be reused.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each friend has an arrival and leaving time with arrival before leaving.",
+      "visual": "bars"
+    },
+    {
+      "text": "The target is a valid friend index.",
+      "visual": "bars"
+    }
+  ]
+}

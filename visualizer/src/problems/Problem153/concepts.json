@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest value in a sorted array that was rotated.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the middle with the right end to choose the half that holds the minimum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The search stops when the low and high pointers meet.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a non-empty JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are unique, from -5000 to 5000.",
+      "visual": "sequence"
+    }
+  ]
+}

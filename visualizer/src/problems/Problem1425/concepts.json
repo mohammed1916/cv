@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose a subsequence with the largest total where neighbours in the choice sit at most k places apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each index, add the best total from the last k positions, kept by a queue ordered by value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A negative best total from the window is ignored, so a pick can start fresh.",
+      "visual": "sequence"
+    },
+    {
+      "text": "With k equal to 1 the picks must be adjacent.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"nums\": [4, -1, 3], \"k\": 2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums is a list of 1 to 16 integers from -100 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

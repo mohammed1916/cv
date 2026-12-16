@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a BST into a string and back.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write the preorder values, then rebuild using value bounds.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Preorder alone is enough because of the BST ordering.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is a JSON level-order array with null for missing nodes.",
+      "visual": "sequence"
+    }
+  ]
+}

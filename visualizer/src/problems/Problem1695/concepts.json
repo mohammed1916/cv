@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best sum of a window with distinct values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window and shrink on a duplicate.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A duplicate shrinks the left.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 20 positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

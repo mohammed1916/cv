@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays that hold exactly k odd numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark the odd positions and multiply the even gaps on either side of each group of k odds.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When k exceeds the number of odds, the count is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number.",
+      "visual": "sequence"
+    }
+  ]
+}

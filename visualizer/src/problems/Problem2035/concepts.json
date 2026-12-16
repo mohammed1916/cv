@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the numbers into two equal-sized groups whose sums differ as little as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "List the sums of each half by group size, then match left sums with the closest right sums using sorted search.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each group must hold exactly half the numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Negative values are allowed, so a sum can pass the target on either side.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has an even length from 2 to 16.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a whole number between -1000 and 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

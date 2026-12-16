@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the strings between two bounds that do not contain a given forbidden word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count by position, tracking the forbidden-word match length and whether either bound still limits the choices.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Reaching a full forbidden match makes that path invalid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 4.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s1 and s2 have length n and s1 is not greater than s2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "evil has 1 to 3 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

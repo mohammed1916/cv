@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every start and end pair in the text where a listed word appears.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "At each start position test each word and record the matching span.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Words can overlap, and a word can be a prefix of another word.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "text is a string of limited length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "words has 1 to the stated count of strings.",
+      "visual": "sequence"
+    }
+  ]
+}

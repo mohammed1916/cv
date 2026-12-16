@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete as few columns as possible so the rows end in non-decreasing lexicographic order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Scan columns left to right and delete any column that breaks the order of a pair not yet strictly ordered.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A pair of neighbouring rows that is already strictly ordered needs no further checks.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 10 lowercase strings of equal length, 1 to 12.",
+      "visual": "grid"
+    }
+  ]
+}

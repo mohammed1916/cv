@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill every empty cell so each row, column and box has all nine digits.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try a digit in the next empty cell, go deeper, and undo it if stuck.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A digit is only placed if it does not clash.",
+      "visual": "grid"
+    },
+    {
+      "text": "Undoing a placement restores the cell to empty.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The board has nine rows of nine cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is a digit from 1 to 9 or a dot.",
+      "visual": "grid"
+    },
+    {
+      "text": "The given clues must not already clash.",
+      "visual": "grid"
+    }
+  ]
+}

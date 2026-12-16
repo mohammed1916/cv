@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a number equals the sum of its proper divisors.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add divisor pairs up to the square root, then compare with the number.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One is never perfect since it has no proper divisor.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a positive whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The value is at most 10^8.",
+      "visual": "sequence"
+    }
+  ]
+}

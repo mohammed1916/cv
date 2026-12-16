@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two strings are exactly one insert, delete or change apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the first mismatch and compare the rest according to the length difference.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Identical strings are zero edits away, which is not enough.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with strings s and t.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both are lowercase and up to 30 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

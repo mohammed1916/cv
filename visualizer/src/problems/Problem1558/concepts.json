@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the operations needed to build the target from zeros with add one and double all.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the total set bits for the single increments, and use the highest bit position for the doublings.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "All values double together, so doublings depend on the largest value.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each bit set needs one increment on that value.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"nums\": [3, 5, 1]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums is a list of 1 to 12 integers from 0 to 60.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

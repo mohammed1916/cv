@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List 1 to n in dictionary order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "From the current number, go deeper by times ten, else step to the next sibling.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Stop going deeper once the number would pass n.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number of at least 1, limited for display.",
+      "visual": "sequence"
+    }
+  ]
+}

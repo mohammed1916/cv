@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count tuples where a product of two equals a product of the other two.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count pair products in a map; each product with count c gives c choose 2 times eight.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values are distinct so each pair of pairs is valid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 12 distinct integers.",
+      "visual": "sequence"
+    }
+  ]
+}

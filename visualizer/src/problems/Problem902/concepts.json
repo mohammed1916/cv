@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count numbers at most n built only from a given set of digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count all shorter lengths by powers, then walk the digits of n counting smaller choices at each place.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A full-length match of n itself adds one more.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "digits holds 1 to 9 single-digit strings from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

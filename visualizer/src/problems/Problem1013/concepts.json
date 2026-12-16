@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the array splits into three consecutive parts with equal sums.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check that the total divides by three, then scan for the points where the running sum hits each third.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A total of zero can allow several valid cut positions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 3 to 12 integers from -10 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

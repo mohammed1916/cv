@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild the array from its first value and XORs of neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each next value is the previous value XOR the encoded entry.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "XOR is its own inverse.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "encoded has 1 to 20 values.",
+      "visual": "sequence"
+    }
+  ]
+}

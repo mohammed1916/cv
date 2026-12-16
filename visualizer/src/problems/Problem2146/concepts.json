@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the k best-ranked priced items reachable from a start cell within a price range.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Grow a breadth-first wave outward and rank items by distance, then price, then position.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Walls block the wave.",
+      "visual": "grid"
+    },
+    {
+      "text": "Only prices inside the range count as items.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 8 rows; cells are 0 for wall, 1 for empty or a price from 2 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "pricing is low and high prices from 2 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "start is a cell that is not a wall.",
+      "visual": "grid"
+    }
+  ]
+}

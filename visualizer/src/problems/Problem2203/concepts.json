@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest set of directed edges that lets two sources both reach one destination.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run shortest paths from both sources and backwards from the destination, then try every meeting node.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A source that cannot reach the destination makes the answer impossible.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n, edges, src1, src2 and dest.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is [from, to, weight] between different nodes.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edge weights are small positive integers.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair each student with a mentor so the total matching answers is largest.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Score every student-mentor pair and search the assignments.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "One student and one mentor have a single pairing.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Students and mentors have equal counts.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each answer list holds 0 or 1 values.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose one cell per row to maximise points minus the horizontal moves paid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Carry the best total down one row with a left and a right sweep.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single row simply returns its best cell.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is a rectangle of non-negative integers.",
+      "visual": "grid"
+    },
+    {
+      "text": "The visual allows at most five rows and six columns.",
+      "visual": "grid"
+    }
+  ]
+}

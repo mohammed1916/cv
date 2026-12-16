@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every choice of k numbers from 1 to n.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pick the next larger number and go deeper until k are chosen.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Order does not matter, so numbers only increase.",
+      "visual": "tree"
+    },
+    {
+      "text": "The search stops early when too few numbers remain.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and k are integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "n is at most 20 and k is between 1 and n.",
+      "visual": "tree"
+    }
+  ]
+}

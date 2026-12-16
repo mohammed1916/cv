@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count substrings of word1 that hold at least the letters needed to build word2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window and count how many starts stay valid once the letter counts cover word2.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only letter counts matter, not order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word1 has 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "word2 has 1 to 5 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

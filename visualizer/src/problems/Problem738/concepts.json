@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number not above n whose digits never decrease from left to right.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan for the first drop, lower that digit by one and fill the rest with nines.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number whose digits already never decrease is its own answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is one integer.",
+      "visual": "sequence"
+    }
+  ]
+}

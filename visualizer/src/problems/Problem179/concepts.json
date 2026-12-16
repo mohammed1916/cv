@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Arrange the numbers so their concatenation forms the largest value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare two numbers by which ordering of the pair gives the larger text.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A result starting with zero collapses to a single zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a non-empty JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every value is a non-negative integer.",
+      "visual": "sequence"
+    }
+  ]
+}

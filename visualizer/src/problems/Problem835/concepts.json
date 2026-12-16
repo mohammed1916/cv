@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best overlap of two binary images when one slides over the other.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For every pair of 1 cells, vote for the shift between them; the top vote is the answer.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Cells that fall outside the other image count nothing.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "A and B are square 0/1 matrices of the same size, 1 to 8.",
+      "visual": "grid"
+    }
+  ]
+}

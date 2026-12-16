@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one person can attend every meeting.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by start time and check that each meeting starts after the previous ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Meetings that only touch at an endpoint do not overlap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [start, end] pairs as a JSON array.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value that appears many times in an array where every other value appears once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the array and stop at the first value already seen.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Because all other values are distinct, the first repeat must be the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give an even-length list of 4 to 20 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

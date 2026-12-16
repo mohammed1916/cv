@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count rectangles that can form the largest square.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each rectangle yields a square of its shorter side; track the maximum and its count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal maxima add to the count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 20 [width, height] pairs from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

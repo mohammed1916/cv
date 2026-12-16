@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Print the tournament pairing of n teams as nested brackets.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pair the strongest with the weakest in each round and nest the pairs.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The number of teams must be a power of two.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the number of teams as a whole number.",
+      "visual": "tree"
+    },
+    {
+      "text": "It is a power of two, at least 2.",
+      "visual": "tree"
+    }
+  ]
+}

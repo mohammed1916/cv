@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to collect every key in a grid with locked doors.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Search over states of position and keys held, opening a door only if its key is held.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A door whose key is missing acts like a wall.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 8 rows of the same length, up to 8.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each node of a linked list, find the next later value that is larger.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a stack of waiting nodes and resolve smaller ones whenever a larger value arrives.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A node with no larger value later gets 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 14 integers from 1 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

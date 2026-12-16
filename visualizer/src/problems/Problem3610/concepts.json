@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reach the target with the fewest primes added together.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a table of fewest primes per total, extending each sum by one prime.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A target of 1 cannot be built from primes.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a single integer target.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The target is from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

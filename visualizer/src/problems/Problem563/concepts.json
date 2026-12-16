@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the tilt of every node, which is the difference of its two subtree sums.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Return each subtree sum upward while adding the absolute left minus right to a total.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A missing child counts as sum zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order array with null for missing children.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root is not null.",
+      "visual": "tree"
+    }
+  ]
+}

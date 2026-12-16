@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Capitalize each word of a title according to its length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each word: short words are lowercased, longer words get an uppercase first letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Words of one or two letters stay lowercase.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Longer words have only the first letter in uppercase.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use English letters with single spaces, at most 100 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

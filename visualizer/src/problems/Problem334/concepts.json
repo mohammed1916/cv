@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the array has three increasing values in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the smallest and the second-smallest tail seen so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any value larger than the second tail proves the triplet.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON array of 32-bit integers.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

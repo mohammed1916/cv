@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest cuts that split the string into palindromes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Expand around each center and improve the cut count of the end of each palindrome.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A whole-string palindrome needs zero cuts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a string field s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The string has 1 to 30 English letters.",
+      "visual": "sequence"
+    }
+  ]
+}

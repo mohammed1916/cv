@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest string that encodes all words, each as a suffix before a separator.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Drop every word that is a suffix of another word; the rest are stored in full.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal words count once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 2,000 lowercase words of 1 to 7 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

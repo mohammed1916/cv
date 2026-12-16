@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place one pair of parentheses around the plus sign to make the value as small as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try every left cut in the first number and right cut in the second, and compute each product.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty side counts as one in the product.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with expression.",
+      "visual": "sequence"
+    },
+    {
+      "text": "expression is digits, one plus sign, then digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Digits are 1 to 9 and the length is small.",
+      "visual": "sequence"
+    }
+  ]
+}

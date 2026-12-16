@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every split point of a binary array that gives the greatest count of zeros on the left plus ones on the right.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep the split from left to right, adding a zero or removing a one at each step.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A split may sit before the first or after the last element.",
+      "visual": "sequence"
+    },
+    {
+      "text": "All indices that tie for the best are returned.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 40 values, each 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

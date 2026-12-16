@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the nth Fibonacci number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build each value from the previous two, remembering the last results.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first two values are given directly.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is at most 30.",
+      "visual": "sequence"
+    }
+  ]
+}

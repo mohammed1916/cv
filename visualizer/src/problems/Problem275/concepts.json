@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the h-index in a sorted citation list using binary search.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search for the first position where the citation is at least the papers remaining.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no position works, the answer is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter non-negative whole citation counts, sorted ascending.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of ones after flipping at most k zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window and shrink it from the left when it holds more than k zeros.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With k equal to 0 only the existing runs of ones count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a 0/1 array of 1 to 30 entries and an integer k.",
+      "visual": "sequence"
+    }
+  ]
+}

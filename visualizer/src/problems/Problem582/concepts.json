@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every process that stops when one process is killed.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Build a parent-to-children map and walk the subtree of the killed process.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A killed process stops all of its descendants.",
+      "visual": "tree"
+    },
+    {
+      "text": "Processes outside the subtree keep running.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "pid and ppid are lists of the same length.",
+      "visual": "tree"
+    },
+    {
+      "text": "kill is a process id.",
+      "visual": "tree"
+    }
+  ]
+}

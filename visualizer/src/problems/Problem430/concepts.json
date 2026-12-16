@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flatten a multilevel doubly linked list into a single level.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "At a node with a child, splice the child list between it and its next node.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Child pointers are cleared once spliced.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Describe the list as a chain such as 3->7->null with optional child groups.",
+      "visual": "sequence"
+    }
+  ]
+}

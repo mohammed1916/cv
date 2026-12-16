@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count substrings with equal numbers of 0s and 1s grouped together.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group equal characters into runs and add the smaller of each neighbouring pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each pair of neighbouring runs adds the smaller length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a string of 0 and 1 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

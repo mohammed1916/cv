@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count every all-ones square inside a binary matrix.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each cell take one plus the smallest of its top, left and top-left neighbours, and add it to the total.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A zero cell ends every square at that corner.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "matrix has 1 to 8 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has 1 to 8 columns.",
+      "visual": "grid"
+    }
+  ]
+}

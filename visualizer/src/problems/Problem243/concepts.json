@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest gap between positions of two different words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan once, remember the last index of each word, and update the best distance on each hit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both words must appear and must be different.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object with words, word1 and word2; the words must differ and occur.",
+      "visual": "sequence"
+    }
+  ]
+}

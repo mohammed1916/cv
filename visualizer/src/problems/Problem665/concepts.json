@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether at most one change can make the list non-decreasing.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "At the first descent, lower the left value or raise the right value, whichever keeps the order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A second descent means one change is not enough.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list is integers within the stated range.",
+      "visual": "sequence"
+    }
+  ]
+}

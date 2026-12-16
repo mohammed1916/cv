@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest perimeter of a triangle made from three of the given side lengths.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the lengths from largest and test neighbouring triples against the triangle rule.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If no triple forms a triangle the answer is 0.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 3 to 12 side lengths.",
+      "visual": "bars"
+    }
+  ]
+}

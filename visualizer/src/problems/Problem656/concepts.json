@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest path to the last index and return the earliest one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Work backward for the cheapest cost from each index, then walk forward taking the earliest index among ties.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A blocked index cannot be landed on.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Coins are from -1 to 100 and maxJump is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

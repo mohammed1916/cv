@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Combine the nonzero digits of n into one number and multiply it by the digit sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan digits, appending nonzero digits and adding all of them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zeros add nothing to either part.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 0 to 10^9.",
+      "visual": "sequence"
+    }
+  ]
+}

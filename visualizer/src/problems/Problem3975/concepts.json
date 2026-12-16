@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge the busy intervals and find the free time left inside the window.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort and merge touching intervals, then cut the free window out of each block.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Touching intervals merge into one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input has occupiedIntervals, freeStart and freeEnd.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 8 intervals [start, end] within 1 to 16.",
+      "visual": "sequence"
+    },
+    {
+      "text": "freeStart <= freeEnd within 1 to 16.",
+      "visual": "sequence"
+    }
+  ]
+}

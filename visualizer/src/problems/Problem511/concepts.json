@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the first login date for each player.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the rows by player and take the earliest date in each group.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rows are grouped per player, so a player with one row returns that date.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Activity is a JSON array of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row is an object.",
+      "visual": "grid"
+    }
+  ]
+}

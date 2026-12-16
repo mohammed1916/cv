@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the palindrome of a fixed length at each requested rank.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Rank within the first half, add it to the smallest half, then mirror it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A rank past the count of palindromes gives -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with queries and intLength.",
+      "visual": "sequence"
+    },
+    {
+      "text": "intLength is a small positive integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the ranges inside the bounds that the sorted array does not cover.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each value with the previous value and report the gap between them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A gap exists only when the values differ by more than one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums, lower and upper.",
+      "visual": "sequence"
+    },
+    {
+      "text": "lower is not greater than upper.",
+      "visual": "sequence"
+    }
+  ]
+}

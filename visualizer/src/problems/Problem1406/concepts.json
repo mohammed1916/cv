@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find who wins the stone game when each player takes one, two or three piles from the front.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Work from the end, storing the best score difference the player to move can get from each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A positive difference means the first player wins.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 12 integers from -50 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

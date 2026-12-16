@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Show daily spending by users on mobile only, desktop only, and both.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "next": {
+    "text": "Work out each user's platform set per day and group them into three buckets.",
+    "visual": null,
+    "note": "The state is a set of table rows, which none of the listed views draws."
+  },
+  "boundaries": [
+    {
+      "text": "A day with no users in a bucket still shows a zero row.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Tables are lists of row objects within the stated maximum row counts.",
+      "visual": null,
+      "note": "The state is a set of table rows, which none of the listed views draws."
+    }
+  ]
+}

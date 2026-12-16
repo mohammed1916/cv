@@ -1,17 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
-  category: "Array",
-  pattern: "Sliding window with at most one zero",
-  templateName: "max-consecutive-ones-ii",
+  category: "Sliding window",
+  pattern: "Window with a zero budget",
+  templateName: "window-with-a-zero-budget",
   title: "Max Consecutive Ones II",
-  similarProblems: [],
+  similarProblems: [
+    { number: 485, title: "Max Consecutive Ones", relation: 'similar_to', pattern: "window with a zero budget" },
+    { number: 1004, title: "Max Consecutive Ones III", relation: 'similar_to', pattern: "window with a zero budget" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Flip budget", text: "Raise the allowed zero count from one to k." },
+    { name: "Counting rule", text: "Track the zero count in the window instead of positions." },
+  ],
   patterns: [
-    { name: "Sliding window with at most one zero", text: "Extend the window on the right. When it holds two zeros, move the left edge until one zero remains, and keep the largest window length." },
+    { name: "Shrink when over budget", text: "Move the left edge forward until the window has at most one zero." },
+    { name: "Keep the best width", text: "Record the window length after each right-edge step." },
   ],
 };

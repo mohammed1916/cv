@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that every bracket is closed by the right kind in the right order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push openers on a stack and match each closer against the top.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A closer on an empty stack fails at once.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Leftover openers at the end also fail.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text uses only the six bracket characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The text fits the visual character limit.",
+      "visual": "sequence"
+    }
+  ]
+}

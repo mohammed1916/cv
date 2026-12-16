@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split an array into the most chunks that, sorted separately, give the whole sorted array.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use a stack of chunk maxima and merge chunks when a smaller value arrives.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "An already sorted array splits into as many chunks as elements.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of integers.",
+      "visual": "bars"
+    }
+  ]
+}

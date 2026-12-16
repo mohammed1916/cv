@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways the second string appears as a subsequence of the first.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each cell adds the count without the current letter and, if letters match, the count that uses it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "When the letters differ, only the skip case contributes.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with strings s and t.",
+      "visual": "grid"
+    },
+    {
+      "text": "Both strings are non-empty and short enough to trace.",
+      "visual": "grid"
+    }
+  ]
+}

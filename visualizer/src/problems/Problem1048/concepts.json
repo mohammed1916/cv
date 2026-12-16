@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest chain of words where each word is the previous one with a single letter inserted.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort words by length and, for each word, try deleting each letter to extend the best shorter chain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word with no valid predecessor starts a chain of length one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words is a list of 1 to 8 strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

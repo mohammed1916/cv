@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make the largest binary string by applying the allowed zero shifting operations.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the first zero position; all later zeros combine so at most one zero remains, in front of the final one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string without zeros stays the same.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 characters of 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

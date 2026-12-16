@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest rectangle of ones in a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Build a histogram of heights per row and solve it with a stack.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A zero cell resets the column height.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row is solved as its own histogram.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is a non-empty rectangle of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same number of cells.",
+      "visual": "grid"
+    }
+  ]
+}

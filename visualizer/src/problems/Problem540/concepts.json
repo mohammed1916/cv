@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the single value that appears once in a sorted array of pairs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search on even indexes, checking whether a pair is aligned.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the pairs are aligned up to a point, the single is to its right.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There is at least one and at most 100000 values.",
+      "visual": "sequence"
+    }
+  ]
+}

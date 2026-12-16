@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest part of the text that contains every needed letter with its count.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the right edge until valid, then shrink the left edge while it stays valid.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No valid window gives an empty result.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Repeated letters must be covered that many times.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has strings s and t.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both use English letters only and fit the visual limit.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Take values from either end of the array to reach x using the fewest removals.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the longest middle window whose sum is the total minus x; the answer is n minus its length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no window gives the needed sum the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

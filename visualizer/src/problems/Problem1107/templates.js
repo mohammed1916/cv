@@ -1,17 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
-  category: "Database",
-  pattern: "Join and group in SQL",
-  templateName: "new-users-daily-count",
-  title: "New Users Daily Count",
-  similarProblems: [],
+  category: "SQL grouping",
+  pattern: "Min per user then group",
+  templateName: "problem1107-min-per-user-then-group",
+  title: "New users daily count",
+  similarProblems: [
+    { number: 1097, title: "Game Play Analysis V", relation: 'similar_to', pattern: "first login then retention" },
+    { number: 511, title: "Game Play Analysis I", relation: 'similar_to', pattern: "first date per player" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Window", text: "Filter dates by a range." },
+    { name: "Count", text: "Use COUNT DISTINCT on user ids." },
+  ],
   patterns: [
-    { name: "Join and group in SQL", text: "Find each user's first login date and count the users per date." },
+    { name: "Min date", text: "Find the first date per user." },
+    { name: "Group by date", text: "Count users per first date." },
   ],
 };

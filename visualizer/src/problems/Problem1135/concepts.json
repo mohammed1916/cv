@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Connect every city using the cheapest set of roads, or report that it cannot be done.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Take roads from cheapest to dearest and skip any road that joins cities already connected.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If fewer than all cities end up joined, the answer is that connecting is impossible.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "cities is a whole number from 1 up to the visualization limit.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each road is [a, b, cost] with both ends valid city numbers.",
+      "visual": "graph"
+    }
+  ]
+}

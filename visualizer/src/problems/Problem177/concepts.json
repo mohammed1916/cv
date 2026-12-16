@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the nth largest distinct salary.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Order distinct salaries from high to low and take the row at position n.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If there are fewer than n distinct salaries the result is empty.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with employees and n.",
+      "visual": "grid"
+    },
+    {
+      "text": "n is a whole number of at least one.",
+      "visual": "grid"
+    }
+  ]
+}

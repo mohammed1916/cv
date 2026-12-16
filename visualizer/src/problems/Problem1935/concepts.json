@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the words that contain none of the broken letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each word letter by letter against the broken set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A sentence whose letters are all broken gives zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text is words joined by single spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Broken letters are distinct lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

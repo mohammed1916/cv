@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count digit strings of length n with even digits at even places and primes at odd places.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Multiply 5 for each even place and 4 for each odd place, using fast exponentiation.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Counts are taken modulo a prime.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 1 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

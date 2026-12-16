@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
-import { python } from './algorithm';
+import { python as SOLUTION } from './algorithm';
+
+const SIMILAR = [
+  { number: 1081, title: 'Smallest Subsequence of Distinct Characters', relation: 'similar_to', pattern: 'two candidate starts' },
+  { number: 316, title: 'Remove Duplicate Letters', relation: 'similar_to', pattern: 'two candidate starts' },
+  { number: 179, title: 'Largest Number', relation: 'similar_to', pattern: 'two candidate starts' },
+];
 
 export const template = {
-  category: 'String',
-  pattern: 'Candidate elimination',
-  templateName: 'problem1163-main',
+  category: 'Two Pointers',
+  pattern: 'Two candidate starts',
+  templateName: 'two-candidate-suffix',
   title: 'Last Substring in Lexicographical Order',
-  similarProblems: [],
-  code: python,
+  similarProblems: SIMILAR,
+  code: SOLUTION,
   commonChanges: [
-    { name: 'Main approach', text: 'Keep two pointers for the best start and the current challenger, dropping starts that a later start beats.' },
+    { name: 'Order', text: 'Smallest suffix needs the reverse comparison.' },
+    { name: 'Skip rule', text: 'The jump after a mismatch changes with the comparison direction.' },
   ],
   patterns: [
-    { name: 'Candidate elimination', text: 'Keep two pointers for the best start and the current challenger, dropping starts that a later start beats.' },
+    { name: 'Candidate pair', text: 'Maintain two starts and an offset.' },
+    { name: 'Skip losers', text: 'When one loses at offset k, skip k+1 starts.' },
   ],
 };

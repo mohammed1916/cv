@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray whose sum equals k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store the first index of each prefix sum and look up prefix minus k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No matching subarray gives length zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an array of integers and a target k.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

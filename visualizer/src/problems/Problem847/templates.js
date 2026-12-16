@@ -1,17 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 943, title: "Find the Shortest Superstring", relation: 'similar_to', pattern: "bitmask over visited items" },
+  { number: 864, title: "Shortest Path to Get All Keys", relation: 'similar_to', pattern: "state includes a bitmask" },
+  { number: 1125, title: "Smallest Sufficient Team", relation: 'similar_to', pattern: "bitmask dp over a set" },
+];
+
 export const template = {
-  category: "Graph",
-  pattern: "BFS over node and visited set",
+  category: "Graph search",
+  pattern: "BFS over visited-set states",
   templateName: "shortest-path-visiting-all-nodes",
   title: "Shortest Path Visiting All Nodes",
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Start", text: "Start from every node with its own bit set." },
+    { name: "Done test", text: "Stop when the mask has all bits set." },
+  ],
   patterns: [
-    { name: "BFS over node and visited set", text: "Each state is a node plus the set of visited nodes as a bitmask; the first time every node is visited gives the answer." },
+    { name: "State is mask plus node", text: "The same node may be visited again with different masks." },
+    { name: "Bit operations", text: "Set a bit with OR and test full coverage with equality." },
   ],
 };

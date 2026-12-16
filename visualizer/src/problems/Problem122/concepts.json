@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect the largest total profit from any number of buy and sell trades.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add every rise between neighbouring days and skip the falls.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A fall adds nothing, because selling before it is always at least as good.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of integer prices.",
+      "visual": "bars"
+    },
+    {
+      "text": "Prices are non-negative integers.",
+      "visual": "bars"
+    }
+  ]
+}

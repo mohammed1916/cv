@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether two different pairs of neighbours have the same sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store each neighbour-pair sum in a set and stop at the first repeat.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pairs may overlap but must start at different positions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has at least two small integers.",
+      "visual": "sequence"
+    }
+  ]
+}

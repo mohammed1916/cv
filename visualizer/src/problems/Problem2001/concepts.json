@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of rectangles with equal width-to-height ratio.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Reduce each ratio and count equal ones.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "All different ratios give zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each rectangle has a width and height.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the count.",
+      "visual": "sequence"
+    }
+  ]
+}

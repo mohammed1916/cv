@@ -1,17 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
-import { python } from './algorithm';
+// Method: alternating fill.
+import { python } from './algorithm'
+
+const SIMILAR = [
+  { number: 621, title: "Task Scheduler", relation: 'similar_to', pattern: "same alternating fill idea" },
+  { number: 358, title: "Rearrange String k Distance Apart", relation: 'similar_to', pattern: "same alternating fill idea" },
+];
 
 export const template = {
-  category: "String",
-  pattern: "Fill even then odd slots",
-  templateName: "reorganize-string",
+  category: "Greedy",
+  pattern: "Alternating fill",
+  templateName: "frequency-interleave",
   title: "Reorganize String",
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Gap size", text: "Increase the required distance between equal letters." },
+    { name: "Heap or fill", text: "Use a max heap or fill even then odd slots." },
+  ],
   patterns: [
-    { name: "Fill even then odd slots", text: "Place the most frequent letters first into even slots, then odd slots, so no neighbours match." },
+    { name: "Frequency count", text: "The top count decides feasibility." },
+    { name: "Even then odd", text: "Place the most common letter at even indexes first." },
   ],
 };

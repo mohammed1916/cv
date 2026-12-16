@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest product of a contiguous run of values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the largest and smallest product ending here, since a negative can flip them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero resets both running products.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a non-empty JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are from -10 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

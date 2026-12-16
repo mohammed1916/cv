@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest stickers needed to spell the target word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search over the remaining counts of each target letter, using one sticker per step.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Letters of a sticker that are not needed are wasted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Stickers and target are short lowercase words.",
+      "visual": "sequence"
+    }
+  ]
+}

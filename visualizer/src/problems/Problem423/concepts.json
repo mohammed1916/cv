@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild the digits from the jumbled letters of their English names.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count identifying letters in a fixed order, removing words as we go.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero, two, four, six and eight each have a letter no other word has.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string uses only letters from the digit names and forms a valid jumble.",
+      "visual": "sequence"
+    }
+  ]
+}

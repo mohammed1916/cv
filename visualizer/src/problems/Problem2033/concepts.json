@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make every grid value equal with the fewest steps of x.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check remainders, then use the median.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Different remainders are impossible.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has rows of equal length.",
+      "visual": "grid"
+    },
+    {
+      "text": "x is a positive step.",
+      "visual": "grid"
+    }
+  ]
+}

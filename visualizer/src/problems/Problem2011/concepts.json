@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the final variable value after the operations.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each operation to a running value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No operations leave zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each operation is one of four forms.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the number of operations.",
+      "visual": "sequence"
+    }
+  ]
+}

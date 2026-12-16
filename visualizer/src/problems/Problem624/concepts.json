@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest gap between values taken from two different arrays.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each array with the smallest and largest values from earlier arrays.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both values must come from different arrays.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each array is a sorted list of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

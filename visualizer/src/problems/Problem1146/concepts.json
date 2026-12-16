@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support set, snapshot and get on an array where reads can target older snapshots.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store each index's history of (snapshot id, value) pairs and binary search for the requested snapshot.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A read of an index never set before returns the default zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "length is 1 to 6 and ops holds 1 to 16 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each op is set, snap or get with valid arguments.",
+      "visual": "sequence"
+    }
+  ]
+}

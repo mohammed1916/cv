@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Print every node value of an immutable list from last to first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk forward pushing each node, then pop the stack to print.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single node prints just itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list has 1 to a limited number of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

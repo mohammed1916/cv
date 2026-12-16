@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum a chosen rank range of all subarray sums after sorting them.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute every contiguous sum, sort the list, and add the entries from left to right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The ranks are counted from one.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Equal sums keep separate positions in the sorted list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"nums\": [1, 2, 3], \"left\": 1, \"right\": 3}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums is a list of 1 to 10 integers from 1 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

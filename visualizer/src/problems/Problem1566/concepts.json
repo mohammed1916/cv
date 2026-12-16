@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Detect a pattern of length m that repeats at least k times in a row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide over the array and count positions where a value equals the one m places later.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The repeats must be consecutive and not overlap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A run of m times k minus one matches means success.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"arr\": [1, 2, 1, 2], \"m\": 2, \"k\": 2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "arr is a list of 1 to 100 integers from 1 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "m is an integer from 1 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

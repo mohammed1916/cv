@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a number looks the same when turned upside down.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the outer digits as rotated pairs, moving two pointers inward.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A middle digit must be 0, 1 or 8.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter digits 0 to 9 only, up to fifty of them.",
+      "visual": "sequence"
+    }
+  ]
+}

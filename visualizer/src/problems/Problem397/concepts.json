@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest steps to reduce n to 1 by halving even numbers or stepping odd ones by one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "If n is even halve it; if odd, pick the step that leaves more trailing zeros.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "n = 3 is special: stepping down is better.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number between 1 and 2^31 - 1.",
+      "visual": "sequence"
+    }
+  ]
+}

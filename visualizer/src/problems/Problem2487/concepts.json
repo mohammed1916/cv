@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove every list node that has a larger value somewhere to its right.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from the right and keep only nodes at least as large as the running maximum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last node always stays.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "values is a short list of small positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

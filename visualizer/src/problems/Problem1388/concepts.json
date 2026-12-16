@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose slices from a circular pizza for the largest total, with no two chosen slices next to each other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Treat the circle as two straight lines and run the pick-n-skip DP on each.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Choosing a slice removes its two neighbors.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "slices has a length that is a multiple of 3, from 3 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

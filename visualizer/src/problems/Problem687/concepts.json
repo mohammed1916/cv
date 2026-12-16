@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest path in a tree where every node has the same value.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute the arm of each node and join two matching arms into one path.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Only children that match the node value extend a path.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is level-order with nulls.",
+      "visual": "tree"
+    }
+  ]
+}

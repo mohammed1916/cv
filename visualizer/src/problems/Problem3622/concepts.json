@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether n divides evenly by the sum plus the product of its digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the digits once while adding and multiplying, then test the remainder.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A digit 0 makes the product 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

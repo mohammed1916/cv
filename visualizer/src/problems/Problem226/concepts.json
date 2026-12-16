@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Mirror a binary tree by swapping the two children of every node.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Swap children at the current node, then recurse into both sides.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A missing node is returned unchanged.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the tree as a level-order JSON array with null for missing children.",
+      "visual": "tree"
+    }
+  ]
+}

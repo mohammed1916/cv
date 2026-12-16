@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether c is the sum of two perfect squares.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move a left and a right pointer over the squares up to the root of c.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A square can be used twice.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "c is a non-negative integer.",
+      "visual": "sequence"
+    }
+  ]
+}

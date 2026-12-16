@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write an integer in base seven.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Divide by seven repeatedly, collect remainders, and read them backwards.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero is its own answer, and negatives carry a leading sign.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The value is within 10^7 in size.",
+      "visual": "sequence"
+    }
+  ]
+}

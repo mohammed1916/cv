@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compress a sorted list of distinct integers into the shortest consecutive ranges.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the current range while the next value is one more, otherwise close it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single value forms a range of length one printed alone.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter up to 20 sorted distinct integers as a JSON array.",
+      "visual": "sequence"
+    }
+  ]
+}

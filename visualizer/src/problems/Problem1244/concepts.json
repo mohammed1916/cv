@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a series of leaderboard operations and report each top-k total.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "next": {
+    "text": "Apply the next operation: add points, reset a player, or sum the k highest scores.",
+    "visual": null,
+    "note": "No listed visual fits this table or operation list; the step view draws it."
+  },
+  "boundaries": [
+    {
+      "text": "Resetting a player removes their score from every later top-k total.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "ops has 1 to 20 operations.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    },
+    {
+      "text": "Each operation is add, top or reset with positive integers.",
+      "visual": null,
+      "note": "No listed visual fits this table or operation list; the step view draws it."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge each run between zero delimiters into one node holding the run's sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the list, add values until the next zero and emit the total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The list begins and ends with zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each run between zeros is non-empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 3 to 14 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list starts and ends with 0.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 0 to 9 and every run between zeros is non-empty.",
+      "visual": "sequence"
+    }
+  ]
+}

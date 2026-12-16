@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total balance across a customer rows of accounts.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sum each row and keep the maximum.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single customer is allowed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 30 customers each have 1 to 30 balances from 0 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

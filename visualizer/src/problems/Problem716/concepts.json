@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support push and pop plus reading and removing the largest value, with ties going to the newest element.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run each operation in order and show the stack after it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Popping the max removes the topmost copy when values tie.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of operations.",
+      "visual": "sequence"
+    }
+  ]
+}

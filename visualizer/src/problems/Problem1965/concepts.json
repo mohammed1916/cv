@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List ids that appear in only one of two tables.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the two sets of ids and keep the ones in just one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An id in both tables is dropped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Employees have an id and a name.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Salaries have an id and an amount.",
+      "visual": "sequence"
+    }
+  ]
+}

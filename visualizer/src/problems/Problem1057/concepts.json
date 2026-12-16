@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Match each worker to a bike by always taking the closest remaining pair.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort all worker-bike pairs by distance, then worker, then bike, and assign greedily.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Ties in distance are broken by the smaller worker index, then the smaller bike index.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to the stated maximum workers and at most the stated maximum bikes.",
+      "visual": "grid"
+    },
+    {
+      "text": "Workers and bikes are lists of points.",
+      "visual": "grid"
+    }
+  ]
+}

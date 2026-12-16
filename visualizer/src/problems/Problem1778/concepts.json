@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest path in a hidden grid using only the robot moves.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Explore with DFS to discover the map, then run BFS on the discovered map.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The robot starts on an open cell.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 6 rows and columns.",
+      "visual": "grid"
+    }
+  ]
+}

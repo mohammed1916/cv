@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort the characters by how often each appears, most frequent first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the letters, then output them in descending order of count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal counts may be in any order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter at least one character within the visual limit.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two given values sit at the same depth under different parents.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Record the depth and parent of each target value while traversing.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Siblings share a parent, so they are not cousins.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 2 to 15 entries with a non-null root, values 0 to 99, and two target values.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove one range from a sorted list of ranges and keep what remains.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the next range with the removed one and keep its left piece, right piece, or both.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A range outside the removed one is kept whole.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "intervals are sorted and do not overlap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "toBeRemoved is a start and end pair.",
+      "visual": "sequence"
+    }
+  ]
+}

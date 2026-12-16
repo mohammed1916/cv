@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the land cells from which no path of land reaches the edge of the grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Flood from the border land to mark reachable cells, then count the land that remains.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Land on the border never counts.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a grid of 1 to 8 rows and 1 to 8 columns.",
+      "visual": "grid"
+    }
+  ]
+}

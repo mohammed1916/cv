@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Tell, for each query string, whether it matches a camel-case pattern.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Match the pattern letters in order and require every extra letter to be lowercase.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An extra uppercase letter makes the query fail.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 queries and a pattern of 1 to 24 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

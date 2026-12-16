@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the highest average of any k values in a row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of k values, adding the new value and removing the old one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The window never changes length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is between 1 and the number of values.",
+      "visual": "sequence"
+    }
+  ]
+}

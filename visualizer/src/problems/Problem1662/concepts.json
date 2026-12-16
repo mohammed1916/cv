@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Say whether two lists of string chunks spell the same text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use pointers over the chunk and the character in each list and compare character by character.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The lists are equal only if both finish at the same time.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word1 has 1 to 6 chunks of 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

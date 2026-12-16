@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Eat one apple per day from batches that expire, to eat as many as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use a min heap by expiry; each day pop expired batches and eat from the earliest valid one.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "After the last day continue eating until all batches expire.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 10 days.",
+      "visual": "bars"
+    },
+    {
+      "text": "Apples per day 0 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

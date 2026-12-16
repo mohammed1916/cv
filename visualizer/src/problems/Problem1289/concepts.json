@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest falling-path sum where adjacent rows use different columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each cell add the smallest value of the previous row from any other column.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Track the two smallest previous values to avoid same-column picks.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is a square with limited size.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from -9 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rename repeated file names so each one is unique by adding a number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a map of names to the next suffix, and loop until an unused name is found.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A name with a suffix may collide with a later real name.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The next suffix is stored so the search resumes where it stopped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"names\": [\"doc\", \"doc\"]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "names is a list of 1 to 20 lowercase words of 1 to 6 letters.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

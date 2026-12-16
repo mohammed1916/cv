@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the steps to reduce a binary number to one, halving evens and adding one to odds.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the lowest bit with a carry, counting each bit as one or two steps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single 1 needs zero steps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a binary string starting with 1, up to 40 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

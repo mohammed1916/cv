@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the path in the tree with the largest sum of node values.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "At each node combine the best left drop and best right drop and update the global answer.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A negative branch is dropped by clamping its gain to zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a tree as a level-order array.",
+      "visual": "tree"
+    },
+    {
+      "text": "The tree has at least one node.",
+      "visual": "tree"
+    }
+  ]
+}

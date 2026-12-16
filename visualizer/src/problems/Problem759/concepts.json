@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the time gaps when every employee is free given their busy intervals.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Merge all busy intervals in sorted order and report the gaps between them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Gaps before the first or after the last interval are not counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of schedules of intervals.",
+      "visual": "sequence"
+    }
+  ]
+}

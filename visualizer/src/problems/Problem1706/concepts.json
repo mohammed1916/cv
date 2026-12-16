@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Drop a ball into each column and report where it exits or if it gets stuck.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Follow the board under the ball; a ball is stuck at a wall or if the neighbouring board points the other way.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A ball is stuck if boards form a V.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 6 rows and columns.",
+      "visual": "grid"
+    }
+  ]
+}

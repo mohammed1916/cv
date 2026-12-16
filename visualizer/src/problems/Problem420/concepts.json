@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest edits that make the password strong.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the missing types and the repeats, then combine the three lengths cases.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Short passwords need inserts, long ones need deletes.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The password has 1 to 50 letters, digits, dots or exclamation marks.",
+      "visual": "sequence"
+    }
+  ]
+}

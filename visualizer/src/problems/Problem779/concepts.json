@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the symbol at a given position of a row built by repeatedly expanding the previous row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk up to the parent position and flip the value each time the position is a second child.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first row has only one symbol.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the row n and the position k.",
+      "visual": "sequence"
+    }
+  ]
+}

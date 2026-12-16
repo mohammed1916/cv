@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the second largest distinct salary, or nothing if it does not exist.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Take the distinct salaries in descending order and skip the first.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "With fewer than two distinct salaries the result is empty.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with an employees array.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every employee has an integer salary.",
+      "visual": "grid"
+    }
+  ]
+}

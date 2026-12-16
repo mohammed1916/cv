@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recover the one missing value from an arithmetic progression whose endpoints are still present.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the common step from the endpoints, then binary search for the first index that breaks the pattern.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The missing value never sits at either end, so the first and last values stay.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 2 to 20 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The endpoints must divide evenly into one common step.",
+      "visual": "sequence"
+    }
+  ]
+}

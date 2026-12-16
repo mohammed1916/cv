@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest chain of pairs where each pair starts after the previous ends.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by the right end and take a pair when its left end passes the last taken end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair only joins when its left end is strictly larger.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each pair has two integers with left below right.",
+      "visual": "sequence"
+    }
+  ]
+}

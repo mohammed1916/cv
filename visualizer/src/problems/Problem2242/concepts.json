@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best four-vertex path of connected nodes by total score.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Keep the three best neighbours of every node, then try each edge as the middle pair.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "All four nodes must be different.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with scores and edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "Scores are positive integers.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edges join different nodes and are unique.",
+      "visual": "graph"
+    }
+  ]
+}

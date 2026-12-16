@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find two nearby positions whose values differ by at most t.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put each value in a bucket of size t plus one and check its own and neighbouring buckets.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Drop the bucket of the value that falls out of the k-window.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Write the array, then k=<number> and t=<number>.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose sum is odd.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the prefix parity, and at each index add the number of earlier prefixes of the opposite parity.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The empty prefix counts as even.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The count is reduced by a modulus.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1 to 200 integers from 1 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

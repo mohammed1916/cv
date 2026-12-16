@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the bit positions where two integers differ.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "XOR the numbers, then count the set bits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal numbers give distance zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter two integers between 0 and 2^31 - 1.",
+      "visual": "sequence"
+    }
+  ]
+}

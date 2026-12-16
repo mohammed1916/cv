@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring of two equal-length strings whose conversion cost fits within a budget.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window, add the new character cost, and shrink from the left while the total exceeds the budget.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single position with cost above the budget gives a window of length zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are 1 to 40 lowercase letters of the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "maxCost is an integer from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

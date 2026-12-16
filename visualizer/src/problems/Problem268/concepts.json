@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the one number missing from the range zero to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "XOR or sum the range and subtract what the array holds.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The array has n values from a range of n plus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Every value must be a whole number from 0 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

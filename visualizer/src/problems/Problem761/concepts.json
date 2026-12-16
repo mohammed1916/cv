@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange the pieces of a balanced binary string to make the largest possible string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split into balanced blocks, solve inside each, then sort the blocks in descending order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The string must stay balanced and each prefix must have at least as many ones as zeros.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a binary string.",
+      "visual": "sequence"
+    }
+  ]
+}

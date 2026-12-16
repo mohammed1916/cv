@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the linked list values appear as a downward path that begins at some tree node.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Try each tree node as a start, and follow matching values down left or right children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A mismatch ends that attempt, but other starts are still tried.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree has at most 50 nodes and values from 1 to 100.",
+      "visual": "tree"
+    },
+    {
+      "text": "head is a non-empty list of at most 20 values.",
+      "visual": "tree"
+    }
+  ]
+}

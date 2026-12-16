@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves of coins between adjacent nodes so every node holds exactly one coin.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Send each subtree surplus or shortage up to its parent and add its absolute value to the move count.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A leaf with no coin sends a shortage of one upward.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 1 to 15 entries with non-negative coin counts that sum to the node count.",
+      "visual": "tree"
+    }
+  ]
+}

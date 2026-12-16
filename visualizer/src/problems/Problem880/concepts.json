@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the kth letter of an encoded string after it is fully expanded.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the expanded length, then unwind backwards reducing k modulo the length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When k lands on 0 modulo the length at a letter, that letter is the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has 2 to 100 characters: lowercase letters and digits 2 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

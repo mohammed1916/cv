@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Store points and count axis-aligned squares with a query point as a corner.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each query, look at points on the same row or column and test the corner.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A query with no matching points counts zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each operation is add or count with a point.",
+      "visual": "grid"
+    },
+    {
+      "text": "The visual limits the operations.",
+      "visual": "grid"
+    }
+  ]
+}

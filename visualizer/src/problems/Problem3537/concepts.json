@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill a square grid with consecutive numbers quadrant by quadrant in a fixed order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place the four quadrants in their order and repeat the rule inside each one.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "n = 0 gives a single cell.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n.",
+      "visual": "grid"
+    },
+    {
+      "text": "n is a whole number from 0 up to the shown limit of 4.",
+      "visual": "grid"
+    }
+  ]
+}

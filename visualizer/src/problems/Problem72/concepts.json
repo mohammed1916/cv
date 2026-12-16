@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest edits that turn one word into another.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table where each cell takes the cheapest of insert, delete or replace.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Matching letters cost nothing.",
+      "visual": "grid"
+    },
+    {
+      "text": "Either word may be empty.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Word one is on the first line and word two on the second.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each word has at most 500 lowercase letters.",
+      "visual": "grid"
+    }
+  ]
+}

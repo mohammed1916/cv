@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete as few values as possible so adjacent pairs differ and the length is even.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right and drop a value whenever it would equal the first of an open pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the kept length is odd, one more deletion is needed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of non-negative integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list stays within the visualization length cap.",
+      "visual": "sequence"
+    }
+  ]
+}

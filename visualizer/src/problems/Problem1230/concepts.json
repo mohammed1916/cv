@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the chance that exactly the target number of coins land heads when each coin has its own bias.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Fold in one coin at a time, shifting chance up a head count on heads and keeping it on tails.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A target above the number of coins has chance zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list holds 1 to 8 coin probabilities.",
+      "visual": "bars"
+    },
+    {
+      "text": "Every probability lies between 0 and 1.",
+      "visual": "bars"
+    }
+  ]
+}

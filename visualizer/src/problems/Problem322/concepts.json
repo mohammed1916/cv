@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest coins that make an amount exactly.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Fill a table where each amount takes the best of one coin back.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "An amount that cannot be formed is reported as minus one.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a list of positive coins and a nonnegative amount.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the numbers formed by every root-to-leaf path in a tree stored as three-digit codes.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Read depth, position and value from each code and walk down from the root.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node has children at position 2p - 1 and 2p of the next depth.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each code is three digits: depth, position, value.",
+      "visual": "tree"
+    }
+  ]
+}

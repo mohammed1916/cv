@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count query words that can be stretched into the target word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare run-length groups: letters must match and a run may only grow to 3 or more.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A target run of length 2 must match the query run exactly.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The target and the query words are lowercase strings within the visual size limits.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every unique combination that sums to the target, using each element once.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Sort, pick the next element, and skip equal siblings at the same level.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each element is used at most once.",
+      "visual": "tree"
+    },
+    {
+      "text": "Equal values at the same depth are skipped to avoid duplicates.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Candidates are 1 to 100 integers from 1 to 50.",
+      "visual": "tree"
+    },
+    {
+      "text": "The target is from 1 to 30.",
+      "visual": "tree"
+    }
+  ]
+}

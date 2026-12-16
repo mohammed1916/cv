@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the smallest set of integers that hits every interval at least twice.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort intervals by end and greedily pick the latest points needed for each.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If an interval already holds two chosen points nothing is added.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of start and end pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

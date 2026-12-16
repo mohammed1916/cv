@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest divisor whose rounded-up quotient sum stays within the limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try the middle divisor and move the search range depending on whether the sum is too big.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The sum only falls as the divisor rises, which makes binary search valid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "threshold is at least the array length and at most 50.",
+      "visual": "sequence"
+    }
+  ]
+}

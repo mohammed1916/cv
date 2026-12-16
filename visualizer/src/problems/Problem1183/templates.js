@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
-import { python } from './algorithm';
+import { python as SOLUTION } from './algorithm';
+
+const SIMILAR = [
+  { number: 1292, title: 'Maximum Side Length of a Square with Sum Less than or Equal to Threshold', relation: 'similar_to', pattern: 'residue class frequency' },
+  { number: 566, title: 'Reshape the Matrix', relation: 'similar_to', pattern: 'residue class frequency' },
+  { number: 1074, title: 'Number of Submatrices That Sum to Target', relation: 'similar_to', pattern: 'residue class frequency' },
+];
 
 export const template = {
-  category: 'Array',
-  pattern: 'Residue classes',
-  templateName: 'problem1183-main',
+  category: 'Greedy',
+  pattern: 'Residue class frequency',
+  templateName: 'residue-class-frequency',
   title: 'Maximum Number of Ones',
-  similarProblems: [],
-  code: python,
+  similarProblems: SIMILAR,
+  code: SOLUTION,
   commonChanges: [
-    { name: 'Main approach', text: 'Each cell in a window' },
+    { name: 'Window', text: 'Change the window shape to a rectangle.' },
+    { name: 'Selection', text: 'Select the top counts using a sort.' },
   ],
   patterns: [
-    { name: 'Residue classes', text: 'Each cell in a window' },
+    { name: 'Residue classes', text: 'Cells with equal row and column remainders behave alike.' },
+    { name: 'Sort by count', text: 'Larger classes are chosen first.' },
   ],
 };

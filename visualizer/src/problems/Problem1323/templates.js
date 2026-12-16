@@ -1,18 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Problem',
-  pattern: 'Change the leftmost six',
-  templateName: 'problem1323-main',
-  title: 'Problem1323',
-  similarProblems: [],
+  category: "Greedy",
+  pattern: "Change the leftmost digit",
+  templateName: "problem1323-change-the-leftmost-digit",
+  title: "Maximum 69 Number",
+  similarProblems: [
+    { number: 1432, title: "Max Difference You Can Get From Changing an Integer", relation: 'similar_to', pattern: "change one digit to maximise" },
+    { number: 670, title: "Maximum Swap", relation: 'similar_to', pattern: "best digit change by position" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Changing the first six to nine gives the largest value.' },
+    { name: "Which digit", text: "Change the leftmost 6 to a 9." },
+    { name: "No sixes", text: "If there is no 6, the number is already the largest." },
   ],
   patterns: [
-    { name: 'Change the leftmost six', text: 'Changing the first six to nine gives the largest value.' },
+    { name: "Leftmost wins", text: "A higher position outweighs lower ones." },
+    { name: "One change", text: "Only one change is allowed." },
   ],
 };

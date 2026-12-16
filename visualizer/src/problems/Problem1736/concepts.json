@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace hidden digits to make the latest valid time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Decide each digit by the constraints on its neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Hours do not exceed 23.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "HH:MM with digits or ?.",
+      "visual": "sequence"
+    }
+  ]
+}

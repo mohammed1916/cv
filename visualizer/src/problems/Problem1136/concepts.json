@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many semesters are needed to take every course when prerequisites must come first.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Each round, take every course whose prerequisites are all finished.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A cycle of prerequisites means no schedule exists.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "courses is a whole number within the visualization limit.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each relation is [before, after] with valid course numbers.",
+      "visual": "graph"
+    }
+  ]
+}

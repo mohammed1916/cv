@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a bounded stack where one operation can add a value to the bottom k entries.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store a lazy add beside each slot, so an increment writes once and is applied when popping.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pushing onto a full stack does nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "max_size is an integer from 1 to 8.",
+      "visual": "sequence"
+    },
+    {
+      "text": "operations has 1 to 20 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "push takes one integer from 1 to 100, pop none, and increment takes a count and a value.",
+      "visual": "sequence"
+    }
+  ]
+}

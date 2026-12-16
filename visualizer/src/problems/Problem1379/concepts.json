@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find, in a copy of the tree, the node that matches a target node of the original.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk both trees together, one step at a time, so the clone is at the same place as the original.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "When the original node is the target, the clone node is the answer.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a level-order array of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are distinct integers from 1 to 20.",
+      "visual": "tree"
+    },
+    {
+      "text": "target is a value in the tree.",
+      "visual": "tree"
+    }
+  ]
+}

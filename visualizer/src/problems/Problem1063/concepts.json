@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays whose first value is not larger than any other value in that subarray.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a stack of increasing values and add the stack size at each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single element always forms a valid subarray by itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 40 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

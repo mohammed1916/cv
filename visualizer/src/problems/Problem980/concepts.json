@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the walks from the start square to the end square that visit every walkable square exactly once.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Backtrack through the grid while counting how many walkable squares are still unvisited.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Reaching the end while squares remain unvisited does not count.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a grid of 1 to 5 rows.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct substrings in which every digit that appears occurs equally often.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "List each start, extend it one digit at a time, and keep the substring if all counts match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Different positions with the same text count once.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A substring is valid when the nonzero counts are all equal.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a string of digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "At most 12 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a serialised nested list string into its nested structure.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read one character: open a list, close a list, or finish a number.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A bare number is a valid result by itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use only digits, brackets, commas and minus signs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Brackets must be balanced.",
+      "visual": "sequence"
+    }
+  ]
+}

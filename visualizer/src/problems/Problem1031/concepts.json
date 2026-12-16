@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise the total of two non-overlapping subarrays of given lengths.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use prefix sums and track the best window of one length that ends before each window of the other.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Either of the two windows may come first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 2 to 12 values from 0 to 100 and two positive window lengths.",
+      "visual": "sequence"
+    }
+  ]
+}

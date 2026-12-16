@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many bottles can be drunk when empties can be exchanged.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Drink all full bottles, then exchange empties for more while enough remain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Leftover empties that cannot buy a bottle stay unused.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The exchange rate must be at least two.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"numBottles\": 9, \"numExchange\": 3}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "numBottles is an integer from 1 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "numExchange is an integer from 2 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

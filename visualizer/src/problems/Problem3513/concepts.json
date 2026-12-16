@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct XOR values of triplets taken from a permutation of 1 to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the largest power of two at most n and count all values below twice that.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Small n cases are answered directly.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums holds 1 to 12 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums is a permutation of 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place the fewest food buckets so every hamster has a bucket on an adjacent cell.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right and put each bucket on the right when possible.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A hamster with no empty neighbour makes the task impossible.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A bucket on the right can feed the next hamster too.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a JSON object with a hamsters string of 1 to 100000 characters, each H or a dot.",
+      "visual": "sequence"
+    }
+  ]
+}

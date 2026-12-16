@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that two trees have the same shape and the same values.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compare the two current nodes, then compare both left children and both right children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If exactly one side is empty, or the values differ, the trees differ at once.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with level-order arrays p and q.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each tree has at most 15 entries.",
+      "visual": "tree"
+    }
+  ]
+}

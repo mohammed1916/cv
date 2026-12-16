@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the kth largest value in an array without fully sorting it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Partition around a pivot and keep only the side that contains the target rank.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If k is larger than the array, there is no answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object with nums and k.",
+      "visual": "sequence"
+    }
+  ]
+}

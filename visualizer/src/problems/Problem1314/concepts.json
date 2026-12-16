@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute for each cell the sum of the block within distance k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use prefix sums to read each clipped block sum in constant time.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Blocks at the edge are cut to stay inside the grid.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mat has 1 to 8 rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is a whole number.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Describe each stretch of the line by its mixed colour total.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sweep boundaries and keep a running sum of covering colours.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Gaps with no colour are skipped.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each segment has a start before its end and a colour from the allowed range.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual accepts only a few segments.",
+      "visual": "bars"
+    }
+  ]
+}

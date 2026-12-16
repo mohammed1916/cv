@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the rectangular artifacts that are fully uncovered by the dig cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark the dug cells, then check every cell of each artifact.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An artifact counts only if every one of its cells is dug.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells dug outside any artifact do nothing.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use 1 to 5 artifacts, each r1, c1, r2, c2 with r1 <= r2 and c1 <= c2.",
+      "visual": "grid"
+    }
+  ]
+}

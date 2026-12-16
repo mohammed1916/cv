@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each element by the largest element to its right.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from the right end, keeping the largest value seen so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last element becomes minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

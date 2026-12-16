@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number of swaps that turns one string into another.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search by levels, each time fixing the first mismatch with one swap.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only swaps that put a correct letter in the first mismatch are tried.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both strings have the same length, 1 to 8, and are anagrams.",
+      "visual": "sequence"
+    }
+  ]
+}

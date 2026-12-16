@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Link each node to its right neighbour on the same level of a perfect tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Link the two children of a node, then link the right child to the left child of the next node.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The last node on a level keeps an empty next pointer.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array of a perfect tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are integers from -100 to 100.",
+      "visual": "tree"
+    }
+  ]
+}

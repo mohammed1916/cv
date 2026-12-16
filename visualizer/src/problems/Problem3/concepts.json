@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest stretch of characters in which no character repeats.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the right edge, and move the left edge past the earlier copy when a repeat appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty or one-letter text still gives a valid length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The left edge never moves backward.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text is within the character limit the drawing can show.",
+      "visual": "sequence"
+    }
+  ]
+}

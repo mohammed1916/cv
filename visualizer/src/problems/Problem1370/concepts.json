@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild the string by repeatedly taking letters in increasing order, then in decreasing order, until all are used.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the letters and sweep the alphabet upward, then downward, taking one of each letter that is left.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A sweep skips letters whose count has reached zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 200 lowercase letters.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest time to build all blocks when workers can split at a fixed cost.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Repeatedly merge the two smallest times: the pair finishes at the larger time plus the split cost.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The last remaining value is the total time.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "blocks holds 1 up to the limit times from 0.",
+      "visual": "bars"
+    },
+    {
+      "text": "split is an integer from 0 to the limit.",
+      "visual": "bars"
+    }
+  ]
+}

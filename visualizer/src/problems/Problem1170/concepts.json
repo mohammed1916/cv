@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query word, count the words whose smallest-letter frequency is strictly larger.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the smallest-letter frequency of every word, then compare each query against that list.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal frequencies do not count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "queries and words are arrays of 1 up to the limit entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each string is 1 up to the limit lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

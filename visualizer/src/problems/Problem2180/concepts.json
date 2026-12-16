@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the integers from 1 to a limit whose digits add to an even number.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "next": {
+    "text": "Test each number's digit sum parity and count the even ones.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "boundaries": [
+    {
+      "text": "The digit sum parity changes every number inside a block of ten.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    },
+    {
+      "text": "A limit with an even digit sum rounds the count.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an integer from 1 to 80.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place balls in the baskets to make the smallest gap between any two as large as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the gap, and greedily place a ball whenever the next position is far enough.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Sort the positions first.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A gap is feasible if m balls fit with that spacing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"positions\": [1, 4, 9], \"m\": 2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "positions is a list of 2 to 12 distinct integers from 1 to 30.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "positions must be distinct.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compress runs of the same character in place and return the new length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the run, write the character, then write the digits of its length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run of one character has no count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "chars is a JSON array of single printable characters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn the tree so each left child becomes the parent of its old parent.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk down the left side and rewire each node to take its parent as the right child.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The old right child becomes the new left child, and the old root loses both links.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a non-empty level-order array.",
+      "visual": "tree"
+    },
+    {
+      "text": "The first entry must be an integer.",
+      "visual": "tree"
+    }
+  ]
+}

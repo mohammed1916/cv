@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each position, add up the distances to every other position with the same value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group positions by value and use running prefix sums to get each distance sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears once has an answer of zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Positions are grouped, then prefix sums give left and right distance totals.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 30 integers from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

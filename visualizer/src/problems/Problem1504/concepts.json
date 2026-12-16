@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count all rectangles made only of ones.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Build column heights row by row, and count the rectangles ending at each cell using a stack.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each cell adds the number of rectangles with that cell as the bottom right corner.",
+      "visual": "grid"
+    },
+    {
+      "text": "A zero resets the height of its column.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1 to 6 rows.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every row needs the same length, from 1 to 6 columns, containing only 0 or 1.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

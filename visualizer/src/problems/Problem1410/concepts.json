@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace HTML entity codes in the text with the characters they stand for.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the text, and when an entity code is found, replace it with its character.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Unknown entity text stays unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text has 1 to 100 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

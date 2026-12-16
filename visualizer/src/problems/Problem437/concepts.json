@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count downward paths that sum to the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the running sum from the root and look up how many earlier prefixes match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A path may start and end at any node but only goes downward.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is JSON with a level-order tree and a target.",
+      "visual": "sequence"
+    }
+  ]
+}

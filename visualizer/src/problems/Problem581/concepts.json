@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest middle part of the array that must be sorted to sort the whole array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan right for the last value below the running maximum and left for the first above the running minimum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An array that is already sorted gives length zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a non-empty list of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

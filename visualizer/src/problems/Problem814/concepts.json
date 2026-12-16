@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove every subtree that contains no node with value 1.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit children first, then drop the current node if both children are gone and its value is 0.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The root itself can disappear if the whole tree has no 1.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is given in level-order form with null for gaps.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,18 +1,26 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
+// Method: Subtree sums in post-order.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 508, title: 'Most Frequent Subtree Sum', relation: 'similar_to', pattern: 'computes every subtree sum' },
+  { number: 563, title: 'Binary Tree Tilt', relation: 'similar_to', pattern: 'uses subtree sums at each node' },
+  { number: 543, title: 'Diameter of Binary Tree', relation: 'similar_to', pattern: 'combines child results post-order' },
+];
+
 export const template = {
-  category: 'Tree',
-  pattern: 'Subtree sums',
-  templateName: 'problem663-main',
+  category: 'Tree DFS',
+  pattern: 'Subtree sums in post-order',
+  templateName: 'subtree-sums-half-total',
   title: 'Equal Tree Partition',
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'A cut is valid when a non-root subtree sums to half the total.' },
+    { name: 'Unequal split', text: 'Look for a target other than half of the total.' },
+    { name: 'Count cuts', text: 'Count the edges whose subtree sum matches.' },
   ],
   patterns: [
-    { name: 'Subtree sums', text: 'A cut is valid when a non-root subtree sums to half the total.' },
+    { name: 'Post-order sum', text: 'A subtree sum needs the sums of both children first.' },
+    { name: 'Half the total', text: 'A cut works when one side has exactly half.' },
   ],
 };

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Move every zero to the end while the other values keep their order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan with a write pointer and swap each nonzero value into place.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An array with no zeros stays unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a nonempty JSON array of integers.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every value that appears twice, with values in 1 to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use each value as an index and flip the sign there; seeing a negative means a repeat.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Take the absolute value before using it as an index.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an array of integers within 1..n.",
+      "visual": "sequence"
+    }
+  ]
+}

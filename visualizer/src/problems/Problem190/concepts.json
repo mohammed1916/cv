@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the 32 bits of an unsigned number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the lowest bit of n each step and push it onto the result from the right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Always process all 32 bits, including leading zeros.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a whole number from 0 to 4294967295.",
+      "visual": "sequence"
+    }
+  ]
+}

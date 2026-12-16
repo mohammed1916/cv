@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the zeros at the end of n factorial.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add n divided by 5, then by 25, then by 125 and so on.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each factor of five pairs with a factor of two, and twos are plentiful.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The number is from 0 to 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

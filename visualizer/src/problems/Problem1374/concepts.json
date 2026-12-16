@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a string of length n in which every letter used appears an odd number of times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "If n is odd, use one letter n times; if n is even, use one letter n minus one times and another once.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "n equal to one gives a single letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 500.",
+      "visual": "sequence"
+    }
+  ]
+}

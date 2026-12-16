@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the islands that have different shapes.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Flood each island and record its cells relative to its first cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Two islands match when their relative cells are the same, wherever they sit.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is rows of 0 and 1 characters of equal length.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the importance of an employee and everyone below them.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit the chosen employee, add the importance, and visit each direct subordinate.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Only direct and indirect subordinates are counted.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each employee is [id, importance, subordinates].",
+      "visual": "tree"
+    }
+  ]
+}

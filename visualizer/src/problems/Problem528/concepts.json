@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick an index at random with probability proportional to its weight.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build prefix sums, draw a random number, and binary search the matching slot.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A weight of one gives that index a single slot.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "At most 10000 weights, each up to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

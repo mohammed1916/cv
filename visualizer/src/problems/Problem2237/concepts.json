@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count street positions whose brightness meets their own requirement.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add each lamp to a difference array, then prefix-sum to get each position brightness.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A lamp reaches only positions within the street.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n, lights and requirement.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each lamp is [position, range] inside the street.",
+      "visual": "sequence"
+    },
+    {
+      "text": "requirement has one value per position.",
+      "visual": "sequence"
+    }
+  ]
+}

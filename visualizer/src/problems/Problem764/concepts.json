@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the biggest plus shape of ones that fits in a grid with some mined cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For every cell record the run of ones in four directions and keep the smallest as its arm.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If every cell is mined the answer is zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the grid size and the mined cell list.",
+      "visual": "grid"
+    }
+  ]
+}

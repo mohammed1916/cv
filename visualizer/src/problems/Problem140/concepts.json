@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every sentence that splits the string into dictionary words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each dictionary word as the next piece and recurse on the rest, caching results by start.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A start with no valid split caches an empty answer so it is not retried.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The dictionary is a list of strings.",
+      "visual": "sequence"
+    }
+  ]
+}

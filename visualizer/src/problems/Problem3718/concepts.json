@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest positive multiple of k missing from the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check k, 2k, 3k and so on against the set of values until one is absent.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer may exceed every value in the array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 20 values from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

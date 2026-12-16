@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest subsequences of the source whose concatenation spells the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the source repeatedly, matching target letters in order, and start a new pass when the source ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If a target letter never appears in the source, the answer is impossible.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "source and target are strings of limited length.",
+      "visual": "sequence"
+    }
+  ]
+}

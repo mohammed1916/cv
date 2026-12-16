@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the next greater value for every element, wrapping around the end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the array twice with a stack of waiting indexes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The largest element has no greater value and gets minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter at least one integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "At most 10^4 values, each within 10^9.",
+      "visual": "sequence"
+    }
+  ]
+}

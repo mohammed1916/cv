@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest dictionary word obtainable by deleting letters from a string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each word as a subsequence, keeping the longest and alphabetically smallest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word that is not a subsequence is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with s and dictionary.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s has 1 to 1000 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,17 +1,26 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
+// Pattern: Try each start, then match down.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 572, title: "Subtree of Another Tree", relation: "similar_to", pattern: "try each node as a possible match root" },
+  { number: 100, title: "Same Tree", relation: "similar_to", pattern: "compare two structures node by node" },
+  { number: 437, title: "Path Sum III", relation: "similar_to", pattern: "paths that begin at any node" },
+];
+
 export const template = {
-  category: "Linked List",
-  pattern: "Start at every node",
-  templateName: "linked-list-in-binary-tree",
+  category: "Tree Path Matching",
+  pattern: "Try each start, then match down",
+  templateName: "try-each-start-then-match-down",
   title: "Linked List in Binary Tree",
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Match shape", text: "Match a full subtree instead of a path." },
+    { name: "Direction", text: "Allow paths that go up as well as down." },
+  ],
   patterns: [
-    { name: "Start at every node", text: "From each tree node, try to match the list along child links." },
+    { name: "Two nested searches", text: "One search picks the start, the other matches." },
+    { name: "Fail fast", text: "A mismatch ends the current try." },
   ],
 };

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Give each number either +k or -k so the gap between the largest and smallest result is as small as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the numbers and try every split where the prefix goes up and the suffix goes down.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A single number always gives a range of 0.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 100 integers from 0 to 10000 and k from 0 to 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

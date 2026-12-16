@@ -1,13 +1,25 @@
-import { meta } from './meta';
-import { python } from './algorithm';
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
+// Method: swap partner in.
+import { python } from './algorithm'
 
-// Template stub for the guided pipeline: this folder's own Python solution. No similar problems are authored yet,
-// so the Similar and Compare stages list none.
+const SIMILAR = [
+  { number: 41, title: "First Missing Positive", relation: 'similar_to', pattern: "same swap partner in idea" },
+  { number: 1202, title: "Smallest String With Swaps", relation: 'similar_to', pattern: "same swap partner in idea" },
+];
+
 export const template = {
-  category: meta.tags?.[0] ?? 'General',
-  pattern: meta.description,
-  templateName: meta.slug,
-  title: meta.title,
-  similarProblems: [],
+  category: "Greedy",
+  pattern: "Swap partner in",
+  templateName: "greedy-partner-swap",
+  title: "Couples Holding Hands",
+  similarProblems: SIMILAR,
   code: python,
+  commonChanges: [
+    { name: "Partner id", text: "Partner of x is x xor one." },
+    { name: "Position map", text: "Keep where each person sits to swap in constant time." },
+  ],
+  patterns: [
+    { name: "Cycle view", text: "Each cycle of length k needs k minus one swaps." },
+    { name: "Seat pairs", text: "Process two seats at a time." },
+  ],
 };

@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
-import { python } from './algorithm';
+import { python } from './algorithm'
+
+const SIMILAR = [
+  { number: 110, title: "Balanced Binary Tree", relation: 'variation_of', pattern: "depth comparison" },
+  { number: 958, title: "Check Completeness of a Binary Tree", relation: 'similar_to', pattern: "complete tree structure" },
+  { number: 104, title: "Maximum Depth of Binary Tree", relation: 'similar_to', pattern: "depth walking" },
+]
 
 export const template = {
-  category: 'Binary Search',
-  pattern: 'Spine comparison',
-  templateName: 'problem222-main',
-  title: 'Count Complete Tree Nodes',
-  similarProblems: [],
+  category: "Tree",
+  pattern: "Height comparison with binary search",
+  templateName: "complete-tree-heights",
+  title: "Count complete tree nodes",
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'If the left and right spines have the same height, the subtree is perfect and holds 2^h − 1 nodes. Otherwise recurse into both children.' },
+    { name: "Binary search", text: "Binary search the last level by node index." },
+    { name: "Recursion", text: "Compare left and right heights and recurse on one side." },
   ],
   patterns: [
-    { name: 'Spine comparison', text: 'If the left and right spines have the same height, the subtree is perfect and holds 2^h − 1 nodes. Otherwise recurse into both children.' },
+    { name: "Perfect subtree", text: "Equal left and right depth means 2^h minus 1 nodes." },
+    { name: "One side only", text: "Only one child needs further work each step." },
   ],
-};
+}

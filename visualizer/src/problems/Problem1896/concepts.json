@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cost to flip an expression value.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Evaluate with a stack tracking the value and the flip cost.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Single values flip at cost one.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "expression is a non empty string.",
+      "visual": "tree"
+    }
+  ]
+}

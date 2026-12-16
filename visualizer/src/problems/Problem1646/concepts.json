@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an array from the rules and report its largest entry.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill index i from half the index, adding the next entry when i is odd.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "n of 0 gives a maximum of 0 and n of 1 gives 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

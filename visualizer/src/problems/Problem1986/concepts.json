@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pack tasks into the fewest sessions of fixed length.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try placing each task in an open session or a new one.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "One task needs one session.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Session length is positive.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual limits the task count.",
+      "visual": "bars"
+    }
+  ]
+}

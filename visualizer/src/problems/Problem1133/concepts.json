@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value that appears exactly once, or minus one if none exists.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each value and take the maximum among those with count one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If every value repeats, the answer is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a list with limited length.",
+      "visual": "sequence"
+    }
+  ]
+}

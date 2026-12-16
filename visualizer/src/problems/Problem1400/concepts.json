@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the letters can be split into exactly k non-empty palindromes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count letters with odd totals; each needs its own palindrome centre, so the odd count must be at most k.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "k larger than the string length is impossible.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 60 lowercase letters.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is from 1 to 60.",
+      "visual": "bars"
+    }
+  ]
+}

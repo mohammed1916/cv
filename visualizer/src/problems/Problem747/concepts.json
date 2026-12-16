@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the largest value is at least twice every other value and return its position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the largest and second largest, then compare the largest with double the second.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single element counts as dominant.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

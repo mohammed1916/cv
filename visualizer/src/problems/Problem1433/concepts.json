@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one string can be rearranged to match or beat the other at every position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort both strings and check the order holds at every column in one direction.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The check runs in both directions and passes if either holds.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Equal letters at a column count as meeting the order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"first\": \"abc\", \"second\": \"xya\"}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "first and second are lowercase strings of equal length from 1 to 12.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

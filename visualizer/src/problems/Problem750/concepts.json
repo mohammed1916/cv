@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count rectangles in a grid whose four corners are all ones.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare every pair of rows and count how many columns both rows have a one in.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A pair of rows with k shared columns forms k choose two rectangles.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a grid of zeros and ones.",
+      "visual": "grid"
+    }
+  ]
+}

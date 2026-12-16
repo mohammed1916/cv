@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evaluate a nested expression made of let, add and mult with local variable scopes.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "next": {
+    "text": "Parse tokens recursively and look variables up through a stack of scopes.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "boundaries": [
+    {
+      "text": "A variable resolves to the nearest scope that defines it.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is one expression string.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ]
+}

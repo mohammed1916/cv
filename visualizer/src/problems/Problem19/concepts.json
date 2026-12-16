@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the node that sits a given distance from the end of a chain.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Advance a lead pointer n steps, then walk both pointers until the lead ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Removing the head needs a dummy node.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n never exceeds the list length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list is a JSON array of 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is a whole number inside the list length.",
+      "visual": "sequence"
+    }
+  ]
+}

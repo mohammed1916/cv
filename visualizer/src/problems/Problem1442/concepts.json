@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count index triples where two adjacent ranges have the same XOR.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use prefix XOR; equal prefixes at two ends give every valid split point in between.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal prefixes at i and k mean any j between them works.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each such pair contributes the distance between its ends.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1–30 integers.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every value must be an integer from 0 to 255.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

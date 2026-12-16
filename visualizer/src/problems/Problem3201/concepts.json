@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence where every neighbouring pair has the same sum parity.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try the three parity patterns and take the longest subsequence for each.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A one-element subsequence always works.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of small positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list is short.",
+      "visual": "sequence"
+    }
+  ]
+}

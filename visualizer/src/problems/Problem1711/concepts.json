@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs whose total is a power of two.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the values with a counter map and for each power of two look up the complement.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Count modulo a prime.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 20 meals with values from 0 to 2^20.",
+      "visual": "sequence"
+    }
+  ]
+}

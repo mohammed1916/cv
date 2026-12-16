@@ -1,4 +1,4 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
+// Template for the guided pipeline’s Similar, Template, Changes and Patterns stages.
 // The template is a latest-before-date lookup in SQL: for each product, take the newest price change on or before the date, with a default starting price.
 import { python } from './algorithm';
 
@@ -16,7 +16,7 @@ export const template = {
   similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Window function', text: 'Rank each product's changes by date descending and keep the first row.' },
+    { name: 'Window function', text: 'Rank each product’s changes by date descending and keep the first row.' },
     { name: 'Correlated subquery', text: 'Select the maximum change date per product before the target, then join back for the price.' },
     { name: 'Default value', text: 'Use COALESCE or a left join to supply the default when no change exists yet.' },
   ],

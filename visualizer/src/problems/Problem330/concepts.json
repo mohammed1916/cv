@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add the fewest numbers so every sum from one to n can be formed.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the reach and patch with reach plus one whenever a gap appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the reach already covers n nothing is added.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a sorted array of integers from 1 to 10000 and a target n.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep only the folders that are not inside another listed folder.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the paths, then keep a path unless it starts with the last kept folder followed by a slash.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A path that merely shares a name prefix, such as /ab beside /a, is not a sub-folder.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with a folder array of 1 to 64 paths.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest total score to cut a convex polygon into triangles.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use interval dynamic programming that tries each apex for the triangle on a polygon edge.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Three vertices form a single triangle with one product.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 3 to 8 vertex values from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

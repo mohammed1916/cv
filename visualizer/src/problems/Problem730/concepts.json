@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count distinct non-empty palindromic subsequences of a string, modulo a large prime.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill an interval table from short to long ranges, using the nearest equal letters inside each range.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A range of one letter counts one, and equal ends need a correction for repeats.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a short lowercase string.",
+      "visual": "grid"
+    }
+  ]
+}

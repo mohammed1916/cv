@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest cost to merge all piles into one by merging exactly k neighbouring piles at a time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use interval dynamic programming over prefix sums to price each merge.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the pile count minus one is not a multiple of k minus one, merging is impossible.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 8 piles of 1 to 100 stones and k from 2 to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest rectangle that fits inside a histogram.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Keep a stack of rising bars and compute an area whenever a lower bar arrives.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A rectangle height is its shortest bar.",
+      "visual": "bars"
+    },
+    {
+      "text": "A final sentinel bar flushes the stack.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "heights is a non-empty array of integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each height is from 0 up to the stated limit.",
+      "visual": "bars"
+    }
+  ]
+}

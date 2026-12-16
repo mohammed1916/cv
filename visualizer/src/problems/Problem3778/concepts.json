@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest path from the first to the last node when one edge may be free.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run Dijkstra on two layers: before and after the free edge is used.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Using no free edge is also allowed.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n and edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "n is from 2 to 8.",
+      "visual": "graph"
+    },
+    {
+      "text": "There are 1 to 16 edges [u, v, weight] between different nodes.",
+      "visual": "graph"
+    },
+    {
+      "text": "Weights are from 1 to 1000.",
+      "visual": "graph"
+    }
+  ]
+}

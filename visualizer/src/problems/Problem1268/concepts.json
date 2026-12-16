@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Suggest up to three products after each typed letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the products, then for each prefix keep the first three sorted products that start with it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prefix with no match gives an empty list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "products holds 1 to 12 lowercase words of up to 6 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "searchWord is 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

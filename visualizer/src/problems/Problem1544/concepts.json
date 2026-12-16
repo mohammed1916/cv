@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove neighbouring letters that are the same letter in different case until none remain.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push letters on a stack and pop when the top is the same letter in the other case.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only adjacent opposite-case pairs cancel.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Removing a pair can expose a new pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 40 English letters, without spaces.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

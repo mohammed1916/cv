@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a set of equality and inequality statements between letters can all be true.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Merge the letters joined by each equality, then check that no inequality joins two letters of one group.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A statement saying a letter differs from itself is always a contradiction.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 strings in the form a==b or c!=d.",
+      "visual": "graph"
+    }
+  ]
+}

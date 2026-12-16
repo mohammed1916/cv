@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Show the top-paid employees of each department.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find the highest salary per department and keep employees who match it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Ties at the top all stay in the result.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with employees and departments arrays.",
+      "visual": "grid"
+    },
+    {
+      "text": "Ids are integers and names are text.",
+      "visual": "grid"
+    }
+  ]
+}

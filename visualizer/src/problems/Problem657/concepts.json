@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a list of moves brings the robot back to the start.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Update the position after each move and compare it with the origin.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Up and down must cancel and left and right must cancel.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each move is U, D, L or R.",
+      "visual": "grid"
+    }
+  ]
+}

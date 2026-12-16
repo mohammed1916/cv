@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the values that appear in both arrays, each once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put one array in a set and collect matches from the other.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If there are no shared values the result is empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is two arrays of integers from 0 to 1000.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

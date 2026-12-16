@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run that becomes one letter with at most k changes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the window; if the changes needed exceed k, shrink from the left.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Needed changes equal the window length minus the top letter count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter letters, a comma, then k, with k at most the length.",
+      "visual": "sequence"
+    }
+  ]
+}

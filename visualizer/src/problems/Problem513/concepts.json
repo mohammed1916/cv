@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the value of the leftmost node on the deepest row of a tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit level by level and keep the first value of the last level.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A tree with one node returns the root value.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order array with null for missing children.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root is a value, not null.",
+      "visual": "tree"
+    },
+    {
+      "text": "Use at most 31 entries.",
+      "visual": "tree"
+    }
+  ]
+}

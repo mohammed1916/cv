@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support insert, delete and a random pick in constant average time.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "next": {
+    "text": "Swap the removed value with the last array entry, then pop the end.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "boundaries": [
+    {
+      "text": "Deleting a missing value reports false and changes nothing.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "operations is an array of insert, remove or getRandom calls.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    },
+    {
+      "text": "At most 200000 operations are accepted.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ]
+}

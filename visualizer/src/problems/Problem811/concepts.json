@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count visits for every domain and every parent domain from count-paired strings.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split each string into count and domain, then credit each dot-separated suffix in a map.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A domain like a.b.c also credits b.c and c.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 10 strings, each a count then a space then a domain.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each domain has 1 to 4 lowercase labels.",
+      "visual": "sequence"
+    }
+  ]
+}

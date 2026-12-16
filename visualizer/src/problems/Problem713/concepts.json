@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count contiguous runs whose product stays below a limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the right end and shrink the left end whenever the product reaches the limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A limit of one or less admits no run, since every value is at least one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds a number array and the limit k.",
+      "visual": "sequence"
+    }
+  ]
+}

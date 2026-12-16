@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "After each letter replacement, report the longest run of one repeated letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Update one position, then merge or split the runs around it and read the best run.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A replacement that equals the current letter changes nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with s, queryCharacters and queryIndices.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s and queryCharacters are lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query has one character and one index inside s.",
+      "visual": "sequence"
+    }
+  ]
+}

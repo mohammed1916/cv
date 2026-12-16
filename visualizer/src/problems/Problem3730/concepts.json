@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order blocks by alternately taking the tallest and shortest unvisited one.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the heights and take from the two ends in turn.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each block is used once.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a list of 1 to 10 heights.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each height is from 0 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

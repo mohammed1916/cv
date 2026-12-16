@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Visit every cell of a grid in an outward spiral from a start cell.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk legs of growing length in the order east, south, west, north, recording cells inside the grid.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The walk continues outside the grid until every cell has been seen.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "rows and cols are from 1 to 12, and the start is inside the grid.",
+      "visual": "grid"
+    }
+  ]
+}

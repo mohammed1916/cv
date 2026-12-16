@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete the fewest columns so every row is non-decreasing across the columns that remain.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Treat the columns as a longest increasing subsequence where one column may follow another only if every row agrees.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single kept column is always valid.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 6 strings of equal length, 1 to 10 lowercase letters.",
+      "visual": "grid"
+    }
+  ]
+}

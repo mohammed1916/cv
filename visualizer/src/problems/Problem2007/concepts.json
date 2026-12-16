@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recover the original array from its doubled version.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort and pair each value with its double.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An odd length is impossible.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are whole numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

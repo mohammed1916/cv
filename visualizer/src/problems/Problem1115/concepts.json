@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Print foo then bar alternately n times using two threads.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each thread waits for its turn flag and then flips it for the other.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The turn flag guards the order, even if one thread is faster.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON object with an n key.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n must be an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

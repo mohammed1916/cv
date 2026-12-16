@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest string, read from a leaf up to the root, when each node value is a letter.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Carry the path down the tree and compare the reversed path at every leaf.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A string that is a prefix of another counts as smaller.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 1 to 15 entries with values 0 to 25 standing for a to z.",
+      "visual": "tree"
+    }
+  ]
+}

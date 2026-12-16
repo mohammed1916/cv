@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reduce a file path to its simplest canonical form.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split on slashes and push names, ignore dots, and pop on double dots.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Going up from the root stays at the root.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Repeated slashes collapse into one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The path starts with a slash.",
+      "visual": "sequence"
+    },
+    {
+      "text": "It uses letters, digits, dot, underscore and slash, up to 3000 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

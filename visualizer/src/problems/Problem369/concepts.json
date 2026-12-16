@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add one to a number stored as a linked list of digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the last digit that is not nine, increment it, and zero the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A list of all nines gains a new leading digit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON array of digits from 0 to 9.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

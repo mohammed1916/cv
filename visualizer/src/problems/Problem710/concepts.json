@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Draw uniformly from allowed values by remapping each banned value in the low range to a free value in the high range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix the remap table once, then answer every draw with one lookup.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no values are banned the table is empty and every draw maps to itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object holding n, a blacklist and a list of draws.",
+      "visual": "sequence"
+    }
+  ]
+}

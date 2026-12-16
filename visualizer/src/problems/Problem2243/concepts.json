@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Shrink a digit string by replacing each group of k digits with its digit sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split into groups, sum each group, join the sums, and repeat until the string is short enough.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A final group may be shorter than k.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with s and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is a short string of digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is at least 2.",
+      "visual": "sequence"
+    }
+  ]
+}

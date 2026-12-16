@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether two equal values lie within k positions of each other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a map of the last index of each value and compare distances as you scan.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A repeat farther away than k does not count, but it updates the stored index.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Write the array followed by k=<number>.",
+      "visual": "sequence"
+    }
+  ]
+}

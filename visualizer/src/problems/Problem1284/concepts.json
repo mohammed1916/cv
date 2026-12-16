@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest flips that turn the binary grid into all zeros.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Encode the grid as a bit mask and expand the search by flipping each cell and its neighbours.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If no mask sequence reaches zero, the answer is minus one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix has at most 3 rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

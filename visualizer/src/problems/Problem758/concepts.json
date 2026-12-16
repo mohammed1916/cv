@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Wrap every stretch of the text that matches a keyword in bold tags, merging overlapping stretches.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark covered positions for each keyword occurrence, then merge adjacent marked runs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Touching or overlapping matches combine into one bold span.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the keyword list and the text.",
+      "visual": "sequence"
+    }
+  ]
+}

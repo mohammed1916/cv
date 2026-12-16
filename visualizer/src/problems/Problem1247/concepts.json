@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make two strings of x and y equal with the fewest swaps between them.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pair up mismatches of the same kind with one swap each, then settle any leftover pair with two swaps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the mismatch count is odd, no sequence of swaps works.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of two strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both strings have the same length, 1 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the scores after applying integer, C, D and + operations.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push each score onto a stack, using the top values for D and +, and pop for C.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "C removes the last valid score.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each operation is an integer, C, D or +.",
+      "visual": "sequence"
+    }
+  ]
+}

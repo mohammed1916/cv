@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Score a diet by sliding a window of days over calorie totals and awarding points against two thresholds.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Maintain the window sum, comparing it to low and high at each step.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Below low loses a point, above high gains one, in between adds nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values is 1 to 50 whole numbers from 0 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "window is at most the length; low <= high.",
+      "visual": "sequence"
+    }
+  ]
+}

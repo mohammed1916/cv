@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Read a sentence one column at a time, as if the words were written from top to bottom.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the k-th letter of every word to form row k, filling short words with spaces.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Trailing spaces are removed from every row.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The sentence is 1 to 200 uppercase letters with single spaces between words.",
+      "visual": "sequence"
+    }
+  ]
+}

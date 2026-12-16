@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the median of every window of size k as the window slides.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move the window by one: add the entering value, remove the leaving value, then read the median.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A window of one value is its own median, and even windows average the middle pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has at least one value.",
+      "visual": "sequence"
+    }
+  ]
+}

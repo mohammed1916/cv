@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the narrowest range that holds at least one number from every list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep one pointer per list, take the range from the smallest to the largest, and advance the smallest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The smallest current value is the only one that can move the range forward.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is 2 to 12 sorted lists of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

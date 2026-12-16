@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the spreadsheet cells in a rectangular range ordered by column and then row.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Loop over columns, and for each column loop over rows, labelling each cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Columns are letters and rows are digits.",
+      "visual": "grid"
+    },
+    {
+      "text": "The first corner is the top left.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a range like A1:C3.",
+      "visual": "grid"
+    },
+    {
+      "text": "The first corner is above and to the left of the second.",
+      "visual": "grid"
+    },
+    {
+      "text": "Columns run up to F.",
+      "visual": "grid"
+    }
+  ]
+}

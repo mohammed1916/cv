@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "After each streamed letter, tell whether some word ends exactly at the current position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store the reversed words in a trie and walk it backward over the latest letters.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A match only needs to end at the newest letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 20 lowercase words of 1 to 8 letters and a string of letters to stream.",
+      "visual": "sequence"
+    }
+  ]
+}

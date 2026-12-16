@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write a fraction as a decimal and bracket any repeating part.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Do long division and remember where each remainder first appeared.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A repeated remainder shows where the cycle starts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with numerator and denominator.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The denominator is not zero.",
+      "visual": "sequence"
+    }
+  ]
+}

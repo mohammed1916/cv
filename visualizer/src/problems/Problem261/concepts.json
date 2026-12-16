@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a set of edges forms a valid tree.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Join edges with union-find and fail on a cycle, then check one component remains.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A tree on n nodes has exactly n minus one edges.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [n, edges] as a JSON array.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder values so rarer ones come first and ties go larger first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count values then sort with the count and the negated value as keys.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal counts sort descending.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 100 integers from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

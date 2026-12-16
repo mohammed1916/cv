@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evaluate an expression with plus, minus, times, divide and parentheses.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "next": {
+    "text": "Parse with a stack, handling parentheses by recursion and precedence by deferring plus and minus.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "boundaries": [
+    {
+      "text": "Division truncates towards zero.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an expression string.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ]
+}

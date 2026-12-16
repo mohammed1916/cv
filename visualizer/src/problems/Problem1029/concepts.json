@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Send half of the people to each of two cities at the lowest total cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort people by the cost difference between the two cities and send the first half to the cheaper-to-A side.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The two groups must be equal in size.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give an even number, 2 to 40, of [costA, costB] pairs from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

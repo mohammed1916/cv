@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value in a binary search tree closest to a target.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk down from the root, keep the closest seen, and go left or right by comparing with target.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "On a tie the smaller value wins.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [level-order values, target] with null for gaps.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the numbers in a range that are divisible by each of their own digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each number digit by digit, rejecting zero digits and any digit that does not divide it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number containing the digit zero is never self dividing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the left and right bounds.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List all pairs of values with the smallest difference, in increasing order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values and compare each neighbouring gap.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only neighbours in sorted order can have the minimum gap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 2 up to the limit distinct integers from -10000 to 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

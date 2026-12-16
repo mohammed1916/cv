@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Give each child candies so a higher rating gets more than a neighbour, using the fewest candies.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Pass left to right and then right to left, keeping the larger requirement.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Equal ratings place no constraint on each other.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter ratings as a JSON array or a comma list.",
+      "visual": "bars"
+    },
+    {
+      "text": "The list may not be empty.",
+      "visual": "bars"
+    }
+  ]
+}

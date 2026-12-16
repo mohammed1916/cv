@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Insert a new range into sorted separate ranges, merging overlaps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Copy ranges that end before it, merge those that overlap, then copy the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The new range may touch several others.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Output stays sorted and separate.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has intervals and a newInterval.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every range is a pair of integers with start no larger than end.",
+      "visual": "sequence"
+    }
+  ]
+}

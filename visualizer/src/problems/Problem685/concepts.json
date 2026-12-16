@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the one edge to remove so a directed graph becomes a rooted tree.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Look for a node with two parents, then use union-find to find a cycle.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A node with two parents means one of the two edges must go.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Edges are pairs over nodes 1 to n, and self-loops are not allowed.",
+      "visual": "graph"
+    }
+  ]
+}

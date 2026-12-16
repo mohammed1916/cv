@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the squares of a sorted list in sorted order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the two ends of the list and place the larger square at the back of the output.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A large negative value can have a larger square than a positive one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a sorted list of 1 to 12 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

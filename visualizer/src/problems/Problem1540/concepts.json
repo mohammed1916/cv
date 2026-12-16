@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the string can be turned into the other within the move budget.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the shift needed at each position, then give each repeated shift a later move.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The same shift amount needs a later move each time it repeats.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A shift of zero needs no move.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"s\": \"abc\", \"t\": \"bcd\", \"k\": 60}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "s and t are lowercase letter strings of up to 40 characters.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "k is an integer from 0 to 1000000000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two binary trees become identical after swapping the children of some nodes.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compare the two roots, then recurse on the children both straight and swapped.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Two empty trees match; an empty tree never matches a non-empty one.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each tree is a level-order array of at most 63 entries and at most 30 nodes, with values 0 to 99 or null.",
+      "visual": "tree"
+    }
+  ]
+}

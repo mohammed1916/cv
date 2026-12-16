@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the least starting health that survives every level of damage.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sum all damage, subtract the one level where armor saves the most, and add one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Armor can absorb at most its own value, never more than that level hits for.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with damage and armor.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each damage value is a positive integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "armor is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

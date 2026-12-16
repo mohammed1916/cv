@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write the number with a dot after every three digits from the right.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the digits from the right and insert a dot after each group of three.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No dot is placed before the first digit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Numbers with three digits or fewer stay unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a whole number from 0 to 2147483647 with no leading zeros.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

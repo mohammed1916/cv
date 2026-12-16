@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return how many days into the year a date falls.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the lengths of all earlier months, then the day of month.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "February has one extra day in a leap year.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a date as YYYY-MM-DD.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The year is from 1900 to 2100 and the day fits the month.",
+      "visual": "sequence"
+    }
+  ]
+}

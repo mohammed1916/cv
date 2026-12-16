@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Strip separators and regroup the digits in blocks of three with a final block adjustment.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remove spaces and dashes, then take groups of three while more than four digits remain, and split the last four into twos.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A remainder of four is split into two and two.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The number is 2 to 100 characters long.",
+      "visual": "sequence"
+    }
+  ]
+}

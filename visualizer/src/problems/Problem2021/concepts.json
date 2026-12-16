@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the brightest position on a street.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sweep the lamp ends and track the running brightness.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Ties pick the smallest position.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Lamps have a position and range.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual limits the count.",
+      "visual": "bars"
+    }
+  ]
+}

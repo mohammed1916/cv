@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the widest empty vertical strip between points, measured on the x coordinate alone.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the x values and take the largest difference between neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only x coordinates matter; y values are ignored.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "points is 2 to 40 [x, y] pairs of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

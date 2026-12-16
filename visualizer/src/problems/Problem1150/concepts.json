@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a target fills more than half of a sorted array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Locate the first and last positions of the target with binary search and compare the run length with half the size.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the target is absent the answer is no.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 16 sorted integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

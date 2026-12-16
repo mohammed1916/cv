@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a path from the top-left to the bottom-right whose smallest value is as large as possible.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Always expand the cell with the best current minimum using a priority queue.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The score of a path is its smallest cell, including both ends.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to the maximum side rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid must be rectangular.",
+      "visual": "grid"
+    }
+  ]
+}

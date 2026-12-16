@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove n values to leave 2n whose first-half sum minus second-half sum is as small as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each split point, take the smallest n sum on the left and the largest n sum on the right with heaps.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The split lies between n and 2n.",
+      "visual": "bars"
+    },
+    {
+      "text": "Left needs the smallest sum of n, right the largest sum of n.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The length is 3, 6, 9, 12, 15 or 18.",
+      "visual": "bars"
+    },
+    {
+      "text": "Values are integers up to 100000 in absolute value.",
+      "visual": "bars"
+    }
+  ]
+}

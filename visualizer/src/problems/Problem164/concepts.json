@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest difference between neighbours when the values are sorted.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Place values in buckets and compare only the bucket extremes.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The largest gap is never inside one bucket, so only bucket edges matter.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Values are from 0 to 10^9.",
+      "visual": "bars"
+    }
+  ]
+}

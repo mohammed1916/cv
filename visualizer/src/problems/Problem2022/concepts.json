@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reshape a flat array into rows and columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill each row in order.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Mismatched size gives an empty result.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The original array has whole numbers.",
+      "visual": "grid"
+    },
+    {
+      "text": "m and n are positive.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to build a wall of given height and width so no seam lines up with the one in the row above.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "List each row's possible layouts and count compatible pairs between adjacent rows.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Two adjacent rows must share no inner seam.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row is made from the allowed brick widths.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "height is from 1 to 3.",
+      "visual": "grid"
+    },
+    {
+      "text": "width is from 1 to 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use 1 to 4 brick widths.",
+      "visual": "grid"
+    }
+  ]
+}

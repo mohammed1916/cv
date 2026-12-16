@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many times the digit one appears in all numbers from zero to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Handle each decimal place with its high part, the digit, and the low part.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A digit of zero, one or more changes the count formula at that place.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter one non-negative integer up to a billion.",
+      "visual": "sequence"
+    }
+  ]
+}

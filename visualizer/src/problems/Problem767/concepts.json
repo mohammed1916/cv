@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange letters so no two equal letters sit next to each other, or report impossibility.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place the most frequent letters first into alternating positions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If one letter exceeds half the length rounded up the answer is impossible.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a lowercase string.",
+      "visual": "sequence"
+    }
+  ]
+}

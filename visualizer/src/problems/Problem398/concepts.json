@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the index of a random occurrence of the target value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the array and replace the kept index with probability 1 over the count of matches so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The target is guaranteed to occur at least once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20000 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target must occur in nums.",
+      "visual": "sequence"
+    }
+  ]
+}

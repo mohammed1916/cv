@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count two-colour paintings by split point and colour order that meet both limits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Enumerate each split and colour order and test them against the limits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each colour must be used at least once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n, limitA and limitB.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 2 to 14.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each limit is from 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

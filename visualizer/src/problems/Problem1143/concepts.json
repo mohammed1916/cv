@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the longest subsequence shared by two words.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table: extend the diagonal on a match, otherwise take the larger of the cell above and the cell to the left.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An empty prefix of either word gives length zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter exactly two lowercase words, each 1 to 10 letters.",
+      "visual": "grid"
+    }
+  ]
+}

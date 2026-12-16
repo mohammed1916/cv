@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise the array sum after negating chosen values exactly k times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Negate the most negative values first, then deal with any remaining negations.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A leftover odd negation lands on the value with the smallest magnitude.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 integers of magnitude at most 100 and k from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

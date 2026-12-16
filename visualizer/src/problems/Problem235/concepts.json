@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest common ancestor of two nodes in a binary search tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "From the root, go left if both are smaller, right if both are larger, otherwise stop.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node can be an ancestor of itself.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object with root, p and q.",
+      "visual": "tree"
+    }
+  ]
+}

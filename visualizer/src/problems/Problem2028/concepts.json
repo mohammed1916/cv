@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Construct the missing die rolls with the given mean.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the needed total and spread it across rolls.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Impossible totals return empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The rolls are die faces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The mean is a die face.",
+      "visual": "sequence"
+    }
+  ]
+}

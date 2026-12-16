@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Arrange the numbers so no middle value equals the average of its neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort and interleave small and large values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two or fewer values need no arrangement.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are distinct integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

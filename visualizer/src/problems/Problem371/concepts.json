@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add two integers using only bit operations.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use xor for the sum without carry and shifted and for the carry, repeating until no carry remains.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "With a zero operand the other is the answer.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is two integers from -1000 to 1000.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

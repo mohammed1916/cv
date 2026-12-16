@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the person whom everyone else trusts and who trusts nobody.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Count the trust each person gives and receives and look for one who receives from all others and gives none.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "With one person and no trust pairs, that person is the judge.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give n from 1 to 8 and at most 20 [a, b] pairs of different people.",
+      "visual": "graph"
+    }
+  ]
+}

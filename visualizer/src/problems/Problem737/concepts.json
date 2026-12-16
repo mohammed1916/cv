@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two sentences match when similarity can chain through pairs.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Group similar words with union find, then compare each word pair by group.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Sentences of different length never match.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds two sentences and a list of similar pairs.",
+      "visual": "graph"
+    }
+  ]
+}

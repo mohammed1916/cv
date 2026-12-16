@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the bitwise AND of every integer in a range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Shift both ends right until they match, then shift the common prefix back.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When left equals right the answer is that number itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the range as an array of two integers, left and right.",
+      "visual": "sequence"
+    }
+  ]
+}

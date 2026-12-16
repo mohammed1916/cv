@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Search a matrix whose rows and columns are both sorted for a target value.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Start at the top-right corner and move left when too big, down when too small.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Walking off the grid means the target is absent.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object with matrix and target; rows must have equal length.",
+      "visual": "grid"
+    }
+  ]
+}

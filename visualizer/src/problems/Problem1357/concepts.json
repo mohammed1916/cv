@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Give a percentage discount to every nth customer, using a table of product prices.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add each order's cost from the price table, and count customers so that every nth gets the reduction.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Customers who are not the nth pay the full total.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 10000 and discount from 0 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "products and prices have the same length, up to 200 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every order lists products with matching amounts.",
+      "visual": "sequence"
+    }
+  ]
+}

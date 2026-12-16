@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild the original array from the shuffled mix of its lower and higher copies.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each possible gap from the smallest value, pairing sorted values greedily.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The gap is twice a positive integer k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The smallest value is always in the lower copy.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an even number of integers, 2 to 20, from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

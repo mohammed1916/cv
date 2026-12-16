@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place extra stations to make the largest gap between neighbouring stations as small as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the gap size and count the extra stations needed to meet it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is real valued, so stop when the range is small enough.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the station positions and the extra count.",
+      "visual": "sequence"
+    }
+  ]
+}

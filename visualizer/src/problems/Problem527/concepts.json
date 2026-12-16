@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Give each word the shortest unique abbreviation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start with a short abbreviation and lengthen the prefix for words that still collide.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Words with equal abbreviations take a longer prefix until they differ.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of distinct lowercase words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The array is not empty.",
+      "visual": "sequence"
+    }
+  ]
+}

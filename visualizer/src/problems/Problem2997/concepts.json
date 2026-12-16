@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the bit flips needed to make the XOR of a list equal k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "XOR all values, then count the bits that differ from k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the XOR already equals k, no flips are needed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values and k are small non-negative integers.",
+      "visual": "sequence"
+    }
+  ]
+}

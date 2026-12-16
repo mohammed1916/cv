@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether reversing parts of one array can turn it into the other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the two arrays after sorting, or compare their value counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Reversals only reorder values, so the counts must match.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Arrays of different content can never match.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"target\": [...], \"arr\": [...]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "target is a list of 1 to 30 integers from 1 to 20.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "arr is a list of 1 to 30 integers from 1 to 20.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

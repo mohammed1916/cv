@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query range, tell whether its values can be reordered into an arithmetic progression.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slice the range, sort it, and check that every consecutive gap equals the first gap.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A range of two values is always arithmetic.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 16 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "l and r give matching ranges.",
+      "visual": "sequence"
+    }
+  ]
+}

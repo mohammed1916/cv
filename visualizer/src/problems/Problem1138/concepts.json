@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Produce the moves that walk a pointer across a letter board to spell a target word.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "From the current letter, compute the row and column of the next letter and emit moves toward it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The last row holds only one letter, so move vertically in a safe order to avoid leaving the board.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "target is 1 to 100 lowercase letters.",
+      "visual": "grid"
+    }
+  ]
+}

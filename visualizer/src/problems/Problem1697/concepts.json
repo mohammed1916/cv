@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query tell whether two nodes connect using only edges below a limit.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Sort edges and queries by limit; add edges below each limit to a union find, then compare roots.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Queries are answered offline in sorted order.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 2 to 12.",
+      "visual": "graph"
+    },
+    {
+      "text": "1 to 20 edges.",
+      "visual": "graph"
+    }
+  ]
+}

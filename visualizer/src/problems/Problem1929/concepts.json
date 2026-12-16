@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an array that is the input followed by a copy of itself.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Index i and i + n both read nums[i].",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Output length is double.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 10 values.",
+      "visual": "sequence"
+    }
+  ]
+}

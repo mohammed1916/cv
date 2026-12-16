@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Finish every task in the fewest rounds, each round clearing two or three tasks of one difficulty.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count tasks per difficulty and use ceil(count / 3) rounds for each.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A difficulty with exactly one task makes it impossible.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with tasks.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each task is a small positive difficulty.",
+      "visual": "bars"
+    }
+  ]
+}

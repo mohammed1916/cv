@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the celebrity: someone everyone knows who knows nobody.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Keep one candidate and replace it whenever the candidate knows the next person, then verify.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If anyone fails the check, there is no celebrity.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a square matrix of 0 and 1, up to 100 people.",
+      "visual": "grid"
+    }
+  ]
+}

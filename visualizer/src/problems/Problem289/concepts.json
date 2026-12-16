@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the next generation of a board of live and dead cells all at once.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the eight neighbours of each cell, then apply the birth and survival rules.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Cells on the border simply have fewer neighbours.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a rectangular grid of 0 and 1, up to 25 by 25.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

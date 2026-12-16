@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to decode a digit string where * stands for any digit 1 to 9.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend ways[i] from ways[i - 1] and ways[i - 2], using the number of readings of one and two characters.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single * has nine readings and a ** pair has fifteen.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s holds digits and * characters only.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill a square grid with 1 to n squared in spiral order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill one side at a time, then move that boundary inward.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The last number lands in the centre or in the middle ring.",
+      "visual": "grid"
+    },
+    {
+      "text": "A grid of one is a single cell.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

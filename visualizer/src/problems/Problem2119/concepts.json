@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether reversing the digits of a number twice gives back the same number.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "next": {
+    "text": "Check whether the number ends in zero, because that is the only way digits are lost.",
+    "visual": null,
+    "note": "The idea is arithmetic on one number, so no listed visual fits."
+  },
+  "boundaries": [
+    {
+      "text": "Zero itself is allowed.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    },
+    {
+      "text": "A trailing zero disappears after the first reversal and does not return.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a whole number from 0 to 1000000.",
+      "visual": null,
+      "note": "The idea is arithmetic on one number, so no listed visual fits."
+    }
+  ]
+}

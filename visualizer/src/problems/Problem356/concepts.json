@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one vertical line can mirror all the points.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find the middle between the extreme x values and check each point has a partner.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Points on the line are their own partner.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is whole-number points x,y within the coordinate and count limits.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

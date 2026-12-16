@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the customers who were not referred by one given customer.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep each row whose referee is empty or different from the given id.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty referee must be kept, because empty is not equal to the given id.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "refereeId is an integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "customers is a list of rows with id, name and referee_id.",
+      "visual": "sequence"
+    }
+  ]
+}

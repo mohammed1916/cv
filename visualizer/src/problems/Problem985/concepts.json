@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "After each update to one entry, report the sum of the entries that are even.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remove the entry old value from the sum if it was even, apply the update, and add it back if it is even now.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An update can change parity, so both the removal and the addition are needed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 10 integers and a list of [value, index] updates.",
+      "visual": "sequence"
+    }
+  ]
+}

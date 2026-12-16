@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove every node with a given value from a singly linked list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the list with a dummy head and skip any node whose value matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Removing the head node works because the dummy node sits before it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Line one is the list as a JSON array of integers; line two is the value to remove.",
+      "visual": "sequence"
+    }
+  ]
+}

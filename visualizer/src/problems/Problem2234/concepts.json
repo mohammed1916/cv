@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Spend new flowers to maximise the reward for full gardens plus a minimum-flower reward.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Choose how many gardens to fill, then raise the lowest remaining gardens evenly.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Gardens already full are never touched.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with flowers, newFlowers, target, full and partial.",
+      "visual": "bars"
+    },
+    {
+      "text": "flowers holds a few small counts.",
+      "visual": "bars"
+    },
+    {
+      "text": "The remaining numbers are small positive integers.",
+      "visual": "bars"
+    }
+  ]
+}

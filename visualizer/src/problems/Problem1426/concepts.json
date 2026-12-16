@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count values whose next integer also appears somewhere in the list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put all values in a set, then test each value plus one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicates each count separately.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A value whose successor is missing adds nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON list of 1 to 30 integers from 0 to 99.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

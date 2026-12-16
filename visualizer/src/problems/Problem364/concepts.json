@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum nested integers weighted by their height above the deepest level.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add values level by level, adding the running total each level.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A flat list gives the plain sum times the depth of one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON nested list of integers.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

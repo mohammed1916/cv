@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep doubling a starting value while the doubled number appears in the list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Look the current value up in a set, and double it until it is absent.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The chain stops at the first value not in the list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Order of the list does not matter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 30 integers from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "original is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

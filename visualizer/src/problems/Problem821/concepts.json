@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each position, report the distance to the nearest copy of a given character.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep left to right keeping the last seen distance, then right to left and keep the smaller.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Positions of the character itself have distance 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 1,000 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "c is one letter that appears in s.",
+      "visual": "sequence"
+    }
+  ]
+}

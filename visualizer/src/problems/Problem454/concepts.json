@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count tuples one from each array that sum to zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count all sums of the first two arrays, then look up the negation of each sum of the other two.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "All four arrays have the same length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter four comma-separated lines of integers of equal length.",
+      "visual": "sequence"
+    }
+  ]
+}

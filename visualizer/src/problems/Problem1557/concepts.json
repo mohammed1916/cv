@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest set of nodes from which all nodes can be reached.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Choose every node that has no incoming edge.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A node with an incoming edge is reachable from another node.",
+      "visual": "graph"
+    },
+    {
+      "text": "Every node with no incoming edge must be in the set.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"n\": 3, \"edges\": [[0, 1], [1, 2]]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "n is an integer from 1 to 30.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "edges is a list of at most 60 pairs.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

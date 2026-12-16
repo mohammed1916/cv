@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximize a nonempty subarray sum after squaring exactly one element.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track two states: before and after the squared element, in a Kadane style pass.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The squared element must be inside the subarray.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 20 integers from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

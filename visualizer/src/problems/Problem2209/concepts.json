@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cover as many white tiles as possible with a limited number of equal-length carpets.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a table over tile positions and carpets left, choosing to skip a tile or cover a block.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Carpets may overlap in choice but never help beyond the floor end.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with floor, numCarpets and carpetLen.",
+      "visual": "sequence"
+    },
+    {
+      "text": "floor contains only 0 and 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "carpetLen is at least 1 and not longer than the floor.",
+      "visual": "sequence"
+    }
+  ]
+}

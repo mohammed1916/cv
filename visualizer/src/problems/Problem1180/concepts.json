@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the substrings that are made of a single repeated letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the string into runs of equal letters and add L times (L plus 1) over 2 for each run.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run of length 1 adds one substring.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 50 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

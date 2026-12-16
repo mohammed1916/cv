@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the values that have both a smaller and a larger value somewhere in the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the minimum and maximum, and count everything strictly between them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values equal to the minimum or maximum never count.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Duplicates of a middle value all count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 40 integers with absolute value up to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

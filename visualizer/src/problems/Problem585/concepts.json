@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up tiv_2016 over rows with a shared tiv_2015 value and a unique location.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each tiv_2015 value and each location, then sum the rows that pass both tests.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A location is the pair of latitude and longitude together.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of rows with pid, tiv_2015, tiv_2016, lat and lon.",
+      "visual": "sequence"
+    }
+  ]
+}

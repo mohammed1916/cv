@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the kth smallest value in an m by n multiplication table.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Binary search a value and count the table entries at or below it, row by row.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The count in row i is the smaller of n and the value divided by i.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m and n are integers up to 3000 and k fits in the table.",
+      "visual": "grid"
+    }
+  ]
+}

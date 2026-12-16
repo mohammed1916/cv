@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subsequences whose smallest plus largest value stay within the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort, then move two pointers and add powers of two for the free middle choices.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The order of the original array does not matter for a subsequence sum condition.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The count is reduced by a modulus.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"nums\": [3, 5, 6], \"target\": 9}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums is a list of 1 to 12 integers from 1 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "target is an integer from 1 to 200.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

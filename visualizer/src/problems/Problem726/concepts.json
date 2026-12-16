@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count each element in a chemical formula that may include nested parentheses with multipliers.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "next": {
+    "text": "Parse left to right and keep a stack of count maps, merging a closed group into its parent after the multiplier.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "boundaries": [
+    {
+      "text": "A missing number after an element or group means a multiplier of one.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is one formula string.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ]
+}

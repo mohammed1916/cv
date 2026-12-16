@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return how many days a given month has in a given year.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a table of month lengths and add a leap-day rule for February.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A year divisible by 100 is a leap year only if divisible by 400.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "year is an integer from 1 to 9999.",
+      "visual": "sequence"
+    },
+    {
+      "text": "month is an integer from 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

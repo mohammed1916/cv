@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest buses needed to travel from a source stop to a target stop.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Expand the search one bus at a time, boarding each route at most once.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If source equals target, the answer is 0.",
+      "visual": "graph"
+    },
+    {
+      "text": "If no chain of routes reaches the target, the answer is -1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Routes are lists of stop numbers.",
+      "visual": "graph"
+    },
+    {
+      "text": "Source and target are stop numbers.",
+      "visual": "graph"
+    }
+  ]
+}

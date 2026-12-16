@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For every window length, report the largest of the smallest values.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find each element's reach with a stack and record the best per length.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The full length window has only one answer.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "bars"
+    }
+  ]
+}

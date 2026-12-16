@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether two strings are equal after applying their backspaces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan both strings from the end, skipping characters erased by a hash, and compare what remains.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A backspace on empty text does nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each string has 1 to 200 characters, each a lowercase letter or a hash.",
+      "visual": "sequence"
+    }
+  ]
+}

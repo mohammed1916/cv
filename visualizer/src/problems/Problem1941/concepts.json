@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that every letter in the string occurs equally often.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each letter and compare all counts with the first.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A single repeated letter passes trivially.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has lowercase letters only.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "bars"
+    }
+  ]
+}

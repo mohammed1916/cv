@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the walk ever lands on a point it has already visited.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Move one step at a time and check a set of visited points.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The start counts as visited.",
+      "visual": "grid"
+    },
+    {
+      "text": "The first repeat ends the answer as yes.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a path string, such as {\"path\":\"NESW\"}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "path must have 1 to 60 steps in this visualization.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "path may contain only the letters N, S, E and W.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

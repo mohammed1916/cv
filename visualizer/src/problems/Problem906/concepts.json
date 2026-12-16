@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count palindromes in a range whose square is also a palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build palindromic roots from half-strings and check whether each square is a palindrome in range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only roots up to the square root of the upper bound are needed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "left and right are positive integer strings, with right at most 1,000,000,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

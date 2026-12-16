@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add two digit chains, least significant digit first, into a new chain.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the two current digits plus the carry, write one digit, and keep the carry.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A chain that ends early counts as zeros.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A leftover carry becomes one extra digit at the end.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each list holds only digits from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each list has at least one digit and stays within the drawing limit.",
+      "visual": "sequence"
+    }
+  ]
+}

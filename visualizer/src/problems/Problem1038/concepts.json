@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each value of a search tree with the sum of all values at least as large.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Traverse right to left, keeping a running total and adding it to each node.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The largest node keeps its own value.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 1 to 15 entries, at most 10 nodes, with values 0 to 50.",
+      "visual": "tree"
+    }
+  ]
+}

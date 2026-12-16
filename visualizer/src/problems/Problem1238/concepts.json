@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order all numbers below 2 to the n so neighbours differ by one bit, starting at a chosen value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the reflected Gray code and XOR every entry with the start value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last and first entries also differ by one bit, so the order is circular.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 6.",
+      "visual": "sequence"
+    },
+    {
+      "text": "start is between 0 and 2 to the n minus 1.",
+      "visual": "sequence"
+    }
+  ]
+}

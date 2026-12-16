@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair each word position with its nearest earlier different word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep once while remembering the latest position of each word.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal words never pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a list of 1 to 12 words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

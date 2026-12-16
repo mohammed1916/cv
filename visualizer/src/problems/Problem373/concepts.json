@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the k pairs with the smallest sums, one value from each sorted list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pop the smallest pair from the heap, then push its right neighbour.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Stop early when either list runs out or k pairs are found.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both lists must be sorted and non-empty.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange the codes so that no two neighbors are equal.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Place the most frequent value in the even slots, then fill the remaining values by frequency.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If one value fills more than half the slots, no valid arrangement exists.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "barcodes has 1 to 12 values, each from 1 to 6.",
+      "visual": "bars"
+    },
+    {
+      "text": "No value may appear more than half the length, rounded up.",
+      "visual": "bars"
+    }
+  ]
+}

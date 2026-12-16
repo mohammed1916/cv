@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count arithmetic subsequences of length three or more.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each pair, extend the counts of subsequences ending at the earlier index with that difference.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pairs with the same difference extend earlier counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a JSON array of integers within the length limit.",
+      "visual": "sequence"
+    }
+  ]
+}

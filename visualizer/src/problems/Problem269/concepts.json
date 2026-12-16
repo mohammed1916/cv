@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recover the letter order of an unknown alphabet from a sorted word list.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Compare neighbouring words, add an edge at the first different letter, then topologically sort.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A cycle, or a longer word before its own prefix, means no valid order.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of lowercase words.",
+      "visual": "sequence"
+    }
+  ]
+}

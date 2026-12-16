@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick a cap so that capping all values gets the sum closest to the target.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try the next cap and compare the capped sum with the target.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "On a tie the smaller cap wins.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 20 integers from 0 to 30.",
+      "visual": "bars"
+    },
+    {
+      "text": "target is from 0 to 300.",
+      "visual": "bars"
+    }
+  ]
+}

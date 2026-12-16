@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the bit at a given position in a recursively built binary string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Map the position into the mirrored half, flipping the bit each time you cross the middle.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The middle position is always one.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A position in the right half mirrors one in the left half and flips.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"n\": 3, \"k\": 6}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "n is an integer from 1 to 20.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

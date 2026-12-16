@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "After each vote, remember which person leads, then answer what person leads at a given time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Update the counts at each vote time, record the leader, and binary search the times for each query.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "On a tie in votes, the person who voted most recently leads.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 60 votes with strictly increasing times, and at most 40 queries that are not before the first vote.",
+      "visual": "sequence"
+    }
+  ]
+}

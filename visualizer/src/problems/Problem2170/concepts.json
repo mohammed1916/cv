@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Change the fewest values so even positions share one value and odd positions share a different one.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the two best values in each index class and pair the best compatible choices.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The two classes must end with different values.",
+      "visual": "bars"
+    },
+    {
+      "text": "If both prefer the same value, one takes its second choice.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 positive integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each value is from 1 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

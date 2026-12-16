@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Spend a fixed number of arrows across scoring sections to win the most points against a rival.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try every subset of sections, paying one more than the rival spent on each.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Sections the rival left empty cost only one arrow to win.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with numArrows and aliceArrows.",
+      "visual": "bars"
+    },
+    {
+      "text": "aliceArrows lists the arrows in each of the twelve sections.",
+      "visual": "bars"
+    },
+    {
+      "text": "aliceArrows adds up to numArrows.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the largest value on every row of a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit the tree level by level and take the maximum of each level.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A row with one node reports that node.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON level-order array with null for missing children.",
+      "visual": "tree"
+    },
+    {
+      "text": "Entries are null or 32-bit integers.",
+      "visual": "tree"
+    }
+  ]
+}

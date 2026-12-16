@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each start, find the shortest subarray reaching the largest OR available from that start.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from the right and remember the last position where each bit was set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A start whose value is zero and all later values zero needs length one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a small non-negative integer.",
+      "visual": "sequence"
+    }
+  ]
+}

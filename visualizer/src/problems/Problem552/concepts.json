@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the attendance records of length n that earn a reward.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the absent count and late streak as the state and sum ways day by day.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Results are taken modulo a large prime.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a positive integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is at most 100000, and the view limits the days shown.",
+      "visual": "sequence"
+    }
+  ]
+}

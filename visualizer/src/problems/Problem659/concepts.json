@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a sorted list splits into runs of at least three consecutive values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend an existing run when one ends before this value, or start a new run needing two more.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A new run must be completed with the next two values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list is sorted.",
+      "visual": "sequence"
+    }
+  ]
+}

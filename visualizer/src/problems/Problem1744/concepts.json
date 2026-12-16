@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide if a favorite candy type can be eaten on the chosen day.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use prefix sums to find the earliest and latest day the candy type can be eaten and check the interval.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One candy must be eaten at least each day, up to the cap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 10 candy types with counts 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

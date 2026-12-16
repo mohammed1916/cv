@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Zero out every row and column that contains a zero.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use the first row and column as markers, then clear the marked ones.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The first row and column need their own flags.",
+      "visual": "grid"
+    },
+    {
+      "text": "Changes made while scanning must not spread.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is a non-empty rectangle of integers.",
+      "visual": "grid"
+    },
+    {
+      "text": "It is at most 200 by 200.",
+      "visual": "grid"
+    }
+  ]
+}

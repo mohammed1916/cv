@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support push and pop-most-frequent on a stack.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep one stack per frequency level; pop from the highest level.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Among equal frequencies, the most recently pushed value is popped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Operations are FreqStack, push and pop with matching arguments.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 2 to 60 operations.",
+      "visual": "sequence"
+    }
+  ]
+}

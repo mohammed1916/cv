@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the move sequences that carry a ball off the grid within a move limit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Explore each of four moves from the current cell and add the counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A step outside the grid counts as one finished path.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid size and the start cell are integers in range.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add two numbers stored most significant digit first in linked lists.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push both digit lists on stacks, then add from the top with a carry.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A final carry adds a new leading node.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is JSON with l1 and l2 digit arrays of 1 to 100 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

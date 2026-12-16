@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a number is a power of two.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "A positive power of two has exactly one set bit, so n and n minus one share no bits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero and negative numbers are never powers of two.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter one integer in the signed 32-bit range.",
+      "visual": "sequence"
+    }
+  ]
+}

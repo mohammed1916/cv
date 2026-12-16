@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a word can be traced through neighbouring grid cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Match a letter, mark the cell, try the four neighbours, and unmark on failure.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell cannot be used twice in one path.",
+      "visual": "grid"
+    },
+    {
+      "text": "Unmarking lets other paths reuse it.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The board is a rectangle of at most 6 by 6 letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "The word is given with the board.",
+      "visual": "grid"
+    }
+  ]
+}

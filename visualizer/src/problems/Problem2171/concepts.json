@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the fewest beans so every remaining non-empty bag holds the same number.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the bags and try each count as the target, removing the rest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Bags below the target are emptied.",
+      "visual": "bars"
+    },
+    {
+      "text": "Bags above the target are reduced to it.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 positive integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each bag holds 1 to 20 beans.",
+      "visual": "bars"
+    }
+  ]
+}

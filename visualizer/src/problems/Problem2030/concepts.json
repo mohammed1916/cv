@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest k-length subsequence with enough of a letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a stack and pop while it is safe.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The letter must appear enough times.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string is lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is within the length.",
+      "visual": "sequence"
+    }
+  ]
+}

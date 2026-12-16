@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the rectangles cover one larger rectangle exactly, with no gaps or overlaps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the area and toggle each corner in a set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the four outer corners should remain at the end.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each rectangle is [x1, y1, x2, y2] with the bottom-left corner first.",
+      "visual": "sequence"
+    }
+  ]
+}

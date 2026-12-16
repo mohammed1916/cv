@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every start where the text is a concatenation of all the words in any order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of words, count each word, and shrink when one is over-used.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "All words share one length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Repeated words must appear that many times.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has a text s and a list of words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both are non-empty and every word is non-empty.",
+      "visual": "sequence"
+    }
+  ]
+}

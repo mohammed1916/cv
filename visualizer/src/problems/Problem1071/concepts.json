@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest string that divides both given strings by repetition.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "If the two concatenations are not equal in both orders, answer empty; else take the prefix of gcd length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the strings are built from different base patterns the result is empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "first and second are uppercase strings of 1 to 40 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

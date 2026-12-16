@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value of a formula using absolute differences of two lists and the index gap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Expand each absolute value into four sign combinations and take the best range for each.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The maximum of each combination covers every possible sign choice.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "a and b are lists of the same length.",
+      "visual": "sequence"
+    }
+  ]
+}

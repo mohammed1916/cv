@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ones that are the only one in their row and column.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the ones in each row and each column, then test each one cell against both counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell counts only when its row and column each have exactly one.",
+      "visual": "grid"
+    },
+    {
+      "text": "Zeros are never counted.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"mat\": [[1,0],[0,1]]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "mat must have between 1 and 12 rows.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Each row must have between 1 and 12 columns.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

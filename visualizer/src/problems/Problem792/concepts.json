@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the words that are subsequences of a long text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Park each word by the next letter it needs and move words forward as the text is scanned.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word that finishes all its letters is counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the text and the word list.",
+      "visual": "sequence"
+    }
+  ]
+}

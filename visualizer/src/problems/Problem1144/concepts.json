@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest decrements that make the array zigzag, comparing the two alternating patterns.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each pattern, lower the chosen positions to be below their neighbours and add the cost.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only decreasing is allowed, so a position can only be pushed down to the smaller neighbour minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a whole number from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

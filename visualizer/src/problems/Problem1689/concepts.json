@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest numbers of zeros and ones that add up to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "The answer is the largest digit of n, since each number can add at most one to a digit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "n has no leading zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n has up to 30 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

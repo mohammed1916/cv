@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild the queue from each person's height and the number of taller or equal people ahead.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place tall people first, then insert each shorter one at index k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal heights sort by smaller k first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "people is an array of 1 to 2000 [height, k] pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

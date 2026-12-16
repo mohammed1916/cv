@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the daily cancellation rate of trips between unbanned users.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep only trips where both rider and driver are unbanned, then divide cancelled by total per day.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Days with no valid trips do not appear.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [trips, users] as two arrays of rows.",
+      "visual": "grid"
+    }
+  ]
+}

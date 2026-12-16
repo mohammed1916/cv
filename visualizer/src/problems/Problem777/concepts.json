@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one string can become another by moving the L and R letters through blank cells.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Match the letters in order with two pointers and check each can move only in its direction.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The letters must appear in the same order in both strings.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with a start and an end string.",
+      "visual": "sequence"
+    }
+  ]
+}

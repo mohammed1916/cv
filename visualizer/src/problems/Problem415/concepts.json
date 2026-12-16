@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add two non-negative integers given as digit strings.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the last digits and the carry, write one digit, and carry the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A final carry adds a leading 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON array of two digit strings of 1 to 10000 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

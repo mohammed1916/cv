@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make every k-spaced subsequence nondecreasing with as few changes as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the array by index modulo k and find the longest nondecreasing subsequence in each part.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Parts do not affect each other.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The changes needed in a part equal its length minus its longest kept subsequence.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr holds 1 to 30 positive integers up to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is between 1 and the length of arr.",
+      "visual": "sequence"
+    }
+  ]
+}

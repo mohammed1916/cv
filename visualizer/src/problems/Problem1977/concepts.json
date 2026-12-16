@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split digits into non-decreasing numbers without leading zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each new number with the previous one over every split.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string starting with zero has no valid split.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a digit string.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

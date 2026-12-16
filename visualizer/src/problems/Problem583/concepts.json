@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest deletions that make two strings equal.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of longest common subsequence lengths, then use m + n - 2 times the final cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Characters outside the common subsequence are deleted once each.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both strings are non-empty and use lowercase letters only.",
+      "visual": "grid"
+    }
+  ]
+}

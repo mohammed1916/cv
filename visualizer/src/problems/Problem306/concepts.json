@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a digit string can split into a Fibonacci-like sequence.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Choose the first two numbers, then check that every next number is their sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers with a leading zero are invalid unless they are zero itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is 1 to 35 digits with no other characters.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

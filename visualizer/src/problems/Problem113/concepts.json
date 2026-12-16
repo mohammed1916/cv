@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every root-to-leaf path whose values add up to the target.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Extend the current path, recurse on both children, and undo the step on return.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A path is saved only at a leaf where the remaining target is exactly zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a level-order root and an integer target.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most 15 entries with values from -1000 to 1000.",
+      "visual": "tree"
+    }
+  ]
+}

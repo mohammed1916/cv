@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the products whose total units in one month reach a threshold.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the orders from that month, total the units per product, and filter by the threshold.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Products with no orders in the month are left out.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each table holds at most 12 rows, and order dates look like year-month-day.",
+      "visual": "sequence"
+    }
+  ]
+}

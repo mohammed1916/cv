@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs whose values differ by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each value and look up the other.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero pairs exist if nothing matches.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are whole numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

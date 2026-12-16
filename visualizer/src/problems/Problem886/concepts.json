@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether people can be split into two groups with no dislike inside a group.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Colour the dislike graph by search; if two neighbours share a colour, the split fails.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "People who dislike nobody can go in either group.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 20.",
+      "visual": "graph"
+    },
+    {
+      "text": "dislikes are pairs of people numbered 1 to n.",
+      "visual": "graph"
+    }
+  ]
+}

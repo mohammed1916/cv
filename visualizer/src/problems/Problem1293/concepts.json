@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest path from corner to corner while removing a limited number of walls.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Expand the search over cell and removals left, adding a state for each neighbour.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Revisiting a cell with fewer removals left is never better.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 6 rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are 0 for empty and 1 for obstacle.",
+      "visual": "grid"
+    }
+  ]
+}

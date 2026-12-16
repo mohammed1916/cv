@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the last number left when we remove alternately from the left and the right.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the first survivor and the step size after each round.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "After each round, half the numbers remain.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number of at least 1.",
+      "visual": "sequence"
+    }
+  ]
+}

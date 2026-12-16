@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return every index within distance k of some position holding the key.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark each key position and add the indices from key minus k to key plus k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The ranges around two keys can overlap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Indices must stay inside the array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 14 values from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 0 up to the array length.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the start station from which a full circuit is possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the running tank and restart the candidate whenever it goes negative.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If total gas is less than total cost, no start exists.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give both gas and cost arrays.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The arrays have the same length.",
+      "visual": "sequence"
+    }
+  ]
+}

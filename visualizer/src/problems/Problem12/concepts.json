@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write a number in Roman symbols.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the largest symbol value that still fits, subtract it, and repeat.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Four and nine style values use a subtractive pair.",
+      "visual": "sequence"
+    },
+    {
+      "text": "No symbol repeats more than three times in a row.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a whole number from 1 to 3999.",
+      "visual": "sequence"
+    }
+  ]
+}

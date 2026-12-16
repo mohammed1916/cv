@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many copies of s2 can be read from n1 copies of s1.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan s1 once to learn how many s2 letters it yields, and detect the cycle in the position within s2.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If s2 has a letter not in s1, the answer is 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter s1, n1, s2 and n2, with strings of 1 to 100 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

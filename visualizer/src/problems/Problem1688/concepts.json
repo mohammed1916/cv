@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count matches in a knockout tournament until a winner remains.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Each match removes one team, so count the removals needed.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A single team needs zero matches.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Teams is a whole number from 1 to 200.",
+      "visual": "tree"
+    }
+  ]
+}

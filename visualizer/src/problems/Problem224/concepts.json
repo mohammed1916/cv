@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evaluate an expression with plus, minus and parentheses.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a running total and sign; save them on a stack at each open bracket.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A minus before a bracket flips every sign inside it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use only digits, plus, minus, brackets and spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Two operators in a row are not allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the kth ordering of the numbers 1 to n in sorted order.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Use factorials to pick each digit directly, then remove it from the pool.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "k counts from one.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each digit fixes a block of factorial size.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 9.",
+      "visual": "tree"
+    },
+    {
+      "text": "k is from 1 to n factorial.",
+      "visual": "tree"
+    }
+  ]
+}

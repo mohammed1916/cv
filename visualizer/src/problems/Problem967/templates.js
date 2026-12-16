@@ -1,17 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
   category: "Backtracking",
-  pattern: "DFS over digits",
-  templateName: "numbers-with-same-consecutive-differences",
+  pattern: "Grow digits one at a time",
+  templateName: "problem967-grow-digits-one-at-a-time",
   title: "Numbers With Same Consecutive Differences",
-  similarProblems: [],
+  similarProblems: [
+    { number: 17, title: "Letter Combinations of a Phone Number", relation: 'similar_to', pattern: "build strings one position at a time" },
+    { number: 22, title: "Generate Parentheses", relation: 'similar_to', pattern: "extend a partial answer under a rule" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Difference rule", text: "Change which next digits are allowed after the last digit." },
+    { name: "Leading digit", text: "Handle a leading zero as a special case." },
+  ],
   patterns: [
-    { name: "DFS over digits", text: "Choose each next digit as the previous digit plus or minus k when it is in range." },
+    { name: "Extend and filter", text: "Add one allowed digit at a time to each partial number." },
+    { name: "Layer by length", text: "All numbers of length d come from numbers of length d - 1." },
   ],
 };

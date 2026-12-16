@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the splits whose two sides share the same gcd, after dropping at most one element.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each removal and test each split point by comparing the two gcds.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Dropping nothing is allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an array of 2 to 12 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

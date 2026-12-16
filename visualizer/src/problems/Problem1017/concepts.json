@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write a non-negative integer in base negative two.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Repeatedly divide by minus two and fix any negative remainder before continuing.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero is written as a single zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give n from 0 to 1,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

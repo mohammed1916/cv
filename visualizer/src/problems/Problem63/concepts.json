@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count routes through a grid whose blocked cells cannot be entered.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each open cell adds its upper and left counts, and blocked cells reset to zero.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A blocked start or end gives zero.",
+      "visual": "grid"
+    },
+    {
+      "text": "A blocked cell contributes nothing to its neighbours.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is a non-empty rectangle of zeros and ones.",
+      "visual": "grid"
+    },
+    {
+      "text": "It is at most 100 by 100 and fits the drawing limit.",
+      "visual": "grid"
+    }
+  ]
+}

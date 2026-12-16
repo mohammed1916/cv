@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the widest range where two binary arrays have equal sums.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the running difference and remember its first position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A difference of zero at the start counts from index zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both arrays are the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both hold only 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

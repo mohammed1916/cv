@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order three numbers so that joining their binary forms gives the largest value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each pair by testing both join orders and sort with that comparison.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Binary forms are joined without leading zeros.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an array of exactly 3 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 1 to 127.",
+      "visual": "sequence"
+    }
+  ]
+}

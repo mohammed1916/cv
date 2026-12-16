@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Give each garden one of four flower types so that no two gardens joined by a path share a type.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Visit gardens in order and pick the first type not used by any already-colored neighbor.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each garden has at most three paths, so at least one of four types is always free.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use n gardens, with n from 1 to 12.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each path joins two different gardens, and no garden has more than three paths.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a height-balanced search tree from a sorted linked list.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Find the middle node, make it the root, and build each side from its half of the list.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A list with one node becomes a leaf, and an empty list gives no node.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a sorted list of 1 to 15 integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are strictly increasing, from -10000 to 10000.",
+      "visual": "tree"
+    }
+  ]
+}

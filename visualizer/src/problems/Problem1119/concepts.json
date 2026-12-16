@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove all vowels from a string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the letters and keep only those that are not a, e, i, o, u.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If every letter is a vowel, the result is empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 60 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

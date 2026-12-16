@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Convert a column number into its letter title.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Subtract one, take the remainder for the last letter, and divide by 26.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Subtracting one makes the base-26 digits run from 0 to 25.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter one whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "It is from 1 to 2147483647.",
+      "visual": "sequence"
+    }
+  ]
+}

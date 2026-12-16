@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that every level is full except possibly the last, which fills from the left.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk level by level and stop allowing nodes once the first missing child appears.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A single node is a complete tree.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 1 to 63 entries with a non-null root and values 1 to 1000 or null.",
+      "visual": "tree"
+    }
+  ]
+}

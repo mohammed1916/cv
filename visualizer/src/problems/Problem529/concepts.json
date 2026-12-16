@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reveal a Minesweeper board after one click.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "If the cell is a mine mark it, otherwise count neighbors and spread through empty cells.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell with mine neighbors shows its count and does not spread.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with board and click.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are M for mine or E for empty.",
+      "visual": "grid"
+    }
+  ]
+}

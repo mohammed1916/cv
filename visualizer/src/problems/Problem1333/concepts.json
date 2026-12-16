@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep only restaurants that pass the vegan, price and distance filters, then list their ids best first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test each restaurant against the three filters, then sort the survivors by rating and id, both largest first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A restaurant that fails any one filter is dropped even if its rating is high.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "restaurants is a non-empty list of at most 50 rows of five integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The vegan flag in each row and in the query is 0 or 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "maxPrice and maxDistance are integers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flip every group of O cells that does not touch the border.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark all O cells reachable from the border, then flip the rest.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Border O cells and every O connected to them stay unchanged.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a rectangular board of X and O.",
+      "visual": "grid"
+    },
+    {
+      "text": "The board has at most 20 rows and 20 columns.",
+      "visual": "grid"
+    }
+  ]
+}

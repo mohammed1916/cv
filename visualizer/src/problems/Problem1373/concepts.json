@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total of all node values in any subtree that is a binary search tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Return minimum, maximum, sum and validity for each subtree, and combine them at the parent.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty subtree is valid and has a sum of zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tree is a level-order array of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from -40 to 40, or null.",
+      "visual": "tree"
+    }
+  ]
+}

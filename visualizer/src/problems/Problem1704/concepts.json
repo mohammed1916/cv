@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compare the number of vowels in the first half with the second half.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count vowels on each side of the midpoint and compare.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Upper and lower case both count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has even length from 2 to 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Letters only.",
+      "visual": "sequence"
+    }
+  ]
+}

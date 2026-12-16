@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each element of a circular array by the sum of the next k elements, previous k elements, or zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window around the ring and update its sum by adding one value and removing another.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k of zero gives a result of all zeros.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "code has 1 to 20 integers from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

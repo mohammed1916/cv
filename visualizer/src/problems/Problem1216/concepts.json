@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a string can become a palindrome after deleting at most k characters.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Build a table of the longest palindromic subsequence on each substring, then compare length minus that value to k.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "k at least the length always passes.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 lowercase letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 0 to 12.",
+      "visual": "grid"
+    }
+  ]
+}

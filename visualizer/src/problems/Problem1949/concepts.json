@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find friend pairs with at least three shared friends.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "For each friendship, intersect the two neighbour sets.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A pair with fewer than three common friends is ignored.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each pair lists two user ids with the first smaller than the second.",
+      "visual": "graph"
+    },
+    {
+      "text": "The visual limits the number of pairs and users.",
+      "visual": "graph"
+    }
+  ]
+}

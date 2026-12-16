@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the minimum strength times the total strength over every contiguous group of wizards.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find how far each value is the minimum, then use prefix sums of prefix sums to add its groups.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values are broken by using strict on one side and non-strict on the other.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with strength.",
+      "visual": "sequence"
+    },
+    {
+      "text": "strength is a short list of small positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

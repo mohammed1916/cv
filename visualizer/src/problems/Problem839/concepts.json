@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count groups of strings that are similar through chains of single swaps.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Check every pair for exactly two mismatches or equality, and merge their groups.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Two equal strings are similar.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 lowercase strings of 1 to 6 letters, all of the same length.",
+      "visual": "graph"
+    }
+  ]
+}

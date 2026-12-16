@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write an integer as a hexadecimal string, including negatives in two's complement.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the lowest four bits, map them to a digit, then shift right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero is the single digit 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The number is a 32-bit signed integer.",
+      "visual": "sequence"
+    }
+  ]
+}

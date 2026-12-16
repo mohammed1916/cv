@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run n computers at once for as long as possible by swapping batteries freely.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Binary search the running time and check that the batteries can supply it.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A battery can supply at most the target time to any one computer.",
+      "visual": "bars"
+    },
+    {
+      "text": "The test sums min(battery, time) and compares with n times the time.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "batteries holds 1 to 40 integers from 1 to 100000.",
+      "visual": "bars"
+    }
+  ]
+}

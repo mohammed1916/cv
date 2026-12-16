@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a number into its length-first binary code.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write the number plus one in binary and drop its leading one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero encodes to an empty string.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a nonnegative integer within the supported limit.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most candy kinds that can be eaten with half the candies.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the distinct kinds and cap the count at half the candies.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The count is limited by the half share.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list has an even number of candies.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest and the most moves that make three stones sit on consecutive positions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the positions and reason from the two gaps between them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Stones that are already consecutive need 0 moves.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give three distinct positions from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

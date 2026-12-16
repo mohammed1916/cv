@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest index whose value equals the index itself in a sorted array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search: if the value is above the index, look left; otherwise look right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Strictly increasing values mean value minus index never goes down.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 30 integers between -50 and 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values must be strictly increasing.",
+      "visual": "sequence"
+    }
+  ]
+}

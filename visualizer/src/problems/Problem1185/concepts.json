@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the day of the week for a given date after 1970.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count days since 1 January 1971, a Friday, and take the remainder after dividing by 7.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each leap year adds a day, so the count must include them.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "day, month and year are valid, with year from 1971 to 2100.",
+      "visual": "sequence"
+    }
+  ]
+}

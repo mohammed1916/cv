@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maintain a linked list that supports get, insert and delete by index.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from a sentinel head to the node just before the target index, then splice or read.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An index outside the list makes get return -1 and leaves the list unchanged on insert or delete.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Operations are get, addAtHead, addAtTail, addAtIndex or deleteAtIndex with the right arguments.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 300 operations.",
+      "visual": "sequence"
+    }
+  ]
+}

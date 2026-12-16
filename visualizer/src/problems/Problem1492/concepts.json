@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th smallest divisor of n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check every number up to n and count the ones that divide it, stopping at the k-th.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If n has fewer than k divisors, the answer is minus one.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Divisors come in pairs around the square root.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"n\": 12, \"k\": 3}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "k is an integer from 1 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

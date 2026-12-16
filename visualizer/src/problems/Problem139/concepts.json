@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the string can be split into words from the dictionary.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each end position check every earlier reachable start whose slice is a word.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Position zero is reachable, and an end is reachable only through a reachable start.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a string of English letters and a word list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The string has 1 to 50 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

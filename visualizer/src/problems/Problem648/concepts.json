@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each word with its shortest dictionary root.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each word against the roots and use the shortest root that is a prefix.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word without a matching root stays as it is.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The dictionary holds lowercase roots and the sentence holds lowercase words.",
+      "visual": "sequence"
+    }
+  ]
+}

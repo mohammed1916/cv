@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the city that has no road leaving it.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Collect every departure city, then pick the arrival city that is not among them.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Every other city appears as a start somewhere.",
+      "visual": "graph"
+    },
+    {
+      "text": "The route forms a single chain, so exactly one end exists.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1–20 [from, to] city pairs.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "The itinerary needs exactly one city with no road leaving it.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

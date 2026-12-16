@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every string made by changing each letter of the input to lower or upper case.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Branch at each letter into two cases and carry digits straight through.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A string with no letters has exactly one result.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a string of letters and digits.",
+      "visual": "tree"
+    }
+  ]
+}

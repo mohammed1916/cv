@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest swaps so every couple sits side by side.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each pair of seats find the partner of its first person and swap the partner into place.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A row already arranged needs no swaps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of person ids in seat order.",
+      "visual": "sequence"
+    }
+  ]
+}

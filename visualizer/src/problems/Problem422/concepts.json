@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the words form a valid word square.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each cell with its mirrored cell across the diagonal.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Missing mirrored cells make it invalid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 500 words of 1 to 500 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

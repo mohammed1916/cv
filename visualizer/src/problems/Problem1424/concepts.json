@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the numbers of the uneven rows in diagonal order, from bottom-left to top-right.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group cells by row plus column, then read each group from the bottom row up.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rows can have different lengths.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 50 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has 1 to 50 integers.",
+      "visual": "grid"
+    }
+  ]
+}

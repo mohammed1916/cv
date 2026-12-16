@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of consecutive ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count while a one continues and reset to zero on a zero, tracking the best.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An array without any ones gives zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a binary array with only 0 and 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The view limits how many elements it draws.",
+      "visual": "sequence"
+    }
+  ]
+}

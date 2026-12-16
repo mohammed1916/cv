@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the largest number of length k by taking digits from two arrays in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pick best subsequences from each array and merge them greedily.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Digit order inside each array is preserved.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is two digit arrays and a length k.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

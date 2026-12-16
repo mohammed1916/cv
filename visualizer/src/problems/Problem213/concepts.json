@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rob houses arranged in a circle without taking two neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Solve the line twice, once without the first house and once without the last, and take the larger.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "One house is a special case with no circle.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter at least one house value as a JSON array.",
+      "visual": "sequence"
+    }
+  ]
+}

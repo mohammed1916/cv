@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cut a list into k consecutive parts whose lengths differ by at most one, longer parts first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the nodes, compute each part size, then cut the list at those boundaries.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When there are fewer nodes than parts the last parts are empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the node values and the part count k.",
+      "visual": "sequence"
+    }
+  ]
+}

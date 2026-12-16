@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each child, tell whether adding the extra candies reaches the current best total.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find the current maximum once, then compare each child plus the extra against it.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A child already at the maximum always passes.",
+      "visual": "bars"
+    },
+    {
+      "text": "Extra equal to zero passes only the current leaders.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"candies\": [2, 3, 5], \"extraCandies\": 2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "candies is a list of 2 to 20 integers from 0 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "extraCandies is an integer from 0 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

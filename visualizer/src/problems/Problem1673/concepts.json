@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick a subsequence of length k that is lexicographically smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a monotonic stack: pop larger values while enough items remain to still fill k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The stack must never exceed k kept values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values has 1 to 40 integers from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the mouse wins, the cat wins or the game is a draw when both play perfectly on an undirected graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Start from the positions whose result is known and push each result back to the positions that lead to it.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Positions never resolved by this propagation are draws.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 3 to 16 nodes with a distinct neighbour list for each, and each edge listed from both ends.",
+      "visual": "graph"
+    }
+  ]
+}

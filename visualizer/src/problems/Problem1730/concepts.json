@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest steps from the start to any food cell.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run a breadth first search layer by layer from the start.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If no food is reachable the answer is -1.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 8 rows and columns.",
+      "visual": "grid"
+    }
+  ]
+}

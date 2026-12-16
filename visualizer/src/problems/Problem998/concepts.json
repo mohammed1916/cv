@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add a value to the end of the list behind a maximum tree and return the rebuilt tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk down the right edge until a node smaller than the new value, then insert the value there.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A value larger than the root becomes the new root.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a maximum tree as 1 to 12 level-order entries with values 1 to 100, and a new value.",
+      "visual": "tree"
+    }
+  ]
+}

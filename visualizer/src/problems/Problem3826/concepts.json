@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the list into exactly k blocks with the smallest total triangular cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a layered table of best cost per prefix and block count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each block must be non-empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 8 values from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

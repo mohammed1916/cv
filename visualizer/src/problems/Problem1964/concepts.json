@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each index, find the longest non-decreasing run ending there.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Binary search the tails array for where the new value goes.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A first value always gives length one.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Heights are positive integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "bars"
+    }
+  ]
+}

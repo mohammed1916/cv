@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the smallest permutation that matches a string of increase and decrease marks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Number positions in order, and reverse each run that ends in a D mark.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string of only I marks gives the plain increasing order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use only the letters I and D.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The pattern is not empty.",
+      "visual": "sequence"
+    }
+  ]
+}

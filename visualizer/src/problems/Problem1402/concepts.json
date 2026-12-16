@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose dishes in order to maximize the total of time multiplied by satisfaction.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort dishes by satisfaction, then add them from the best down while the running suffix sum stays positive.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Dishes that make the sum negative are skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 16 integers from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

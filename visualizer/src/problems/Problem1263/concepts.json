@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Push the box onto the target in the fewest pushes.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Expand the search over box and player positions, where walking is free and each push costs one.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the box can never reach the target, the answer is minus one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 2 to 6 rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells use only #, ., S, B and T.",
+      "visual": "grid"
+    }
+  ]
+}

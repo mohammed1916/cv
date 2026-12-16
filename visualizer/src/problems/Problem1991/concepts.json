@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the leftmost index with equal sums on both sides.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the left running sum with the total minus it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single value is a valid index when the others sum to zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has at least one value.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are whole numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

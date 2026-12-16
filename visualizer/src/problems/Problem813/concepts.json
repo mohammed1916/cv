@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a list into at most k groups to maximise the sum of group averages.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use prefix sums so each candidate last group has an average, then pick the best split point.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Using all k groups is never worse than fewer, since splitting cannot lower the sum.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers from 0 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 up to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

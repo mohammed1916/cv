@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the values of an N-ary tree grouped by level.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take all nodes in the queue as one level and add their children.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty tree gives an empty list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is a JSON level-order array with null separators, or [].",
+      "visual": "sequence"
+    }
+  ]
+}

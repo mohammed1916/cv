@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose two lines that hold the most water between them.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compute the area, then move the shorter line inward.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The shorter line limits the height.",
+      "visual": "bars"
+    },
+    {
+      "text": "Width shrinks every step, so only a taller line can help.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Heights form a list of 2 to 50 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each height is from 0 to 10000.",
+      "visual": "bars"
+    }
+  ]
+}

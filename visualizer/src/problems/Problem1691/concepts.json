@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Stack cuboids with rotations so that the total height is maximized.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort each cuboid dimensions and the list, then pick the best stack with DP.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A box fits on another when all sorted dimensions are at most.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 20 boxes with sides from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

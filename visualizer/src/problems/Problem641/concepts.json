@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a fixed ring that can add and remove at both ends.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move the front index backward on a front insert and forward on a front delete.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A full ring refuses an insert and an empty ring has no ends.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is the capacity and ops is a list of operations.",
+      "visual": "sequence"
+    }
+  ]
+}

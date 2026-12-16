@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the two numbers that appear once while all others appear twice.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "XOR everything, then use one set bit to split the numbers into two groups.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal numbers cancel in XOR, so only the two singles remain.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of at least two integers.",
+      "visual": "sequence"
+    }
+  ]
+}

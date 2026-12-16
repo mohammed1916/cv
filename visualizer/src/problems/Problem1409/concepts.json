@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer queries about where a number sits in a permutation, moving it to the front after each query.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the current position of the value, report it, and move that value to the front.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Moving to the front shifts the earlier values right.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m is from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 12 queries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each is an integer from 1 to m.",
+      "visual": "sequence"
+    }
+  ]
+}

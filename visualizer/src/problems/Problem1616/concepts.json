@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a prefix of one string and a suffix of the other form a palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Match characters from the outside in, then check the middle part of either string is a palindrome.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The split index is the same in both strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The check is run in both orders of the two strings.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"a\": \"abxyz\", \"b\": \"zyxba\"}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "a and b must both be strings.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "a and b must have the same length, from 1 to 24 characters.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

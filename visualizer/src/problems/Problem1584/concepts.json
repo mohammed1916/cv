@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Connect all points with the smallest total Manhattan distance.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Grow a tree from one point, always adding the cheapest edge to a new point.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Distance is the sum of the absolute differences of x and y.",
+      "visual": "graph"
+    },
+    {
+      "text": "A single point costs nothing.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"points\": [[0, 0], [2, 2], [3, 10]]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "points must list between 1 and 15 points.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Each point is [x, y] with integer coordinates from -100 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

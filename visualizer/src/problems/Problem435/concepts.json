@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the fewest intervals so the rest do not overlap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by end, keep an interval if it starts after the last kept end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Touching intervals do not overlap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give intervals as [start, end] pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

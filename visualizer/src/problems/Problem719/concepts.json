@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the distance such that exactly k pairs are at most that far apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search a distance and count pairs within it using a moving window on the sorted values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A distance of zero is valid when equal values appear more than once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with the array nums and the rank k.",
+      "visual": "sequence"
+    }
+  ]
+}

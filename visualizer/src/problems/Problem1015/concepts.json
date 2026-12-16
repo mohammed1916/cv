@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the shortest number made only of ones that is divisible by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the number one digit at a time while tracking only its remainder modulo k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A k that is even or ends in 5 has no such number.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give k from 1 to 200.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Take as many courses as possible, each finished by its last day.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by last day, add each course, and drop the longest taken course when time runs over.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Dropping the longest course frees the most time for one lost course.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each course is a [duration, lastDay] pair of positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

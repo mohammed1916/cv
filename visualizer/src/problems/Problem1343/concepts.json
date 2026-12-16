@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the windows of length k whose average is at least the threshold.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the window one step, add the new value and drop the old one, and compare the sum to k times the threshold.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first window has to be summed in full before sliding.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 12 integers from 0 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of arr.",
+      "visual": "sequence"
+    },
+    {
+      "text": "threshold is an integer from 0 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

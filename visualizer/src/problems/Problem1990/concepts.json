@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count experiments for every platform and name pair.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the rows and fill each cell of the grid with its count.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A pair without rows shows zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row has an id, a platform and a name.",
+      "visual": "grid"
+    },
+    {
+      "text": "The visual limits the rows.",
+      "visual": "grid"
+    }
+  ]
+}

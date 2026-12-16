@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest swaps needed to bring all ones together in a binary array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window as wide as the number of ones and track how many ones it holds.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is the number of ones minus the best count seen in any window.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "bits holds 1 to 16 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

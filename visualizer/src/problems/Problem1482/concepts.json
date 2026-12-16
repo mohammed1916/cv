@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest day when enough bouquets of adjacent flowers can be made.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the day, and for each day count runs of bloomed flowers of length k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If m times k exceeds the flower count, the answer is impossible.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A bouquet needs k adjacent flowers that have all bloomed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with an integer array bloomDay and integers m and k, for example {\"bloomDay\":[1,3,2],\"m\":1,\"k\":2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "bloomDay must have 1 to 60 flowers in this visualization.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every bloom day must be an integer from 1 to 1000000000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

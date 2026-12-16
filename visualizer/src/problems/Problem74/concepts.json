@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a value in a grid whose rows are sorted and chain end to start.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Treat the grid as one sorted line and binary search it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Index maps to row by division and column by remainder.",
+      "visual": "grid"
+    },
+    {
+      "text": "A missing value is reported as not found.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The first line is the matrix and the second the target.",
+      "visual": "grid"
+    },
+    {
+      "text": "The matrix is at most 100 by 100 and the target is in range.",
+      "visual": "grid"
+    }
+  ]
+}

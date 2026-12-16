@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the refills needed when two people water plants from opposite ends toward the middle.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move both people inward, refilling whenever the next plant needs more than the can holds.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When both reach the same plant, the one with more water waters it.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A refill is needed only when the can cannot cover the next plant.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "plants holds 1 to 40 integers from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each capacity is at least the largest plant and at most 100.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subsets whose product uses only distinct primes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Turn each value into a prime bitmask and combine compatible masks.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The value one can be added to any set.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are between one and thirty.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual limits the list.",
+      "visual": "bars"
+    }
+  ]
+}

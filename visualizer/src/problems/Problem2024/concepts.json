@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Create the longest equal-answer run with at most k flips.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window and shrink when flips are too many.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k of zero returns the longest existing run.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The key is T and F.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a small count.",
+      "visual": "sequence"
+    }
+  ]
+}

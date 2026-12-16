@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the state of eight cells after n days of a neighbour-based update rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Simulate one day at a time and remember each state to detect when the pattern repeats.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The end cells always empty after day one and states cycle quickly, so a huge n shrinks to a small remainder.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give eight cells of 0 or 1 and n from 0 to 1,000,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

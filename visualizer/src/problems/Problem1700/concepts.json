@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count students who cannot eat because no remaining sandwich matches their preference.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the preferences; take sandwiches from the top while a student wants them, and stop when none does.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The queue order of students does not change the final count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "students and sandwiches have equal length of 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

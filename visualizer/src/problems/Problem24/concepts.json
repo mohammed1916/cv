@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Swap every two neighbouring nodes by relinking, not by changing values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Name the pair after prev, point prev at the second, then reconnect the first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single leftover node stays put.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only links change; stored values do not move.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list is a JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "It has at most 100 nodes with values from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

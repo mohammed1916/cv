@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the depth of an N-ary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Take the deepest child depth and add one for the current node.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty tree has depth zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order array with null separators.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root is not null.",
+      "visual": "tree"
+    }
+  ]
+}

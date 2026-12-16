@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose sum times length stays below k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window and shrink it from the left while the score is too large.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every window ending at the right pointer adds its length to the count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums holds small positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

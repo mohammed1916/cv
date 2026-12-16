@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reduce the Hamming distance using allowed swaps.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Union the swappable indices; within each group match source values against target values using counts.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Indices in different groups cannot exchange values.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "source and target have equal length 1 to 12.",
+      "visual": "graph"
+    }
+  ]
+}

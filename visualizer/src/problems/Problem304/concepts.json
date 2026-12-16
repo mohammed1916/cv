@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer many rectangle-sum queries on a fixed matrix quickly.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Build a two-dimensional prefix table, then use inclusion and exclusion per query.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A rectangle touching the top or left edge uses a zero border.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a rectangular numeric matrix plus rectangle corners.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the arrangements of 1 to n where each position and value divide one another.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill positions one by one, trying each unused number that fits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Stop a branch as soon as a placed number breaks the divisibility rule.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a single integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 1 to 15, and the view limits it further.",
+      "visual": "sequence"
+    }
+  ]
+}

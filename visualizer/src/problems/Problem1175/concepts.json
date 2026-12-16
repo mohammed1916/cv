@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the arrangements of 1 to n where every prime value sits at a prime position, modulo 1,000,000,007.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count primes up to n, then multiply the factorials of primes and composites.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Primes can only swap with primes, composites with composites.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter one whole number from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

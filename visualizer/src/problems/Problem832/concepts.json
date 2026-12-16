@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Mirror each row of a binary image and flip every bit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Swap cells from both ends of each row, inverting them as they move.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The middle cell of an odd-width row is only inverted.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The image is square, up to 20 by 20, with cells 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

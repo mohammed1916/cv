@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a stamp can cover every empty cell using placements that avoid blocked cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark every position where the stamp fits, then check that each empty cell lies under some placement.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A stamp cannot cover a blocked cell.",
+      "visual": "grid"
+    },
+    {
+      "text": "Stamps may overlap each other.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 8 rows of the same length of 0 and 1.",
+      "visual": "grid"
+    },
+    {
+      "text": "The stamp fits inside the grid and is at least 1 by 1.",
+      "visual": "grid"
+    }
+  ]
+}

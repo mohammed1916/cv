@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the smallest letter in a sorted list that is strictly greater than the target, wrapping around if none.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search for the first letter above the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If every letter is at most the target the answer is the first letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds a sorted letter list and a target.",
+      "visual": "sequence"
+    }
+  ]
+}

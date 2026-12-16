@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign each arriving task to the free server with the lowest weight then index.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use two heaps: free servers by weight and busy servers by release time.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "When none is free wait for the first release.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Servers and tasks are lists of positive integers.",
+      "visual": "bars"
+    }
+  ]
+}

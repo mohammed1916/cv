@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two words can be converted into each other by swapping positions and relabelling letters.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare the two sets of used letters and the sorted lists of frequencies.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Different lengths can never be close.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word1 and word2 are 1 to 30 lowercase letters.",
+      "visual": "bars"
+    }
+  ]
+}

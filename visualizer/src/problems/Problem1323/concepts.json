@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make the largest number possible by changing at most one digit between 6 and 9.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Change the leftmost 6 to a 9, and leave the number alone if it has none.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number with only 9s is already the largest.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The number uses only the digits 6 and 9, from 1 to 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether every given point sits on one common straight line.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fix the direction from the first two points and test each other point with a cross product.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Two points always form a line, so the shortest input is always true.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 2 to 1000 integer [x, y] points.",
+      "visual": "grid"
+    },
+    {
+      "text": "All points must be distinct.",
+      "visual": "grid"
+    }
+  ]
+}

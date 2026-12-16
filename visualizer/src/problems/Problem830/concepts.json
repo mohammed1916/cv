@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the start and end of every run of three or more equal letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the string, extending a run while letters match and recording runs of length 3 or more.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Runs shorter than three are ignored.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 1,000 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

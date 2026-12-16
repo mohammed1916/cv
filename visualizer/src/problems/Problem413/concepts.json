@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count contiguous slices of at least three numbers with a constant difference.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "If the last three values differ equally, extend the run and add its length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Runs shorter than three add nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 5000 integers between -1000 and 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

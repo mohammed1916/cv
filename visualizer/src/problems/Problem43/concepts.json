@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Multiply two numbers given as digit strings without converting them.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Multiply each digit pair and add it into the right position of a result array.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Carries are propagated to the next place.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A zero factor gives zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each number has 1 to 200 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "No leading zeros except the number zero itself.",
+      "visual": "sequence"
+    }
+  ]
+}

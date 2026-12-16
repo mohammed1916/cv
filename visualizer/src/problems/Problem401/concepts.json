@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List all times a binary watch can show with the given number of lit LEDs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each hour and minute and keep those whose bit counts add up.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Hours go to 11 and minutes to 59.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "turnedOn is a whole number from 0 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

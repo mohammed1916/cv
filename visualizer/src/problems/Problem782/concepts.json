@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest swaps of rows and columns that turn a binary grid into a chessboard pattern.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check rows and columns are each one of two complementary patterns, then count swaps to alternate.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the counts of the two patterns differ by more than one the grid is impossible.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a square binary grid.",
+      "visual": "grid"
+    }
+  ]
+}

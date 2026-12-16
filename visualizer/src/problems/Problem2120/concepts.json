@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each suffix of the instructions, count the moves made before the robot leaves the grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Simulate from each starting suffix and stop at the first move that would leave the grid.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each suffix starts again from the original position.",
+      "visual": "grid"
+    },
+    {
+      "text": "A suffix that never leaves counts its full length.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 12.",
+      "visual": "grid"
+    },
+    {
+      "text": "startPos is a row and column inside the grid.",
+      "visual": "grid"
+    },
+    {
+      "text": "s has 1 to 40 letters from L, R, U and D.",
+      "visual": "grid"
+    }
+  ]
+}

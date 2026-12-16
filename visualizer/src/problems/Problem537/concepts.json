@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Multiply two complex numbers given as text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Parse real and imaginary parts, multiply with the distributive rule, and format the result.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The product of two imaginary units is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter two complex numbers separated by a comma.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each is real plus imaginary i, with parts from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

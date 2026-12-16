@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subsequences of zeros, then ones, then twos, each block non-empty.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Update three running counts as each value is read.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Without all three values the answer is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of 0, 1 and 2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

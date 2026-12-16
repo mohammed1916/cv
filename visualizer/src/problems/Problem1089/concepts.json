@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Duplicate every zero in place, shifting the rest right and dropping what falls off the end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count zeros to find the final length, then fill from the back.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero at the boundary is copied only once if there is no room.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 20 digits as a JSON array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a single digit from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

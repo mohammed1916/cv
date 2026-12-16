@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Say whether the last index is reachable by jumps between two lengths onto zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of reachable positions with a running count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only zero cells can be landed on.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a binary string with minJump and maxJump.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the n-th number divisible by at least one of three values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search a value and count multiples up to it with inclusion and exclusion.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Count is monotonic, so the smallest value with count at least n is the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n, a, b and c are integers; n is from 1 to 20 and others are within the limits.",
+      "visual": "sequence"
+    }
+  ]
+}

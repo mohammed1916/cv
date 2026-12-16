@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort the even-index values ascending and the odd-index values descending.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pull each index class apart, sort it its own way and weave them back.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Positions of the other class never move.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Even and odd indices are separated before sorting.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 30 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the area of the largest square made only of ones in a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each cell stores the side of the largest square ending there, from its top, left and diagonal neighbours.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A zero cell always has square size zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of rows holding the strings 0 and 1.",
+      "visual": "grid"
+    }
+  ]
+}

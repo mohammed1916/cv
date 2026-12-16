@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest value in a rotated sorted array that may hold duplicates.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the middle with the right end, and shrink the right end by one when they are equal.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values hide which half is sorted, so only one step is safe.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a non-empty JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The array is sorted in non-decreasing order, then rotated.",
+      "visual": "sequence"
+    }
+  ]
+}

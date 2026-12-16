@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each interval, find the interval with the smallest start at or after its end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the starts, then binary search each end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Return -1 when no interval qualifies.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Intervals are [start, end] pairs, 1 to 20000.",
+      "visual": "sequence"
+    }
+  ]
+}

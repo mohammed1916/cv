@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the second smallest distinct value in a special tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "The root is the minimum, so search for the smallest value above it and stop at the first larger value.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each parent holds the smaller of its two children.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is level-order and follows the parent-smaller rule.",
+      "visual": "tree"
+    }
+  ]
+}

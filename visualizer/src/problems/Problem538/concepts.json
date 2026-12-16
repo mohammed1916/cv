@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a binary search tree so every node holds itself plus all larger values.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree from largest to smallest, keeping a running sum.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The rightmost node keeps its own value.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order array.",
+      "visual": "tree"
+    },
+    {
+      "text": "The first entry is the root and cannot be null.",
+      "visual": "tree"
+    }
+  ]
+}

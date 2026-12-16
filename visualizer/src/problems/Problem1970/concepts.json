@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the last day a path still crosses from top to bottom.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Add cells in reverse and merge land with union-find.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The last day is when top and bottom first connect in reverse.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Row and column counts are small integers.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are distinct positions on the grid.",
+      "visual": "grid"
+    }
+  ]
+}

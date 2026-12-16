@@ -1,5 +1,5 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is a word-by-word rewrite: apply the vowel rule to each word, then append a suffix that grows with the word's position.
+// Template for the guided pipeline’s Similar, Template, Changes and Patterns stages.
+// The template is a word-by-word rewrite: apply the vowel rule to each word, then append a suffix that grows with the word’s position.
 import { python } from './algorithm';
 
 const SIMILAR = [
@@ -22,7 +22,7 @@ export const template = {
   ],
   patterns: [
     { name: 'Vowel decides the form', text: 'A word that starts with a vowel is kept, and a consonant start moves its first letter to the end.' },
-    { name: 'Index sets the suffix', text: 'The suffix length grows with the word's position, so the count is tracked in the loop.' },
+    { name: 'Index sets the suffix', text: 'The suffix length grows with the word’s position, so the count is tracked in the loop.' },
     { name: 'Build, then join', text: 'Collect the rewritten words and join them once at the end.' },
   ],
 };

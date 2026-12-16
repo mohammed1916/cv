@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the path of labels from the root to a given node in a zigzag-numbered binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Work upward from the label, flipping each level using the level's value range.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Levels alternate direction, so the parent formula must mirror within the level.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "label is an integer from 1 to 1000000.",
+      "visual": "tree"
+    }
+  ]
+}

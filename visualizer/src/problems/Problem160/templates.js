@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 141, title: "Linked List Cycle", relation: "similar_to", pattern: "pointers on a list" },
+  { number: 142, title: "Linked List Cycle II", relation: "similar_to", pattern: "find a meeting point" },
+  { number: 234, title: "Palindrome Linked List", relation: "similar_to", pattern: "two-pointer work on lists" },
+];
+
 export const template = {
-  category: 'Linked List',
-  pattern: 'Two pointers that switch lists',
-  templateName: 'problem160-main',
-  title: 'Intersection of Two Linked Lists',
-  similarProblems: [],
+  category: "Two pointers",
+  pattern: "Swap heads at the end",
+  templateName: "list-intersection-swap",
+  title: "Intersection of Two Linked Lists",
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Walk both lists, and when a pointer reaches the end, continue from the other list head. Both pointers then travel the same total distance, so they meet at the shared node, or at null if there is none.' },
+    { name: "Hash set", text: "Store visited nodes of one list and scan the other; this uses extra memory." },
+    { name: "Length difference", text: "Advance the longer list by the length difference before walking together." },
   ],
   patterns: [
-    { name: 'Two pointers that switch lists', text: 'Walk both lists, and when a pointer reaches the end, continue from the other list head. Both pointers then travel the same total distance, so they meet at the shared node, or at null if there is none.' },
+    { name: "Equal travel", text: "Both pointers cover a plus b nodes, so they align at the shared tail." },
+    { name: "Compare references", text: "Compare node identity, not values." },
   ],
 };

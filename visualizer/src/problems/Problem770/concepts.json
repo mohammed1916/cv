@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simplify an algebraic expression with variables, substitutions and operators into sorted terms.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "next": {
+    "text": "Parse the expression into polynomial terms, then add, subtract and multiply them.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "boundaries": [
+    {
+      "text": "Terms sort by degree, then alphabetically by variable, and zero terms are dropped.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the expression and variable values.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ]
+}

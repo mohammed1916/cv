@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the different non-empty letter sequences you can make from a set of tiles.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count letters, then use backtracking that places one available letter at each depth.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Repeated letters are tracked by counts, so duplicates are not counted twice.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tiles holds 1 to 7 uppercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

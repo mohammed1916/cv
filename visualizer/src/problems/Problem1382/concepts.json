@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild a search tree with the same values so that its height is as small as possible.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Read the values in order, then make the middle of each range the root of that subtree.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A range with one value becomes a leaf.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a level-order array of 1 to 31 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from 1 to 50, or null.",
+      "visual": "tree"
+    },
+    {
+      "text": "The tree has at most 10 nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "It must be a binary search tree with distinct values.",
+      "visual": "tree"
+    }
+  ]
+}

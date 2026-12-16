@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to place rooks so no two share a row or column.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort the rooks by row and by column and sum the distances to the target squares.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rooks already on separate rows and columns need no moves.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n and rooks.",
+      "visual": "grid"
+    },
+    {
+      "text": "rooks has exactly n [row, column] pairs inside the board.",
+      "visual": "grid"
+    }
+  ]
+}

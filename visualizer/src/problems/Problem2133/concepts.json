@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that each row and each column holds every number from 1 to n exactly once.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk each row and column and verify that all n values are seen.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A repeated value in any row or column fails the check.",
+      "visual": "grid"
+    },
+    {
+      "text": "The matrix is n by n with values from 1 to n.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is n by n with n from 1 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every value is an integer from 1 to n.",
+      "visual": "grid"
+    }
+  ]
+}

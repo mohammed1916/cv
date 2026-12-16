@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the string is a palindrome after removing at most one letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Close in from both ends and, at the first mismatch, test dropping the left or the right letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the first mismatch can use the deletion.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a lowercase string.",
+      "visual": "sequence"
+    }
+  ]
+}

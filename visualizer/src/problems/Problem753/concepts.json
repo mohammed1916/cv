@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a shortest string that contains every possible code of a given length over a small alphabet.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk a path that visits every code once by appending digits and avoiding repeats.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With length one the answer is simply the digits in order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the code length and the digit count.",
+      "visual": "sequence"
+    }
+  ]
+}

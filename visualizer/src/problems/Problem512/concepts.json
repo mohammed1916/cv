@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the device used on each player's first login.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find each player's earliest date, then join to read the device for that date.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rows tied on date do not occur because each player-date pair is unique.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Activity is a JSON array of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row is an object.",
+      "visual": "grid"
+    }
+  ]
+}

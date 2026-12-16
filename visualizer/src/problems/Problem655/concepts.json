@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Lay the tree out in a grid with centered nodes.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place each node in the middle of its column range and split the range for its children.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The grid has height + 1 rows and 2^(height+1) - 1 columns.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is given in level-order form with nulls.",
+      "visual": "grid"
+    }
+  ]
+}

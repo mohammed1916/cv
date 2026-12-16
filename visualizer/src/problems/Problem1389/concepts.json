@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the target array by inserting each value at the given index in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Insert each value into the growing array at its index, shifting later values right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An index equal to the current length appends at the end.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers and index has the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each index is a position from 0 to the current array length.",
+      "visual": "sequence"
+    }
+  ]
+}

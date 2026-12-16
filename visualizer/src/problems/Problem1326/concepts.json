@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Water the whole garden by opening the fewest taps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Clip each tap to the garden, then open the tap that reaches farthest from the covered point.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If a gap cannot be reached by any tap, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use n from 1 to 20 and n + 1 range values from 0 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support lock, unlock and upgrade on a rooted tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Check the ancestor path and descendants for each operation.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Upgrade needs no locked ancestor and a locked descendant.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The parent array starts with -1 at node 0.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each parent is a valid node.",
+      "visual": "tree"
+    }
+  ]
+}

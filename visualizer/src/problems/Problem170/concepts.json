@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support adding numbers and asking whether any two sum to a target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "On a find call check, for each stored value, whether its complement is present.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The same value can be used twice only if it was added at least twice.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a list of add and find calls.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers within the bound.",
+      "visual": "sequence"
+    }
+  ]
+}

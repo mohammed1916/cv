@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the first rows of the triangle, where each cell is the sum of the two above it.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Start each row with one, add neighbours from the previous row, and end with one.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The first and last cells of every row are always one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a whole number of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Rows are from 1 to 30.",
+      "visual": "grid"
+    }
+  ]
+}

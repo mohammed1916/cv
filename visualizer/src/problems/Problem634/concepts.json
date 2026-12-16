@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to reorder 1 to n so no number stays in its own place.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill D(i) = (i - 1) times D(i - 1) plus D(i - 2), modulo 1,000,000,007.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "D(0) is 1 and D(1) is 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer within the shown limit.",
+      "visual": "sequence"
+    }
+  ]
+}

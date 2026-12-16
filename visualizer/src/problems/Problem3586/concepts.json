@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report, for each patient, the days from the first positive test to the next negative one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pair the first positive test with the first later negative test.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Patients without such a pair are left out.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input has patients and covid_tests lists.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each test is Positive or Negative with an ISO date.",
+      "visual": "sequence"
+    }
+  ]
+}

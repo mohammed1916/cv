@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shorthand colour closest to a given six-digit colour.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "next": {
+    "text": "Snap each colour channel to the nearest shorthand value and join them.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "boundaries": [
+    {
+      "text": "Channel values are snapped independently.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a colour string.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ]
+}

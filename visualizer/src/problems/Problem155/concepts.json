@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support push, pop, top and the current minimum, all in constant time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store the running minimum alongside each pushed value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "After a pop the previous minimum is already stored beneath.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "push needs a 32-bit integer.",
+      "visual": "sequence"
+    }
+  ]
+}

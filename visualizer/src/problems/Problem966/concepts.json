@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer each query word with a matching dictionary word, trying exact, then case-insensitive, then vowel-blind matches.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build three lookup tables from the word list and query them in priority order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When nothing matches the answer is empty, and the earliest word wins ties.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 10 words and 1 to 10 query words made of letters.",
+      "visual": "sequence"
+    }
+  ]
+}

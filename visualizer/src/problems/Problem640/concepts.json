@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Solve a one-variable equation made of x, numbers, plus and minus.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read each side into an x count and a constant, then solve a times x equals b.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If a and b are both zero there are infinite solutions; if only a is zero there is none.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The equation has one equals sign and uses only x, digits, plus and minus.",
+      "visual": "sequence"
+    }
+  ]
+}

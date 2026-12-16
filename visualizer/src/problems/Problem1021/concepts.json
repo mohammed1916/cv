@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the outermost parentheses of every top-level group in a valid parentheses string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the nesting depth and keep only characters that are not at the outer level.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A group at depth zero or one on its outer pair is dropped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a string of 2 to 200 parentheses.",
+      "visual": "sequence"
+    }
+  ]
+}

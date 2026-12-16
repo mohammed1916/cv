@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every combination of candidates that sums to the target, reusing values freely.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Choose a candidate, keep the same start index, and subtract it from the remainder.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Order does not matter, so combinations never go backward.",
+      "visual": "tree"
+    },
+    {
+      "text": "Branches with a negative remainder stop.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Candidates are 1 to 30 distinct integers from 2 to 40.",
+      "visual": "tree"
+    },
+    {
+      "text": "The target is from 1 to 40.",
+      "visual": "tree"
+    }
+  ]
+}

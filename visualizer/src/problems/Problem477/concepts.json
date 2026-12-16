@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the number of differing bits over every pair of numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the ones at each bit position and multiply ones by zeros.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A bit position where all numbers agree contributes nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are between 1 and 10000 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 0 to one billion.",
+      "visual": "sequence"
+    }
+  ]
+}

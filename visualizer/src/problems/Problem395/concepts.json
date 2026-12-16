@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring in which every letter occurs at least k times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find a letter with too few uses and split the string there.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If k is 1 or the whole string qualifies, it is the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is lowercase letters, up to 10000, followed by k after a comma.",
+      "visual": "sequence"
+    }
+  ]
+}

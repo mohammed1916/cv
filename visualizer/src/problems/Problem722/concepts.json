@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Strip line and block comments from source code lines while keeping the code that remains.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan characters with a flag for being inside a block comment and emit only code characters.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A block comment can span lines and join the text before and after it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of source line strings.",
+      "visual": "sequence"
+    }
+  ]
+}

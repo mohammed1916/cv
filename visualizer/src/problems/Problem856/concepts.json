@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the score of a balanced parentheses string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a stack of scores: a closed empty pair gives 1 and a closed nested pair doubles its inside.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Side by side groups add their scores.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has 2 to 50 parentheses and is balanced.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest square in a binary grid whose entire border is ones.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each cell, count consecutive ones going up and to the left, then test candidate square sizes.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The inside of the square may contain zeros; only the outline matters.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 8 rows, all the same width of 1 to 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every cell is 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

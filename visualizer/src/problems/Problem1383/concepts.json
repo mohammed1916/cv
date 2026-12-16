@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick at most k engineers to maximize the team's speed sum times its lowest efficiency.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Go through engineers by efficiency, high to low, keeping the k fastest in a min heap.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "When the heap is full, the slowest engineer is dropped to make room.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 8.",
+      "visual": "bars"
+    },
+    {
+      "text": "speed and efficiency each have n values from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is from 1 to n.",
+      "visual": "bars"
+    }
+  ]
+}

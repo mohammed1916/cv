@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every recipe that can be made from the starting supplies, counting recipes that use other recipes.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Treat ingredients as incoming edges and process recipes whose ingredients are all available.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A recipe needs all of its ingredients available first.",
+      "visual": "graph"
+    },
+    {
+      "text": "A made recipe becomes a new supply.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "recipes holds 1 to 10 names.",
+      "visual": "graph"
+    },
+    {
+      "text": "ingredients has one list per recipe.",
+      "visual": "graph"
+    },
+    {
+      "text": "supplies holds 1 to 10 names.",
+      "visual": "graph"
+    },
+    {
+      "text": "At most 30 distinct names overall.",
+      "visual": "graph"
+    }
+  ]
+}

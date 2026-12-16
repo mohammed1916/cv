@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep each added edge only if every cycle keeps an even weight total.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Track component parity with union-find and reject edges that break it.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A rejected edge is skipped, not removed later.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n and edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "n is from 1 to 10.",
+      "visual": "graph"
+    },
+    {
+      "text": "At most 14 edges, each between two different nodes.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edge weights are 0 or 1.",
+      "visual": "graph"
+    }
+  ]
+}

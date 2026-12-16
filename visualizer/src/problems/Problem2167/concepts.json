@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove every car with illegal goods at the least total time, from either end or from the middle.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the best prefix cost and best suffix cost and combine them at each split.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Removing from an end costs one per car; from the middle costs two.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The answer is the best split of left and right.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a string of 0 and 1 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "At most 16 cars.",
+      "visual": "sequence"
+    }
+  ]
+}

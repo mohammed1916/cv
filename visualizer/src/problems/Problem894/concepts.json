@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every possible full binary tree with n nodes.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pair every full tree of each left size with every full tree of the right size.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An even n has no full binary tree.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 11.",
+      "visual": "tree"
+    }
+  ]
+}

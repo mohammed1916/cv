@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the node where two lists first share the same tail.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Walk two pointers and switch each to the other list after it ends.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If there is no shared node, both pointers end at the empty end together.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give arrays a, b and tail.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each array has up to 20 integers from 0 to 99.",
+      "visual": "graph"
+    }
+  ]
+}

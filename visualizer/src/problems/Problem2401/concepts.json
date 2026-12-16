@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray whose elements share no set bits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window that keeps a running OR, removing the left value with XOR when bits clash.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single value is always nice.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a small positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

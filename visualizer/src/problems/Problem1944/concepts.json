@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many people each person can see to the right.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use a stack of taller candidates and pop the shorter ones.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The last person sees nobody.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Heights are distinct positive integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "The visual limits the number of people.",
+      "visual": "bars"
+    }
+  ]
+}

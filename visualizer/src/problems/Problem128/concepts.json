@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of values that follow each other by one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start counting only from values whose predecessor is missing.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value with a predecessor is skipped, so no run is counted twice.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter numbers as a JSON array or a comma list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list may not be empty.",
+      "visual": "sequence"
+    }
+  ]
+}

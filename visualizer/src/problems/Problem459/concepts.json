@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the string is a repetition of one shorter block.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check that the string appears inside the doubled string at a position other than 0.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A block shorter than half the string has to divide the length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use lowercase letters, at most 10000 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

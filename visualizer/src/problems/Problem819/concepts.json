@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most frequent word in a paragraph that is not banned.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Split into lowercase words, skip banned ones and count the rest in a map.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Punctuation separates words and case is ignored.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The paragraph has 1 to 500 characters.",
+      "visual": "bars"
+    },
+    {
+      "text": "banned is a list of lowercase words.",
+      "visual": "bars"
+    }
+  ]
+}

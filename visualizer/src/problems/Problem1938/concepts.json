@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query, find the largest XOR between its value and any label on the path from a node to the root.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the root path while a bit trie answers the maximum XOR.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A query on the root sees only the root label.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Exactly one node has parent -1.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each parent refers to another valid node.",
+      "visual": "tree"
+    }
+  ]
+}

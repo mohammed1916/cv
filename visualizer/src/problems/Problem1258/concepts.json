@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Produce every sentence that swaps words for synonyms, in sorted order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Merge synonym pairs into groups, then choose one word per position and recurse.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Words with no synonyms stay unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "synonyms has at most 10 pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each pair is two words without spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Expand a string written with repeat counts in brackets.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "On a closing bracket, pop the count and repeat the last piece.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Counts apply to the bracket group that follows them.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use lowercase letters, digits and brackets, up to 30 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every opening bracket needs a count before it.",
+      "visual": "sequence"
+    }
+  ]
+}

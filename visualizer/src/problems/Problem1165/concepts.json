@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the total finger travel to type a word on a keyboard laid out in one row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Map each letter to its position, then add the distance between consecutive letters starting at the first key.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The starting position is the first key of the row.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "keyboard has 26 different lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "word is 1 up to the visualization limit of lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

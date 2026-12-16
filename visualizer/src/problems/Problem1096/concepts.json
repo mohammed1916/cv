@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Expand a nested set expression into the sorted unique list of words it produces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Parse with a stack: commas make unions, adjacency makes products.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicates are removed, and the result is sorted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use only lowercase letters, commas and balanced braces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Alternatives cannot be empty.",
+      "visual": "sequence"
+    }
+  ]
+}

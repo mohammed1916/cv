@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct substrings of s that also appear in the endless a-to-z loop.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the longest loop-run ending at each letter, then add the 26 best lengths.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run restarts at length one whenever a letter does not follow the one before it.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A shorter run ending at the same letter is already counted inside the longer one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s uses lowercase letters only and is not empty.",
+      "visual": "sequence"
+    }
+  ]
+}

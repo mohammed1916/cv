@@ -1,18 +1,26 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
+// Pattern: Fixed window with a running sum.
 import { python } from './algorithm';
 
+const SIMILAR = [
+  { number: 643, title: "Maximum Average Subarray I", relation: "similar_to", pattern: "the same fixed window, tracking the best average" },
+  { number: 1456, title: "Maximum Number of Vowels in a Substring of Given Length", relation: "similar_to", pattern: "fixed window with a running count" },
+  { number: 1052, title: "Grumpy Bookstore Owner", relation: "similar_to", pattern: "fixed window added to a baseline" },
+];
+
 export const template = {
-  category: 'Problem',
-  pattern: 'Sliding window sum',
-  templateName: 'problem1343-main',
-  title: 'Problem1343',
-  similarProblems: [],
+  category: "Sliding Window",
+  pattern: "Fixed window with a running sum",
+  templateName: "fixed-window-with-a-running-sum",
+  title: "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Slide one window, adding the new value and removing the old one.' },
+    { name: "Statistic", text: "Track a count or maximum instead of a sum." },
+    { name: "Condition", text: "Compare the window to a different bound." },
   ],
   patterns: [
-    { name: 'Sliding window sum', text: 'Slide one window, adding the new value and removing the old one.' },
+    { name: "Add then drop", text: "Update by one entry in and one entry out instead of re-summing." },
+    { name: "Compare sums", text: "Multiply the threshold by k to avoid fractions." },
   ],
 };

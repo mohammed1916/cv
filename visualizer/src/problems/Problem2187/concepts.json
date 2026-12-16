@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest time at which the buses together complete the required trips.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Binary search the time, counting the trips each bus finishes by then.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each bus makes floor(time / its trip time) trips.",
+      "visual": "bars"
+    },
+    {
+      "text": "The answer is the smallest time that reaches the target.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 6 buses with trip times from 1 to 9.",
+      "visual": "bars"
+    },
+    {
+      "text": "totalTrips is an integer from 1 to 30.",
+      "visual": "bars"
+    }
+  ]
+}

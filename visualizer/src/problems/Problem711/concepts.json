@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count island shapes where rotations and mirror images are treated as the same shape.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Normalise every island under all eight orientations and keep one canonical form per island.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single-cell island has only one orientation and always counts once.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is an array of strings made of 0 and 1.",
+      "visual": "grid"
+    }
+  ]
+}

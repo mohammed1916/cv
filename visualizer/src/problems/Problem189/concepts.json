@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rotate the array to the right by k places.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Reverse the whole array, then reverse the first k and the remaining part.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Reducing k modulo the length makes a full turn a no-op.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums must be a non-empty array and k a non-negative whole number.",
+      "visual": "sequence"
+    }
+  ]
+}

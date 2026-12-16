@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the number of one bits for every number from zero to n.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Reuse the answer for half the number and add its last bit.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Zero has no set bits.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a nonnegative n within the visual limit.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

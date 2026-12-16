@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse an array of characters in place.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Swap the two ends and move both pointers inward.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single character is already reversed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON array of 1 to 100000 characters.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

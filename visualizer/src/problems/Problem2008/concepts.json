@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick non-overlapping rides to maximise earnings.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "At each position, take a ride that ends there or skip.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "No ride gives zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The route has a few positions.",
+      "visual": "bars"
+    },
+    {
+      "text": "Rides have a start, end and tip.",
+      "visual": "bars"
+    }
+  ]
+}

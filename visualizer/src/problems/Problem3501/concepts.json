@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer, for each query range, the most ones reachable after one trade inside it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group the string into runs and compare the trade gain inside each range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each query is independent of the others.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with s and queries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 16 characters of 0 and 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 4 queries, each [l, r] inside s.",
+      "visual": "sequence"
+    }
+  ]
+}

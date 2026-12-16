@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most distinct flavours you can keep after giving away one block of k candies.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a block of k candies and recount the flavours left outside it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A flavour stays if at least one copy remains outside the block.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The best window may sit at either end.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "candies has 1 to 30 flavours, each from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is between 1 and the number of candies.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose players with the largest total score so that no younger player has a strictly higher score than an older one on the team.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort players by age then score and let each player extend the best team ending at an earlier player whose score is not larger.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Players of the same age never conflict with each other.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "scores and ages have equal length, 1 to 12.",
+      "visual": "bars"
+    }
+  ]
+}

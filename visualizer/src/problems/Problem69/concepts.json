@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the whole-number square root of x, rounded down.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search for the largest value whose square does not exceed x.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero and one return themselves.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Squares may overflow, so compare by division.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "x is a non-negative whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is at most 2147483647.",
+      "visual": "sequence"
+    }
+  ]
+}

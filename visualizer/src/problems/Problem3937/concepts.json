@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Price each residue class on even and odd positions and combine the cheapest distinct pair.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the cost per residue for each parity and compare the best two.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The two residues must differ.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 12 values up to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 2 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

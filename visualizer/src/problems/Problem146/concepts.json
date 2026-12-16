@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep a cache that evicts the least recently used item when full.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Move a touched key to the front, and drop the key at the back when capacity is exceeded.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A put on an existing key updates it and makes it most recent without eviction.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use commands and args of equal length.",
+      "visual": "graph"
+    },
+    {
+      "text": "The first command creates the cache with its capacity.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete the key from a binary search tree and keep the ordering valid.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the node; if it has two children, replace it by its in-order successor.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A missing key leaves the tree unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is JSON with a level-order tree and an integer key.",
+      "visual": "sequence"
+    }
+  ]
+}

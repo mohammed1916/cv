@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of one repeated character after at most one swap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group equal characters into runs, and join two runs split by a single different character when a spare copy exists.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The result cannot exceed the total count of that character.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 40 lowercase letters with no spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

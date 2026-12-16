@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the suffix flips needed to turn all zeros into the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk left to right and count each position where the target changes from the previous bit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The starting value is zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each change needs one suffix flip.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON string of 1 to 12 binary digits, such as \"011001\".",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

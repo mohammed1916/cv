@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the first player can force a win by flipping adjacent plus signs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try every flip and check whether the opponent is left in a losing state.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No legal flip means the player to move loses.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input uses only plus and minus characters, 1 to 20 of them.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

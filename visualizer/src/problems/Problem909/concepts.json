@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reach the last square of a zigzag board in the fewest dice rolls, following ladders and snakes.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Search outward one roll at a time, queueing every square reachable with one to six steps.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the last square cannot be reached, the answer is -1.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The board is a square grid of 2 to 20 rows whose cells are -1 or a square label, with the start cell equal to -1.",
+      "visual": "grid"
+    }
+  ]
+}

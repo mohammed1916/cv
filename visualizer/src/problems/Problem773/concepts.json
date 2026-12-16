@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to solve a small sliding puzzle board.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Search board states breadth first, swapping the blank with each neighbour.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the target is not reachable the answer is minus one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a two by three board of tiles.",
+      "visual": "grid"
+    }
+  ]
+}

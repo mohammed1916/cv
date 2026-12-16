@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rank the teams by how many votes they got for first place, then second, and so on, with alphabetical ties.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each team's votes at each position, then sort by those counts from first place onward.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Teams with identical counts everywhere are ordered by letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "votes is a list of 1 to 10 ballots.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each ballot is 1 to 26 uppercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every ballot ranks the same teams, each once.",
+      "visual": "sequence"
+    }
+  ]
+}

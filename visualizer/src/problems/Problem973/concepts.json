@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the k points closest to the origin.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compute each point squared distance and keep the k smallest.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Squared distances compare in the same order, so no square root is needed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 [x, y] points and a k that fits the list.",
+      "visual": "grid"
+    }
+  ]
+}

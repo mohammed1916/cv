@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many numbers have a factorial with exactly k trailing zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the smallest number whose factorial has at least k zeros.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is only zero or five.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is the integer k.",
+      "visual": "sequence"
+    }
+  ]
+}

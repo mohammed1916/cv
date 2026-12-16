@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return combinations of a given length in sorted order, one at a time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Advance the rightmost position that can still move and reset those after it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The iterator reports when no further combination exists.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "characters is 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The letters are sorted and distinct.",
+      "visual": "sequence"
+    }
+  ]
+}

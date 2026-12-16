@@ -1,5 +1,5 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is a group filter in SQL: group each product's sales, keep the groups whose dates all fall inside the window.
+// Template for the guided pipeline’s Similar, Template, Changes and Patterns stages.
+// The template is a group filter in SQL: group each product’s sales, keep the groups whose dates all fall inside the window.
 import { python } from './algorithm';
 
 const SIMILAR = [
@@ -18,7 +18,7 @@ export const template = {
   commonChanges: [
     { name: 'Any day outside', text: 'Use a HAVING check that counts sales outside the window; the product qualifies when that count is zero.' },
     { name: 'Half-open ranges', text: 'Compare the date with a start and an end boundary to avoid counting the end day twice.' },
-    { name: 'Exact match', text: 'Filter to the window first, then compare each product's count with its total.' },
+    { name: 'Exact match', text: 'Filter to the window first, then compare each product’s count with its total.' },
   ],
   patterns: [
     { name: 'Every row must pass', text: 'A group qualifies only when no row falls outside the range.' },

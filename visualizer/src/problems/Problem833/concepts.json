@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply several replacements to a string, each checked against the original text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Process replacements from the right so earlier indices stay valid, and replace only on an exact match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A replacement whose source does not match at its index is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 60 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "indices, sources and targets have equal length.",
+      "visual": "sequence"
+    }
+  ]
+}

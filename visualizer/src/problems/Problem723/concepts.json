@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Repeatedly clear runs of three or more equal cells and let the remaining cells fall until nothing clears.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark every run, zero the marked cells, drop columns downward, then repeat.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An empty board and a board with no runs are stable immediately.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a board of integers where zero means empty.",
+      "visual": "grid"
+    }
+  ]
+}

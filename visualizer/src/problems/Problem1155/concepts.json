@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count ways to roll dice so the faces sum to a target, modulo 1,000,000,007.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table one die at a time, adding the counts from the previous die for each face value.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Totals outside the reachable range contribute zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [dice, faces, target] as three integers.",
+      "visual": "grid"
+    },
+    {
+      "text": "Dice and faces are 1 to 8; target is 1 to 40.",
+      "visual": "grid"
+    }
+  ]
+}

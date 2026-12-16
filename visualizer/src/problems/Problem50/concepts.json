@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute x raised to the power n, including negative n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Square the base and halve the exponent, multiplying in when a bit is set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A negative exponent inverts the base.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An exponent of zero gives one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "x is a number strictly between -100 and 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is an integer within the 32-bit range.",
+      "visual": "sequence"
+    }
+  ]
+}

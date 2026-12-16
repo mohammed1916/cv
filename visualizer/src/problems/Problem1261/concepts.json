@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recover the values of a damaged binary tree and answer lookup queries.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Assign the root 0, then a left child gets 2x+1 and a right child gets 2x+2.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A value that was never assigned is not found.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is a level-order list with at most 15 nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "Every present value in the damaged tree is -1.",
+      "visual": "tree"
+    }
+  ]
+}

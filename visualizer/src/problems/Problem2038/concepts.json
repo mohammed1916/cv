@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether Alice wins a game where each player removes only pieces of their own colour that have the same colour on both sides.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how many such removable pieces each colour has by scanning runs of three.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run of length two or less gives no moves.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Alice wins only when she has strictly more moves than Bob.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "colors is 1 to 60 letters, each A or B.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to place dividers so every section holds exactly two seats.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group the seats in pairs and multiply the number of plant gaps between pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An odd total of seats or zero seats gives no way.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Between one pair and the next, a divider can sit at any gap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 40 letters, each S for seat or P for plant.",
+      "visual": "sequence"
+    }
+  ]
+}

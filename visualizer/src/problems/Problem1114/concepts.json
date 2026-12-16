@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run three functions in a fixed order even when threads start in any order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a gate that opens only after the earlier function has finished.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A function that starts early must wait for its turn.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON object with a nums key.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must be an array.",
+      "visual": "sequence"
+    }
+  ]
+}

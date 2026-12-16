@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the node visible from the right on every level of a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk level by level and keep the last node of each level.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty tree gives an empty list.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the tree as a level-order JSON array; the root cannot be null.",
+      "visual": "tree"
+    }
+  ]
+}

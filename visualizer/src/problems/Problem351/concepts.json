@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count unlock patterns on a small keypad that follow the skipping rule.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Search patterns from each key, using symmetry and the skipped-key rule.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A move over an unvisited key is not allowed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input gives the pattern length range m and n, up to a small maximum.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

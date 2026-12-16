@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count groups of consecutive list nodes whose values all belong to a given set.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the list and count each time a member node follows a non-member or the start.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two member runs separated by a non-member count as two groups.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list holds distinct values and the set is a subset of them.",
+      "visual": "sequence"
+    }
+  ]
+}

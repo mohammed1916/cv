@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to pair people on a circle with no crossing handshakes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Pair person 0 with an even-offset partner and combine the counts of the two arcs it creates.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "An empty arc counts as one way.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "numPeople is an even integer within the supported limit.",
+      "visual": "bars"
+    }
+  ]
+}

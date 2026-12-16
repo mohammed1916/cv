@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest heater radius that warms every house.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort both lists and give each house the distance to its nearest heater, keeping the largest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Houses outside all heaters on one side use only the single nearest heater.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with houses and heaters lists.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both lists are non-empty.",
+      "visual": "sequence"
+    }
+  ]
+}

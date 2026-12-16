@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Encode long URLs into short codes and decode them back.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store each URL under a fresh code in a map and look it up on decode.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The same URL may receive a new code, but every code decodes correctly.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter one URL per line.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each URL starts with http or https and has no spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

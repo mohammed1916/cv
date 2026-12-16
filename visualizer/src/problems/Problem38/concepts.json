@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the nth term by reading the previous term as counts of digit runs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group equal neighbouring digits, then write each count followed by its digit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first term is a single digit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each term depends only on the one before it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

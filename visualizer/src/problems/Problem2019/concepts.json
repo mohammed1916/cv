@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Score students on a math expression.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the correct answer and the possible wrong answers.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the correct answer gets full score.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The expression uses single digits with plus and times.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the digits.",
+      "visual": "sequence"
+    }
+  ]
+}

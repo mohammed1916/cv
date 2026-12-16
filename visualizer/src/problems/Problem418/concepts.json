@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many times the sentence fits on a screen of the given rows and columns.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each row, place words while they fit and move on when they do not.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word longer than the columns never fits.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is JSON with sentence, rows and cols.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that the tree is a mirror image of itself.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compare the left child of one side with the right child of the other.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Two empty mirrors match, and one empty with one real node does not.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array of 1 to 15 entries.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root must have a value.",
+      "visual": "tree"
+    }
+  ]
+}

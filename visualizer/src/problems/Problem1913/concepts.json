@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximize the difference between the products of two pairs of distinct positions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the two largest and two smallest values; the answer is largest product minus smallest product.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Needs four values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "4 to 12 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

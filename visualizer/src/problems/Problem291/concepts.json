@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the pattern letters can each stand for a substring of the text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try every length for the next letter, keep the mapping, and undo it on failure.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two letters may not map to the same substring.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a pattern and a text, each 1 to 20 lowercase letters.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

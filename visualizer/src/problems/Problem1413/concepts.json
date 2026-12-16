@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest starting value that keeps every running sum at least one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add up the values, track the lowest running sum, and return one minus it, or one if never negative.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the running sum never drops below one, the answer is one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 12 integers from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

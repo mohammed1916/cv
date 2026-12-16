@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order items so groups stay together and every dependency comes first.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Sort groups topologically, then sort items inside each group.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A cycle at either level means no valid ordering exists.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 1 to 8 and m is 1 to n.",
+      "visual": "graph"
+    },
+    {
+      "text": "group has n entries and before_items has n lists.",
+      "visual": "graph"
+    }
+  ]
+}

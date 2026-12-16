@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether some value in the array is exactly twice another value at a different position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remember the values already seen, and for each one check whether its double or its half is among them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero doubles to zero, so it needs two copies.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 2 to 500 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

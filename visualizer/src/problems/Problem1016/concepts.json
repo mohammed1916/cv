@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the binary form of every number from 1 to n appears as a substring.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each number binary text against the string.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A large n needs more distinct substrings than a short string can hold.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a binary string of 1 to 40 digits and n from 1 to 64.",
+      "visual": "sequence"
+    }
+  ]
+}

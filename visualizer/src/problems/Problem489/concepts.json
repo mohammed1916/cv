@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Clean every reachable open cell of a room with a robot that only senses locally.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Move forward if free, otherwise turn, and go back after exploring each branch.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Walls block movement and the robot must undo each step to return.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a rectangle of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are 0 for wall and 1 for open.",
+      "visual": "grid"
+    }
+  ]
+}

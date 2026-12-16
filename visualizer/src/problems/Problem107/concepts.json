@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the levels from the bottom level up to the root.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Collect levels top-down with a queue, then reverse the list of rows.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each row keeps its left-to-right order; only the row order is reversed.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most 15 entries with values from -1000 to 1000.",
+      "visual": "tree"
+    }
+  ]
+}

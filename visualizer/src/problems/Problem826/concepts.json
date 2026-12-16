@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise total profit when each worker takes at most one job within their ability.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort jobs by difficulty, sweep workers by ability, and keep the best profit seen so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A worker who cannot do any job earns 0.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Several workers may take the same job.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Difficulty and profit are equal-length lists with 1 to 30 jobs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "worker is a list of ability values.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether all sticks can be placed on four sides of equal length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place each stick on a side that still has room, and undo the choice if it leads nowhere.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Total length not divisible by four, or any stick longer than a side, ends the search at once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The array is not empty.",
+      "visual": "sequence"
+    }
+  ]
+}

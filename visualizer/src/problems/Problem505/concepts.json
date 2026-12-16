@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest rolling distance from the start to the destination.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use Dijkstra over stop points, rolling in each direction until a wall.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the destination cannot be a stop point, the answer is minus one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with maze, start and destination.",
+      "visual": "grid"
+    },
+    {
+      "text": "The maze is at most 5 by 5 with 0 empty and 1 wall.",
+      "visual": "grid"
+    },
+    {
+      "text": "start and destination are empty cells.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count collisions among cars that move left, move right or stand still.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Ignore left-movers at the start and right-movers at the end, then count every other moving car.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Cars that leave the road without meeting anyone cause no collision.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a string of only L, R and S.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The road stays within the visualization length cap.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Use all four digits exactly once to form the latest valid 24-hour time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try every ordering of the digits and keep the largest one with a valid hour and minute.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no ordering gives a valid time, the answer is empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give exactly four digits, each from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

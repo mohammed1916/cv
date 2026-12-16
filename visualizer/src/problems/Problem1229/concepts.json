@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest meeting slot of the requested length that fits both people.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the current slots of both lists, take their overlap, and advance the slot that ends first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no overlap is long enough, the answer is an empty list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each person lists a limited number of slots.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each slot is two integers, with the start before the end.",
+      "visual": "sequence"
+    }
+  ]
+}

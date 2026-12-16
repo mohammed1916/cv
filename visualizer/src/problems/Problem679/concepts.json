@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether four numbers can make 24 with the four operations and brackets.",
+    "visual": null,
+    "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+  },
+  "next": {
+    "text": "Pick two numbers, combine them with each operation, and recurse on the shorter list.",
+    "visual": null,
+    "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+  },
+  "boundaries": [
+    {
+      "text": "Subtraction and division try both orders.",
+      "visual": null,
+      "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+    },
+    {
+      "text": "Division by zero is skipped.",
+      "visual": null,
+      "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Four integers from 1 to 9.",
+      "visual": null,
+      "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+    }
+  ]
+}

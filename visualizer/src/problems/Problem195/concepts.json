@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Print only the tenth line of a text file.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count lines as they are read and stop once the count reaches ten.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A file with fewer than ten lines prints nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The visual accepts only a small number of lines.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that the number of global inversions equals the number of local inversions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Verify no value sits more than one position from its home.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only adjacent swaps from sorted order keep the counts equal.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a permutation.",
+      "visual": "sequence"
+    }
+  ]
+}

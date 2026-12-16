@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Match the cookies to children so the most children are content.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort both lists, then give the smallest sufficient cookie to the least greedy child.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each child gets at most one cookie.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Greed factors and cookie sizes are positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

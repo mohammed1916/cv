@@ -1,18 +1,23 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Stack',
-  pattern: 'Monotonic stack over two passes',
-  templateName: 'problem503-main',
-  title: 'Next Greater Element II',
-  similarProblems: [],
+  category: "Monotonic stack",
+  pattern: "Circular next greater",
+  templateName: "circular-next-greater",
+  title: "Next Greater Element II",
+  similarProblems: [
+    { number: 496, title: "Next Greater Element I", relation: 'similar_to', pattern: "circular next greater" },
+    { number: 739, title: "Daily Temperatures", relation: 'similar_to', pattern: "circular next greater" },
+    { number: 901, title: "Online Stock Span", relation: 'similar_to', pattern: "circular next greater" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Walk the array twice so the wrap-around is covered. Keep indices whose answer is unknown on a stack of decreasing values; a larger value resolves every smaller top it meets.' },
+    { name: "Wrap rule", text: "Use index modulo length for the second pass." },
+    { name: "Direction", text: "Scan from the right with a stack for the same result." },
   ],
   patterns: [
-    { name: 'Monotonic stack over two passes', text: 'Walk the array twice so the wrap-around is covered. Keep indices whose answer is unknown on a stack of decreasing values; a larger value resolves every smaller top it meets.' },
+    { name: "Two passes", text: "The second pass lets late elements find greater values from the start." },
+    { name: "Push only once", text: "Push indexes in the first pass only, to avoid duplicate answers." },
   ],
 };

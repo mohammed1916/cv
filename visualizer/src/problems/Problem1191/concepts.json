@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest subarray sum in an array repeated k times, with the empty subarray allowed.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the best subarray of one copy and of two copies, then add the total for the middle copies when positive.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the total is negative, using more than two copies never helps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 200 integers with absolute value at most 10000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

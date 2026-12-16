@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort an array of zeros, ones and twos in place in one pass.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Swap zeros to the front, twos to the back, and leave ones in the middle.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A swapped-in value from the back is not yet checked.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Already sorted input stays put.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of 1 to 300 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is 0, 1 or 2.",
+      "visual": "sequence"
+    }
+  ]
+}

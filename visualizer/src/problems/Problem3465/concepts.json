@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep the products whose description holds a standalone serial in the given format.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan each description for the serial pattern and test that it stands alone.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "This is a teaching version of the rule.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with at most 12 products.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each product has an integer product_id and text name and description.",
+      "visual": "sequence"
+    }
+  ]
+}

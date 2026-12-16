@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count paths whose two ends share a value and whose inner nodes are never larger.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Process nodes from small to large values, merging components and counting equal-valued roots.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Every single node is a path of its own.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with vals and edges.",
+      "visual": "tree"
+    },
+    {
+      "text": "Edges form a tree on the nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are small non-negative integers.",
+      "visual": "tree"
+    }
+  ]
+}

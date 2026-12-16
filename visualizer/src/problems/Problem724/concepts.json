@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Locate the leftmost position whose left sum equals its right sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare a running left sum against the total minus left minus the current value at each index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The pivot can be the first or last index when the other side sums to zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object holding a number array.",
+      "visual": "sequence"
+    }
+  ]
+}

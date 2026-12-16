@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest node that has both p and q below it in a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Recurse into both children and return a node when it equals p or q or joins both sides.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node can be its own ancestor when the other target lies below it.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object with root as a level-order array plus integers p and q.",
+      "visual": "tree"
+    }
+  ]
+}

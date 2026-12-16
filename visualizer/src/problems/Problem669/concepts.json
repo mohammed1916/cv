@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove all nodes outside a value range while keeping the tree shape.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Replace a node below the range by its right part and above the range by its left part.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Nodes inside the range stay in place.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is level-order and low is not above high.",
+      "visual": "tree"
+    }
+  ]
+}

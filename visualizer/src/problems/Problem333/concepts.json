@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest subtree that is itself a valid search tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Return size, min and max from each subtree and combine bottom up.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A single node is always a valid search tree.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a level-order array of integers and nulls.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

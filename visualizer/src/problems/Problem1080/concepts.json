@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove tree nodes that lie only on root-to-leaf paths whose sum stays below a limit.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pass the running sum down, and delete a node when both children are removed or it is a short leaf.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node survives if at least one full path through it reaches the limit.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a level-order array of 1 to 15 entries starting with a value.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from -100 to 100, or null.",
+      "visual": "tree"
+    }
+  ]
+}

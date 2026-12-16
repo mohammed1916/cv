@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the cards split into groups of consecutive values of a given size.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Always start a group at the smallest remaining card and remove the next group-size values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the card count is not a multiple of the group size, it fails at once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "hand has 1 to 60 integers from 0 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "groupSize is a positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose one window of minutes in which the owner stays calm to maximize satisfied customers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add customers already satisfied, then slide a window to find the most extra customers saved.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The window only helps minutes where the owner would have been grumpy.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "customers has 1 to 40 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "grumpy has the same length with 0 or 1 in each slot.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the smallest level number that has the largest sum of node values.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree level by level, sum each level, and keep the first level that sets a new maximum.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A later level with an equal sum does not replace the earlier one.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values is 1 to 15 level-order entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are integers from -100000 to 100000, or null for a gap.",
+      "visual": "tree"
+    }
+  ]
+}

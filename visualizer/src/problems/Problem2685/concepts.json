@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count components where every pair of vertices has a direct edge.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Group vertices by component and check that edges equal size times size minus one, halved.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A single isolated vertex is a complete component.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a small positive integer.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge joins two different vertices inside the graph.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each pair appears at most once.",
+      "visual": "graph"
+    }
+  ]
+}

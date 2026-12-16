@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a prefix tree supporting insert, exact search and prefix search.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Follow or create one child per letter and mark where a word ends.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A word and a prefix differ only by the end marker.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Write one operation per line: insert, search or startsWith plus lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether changing exactly one letter turns a query into a stored word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Index words by wildcard patterns and test each query pattern.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Exactly one letter must change.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Words and queries are lowercase.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Multiply two sparse matrices while skipping zero entries.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each nonzero in the left matrix, add its product into the matching result row.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A zero entry contributes nothing and is skipped.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is two rectangular matrices with integers from -100 to 100.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

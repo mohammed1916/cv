@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays that contain exactly k different values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count subarrays with at most k different values and subtract those with at most k minus one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "At most zero different values counts nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 integers and a k that fits the list.",
+      "visual": "sequence"
+    }
+  ]
+}

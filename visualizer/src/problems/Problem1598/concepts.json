@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the folder depth after the log of folder moves.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add one for a move into a folder, subtract one for the parent move, ignore the stay move, never going below zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A parent move at the root stays at the root.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A same folder move changes nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 1 to 1000 log entries.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Each entry is 2 to 10 characters long.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the path with at most one turn whose product has the most trailing zeros.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep prefix counts of factors 2 and 5 along rows and columns and combine the two arms at each corner.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A straight path with no turn is also allowed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a grid.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid is a small rectangle.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is a positive integer.",
+      "visual": "grid"
+    }
+  ]
+}

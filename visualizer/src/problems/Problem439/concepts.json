@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evaluate a nested ternary expression.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the right, using a stack to resolve each question mark.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ternary expressions group from the right.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use only digits, T, F, ? and :, forming one valid expression.",
+      "visual": "sequence"
+    }
+  ]
+}

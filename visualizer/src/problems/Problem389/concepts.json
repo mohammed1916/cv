@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the one extra letter added to the shuffled copy.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Combine both strings so the matching letters cancel.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The longer string has exactly one extra letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "t must be exactly one character longer than s.",
+      "visual": "sequence"
+    }
+  ]
+}

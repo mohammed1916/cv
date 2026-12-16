@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest island possible after turning at most one 0 into a 1.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Label each island with its size, then for each water cell sum the distinct islands around it plus one.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the grid has no water, the answer is the whole grid size.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is square, up to 8 by 8, with cells 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

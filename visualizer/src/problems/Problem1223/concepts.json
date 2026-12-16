@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count roll sequences where each face may repeat only a limited number of times in a row.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep a table of counts by last face and current run length.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A new face resets the run to one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 5000.",
+      "visual": "grid"
+    },
+    {
+      "text": "rollMax has six integers from 1 to 15.",
+      "visual": "grid"
+    }
+  ]
+}

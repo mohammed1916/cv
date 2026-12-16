@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest frogs that could have made the croaks, where each croak is c, r, o, a, k in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track how many frogs are at each letter, and a frog moves to the next letter as it appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter without a frog at the previous step makes the input invalid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text has 1 to 500 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only the letters c, r, o, a and k can appear.",
+      "visual": "sequence"
+    }
+  ]
+}

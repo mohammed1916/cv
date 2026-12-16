@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Read values from a run-length encoded sequence in chunks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Skip whole runs when the request is larger, otherwise shrink the current run.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the request exceeds what is left, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input pairs method names with arguments, 2 to 40 operations.",
+      "visual": "sequence"
+    }
+  ]
+}

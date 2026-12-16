@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shorter route between two stops on a circular line.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the distance going one way, then compare it with the total minus that distance.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both orders of the stops give the same answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "distance has 1 to 60 non-negative edge lengths.",
+      "visual": "sequence"
+    },
+    {
+      "text": "start and destination are valid stop indices.",
+      "visual": "sequence"
+    }
+  ]
+}

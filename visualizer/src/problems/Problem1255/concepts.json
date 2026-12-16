@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick words that can be spelled from the given letters to get the highest total score.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "For each word, try using it when the letter counts allow, then try skipping it, and keep the better score.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each letter can be used only as many times as it appears.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words holds 1 to 8 lowercase words.",
+      "visual": "tree"
+    },
+    {
+      "text": "score has one value per letter.",
+      "visual": "tree"
+    }
+  ]
+}

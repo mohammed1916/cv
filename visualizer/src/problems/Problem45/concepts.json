@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reach the last index in the fewest jumps.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track the farthest reach in the current jump and count a jump when its end is reached.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A one-element array needs zero jumps.",
+      "visual": "bars"
+    },
+    {
+      "text": "Every move goes forward only.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are 1 to 10000 non-negative integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "The last index is reachable.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every way to cut a digit string into four valid address parts.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Choose the next part length of one to three digits and recurse on what is left.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A part with a leading zero or a value above 255 is rejected, and the branch stops.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter digits 0 to 9 only.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use at most 20 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the rotation of an array that gives the most elements at or above their new index.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add each element's good rotation range to a difference array and take the best prefix sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ties go to the smallest rotation.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

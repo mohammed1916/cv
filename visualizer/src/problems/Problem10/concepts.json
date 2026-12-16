@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a pattern with dot and star matches the whole text.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of prefix matches, letting a star repeat or erase its letter.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A star needs a letter or dot before it.",
+      "visual": "grid"
+    },
+    {
+      "text": "The match must cover the entire text, not a part.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text has 0 to 20 lowercase letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "The pattern has 1 to 20 letters, dots or stars.",
+      "visual": "grid"
+    },
+    {
+      "text": "A star always follows a letter or dot and never another star.",
+      "visual": "grid"
+    }
+  ]
+}

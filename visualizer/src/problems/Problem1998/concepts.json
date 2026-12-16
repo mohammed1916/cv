@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the array can be sorted by swaps between values with a shared factor.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Union values by prime factors, then compare with the sorted array.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A sorted array is always possible.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are whole numbers.",
+      "visual": "graph"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "graph"
+    }
+  ]
+}

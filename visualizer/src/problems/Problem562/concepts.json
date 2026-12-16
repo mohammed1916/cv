@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest line of ones in a matrix along any of four directions.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each cell track the line lengths ending there in all four directions.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell with zero resets all four counts.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an array of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Rows are non-empty and equal in length.",
+      "visual": "grid"
+    }
+  ]
+}

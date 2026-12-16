@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign every worker a distinct bike so that the total walking distance is as small as possible.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try bikes for each worker in turn, tracking used bikes with a bitmask and the best sum.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The number of bikes must be at least the number of workers.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to the stated maximum workers.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use at most the stated maximum bikes.",
+      "visual": "grid"
+    }
+  ]
+}

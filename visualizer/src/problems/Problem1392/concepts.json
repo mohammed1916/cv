@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest prefix of the string that is also a suffix, but not the whole string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the prefix function, which gives the longest matching border at each position, and read the last entry.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No border gives an empty answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 40 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only lowercase letters a to z are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

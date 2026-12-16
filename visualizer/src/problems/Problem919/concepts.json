@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Insert values into a complete binary tree so it stays complete, and report the root when asked.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Keep a queue of nodes with a free child slot, and attach each new value to the first one.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Once a node has two children, it leaves the queue.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Start with a complete tree in level order, add at most 30 operations, and keep the total at 63 nodes or fewer.",
+      "visual": "tree"
+    }
+  ]
+}

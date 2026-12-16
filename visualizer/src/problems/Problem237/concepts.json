@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete a node given only access to that node, not the head.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Copy the next node value into it and bypass the next node.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The tail node cannot be deleted this way, so it is excluded.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object with list as an array and node as the value to delete.",
+      "visual": "sequence"
+    }
+  ]
+}

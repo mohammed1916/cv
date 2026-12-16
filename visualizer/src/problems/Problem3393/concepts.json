@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the right-or-down paths whose XOR of cell values equals k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Store, for every cell, how many paths reach it with each of the 16 XOR values.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Both the start and end cells are included in the XOR.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 5 rows of equal length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cell values are from 0 to 15.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is from 0 to 15.",
+      "visual": "grid"
+    }
+  ]
+}

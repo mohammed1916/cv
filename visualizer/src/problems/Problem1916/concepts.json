@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count build orders for rooms where parents come first.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Multiply by the factorial of n divided by subtree sizes.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Root is -1.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "prevRoom has 1 to 12 entries and starts with -1.",
+      "visual": "tree"
+    }
+  ]
+}

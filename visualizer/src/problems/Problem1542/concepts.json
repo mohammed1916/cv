@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring whose digits can be reordered into a palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track a parity mask of digits in the prefix, and use the earliest index of each mask or its one-bit neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "At most one digit may have an odd count.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The mask of the empty prefix is zero at index minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a string of 1 to 40 digits.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

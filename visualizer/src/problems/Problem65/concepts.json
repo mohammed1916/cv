@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a string is a valid number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk through states for sign, digits, dot and exponent.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A dot needs a digit on at least one side.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An exponent needs digits after it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has 1 to 20 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only letters, digits, plus, minus and dot are used.",
+      "visual": "sequence"
+    }
+  ]
+}

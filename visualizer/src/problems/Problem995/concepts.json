@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest flips of k consecutive bits that turn every bit to one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep left to right and start a flip at every bit that is still zero after earlier flips.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero too close to the end for a full flip makes the task impossible.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a 0/1 array of 1 to 12 entries and an integer k.",
+      "visual": "sequence"
+    }
+  ]
+}

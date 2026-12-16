@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a string into k palindromes using the fewest letter changes.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Price every substring, then choose cut points layer by layer for each number of parts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "With k equal to the length, no changes are needed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to a limited number of lowercase letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is from 1 to the length of s.",
+      "visual": "grid"
+    }
+  ]
+}

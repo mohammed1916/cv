@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest block of the string that can be rewritten to make all four letters equally common.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how many extra copies of each letter exist, then slide a window and shrink it while it still covers every excess.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the string is already balanced, the answer is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string uses only Q, W, E and R.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Its length is a multiple of 4, from 4 to 24.",
+      "visual": "sequence"
+    }
+  ]
+}

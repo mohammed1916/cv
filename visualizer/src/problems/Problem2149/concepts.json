@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder the array so positive and negative numbers alternate while each sign keeps its original order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill even positions from the positives and odd positions from the negatives.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The result starts with a positive number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The relative order inside each sign is unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an even-length array of 2 to 40 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are non-zero with absolute value up to 100000, with equal positive and negative counts.",
+      "visual": "sequence"
+    }
+  ]
+}

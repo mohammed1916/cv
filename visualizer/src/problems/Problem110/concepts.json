@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that the two subtree heights differ by at most one at every node.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute child heights and stop early when a subtree is already unbalanced.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A negative marker for unbalanced lets the whole check end without more work.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most 15 entries with values from -100 to 100.",
+      "visual": "tree"
+    }
+  ]
+}

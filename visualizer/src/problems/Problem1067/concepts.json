@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many times a chosen digit appears in all integers within a range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count digit occurrences from 1 up to a bound, then subtract the count below the range start.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero digit needs care because leading zeros are not real digits.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "d is a digit from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "low and high satisfy 1 <= low <= high within the stated bound.",
+      "visual": "sequence"
+    }
+  ]
+}

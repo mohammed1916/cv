@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort one array by the order of a second array, with leftovers at the end in ascending order.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count values, output them in the order of the second array, then the remaining ones sorted.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Values missing from the order list go after all others.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr1 has 1 to 30 integers from 0 to 30.",
+      "visual": "bars"
+    },
+    {
+      "text": "arr2 lists distinct values from arr1.",
+      "visual": "bars"
+    }
+  ]
+}

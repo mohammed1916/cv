@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest gap between two words that may be the same word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan once and compare each hit with the most recent hit of the other word.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When both words are equal, the pair must use two different positions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [words, word1, word2] where both words occur.",
+      "visual": "sequence"
+    }
+  ]
+}

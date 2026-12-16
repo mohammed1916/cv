@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick two separate odd palindromes to maximise the product of lengths.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the longest odd palindrome ending and starting at each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two single letters give a product of one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

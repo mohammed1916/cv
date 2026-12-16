@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report who wins, or whether the game is a draw or still open.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place the next mark and test its row, column and diagonals.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Nine moves without a winner is a draw.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "moves has 1 to 9 [row, column] pairs.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each coordinate is 0, 1 or 2.",
+      "visual": "grid"
+    }
+  ]
+}

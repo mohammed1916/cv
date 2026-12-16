@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the chance a knight stays on the board after k random moves.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each step, spread each cell probability to its legal squares.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each of the eight moves has probability one eighth.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The board is n by n and the start is on the board.",
+      "visual": "grid"
+    }
+  ]
+}

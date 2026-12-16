@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the tweet ids with content longer than a threshold.",
+    "visual": null,
+    "note": "SQL table problem; no listed visual fits rows and columns."
+  },
+  "next": {
+    "text": "Filter rows where the content length is above fifteen.",
+    "visual": null,
+    "note": "SQL table problem; no listed visual fits rows and columns."
+  },
+  "boundaries": [
+    {
+      "text": "A row with exactly the limit is not invalid.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Tweets has 1 to 12 rows.",
+      "visual": null,
+      "note": "SQL table problem; no listed visual fits rows and columns."
+    }
+  ]
+}

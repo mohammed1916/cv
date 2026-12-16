@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count substrings made only of ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the current run of ones and add its length at each one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero resets the run to zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The count is reduced by a modulus.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a string of 1 to 200 characters, each 0 or 1.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest palindrome that is a product of two n-digit numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build palindromes from the top down and test whether an n-digit factor divides each.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "For n equal to one the answer is a single digit, handled before the loop.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 1 to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

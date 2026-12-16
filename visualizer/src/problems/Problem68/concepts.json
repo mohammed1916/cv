@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Lay words into lines of exactly the given width, spreading the spaces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pack words greedily, then distribute the gaps between them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last line is left-aligned.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A single-word line is padded on the right.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has words and a maxWidth.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list has 1 to 300 words of 1 to 20 characters, and maxWidth is 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

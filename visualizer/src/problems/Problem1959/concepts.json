@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split demands into blocks so the total wasted space is smallest with limited resizes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try each block ending and keep the best total per count of blocks.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "No resizes means a single block.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Demands are small positive integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "The resize count is below the length.",
+      "visual": "bars"
+    }
+  ]
+}

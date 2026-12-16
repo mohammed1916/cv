@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best subarray score of length times gcd after at most k doublings.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each subarray, track reachable pairs of doublings used and gcd.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each element can be doubled at most once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 8 values from 1 to 60.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

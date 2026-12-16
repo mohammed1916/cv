@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number of arrow changes needed so that a path exists from the top-left to the bottom-right cell.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use a deque: following an arrow costs nothing and goes to the front, changing it costs one and goes to the back.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The start cell already has the best cost of zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 6 rows and 1 to 6 columns, all rows the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is 1 (right), 2 (left), 3 (down) or 4 (up).",
+      "visual": "grid"
+    }
+  ]
+}

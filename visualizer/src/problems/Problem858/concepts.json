@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide which receptor a laser beam hits in a mirrored square room.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Reduce the ratio of the sides by their gcd and read the receptor from the parity of the two numbers.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "After reducing, an even p means receptor 0, an even q means receptor 2, and both odd means receptor 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Two integers p and q with 1 <= q <= p <= 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

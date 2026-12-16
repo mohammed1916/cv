@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a new array whose entry i is the original at the index stored at i.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read nums[nums[i]] for each i.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The array is a permutation.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Permutation of 1 to 12 values.",
+      "visual": "sequence"
+    }
+  ]
+}

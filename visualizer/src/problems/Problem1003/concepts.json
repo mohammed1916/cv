@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a string can be reduced to nothing by repeatedly deleting the substring abc.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push letters on a stack and pop three whenever the top spells abc.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A length that is not a multiple of three can never reduce fully.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a string of 1 to 20 characters from a, b and c.",
+      "visual": "sequence"
+    }
+  ]
+}

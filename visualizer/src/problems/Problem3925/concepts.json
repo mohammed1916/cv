@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an array of the input followed by its reverse.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Copy the array forward then append from the last element back.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The result is twice as long.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 8 values from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

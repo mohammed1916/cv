@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a pattern with question mark and star matches the whole text.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a prefix table, letting a star take any run of characters.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A question mark matches exactly one character.",
+      "visual": "grid"
+    },
+    {
+      "text": "A star may match nothing.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text has lowercase letters only.",
+      "visual": "grid"
+    },
+    {
+      "text": "The pattern has lowercase letters, question marks and stars.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each string has at most 2000 characters.",
+      "visual": "grid"
+    }
+  ]
+}

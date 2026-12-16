@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether every room can be opened starting from room 0.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Keep a stack of keys; open each new room and push its keys, then count opened rooms.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Room 0 is open at the start.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 2 to 30 rooms, each listing key numbers inside the room range.",
+      "visual": "graph"
+    }
+  ]
+}

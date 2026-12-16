@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every valid way to read the digits as a pair of coordinates.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the digits into two parts, then place a decimal point legally inside each part.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A part cannot start with extra zeros or end in a fractional zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a digit string wrapped in parentheses.",
+      "visual": "sequence"
+    }
+  ]
+}

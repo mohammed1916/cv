@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an order of 1 to n whose neighbour differences take exactly k distinct values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Zig-zag between the two ends to make k distinct differences, then finish in order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The zig-zag uses differences k, k - 1, and so on down to 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is smaller than n.",
+      "visual": "sequence"
+    }
+  ]
+}

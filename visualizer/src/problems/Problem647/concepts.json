@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count every substring that reads the same backwards.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Expand from each center, odd and even, and count each successful expansion.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Substrings at different positions count separately.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a non-empty lowercase string.",
+      "visual": "sequence"
+    }
+  ]
+}

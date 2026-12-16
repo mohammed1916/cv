@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of two different values that is still below a limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort, then use two pointers: shrink from the right when the sum is too big.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no pair fits under the limit, the answer is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values has 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 1000, and limit is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

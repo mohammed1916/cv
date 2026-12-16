@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest path length from the root to any leaf.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit level by level and stop at the first node with no children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node with one child is not a leaf, so the walk continues down that side.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most 15 entries.",
+      "visual": "tree"
+    }
+  ]
+}

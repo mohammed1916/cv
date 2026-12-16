@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate droplets falling on a terrain and settling at the lowest reachable spot.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each droplet look left, then right, then stay put, moving to the lowest reachable column.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A droplet that cannot go lower on either side rests on its own column.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds the heights, a drop count and a start index.",
+      "visual": "sequence"
+    }
+  ]
+}

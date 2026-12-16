@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest area of any rectangle, tilted or not, whose corners are given points.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group point pairs by shared midpoint and length, then pair them as diagonals and compute areas.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If no rectangle exists the answer is 0.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 distinct points with integer coordinates from -10 to 10.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete runs of k equal adjacent letters until none remain.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a stack of letter and count pairs and pop when a count reaches k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A new letter that differs from the top starts a fresh pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 2 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

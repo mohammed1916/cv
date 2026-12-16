@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild a binary tree from its preorder and postorder lists.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Take the next preorder value as the left child root and use its postorder position to size the left subtree.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "When the preorder and postorder lists do not match, no tree exists in the visual.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "preorder and postorder are arrays of the same distinct values.",
+      "visual": "tree"
+    }
+  ]
+}

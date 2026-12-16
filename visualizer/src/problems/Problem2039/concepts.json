@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first second at which no message or reply is still travelling in the network.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Compute each server's distance from the master with breadth-first search, then derive its last resend time.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A server whose reply arrives before the first resend never resends.",
+      "visual": "graph"
+    },
+    {
+      "text": "Time is counted from the start, so the answer adds one after the last reply arrives.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "patience has 2 to 12 entries, with patience[0] equal to 0 and others from 1 to 10.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edges connect two different servers and must connect every server.",
+      "visual": "graph"
+    }
+  ]
+}

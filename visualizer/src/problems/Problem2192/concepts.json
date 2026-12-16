@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every vertex that can reach each node in a directed acyclic graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Process vertices in topological order and merge each parent's ancestor set into its children.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Ancestors are sorted for each node.",
+      "visual": "graph"
+    },
+    {
+      "text": "A node is not its own ancestor.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 8.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is a pair of nodes inside the graph and not a self loop.",
+      "visual": "graph"
+    }
+  ]
+}

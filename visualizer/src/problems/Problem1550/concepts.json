@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether three odd values appear in a row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the current streak of odd values and stop at three.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A streak resets at an even value.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Fewer than three values cannot pass.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1 to 20 integers from -20 to 20.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return values present in at least two of three arrays.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count in how many arrays each value appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value in one array is dropped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each array holds whole numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

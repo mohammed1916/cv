@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best score of a pair of positions where the score is the two values plus the left index minus the right index.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan once while keeping the best value plus its index seen so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only an earlier position can serve as the left element.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 2 to 12 integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

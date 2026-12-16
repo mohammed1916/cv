@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays whose minimum is minK and maximum is maxK.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the latest minK, maxK and out-of-range positions, and add the valid start choices at each end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value outside the bounds cuts the subarray.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums, minK and maxK.",
+      "visual": "sequence"
+    },
+    {
+      "text": "minK is at most maxK.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are small positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

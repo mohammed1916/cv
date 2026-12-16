@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the number of differing digits over every pair of numbers of equal length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each digit column, count how many numbers use each digit and count mismatched pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "All numbers share the same digit count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "All numbers have the same number of digits.",
+      "visual": "sequence"
+    }
+  ]
+}

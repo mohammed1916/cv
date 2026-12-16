@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the longest path between any two nodes of a tree.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Search from any node to find the far end, then search again from that end.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A single-node tree has diameter zero.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number up to the supported limit.",
+      "visual": "graph"
+    },
+    {
+      "text": "A tree on n nodes has exactly n minus 1 edges.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count friend requests that follow the age rules.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count people per age, then for each sender age add requests over its valid receiver ages.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Nobody sends a request to themselves.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "ages has 1 to 200 integers from 1 to 120.",
+      "visual": "bars"
+    }
+  ]
+}

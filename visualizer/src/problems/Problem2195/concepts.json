@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Append k new positive integers not in the list so the total added is smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values and fill the gaps between them from the smallest free number.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers already present are skipped.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Duplicates in the input are ignored.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 values from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

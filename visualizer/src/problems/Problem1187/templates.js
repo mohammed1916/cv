@@ -1,17 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
-import { python } from './algorithm';
+import { python as SOLUTION } from './algorithm';
+
+const SIMILAR = [
+  { number: 300, title: 'Longest Increasing Subsequence', relation: 'similar_to', pattern: 'state by last value' },
+  { number: 354, title: 'Russian Doll Envelopes', relation: 'similar_to', pattern: 'state by last value' },
+  { number: 673, title: 'Number of Longest Increasing Subsequence', relation: 'similar_to', pattern: 'state by last value' },
+];
 
 export const template = {
-  category: "Array",
-  pattern: "DP over last value",
-  templateName: "make-array-strictly-increasing",
-  title: "Make Array Strictly Increasing",
-  similarProblems: [],
-  code: python,
-  commonChanges: [],
+  category: 'Dynamic Programming',
+  pattern: 'State by last value',
+  templateName: 'dp-last-value',
+  title: 'Make Array Strictly Increasing',
+  similarProblems: SIMILAR,
+  code: SOLUTION,
+  commonChanges: [
+    { name: 'Choice', text: 'Allow replacement or keeping at each index.' },
+    { name: 'Search', text: 'Use bisect to find the next larger value.' },
+  ],
   patterns: [
-    { name: "DP over last value", text: "Keep the fewest replacements for each last value, and binary search the sorted second array for the next larger value." },
+    { name: 'Sorted helper array', text: 'Sort the replacement values once.' },
+    { name: 'Map of states', text: 'Keep the minimum operations for each last value.' },
   ],
 };

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a number becomes a different valid number when rotated half a turn.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Map each digit to its rotation, reverse the order, and compare the result with the original.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Digits 3, 4, 5, 7 have no rotation, so any number containing them is not confusing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an integer from 0 up to the digit limit shown in the input hint.",
+      "visual": "sequence"
+    }
+  ]
+}

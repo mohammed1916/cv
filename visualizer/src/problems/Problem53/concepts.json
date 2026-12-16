@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum over any run of neighbouring values.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Extend the running sum, or restart at the current value if the sum went negative.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The run must have at least one element.",
+      "visual": "bars"
+    },
+    {
+      "text": "An all-negative array returns its largest element.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a non-empty array of integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each value is from -10000 to 10000.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick a random integer point uniformly across several rectangles.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pick a rectangle by its point count using prefix sums, then pick a point inside it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Count integer points including the borders, so a thin rectangle still has points.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a rects list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 100 rectangles.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each rectangle needs x1 < x2 and y1 < y2.",
+      "visual": "sequence"
+    }
+  ]
+}

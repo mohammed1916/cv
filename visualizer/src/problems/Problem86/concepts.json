@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder a chain so smaller values come before values at least x, keeping order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Append each node to one of two chains, then join them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Relative order inside each part is kept.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Either part may be empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has a list and an x.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list has at most 200 nodes with values from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

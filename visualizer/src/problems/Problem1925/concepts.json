@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count triples with a squared plus b squared equal to c squared up to n.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each pair a, b, compute c and check the bound.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Order counts, so both a,b and b,a count.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 1 to 12.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn an N-ary tree into a string and rebuild it exactly.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write each node with its child count, then rebuild by reading the counts back.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty tree is a valid input.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is a JSON node with integer val and a children array, or null.",
+      "visual": "sequence"
+    }
+  ]
+}

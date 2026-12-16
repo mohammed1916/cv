@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Insert a value into a sorted circular list so it stays sorted.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the cycle to the first gap where the value fits between two neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "At the wrap from the largest back to the smallest, a value above the max or below the min goes there.",
+      "visual": "sequence"
+    },
+    {
+      "text": "If every value is equal or the list is empty, the new node can go anywhere.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list has up to 15 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

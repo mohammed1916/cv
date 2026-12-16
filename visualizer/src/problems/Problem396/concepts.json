@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value of the rotation function over every rotation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Get the next rotation value from the previous one using the array sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single element gives zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter integers as JSON or a comma list, at least one.",
+      "visual": "sequence"
+    }
+  ]
+}

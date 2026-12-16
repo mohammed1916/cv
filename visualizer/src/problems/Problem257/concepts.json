@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every root-to-leaf path in a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk depth-first keeping the path so far and record it at each leaf.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node with one child is not a leaf, so it ends no path.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the tree as a JSON array in heap-slot form.",
+      "visual": "tree"
+    }
+  ]
+}

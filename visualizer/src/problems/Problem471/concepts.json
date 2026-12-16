@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest way to write a string using repeated blocks written as k[block].",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each substring, compare splitting it in two against writing it as a repeated block.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An encoding is used only when it is shorter than the plain text.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Short substrings are left as they are.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a non-empty string of lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

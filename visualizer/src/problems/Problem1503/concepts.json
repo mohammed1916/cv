@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the last moment an ant leaves the plank.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Ants that bounce act like ants that pass through, so take the largest distance to the end each one faces.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ants moving left fall at their position and moving right at length minus position.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Collisions do not change the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with length, left and right lists.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "length must be an integer from 1 to 20 in this visualization.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every ant position must be an integer from 0 to length.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count binary trees whose every inner value equals the product of its children.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values, then for each value add pairs of smaller factors times their own counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every value alone is a valid one-node tree.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The count can be huge, so it is reduced modulo 10^9 + 7.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 200 distinct integers from 2 to 1,000,000,000.",
+      "visual": "sequence"
+    }
+  ]
+}

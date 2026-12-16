@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest letters to insert to make the string a palindrome.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill the table over substrings: equal ends reuse the inside, unequal ends cost one more.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single letter needs no insertion.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to a limited number of lowercase letters.",
+      "visual": "grid"
+    }
+  ]
+}

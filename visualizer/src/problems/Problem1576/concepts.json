@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each question mark so no two neighbours are equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each question mark, pick a letter that differs from both neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Three letters are enough to avoid both neighbours.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The original letters stay as they are.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON string of 1 to 20 lowercase letters and ? marks.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

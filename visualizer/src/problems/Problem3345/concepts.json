@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number from n upward whose digit product is a multiple of t.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test each candidate by multiplying its digits and checking divisibility.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "n itself may already work.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n and t.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "t is from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

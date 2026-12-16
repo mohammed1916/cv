@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how few values to remove so the largest is at most k times the smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values and slide a window anchored at the smallest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single value always satisfies the rule.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 20 values from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the first k letters in every block of 2k letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Jump by 2k and reverse the first k of each block, or the rest if short.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If fewer than k letters remain, reverse them all.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with s and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is a string and k is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

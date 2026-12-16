@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest segment to remove to make the array sorted.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the longest sorted prefix and suffix, and use two pointers to join them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An already sorted array needs no removal.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The kept prefix end must not exceed the kept suffix start.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of 1 to 12 integers from 0 to 9.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

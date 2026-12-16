@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two strings use exactly the same letters the same number of times.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count letters in the first string, subtract for the second, and check all counts are zero.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Strings of different lengths cannot match.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter an object with lowercase strings s and t.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Create a deep copy of a list whose nodes also have random pointers.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Map each old node to a new one, then wire the next and random links using the map.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A random link can be empty, so its copy is empty too.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of value and random-index pairs.",
+      "visual": "graph"
+    },
+    {
+      "text": "A random index points to a node or is empty.",
+      "visual": "graph"
+    }
+  ]
+}

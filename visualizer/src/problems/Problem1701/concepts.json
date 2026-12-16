@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the average wait when one cook serves orders in arrival order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the finish time; start at max(arrival, finish), add the cook time, and total the waits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The cook may idle until the next arrival.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 12 orders with arrival 1 to 100000 and time 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

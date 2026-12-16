@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the set bits in an unsigned number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Clear the lowest set bit each step and count how many steps it takes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero has no set bits.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a whole number from 0 to 4294967295.",
+      "visual": "sequence"
+    }
+  ]
+}

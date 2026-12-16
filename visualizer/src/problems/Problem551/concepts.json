@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an attendance string earns a reward.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track absent count and late streak; reject at two absents or three lates in a row.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string is rejected the moment either limit is reached.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is from 1 to 100000, and the view limits the days shown.",
+      "visual": "sequence"
+    }
+  ]
+}

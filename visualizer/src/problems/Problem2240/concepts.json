@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to spend a budget on two kinds of items, including buying none.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each count of the first item, count how many of the second still fit.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Buying nothing is one valid way.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with total, cost1 and cost2.",
+      "visual": "bars"
+    },
+    {
+      "text": "All three are small positive integers.",
+      "visual": "bars"
+    }
+  ]
+}

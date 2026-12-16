@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most indices you can visit by jumping up to d steps either way over strictly smaller values.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Memoize the longest chain from each index, computing lower values before higher ones.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A jump stops at the first value that is not smaller than the start.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 12 integers from 1 to 100000.",
+      "visual": "bars"
+    },
+    {
+      "text": "d is an integer from 1 to the length of arr.",
+      "visual": "bars"
+    }
+  ]
+}

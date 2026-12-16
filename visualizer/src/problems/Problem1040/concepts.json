@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest and the most moves that make all stones occupy consecutive positions when only end stones may move.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the stones, slide a window for the minimum, and count the gaps for the maximum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A window of all but one stone with a gap of two is a special case.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 3 to 10 stone positions from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

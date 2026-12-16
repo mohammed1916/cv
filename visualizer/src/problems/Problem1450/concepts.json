@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many students are working at a given time.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Check each student interval and count the ones that include the query time.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Both ends of the interval count as inside.",
+      "visual": "bars"
+    },
+    {
+      "text": "A query outside every interval returns zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with start and end lists, and an integer query.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "start and end must have the same length.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Use 1 to 20 students in this visualization.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

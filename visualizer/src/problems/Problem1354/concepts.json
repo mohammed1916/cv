@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the all-ones array can grow into the target by repeatedly replacing one value with the total.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Work backwards: the largest value came from the total, so replace it by the largest modulo the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value of one with others equal to one is a valid finish.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "target has 1 to 5 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each target value is from 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

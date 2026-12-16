@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the nth positive number that is divisible by a or by b.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the value x, counting multiples with inclusion-exclusion.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers divisible by both are counted once, through the lcm.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The answer is reduced modulo 10^9 + 7.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n, a and b are integers with 1 <= n <= 1,000,000,000 and 2 <= a, b <= 40,000.",
+      "visual": "sequence"
+    }
+  ]
+}

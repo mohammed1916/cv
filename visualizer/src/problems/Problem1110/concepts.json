@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete the listed nodes from a tree and return the roots of the remaining trees.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk postorder; delete a node when listed and add its surviving children as new roots.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A parent that is deleted must cut its link to each child.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a level-order array of 1 to 15 entries.",
+      "visual": "tree"
+    },
+    {
+      "text": "Tree values are distinct integers.",
+      "visual": "tree"
+    }
+  ]
+}

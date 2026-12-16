@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest vowel count in any window of length k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the vowels in the first window, then slide by adding the new letter and removing the old one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each window has exactly k letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The best count never exceeds k.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"text\": \"...\", \"k\": 3}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "text is 1 to 200 lowercase letters.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "k is an integer from 1 to the length of text.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

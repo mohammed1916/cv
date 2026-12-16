@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a queue using only stacks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push onto an input stack and move to an output stack only when it is empty.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pop and peek read from the output stack; empty needs both stacks empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter operations such as [[\"push\",4],[\"pop\"],[\"empty\"]], at most 100.",
+      "visual": "sequence"
+    }
+  ]
+}

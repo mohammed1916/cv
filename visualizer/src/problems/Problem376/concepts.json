@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence whose differences alternate in sign.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the next value with the previous one and extend the matching up or down run.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal neighbours add nothing to either run.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter at least one whole number, at most 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

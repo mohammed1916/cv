@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether removing one edge splits the tree into two equal sums.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute each subtree sum and look for one equal to half of the total.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The whole tree sum must be even.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root itself cannot be the cut.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is given in level-order form with nulls.",
+      "visual": "tree"
+    }
+  ]
+}

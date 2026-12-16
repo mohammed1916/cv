@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place each fruit in the leftmost free basket that fits it and count the fruits left over.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan baskets from the left for each fruit and mark the first fitting one used.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A basket holds at most one fruit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with fruits and baskets.",
+      "visual": "sequence"
+    },
+    {
+      "text": "fruits has 1 to 12 values and baskets has the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

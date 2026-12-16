@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer each range query with its majority value if one reaches the threshold.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each query, count values inside the range and return one that meets the threshold.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no value reaches the threshold the answer is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 12 integers from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [left, right, threshold] with 0 <= left <= right < length.",
+      "visual": "sequence"
+    }
+  ]
+}

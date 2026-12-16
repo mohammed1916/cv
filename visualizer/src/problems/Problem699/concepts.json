@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the tallest height after each square lands.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Rest each square on the tallest earlier square it overlaps and add its side.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Squares that only touch at an edge do not overlap.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each square is [left, side] with positive integers.",
+      "visual": "bars"
+    }
+  ]
+}

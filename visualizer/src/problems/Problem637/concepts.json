@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the average value of each level of the tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Sum the nodes of one level, divide by their count, and move to the children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each level is finished before the next begins.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is given in level-order form with nulls.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the values from 1 to n that do not appear.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark each seen value by flipping the sign at its index; unmarked positions are missing.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Use absolute values when reading a marked entry.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an array of integers within 1..n.",
+      "visual": "sequence"
+    }
+  ]
+}

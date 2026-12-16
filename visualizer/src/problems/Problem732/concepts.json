@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "After each booking report the largest number of bookings that overlap at one moment.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add one at each start and subtract one at each end, then take the maximum running total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ends are exclusive, so a booking finishing at a time does not overlap one starting there.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of start and end pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

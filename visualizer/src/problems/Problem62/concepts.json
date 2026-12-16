@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the routes from the top-left to the bottom-right moving only right or down.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each cell adds the count from above and the count from the left.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The first row and column each have one route.",
+      "visual": "grid"
+    },
+    {
+      "text": "Counts can grow large.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m and n are integers from 1 to 100.",
+      "visual": "grid"
+    },
+    {
+      "text": "The drawing limits the grid size.",
+      "visual": "grid"
+    }
+  ]
+}

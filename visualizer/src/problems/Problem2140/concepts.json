@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Earn the most points over questions where answering one forces skipping the next few.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Decide from the end whether answering each question beats skipping it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Answering question i jumps to i plus brainpower plus one.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Skipping moves to the next question and keeps the same best.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 30 questions.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each question is points from 1 to 100000 and brainpower from 0 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

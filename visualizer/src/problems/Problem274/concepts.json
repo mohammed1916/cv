@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest h such that h papers have at least h citations.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the counts and find the last position where the count is at least its rank.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "With no citations the answer is zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 5000 non-negative citation counts as a JSON array.",
+      "visual": "sequence"
+    }
+  ]
+}

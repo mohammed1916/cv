@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a number is a power of four.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Check that it is a power of two and its set bit sits at an even position.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Zero and negatives are never powers of four.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is one integer in the 32-bit signed range.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

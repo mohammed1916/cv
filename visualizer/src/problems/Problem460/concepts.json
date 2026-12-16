@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evict the least frequently used key, breaking ties by oldest use.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "next": {
+    "text": "On each access, move the key to the next frequency bucket.",
+    "visual": null,
+    "note": "Design problem: operations on a data structure have no listed visual."
+  },
+  "boundaries": [
+    {
+      "text": "Capacity zero stores nothing.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use the form \"capacity | ops\", with a capacity up to 10^4.",
+      "visual": null,
+      "note": "Design problem: operations on a data structure have no listed visual."
+    }
+  ]
+}

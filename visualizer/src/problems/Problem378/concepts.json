@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the kth smallest value in a matrix with sorted rows and columns.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pick a middle value and count how many entries are not larger than it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is always a value that appears in the matrix.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "matrix is a square array, up to 300 rows.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must lie between 1 and the number of cells.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find which party wins when senators ban opponents in turn.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use two queues of seat numbers; the front senators compare and the earlier one bans the other.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A senator who survives rejoins at the back with a later turn.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "senate is a string of R and D letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Load boxes to get the most units within the box limit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort box types by units per box in descending order and take as many as fit.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Stop when the truck is full.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 8 box types.",
+      "visual": "bars"
+    },
+    {
+      "text": "Counts and units are 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

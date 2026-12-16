@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every word square that can be built from the words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the next row from the prefix formed by the current columns.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "All words have the same length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Words is a JSON array of non-empty equal-length strings.",
+      "visual": "sequence"
+    }
+  ]
+}

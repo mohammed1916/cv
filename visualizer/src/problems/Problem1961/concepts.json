@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the first few words join to the target string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Append one word at a time and compare with the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Joining all words must end exactly at the target length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The target is lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The words are lowercase strings.",
+      "visual": "sequence"
+    }
+  ]
+}

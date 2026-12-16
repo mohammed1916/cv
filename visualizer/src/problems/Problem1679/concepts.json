@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of pairs that sum to k without reusing a value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort and walk two pointers inward, counting a pair on a match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicates are allowed but each use consumes one value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

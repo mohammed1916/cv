@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List all nodes at distance k from a target node in a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Record parent links, then search outward from the target for k levels.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The target may reach nodes through its parent as well as its children.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is a level-order array of 1 to 63 integers or null.",
+      "visual": "tree"
+    },
+    {
+      "text": "The target is a value in the tree and k is a non-negative integer.",
+      "visual": "tree"
+    }
+  ]
+}

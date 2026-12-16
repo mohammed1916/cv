@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a string with the requested letter counts that never repeats a letter three times in a row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Append the more plentiful letter unless it would make three in a row, then use the other one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If one letter greatly outnumbers the rest, the string must end with long runs of two.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give three non-negative counts from 0 to 100 with at least one letter in total.",
+      "visual": "sequence"
+    }
+  ]
+}

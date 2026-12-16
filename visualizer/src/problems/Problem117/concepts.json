@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Link each node to its right neighbour in a tree of any shape.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the finished level and chain together the children you meet with a tail pointer.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A missing child is skipped, so the chain only joins real nodes.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most one more entry than the node limit.",
+      "visual": "tree"
+    }
+  ]
+}

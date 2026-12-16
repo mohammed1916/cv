@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the steps needed to reduce a number to zero by halving evens and subtracting one from odds.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Look at the lowest bit: halve if even, subtract one if odd, and count each move.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero needs no steps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a non-negative integer, at most 1000000 here.",
+      "visual": "sequence"
+    }
+  ]
+}

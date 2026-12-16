@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer queries for the nearest index holding a given colour.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Precompute the nearest position of each colour to the left and right, then compare the two.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If a colour never appears the answer is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "colors is 1 to 30 values from 1, 2 or 3.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [index, color] with valid values.",
+      "visual": "sequence"
+    }
+  ]
+}

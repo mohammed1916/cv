@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how often the most common allowed substring appears.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of the minimum size and count each substring that keeps few enough distinct letters.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the minimum size matters, since a longer one repeats no more often.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "maxLetters is from 1 to 26.",
+      "visual": "sequence"
+    }
+  ]
+}

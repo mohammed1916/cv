@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Walk a search tree in sorted order one step at a time.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Keep a stack of the left spine and pop the next smallest on each call.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "After a pop, push the left spine of the popped node right child.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from 0 to 1000000.",
+      "visual": "tree"
+    }
+  ]
+}

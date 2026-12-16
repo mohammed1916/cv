@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a value in a sorted array that has been rotated.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pick the half that is still in order and test whether the target lies in it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One half is always sorted at each step.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A missing value gives minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 5000 distinct integers in range.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer in range.",
+      "visual": "sequence"
+    }
+  ]
+}

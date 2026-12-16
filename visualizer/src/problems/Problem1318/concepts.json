@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the fewest bit flips in a and b that make a OR b equal to c.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare the three numbers bit by bit and add the flips each bit position needs.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "When a bit of c is 1 and both inputs are 0, one flip is enough.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use three integers a, b and c from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

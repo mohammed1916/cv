@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a number equals the sum of its digits, each raised to the digit count.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the number into digits and raise each one to the power of how many digits there are.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single-digit number is always its own digit to the first power.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 100000000.",
+      "visual": "sequence"
+    }
+  ]
+}

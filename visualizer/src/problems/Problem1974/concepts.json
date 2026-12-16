@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum time to type a word on a circular alphabet.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move to each next letter by the shorter way round, then add one press.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first letter starts from the letter a.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The word is lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

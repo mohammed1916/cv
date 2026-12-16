@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the intervals that no other interval fully covers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by start, then end descending, and keep an interval only if its end passes the current maximum end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Intervals sharing a start are ordered so the longer one comes first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 30 intervals.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Intervals are distinct pairs from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

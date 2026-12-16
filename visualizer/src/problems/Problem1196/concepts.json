@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the most apples that fit under a weight limit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the weights and take the lightest first until the next one would exceed the limit.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Stop at the first apple that would overflow the basket.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "weight holds 1 up to the limit apples.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each weight is an integer from 1 to 10000.",
+      "visual": "bars"
+    }
+  ]
+}

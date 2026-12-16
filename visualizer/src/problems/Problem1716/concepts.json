@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the savings after n days with weekly increases.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the arithmetic series of full weeks and the leftover days.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A partial week still increases.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

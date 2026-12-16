@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first bad version using as few checks as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check the middle, move the high end when bad, otherwise move the low end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is where the low and high ends meet.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter n and the first bad version, with bad at most n.",
+      "visual": "sequence"
+    }
+  ]
+}

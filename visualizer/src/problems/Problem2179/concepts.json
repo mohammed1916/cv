@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count triples of values that appear in the same relative order in both permutations.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each middle value, count smaller values on the left in both and larger values on the right in both.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each value is a candidate middle.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Left count times right count counts the triples.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use two arrays of the same length, from 3 to 8.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each array is a permutation of 0 to n minus one.",
+      "visual": "sequence"
+    }
+  ]
+}

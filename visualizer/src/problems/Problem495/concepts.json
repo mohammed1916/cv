@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Total the time the target stays poisoned over a list of attacks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the smaller of the duration and the gap to the next attack.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last attack always adds a full duration.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with timeSeries and duration.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 10000 attack times.",
+      "visual": "sequence"
+    }
+  ]
+}

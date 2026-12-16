@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find numbers that appear at least three times in a row.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare each row with the next two rows by id order.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The ids must be consecutive for the repeat to count.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter rows with an integer id and an integer num.",
+      "visual": "grid"
+    },
+    {
+      "text": "id values are unique.",
+      "visual": "grid"
+    }
+  ]
+}

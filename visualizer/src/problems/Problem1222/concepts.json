@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every queen with a clear line of attack to the king.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk outward from the king in eight directions and stop at the first queen.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A queen hidden behind another queen is not reported.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "king is [row, column] from 0 to 7.",
+      "visual": "grid"
+    },
+    {
+      "text": "queens has up to 63 distinct squares not equal to the king.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to paint an n by 3 grid with three colors so no two neighbors share a color.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each row is one of two patterns, and each pattern allows a fixed number of next patterns.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One row has 12 ways.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

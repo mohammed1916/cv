@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the chance that the last passenger gets their own seat when the first passenger sits at random.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split on where the first passenger sits: seat 1, the last seat, or one of the middle seats.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With a single passenger the answer is 1, because no seat can be taken.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

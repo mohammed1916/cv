@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Eliminate as many monsters as possible before one arrives.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute arrival times, sort them, and shoot one per minute while time is under arrival.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Shoot at minutes 0, 1, 2.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "dist and speed have equal length 1 to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

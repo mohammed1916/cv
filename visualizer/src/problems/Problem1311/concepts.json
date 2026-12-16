@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the videos watched by people exactly at the given friend distance, ordered by popularity.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Expand the search one friend level at a time, stop at the target level, then count and sort their videos.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "People closer than the target level are not counted.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "friends has 1 to 8 people.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each friends entry is a list of person indices.",
+      "visual": "graph"
+    }
+  ]
+}

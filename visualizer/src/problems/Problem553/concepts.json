@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place parentheses in a chain of divisions to maximize the value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the first number as the numerator and divide by the rest grouped together.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With one or two numbers no parentheses are needed beyond the plain form.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 10 numbers, each from 2 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the corners of every rectangle of farmland.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Scan for a top-left cell and extend to the bottom-right.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Single cells are rectangles.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid holds only 0 and 1.",
+      "visual": "grid"
+    },
+    {
+      "text": "Rows have the same length.",
+      "visual": "grid"
+    }
+  ]
+}

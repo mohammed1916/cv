@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest steps to get exactly n letters using copy-all and paste.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Divide out the smallest factor and add it to the total each time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prime n needs n steps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a positive integer within the shown limit.",
+      "visual": "sequence"
+    }
+  ]
+}

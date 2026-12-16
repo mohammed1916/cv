@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count hills and valleys in a list, treating equal neighbours as one plateau.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Skip repeated values, then compare each distinct value with its nearest different neighbours on both sides.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first and last plateaus have no neighbour on one side and never count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of non-negative integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The list has at least 3 values.",
+      "visual": "sequence"
+    }
+  ]
+}

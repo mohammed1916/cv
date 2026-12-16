@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how much rain water the bars can hold.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Move the pointer on the lower side and add the gap to its running maximum.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Water at a bar depends on the lower of the two side maxima.",
+      "visual": "bars"
+    },
+    {
+      "text": "Edge bars hold no water.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Heights are a JSON array of 1 to 20000 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each height is from 0 to 100000.",
+      "visual": "bars"
+    }
+  ]
+}

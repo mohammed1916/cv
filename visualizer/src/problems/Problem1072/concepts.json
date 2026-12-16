@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flip whole columns of a binary grid to get the maximum number of rows with all equal values.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Normalize each row to match the first column and count identical normalized rows.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A row and its complement are equivalent because one set of flips fixes both.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix has 1 to 6 rows and 1 to 6 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same length.",
+      "visual": "grid"
+    }
+  ]
+}

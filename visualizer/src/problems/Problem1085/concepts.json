@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add the digits of the smallest number in the list and say whether the sum is odd or even.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the minimum, sum its digits, and return 1 for an even sum and 0 for an odd one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is the opposite of what you might expect: even sum gives 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 20 integers as a JSON array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 999.",
+      "visual": "sequence"
+    }
+  ]
+}

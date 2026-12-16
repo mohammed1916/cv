@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add one to a number stored as a digit array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from the end, turning each nine into zero until a digit can grow.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "All nines grow the array by one digit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Digits are stored most significant first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 100 digits from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There is no leading zero.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count strings of a given length using vowels in alphabetical order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Build rows by length where each cell adds the count of strings that end with the same or an earlier vowel.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A string of length one has five choices.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 50.",
+      "visual": "grid"
+    }
+  ]
+}

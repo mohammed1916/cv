@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest road count touching a pair of different cities.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "For each pair, add the two degrees and subtract one when the pair is directly joined.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A road joining the pair is counted only once.",
+      "visual": "graph"
+    },
+    {
+      "text": "Cities with no roads have degree zero.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"n\": 4, \"roads\": [[0, 1], [1, 2]]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "n is an integer from 2 to 10.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "roads lists at most 20 pairs.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

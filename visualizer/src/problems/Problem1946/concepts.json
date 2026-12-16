@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make the number as large as possible by changing one contiguous run through a digit map.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start at the first digit that improves and continue while it does not shrink.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No improving digit leaves the number unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The number is a digit string.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The map has one entry per digit 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

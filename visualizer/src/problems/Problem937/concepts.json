@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order the logs so letter-logs come first, sorted by content, and digit-logs follow in their original order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split each log into an identifier and a body, then place it in the letter group or the digit group.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Letter-logs with equal bodies are ordered by identifier.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 30 logs; every word after the identifier is all letters or all digits, and identifiers are unique.",
+      "visual": "sequence"
+    }
+  ]
+}

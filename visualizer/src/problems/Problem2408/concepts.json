@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a tiny table that supports insert, delete and select on cells.",
+    "visual": null,
+    "note": "The state is a table of rows rather than a shared view."
+  },
+  "next": {
+    "text": "Apply the operations in order, giving each new row the next id.",
+    "visual": null,
+    "note": "The state is a table of rows rather than a shared view."
+  },
+  "boundaries": [
+    {
+      "text": "A deleted row id is never reused.",
+      "visual": null,
+      "note": "The state is a table of rows rather than a shared view."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with columns and ops.",
+      "visual": null,
+      "note": "The state is a table of rows rather than a shared view."
+    },
+    {
+      "text": "columns is a small positive number.",
+      "visual": null,
+      "note": "The state is a table of rows rather than a shared view."
+    },
+    {
+      "text": "Each operation is insert, delete or select with the matching arguments.",
+      "visual": null,
+      "note": "The state is a table of rows rather than a shared view."
+    }
+  ]
+}

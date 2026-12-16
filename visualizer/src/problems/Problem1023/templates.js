@@ -1,18 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Problem',
-  pattern: 'Two-pointer match',
-  templateName: 'problem1023-main',
-  title: 'Problem1023',
-  similarProblems: [],
+  category: "Two Pointers",
+  pattern: "Pattern walk",
+  templateName: "problem1023-pattern-walk",
+  title: "Camelcase Matching",
+  similarProblems: [
+    { number: 392, title: "Is Subsequence", relation: 'similar_to', pattern: "walk a pattern through a string" },
+    { number: 524, title: "Longest Word in Dictionary through Deleting", relation: 'similar_to', pattern: "match by deletion" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Walk the query and pattern together; a lowercase letter in the query is skipped unless it matches, and capitals must match exactly.' },
+    { name: "Uppercase rule", text: "An uppercase letter must match the next pattern letter." },
+    { name: "Done", text: "All pattern letters must be consumed at the end." },
   ],
   patterns: [
-    { name: 'Two-pointer match', text: 'Walk the query and pattern together; a lowercase letter in the query is skipped unless it matches, and capitals must match exactly.' },
+    { name: "Advance on match", text: "Move the pattern pointer only when the letters match." },
+    { name: "Reject extra capitals", text: "A capital letter that does not match fails the query." },
   ],
 };

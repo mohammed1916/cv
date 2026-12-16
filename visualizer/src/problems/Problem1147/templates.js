@@ -1,17 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
-import { python } from './algorithm';
+import { python as SOLUTION } from './algorithm';
+
+const SIMILAR = [
+  { number: 125, title: 'Valid Palindrome', relation: 'similar_to', pattern: 'shortest matching ends' },
+  { number: 214, title: 'Shortest Palindrome', relation: 'similar_to', pattern: 'shortest matching ends' },
+  { number: 5, title: 'Longest Palindromic Substring', relation: 'similar_to', pattern: 'shortest matching ends' },
+];
 
 export const template = {
-  category: "Dynamic Programming",
-  pattern: "Two-end chunk matching",
-  templateName: "longest-chunked-palindrome-decomposition",
-  title: "Longest Chunked Palindrome Decomposition",
-  similarProblems: [],
-  code: python,
-  commonChanges: [],
+  category: 'Greedy',
+  pattern: 'Shortest matching ends',
+  templateName: 'greedy-mirror-chunks',
+  title: 'Longest Chunked Palindrome Decomposition',
+  similarProblems: SIMILAR,
+  code: SOLUTION,
+  commonChanges: [
+    { name: 'Chunk match', text: 'Compare whole chunks instead of single characters.' },
+    { name: 'Greedy proof', text: 'Taking the shortest match never loses a later split.' },
+  ],
   patterns: [
-    { name: "Two-end chunk matching", text: "Match the shortest equal prefix and suffix, then recurse on the middle." },
+    { name: 'Peel from both ends', text: 'Shrink inward while the outer parts match.' },
+    { name: 'Middle remainder', text: 'Count what is left as a final chunk.' },
   ],
 };

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn the letters into digits and apply digit sums k times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Map letters to alphabet positions then add digits repeatedly.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single round on a short result may already be one digit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string is lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a small positive integer.",
+      "visual": "sequence"
+    }
+  ]
+}

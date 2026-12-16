@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the widest gap between two equal letters in a string, counting only the letters strictly between them.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remember the first index of each letter and, at every later copy, measure the distance from that first index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter that appears once gives no pair, so the answer stays at -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 50 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only lowercase letters are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

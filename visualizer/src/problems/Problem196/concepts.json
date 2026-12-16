@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete rows with a duplicate email, keeping the one with the smallest id.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each email find the smallest id and remove every other row with that email.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An email that appears once is never deleted.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a list of rows with id and email; ids must be unique.",
+      "visual": "grid"
+    }
+  ]
+}

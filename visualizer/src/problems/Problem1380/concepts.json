@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the numbers that are the smallest in their row and the largest in their column.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find each row's minimum and each column's maximum, then report values that are both.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "At most one such number can exist in a grid of distinct values.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix has 1 to 8 rows and 1 to 8 columns, all the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every value is an integer from 1 to 100.",
+      "visual": "grid"
+    },
+    {
+      "text": "All values are distinct.",
+      "visual": "grid"
+    }
+  ]
+}

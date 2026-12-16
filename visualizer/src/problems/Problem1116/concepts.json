@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Print zero, odd and even numbers so the output reads 0, 1, 0, 2 and so on.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Zero prints first, then hands control to the odd or even thread by parity.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each thread must stay idle until its parity turn.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON object with an n key.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n must be an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

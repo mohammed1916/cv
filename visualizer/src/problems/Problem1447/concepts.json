@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every reduced fraction between zero and one with a denominator up to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each denominator and numerator, keep the pair only when their greatest common divisor is one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Fractions equal in value appear only once, in lowest terms.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n equal to one gives an empty list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a whole number from 1 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

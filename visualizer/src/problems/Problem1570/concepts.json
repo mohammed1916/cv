@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the dot product of two vectors storing only the nonzero entries.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the nonzero indices for each vector and multiply where the indices match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zeros contribute nothing and need not be stored.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Matching is by index, not by position in the list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"a\": [1, 0, 2], \"b\": [0, 3, 4]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "a and b are lists of 1 to 12 integers from -5 to 5.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "a and b must have the same length.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

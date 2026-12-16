@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest absolute difference between a node and any of its ancestors.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Carry the smallest and largest ancestor values down each path and compare at every node.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A tree of one node gives 0.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a level-order array of 1 to 15 entries with a non-null root and values from 0 to 99.",
+      "visual": "tree"
+    }
+  ]
+}

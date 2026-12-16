@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the digits of a number, giving zero if the result leaves the 32-bit range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pop the last digit and push it onto the result, checking the limit first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The sign is kept.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Trailing zeros disappear after reversal.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a whole number.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The input fits in a 32-bit signed integer.",
+      "visual": "sequence"
+    }
+  ]
+}

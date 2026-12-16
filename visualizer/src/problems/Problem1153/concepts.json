@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one string can be turned into another by rewriting every occurrence of a letter at a time.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Record the letter-to-letter mapping and fail if a letter needs two targets.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If every letter is in use, there is no spare letter to break a cycle, so it fails.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "str1 and str2 have the same length, 1 up to the limit.",
+      "visual": "graph"
+    },
+    {
+      "text": "Both use lowercase letters only.",
+      "visual": "graph"
+    }
+  ]
+}

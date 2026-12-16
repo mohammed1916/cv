@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the 3 by 3 windows in a grid that form a magic square of 1 to 9.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Slide a window, check the centre is 5, the digits are 1 to 9 once, and all eight sums match.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Grids smaller than 3 by 3 hold none.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is rectangular, up to 10 by 10, with integers 0 to 15.",
+      "visual": "grid"
+    }
+  ]
+}

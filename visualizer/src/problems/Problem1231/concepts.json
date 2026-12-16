@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cut the chocolate bar into pieces so that the smallest piece you keep is as sweet as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Guess a minimum sweetness, then cut greedily from the left and count pieces to test the guess.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Sweetness values are never negative, so greedy cutting is safe.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The bar has a limited number of chunks.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each chunk is a nonnegative integer.",
+      "visual": "sequence"
+    }
+  ]
+}

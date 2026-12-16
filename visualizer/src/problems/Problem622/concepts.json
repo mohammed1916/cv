@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a fixed-size queue that reuses its slots in a ring.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move the head and the size so enqueue and dequeue wrap around.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A full queue refuses a new value and an empty queue has no front.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is the capacity and ops is a list of operations.",
+      "visual": "sequence"
+    }
+  ]
+}

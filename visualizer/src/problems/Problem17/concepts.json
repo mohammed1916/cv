@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every text a phone keypad digit string could spell.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pick one letter for the current digit and go deeper to the next digit.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An empty digit string gives no combinations.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each digit has three or four letters.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Digits are only 2 through 9.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most four digits are allowed.",
+      "visual": "tree"
+    }
+  ]
+}

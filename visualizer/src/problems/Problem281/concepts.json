@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Alternate between two lists, taking one value from each in turn.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a pointer per list and switch lists after every value, skipping an empty one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When one list ends, the rest of the other follows.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter exactly two arrays as JSON.",
+      "visual": "sequence"
+    }
+  ]
+}

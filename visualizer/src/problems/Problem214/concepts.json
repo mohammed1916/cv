@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add the fewest characters to the front of a string to make a palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the longest palindromic prefix with a failure table, then mirror the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string that is already a palindrome needs nothing added.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use lowercase letters only; the visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

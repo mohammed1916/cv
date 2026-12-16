@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the levels with the reading direction flipping each level.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Process a level normally, then reverse the order of the output row on every other level.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The queue order stays the same and only the stored row flips.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "At most 15 entries with values from -100 to 100.",
+      "visual": "tree"
+    }
+  ]
+}

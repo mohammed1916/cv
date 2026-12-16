@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that no row, column or box repeats a digit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Record each digit against its row, column and box, and flag a repeat.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Empty cells are ignored.",
+      "visual": "grid"
+    },
+    {
+      "text": "Only filled cells need to be consistent, not solvable.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The board has nine rows of nine cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is a digit from 1 to 9 or a dot.",
+      "visual": "grid"
+    }
+  ]
+}

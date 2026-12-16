@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Round each price up or down so the total hits a target while the total rounding error stays smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Floor every price, see how many ups are needed, and pay the cheapest error for those ups.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the target is below the floor sum or above the ceiling sum, there is no answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "prices has 1 to the stated count of decimal strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is a non-negative integer.",
+      "visual": "sequence"
+    }
+  ]
+}

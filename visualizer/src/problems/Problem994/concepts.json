@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minutes needed for rot to reach every fresh orange, or report that some never rot.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Start a breadth-first search from all rotten oranges at once and spread one minute per level.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A fresh orange that cannot be reached leaves the answer at minus one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a grid of 1 to 10 rows and 1 to 10 columns.",
+      "visual": "grid"
+    }
+  ]
+}

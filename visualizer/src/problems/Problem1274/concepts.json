@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count all ships in the rectangle using a limited probe that tells whether a region holds one.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Probe the region and, if it has a ship, split it along the longer side.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A region with no ship is dropped immediately.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "size is an integer from 1 to 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "ships lists at most 10 distinct cells.",
+      "visual": "grid"
+    }
+  ]
+}

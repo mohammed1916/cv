@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect every unique group of four values that reaches a target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix two values, then close a pair of pointers on the sorted rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Repeated values must be skipped so groups stay unique.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Sums can be large, so compare carefully.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 200 integers in range.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer in range.",
+      "visual": "sequence"
+    }
+  ]
+}

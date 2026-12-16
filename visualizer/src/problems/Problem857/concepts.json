@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to hire k workers under paid-by-ratio rules.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort by wage-to-quality ratio and keep the k smallest qualities in a max-heap.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Everyone in the group is paid at the highest ratio in it.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "quality and wage are equal-length arrays of integers from 1 to 10000.",
+      "visual": "bars"
+    }
+  ]
+}

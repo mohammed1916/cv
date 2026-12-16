@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to give each number a plus or minus sign to reach the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track how many ways reach each running sum, one number at a time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero values double the count since either sign gives the same sum.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and target.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 20 values from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

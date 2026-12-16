@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest subset in which every pair divides one another.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort, fill a chain-length table with divisibility, then rebuild the chain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single number is always a valid subset.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is distinct positive integers, 1 to 1000 of them.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

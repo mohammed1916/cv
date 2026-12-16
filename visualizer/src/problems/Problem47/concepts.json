@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every unique ordering of numbers that may repeat.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Sort first, and skip a repeated value when its twin is not currently in use.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values give identical orderings, so only one is kept.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each slot is filled by an unused element.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has 1 to 8 integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are from -10 to 10.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Put words that are made of the same letters into one group.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the letters of each word to form a key and file the word under it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word with no partner forms its own group.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Group order does not matter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Words use lowercase letters only and fit the visual limit.",
+      "visual": "sequence"
+    }
+  ]
+}

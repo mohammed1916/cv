@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest prefix from which one removal makes all remaining values appear equally often.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track value counts and the count of counts after each element.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Cases include all counts of one, one value with extra, or one single-count value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 up to the limit integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to the limit.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to make an amount from unlimited coins, ignoring order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Loop over coins and update the way count for each amount upward.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Amount zero has exactly one way, the empty selection.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with amount and coins.",
+      "visual": "sequence"
+    },
+    {
+      "text": "amount is non-negative and every coin is positive.",
+      "visual": "sequence"
+    }
+  ]
+}

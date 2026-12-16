@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Store timestamped logs and return ids in a time range at a chosen unit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Trim each timestamp to the chosen unit and compare the trimmed text.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both ends of the range are included.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Timestamps use YYYY:MM:DD:HH:MM:SS.",
+      "visual": "sequence"
+    }
+  ]
+}

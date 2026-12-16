@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer whether a car of a given type can park in its own limited spots.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a counter per type, and allow a car if its counter is above zero, then decrease it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each type has its own capacity.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A car never uses another type of slot.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"slots\": [2, 1, 1], \"cars\": [1, 3, 1]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "slots lists three integers from 0 to 1000: big, medium, small.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "cars lists 1 to 30 requests, each 1 (big), 2 (medium) or 3 (small).",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

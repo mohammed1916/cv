@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most crowded box when each ball goes to its digit sum.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count balls per digit sum with a map or array and take the largest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The range is inclusive.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 <= lowLimit <= highLimit <= 200.",
+      "visual": "bars"
+    }
+  ]
+}

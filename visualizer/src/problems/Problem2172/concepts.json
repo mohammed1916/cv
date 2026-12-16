@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place the numbers into slots of two each to maximise the sum of the number AND the slot index.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use dynamic programming over a mask of which slot places are used.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each slot holds at most two numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Slot indices start at 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "slots is an integer from 1 to 3.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 6 numbers, no more than twice the slots.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is from 1 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

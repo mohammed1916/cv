@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the node values in left, right, node order.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk both children first and record the node last.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node is recorded only after both of its subtrees are finished.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "The first entry is the root and cannot be null.",
+      "visual": "tree"
+    }
+  ]
+}

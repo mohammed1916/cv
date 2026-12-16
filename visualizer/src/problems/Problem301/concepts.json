@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the fewest parentheses so the string becomes valid, listing every result.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the extra openers and closers, then search which to delete.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicate results from the same text are listed once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a string of parentheses and letters, at most 25 characters.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

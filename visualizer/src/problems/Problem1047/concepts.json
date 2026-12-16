@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete pairs of equal neighboring letters again and again until no such pair is left.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right with a stack and pop whenever the new letter matches the top.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A removal can create a new adjacent pair, so the stack must be checked after every pop.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

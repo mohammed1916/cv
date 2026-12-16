@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the hidden number by asking whether a guess is too high or too low.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Guess the middle of the live range and keep the half the answer lies in.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ranges are inclusive, so a one-value range is the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and the picked number are whole numbers with pick inside 1..n.",
+      "visual": "sequence"
+    }
+  ]
+}

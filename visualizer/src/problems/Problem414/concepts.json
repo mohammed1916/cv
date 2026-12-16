@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the third distinct maximum, or the maximum if it does not exist.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep three variables and place each new value into the right rank.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicates are not counted again.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10000 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

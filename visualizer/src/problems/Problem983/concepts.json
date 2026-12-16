@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest combination of day, week and month passes that covers every travel day.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Go through the days in order and pick the cheapest pass that reaches back to an earlier covered day.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A day on which no travel happens costs nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 20 travel days in increasing order and the three pass prices.",
+      "visual": "sequence"
+    }
+  ]
+}

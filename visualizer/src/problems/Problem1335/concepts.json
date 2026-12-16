@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the jobs, in order, into the given number of days so the sum of each day's hardest job is smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try every cut point for the current day and keep the cheapest total from the remaining days.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If there are fewer jobs than days, no schedule exists.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "jobDifficulty has 1 to 12 integers from 0 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "d is an integer from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

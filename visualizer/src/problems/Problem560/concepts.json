@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the contiguous subarrays whose sum equals k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a map of prefix sums seen so far and add how many equal the current prefix minus k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The empty prefix of zero is seeded once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to a set limit of numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build every well-formed string of n bracket pairs.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Add an opener while openers remain, add a closer while it will not outnumber openers.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A closer is never placed before its opener.",
+      "visual": "tree"
+    },
+    {
+      "text": "Every result has exactly n pairs.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 8.",
+      "visual": "tree"
+    }
+  ]
+}

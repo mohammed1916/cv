@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one string is a rotation of another.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check whether the goal appears inside the string joined to itself.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Strings of different length are never rotations of each other.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds two strings.",
+      "visual": "sequence"
+    }
+  ]
+}

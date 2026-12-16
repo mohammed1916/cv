@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete every run of consecutive nodes whose values sum to zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track running sums; two equal prefix sums mark a zero-sum run to cut out.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Repeat deletion until no zero-sum run remains.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "head has 1 to 12 nodes with values from -5 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

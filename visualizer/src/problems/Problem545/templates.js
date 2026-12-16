@@ -1,13 +1,22 @@
-import { meta } from './meta';
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 import { python } from './algorithm';
 
-// Template stub for the guided pipeline: this folder's own Python solution. No similar problems are authored yet,
-// so the Similar and Compare stages list none.
 export const template = {
-  category: meta.tags?.[0] ?? 'General',
-  pattern: meta.description,
-  templateName: meta.slug,
-  title: meta.title,
-  similarProblems: [],
+  category: "Tree DFS",
+  pattern: "Edges plus leaves",
+  templateName: "edges-plus-leaves",
+  title: "Boundary of Binary Tree",
+  similarProblems: [
+    { number: 199, title: "Binary Tree Right Side View", relation: 'similar_to', pattern: "edges plus leaves" },
+    { number: 102, title: "Binary Tree Level Order Traversal", relation: 'similar_to', pattern: "edges plus leaves" },
+  ],
   code: python,
+  commonChanges: [
+    { name: "Direction", text: "Reverse the right edge to go counter-clockwise." },
+    { name: "Single node", text: "A lone root is both edge and leaf, print it once." },
+  ],
+  patterns: [
+    { name: "Left edge", text: "Follow left children, falling back to right, and skip leaves." },
+    { name: "Right edge reversed", text: "Collect on the way down and output in reverse." },
+  ],
 };

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort numbers by the value their digits map to, keeping equal mapped values in original order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Map each number digit by digit, then sort by the mapped value with a stable sort.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal mapped values keep their original order.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Leading zeros after mapping do not matter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mapping has ten digits from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 8 numbers from 0 to 99999.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to balance the dresses among machines in a line.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the target per machine, then take the largest flow across any boundary or any single surplus.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the total cannot split evenly, no solution exists.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of non-negative integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The array is not empty.",
+      "visual": "sequence"
+    }
+  ]
+}

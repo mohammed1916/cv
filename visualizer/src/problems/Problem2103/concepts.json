@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the rods that hold a ring of every colour.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the rings in pairs and record each colour on its rod.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A rod needs red, green and blue to count.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Repeated rings of the same colour add nothing new.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has an even length, at most 200 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each pair is a colour R, G or B followed by a rod digit from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an array splits into two non-empty parts with equal averages.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Look for a subset of size k whose sum is total times k over n, tracking reachable sums per size.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The target sum must be a whole number for that size, so many sizes are skipped quickly.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both parts must be non-empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 24 integers from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

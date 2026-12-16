@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many longest increasing subsequences exist.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each index, track the longest length ending there and how many ways reach it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A tie in length adds to the count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list has up to 30 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

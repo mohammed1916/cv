@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best score on a right-or-down path within a cost budget k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep the best score per cell and per cost used while moving across the grid.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The start cell has no value.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with grid and k.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid is 1 to 4 rows by 1 to 4 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are 0, 1 or 2.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is from 0 to 12.",
+      "visual": "grid"
+    }
+  ]
+}

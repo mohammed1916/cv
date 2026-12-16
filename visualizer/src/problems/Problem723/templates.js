@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
-import { python } from './algorithm';
+// Method: mark, clear, drop.
+import { python } from './algorithm'
+
+const SIMILAR = [
+  { number: 1209, title: "Remove All Adjacent Duplicates in String II", relation: 'similar_to', pattern: "same mark, clear, drop idea" },
+  { number: 289, title: "Game of Life", relation: 'similar_to', pattern: "same mark, clear, drop idea" },
+];
 
 export const template = {
-  category: 'Array',
-  pattern: 'Repeat crush and fall',
-  templateName: 'problem723-main',
-  title: 'Candy Crush',
-  similarProblems: [],
+  category: "Simulation",
+  pattern: "Mark, clear, drop",
+  templateName: "grid-crush-simulation",
+  title: "Candy Crush",
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Mark runs of three or more equal candies, drop the rest, and repeat until nothing is marked.' },
+    { name: "Run length", text: "Change the threshold of three to another length." },
+    { name: "Gravity", text: "Compact each column towards the floor after clearing." },
   ],
   patterns: [
-    { name: 'Repeat crush and fall', text: 'Mark runs of three or more equal candies, drop the rest, and repeat until nothing is marked.' },
+    { name: "Mark first", text: "Collect all runs before clearing so simultaneous runs are not missed." },
+    { name: "Repeat until stable", text: "Loop while the last pass cleared at least one cell." },
   ],
 };

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a grid with exactly one right-and-down route from corner to corner.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Open the top row and right column and wall off everything else.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A one-row or one-column grid is all open.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with rows and cols.",
+      "visual": "grid"
+    },
+    {
+      "text": "rows is from 1 to 25.",
+      "visual": "grid"
+    },
+    {
+      "text": "cols is from 1 to 25.",
+      "visual": "grid"
+    }
+  ]
+}

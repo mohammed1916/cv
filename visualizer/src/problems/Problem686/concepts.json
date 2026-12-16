@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many times a must be repeated for b to be a substring.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Repeat a until it is long enough, then try one or two more copies.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If b is not inside a repeated enough, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "a and b are lowercase strings.",
+      "visual": "sequence"
+    }
+  ]
+}

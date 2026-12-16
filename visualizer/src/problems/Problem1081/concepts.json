@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the smallest string in alphabetical order that holds every distinct letter exactly once, keeping subsequence order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a stack; pop a larger letter on top if it appears again later.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter already on the stack is skipped when seen again.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

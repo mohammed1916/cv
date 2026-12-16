@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the words that start with a given prefix.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the first letters of each word with the prefix.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word shorter than the prefix cannot match.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The prefix can equal a whole word.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 10 words, each lowercase and at most 12 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "pref is lowercase letters, at most 12 long.",
+      "visual": "sequence"
+    }
+  ]
+}

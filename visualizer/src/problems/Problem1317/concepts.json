@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split n into two positive numbers that contain no zero digit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each first part from 1 and test both parts for zero digits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any valid pair is accepted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 2 to 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

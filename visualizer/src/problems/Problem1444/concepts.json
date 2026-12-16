@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to cut the pizza into k pieces where every piece has an apple.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Make one cut at a time, keep the part with the apples, and count recursively with a prefix table.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cut is allowed only if the piece cut off has an apple.",
+      "visual": "grid"
+    },
+    {
+      "text": "With one piece left, the rest must hold an apple.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object such as {\"pizza\":[\"..A\",\"A..\",\"...\"],\"k\":2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "The pizza has 1 to 50 rows.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Each row has 1 to 50 characters.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

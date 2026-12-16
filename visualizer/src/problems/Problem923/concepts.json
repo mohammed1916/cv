@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the index triples in increasing order whose values add up to a given target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort, fix the first value, and move two pointers inward, counting runs of equal values as combinations.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Runs of equal values add combinations, not single matches.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 3 to 40 integers from 0 to 100 and a target from 0 to 300.",
+      "visual": "sequence"
+    }
+  ]
+}

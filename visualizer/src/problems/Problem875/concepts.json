@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest eating speed that finishes all piles within h hours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the speed and check the hours needed with ceilings per pile.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The speed must be at least 1 and at most the largest pile.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "piles is an array of positive integers and h is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

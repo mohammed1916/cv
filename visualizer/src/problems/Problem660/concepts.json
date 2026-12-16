@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the nth positive integer that has no digit 9.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write n in base 9 and read its digits as a base 10 number.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Digit 9 never appears because base 9 digits end at 8.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a positive integer within the limit.",
+      "visual": "sequence"
+    }
+  ]
+}

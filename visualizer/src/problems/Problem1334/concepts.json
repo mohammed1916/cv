@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the city that can reach the fewest other cities within the distance limit, preferring the larger index on a tie.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run all-pairs shortest paths, then count the cities within the limit for each city.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If two cities have the same count, the one with the larger index wins.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 8 and threshold is an integer from 0 to 30.",
+      "visual": "graph"
+    },
+    {
+      "text": "There are at most 12 edges, each [a, b, w] with different valid cities and weight 1 to 10.",
+      "visual": "graph"
+    },
+    {
+      "text": "No pair of cities appears twice.",
+      "visual": "graph"
+    }
+  ]
+}

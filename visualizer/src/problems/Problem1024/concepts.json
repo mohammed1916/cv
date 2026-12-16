@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest clips that together cover the whole time range from the start.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Greedily choose the clip that reaches farthest among those starting within the covered part.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A gap that no clip covers means the answer is minus one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 clips [start, end] within 0 to 100, and a target time.",
+      "visual": "sequence"
+    }
+  ]
+}

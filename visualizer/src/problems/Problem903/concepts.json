@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count permutations that follow a pattern of increases and decreases.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend one letter at a time, tracking the rank of the last element with prefix sums.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The count can be large, so it is reduced modulo 10^9 + 7.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a string of 1 to 100 characters, each D or I.",
+      "visual": "sequence"
+    }
+  ]
+}

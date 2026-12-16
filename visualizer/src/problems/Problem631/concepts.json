@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a spreadsheet where a sum formula stays linked to its cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Store each formula cell with its source cells and recompute it whenever a source changes.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A formula cell always shows the current value of its sources.",
+      "visual": "grid"
+    },
+    {
+      "text": "Setting a plain value removes an old formula.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Cell references use A1 or A1:B2 form inside the sheet size.",
+      "visual": "grid"
+    }
+  ]
+}

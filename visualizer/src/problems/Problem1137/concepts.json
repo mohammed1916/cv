@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the requested term of a sequence where each term is the sum of the previous three.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of three values forward and add them to make the next term.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first three terms are fixed starting values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 0 up to the visualization limit.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximize points by removing groups of equal boxes, scoring the square of the group size.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use an interval table that also remembers extra boxes attached to the left end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single box scores one point.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter box colors as numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are at most 100 boxes, each from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

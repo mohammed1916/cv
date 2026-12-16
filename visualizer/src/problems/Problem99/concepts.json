@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the two swapped nodes in a search tree and swap them back.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the nodes in order and remember where the order first drops and last drops.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If the drops are adjacent there is one drop, and the same two nodes are swapped.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a level-order array with null for gaps.",
+      "visual": "tree"
+    },
+    {
+      "text": "The tree needs at least two distinct nodes.",
+      "visual": "tree"
+    }
+  ]
+}

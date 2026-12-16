@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a root equals the sum of its two children.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Add the two child values and compare with the root.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Negative values are allowed and the sum can still match.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with root, left and right.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each is a small integer, negative allowed.",
+      "visual": "tree"
+    }
+  ]
+}

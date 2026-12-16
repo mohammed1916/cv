@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an arrangement of the numbers 1 to n where no number sits at the average of two others in between them.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the answer from the smaller arrangement by doubling for odd values and for even values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "For n equal to 1, the answer is just the single number.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use one integer n from 1 to 200.",
+      "visual": "sequence"
+    }
+  ]
+}

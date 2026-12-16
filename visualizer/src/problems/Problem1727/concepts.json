@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest all ones submatrix after reordering columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compute the consecutive ones height in each column, sort each row heights, and take the best width times height.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Sorting columns per row is allowed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 6 rows and columns.",
+      "visual": "grid"
+    }
+  ]
+}

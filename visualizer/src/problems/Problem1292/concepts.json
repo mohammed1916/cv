@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest side of a square whose cells sum to no more than a limit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Build prefix sums, then test whether a square one larger fits at each corner.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If even one cell exceeds the limit, the answer is zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mat has 1 to 8 rows and equal-length columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cell values are from 0 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

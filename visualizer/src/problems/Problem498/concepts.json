@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the matrix values in zigzag diagonal order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk each diagonal, flipping direction when it runs out of the matrix.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "On the border the walk turns and moves to the next diagonal.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use rows of equal length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has at least one column.",
+      "visual": "grid"
+    }
+  ]
+}

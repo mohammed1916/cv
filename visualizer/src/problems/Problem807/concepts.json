@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Raise each building as much as possible without changing the skyline from any side.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each cell, cap its height at the smaller of its row maximum and column maximum.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell already at its cap adds nothing.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is square, with size 1 to 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "Heights are non-negative integers.",
+      "visual": "grid"
+    }
+  ]
+}

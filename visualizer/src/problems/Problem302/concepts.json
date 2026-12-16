@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest rectangle that encloses every black pixel in a connected image.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Binary search each of the four edges using the known black pixel.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The known pixel guarantees at least one black cell.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is rows of 0 and 1 plus the coordinates of one black pixel.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

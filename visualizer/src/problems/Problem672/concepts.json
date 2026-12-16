@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct bulb states after exactly m presses of four buttons.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each button to every state reached so far and keep the distinct states.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pressing a button twice undoes it, so only the pattern of presses matters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and the press count are small integers.",
+      "visual": "sequence"
+    }
+  ]
+}

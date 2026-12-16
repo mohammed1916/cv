@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a pyramid of blocks can be built to the top using allowed triples.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "next": {
+    "text": "Build each upper row by choosing a block for each adjacent pair, searching with backtracking.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "boundaries": [
+    {
+      "text": "A pair with no allowed top block makes the row impossible.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input holds a bottom row and allowed triples.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ]
+}

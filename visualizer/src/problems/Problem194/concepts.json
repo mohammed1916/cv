@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn the rows of a space-separated table into columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read column j of every row in order and join it into one output line.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An empty file produces an empty result.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Every row must have the same number of fields.",
+      "visual": "grid"
+    },
+    {
+      "text": "The table is limited to a small number of rows and columns for display.",
+      "visual": "grid"
+    }
+  ]
+}

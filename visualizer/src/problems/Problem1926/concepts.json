@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest steps from the entrance to any exit on the maze border.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run BFS from the entrance and stop at the first border open cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The entrance itself is not an exit.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "maze rows and an entrance.",
+      "visual": "grid"
+    }
+  ]
+}

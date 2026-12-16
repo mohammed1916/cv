@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the nth number whose only prime factors are 2, 3 and 5.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep three pointers into the list and take the smallest next multiple each time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The number one is the first ugly number.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter n, or a one-item array holding n.",
+      "visual": "sequence"
+    }
+  ]
+}

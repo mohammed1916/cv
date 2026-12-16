@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the battleships on the board.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count a cell only if there is no ship cell above or to the left.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ships are separated, so heads are unique.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The board is 1 to 200 rows of equal length with X and dots.",
+      "visual": "sequence"
+    }
+  ]
+}

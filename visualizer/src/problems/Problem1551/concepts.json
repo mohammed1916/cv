@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the steps to make the odd-value array all equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pair each value below the middle with its mirror, and add the distance to the middle.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The values are the odd numbers from one up.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The target equals the average, which is n.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a single integer n from 1 to 100.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count distinct good binary subsequences.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track counts that end in zero and in one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string of zeros contributes one for the single zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a binary string.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the length.",
+      "visual": "sequence"
+    }
+  ]
+}

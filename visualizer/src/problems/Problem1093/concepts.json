@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "From counts of each value from 0 to 255, report the minimum, maximum, mean, median and mode.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk through the counts once, accumulating totals and finding the median position.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "With an even total, the median is the average of the two middle values.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "count has exactly 256 entries, one per value.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each count is 0 to 60 and the total is 1 to 200.",
+      "visual": "bars"
+    }
+  ]
+}

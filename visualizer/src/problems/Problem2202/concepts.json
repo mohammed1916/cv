@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value that can sit on top of a stack after exactly k moves.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Decide, for each depth, whether that value can be exposed or restored within k moves.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With one item and an odd k the stack ends empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a nums list and an integer k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has a small number of non-negative integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a non-negative integer within the visualization cap.",
+      "visual": "sequence"
+    }
+  ]
+}

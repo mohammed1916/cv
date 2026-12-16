@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Average the salaries after removing the single lowest and highest.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sum all values, subtract the minimum and maximum, then divide by the count minus two.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "At least three values are needed so some remain.",
+      "visual": "bars"
+    },
+    {
+      "text": "Only one copy of each extreme is removed.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"salary\": [4000, 3000, 1000, 2000]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "salary is a list of 3 to 100 integers from 1000 to 1000000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

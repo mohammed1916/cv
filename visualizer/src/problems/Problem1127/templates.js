@@ -1,17 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
-  category: "Database",
-  pattern: "Join and group in SQL",
-  templateName: "user-purchase-platform",
-  title: "User Purchase Platform",
-  similarProblems: [],
+  category: "SQL grouping",
+  pattern: "Classify and group",
+  templateName: "problem1127-classify-and-group",
+  title: "User purchase platform",
+  similarProblems: [
+    { number: 1126, title: "Active Businesses", relation: 'similar_to', pattern: "conditional counting" },
+    { number: 1174, title: "Immediate Food Delivery II", relation: 'similar_to', pattern: "group with a condition" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Buckets", text: "Add or remove platform buckets." },
+    { name: "Empty rows", text: "Union with a base list to show zeros." },
+  ],
   patterns: [
-    { name: "Join and group in SQL", text: "Classify each purchase by platform and group the counts by day." },
+    { name: "Per-user set", text: "Compute the platform set per user per day." },
+    { name: "Case labels", text: "Use CASE to label buckets." },
   ],
 };

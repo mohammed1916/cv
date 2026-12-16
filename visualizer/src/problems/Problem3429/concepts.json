@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Paint houses with three colours so neighbours and mirror partners differ, at the lowest cost.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Treat each mirror pair as one step and carry the best cost for every colour pair.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Two houses in a mirror pair must differ.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with n and cost.",
+      "visual": "grid"
+    },
+    {
+      "text": "n is an even number from 2 to 12.",
+      "visual": "grid"
+    },
+    {
+      "text": "cost has n rows of exactly 3 entries from 0 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

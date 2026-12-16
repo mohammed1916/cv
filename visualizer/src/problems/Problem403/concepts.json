@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the frog can reach the last stone with jumps of k-1, k or k+1.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each stone, record the jump sizes that can land there.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first jump must be exactly 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "stones is a sorted array of 2 to 2000 integers starting at 0.",
+      "visual": "sequence"
+    }
+  ]
+}

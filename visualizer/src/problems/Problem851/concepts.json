@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each person, find the quietest person who is at least as rich.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Search the richer-than graph with memoisation, keeping the quietest person found.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A person is always at least as rich as themselves.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "richer is a list of pairs and quiet gives one value per person.",
+      "visual": "graph"
+    }
+  ]
+}

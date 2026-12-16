@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer whether each query cell is lit by a lamp, then switch off lamps next to it.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count lit lamps per row, column and both diagonals in hash maps.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "After each query, lamps in the surrounding three-by-three block are turned off.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give n from 1 to 8, up to 10 lamp cells, and query cells inside the grid.",
+      "visual": "grid"
+    }
+  ]
+}

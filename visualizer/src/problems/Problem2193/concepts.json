@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make a string a palindrome using the fewest adjacent swaps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Match the outer characters one pair at a time, swapping the partner to its mirror position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Odd-count characters sit in the middle.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The string can be rearranged into a palindrome.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use lowercase letters only.",
+      "visual": "sequence"
+    },
+    {
+      "text": "At most 12 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

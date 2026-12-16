@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the cheapest balloons so no two neighbouring balloons share a colour.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "In each run of the same colour, keep the most expensive one and pay for the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run of length one costs nothing.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The cost of a run is its total minus its maximum.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"colors\": \"aabaa\", \"neededTime\": [1, 2, 3, 4, 1]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "colors is a string of 1 to 30 lowercase letters.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

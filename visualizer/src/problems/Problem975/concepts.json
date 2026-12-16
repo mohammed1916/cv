@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the starting positions from which alternating odd and even jumps can reach the last position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Work backwards from the end and record whether an odd jump or an even jump from each position succeeds.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last position is always a good start.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 20 integers from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

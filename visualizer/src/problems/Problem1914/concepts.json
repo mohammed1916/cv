@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rotate each concentric ring of a grid counterclockwise by k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Extract each ring, rotate by k modulo its length, then write back.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Ring length bounds the useful shift.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Even number of rows 2 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every start index where a window of s is an anagram of p.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of length |p| and compare its letter counts to those of p.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If p is longer than s, there are no matches.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is JSON with string fields s and p, 1 to 30000 letters each.",
+      "visual": "sequence"
+    }
+  ]
+}

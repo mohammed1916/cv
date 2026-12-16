@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the middle value of two sorted lists as if they were merged.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Cut the shorter list at a trial position and check that both left halves fit under both right halves.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One list may be empty.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An odd total uses one middle value; an even total averages two.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both lists hold whole numbers within the value range.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each list is sorted in non-decreasing order.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Together the lists hold at least one value.",
+      "visual": "sequence"
+    }
+  ]
+}

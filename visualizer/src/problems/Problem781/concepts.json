@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest rabbits that could produce the given answers about same-colour neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group equal answers into colour groups of the right size and sum the group sizes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A group of size k plus one holds at most k plus one rabbits of one colour.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of answers.",
+      "visual": "sequence"
+    }
+  ]
+}

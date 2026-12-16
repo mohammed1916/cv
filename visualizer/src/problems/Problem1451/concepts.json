@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder the words by length, keeping the original order of equal lengths, with correct capitalisation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split into words, sort by length with a stable sort, then fix the first letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal length words keep the order they came in.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The first word starts upper case and the rest lower case.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 50 words of letters, separated by single spaces.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

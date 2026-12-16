@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest distance j minus i over pairs with i before j and nums[i] not above nums[j].",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build a stack of decreasing candidate left ends, then sweep from the right and pop matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no pair qualifies the width is 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a list of 2 to 16 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

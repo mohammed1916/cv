@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each price, find the discount from the first later price that is not larger.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from the left with a stack of unmatched prices, and resolve those at the top when a cheaper price arrives.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last item gets no discount.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A price with no later cheaper price keeps its value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 1 to 200 prices.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every price must be an integer from 1 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

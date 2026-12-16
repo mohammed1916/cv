@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count strings of length n built from vowels where each vowel can only follow certain vowels.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep a count per ending vowel and rebuild it from allowed predecessors at each length.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Length 1 has one string per vowel.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 200.",
+      "visual": "grid"
+    }
+  ]
+}

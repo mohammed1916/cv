@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a spiral path of moves crosses itself.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each new move against the three patterns that can create a crossing.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Fewer than four moves cannot cross.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an array of positive move distances.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group words that can be shifted into each other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn each word into the list of gaps between neighbouring letters and group by that key.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Single-letter words share one group.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a JSON array of non-empty lowercase words.",
+      "visual": "sequence"
+    }
+  ]
+}

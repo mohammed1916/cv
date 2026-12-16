@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the order in which a single thread CPU processes arriving tasks.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort tasks by arrival; use a min heap by duration and index; jump the clock if idle.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The CPU jumps forward when idle.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tasks are [enqueue, processing] pairs.",
+      "visual": "bars"
+    }
+  ]
+}

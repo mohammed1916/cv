@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the largest number from the digits that is divisible by three.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remove the fewest, smallest digits to fix the remainder, then sort the rest in descending order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no digits remain, or only zeros remain, the answer is empty or 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "digits is a non-empty list of at most 50 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every digit is an integer from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

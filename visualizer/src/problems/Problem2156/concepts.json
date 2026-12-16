@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first substring of a given length whose polynomial hash equals the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window from the right end, removing the outgoing letter and adding the new one in the hash.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The hash uses powers of the base modulo the modulus.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The first window found from the left is the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "power is from 1 to 100 and modulo from 2 to 100000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to the length of s.",
+      "visual": "sequence"
+    }
+  ]
+}

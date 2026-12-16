@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest walk that visits every node of a graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Search over states of visited set and current node, starting from every node at once.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A walk may reuse nodes and edges.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The graph is an adjacency list of 1 to 7 nodes with valid distinct neighbours.",
+      "visual": "graph"
+    }
+  ]
+}

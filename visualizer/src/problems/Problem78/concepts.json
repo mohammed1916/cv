@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every subset of a set of distinct numbers.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "At each element choose to include it or leave it out.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The empty set is a subset.",
+      "visual": "tree"
+    },
+    {
+      "text": "There are two to the n subsets.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of at most 10 distinct integers.",
+      "visual": "tree"
+    }
+  ]
+}

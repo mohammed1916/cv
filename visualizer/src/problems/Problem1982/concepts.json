@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recover an array from the sums of all its subsets.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Peel off the smallest difference and split the sums.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One value gives two sums.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a small count of values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The sums are whole numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute how much water the 2D height map can hold.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pop the lowest boundary cell and flood its unvisited neighbours up to that level.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Border cells cannot hold water.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The height map is a rectangular array of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

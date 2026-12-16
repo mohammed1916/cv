@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the values in the first array that have no value in the second array within the distance.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the second array, and for each value binary search its nearest neighbor.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value whose nearest neighbor is farther than the distance counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr1 and arr2 each hold 1 to 50 integers from -100 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "d is an integer from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

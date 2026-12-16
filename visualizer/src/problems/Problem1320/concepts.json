@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Type a word of capital letters using two fingers, with the smallest total movement across the keyboard.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "At each letter, choose which finger types it, and remember where the other finger rests.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The first finger placed has no cost.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The word has 1 to 30 capital letters.",
+      "visual": "sequence"
+    }
+  ]
+}

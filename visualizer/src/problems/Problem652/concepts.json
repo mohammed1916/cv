@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report one root of each group of identical subtrees.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Serialize every subtree bottom-up and report when a serialization is seen a second time.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Only the first repeat of a shape is reported.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is given in level-order form with nulls.",
+      "visual": "tree"
+    }
+  ]
+}

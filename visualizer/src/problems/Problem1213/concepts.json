@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the values that appear in all three increasing arrays.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move three pointers and advance whichever one points at the smallest value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When all three values are equal, record it and advance all pointers.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each array is strictly increasing.",
+      "visual": "sequence"
+    }
+  ]
+}

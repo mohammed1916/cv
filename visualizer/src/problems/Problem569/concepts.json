@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the median salary rows for each company.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group by company, sort by salary, and keep the middle one or two rows.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "For even counts both middle rows are returned.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row is id, company, salary.",
+      "visual": "grid"
+    },
+    {
+      "text": "Id is a non-negative integer.",
+      "visual": "grid"
+    }
+  ]
+}

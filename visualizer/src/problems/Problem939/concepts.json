@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest area of an axis-aligned rectangle whose four corners are all given points.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Treat each pair of points as a diagonal and check that the two other corners exist.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If no rectangle exists the answer is 0.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 30 distinct [x, y] points with integer coordinates from 0 to 40000.",
+      "visual": "grid"
+    }
+  ]
+}

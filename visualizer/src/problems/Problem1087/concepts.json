@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Expand a pattern with braces and commas into all words it can form, in alphabetical order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Parse left to right, form option groups, and combine with the words made so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A group with one option behaves like plain text.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use only lowercase letters, braces and commas.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The total number of words stays within the stated limit.",
+      "visual": "sequence"
+    }
+  ]
+}

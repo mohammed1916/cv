@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value that most often appears right after a given key.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find each key occurrence, count the next value, and return the most frequent.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the value directly after the key counts.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The key must appear in the array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 2 to 14 values from 0 to 200.",
+      "visual": "sequence"
+    },
+    {
+      "text": "key must appear in nums.",
+      "visual": "sequence"
+    }
+  ]
+}

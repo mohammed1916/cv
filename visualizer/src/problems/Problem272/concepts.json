@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k values in a binary search tree closest to a target.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree in order and keep a window of the k closest values.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Once the next value is farther than the oldest kept one, the window stops.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter [level-order values, target, k].",
+      "visual": "tree"
+    }
+  ]
+}

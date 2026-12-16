@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect the most fruit on a number line when you may take at most k steps from a start.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of positions and check that the cheapest route to cover it fits in k steps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Going to one side first then the other costs two times the shorter leg plus the longer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The start position may hold fruit too.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "fruits has 1 to 20 pairs with strictly increasing positions from 0 to 60.",
+      "visual": "sequence"
+    },
+    {
+      "text": "startPos and k are integers from 0 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

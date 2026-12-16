@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a permutation into the most chunks that, sorted separately, give the sorted whole.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track the maximum so far and cut whenever it equals the current index.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The identity permutation gives as many chunks as elements.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a permutation of zero to n minus one.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many distinct Morse transformations a list of words produces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Translate each word letter by letter and count the unique results in a set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Different words can map to the same code.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of lowercase words.",
+      "visual": "sequence"
+    }
+  ]
+}

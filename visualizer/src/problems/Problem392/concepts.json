@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether s can be read from t by deleting letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Advance in t, and advance in s whenever the letters match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty s is always a subsequence.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are on separate lines within the size limits.",
+      "visual": "sequence"
+    }
+  ]
+}

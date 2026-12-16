@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Convert a column title into its number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Multiply the running total by 26 and add the value of the next letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A is one, so letter values run from 1 to 26.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 7 uppercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The title is at most FXSHRXW.",
+      "visual": "sequence"
+    }
+  ]
+}

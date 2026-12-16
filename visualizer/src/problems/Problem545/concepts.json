@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the boundary of a binary tree: left edge, leaves, then right edge reversed.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Collect the left boundary, the leaves, and the right boundary separately.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Leaves are not repeated on the edges.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a level-order tree with null for missing children.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root cannot be null.",
+      "visual": "tree"
+    }
+  ]
+}

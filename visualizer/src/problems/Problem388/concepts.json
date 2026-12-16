@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest absolute path to a file in a text file-system listing.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read a line, count its tabs for depth, and extend the path length at that depth.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only names with a dot count as files.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use printable characters, tabs and newlines only.",
+      "visual": "sequence"
+    }
+  ]
+}

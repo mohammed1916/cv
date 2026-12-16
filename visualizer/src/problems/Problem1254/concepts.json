@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the groups of land cells that are completely enclosed by water.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Flood every land region touching the border, then count the remaining land regions.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Land on the border can never be enclosed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 10 rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is 0 for land or 1 for water.",
+      "visual": "grid"
+    }
+  ]
+}

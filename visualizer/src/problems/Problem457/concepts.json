@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the circular array has a cycle that goes in one direction only.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start from each index with slow and fast pointers and check direction.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Cycles of length one do not count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter non-zero integers, at least one.",
+      "visual": "sequence"
+    }
+  ]
+}

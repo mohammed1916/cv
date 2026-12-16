@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the given pieces, kept whole, can be arranged to spell the target array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Index each piece by its first value, then walk the target and consume the piece that starts there.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A piece must match the target exactly from its first value onward.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 20 distinct integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

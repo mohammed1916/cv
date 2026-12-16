@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete the fewest characters so that every a appears before every b.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right; when an a follows a b, either delete that a or delete a prior b, whichever costs less.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string that is already sorted needs no deletions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s contains only a and b.",
+      "visual": "sequence"
+    }
+  ]
+}

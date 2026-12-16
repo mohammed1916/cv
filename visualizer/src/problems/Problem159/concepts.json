@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest window that holds at most two different letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the right end and shrink the left end while more than two letters are inside.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter count dropping to zero removes that letter from the window.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter up to 400 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The text may be short.",
+      "visual": "sequence"
+    }
+  ]
+}

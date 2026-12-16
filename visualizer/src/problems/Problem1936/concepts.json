@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add the fewest rungs so no gap between steps is larger than the allowed distance.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Split each oversized gap into equal-sized allowed steps.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A gap exactly equal to the distance needs no new rung.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Rung heights strictly increase.",
+      "visual": "bars"
+    },
+    {
+      "text": "Heights stay within the small range the visual shows.",
+      "visual": "bars"
+    }
+  ]
+}

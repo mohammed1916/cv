@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep only the lines that are valid phone numbers in one of two shapes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test each line against both accepted patterns and print the matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Lines that mix the two shapes are rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The visual shows only a limited number of lines.",
+      "visual": "sequence"
+    }
+  ]
+}

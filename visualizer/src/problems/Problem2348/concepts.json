@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count every contiguous run made only of zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the current zero streak and add its length at each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A non-zero value resets the streak.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums is a short list of small integers.",
+      "visual": "sequence"
+    }
+  ]
+}

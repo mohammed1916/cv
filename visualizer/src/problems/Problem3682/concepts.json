@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the values present in both arrays whose first positions add up to the least.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record first positions in one array, then match the other and track the smallest sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only first occurrences count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with nums1 and nums2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each array has 1 to 10 values from 0 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute each ad click-through rate as a percentage with two decimals.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count clicks and views for each ad, ignore the ignored actions, and divide.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An ad with no clicks and no views has a rate of 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The table holds at most 12 rows with an ad id and an action of Clicked, Viewed or Ignored.",
+      "visual": "sequence"
+    }
+  ]
+}

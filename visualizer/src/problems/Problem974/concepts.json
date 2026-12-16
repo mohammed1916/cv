@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose sum is divisible by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a running prefix sum modulo k and count how often each remainder was seen.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Remainder 0 is counted once before the scan starts, and negative remainders are shifted up.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 integers and a positive k.",
+      "visual": "sequence"
+    }
+  ]
+}

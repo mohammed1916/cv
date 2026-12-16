@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest XOR of any two numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each number, walk the bit trie choosing the opposite bit where possible.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Process bits from the most significant down.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 200000 integers from 0 to 2^31 - 1.",
+      "visual": "sequence"
+    }
+  ]
+}

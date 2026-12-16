@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the periods in which each price is exactly one lower than the one before.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the current run while the drop is one and add its length to the total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every single day is a period of its own.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A drop of any other size starts a new run.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 40 integer prices from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

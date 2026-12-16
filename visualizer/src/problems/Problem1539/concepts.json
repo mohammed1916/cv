@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th positive integer that is missing from the sorted list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the list and count the numbers missing before each value to locate where the k-th one falls.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If k is larger than all gaps, the answer is past the last value.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The count missing before index i is the value minus its place.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"arr\": [2, 3, 7], \"k\": 2}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "arr is a list of 1 to 60 integers.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "arr values are integers from 1 to 200.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

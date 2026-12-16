@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the stepping numbers in a range, where every adjacent digit differs by exactly one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow numbers one digit at a time from each starting digit and keep those inside the range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero counts as a stepping number if it is inside the range.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "low and high are non-negative integers with low at most high.",
+      "visual": "sequence"
+    },
+    {
+      "text": "high is capped by the visualization limit.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count ordered pairs whose strings join to the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test each pair or use prefix and suffix counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The same index cannot pair with itself.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The strings are digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The target is a digit string.",
+      "visual": "sequence"
+    }
+  ]
+}

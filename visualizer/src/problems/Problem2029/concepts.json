@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether Alice wins the stone game.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count stones by remainder modulo three.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only counts of the two non-zero remainders matter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Stones are positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual limits the count.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild a permutation of 1 to n from XORs of adjacent pairs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "XOR the encoded entries at odd positions with the total XOR to find the first value, then chain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "n is odd.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "encoded has an even length from 2 to 18.",
+      "visual": "sequence"
+    }
+  ]
+}

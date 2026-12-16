@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count windows of length k whose letters are all different.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window and keep a set or counts of letters inside it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If k is larger than the text length, the count is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "text is 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 16.",
+      "visual": "sequence"
+    }
+  ]
+}

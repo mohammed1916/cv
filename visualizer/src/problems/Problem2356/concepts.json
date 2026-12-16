@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List how many different subjects each teacher teaches.",
+    "visual": null,
+    "note": "The state is a table of rows, which none of the five shared views draws."
+  },
+  "next": {
+    "text": "Group the rows by teacher and count the distinct subjects.",
+    "visual": null,
+    "note": "The state is a table of rows, which none of the five shared views draws."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Teacher is a list of [teacher_id, subject_id, dept_id] rows.",
+      "visual": null,
+      "note": "The state is a table of rows, which none of the five shared views draws."
+    },
+    {
+      "text": "Each row is three small positive integers.",
+      "visual": null,
+      "note": "The state is a table of rows, which none of the five shared views draws."
+    }
+  ]
+}

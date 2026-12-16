@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a matrix with the given row and column sums.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill each cell with the smaller of its remaining row and column sums and subtract it from both.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The row and column totals must add to the same value.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is nonnegative.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"rows\": [3, 4], \"cols\": [2, 5]}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "rows lists 1 to 8 integers from 0 to 50.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "cols lists 1 to 8 integers from 0 to 50.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

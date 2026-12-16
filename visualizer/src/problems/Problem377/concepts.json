@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count ordered sequences of listed numbers that sum to the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each total, add the counts of all totals reachable by subtracting a number.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Total 0 has exactly one way: the empty sequence.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an array of 1 to 200 integers from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is a non-negative integer.",
+      "visual": "sequence"
+    }
+  ]
+}

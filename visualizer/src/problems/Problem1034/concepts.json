@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Colour the border of one connected same-colour region.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Flood fill the region and mark cells that touch the grid edge or a different colour.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Interior cells of the region keep their old colour.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give a grid of 1 to 6 rows and 1 to 6 columns, a start cell and a colour.",
+      "visual": "grid"
+    }
+  ]
+}

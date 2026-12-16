@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List customers who have no orders.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep customers with no matching order row.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A customer with at least one order is excluded.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with customers and orders arrays.",
+      "visual": "grid"
+    },
+    {
+      "text": "Ids are integers and customer names are text.",
+      "visual": "grid"
+    }
+  ]
+}

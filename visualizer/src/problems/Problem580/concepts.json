@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many students belong to each department.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group the student rows by department id and count each group.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A department with no student rows does not appear in this trace.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of student rows, each with a name and a department id.",
+      "visual": "sequence"
+    }
+  ]
+}

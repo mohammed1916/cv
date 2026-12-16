@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add an integer to a number stored digit by digit and return the digits of the sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add from the least significant digit upward, carrying as needed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A carry out of the top digit adds a new leading digit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 digits and a non-negative integer to add.",
+      "visual": "sequence"
+    }
+  ]
+}

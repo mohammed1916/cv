@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Seat the most students in the hall so that no student can see a neighbor to the left, right or diagonally in front.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Go row by row, trying each valid seating as a bitmask and combining it with compatible seatings of the row above.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Broken seats can never be used.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "seats has 1 to 5 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has 1 to 4 seats.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each seat is \".\" for working or \"#\" for broken.",
+      "visual": "grid"
+    }
+  ]
+}

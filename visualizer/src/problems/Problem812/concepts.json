@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest area of a triangle made from any three given points.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try every triple of points and compute its area with the shoelace formula.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Collinear points give area zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 3 to 10 integer points with coordinates from -50 to 50.",
+      "visual": "grid"
+    }
+  ]
+}

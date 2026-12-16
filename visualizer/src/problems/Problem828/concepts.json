@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum, over all substrings, the number of letters that appear exactly once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each occurrence, multiply the gap to the previous equal letter by the gap to the next.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each occurrence counts only in substrings where it is the only copy of its letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a string of 1 to 100 uppercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

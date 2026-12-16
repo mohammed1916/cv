@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays whose sum falls within a given range.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Merge sort the prefix sums and count valid pairs across the two halves.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A range of one value counts only exact sums.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an array of integers plus lower and upper bounds.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

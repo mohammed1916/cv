@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many bulbs stay on after toggling by every multiple.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count perfect squares up to n, which is the integer square root.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "With zero bulbs none are on.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a whole number n from 0 to 1,000,000,000.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest arrows that burst every balloon.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by end and shoot at the end of the first balloon not yet burst.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Balloons that touch at a point share an arrow.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Write each balloon as [start,end].",
+      "visual": "sequence"
+    }
+  ]
+}

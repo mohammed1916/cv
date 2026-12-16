@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise equal-sum split points with one change.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count splits for each possible changed position.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "No change counts the original splits.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has at least two values.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is a whole number.",
+      "visual": "bars"
+    }
+  ]
+}

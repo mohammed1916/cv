@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make a smallest-letter equivalence from paired letters and rewrite a string with it.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Union letters of each pair, always keeping the smaller letter as the group root.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Equivalence is transitive, so letters can be linked through a chain of pairs.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s1 and s2 are lowercase strings of equal length, 1 to 8 characters.",
+      "visual": "graph"
+    },
+    {
+      "text": "baseStr is a lowercase string of 1 to 10 characters.",
+      "visual": "graph"
+    }
+  ]
+}

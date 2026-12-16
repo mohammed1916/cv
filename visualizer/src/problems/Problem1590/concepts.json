@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the shortest subarray so the sum of what remains divides by p.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the remainder of the total, then look for the nearest earlier prefix with the matching remainder.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The whole array may not be removed.",
+      "visual": "sequence"
+    },
+    {
+      "text": "If the total already divides by p, remove nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a nums list and an integer p, such as {\"nums\":[3,1,4],\"p\":6}.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "nums must have 1 to 20 values in this visualization.",
+      "visual": null,
+      "note": "Input check shown as text."
+    },
+    {
+      "text": "Every nums value must be an integer from 1 to 1000.",
+      "visual": null,
+      "note": "Input check shown as text."
+    }
+  ]
+}

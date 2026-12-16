@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cover a range of consecutive addresses with the fewest address blocks.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "next": {
+    "text": "Take the largest aligned block that fits from the current address, then continue after it.",
+    "visual": null,
+    "note": "No listed view fits this state."
+  },
+  "boundaries": [
+    {
+      "text": "A block size is limited by the lowest set bit of the address and by the remaining count.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a start address and a count.",
+      "visual": null,
+      "note": "No listed view fits this state."
+    }
+  ]
+}

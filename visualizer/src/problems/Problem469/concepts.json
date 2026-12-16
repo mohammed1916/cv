@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a list of points in boundary order forms a convex polygon.",
+    "visual": null,
+    "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+  },
+  "next": {
+    "text": "Take the turn at each vertex and compare its sign with the previous turn.",
+    "visual": null,
+    "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+  },
+  "boundaries": [
+    {
+      "text": "Straight vertices give a zero turn and are skipped.",
+      "visual": null,
+      "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+    },
+    {
+      "text": "Two turns of opposite sign mean the polygon is not convex.",
+      "visual": null,
+      "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of at least three integer [x, y] pairs.",
+      "visual": null,
+      "note": "No listed visual fits this operation or geometry, so the guided workspace shows its own panel."
+    }
+  ]
+}

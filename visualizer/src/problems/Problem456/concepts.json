@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether three values form a 132 pattern.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the right keeping a decreasing stack and the largest popped value as the 2.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Need at least three values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter integers, each within 10^9 in absolute value.",
+      "visual": "sequence"
+    }
+  ]
+}

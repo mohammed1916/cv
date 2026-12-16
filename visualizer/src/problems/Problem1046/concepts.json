@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Repeatedly smash the two heaviest stones and report the weight left over, or zero if none remains.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Take the two largest stones, push back their difference if it is positive, and repeat.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Equal stones destroy each other and leave nothing behind.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give 1 to 12 stones as a JSON array.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each weight is an integer from 1 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

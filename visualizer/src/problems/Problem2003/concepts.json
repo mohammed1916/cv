@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest missing value for each subtree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the path from the node with value one to the root.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Nodes off that path answer one.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "parents and nums have the same length.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node zero is the root.",
+      "visual": "tree"
+    }
+  ]
+}

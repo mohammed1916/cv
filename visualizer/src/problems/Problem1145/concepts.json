@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the second player can guarantee more than half of all nodes after the first player colours node x.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Count nodes in the left subtree, the right subtree and the rest above x.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The second player wins if the largest of the three regions exceeds half of all nodes.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tree has 1 to 15 level-order entries and a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are the distinct numbers 1 to n.",
+      "visual": "tree"
+    }
+  ]
+}

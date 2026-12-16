@@ -1,18 +1,23 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Array',
-  pattern: 'Prefix remainders with first index',
-  templateName: 'problem523-main',
-  title: 'Continuous Subarray Sum',
-  similarProblems: [],
+  category: "Prefix sums and hashing",
+  pattern: "Prefix remainder map",
+  templateName: "prefix-remainder-map",
+  title: "Continuous Subarray Sum",
+  similarProblems: [
+    { number: 560, title: "Subarray Sum Equals K", relation: 'similar_to', pattern: "prefix remainder map" },
+    { number: 974, title: "Subarray Sums Divisible by K", relation: 'similar_to', pattern: "prefix remainder map" },
+    { number: 525, title: "Contiguous Array", relation: 'similar_to', pattern: "prefix remainder map" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Two prefix sums with the same remainder mod k enclose a subarray whose sum is divisible by k. Store only the first index of each remainder and accept a match when the gap is at least 2.' },
+    { name: "Divisor", text: "Change the modulus and the remainder key changes." },
+    { name: "Length rule", text: "Require the gap between repeats to be at least two." },
   ],
   patterns: [
-    { name: 'Prefix remainders with first index', text: 'Two prefix sums with the same remainder mod k enclose a subarray whose sum is divisible by k. Store only the first index of each remainder and accept a match when the gap is at least 2.' },
+    { name: "Equal remainders", text: "Two equal prefix remainders mean the sum between them is divisible." },
+    { name: "Store first index", text: "Keep only the earliest index so the gap is as long as possible." },
   ],
 };

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decode a digit string into letters using the hash rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the next group and map two digits before a hash, or a single digit, to a letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A hash always follows exactly two digits.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 60 digits and hash marks.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A hash must follow a group from 10 to 26.",
+      "visual": "sequence"
+    }
+  ]
+}

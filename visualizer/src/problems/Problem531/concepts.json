@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count black pixels that are alone in both their row and column.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count blacks per row and column, then check each black pixel.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A black pixel is lonely only when its row and column both count one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter the picture as rows of B and W.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same length.",
+      "visual": "grid"
+    }
+  ]
+}

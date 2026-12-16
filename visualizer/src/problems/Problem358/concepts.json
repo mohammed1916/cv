@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange letters so equal letters are at least k apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pick the most frequent available letter each time and hold it out for k steps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With k at most one any order works.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a lowercase string and an integer k from 0 to its length.",
+      "visual": null,
+      "note": "Input check is about text or numbers, so no listed visual fits."
+    }
+  ]
+}
