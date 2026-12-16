@@ -14,6 +14,13 @@ import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } fro
 // Legacy walkthrough props (tutorial, visuals, narration, storyguide, getLearningSteps, renderLearningScene) are accepted too:
 // a caller's own version replaces the generated one, so problems with bespoke walkthroughs can use this wrapper.
 export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual = () => null, renderReasoning, traceNarration, edgeCases, renderOverview, storyguide: customStoryguide, getLearningSteps: customSteps, renderLearningScene: customScene, ...passThrough }) {
+  // Every step explains itself: the solver's own `why`, else the phase's description, then the step's message.
+  // The problem's own reasoning (renderReasoning) follows as the longer explanation.
+  const reasoningWithWhy = ({ run, step }) => {
+    const why = step?.why || definition.phases?.find(phase => phase.id === step?.phase)?.description || step?.message || '';
+    const own = renderReasoning ? renderReasoning({ run, step }) : null;
+    return <>{why && <p className="guided-step-why" data-phase={step?.phase}>{why}</p>}{own}</>;
+  };
   const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives, edgeCases: edgeCases ? true : undefined, stateFlow: definition.stateFlow ? true : undefined }), [definition, alternatives, edgeCases]);
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
   const getLearningSteps = ({ scene, run, approach }) => guideBeats(scene, { definition, alternatives, approach, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });
@@ -46,7 +53,7 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
     return null;
   };
   // The compare choice lives above the scenes, so the Similar and Template scenes share one selection.
-  return <TemplateCompareProvider><StepModeWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning}
+  return <TemplateCompareProvider><StepModeWorkspace definition={definition} renderVisual={renderVisual}
     storyguide={customStoryguide ?? storyguide} getLearningSteps={customSteps ?? getLearningSteps} renderLearningScene={customScene ?? renderLearningScene}
-    {...passThrough} /></TemplateCompareProvider>;
+    renderReasoning={reasoningWithWhy} {...passThrough} /></TemplateCompareProvider>;
 }
