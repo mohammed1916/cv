@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/generate-random-point-in-a-circle.js';
@@ -27,7 +27,7 @@ const definition = {
 }
 
 function CircleSamplingVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <CirclePointScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <CirclePointScene run={run} step={step} />} />
 }
 
 export default withProblemStory(CircleSamplingVisualizer, storyGuide);

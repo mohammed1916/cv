@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem1019Scene from './Problem1019Scene'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function Problem1019Visualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1019Scene step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1019Scene step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A waiting node only needs the first larger value after it, so popping as soon as a larger value arrives is enough.</p>
   </>} />

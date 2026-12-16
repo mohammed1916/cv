@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
 function DistanceGrid({ snapshot }) {
@@ -50,7 +50,7 @@ const definition = {
 }
 
 export default function LandDistanceWorkspace() {
-  return <StepModeWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
     renderVisual={({ step }) => <DistanceGrid snapshot={step.snapshot} />}
     renderReasoning={({ step }) => <p>{step.message}</p>}

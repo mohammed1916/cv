@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamplesOr } from "../../config/examplesRegistry";
 import WordBreak2Story from "./WordBreak2Story";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -36,7 +36,7 @@ const definition = {
 
 export default function WordBreakIIVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <WordBreak2Story story={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

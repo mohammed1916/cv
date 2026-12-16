@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function IncreasingArray() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="arr1" length={run.input.arr1.length} active={step.index}
       valueAt={index => run.input.arr1[index]} roleAt={index => (index < step.index ? 'done' : '')} />
     <output aria-label="Possible last values">{step.states.length === 0 ? 'No possible states' : `States (last value: replacements): ${step.states.map(([last, ops]) => `${last}: ${ops}`).join(', ')}`}</output>

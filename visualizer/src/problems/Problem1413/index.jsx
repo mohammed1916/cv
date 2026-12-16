@@ -1,6 +1,6 @@
 import storyguide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -27,7 +27,7 @@ const definition = {
 const cell = { minWidth: 48, padding: '4px 6px', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--text)', background: 'var(--surface2)' }
 
 export default function MinStartValue() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const nums = run.input
     const { index, total, lowest } = step.snapshot
     const start = 1 - lowest

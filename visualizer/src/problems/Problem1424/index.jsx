@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
 import storyGuide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
@@ -50,7 +50,7 @@ function GridScene({ run, step }) {
 
 export default function DiagonalTraverse() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       storyguide={storyGuide}
       getLearningSteps={getLearningSteps}

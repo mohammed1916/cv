@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -59,7 +59,7 @@ function RangeChart({ arrays, current, lo, hi }) {
 }
 
 export default function MaxDistanceArrays() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RangeChart arrays={run.input} current={step.array} lo={step.lo ?? null} hi={step.hi ?? null} />
     <output aria-label="Tracked range" style={{ display: 'block', color: 'var(--text)', marginTop: 8 }}>
       Earlier range: [{step.lo}, {step.hi}] · best {step.best ?? '—'}{step.pair ? ` · pair ${step.pair.join(' and ')}` : ''}

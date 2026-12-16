@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem1900Scene from './Problem1900Scene'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function EarliestAndLatestRounds() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <Problem1900Scene run={run} step={step} />}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>

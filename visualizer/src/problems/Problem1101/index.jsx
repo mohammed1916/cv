@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import DisjointSetView from '../../components/shared/DisjointSetView'
@@ -20,7 +20,7 @@ function Forest({ snapshot }) {
 }
 
 export default function UnionFindVisual() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
       <Forest snapshot={step.snapshot} />
       <p>Groups remaining: {step.snapshot.groups}{step.snapshot.time !== undefined ? ` · Time ${step.snapshot.time}` : ''}</p>

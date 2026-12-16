@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -22,7 +22,7 @@ const definition = {
 }
 
 export default function MaxAbsValueExpression() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { values, scanned, low, high, s1, s2, best } = step.snapshot
     const top = Math.max(1, ...values.map(v => Math.abs(v)))
     return <>

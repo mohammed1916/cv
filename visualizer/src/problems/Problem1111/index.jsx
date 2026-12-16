@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity, inputLabel } from './algorithm'
@@ -14,7 +14,7 @@ const definition = {
 }
 
 export default function MaxNestingDepthTwoGroupsVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Brackets" length={run.input.length}
       valueAt={index => run.input[index]}
       roleAt={index => index === step.snapshot.current ? 'current' : ''}

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
@@ -34,7 +34,7 @@ const definition = {
 }
 
 export default function MaximumFrequencyStack() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ step }) => <>
       <OperationLog title="Operations" ops={step.log} current={step.current >= 0 ? step.log.length - 1 : -1} />
       <IndexedSequence label="Frequency of each value (value → count)" length={step.freq.length} valueAt={i => `${step.freq[i][0]} → ${step.freq[i][1]}`} active={-1} />

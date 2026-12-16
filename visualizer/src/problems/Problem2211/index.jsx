@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RoadView from './RoadView'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
 import storyguide from './storyGuide.json'
@@ -30,7 +30,7 @@ const definition = {
 
 export default function Problem2211Visualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       storyguide={storyguide}
       getLearningSteps={getLearningSteps}

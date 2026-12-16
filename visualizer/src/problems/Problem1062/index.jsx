@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RepeatGridView from './RepeatGridView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -36,7 +36,7 @@ const definition = {
 
 export default function LongestRepeatingSubstring() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RepeatGridView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} A repeat that ends at positions i and j extends the repeat that ended one step earlier at i-1 and j-1, so each cell builds on its diagonal neighbour.</p>}

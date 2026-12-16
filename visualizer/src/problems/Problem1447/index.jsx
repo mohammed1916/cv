@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyGuide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function SimplifiedFractions() {
-  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => {
       const { n, den, num, g, kept, recent } = step.snapshot

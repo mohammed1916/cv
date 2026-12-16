@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
@@ -16,7 +16,7 @@ const definition = {
 }
 
 export default function AlphabetDecodeVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     return <>
       <IndexedSequence label="Characters of s" length={run.input.length} valueAt={i => run.input[i]} active={s.index ?? -1}

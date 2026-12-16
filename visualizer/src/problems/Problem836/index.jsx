@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -41,7 +41,7 @@ function Scene({ rec1, rec2 }) {
 }
 
 export default function RectangleOverlap() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <Scene rec1={run.input.rec1} rec2={run.input.rec2} />
     <output aria-label="Step">{step.message}</output>
   </>} renderReasoning={() => <>

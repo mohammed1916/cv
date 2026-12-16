@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function UglyNumberThree() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { n, a, b, c } = run.input
     const max = n * Math.min(a, b, c)
     return <>

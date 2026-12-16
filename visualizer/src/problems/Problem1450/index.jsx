@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, codeLines, python, pythonLineMap, phases } from './algorithm'
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function HomeworkTimeVisualizer() {
-  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const s = step.snapshot

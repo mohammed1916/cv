@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
@@ -15,7 +15,7 @@ const definition = {
 }
 
 export default function ConsecutiveSetsVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <IndexedSequence label="Sorted values" length={s.sorted.length} valueAt={i => s.sorted[i]}

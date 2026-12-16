@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import { wgraphState } from '../../components/shared/wgraphModel.js'
@@ -34,7 +34,7 @@ const definition = {
 }
 
 export default function ReachableNodesInSubdividedGraph() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const { n, edges } = run.input
       const nodes = Array.from({ length: n }, (_, i) => String(i))

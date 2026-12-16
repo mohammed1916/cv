@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RoundingTableView from './RoundingTableView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -39,7 +39,7 @@ const definition = {
 
 export default function MinimizeRoundingError() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RoundingTableView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Rounding everything down is the cheapest start; each round-up then costs one extra amount, and the cheapest ones are chosen to close the gap to the target.</p>}

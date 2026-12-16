@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { TreeVisualizationPanel, StatePanel } from "./BalancedBinaryTreeVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -32,7 +32,7 @@ const definition = {
 
 export default function BalancedBinaryTreeWorkspace() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ step }) => <TreeVisualizationPanel step={step} positions={step.positions} edges={step.edges} allNodes={step.allNodes} />}
       renderReasoning={({ step }) => <StatePanel step={step} allNodes={step.allNodes} />}

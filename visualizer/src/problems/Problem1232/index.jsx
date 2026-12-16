@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function StraightLineCheck() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { points, index, cross, anchor, direction } = step.snapshot
     const planePoints = points.map(([x, y], i) => {
       let role = ''

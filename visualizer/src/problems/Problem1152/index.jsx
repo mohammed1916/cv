@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function AnalyzeUserWebsiteVisitPattern() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <section aria-label="Visit timelines">
       <p><strong>Each user's sites in time order</strong> (the user being counted is bold)</p>
       <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 6 }}>

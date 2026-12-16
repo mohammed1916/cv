@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/rearrange-string-k-distance-apart.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function RearrangeStringVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RearrangeSpacedScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RearrangeSpacedScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RearrangeStringVisualizer, storyGuide);

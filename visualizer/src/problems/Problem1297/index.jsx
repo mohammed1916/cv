@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -22,7 +22,7 @@ const definition = {
 }
 
 export default function MaxOccurrences() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { window, end, sub, distinct, maxLetters, minSize, best, counts } = step.snapshot
     const text = run.input.s
     const l = end >= minSize - 1 ? end - minSize + 1 : null

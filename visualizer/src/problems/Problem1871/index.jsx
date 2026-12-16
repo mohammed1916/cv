@@ -1,6 +1,6 @@
 import authoredExamples0 from '../../config/examples/collection--1871.js';
 import { useTutorialScene } from '../../components/shared/TutorialScene';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { jumpWindowTutorial } from './tutorial';
 import { teachingDefinition } from './teaching';
 import { FocusedJumpWindow, FullJumpWindow } from './JumpWindowView.jsx';
@@ -34,7 +34,7 @@ function JumpWindowView({ step }) {
 }
 
 function Visualizer() {
-  return <StepModeWorkspace definition={definition} tutorial={jumpWindowTutorial}
+  return <GuidedProblemWorkspace definition={definition} tutorial={jumpWindowTutorial}
     storyguide={storyguide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <JumpWindowView step={step} />}

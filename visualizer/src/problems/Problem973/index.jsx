@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -26,7 +26,7 @@ const definition = {
 }
 
 export default function Problem973() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { points } = run.input
     const extent = Math.max(4, ...points.flat().map(Math.abs)) + 1
     const ring = Math.sqrt(run.radius)

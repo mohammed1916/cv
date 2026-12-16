@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel, reasoning } from './algorithm'
 import { meta } from './meta'
 
@@ -20,7 +20,7 @@ function TableView({ view }) {
 }
 
 export default function AlgorithmPage() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ step }) => <TableView view={step.view} />}
     renderReasoning={() => reasoning.map(text => <p key={text}>{text}</p>)} />
 }

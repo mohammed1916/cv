@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PrefixLookupView from './PrefixLookupView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function SquareThreshold() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { cell, side, sum, fits, best, threshold, prefix } = step.snapshot
     return <>
       <PrefixLookupView prefix={prefix} cell={cell} side={side} />

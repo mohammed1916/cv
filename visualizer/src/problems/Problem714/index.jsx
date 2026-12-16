@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function StockWithFee() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="prices by day" length={run.input.prices.length} active={step.day}
       valueAt={i => run.input.prices[i]}
       roleAt={i => (i === step.day ? 'today' : i < step.day ? step.actions[i] ?? '' : '')} />

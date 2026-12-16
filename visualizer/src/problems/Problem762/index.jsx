@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
 }
 
 export default function PrimeSetBits() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const shown = Math.max(0, step.index + 1)
     return <>
       <IndexedSequence label="Numbers" length={run.numbers.length} active={step.index} indexOffset={run.input.left} valueAt={i => run.numbers[i]} roleAt={i => i >= shown ? '' : (run.bitsOf[i] && [2, 3, 5, 7, 11, 13, 17, 19].includes(run.bitsOf[i]) ? 'prime' : 'skipped')} />

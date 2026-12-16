@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/super-washing-machines.js';
@@ -25,7 +25,7 @@ const definition = {
 }
 
 function SuperWashingMachinesVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SuperWashingMachinesScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SuperWashingMachinesScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SuperWashingMachinesVisualizer, storyGuide);

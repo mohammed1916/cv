@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DisjointSetView from '../../components/shared/DisjointSetView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function RedundantConnectionII() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.length
     const parent = step.dsu.map(x => x - 1)
     const size = Array(n).fill(0)

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function OddSumSubarrays() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { index = -1, parity = 0, odd = 0, even = 0, total = 0, added = 0 } = step.snapshot ?? {}
     const arr = run.input.arr
     // prefix[k] is the parity of the sum of the first k values; prefix[0] is the empty prefix (even).

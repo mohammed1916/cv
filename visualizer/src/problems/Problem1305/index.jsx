@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function AllElementsTwoTrees() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = which => (step.phase === 'walk' && step.which === which && step.node !== null ? { [step.node]: 'active' } : {})
     return <>
       <BinaryTreeLane title="Tree 1" root={run.root1} roles={roles(1)} />

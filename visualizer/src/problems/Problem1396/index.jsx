@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function UndergroundSystem() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <HashMapView maps={step.maps} ops={step.ops} />
     <output aria-label="Latest answer">{step.result === null ? 'No average yet' : `Average: ${step.result}`}</output>
   </>} renderReasoning={() => <>

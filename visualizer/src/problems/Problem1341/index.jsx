@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -33,7 +33,7 @@ function RowTable({ label, rows }) {
 }
 
 export default function MovieRating() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <RowTable label="Current rows" rows={step.rows} />
     {step.phase === 'output' && <p>Result rows: {step.rows.map(r => r.results).join(', ') || 'none'}</p>}
   </>} renderReasoning={() => <>

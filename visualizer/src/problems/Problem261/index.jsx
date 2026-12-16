@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/261.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function GraphValidTreeVisualizer() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <GraphValidTreeScene run={run} step={step} />} />
 }

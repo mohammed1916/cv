@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
@@ -37,7 +37,7 @@ function readState(state) {
 }
 
 export default function WebCrawlerMultithreaded() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const pages = [...new Set([run.input.start, ...Object.keys(run.input.links), ...Object.values(run.input.links).flat()])]
     const tooBig = pages.length > MAX_NODES
     const index = new Map(pages.map((p, i) => [p, i]))

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -44,7 +44,7 @@ function toTree(items) {
 }
 
 export default function PathSumIV() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const root = toTree(run.input)
     const roles = {}
     const find = (node, key) => (!node ? null : node.key === key ? node : find(node.left, key) ?? find(node.right, key))

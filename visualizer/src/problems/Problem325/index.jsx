@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/max-size-subarray-sum-k.js';
@@ -24,7 +24,7 @@ const definition = {
 };
 
 function MaximumSizeSubarraySumVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MaximumSizeSubarraySumScene run={run} step={step} />} />;
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MaximumSizeSubarraySumScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(MaximumSizeSubarraySumVisualizer, storyGuide);

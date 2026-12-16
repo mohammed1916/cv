@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function SuperPalindromes() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const cands = step.candidates ?? []
     return <>
       <IndexedSequence label="Candidate roots (latest 60)" length={cands.length} active={step.index === undefined || step.index < 0 ? -1 : cands.length - 1}

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function MinimumCostTreeFromLeaves() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const s = step.snapshot
       return <div style={{ display: 'grid', gap: 12 }}>

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function Problem985() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const rows = run.input.queries.map(([value, index], q) => ({
       query: q + 1, add: value, index, answer: step.answer[q] ?? '',
     }))

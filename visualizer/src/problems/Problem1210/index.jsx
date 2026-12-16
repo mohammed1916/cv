@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function MinimumMovesWithRotations() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { grid } = run.input
     const n = grid.length
     const view = { rows: n, cols: n, text: () => '', blocked: (r, c) => grid[r][c] === 1 }

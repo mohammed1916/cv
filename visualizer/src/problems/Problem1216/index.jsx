@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
 const definition = {
@@ -14,7 +14,7 @@ const definition = {
 const cell = { width: 34, height: 34, boxSizing: 'border-box', display: 'grid', placeItems: 'center', border: '1px solid var(--border)', fontFamily: 'monospace', fontSize: '.8rem' }
 
 export default function ValidPalindromeIII() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { s } = run.input
     const n = s.length
     const { table, i, j } = step.snapshot

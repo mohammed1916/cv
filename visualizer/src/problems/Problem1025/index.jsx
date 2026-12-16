@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
@@ -21,7 +21,7 @@ export default function StateTableVisual() {
       border: '1px solid currentColor', borderRadius: 4 }}>
     {index}:{value ? 'W' : 'L'}
   </span>
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ step }) => <section aria-label="State table">
       <p>Pile size being decided: <strong>{step.snapshot.i}</strong>{step.snapshot.x ? <> · trying divisor <strong>{step.snapshot.x}</strong></> : null}</p>
       <div>{step.snapshot.wins.slice(1, (step.snapshot.n ?? step.snapshot.wins.length - 1) + 1).map((value, index) => cell(value, index + 1))}</div>

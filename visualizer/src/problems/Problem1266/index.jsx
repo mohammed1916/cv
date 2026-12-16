@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function MinimumTimeVisitingAllPoints() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { points, leg, from, to, dx, dy, moves, total } = step.snapshot
     const planePoints = points.map(([x, y], i) => ({
       x, y, label: String(i + 1),

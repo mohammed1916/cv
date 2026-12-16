@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
   ],
 }
 export default function GoatLatin() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Words" length={run.words.length} active={step.index} valueAt={i => run.words[i]} />
     <IndexedSequence label="Transformed words" length={step.out.length} active={-1} valueAt={i => step.out[i]} />
     <output aria-label="Current word">{step.word ? `${step.word} becomes ${step.current}` : 'No word in progress'}</output>

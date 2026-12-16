@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -25,7 +25,7 @@ const definition = {
 }
 
 export default function MinSwapIncreasing() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="a" length={run.input.a.length} valueAt={k => run.input.a[k]} active={step.i ?? -1} />
     <IndexedSequence label="b" length={run.input.b.length} valueAt={k => run.input.b[k]} active={step.i ?? -1} />
     <RecordStateTable label="Pairs and the cost of each choice" columns={['i', 'a[i]', 'b[i]', 'keep', 'swap']}

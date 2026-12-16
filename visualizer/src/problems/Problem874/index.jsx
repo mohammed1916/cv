@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -50,7 +50,7 @@ function Grid({ run, step }) {
 }
 
 export default function WalkingRobotSimulation() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="commands (-2 left, -1 right)" length={run.input.commands.length} active={step.cmd} valueAt={i => run.input.commands[i]} />
     <Grid run={run} step={step} />
     <output aria-label="Robot state">Position ({step.x}, {step.y}) facing {['north', 'east', 'south', 'west'][step.d]} | max squared distance: {step.best}</output>

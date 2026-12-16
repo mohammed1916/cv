@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function Problem961() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input array" length={run.input.nums.length} active={step.index}
       valueAt={index => run.input.nums[index]}
       roleAt={index => (index < step.index ? 'read' : index === step.index ? 'current' : '')} />

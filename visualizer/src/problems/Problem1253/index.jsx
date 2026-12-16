@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function ReconstructTwoRowMatrix() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Column sums" length={run.input.colsum.length} valueAt={index => run.input.colsum[index]} active={step.index} roleAt={index => step.placed[index]} />
     <output aria-label="Remaining ones">{`Ones still needed: top ${step.up}, bottom ${step.low}`}</output>
   </>} renderReasoning={() => <>

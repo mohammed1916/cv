@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RemoveIntervalView from './RemoveIntervalView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm.js'
 
@@ -29,7 +29,7 @@ const definition = {
 
 export default function Problem1272Visualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RemoveIntervalView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message}</p>}

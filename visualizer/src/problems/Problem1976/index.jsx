@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyguide from './storyGuide.json'
@@ -25,7 +25,7 @@ const definition = {
 }
 
 export default function Problem1976Visualizer() {
-  return <StepModeWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
     storyguide={storyguide}
     getLearningSteps={getLearningSteps}

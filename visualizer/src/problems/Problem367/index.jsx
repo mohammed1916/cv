@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--367.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function Problem367Visualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <Problem367Scene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem367Scene run={run} step={step} />} />
 }
 
 export default withProblemStory(Problem367Visualizer, storyGuide);

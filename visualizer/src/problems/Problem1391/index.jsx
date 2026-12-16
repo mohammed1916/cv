@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
@@ -15,7 +15,7 @@ const definition = {
 }
 
 export default function StreetPathVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const seen = s.seen.map(k => { const [r, c] = k.split(',').map(Number); return { row: r, col: c } })
     const active = s.cell ? { row: s.cell[0], col: s.cell[1] } : null

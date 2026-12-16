@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
   ],
 }
 export default function NumberOfMatchingSubsequences() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} active={step.pos} valueAt={i => run.input.s[i]} roleAt={i => i < step.pos ? 'scanned' : ''} />
     <IndexedSequence label="Waiting buckets (letter: word@progress)" length={Math.max(step.buckets.length, 1)} valueAt={i => step.buckets[i] ?? ' '} />
     <output aria-label="Matched count">Words matched: {step.count}</output>

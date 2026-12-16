@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases, examples } from './algorithm'
 
@@ -14,7 +14,7 @@ const definition = {
 }
 
 export default function PalindromeStepsVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     return <IndexedSequence label="Letters of s" length={run.input.length} valueAt={i => run.input[i]} active={s.l ?? -1}
       roleAt={i => (s.l !== null && s.l !== undefined && i === s.l ? 'l' : s.r !== null && s.r !== undefined && i === s.r ? 'r' : '')} />

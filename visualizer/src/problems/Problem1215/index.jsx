@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SteppingWalkView from './SteppingWalkView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
 
 export default function Problem1215SteppingNumbers() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <SteppingWalkView run={run} step={step} />}
       renderReasoning={() => (

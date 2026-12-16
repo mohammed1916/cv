@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples } from './algorithm'
@@ -15,7 +15,7 @@ const definition = {
 }
 
 export default function LargestGroupVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     return <>
       <RecordStateTable label="Groups by digit sum" columns={['sum', 'size']} rows={s.rows} activeRow={s.rows.findIndex(r => r.sum === s.current)} />

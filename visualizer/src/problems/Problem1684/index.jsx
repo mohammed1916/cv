@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyguide from './storyGuide.json'
@@ -32,7 +32,7 @@ const letterTile = (state) => ({
 })
 
 export default function ConsistentStrings() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { allowed, word, wordIndex, charIndex, outcome, count } = step.snapshot
     return <>
       <div role="img" aria-label="Allowed letters" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }}>

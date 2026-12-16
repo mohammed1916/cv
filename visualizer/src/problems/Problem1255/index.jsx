@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -35,7 +35,7 @@ const definition = {
 }
 
 export default function WordScore() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Words" length={run.input.words.length} active={step.index < run.input.words.length ? step.index : -1}
       valueAt={index => run.input.words[index]}
       roleAt={index => (step.chosen.includes(index) ? 'chosen' : index < step.index ? 'skipped' : '')} />

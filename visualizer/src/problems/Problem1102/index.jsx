@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ScoreFloodView from './ScoreFloodView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 
 export default function PathWithMaximumMinimumValue() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <ScoreFloodView run={run} step={step} />}
       renderReasoning={({ run, step }) => (

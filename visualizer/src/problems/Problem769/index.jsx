@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
   ],
 }
 export default function MaxChunksToMakeSorted() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Permutation" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => (step.cuts.includes(i) ? 'cut' : '')} />
     <output aria-label="Prefix maximum">Prefix max: {step.prefixMax < 0 ? 'n/a' : step.prefixMax} | Chunks: {step.count}</output>
   </>} renderReasoning={({ step }) => <>

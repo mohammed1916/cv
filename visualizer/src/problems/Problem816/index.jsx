@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
   ],
 }
 export default function AmbiguousCoordinates() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Digits (comma goes before the highlighted split)" length={step.digits.length} active={step.split} valueAt={i => step.digits[i]} roleAt={i => step.split > 0 ? (i < step.split ? 'left' : 'right') : ''} />
     <IndexedSequence label="Left options" length={step.leftOpts.length} active={-1} valueAt={i => step.leftOpts[i]} />
     <IndexedSequence label="Right options" length={step.rightOpts.length} active={-1} valueAt={i => step.rightOpts[i]} />

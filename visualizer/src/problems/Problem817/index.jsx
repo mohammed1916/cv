@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 const roleOf = mark => (mark === 'start' || mark === 'inside' ? 'match' : mark === 'gap' ? 'removed' : '')
 export default function LinkedListComponents() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const nodes = run.input.head.map((value, i) => ({ id: i, value }))
     const roles = {}
     step.marks.forEach((m, i) => { if (roleOf(m)) roles[i] = roleOf(m) })

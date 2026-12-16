@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { LevelOrderScene } from "./BinaryTreeLevelOrderVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -34,7 +34,7 @@ const definition = {
 
 export default function BinaryTreeLevelOrderWorkspace() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ step }) => <LevelOrderScene step={step} />}
       renderReasoning={({ step }) => <>

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -26,7 +26,7 @@ const definition = {
 const cell = { padding: '12px', fontFamily: 'monospace', textAlign: 'center', color: 'var(--text)', border: '1px solid var(--border)', background: 'var(--surface2)' }
 
 export default function RankTransform() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { ordered, pairs, current, output } = step.snapshot
     return <>
       <IndexedSequence label="Input array (highlighted: value being ranked)" length={run.input.arr.length} valueAt={i => run.input.arr[i]} active={current === null || current === undefined ? -1 : run.input.arr.indexOf(current)} roleAt={i => (run.input.arr[i] === current ? 'value' : '')} />

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, runsOf, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
   ],
 }
 export default function ExpressiveWords() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const S = runsOf(run.input.s)
     return <>
       <IndexedSequence label="Target runs" length={S.length} active={step.run} valueAt={i => `${S[i][0]}x${S[i][1]}`} />

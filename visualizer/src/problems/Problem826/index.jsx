@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
   ],
 }
 export default function MostProfitAssigningWork() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Jobs sorted by difficulty (difficulty/profit)" length={run.jobs.length} active={step.phase === 'absorb' ? step.i : -1}
       valueAt={i => `${run.jobs[i][0]}/${run.jobs[i][1]}`} roleAt={i => i === step.i && step.phase === 'absorb' ? 'job pointer' : i < step.i ? 'unlocked' : ''} />
     <IndexedSequence label="Workers sorted by ability" length={run.workers.length} active={step.w} valueAt={i => run.workers[i]} roleAt={i => i === step.w ? 'worker pointer' : i < step.w || step.phase === 'done' ? 'paid' : ''} />

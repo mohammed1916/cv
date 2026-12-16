@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem1020Scene from './Problem1020Scene'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function Problem1020Visualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1020Scene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1020Scene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Land that can reach the edge is found by spreading from the edge. Any land left unvisited has no way out.</p>
   </>} />

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function VideoStitching() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { clips, time } = run.input
     const intervals = clips.map(([start, end], index) => ({
       start, end, label: `clip ${index}`,

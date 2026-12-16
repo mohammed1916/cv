@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -22,7 +22,7 @@ const definition = {
 }
 
 export default function CellsWithOddValues() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { rows, cols, scanRow } = step.snapshot
     return <>
       <table aria-label="Parity grid" style={{ borderCollapse: 'collapse', fontFamily: 'monospace' }}>

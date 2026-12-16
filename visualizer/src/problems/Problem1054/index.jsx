@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function DistantBarcodes() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const queue = [...step.heap].sort((a, b) => b.c - a.c || a.v - b.v)
     return <>
       <IndexedSequence label="Arrangement so far" length={step.result.length} valueAt={i => step.result[i]} active={step.result.length - 1}

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -29,7 +29,7 @@ function seatsToDraw(n) {
 }
 
 export default function AirplaneSeatProbability() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { n, seat1, middle, seatN, running } = step.snapshot
     const rows = [['Seat 1', seat1], ['Middle seats', middle], ['Seat n', seatN]]
     return <div style={{ display: 'grid', gap: 10 }}>

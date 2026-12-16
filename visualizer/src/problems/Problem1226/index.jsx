@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const SIZE = 280
@@ -45,7 +45,7 @@ const definition = {
 }
 
 export default function TheDiningPhilosophers() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const n = run.input.n
     const holders = holdersOf(step.state, n)
     const eating = new Set(holders.filter(h => h !== null))

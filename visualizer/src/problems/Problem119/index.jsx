@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
 
@@ -33,7 +33,7 @@ const definition = {
 };
 
 export default function PascalsTriangleIIVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     const updating = step.phase === 'update'
     return <>

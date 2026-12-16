@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { code, python, phases, parseInput, buildTrace } from './algorithm'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 
@@ -33,7 +33,7 @@ const STATE_LABEL = { pending: 'waiting', taken: 'kept', skipped: 'skipped' }
 
 export default function OptimizeWaterDistributionVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => {
         const snap = step.snapshot

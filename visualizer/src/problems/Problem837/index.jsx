@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function New21Game() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label={`Chance of each score (window from ${step.lo} to ${step.hi})`} length={(step.dp ?? [1]).length} active={step.x}
       valueAt={i => (step.dp ? step.dp[i].toFixed(3) : '–')}
       roleAt={i => (i === step.lo ? 'window start' : i === step.hi ? 'window end' : '')} />

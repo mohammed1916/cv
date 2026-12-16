@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function BeautifulArray() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Current array" length={step.res.length} valueAt={i => step.res[i]}
       roleAt={i => step.phase === 'expand' ? (i < step.odds ? 'left' : 'right') : step.phase === 'filter' ? (step.res[i] <= run.input ? 'match' : 'dropped') : ''} />
     <output aria-label="Round">Round {step.round}; length {step.res.length}</output>

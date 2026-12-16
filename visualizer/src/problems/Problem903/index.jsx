@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function ValidPermutationsDI() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s (D/I)" length={run.input.length} active={step.i ?? -1} valueAt={i => run.input[i]} roleAt={i => i < step.i ? 'read' : ''} />
     <IndexedSequence label="dp: count by rank of last element" length={step.dp.length} valueAt={i => step.dp[i]} />
     {step.prefix && <IndexedSequence label="Prefix sums of previous dp" length={step.prefix.length} valueAt={i => step.prefix[i]} />}

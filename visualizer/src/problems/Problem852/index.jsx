@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function PeakIndex() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Mountain array (lo, mid and hi marked)" length={run.input.length} active={step.mid ?? step.lo}
       valueAt={i => run.input[i]}
       roleAt={i => (i === step.lo && i === step.hi ? 'lo = hi' : i === step.lo ? 'lo' : i === step.hi ? 'hi' : i === step.mid ? 'mid' : i > step.lo && i < step.hi ? 'range' : '')} />

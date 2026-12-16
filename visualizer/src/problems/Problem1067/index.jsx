@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PlaceSplitView from './PlaceSplitView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -36,7 +36,7 @@ const definition = {
 
 export default function DigitCountInRange() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <PlaceSplitView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Counting up to a bound one place at a time avoids listing numbers; the range answer is the upper count minus the count below low.</p>}

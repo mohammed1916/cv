@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function EvenDigitCount() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { index, value, digits, verdict, count, digitCounts } = step.snapshot
     return <>
       <div role="img" aria-label="Numbers and their digit counts" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

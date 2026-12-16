@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/unique-substrings-in-wraparound-string.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function Problem467Visualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <Problem467Scene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem467Scene run={run} step={step} />} />
 }
 
 export default withProblemStory(Problem467Visualizer, storyGuide);

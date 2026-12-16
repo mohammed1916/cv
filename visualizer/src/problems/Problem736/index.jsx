@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -34,7 +34,7 @@ const definition = {
 }
 
 export default function ParseLispExpression() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Tokens" length={run.tokens.length} active={step.token ?? -1} valueAt={i => run.tokens[i]} roleAt={i => i < step.pos ? 'read' : ''} />
     <StackLane title="Scope stack (outermost first)" items={step.scopes.map(s => `{${s.join(', ')}}`)} note={`recursion depth ${step.depth}`} />
     <output aria-label="Value">{step.value === undefined ? 'No value yet' : `Latest value: ${step.value}`}</output>

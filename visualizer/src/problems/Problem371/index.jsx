@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/sum-of-two-integers.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function Problem371Visualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <Problem371Scene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem371Scene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why}</p>} />
 }
 
 export default withProblemStory(Problem371Visualizer, storyGuide);

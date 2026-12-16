@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function ChampagneTower() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const width = step.rows[step.rows.length - 1].length
     const pad = step.rows.map(r => [...r, ...Array(width - r.length).fill(0)])
     return <>

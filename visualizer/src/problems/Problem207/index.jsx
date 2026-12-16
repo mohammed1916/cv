@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/local--207.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -24,7 +24,7 @@ const definition = {
 }
 
 function CourseScheduleVisualizer() {
-  return <StepModeWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
     storyguide={storyguide}
     getLearningSteps={getLearningSteps}

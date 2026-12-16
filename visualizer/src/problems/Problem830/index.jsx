@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function LargeGroups() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s (current run and large groups marked)" length={run.input.length} active={step.i < run.input.length ? step.i : -1}
       valueAt={i => run.input[i]}
       roleAt={i => (i === step.start && step.phase !== 'done' ? 'l' : i === step.i - 1 && step.phase !== 'done' ? 'r' : step.runs.some(([a, b]) => i >= a && i <= b) ? 'group' : '')} />

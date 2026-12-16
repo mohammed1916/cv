@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/construct-binary-tree-from-string.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function ConstructBinaryTreeFromStringVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ConstructBinaryTreeFromStringScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ConstructBinaryTreeFromStringScene run={run} step={step} />} />
 }
 
 export default withProblemStory(ConstructBinaryTreeFromStringVisualizer, storyGuide);

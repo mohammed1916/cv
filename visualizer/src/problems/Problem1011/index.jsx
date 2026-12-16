@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import authoredExamples from '../../config/examples/collection--1011.js'
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function ShipWithinDays() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.state
     const max = Math.max(1, ...s.loads, s.mid ?? 1)
     const total = run.input.weights.reduce((a, b) => a + b, 0)

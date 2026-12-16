@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function TwentyFourGame() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label={`Numbers left (depth ${step.depth})`} columns={['slot', 'value']}
       rows={step.pool.map((value, index) => ({ slot: index + 1, value: Number(value.toFixed(3)) }))} />
     <output aria-label="Current combination">{step.combine ?? (step.phase === 'done' ? (step.result ? 'Reached 24' : 'Not reachable') : 'Choose a pair')}</output>

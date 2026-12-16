@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import PointerRail from "../../components/shared/PointerRail";
 import WaterContainerStory from "./WaterContainerStory";
 import LearningScenes from "./LearningScenes";
@@ -35,7 +35,7 @@ const definition = {
 
 export default function ContainerWithMostWaterVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       storyguide={storyguide}
       getLearningSteps={getLearningSteps}

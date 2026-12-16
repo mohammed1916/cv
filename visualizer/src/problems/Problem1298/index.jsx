@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import GraphTraversalView from "../../components/shared/GraphTraversalView";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 
@@ -48,7 +48,7 @@ const definition = {
 
 export default function MaxCandiesWorkspace() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => {
         const { containedBoxes } = run.input;

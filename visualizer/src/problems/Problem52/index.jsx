@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import RecursiveCallTree from "../../components/shared/RecursiveCallTree";
 import authoredExamples from "../../config/examples/nqueensii.js";
 import { NQueensScene } from "./NQueensIIVisualizer";
@@ -32,7 +32,7 @@ const definition = {
 
 export default function NQueensIIWorkspace() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <>

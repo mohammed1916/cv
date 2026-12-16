@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples } from './algorithm'
@@ -21,7 +21,7 @@ const definition = {
 }
 
 export default function ApplyDiscountEveryNOrders() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="Customers in order" length={run.input.orders.length} active={step.k}
         valueAt={i => (step.bills[i] !== undefined ? step.bills[i] : '...')}

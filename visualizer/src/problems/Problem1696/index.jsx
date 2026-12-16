@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import View from './View'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, complexity } from './algorithm.js'
 import { learningExamples } from './learningSteps.js'
@@ -25,7 +25,7 @@ const definition = {
 }
 
 export default function Problem1696Visualizer() {
-  return <StepModeWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
     storyguide={storyGuide}
     getLearningSteps={getLearningSteps}

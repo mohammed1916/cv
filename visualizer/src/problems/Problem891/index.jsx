@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function SumOfSubsequenceWidths() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label={step.phase === 'start' ? 'nums (unsorted)' : 'nums (sorted)'} length={step.nums.length} valueAt={i => step.nums[i]} active={step.index}
         roleAt={i => (step.index >= 0 && i < step.index ? 'done' : '')} />

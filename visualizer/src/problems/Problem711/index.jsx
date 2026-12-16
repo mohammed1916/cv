@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function NumberOfDistinctIslandsII() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Grid (island highlighted)" matrix={run.grid}
       activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null}
       highlightedCells={step.island.map(([row, col]) => ({ row, col }))} />

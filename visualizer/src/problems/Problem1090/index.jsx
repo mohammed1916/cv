@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function LargestValuesFromLabels() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Items" length={run.input.values.length} valueAt={index => `${run.input.values[index]} (label ${run.input.labels[index]})`} active={step.index} />
     <output aria-label="Running total">{`Total ${step.total} from ${step.taken} of ${run.input.num_wanted} wanted items`}</output>
   </>} renderReasoning={() => <>

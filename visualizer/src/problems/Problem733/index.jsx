@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function FloodFill() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid label="Image (the fill frontier is on the stack)" matrix={step.grid}
       activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null}
       highlightedCells={step.painted.map(([row, col]) => ({ row, col }))}

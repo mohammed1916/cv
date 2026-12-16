@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 
 const definition = {
@@ -39,7 +39,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function LastPersonToFitInTheBus() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <h3>Boarding so far</h3>
     <RowTable rows={step.rows} />

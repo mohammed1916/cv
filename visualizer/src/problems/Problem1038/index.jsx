@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function GreaterSumTree() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <BinaryTreeLane title="Input tree" root={run.root} roles={step.node === null ? {} : { [step.node]: 'active' }} />
     <output aria-label="Running sum">{`Running sum ${step.running}${step.original === null ? '' : `, node ${step.original} stores ${step.running}`}`}</output>
   </>} renderReasoning={({ step }) => <>

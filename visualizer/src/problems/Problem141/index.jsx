@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamplesOr } from "../../config/examplesRegistry";
 import CycleStory from "./CycleStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -35,7 +35,7 @@ const definition = {
 
 export default function LinkedListCycleVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <CycleStory story={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

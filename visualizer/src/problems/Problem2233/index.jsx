@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import storyguide from './storyGuide.json'
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function MaximumProductAfterIncrements() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ step }) => <>
     <IndexedSequence label="sorted values as a min-heap" length={step.heap.length} valueAt={i => step.heap[i]} active={step.at}
       roleAt={i => (i === 0 ? 'smallest' : '')} />

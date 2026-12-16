@@ -2,7 +2,7 @@ import authoredExamples0 from '../../config/examples/collection--1190.js';
 
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
 
@@ -19,7 +19,7 @@ const definition = {
 };
 
 function ReverseInParentheses() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     const text = run.input.s;
     return <>

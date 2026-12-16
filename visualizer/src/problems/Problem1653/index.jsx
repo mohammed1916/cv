@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyguide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
@@ -29,7 +29,7 @@ function prefixCosts(s) {
 }
 
 export default function MinimumDeletionsBalancedString() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => {
       const { s, index, char, bCount, deleted, choice } = step.snapshot

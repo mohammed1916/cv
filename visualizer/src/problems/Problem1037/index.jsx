@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -39,7 +39,7 @@ function Plot({ points }) {
 }
 
 export default function BoomerangWorkspace() {
-  return <StepModeWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
     renderVisual={({ run, step }) => <>
       <Plot points={run.input} />

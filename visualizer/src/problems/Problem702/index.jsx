@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function SearchUnknownSize() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const shown = Math.max(...step.reads, run.arr.length - 1) + 1
     return <>
       <IndexedSequence label="Reader (indices probed so far)" length={shown} active={step.probe ?? -1}

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 
 const definition = {
@@ -20,7 +20,7 @@ const definition = {
 }
 
 export default function CarPooling() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { capacity, delta, load, stop } = step.state
     return <div>
       <div role="img" aria-label="Load by stop" style={{ display: 'flex', alignItems: 'flex-end', gap: 4, height: 120, fontFamily: 'monospace', fontSize: '.7rem' }}>

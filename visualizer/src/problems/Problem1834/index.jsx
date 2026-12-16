@@ -1,5 +1,5 @@
 import authoredExamples from '../../config/examples/collection--1834.js';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import SingleCpuScheduleView from '../../components/shared/SingleCpuScheduleView';
 import { teachingDefinition } from './teaching.js';
 import withProblemStory from '../../components/shared/withProblemStory';
@@ -9,7 +9,7 @@ import LearningScenes, { getLearningSteps } from './LearningScenes';
 const definition = { ...teachingDefinition, examples: authoredExamples, question: 'Return the order in which a single CPU processes arriving tasks.',
   intuition: 'Keep arrived tasks in a ready set. When the CPU is free, run the shortest ready task to completion; if none is ready, jump the clock to the next arrival.' };
 function Visualizer() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     storyguide={storyGuide}
     getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}

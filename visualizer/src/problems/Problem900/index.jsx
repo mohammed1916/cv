@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -33,7 +33,7 @@ const definition = {
 }
 
 export default function RLEIterator() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ step }) => <>
       <IndexedSequence label="Encoding (even index = count, odd index = value)" length={step.enc.length} valueAt={i => step.enc[i]} active={step.i < step.enc.length ? step.i : -1}
         roleAt={i => (i < step.i ? 'consumed' : '')} />

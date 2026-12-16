@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import storyguide from './storyGuide.json'
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function GraphConnectivityWithThreshold() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Cities (value shows each city's group root)" length={run.input.n} indexOffset={1}
       valueAt={i => `root ${step.roots[i + 1]}`}
       roleAt={i => (step.pair?.includes(i + 1) ? 'pair' : '')} />

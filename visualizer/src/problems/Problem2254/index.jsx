@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import VideoPlatformScene from './VideoPlatformScene'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -21,7 +21,7 @@ const definition = {
 }
 
 export default function DesignVideoSharingPlatform() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <VideoPlatformScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <VideoPlatformScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Freed ids are kept in order so the next upload takes the smallest one. Missing videos return the sentinel values instead of changing anything.</p>
   </>} />

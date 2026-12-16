@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function MinimizeMaxDistance() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Gaps between stations" length={run.gaps.length} valueAt={i => run.gaps[i]} />
     <AnswerRangeBar title="Largest allowed gap" min={0} max={Math.max(...run.gaps)} low={step.lo} high={step.hi} probe={step.mid} verdict={step.feasible} />
     <output aria-label="Limit">

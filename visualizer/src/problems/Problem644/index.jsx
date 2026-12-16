@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function MaximumAverageSubarray() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Values" length={run.nums.length} valueAt={i => run.nums[i]} />
     <AnswerRangeBar title="Average search" min={Math.min(...run.nums)} max={Math.max(...run.nums)}
       low={step.lo} high={step.hi} probe={step.mid} verdict={step.feasible} />

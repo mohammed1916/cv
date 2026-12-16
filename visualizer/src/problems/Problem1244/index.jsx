@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -42,7 +42,7 @@ function readBoard(state) {
 }
 
 export default function DesignALeaderboard() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { players, top } = readBoard(step.state)
     const k = top ? top.k : 0
     return <>

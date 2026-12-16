@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm'
 import storyguide from './storyGuide.json'
@@ -50,7 +50,7 @@ function CardsScene({ run, step }) {
 
 export default function CardPoints() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       storyguide={storyguide}
       getLearningSteps={getLearningSteps}

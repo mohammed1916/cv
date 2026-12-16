@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function MinimumAreaRectangleII() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Points" length={run.input.length} valueAt={i => run.input[i].join(', ')} />
     <CoordinatePlane title="Corner (active), arms (kept) and closing corner (excluded)" points={[
       ...run.input.map(([x, y]) => ({ x, y, role: '' })),

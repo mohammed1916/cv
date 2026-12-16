@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/construct-the-rectangle.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function RectangleVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RectangleScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RectangleScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RectangleVisualizer, storyGuide);

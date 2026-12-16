@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import StackOperationView from '../../components/shared/StackOperationView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function AsteroidCollision() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Asteroids in order (the current one is marked)" length={run.input.length} active={step.index}
       valueAt={i => run.input[i]}
       roleAt={i => (i < step.index ? 'done' : '')} />

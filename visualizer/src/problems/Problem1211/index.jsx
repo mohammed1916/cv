@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, sampleText } from './algorithm'
 
 const definition = {
@@ -46,7 +46,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function QueriesQualityAndPercentage() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <StageStrip phases={definition.phases} current={step.phase} />
     <CurrentTable table={step.table} />
   </>} renderReasoning={() => <>

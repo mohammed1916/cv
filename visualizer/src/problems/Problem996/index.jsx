@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
@@ -34,7 +34,7 @@ const definition = {
 }
 
 export default function NumberOfSquarefulArrays() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const sorted = [...run.input.nums].sort((a, b) => a - b)
     return <>
       <IndexedSequence label="Sorted values (used marks a placed value)" length={sorted.length} valueAt={j => sorted[j]} active={step.index ?? -1}

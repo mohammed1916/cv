@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function FourDivisors() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Numbers" length={run.input.nums.length} valueAt={index => run.input.nums[index]} roleAt={index => (step.qualifies.includes(index) ? 'four divisors' : '')} active={step.index ?? -1} />
     <RecordStateTable label="Divisors of the current number" columns={['number', 'divisors', 'count', 'added']}
       activeRow={step.index ?? -1}

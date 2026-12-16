@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/sliding-window-median.js';
@@ -27,7 +27,7 @@ const definition = {
 }
 
 function SlidingWindowMedianVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <TwoHeapWindowScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <TwoHeapWindowScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SlidingWindowMedianVisualizer, storyGuide);

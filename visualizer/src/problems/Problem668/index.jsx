@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 
 const cell = { border: '1px solid var(--border)', padding: '4px 8px', textAlign: 'right', fontFamily: 'monospace' }
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function KthMultiplication() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { m, n, k } = run.input
     const hasMid = step.mid !== null && step.mid !== undefined
     return <>

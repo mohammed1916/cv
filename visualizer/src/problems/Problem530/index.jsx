@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/minimum-absolute-difference-in-bst.js';
@@ -28,7 +28,7 @@ const definition = {
 };
 
 function MinimumAbsoluteDifferenceInBSTVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <MinimumAbsoluteDifferenceInBSTScene run={run} step={step} />} />;
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <MinimumAbsoluteDifferenceInBSTScene run={run} step={step} />} />;
 }
 
 export default withProblemStory(MinimumAbsoluteDifferenceInBSTVisualizer, storyGuide);

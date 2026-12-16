@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import DPDependencyView from '../../components/shared/DPDependencyView'
 import { Vars } from './SeqKit'
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function DiceRollsVisual() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     const done = step.phase === 'done'
     const values = done ? [s.prev] : [s.prev, s.cur ?? s.prev.map(() => null)]

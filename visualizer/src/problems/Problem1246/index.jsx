@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RangeTableView from './RangeTableView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
 
 export default function Problem1246PalindromeRemoval() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RangeTableView run={run} step={step} />}
       renderReasoning={() => (

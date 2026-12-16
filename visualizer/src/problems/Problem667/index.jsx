@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function BeautifulArrangement() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Permutation (zig-zag from both ends, then the rest in order)" length={step.perm.length || 1} active={step.perm.length - 1}
       valueAt={i => (step.perm[i] ?? '…')}
       roleAt={i => (step.k === undefined ? '' : i > step.k ? 'tail' : i % 2 === 0 ? 'from lo' : 'from hi')} />

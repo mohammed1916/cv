@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyGuide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
@@ -42,7 +42,7 @@ function Ranking({ order, total, takenBy, current }) {
 }
 
 export default function StoneGameVI() {
-  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { alice, bob } = run.input
     const { total, taken, aliceSum, bobSum, current, order } = step.snapshot
     const takenBy = new Map(taken.map(t => [t.stone, t.player]))

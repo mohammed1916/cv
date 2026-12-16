@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PointerTracksView from './PointerTracksView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 
 export default function SmallestCommonElement() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <PointerTracksView run={run} step={step} />}
       renderReasoning={({ run, step }) => (

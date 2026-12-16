@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function PairChain() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const intervals = step.sorted.map((pair, i) => ({
       start: pair[0], end: pair[1], group: 'pairs', label: `[${pair[0]}, ${pair[1]}]`,
       role: i === step.index ? (step.take ? 'merged' : 'current') : step.kept.includes(i) ? 'kept' : i < step.index ? 'rejected' : 'pending',

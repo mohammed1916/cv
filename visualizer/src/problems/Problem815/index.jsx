@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -33,7 +33,7 @@ const definition = {
   ],
 }
 export default function BusRoutes() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Bus routes (index = bus)" length={run.input.routes.length} active={step.bus} valueAt={i => `[${run.input.routes[i].join(',')}]`} roleAt={i => step.seenBuses.includes(i) ? 'boarded' : ''} />
     <StackLane title="BFS queue: stop@buses (front first)" items={step.queue.map(([s, d]) => `${s}@${d}`)} note={`source ${run.input.source}, target ${run.input.target}`} />
     <IndexedSequence label="Stops seen" length={step.seenStops.length} active={-1} valueAt={i => step.seenStops[i]} />

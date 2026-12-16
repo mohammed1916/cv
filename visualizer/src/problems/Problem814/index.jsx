@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
   ],
 }
 export default function BinaryTreePruning() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <BinaryTreeLane title="Tree (red = pruned)" root={run.display} roles={step.roles} tags={step.tags} />
     <IndexedSequence label="Current tree (level order)" length={step.treeShape.length} active={-1} valueAt={i => step.treeShape[i] === null ? 'null' : step.treeShape[i]} />
   </>} renderReasoning={({ step }) => <>

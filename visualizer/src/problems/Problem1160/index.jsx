@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function FormableWordsWorkspace() {
-  return <StepModeWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
     renderVisual={({ step }) => {
       const s = step.snapshot

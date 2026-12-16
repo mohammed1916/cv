@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -28,7 +28,7 @@ function groupsOf(step) {
 }
 
 export default function Problem990() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <section aria-label="Groups of variables that must be equal" style={{ display: 'grid', gap: 6 }}>
       <h3 style={{ margin: 0 }}>Groups of equal variables</h3>
       <p data-groups style={{ margin: 0, color: 'var(--text)', fontFamily: 'var(--mono, monospace)' }}>{groupsOf(step) || 'none yet'}</p>

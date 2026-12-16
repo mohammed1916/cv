@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -43,7 +43,7 @@ function Stones({ step }) {
 }
 
 export default function LastStoneWorkspace() {
-  return <StepModeWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
     renderVisual={({ step }) => <>
       <Stones step={step} />

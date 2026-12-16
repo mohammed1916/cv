@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 
 const STAGE = {
@@ -41,7 +41,7 @@ function StageStrip({ phases, current }) {
 }
 
 export default function TournamentWinners() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <StageStrip phases={phases} current={step.phase} />
     <RowTable rows={step.rows} caption={STAGE[step.phase] ?? 'Working table'} />
   </>} renderReasoning={() => <>

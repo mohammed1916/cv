@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -36,7 +36,7 @@ const definition = {
 const DIRECTION_LABEL = { down: 'down', up: 'up', right: 'right', left: 'left' }
 
 export default function Problem999() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const board = run.input.board
     const [rr, rc] = run.rook
     const rayKeys = new Set(step.ray.map(([r, c]) => `${r},${c}`))

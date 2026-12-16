@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import storyguide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
 import { edgeExamples } from './learningSteps'
@@ -21,7 +21,7 @@ const definition = {
 }
 
 export default function ArrayGameWinner() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { champion, wins, k, queue, challenger } = step.snapshot
     return <>
       <div role="img" aria-label="Champion and challenger" style={{ display: 'flex', gap: 16, alignItems: 'center' }}>

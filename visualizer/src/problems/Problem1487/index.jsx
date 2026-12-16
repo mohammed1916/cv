@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyguide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
@@ -35,7 +35,7 @@ function Chip({ children, background, outline, title }) {
 }
 
 export default function UniqueFileNames() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { names } = run.input
     const { index, current: requestedName, candidate, used, result, nextSuffix } = step.snapshot
     const current = index ?? -1

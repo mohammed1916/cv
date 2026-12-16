@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PagedGrid from '../../components/shared/PagedGrid'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +28,7 @@ const definition = {
   ],
 }
 export default function BricksFallingWhenHit() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <PagedGrid label="Brick grid" rows={run.input.grid.length} columns={run.input.grid[0].length} cellAt={(r, c) => {
       const v = step.g[r][c], attached = step.attached[r][c], current = step.cell && step.cell[0] === r && step.cell[1] === c
       const label = current ? 'current hit' : v === 1 ? (attached ? 'stable' : 'loose') : v === 0 ? 'removed' : 'empty'

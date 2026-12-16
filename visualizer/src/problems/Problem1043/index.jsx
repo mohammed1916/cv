@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -53,7 +53,7 @@ function Blocks({ run, step }) {
 }
 
 export default function PartitionWorkspace() {
-  return <StepModeWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
     renderVisual={({ run, step }) => <>
       <Blocks run={run} step={step} />

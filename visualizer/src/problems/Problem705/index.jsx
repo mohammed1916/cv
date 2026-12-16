@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import OperationLog from '../../components/shared/OperationLog'
 import HashSetBucketsView from './HashSetBucketsView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function HashSet() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <HashSetBucketsView step={step} />
     <OperationLog title="Operations" ops={step.log ?? []} current={step.op ?? -1} />
   </>} renderReasoning={({ step }) => <>

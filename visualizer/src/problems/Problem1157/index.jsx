@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function OnlineMajorityInSubarray() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.arr.length} valueAt={i => run.input.arr[i]} active={-1}
       roleAt={i => (step.range && i >= step.range[0] && i <= step.range[1] ? 'in range' : '')} />
     <output aria-label="Answers">{`Answers so far: [${step.answers.join(', ')}]`}</output>

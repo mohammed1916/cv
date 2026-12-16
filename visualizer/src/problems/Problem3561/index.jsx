@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import storyguide from './storyGuide.json'
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function AdjacentRemovals() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input letters" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.at ?? -1}
       roleAt={i => (i < (step.at ?? -1) ? 'read' : '')} />
     <output aria-label="Stack">{`Stack: ${step.stack.join('') || 'empty'}`}</output>

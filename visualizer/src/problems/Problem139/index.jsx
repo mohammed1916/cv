@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import WordBreakStory from "./WordBreakStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -31,7 +31,7 @@ const definition = {
 
 export default function WordBreakVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <WordBreakStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

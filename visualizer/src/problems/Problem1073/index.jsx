@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function NegabinarySum() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Answer digits, most significant first" length={step.written.length} valueAt={index => step.written[index]} active={step.written.length - 1} />
     <output aria-label="Carry">{`Carry: ${step.carry ?? 0}`}</output>
   </>} renderReasoning={() => <>

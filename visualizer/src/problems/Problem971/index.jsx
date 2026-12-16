@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function FlipToMatchPreorder() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     for (const v of step.flipped) roles[run.root && findId(run.root, v)] = 'match'
     if (step.node !== null) roles[step.node] = step.phase === 'fail' ? 'pruned' : 'active'

@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/group-anagrams.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap, VISUAL_MAX_WORDS } from './algorithm';
@@ -26,7 +26,7 @@ const definition = {
 };
 
 function GroupAnagramsVisualizer() {
-  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <GroupAnagramsScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     {step.why && <p>{step.why}</p>}

@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/permutations.js';
@@ -28,7 +28,7 @@ const definition = {
 }
 
 function PermutationsVisualizer() {
-  return <StepModeWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace storyguide={storyGuide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} definition={definition} renderVisual={({ run, step }) => <PermutationsScene run={run} step={step} />} />
 }
 

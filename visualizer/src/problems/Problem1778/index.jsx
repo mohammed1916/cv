@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem1778View from './Problem1778View'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function Problem1778Visualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1778View run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <Problem1778View run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The robot never sees the whole grid. It explores by probing and stepping, remembers every cell it visits, and then finds the fewest steps over those remembered cells.</p>
   </>} />

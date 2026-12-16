@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
@@ -29,7 +29,7 @@ function BracketView({ step }) {
 }
 
 export default function MinimumRemoveVisual() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ step }) => <BracketView step={step} />}
     renderReasoning={() => <p>Every closer that finds a waiting opener pairs with it. A closer with nothing waiting, and any opener still waiting at the end, cannot be part of a valid pair, so those brackets are the only ones removed.</p>} />
 }

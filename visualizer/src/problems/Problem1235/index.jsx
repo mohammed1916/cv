@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,7 +26,7 @@ const definition = {
 }
 
 export default function JobScheduling() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <table aria-label="Jobs sorted by end time">
       <thead><tr><th>Job</th><th>Start</th><th>End</th><th>Profit</th><th>best[k]</th><th>role</th></tr></thead>
       <tbody>{run.jobs.map((job, i) => {

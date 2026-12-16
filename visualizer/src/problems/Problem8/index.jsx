@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { Scanner } from "./AtoiVisualizer";
 import { INT_MIN, INT_MAX, code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -34,7 +34,7 @@ const definition = {
 
 export default function StringToIntegerAtoiVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       storyguide={storyguide}
       getLearningSteps={getLearningSteps}

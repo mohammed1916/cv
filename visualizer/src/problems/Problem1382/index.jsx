@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function BalanceBst() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <BinaryTreeLane title="Input tree" root={run.root} roles={{}} />
     <IndexedSequence label="Sorted values" length={run.values.length} valueAt={i => run.values[i]} active={step.mid}
       roleAt={i => (step.mid >= 0 && i >= step.low && i <= step.high ? 'range' : '')} />

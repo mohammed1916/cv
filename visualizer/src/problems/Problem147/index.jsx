@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/insertion-sort-list.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function InsertionSortListVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <InsertionSortListScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <InsertionSortListScene run={run} step={step} />} />
 }
 
 export default withProblemStory(InsertionSortListVisualizer, storyGuide);

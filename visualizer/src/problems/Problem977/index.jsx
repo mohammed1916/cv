@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -43,7 +43,7 @@ function Output({ values, write }) {
 }
 
 export default function Problem977() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const nums = run.input.nums
     const hasPointers = step.l !== null
     return <>

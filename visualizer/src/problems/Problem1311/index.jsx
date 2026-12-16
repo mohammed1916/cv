@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function WatchedVideos() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <GraphTraversalView title="Friend network (BFS)" n={run.input.friends.length} edges={run.edges}
       labels={run.input.friends.map((_, i) => `P${i}`)} current={step.current} visited={step.visited}
       done={step.done} frontier={step.frontier} frontierTitle="Queue" />

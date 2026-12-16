@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,7 +26,7 @@ const definition = {
   ],
 }
 export default function LetterCasePermutation() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Input characters" length={run.input.length} active={step.phase === 'done' ? -1 : step.index} valueAt={i => run.input[i]} roleAt={i => i < step.index ? 'fixed' : ''} />
     <IndexedSequence label="Current prefix" length={Math.max(step.path.length, 1)} valueAt={i => step.path[i] ?? ' '} />
     <IndexedSequence label="Results so far (latest 16)" length={Math.min(step.count, 16)} valueAt={i => run.result[Math.max(0, step.count - 16) + i]} indexOffset={Math.max(0, step.count - 16)} />

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
@@ -43,7 +43,7 @@ function WindowView({ step }) {
 }
 
 export default function BalancedStringVisual() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ step }) => <WindowView step={step} />}
     renderReasoning={() => <p>The letters outside the replacement window must each fit within the target. Growing the window on the right and shrinking it on the left finds the shortest valid window.</p>} />
 }

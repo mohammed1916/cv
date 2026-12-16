@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -22,7 +22,7 @@ const definition = {
 }
 
 export default function ReachANumber() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const sums = step.sums || [0]
     return <>
       <IndexedSequence label="Running sums after k steps" length={sums.length} active={sums.length - 1} valueAt={i => sums[i]} roleAt={i => sums[i] >= step.goal ? 'past target' : ''} />

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function CrackingTheSafe() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Answer built so far (reverse order)" length={step.ans.length} active={step.ans.length - 1} valueAt={i => step.ans[i]} />
     <output aria-label="Current edge">Node: "{step.node || '(empty)'}" {step.edge ? `| edge: ${step.edge}` : ''} | depth {step.depth}</output>
     <output aria-label="Coverage">Passwords marked: {step.seen} / {step.total}</output>

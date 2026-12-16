@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function TriplesAndZero() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Pair AND values (value : count)" length={step.pairs.length}
       valueAt={i => `${step.pairs[i][0]} : ${step.pairs[i][1]}`} />
     <HashMapView maps={[{ name: 'pairs', isSet: false, keyLabel: 'pair AND', valueLabel: 'ordered pairs', entries: step.pairs }]} />

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -36,7 +36,7 @@ function RowTable({ label, rows }) {
 }
 
 export default function StudentsWithInvalidDepartments() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <RowTable label="Current rows" rows={step.rows} />
     {step.phase === 'output' && <p>Invalid students: {step.rows.map(r => r.name).join(', ') || 'none'}</p>}
   </>} renderReasoning={() => <>

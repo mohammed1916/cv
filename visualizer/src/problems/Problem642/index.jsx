@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import TrieStateDiagram from '../../components/shared/TrieStateDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -51,7 +51,7 @@ function buildPrefixTree(sentences, times) {
 }
 
 export default function DesignAutocomplete() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { nodes, byId } = buildPrefixTree(run.input.sentences, run.input.times)
     let active = step.phase === 'save' ? '' : step.typed
     while (active && !byId.has(active)) active = active.slice(0, -1)

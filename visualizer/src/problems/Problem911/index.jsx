@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function OnlineElection() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Vote times" length={run.input.times.length} active={step.vote} valueAt={i => run.input.times[i]} />
     <IndexedSequence label="Person voted for" length={run.input.persons.length} active={step.vote} valueAt={i => run.input.persons[i]} />
     <IndexedSequence label="Leader after each vote" length={step.leaders.length} active={step.vote} valueAt={i => step.leaders[i]} />

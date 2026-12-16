@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import OperationLog from '../../components/shared/OperationLog'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function CompleteBinaryTreeInserter() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     step.candidates.forEach(i => { roles[i] = 'visited' })
     if (step.node >= 0) roles[step.node] = 'active'

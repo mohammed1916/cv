@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { sql, code, python, phases, inputLabel, complexity, examples, buildTrace, parseInput } from './algorithm'
 import storyguide from './storyGuide.json'
@@ -42,7 +42,7 @@ function Rows({ columns = [], rows = [] }) {
 }
 
 export default function InvalidTweets() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <>
     <ol aria-label="Query clauses" style={{ listStyle: 'none', padding: 0, margin: '0 0 10px', display: 'flex', flexWrap: 'wrap', gap: 6 }}>
       {CLAUSES.map(clause => <li key={clause.line} aria-current={step.activeLine === clause.line ? 'step' : undefined} style={{
         fontFamily: 'monospace', padding: '4px 8px', borderRadius: 6,

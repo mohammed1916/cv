@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function SameConsecutiveDifferences() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label={`Digits (${run.input.n} needed)`} length={run.input.n} active={step.digits.length - 1}
       valueAt={i => (i < step.digits.length ? step.digits[i] : '·')} />
     <output aria-label="Found">{`Found so far: ${step.results.length ? step.results.join(', ') : 'none'}`}</output>

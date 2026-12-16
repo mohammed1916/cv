@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function EquivalentDominoPairs() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const dominoes = run.input.map(([a, b]) => `${a}-${b}`)
     const pointers = s.index >= 0 && s.index < dominoes.length ? { domino: s.index } : {}

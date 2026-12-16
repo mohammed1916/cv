@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function PathsWithMaxScore() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <MatrixGrid matrix={run.board.map(row => [...row])} label="Board" activeCell={{ row: step.row, col: step.col }} />
     <MatrixGrid matrix={step.table} label="Best score from S (· = not reached)" activeCell={{ row: step.row, col: step.col }} />
     <output aria-label="Status">{step.message}</output>

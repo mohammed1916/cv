@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/serialize-deserialize.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function SerializeDeserializeVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeDeserializeScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why ?? step.message}</p>} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeDeserializeScene run={run} step={step} />} renderReasoning={({ step }) => <p>{step.why ?? step.message}</p>} />
 }
 
 export default withProblemStory(SerializeDeserializeVisualizer, storyGuide);

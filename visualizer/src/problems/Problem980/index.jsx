@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 const CELL = 52
 
 export default function Problem980() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const grid = run.input.grid
     const order = new Map(step.path.map((p, i) => [`${p[0]},${p[1]}`, i + 1]))
     const at = step.at ? `${step.at[0]},${step.at[1]}` : null

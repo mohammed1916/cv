@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel } from './algorithm'
 import SqlStages from './SqlStages'
@@ -18,7 +18,7 @@ const definition = {
 }
 
 export default function SqlStageVisual() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     // Counting phases: show the per-project counts as a shared frequency table, with the project just counted highlighted.
     const counting = step.phase === 'count' || step.phase === 'max'
     const entries = counting ? step.rows.map(row => [row.project_id, row.employees]) : []

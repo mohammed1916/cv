@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, inputLabel, complexity, examples } from './algorithm'
 
@@ -14,7 +14,7 @@ const definition = {
 const CAPACITY = 5000
 
 export default function ApplesBasketVisual() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { sorted, taken, index, total, count, fits } = step.snapshot
     const pct = Math.min(100, (total / CAPACITY) * 100)
     return <>

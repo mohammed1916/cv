@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/length-of-last-word.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function LengthOfLastWordVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <LengthOfLastWordScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <LengthOfLastWordScene run={run} step={step} />} />
 }
 
 export default withProblemStory(LengthOfLastWordVisualizer, storyGuide);

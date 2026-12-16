@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function CarFleet() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Cars sorted by position (nearest target first): position" length={run.cars.length} active={step.index} valueAt={i => run.cars[i].p} roleAt={i => (step.leaders.includes(i) ? 'left' : '')} />
     <IndexedSequence label="Speed" length={run.cars.length} active={step.index} valueAt={i => run.cars[i].s} />
     <IndexedSequence label="Arrival time alone (hours)" length={run.cars.length} active={step.index} valueAt={i => Number(((run.input.target - run.cars[i].p) / run.cars[i].s).toFixed(2))} />

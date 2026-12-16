@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 import './SeqKit.css'
@@ -21,7 +21,7 @@ const definition = {
 }
 
 export default function DuplicateZeros() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { arr, n, src, last, value } = step.state
     const pointers = {}
     if (src !== null) pointers.r = src

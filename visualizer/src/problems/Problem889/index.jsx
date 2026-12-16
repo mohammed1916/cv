@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, partialTree, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function ConstructFromPreAndPostorder() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const { preorder, postorder } = run.input
       const hasRange = step.preLo !== null

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HeapView from '../../components/shared/HeapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -34,7 +34,7 @@ const definition = {
 }
 
 export default function MinRefuelStops() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const pts = run.points
     return <>
       <IndexedSequence label="Positions along the road (last = target)" length={pts.length} active={step.index} valueAt={i => pts[i][0]} roleAt={i => i === pts.length - 1 ? 'right' : i < step.index ? 'written' : ''} />

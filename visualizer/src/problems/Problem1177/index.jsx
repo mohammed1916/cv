@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
@@ -30,7 +30,7 @@ function ParityRow({ letters }) {
 }
 
 export default function CanMakePalindromeFromSubstring() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { text, query, letters, need, k, answer, answers, index } = step.snapshot
     const [l, r] = query ?? [-1, -2]
     const chars = [...text]

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 // Folder tree built from the stored full paths: each path is one node, and its value sits on that node.
@@ -54,7 +54,7 @@ const definition = {
 }
 
 export default function DesignFileSystem() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <FolderTree entries={step.entries} />
     <output aria-label="Current step">{step.message}</output>
   </>} renderReasoning={() => <>

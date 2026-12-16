@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,7 +26,7 @@ const definition = {
   ],
 }
 export default function SplitArraySameAverage() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="nums (shaded = already absorbed into the sets)" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => i <= step.index ? 'used' : ''} />
     <IndexedSequence label="Reachable sum count per subset size j" length={step.sizes.length} active={step.k} valueAt={j => step.sizes[j]} roleAt={j => step.ks.includes(j) ? 'candidate' : ''} />
     {step.sums && step.sums.length > 0 && <IndexedSequence label={`Reachable sums with exactly ${step.k} items (sorted)`} length={step.sums.length} active={step.sums.indexOf(step.target)} valueAt={i => step.sums[i]} roleAt={i => step.sums[i] === step.target ? 'target' : ''} />}

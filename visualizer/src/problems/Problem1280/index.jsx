@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 
 const definition = {
@@ -23,7 +23,7 @@ function RowTable({ rows }) {
 }
 
 export default function StudentsAndExaminations() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <h3>Student and subject pairs</h3>
     <RowTable rows={step.rows} />
   </>} renderReasoning={() => <>

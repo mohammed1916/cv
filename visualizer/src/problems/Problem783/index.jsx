@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import TreeWalkView from '../../components/shared/TreeWalkView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -26,7 +26,7 @@ const definition = {
   ],
 }
 export default function MinimumDistanceBST() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const roles = {}
     step.visited.forEach(id => { roles[id] = 'visited' })
     if (step.current !== null) roles[step.current] = 'active'

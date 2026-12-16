@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -46,7 +46,7 @@ function NumberLine({ lists, values, range, best }) {
 }
 
 export default function SmallestRange() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <table aria-label="List pointers">
       <thead><tr><th>List</th><th>Values</th><th>Current</th></tr></thead>
       <tbody>{run.input.map((list, i) => <tr key={i}>

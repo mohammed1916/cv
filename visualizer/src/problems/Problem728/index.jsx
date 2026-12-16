@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function SelfDividingNumbers() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label={`Digits of ${step.n}`} columns={['digit', 'divides?']}
       rows={step.digits.map(d => ({ digit: d.digit, 'divides?': d.divides ? 'yes' : 'no' }))} activeRow={-1} />
     <output aria-label="Kept so far">{`Kept so far: ${step.result.join(', ') || 'none'}`}</output>

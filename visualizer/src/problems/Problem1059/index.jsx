@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RouteGraphView from './RouteGraphView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -41,7 +41,7 @@ const definition = {
 
 export default function AllPathsToDestination() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <RouteGraphView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} The search keeps the current path; returning to a node on that path is a cycle, and any dead end other than the destination ends the search as false.</p>}

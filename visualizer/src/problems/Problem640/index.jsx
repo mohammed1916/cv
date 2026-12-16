@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function SolveEquation() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const row = (name, side) => ({ side: name, 'x coefficient': side.coefficient, constant: side.constant })
     const rows = [row('left', step.left), row('right', step.right)]
     if (step.a !== null) rows.push({ side: 'left − right', 'x coefficient': step.a, constant: step.b })

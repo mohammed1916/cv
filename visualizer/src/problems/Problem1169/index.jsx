@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import RecordStateTable from "../../components/shared/RecordStateTable";
 import { Sequence, Vars } from "./SeqKit";
 import { code, python, phases, parseInput, buildTrace } from "./algorithm";
@@ -31,7 +31,7 @@ const definition = {
 
 export default function InvalidTransactionsVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => {
         const s = step.snapshot

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import TreePairView from './TreePairView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
 
 export default function Problem1214TwoSumBSTs() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <TreePairView run={run} step={step} />}
       renderReasoning={() => (

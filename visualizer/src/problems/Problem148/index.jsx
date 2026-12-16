@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
 }
 
 export default function SortListVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <StackLane title={step.phase === 'merge' ? 'Left run' : 'Current list'} items={(step.phase === 'merge' ? step.scene.left : step.scene.segment)?.map(String) || []}
       note={step.scene.slow !== null && step.scene.slow !== undefined ? `slow at ${step.scene.slow}, fast at ${step.scene.fast}` : undefined} />
     {step.phase === 'merge' && <StackLane title="Right run" items={step.scene.right.map(String)} />}

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel, idea } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
@@ -15,7 +15,7 @@ const definition = {
 }
 
 export default function ZigzagDecrementsVisual() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const s = step.snapshot
       const values = s.nums

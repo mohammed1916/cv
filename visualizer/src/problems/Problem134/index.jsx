@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import GasStationStory from "./GasStationStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -33,7 +33,7 @@ const definition = {
 
 export default function GasStationVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <GasStationStory story={run} step={step} />

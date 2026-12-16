@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
 import storyGuide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
@@ -42,7 +42,7 @@ function CoverageGrid({ n, i }) {
 }
 
 export default function OddLengthSum() {
-  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { arr } = run.input
     const { i, left, right, odd, total } = step.snapshot
     return <>

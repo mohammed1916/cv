@@ -1,5 +1,5 @@
 import authoredExamples0 from '../../config/examples/collection--1879.js';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { teachingDefinition } from './teaching';
 import { AssignmentView } from './AssignmentView.jsx';
 import withProblemStory from '../../components/shared/withProblemStory';
@@ -10,7 +10,7 @@ import './Assignment.css';
 const definition = { ...teachingDefinition, examples: authoredExamples0 };
 
 function Visualizer() {
-  return <StepModeWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyGuide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <AssignmentView step={step} />}
     renderReasoning={() => <>

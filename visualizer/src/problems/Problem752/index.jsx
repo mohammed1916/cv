@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function OpenTheLock() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <output aria-label="Current state">Current: {step.node || '-'} | moves {step.steps} | queue {step.queueSize} | seen {step.seen}</output>
     <StackLane title="Newly queued" items={step.fresh} note="neighbours added" />
     <StackLane title="Blocked by dead ends" items={step.blocked} />

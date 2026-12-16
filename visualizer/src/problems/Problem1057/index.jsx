@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BikePlaneView from './BikePlaneView'
 import { buildTrace, parseInput, code, python } from './algorithm.js'
 
@@ -38,7 +38,7 @@ const definition = {
 
 export default function CampusBikes() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <BikePlaneView run={run} step={step} />}
       renderReasoning={({ step }) => <p>{step.message} Each pair is taken in order of distance, so the closest free pairs are assigned first; a worker or bike is never used twice.</p>}

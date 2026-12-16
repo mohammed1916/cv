@@ -2,7 +2,7 @@ import authoredExamples0 from '../../config/examples/collection--1189.js';
 
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import IndexedSequence from '../../components/shared/IndexedSequence';
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm';
 
@@ -21,7 +21,7 @@ const definition = {
 const NEED = { b: 1, a: 1, l: 2, o: 2, n: 1 };
 
 function MaximumBalloons() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.snapshot;
     return <>
       <IndexedSequence label="Characters in the text" length={run.input.text.length} active={s.index ?? -1}

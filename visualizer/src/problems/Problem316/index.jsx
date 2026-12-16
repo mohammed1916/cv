@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/remove-duplicate-letters.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function RemoveDuplicateLettersVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveDuplicateLettersScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <RemoveDuplicateLettersScene run={run} step={step} />} />
 }
 
 export default withProblemStory(RemoveDuplicateLettersVisualizer, storyGuide);

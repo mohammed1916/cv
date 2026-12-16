@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyguide from './storyGuide.json'
 import LearningScenes from './LearningScenes'
@@ -28,7 +28,7 @@ const definition = {
 const bar = { display: 'grid', gridTemplateColumns: '44px 1fr 56px', gap: 8, alignItems: 'center', color: 'var(--text)', fontFamily: 'monospace', fontSize: 13 }
 
 export default function KidsWithGreatestCandies() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const { candies, extraCandies } = run.input
     const { current, best, flags = [] } = step.snapshot
     const max = Math.max(1, ...candies.map(c => c + extraCandies))

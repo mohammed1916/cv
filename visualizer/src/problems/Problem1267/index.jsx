@@ -1,5 +1,5 @@
 
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { buildTrace, parseInput, code, python } from './algorithm';
 import './CountServers.css';
 
@@ -509,7 +509,7 @@ function CountServersVisual({ grid, step }) {
 
 export default function CountServers() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <CountServersVisual

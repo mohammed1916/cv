@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
@@ -18,7 +18,7 @@ const cell = { border: '1px solid var(--border)', padding: '4px 8px', fontFamily
 
 // One row per division step: the value, the digit taken off, and the next value.
 export default function NegativeBaseVisual() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => {
       const current = run.frames.indexOf(step)
       const rows = run.frames.slice(0, current + 1).filter(f => f.phase === 'inspect').map(f => f.snapshot)

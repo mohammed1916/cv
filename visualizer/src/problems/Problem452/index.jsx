@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/minimum-number-of-arrows-to-burst-balloons.js';
@@ -26,7 +26,7 @@ const definition = {
 }
 
 function BalloonArrowsVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <BalloonArrowsScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <BalloonArrowsScene run={run} step={step} />} />
 }
 
 export default withProblemStory(BalloonArrowsVisualizer, storyGuide);

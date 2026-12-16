@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function PalindromePartition() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     {step.table && <DPTable title="best[parts][prefix]: changes for the first letters" values={step.table}
       rowLabels={step.table.map((_, p) => p)} columnLabels={step.table[0].map((_, e) => e)}
       activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />}

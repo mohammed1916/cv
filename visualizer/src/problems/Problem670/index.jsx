@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function MaximumSwap() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Digits" length={step.digits.length} active={step.i ?? -1} valueAt={i => step.digits[i]}
       roleAt={i => (i === step.i && i === step.j ? 'l = r' : i === step.i ? 'l' : i === step.j ? 'r' : '')} />
     <output aria-label="Current number">{step.phase === 'done' ? `Result ${step.result}` : `Digits ${step.digits.join('')}`}</output>

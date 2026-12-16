@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function DinnerPlates() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <table aria-label="Plate stacks">
       <thead><tr><th scope="col">Stack</th><th scope="col">Plates (bottom to top)</th></tr></thead>
       <tbody>{step.stacks.length === 0 ? <tr><td colSpan={2}>No stacks yet</td></tr> : step.stacks.map((s, i) => (

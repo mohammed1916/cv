@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
 import storyguide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
@@ -50,7 +50,7 @@ function DestinationVisual({ step }) {
 }
 
 export default function DestinationCity() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide}
     getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => <DestinationVisual step={step} />}

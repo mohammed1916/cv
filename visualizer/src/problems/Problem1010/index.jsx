@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import authoredExamples from '../../config/examples/collection--1010.js'
@@ -23,7 +23,7 @@ const definition = {
 }
 
 export default function PairsDivisibleBy60() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const s = step.state
     return <>
       <IndexedSequence label="Songs (time)" length={run.input.time.length} valueAt={k => run.input.time[k]} active={s.index} roleAt={k => (k < s.index ? 'paired' : '')} />

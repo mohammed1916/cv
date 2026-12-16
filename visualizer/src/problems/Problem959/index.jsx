@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -52,7 +52,7 @@ function Cell({ ch, base, parent, active }) {
 }
 
 export default function Problem959() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step, run }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step, run }) => {
     const grid = run.input.grid
     const n = grid.length
     const groups = new Set(step.parent.map((_, i) => rootOf(step.parent, i))).size

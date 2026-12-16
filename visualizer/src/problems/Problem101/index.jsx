@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import MirrorTreeStory from "./MirrorTreeStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -33,7 +33,7 @@ const definition = {
 
 export default function SymmetricTreeWorkspace() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ step }) => (
         <MirrorTreeStory positions={step.positions} edges={step.edges} nodes={step.nodes}

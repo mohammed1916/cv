@@ -8,7 +8,7 @@ import {
   useState
 } from 'react'
 
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 
 import {
@@ -1237,7 +1237,7 @@ function DistanceReasoning({ step }) {
 
 export default function DistanceValueBetweenArrays() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <ConnectedComparison run={run} step={step} />

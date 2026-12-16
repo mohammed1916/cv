@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function WindowAverages() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const { arr, k, start, sum, target, count, ok } = step.snapshot
     const inWindow = i => start !== null && start !== undefined && i >= start && i < start + k
     return <>

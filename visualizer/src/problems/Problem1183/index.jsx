@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MaxOnesView from './MaxOnesView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -25,7 +25,7 @@ const definition = {
 
 export default function MaximumNumberOfOnes() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <MaxOnesView run={run} step={step} />}
       renderReasoning={({ run, step }) => (

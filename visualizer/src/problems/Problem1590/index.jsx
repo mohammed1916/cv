@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { code, python, pythonLineMap, parseInput, buildTrace, phases, examples } from './algorithm'
@@ -18,7 +18,7 @@ const definition = {
 }
 
 export default function SumDivisibleVisualizer() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => {
     const s = step.snapshot
     const rows = run.input.nums.slice(0, (s.r ?? -1) + 1).map((v, i) => ({ position: i, value: v }))

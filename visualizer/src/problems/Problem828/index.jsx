@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -20,7 +20,7 @@ const definition = {
   examples: [{ label: 'ABC', input: '"ABC"' }, { label: 'ABA', input: '"ABA"' }, { label: 'LEETCODE', input: '"LEETCODE"' }, { label: 'Single letter', input: '"A"' }, { label: 'Repeated letter', input: '"AAAA"' }, { label: 'Longest allowed, alphabet repeated', input: '"ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUV"' }, { label: 'Long run: 100 letters', input: '"ADEDDCACCECEDBCACECAAAEDEEDCEACEAAAEBECDABCAEECADECABBBDECCECDCBDBACAAEAAEEBCAECCDBDDACBAEDBDBEBDBCD"' }],
 }
 export default function UniqueCharacterSubstrings() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="String" length={run.input.length} active={step.index} valueAt={i => run.input[i]}
       roleAt={i => step.index >= 0 && step.phase !== 'done' && (i === step.left ? 'prev copy' : i === step.right ? 'next copy' : i > step.left && i < step.right && i !== step.index ? 'window' : '')} />
     <IndexedSequence label="Contribution of each position" length={run.input.length} active={step.phase === 'add' ? step.index : -1}

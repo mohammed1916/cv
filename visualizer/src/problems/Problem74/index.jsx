@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/search-a-2d-matrix.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function SearchA2DMatrixVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SearchMatrixScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SearchMatrixScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SearchA2DMatrixVisualizer, storyGuide);

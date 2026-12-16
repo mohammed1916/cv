@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PagedGrid from '../../components/shared/PagedGrid'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -25,7 +25,7 @@ const definition = {
   ],
 }
 export default function MaxIncreaseSkyline() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <PagedGrid label="City heights" rows={run.input.length} columns={run.input.length} cellAt={(r, c) => {
       const current = step.cell && step.cell[0] === r && step.cell[1] === c, cap = step.raised[r][c]
       const label = current ? 'raising' : cap === null ? 'pending' : `raised to ${cap}`

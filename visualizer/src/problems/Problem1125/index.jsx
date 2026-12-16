@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { Sequence } from './SeqKit'
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function SmallestTeamVisual() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const skills = run.input.req_skills
     const people = run.input.people
     const names = mask => skills.filter((_, i) => mask & (1 << i)).join(', ') || '(none)'

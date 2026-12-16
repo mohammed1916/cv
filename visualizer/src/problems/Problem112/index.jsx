@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import authoredExamples from "../../config/examples/path-sum.js";
 import PathSumStory from "./PathSumStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -32,7 +32,7 @@ const definition = {
 
 export default function PathSumWorkspace() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <PathSumStory run={run} stepIndex={step.index} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

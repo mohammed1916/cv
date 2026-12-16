@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace"
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, matchCount } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
   ],
 }
 export default function GuessTheWord() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Candidate words" length={step.cand.length} active={step.guess ? step.cand.indexOf(step.guess) : -1} valueAt={i => step.cand[i]}
       roleAt={i => (step.guess && step.m !== undefined && step.cand[i] !== step.guess ? `${matchCount(step.cand[i], step.guess)} match` : '')} />
     {step.worst && <IndexedSequence label="Largest bucket per candidate (smaller is better)" length={step.worst.length} active={step.cand.indexOf(step.guess)} valueAt={i => step.worst[i]} />}

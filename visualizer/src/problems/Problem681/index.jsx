@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function NextClosestTime() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <IndexedSequence label="Allowed digits" length={step.digits.length} valueAt={i => step.digits[i]} />
     <output aria-label="Candidate">
       {step.candidate === null ? 'No candidate yet' : `Candidate ${step.candidate}${step.gap === null ? '' : `, ${step.gap} minutes ahead`}`}

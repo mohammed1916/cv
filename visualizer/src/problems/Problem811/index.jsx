@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,7 +29,7 @@ const definition = {
   ],
 }
 export default function SubdomainVisitCount() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="cpdomains" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => i < step.index ? 'done' : ''} />
     <IndexedSequence label="Hash map counts (insertion order)" length={step.entries.length} active={step.entries.findIndex(([d]) => d === step.sub)} valueAt={i => `${step.entries[i][0]}: ${step.entries[i][1]}`} />
     <HashMapView maps={[{ name: 'counts', isSet: false, keyLabel: 'domain', valueLabel: 'count', entries: step.entries }]} />

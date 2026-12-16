@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, phases, code, python, pythonLineMap } from './algorithm'
 import storyguide from './storyGuide.json'
@@ -64,7 +64,7 @@ function WindowVisual({ step, nums, limit }) {
 }
 
 export default function LongestWithinAbsoluteLimit() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ run, step }) => <WindowVisual step={step} nums={run.input.nums} limit={run.input.limit} />}
     renderReasoning={() => <p>Each queue's front is the window's current extreme, so the spread can be read in constant time while the window slides. The left end l only moves forward.</p>} />

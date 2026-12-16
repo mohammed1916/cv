@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function PalindromeInsertions() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <DPTable title="best[i][j]: insertions for substring i to j" values={step.table}
       rowLabels={run.input.s.split('')} columnLabels={run.input.s.split('')}
       activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />

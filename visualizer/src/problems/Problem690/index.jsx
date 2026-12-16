@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function EmployeeImportance() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label={`Counted from ${run.input.id}`} columns={['employee', 'importance']}
       rows={step.counted.map(c => ({ employee: c.id, importance: c.importance }))} activeRow={step.counted.length - 1} />
     <output aria-label="Running total">{`Total so far: ${step.total}`}</output>

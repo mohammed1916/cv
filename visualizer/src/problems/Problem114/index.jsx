@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/flatten-binary-tree-to-linked-list.js';
@@ -24,7 +24,7 @@ const definition = {
 }
 
 function FlattenVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <FlattenTreeScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <FlattenTreeScene run={run} step={step} />} />
 }
 
 export default withProblemStory(FlattenVisualizer, storyGuide);

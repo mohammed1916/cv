@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { Sequence, Vars } from './SeqKit'
 
@@ -29,7 +29,7 @@ function termsUpTo(last) {
 }
 
 export default function NthTribonacci() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { window, index, n } = step.snapshot
     const last = Math.max(index, 0)
     const terms = termsUpTo(Math.max(last, n))

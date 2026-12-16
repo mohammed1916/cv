@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import { toLevelOrder } from '../../components/shared/binaryTree.js';
 import storyGuide from './storyGuide.json';
@@ -25,7 +25,7 @@ const definition = {
 }
 
 function SerializeBSTVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeBSTScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SerializeBSTScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SerializeBSTVisualizer, storyGuide);

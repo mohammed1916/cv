@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import { MaxDepthScene } from "./MaxDepthBinaryTreeVisualizer";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -32,7 +32,7 @@ const definition = {
 
 export default function MaxDepthBinaryTreeWorkspace() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ step }) => <MaxDepthScene step={step} />}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}

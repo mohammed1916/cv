@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyguide from './storyGuide.json'
@@ -26,7 +26,7 @@ const definition = {
   ],
 }
 
-// The visual is one array with the running lengths beneath it. StepModeWorkspace reuses it per scene.
+// The visual is one array with the running lengths beneath it. GuidedProblemWorkspace reuses it per scene.
 function renderVisual({ run, step }) {
   const { index, pos, neg, best } = step.snapshot
   return <>
@@ -49,7 +49,7 @@ function renderReasoning() {
 }
 
 export default function MaxPositiveProductSubarray() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps}
     renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={renderVisual} renderReasoning={renderReasoning} />
 }

@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/shortest-word-distance.js';
@@ -24,7 +24,7 @@ const definition = {
 }
 
 function ShortestWordDistanceVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ShortestWordDistanceScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <ShortestWordDistanceScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Only the latest index of each target word matters, because the nearest pair always uses the most recent occurrence.</p>
   </>} />

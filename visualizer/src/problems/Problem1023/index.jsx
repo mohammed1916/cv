@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 
@@ -18,7 +18,7 @@ const cell = { border: '1px solid var(--border)', padding: '4px 8px', fontFamily
 
 // Alignment of the current query: a matched pattern letter, a skipped lowercase letter, or a failing capital.
 export default function PatternMatchVisual() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ step }) => {
       const pattern = step.snapshot.pattern
       const query = step.snapshot.query

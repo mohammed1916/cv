@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import StockStory2 from "./StockStory2";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -28,7 +28,7 @@ const definition = {
 
 export default function BestTimeToBuyAndSellStockIIVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <StockStory2 story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />

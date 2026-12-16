@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { StackLane } from '../../components/shared/AlgorithmStatePrimitives'
 import KthStreamView from './KthStreamView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,7 +27,7 @@ const definition = {
 }
 
 export default function KthLargestStream() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <KthStreamView run={run} step={step} />
     <StackLane title={`Top ${run.input.k} kept (smallest first)`} items={step.top.map(String)} note={step.op !== null && step.op !== undefined ? `after add ${run.input.adds[step.op]}` : 'initial'} />
     <output aria-label="Kth largest">Kth largest: {step.top[0] ?? '—'}</output>

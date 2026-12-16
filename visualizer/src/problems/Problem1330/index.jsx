@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, examples } from './algorithm'
 
@@ -21,7 +21,7 @@ const definition = {
 }
 
 export default function ReverseSubarrayToMaximizeArrayValue() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.i}
         roleAt={i => (step.i >= 0 && (i === step.i || i === step.i + 1) ? 'pair' : '')} />

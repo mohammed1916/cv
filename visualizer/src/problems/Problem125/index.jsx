@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import PalindromeStory from "./PalindromeStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
 import "./ValidPalindromeVisualizer.css";
@@ -35,7 +35,7 @@ const definition = {
 
 export default function ValidPalindromeVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <PalindromeStory story={run} step={step} />

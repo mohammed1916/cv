@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
   ],
 }
 export default function ChalkboardXorGame() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Chalkboard numbers" length={run.input.length} active={step.index} valueAt={i => run.input[i]} roleAt={i => i <= step.index ? 'folded' : ''} />
     <IndexedSequence label="Prefix XOR" length={step.prefix.length} active={step.index} valueAt={i => step.prefix[i]} />
     <output aria-label="XOR state">XOR = {step.x} (binary {step.x.toString(2)}); count = {run.input.length} ({run.input.length % 2 ? 'odd' : 'even'})</output>

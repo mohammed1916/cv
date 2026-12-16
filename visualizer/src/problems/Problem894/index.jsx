@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, toNode, code, python } from './algorithm'
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function AllPossibleFullBinaryTrees() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <>
       <IndexedSequence label="memo: number of trees for each size" length={step.memo.length} valueAt={i => `${step.memo[i][0]} → ${step.memo[i][1]}`}
         active={step.memo.findIndex(([size]) => size === step.size)} />

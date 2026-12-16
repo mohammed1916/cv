@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import MinCutStory from "./MinCutStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -34,7 +34,7 @@ const definition = {
 
 export default function PalindromePartitioningIIVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <MinCutStory story={run} step={step} />

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
 import DPDependencyView from '../../components/shared/DPDependencyView'
@@ -15,7 +15,7 @@ const definition = {
 }
 
 export default function StoneGameIIVisual() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const s = step.snapshot
     const n = s.piles.length
     const cell = s.cell

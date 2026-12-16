@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/strobogrammatic-number.js';
@@ -25,7 +25,7 @@ const definition = {
 }
 
 function StrobogrammaticNumberVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <StrobogrammaticNumberScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <StrobogrammaticNumberScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each pair must rotate into its mirror partner, so a single mismatch settles the answer.</p>
   </>} />

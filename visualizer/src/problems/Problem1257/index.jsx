@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ContainmentTreeView from './ContainmentTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -32,7 +32,7 @@ const definition = {
 }
 
 export default function SmallestCommonRegion() {
-  return <StepModeWorkspace definition={definition}
+  return <GuidedProblemWorkspace definition={definition}
     renderVisual={({ run, step }) => <ContainmentTreeView run={run} step={step} />}
     renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

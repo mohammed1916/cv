@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import storyguide from './storyguide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
@@ -103,7 +103,7 @@ function ArrowsSummary({ run, step }) {
 }
 
 export default function SortItemsByGroups() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <div style={{ display: 'grid', gap: 12 }}>
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />} renderVisual={({ run, step }) => <div style={{ display: 'grid', gap: 12 }}>
     <LineView run={run} step={step} />
     <StageLists step={step} />
     <ArrowsSummary run={run} step={step} />

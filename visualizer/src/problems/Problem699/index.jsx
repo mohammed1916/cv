@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
 import RecordStateTable from '../../components/shared/RecordStateTable'
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function FallingSquares() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const intervals = step.placed.map(s => ({
       start: s.left, end: s.right, group: 'street', label: `h${s.height}`,
       role: step.index !== null && s.index === step.index ? 'current' : 'kept',

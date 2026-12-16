@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,7 +28,7 @@ const definition = {
 }
 
 export default function CountBinarySubstrings() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Run lengths (character in brackets)" length={step.runs.length} active={step.index ?? -1}
       valueAt={i => `${step.runs[i]}`}
       roleAt={i => (step.index !== null && i === step.index ? 'cur' : step.index !== null && i === step.index - 1 ? 'prev' : run.runChars[i])} />

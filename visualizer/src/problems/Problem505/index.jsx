@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GridBoard from '../../components/shared/GridBoard'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import { mazeTutorial } from './tutorial'
@@ -52,7 +52,7 @@ const definition = {
 }
 
 export default function TheMazeII() {
-  return <StepModeWorkspace definition={definition} narration="505" renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} narration="505" renderVisual={({ run, step }) => {
     const rows = run.input.maze.length
     const cols = run.input.maze[0].length
     const cellAt = (r, c) => {

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases } from './algorithm'
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function IncreasingDecreasingString() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Output so far" length={step.snapshot.out.length} valueAt={i => step.snapshot.out[i]}
       active={step.snapshot.out.length - 1} roleAt={() => ''} />
     <FrequencyCountTable title="Copies left" entries={Object.entries(step.snapshot.remaining)} />

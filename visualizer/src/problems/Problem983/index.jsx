@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python, phases, MAX_DAY } from './algorithm'
 
 const definition = {
@@ -27,7 +27,7 @@ const definition = {
 const OPTION_NAMES = ['one-day pass', 'seven-day pass', 'thirty-day pass']
 
 export default function Problem983() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const travel = new Set(run.input.days)
     const last = run.input.days[run.input.days.length - 1]
     return <section aria-label="Calendar with the cheapest cost so far" style={{ display: 'grid', gap: 8 }}>

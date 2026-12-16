@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,7 +30,7 @@ const definition = {
 }
 
 export default function ShortEncoding() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <>
     <RecordStateTable label="Words still needing a reference (kept)" columns={['word']}
       rows={step.kept.map(w => ({ word: w }))} activeRow={-1} />
     <p><strong>Just removed:</strong> {step.removed.length ? step.removed.join(', ') : 'nothing'}</p>

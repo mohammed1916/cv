@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/self-crossing.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function SelfCrossingVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <SelfCrossingScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <SelfCrossingScene run={run} step={step} />} />
 }
 
 export default withProblemStory(SelfCrossingVisualizer, storyGuide);

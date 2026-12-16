@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { treeFromLevelOrder } from '../../components/shared/treeLayout'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,7 +31,7 @@ const definition = {
 }
 
 export default function RecoverPreorder() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => {
     const roles = step.current === null ? {} : { [step.current]: 'active' }
     return <>
       <BinaryTreeLane title="Rebuilt tree" root={treeFromLevelOrder(step.shape)} roles={roles} />

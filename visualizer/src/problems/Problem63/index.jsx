@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/local--63.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function UniquePathsIIVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <UniquePathsIIScene run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <UniquePathsIIScene run={run} step={step} />} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each open cell only needs the counts from its top and left neighbours. A blocked cell is 0, so it adds nothing to the cells after it.</p>
   </>} />

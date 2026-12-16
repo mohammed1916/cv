@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import storyguide from './storyGuide.json'
 import LearningScenes, { getLearningSteps } from './LearningScenes'
@@ -31,7 +31,7 @@ function renderNode(v, children, owner, key) {
 }
 
 export default function OperationsOnTree() {
-  return <StepModeWorkspace definition={definition} storyguide={storyguide}
+  return <GuidedProblemWorkspace definition={definition} storyguide={storyguide}
     getLearningSteps={getLearningSteps} renderLearningScene={props => <LearningScenes key={props.scene.id} {...props} />}
     renderVisual={({ step }) => {
       const { parent, owner, index, ok, results, operations } = step.snapshot

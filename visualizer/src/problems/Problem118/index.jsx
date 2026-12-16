@@ -1,6 +1,6 @@
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/pascal-triangle.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -24,7 +24,7 @@ const definition = {
 }
 
 function PascalVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <PascalTriangleScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <PascalTriangleScene run={run} step={step} />} />
 }
 
 export default withProblemStory(PascalVisualizer, storyGuide);

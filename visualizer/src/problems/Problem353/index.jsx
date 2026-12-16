@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GridBoard from '../../components/shared/GridBoard'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import { examples } from './presets.js'
@@ -47,7 +47,7 @@ const definition = {
 }
 
 export default function SnakeGame() {
-  return <StepModeWorkspace definition={definition} narration="353" renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} narration="353" renderVisual={({ run, step }) => {
     const { width, height } = run.input
     const cellAt = (r, c) => {
       const isHead = step.body[0] && step.body[0][0] === r && step.body[0][1] === c

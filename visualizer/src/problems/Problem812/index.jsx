@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,7 +31,7 @@ const S = 4, OFF = 54
 const sx = v => (v + 50) * S / 1 * 0.9 + OFF / 6
 const sy = v => (50 - v) * S * 0.9 + OFF / 6
 export default function LargestTriangleArea() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const poly = t => t ? t.map(i => `${sx(run.input[i][0])},${sy(run.input[i][1])}`).join(' ') : ''
     return <>
       <svg viewBox="0 0 380 380" role="img" aria-label="Point plane" style={{ maxWidth: 360, width: '100%' }}>

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -24,7 +24,7 @@ const definition = {
 }
 
 export default function DominoTromino() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <RecordStateTable label={`Tilings by width (target width ${run.input})`} columns={['width', 'tilings', 'reads']}
       rows={step.dp.map((v, w) => ({ width: w, tilings: v, reads: step.reads.includes(w) ? 'read now' : '' }))}
       activeRow={step.i} />

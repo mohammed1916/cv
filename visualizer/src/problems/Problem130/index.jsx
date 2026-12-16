@@ -1,4 +1,4 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import SurroundedStory from "./SurroundedStory";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
@@ -31,7 +31,7 @@ const definition = {
 
 export default function SurroundedRegionsVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
         <SurroundedStory story={run} step={step} />

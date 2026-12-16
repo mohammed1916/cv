@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -29,7 +29,7 @@ const definition = {
 }
 
 export default function GridIllumination() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const { n } = run.input
     const lampKeys = new Set(step.on.map(([r, c]) => `${r},${c}`))
     const offKeys = new Set(step.cells.map(([r, c]) => `${r},${c}`))

@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
 const definition = {
@@ -35,7 +35,7 @@ function Table({ caption, rows }) {
 }
 
 export default function SecondMostRecentActivity() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <Table caption={step.caption} rows={step.rows} />
     <output aria-label="Row count">{`${step.rows.length} row${step.rows.length === 1 ? '' : 's'} in ${step.caption.toLowerCase()}`}</output>
   </>} renderReasoning={() => <>

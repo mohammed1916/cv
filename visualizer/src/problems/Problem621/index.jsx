@@ -1,5 +1,5 @@
 import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/task-scheduler.js';
@@ -23,7 +23,7 @@ const definition = {
 }
 
 function TaskSchedulerVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ step }) => <TaskSchedulerScene step={step} />} />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ step }) => <TaskSchedulerScene step={step} />} />
 }
 
 export default withProblemStory(TaskSchedulerVisualizer, storyGuide);

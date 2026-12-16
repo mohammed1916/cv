@@ -1,4 +1,4 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,7 +29,7 @@ const definition = {
 }
 const W = 420, H = 300, PAD = 14
 export default function RectangleAreaII() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={({ run, step }) => {
     const maxX = Math.max(...run.input.map(r => r[2])), maxY = Math.max(...run.input.map(r => r[3]))
     const sx = v => PAD + (v / maxX) * (W - 2 * PAD)
     const sy = v => H - PAD - (v / maxY) * (H - 2 * PAD)
