@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the letter set check: a letter is special when it appears in both cases in the word.
-
-const SIMILAR = [
-  { number: 387, title: 'First Unique Character in a String', relation: 'similar_to', pattern: 'count letters with a set or a hash table' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def count_special(word):
     lower = {c for c in word if c.islower()}
     upper = {c for c in word if c.isupper()}
@@ -16,14 +11,17 @@ export const template = {
   pattern: 'Set membership on letter cases',
   templateName: 'set-case-intersection',
   title: 'Count the number of special characters',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 2309, title: 'Greatest English Letter in Upper and Lower Case', relation: 'similar_to', pattern: 'a letter that appears in both cases' },
+    { number: 3121, title: 'Count the Number of Special Characters II', relation: 'variation_of', pattern: 'adds an order rule between cases' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Rule', text: 'Change the membership test when a letter must appear in a given order of cases.' },
-    { name: 'Counting', text: 'Count occurrences instead of distinct letters when the statement asks for that.' },
+    { name: 'Order rule', text: 'Version II demands every lowercase copy comes before the first uppercase copy.' },
+    { name: 'Count both', text: 'Count letters that are special or only lowercase.' },
   ],
   patterns: [
-    { name: 'Two sets', text: 'Collect each case separately, then intersect.' },
-    { name: 'Case mapping', text: 'Map a lower letter to its upper form to compare them.' },
+    { name: 'Two sets', text: 'Collect lowercase and uppercase letters separately.' },
+    { name: 'Intersection', text: 'Count letters present in both sets.' },
   ],
 };

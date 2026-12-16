@@ -3,7 +3,7 @@
 
 const SIMILAR = [
   { number: 268, title: 'Missing Number', relation: 'similar_to', pattern: 'compare the multiset of values with what is expected' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
+  { number: 287, title: 'Find the Duplicate Number', relation: 'similar_to', pattern: 'check which value repeats in a range-limited array' },
 ];
 
 const CODE = `from collections import Counter

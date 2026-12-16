@@ -1,14 +1,24 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Placeholder fields: similarProblems and commonChanges are empty until authored; patterns uses the meta description.
-const CODE = "def good_subsequence_queries(nums, p, queries):\n    from math import gcd\n    n = len(nums)\n    values = list(nums)\n    count = 0\n    for index, value in queries:\n        values[index] = value\n        best = {}\n        for x in values:\n            if x % p != 0:\n                continue\n            updates = {x: 1}\n            for g, s in best.items():\n                h = gcd(g, x)\n                if h not in updates or s + 1 < updates[h]:\n                    updates[h] = s + 1\n            for g, s in updates.items():\n                if g not in best or s < best[g]:\n                    best[g] = s\n        if p in best and best[p] < n:\n            count += 1\n    return count\n";
+import { python } from './algorithm';
 
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 export const template = {
-  category: "Dynamic Programming",
-  pattern: "Dynamic Programming",
+  category: "Math",
+  pattern: "Smallest subset size per GCD",
   templateName: "good-subsequence-queries",
   title: "Good Subsequence Queries",
-  similarProblems: [],
-  code: CODE,
-  commonChanges: [],
-  patterns: [{ name: 'Core idea', text: "Keep the smallest subset size for each gcd among multiples of p, then check whether gcd p fits in fewer than n elements." }],
+  similarProblems: [
+    { number: 1979, title: "Find Greatest Common Divisor of Array", relation: "similar_to", pattern: "compute a GCD" },
+    { number: 2447, title: "Number of Subarrays With GCD Equal to K", relation: "similar_to", pattern: "track GCD values as elements are added" },
+    { number: 1250, title: "Check If It Is a Good Array", relation: "similar_to", pattern: "a subset whose GCD reaches one" },
+  ],
+  code: python,
+  commonChanges: [
+    { name: "Subarray instead of subsequence", text: "Restrict the DP to windows and track GCDs of windows ending at each index." },
+    { name: "Different target", text: "Change p and the multiples filter to the statement target." },
+    { name: "Faster updates", text: "Keep per-index tables and update only the changed position for large inputs." },
+  ],
+  patterns: [
+    { name: "Divisible by p", text: "Only multiples of p can take part in a subsequence with GCD p." },
+    { name: "Best size per GCD", text: "Keep the smallest subset size for each GCD reached; adding x merges it with every stored GCD." },
+  ],
 };

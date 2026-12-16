@@ -7,8 +7,15 @@ export const template = {
   pattern: 'Median per window',
   templateName: 'approach-median-per-window',
   title: 'Minimum Operations to Make Subarray Elements Equal',
-  similarProblems: [],
+  similarProblems: [
+    { number: 462, title: 'Minimum Moves to Equal Array Elements II', relation: 'similar_to', pattern: 'the median minimises total distance' },
+    { number: 480, title: 'Sliding Window Median', relation: 'similar_to', pattern: 'median of a moving window' },
+  ],
   code: SOLUTION,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Sliding window', text: 'Keep two heaps or a sorted structure so the median updates as the window moves.' },
+    { name: 'Other cost', text: 'For squared distance the mean replaces the median.' },
+    { name: 'Fixed target', text: 'If the target is fixed, no median is needed.' },
+  ],
   patterns: [],
 };

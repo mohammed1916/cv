@@ -2,8 +2,8 @@
 // The template is a trim from the right: drop the trailing zeros by scanning back from the end.
 
 const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-  { number: 1573, title: 'Number of Ways to Split a String', relation: 'similar_to', pattern: 'scan a string and count positions' },
+  { number: 58, title: 'Length of Last Word', relation: 'similar_to', pattern: 'scan a string from the end past unwanted characters' },
+  { number: 66, title: 'Plus One', relation: 'similar_to', pattern: 'walk the digits from the last one toward the front' },
 ];
 
 const CODE = `def removeTrailingZeros(num):

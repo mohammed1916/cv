@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the filtered group total: keep rows that match a weekday rule, then total them per month.
-
-const SIMILAR = [
-  { number: 176, title: 'Second Highest Salary', relation: 'similar_to', pattern: 'filter rows, then aggregate one value' },
-];
 
 const CODE = `# Sketch in Python: rows carry a date string and an amount.
 from datetime import date
@@ -23,14 +18,18 @@ export const template = {
   pattern: 'Filter by weekday, then group by month',
   templateName: 'filter-weekday-group-month',
   title: 'Friday purchases',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 2994, title: "Friday Purchases II", relation: "variation_of", pattern: "follow-up covering every Friday in the month" },
+    { number: 1193, title: "Monthly Transactions I", relation: "similar_to", pattern: "group rows by a derived date period" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Day rule', text: 'Change the weekday value to the day the question names.' },
-    { name: 'Period', text: 'Group by week or year instead of month when the question asks.' },
+    { name: "Day rule", text: "Change the weekday value to the day the question names." },
+    { name: "Period", text: "Group by week or year instead of month when the question asks." },
   ],
   patterns: [
-    { name: 'Filter then group', text: 'Filter rows first, then aggregate the remaining rows.' },
-    { name: 'Calendar check', text: 'Compute the weekday from the date instead of storing it.' },
+    { name: "Filter then group", text: "Filter rows first, then aggregate the remaining rows." },
+    { name: "Calendar check", text: "Compute the weekday from the date instead of storing it." },
+    { name: "Friday filter", text: "Keep rows where the weekday is Friday and the date is in the month." },
   ],
 };

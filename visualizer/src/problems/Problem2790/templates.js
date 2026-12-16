@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 1647, title: 'Minimum Deletions to Make Character Frequencies Unique', relation: 'similar_to', pattern: 'greedy counts that must strictly increase' },
+  { number: 1296, title: 'Divide Array in Sets of K Consecutive Numbers', relation: 'similar_to', pattern: 'greedy group building after sorting' },
 ];
 
 const CODE = `def max_groups(usageLimits):

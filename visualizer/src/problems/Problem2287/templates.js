@@ -1,6 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,10 +6,17 @@ export const template = {
   pattern: "Count letters",
   templateName: "rearrange-characters-to-make-target-string",
   title: "Rearrange Characters to Make Target String",
-  similarProblems: [],
+  similarProblems: [
+    { number: 1189, title: "Maximum Number of Balloons", relation: "similar_to", pattern: "smallest ratio of available letters to needed letters" },
+    { number: 1160, title: "Find Words That Can Be Formed by Characters", relation: "similar_to", pattern: "compare letter counts against a pool" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Order matters", text: "If letters must be taken in order, the problem becomes a subsequence count rather than a ratio." },
+    { name: "Reuse limits", text: "If each letter can be used only once per copy, divide by the needed count with integer division." },
+  ],
   patterns: [
-    { name: "Count letters", text: "Count each letter in both strings and take the minimum of the available count divided by the needed count." },
+    { name: "Two counters", text: "Count letters of the source and of the target once each." },
+    { name: "Min of ratios", text: "The limiting letter decides the answer, so take the smallest quotient." },
   ],
 };

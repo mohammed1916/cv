@@ -1,14 +1,25 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
+// Method: Self join with same-day song counts.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
 export const template = {
-  category: "Database",
-  pattern: "Database approach",
-  templateName: "leetcodify-friends-recommendations",
-  title: "Leetcodify Friends Recommendations",
-  similarProblems: [],
+  category: 'Database',
+  pattern: 'Self join with same-day song counts',
+  templateName: 'leetcodify-friends-recommendations',
+  title: 'Leetcodify Friends Recommendations',
+  similarProblems: [
+    { number: 1919, title: 'Leetcodify Similar Friends', relation: 'similar_to', pattern: 'same-day shared songs, with a friend check' },
+    { number: 1264, title: 'Page Recommendations', relation: 'similar_to', pattern: 'recommend through friends and keep what they have not seen' },
+  ],
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Leetcodify Friends Recommendations", text: "teaching model, not the official statement: recommend two non-friends to each other when they share at least three distinct songs listened to on the same day. Difficulty label provisional." }],
+  commonChanges: [
+    { name: 'Threshold', text: 'Change the number of shared songs.' },
+    { name: 'Exclude friends', text: 'The recommendation leaves out pairs that are already friends.' },
+    { name: 'Both directions', text: 'Add the reverse pair if the result is directional.' },
+  ],
+  patterns: [
+    { name: 'Shared songs per pair and day', text: 'Self-join the listens on day and song.' },
+    { name: 'Distinct songs', text: 'A song listened to twice still counts once.' },
+    { name: 'Exclude friends', text: 'Remove pairs that already appear in the friendship table.' },
+  ],
 };

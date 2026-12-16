@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 1758, title: 'Minimum Changes To Make Alternating Binary String', relation: 'similar_to', pattern: 'compare against both alternating patterns and take the cheaper one' },
+  { number: 1578, title: 'Minimum Time to Make Rope Colorful', relation: 'similar_to', pattern: 'remove items so that no two neighbours match' },
 ];
 
 const CODE = `def min_deletions_alternating(s):

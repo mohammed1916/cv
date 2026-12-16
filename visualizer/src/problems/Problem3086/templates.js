@@ -1,37 +1,23 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the window over one-positions: the cost of gathering k ones is the spread of the chosen positions around their median.
-
-const SIMILAR = [
-  { number: 209, title: 'Minimum Size Subarray Sum', relation: 'similar_to', pattern: 'sliding window with a running cost' },
-];
-
-const CODE = `def min_moves(binary, k):
-    ones = [i for i, ch in enumerate(binary) if ch == "1"]
-    if k == 0:
-        return 0
-    best = float("inf")
-    for i in range(len(ones) - k + 1):
-        window = ones[i : i + k]
-        mid = window[len(window) // 2]
-        # moves: distance of each one to the middle one, minus the fixed offsets
-        cost = sum(abs(p - mid) for p in window)
-        best = min(best, cost)
-    return best
-`;
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
+import { python } from './algorithm';
 
 export const template = {
   category: 'Sliding Window',
   pattern: 'Window over sorted positions',
   templateName: 'window-median-cost',
   title: 'Minimum moves to pick K ones',
-  similarProblems: SIMILAR,
-  code: CODE,
+  similarProblems: [
+    { number: 1703, title: 'Minimum Adjacent Swaps for K Consecutive Ones', relation: 'similar_to', pattern: 'gather k ones around a median' },
+    { number: 462, title: 'Minimum Moves to Equal Array Elements II', relation: 'similar_to', pattern: 'distance to a median is the cost' },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Move rule', text: 'Change the cost formula when a move has a different effect.' },
-    { name: 'Targets', text: 'Change the window to the positions allowed by the statement.' },
+    { name: 'Change budget', text: 'If maxChanges is zero, only swaps are allowed and the window decides everything.' },
+    { name: 'Free change', text: 'If changes cost nothing, the window and the median fixing still apply.' },
   ],
   patterns: [
-    { name: 'Median anchor', text: 'The cost of gathering points is smallest around their median.' },
-    { name: 'Sorted positions', text: 'Positions are already sorted, so windows are contiguous.' },
+    { name: 'Ones as positions', text: 'List the indexes of the ones and slide a window.' },
+    { name: 'Median cost', text: 'The swap cost around the median is the sum of distances.' },
   ],
 };

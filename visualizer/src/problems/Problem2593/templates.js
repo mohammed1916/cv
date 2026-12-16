@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a sorted pass with a marked set: take the smallest unmarked value and mark its neighbours.
 
-const SIMILAR = [
-  { number: 1046, title: 'Last Stone Weight', relation: 'similar_to', pattern: 'repeatedly take the best value from a heap' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def find_score(nums):
     order = sorted(range(len(nums)), key=lambda i: (nums[i], i))
     marked = [False] * (len(nums) + 2)
@@ -17,6 +12,11 @@ const CODE = `def find_score(nums):
         marked[i] = marked[i + 1] = marked[i + 2] = True
     return score
 `;
+
+const SIMILAR = [
+  { number: 198, title: 'House Robber', relation: 'general_pattern', pattern: 'a choice blocks its neighbours' },
+  { number: 740, title: 'Delete and Earn', relation: 'general_pattern', pattern: 'taking a value removes nearby values' },
+];
 
 export const template = {
   category: 'Greedy',

@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the parity DP over nodes: each node either flips its value or not, and the number of flips must be even.
-
-const SIMILAR = [
-  { number: 198, title: 'House Robber', relation: 'similar_to', pattern: 'best value with a choice per item and a state' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def max_sum_after_flips(values, k):
     even = 0                          # best sum with an even number of flipped items
     odd = float("-inf")               # best sum with an odd number of flipped items
@@ -19,17 +14,20 @@ const CODE = `def max_sum_after_flips(values, k):
 
 export const template = {
   category: 'Dynamic Programming',
-  pattern: 'Parity state with choices',
+  pattern: 'Take every gain, fix parity at the end',
   templateName: 'parity-state-choice',
   title: 'Find the maximum sum of node values',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1005, title: 'Maximize Sum Of Array After K Negations', relation: 'similar_to', pattern: 'flip values and give up the smallest loss when parity forces it' },
+    { number: 1262, title: 'Greatest Sum Divisible by Three', relation: 'similar_to', pattern: 'best sum with a small parity-like state' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Operation', text: 'Change the flip rule to the operation in the statement.' },
-    { name: 'Structure', text: 'Use a tree DP when the items are connected nodes.' },
+    { name: 'Different flip', text: 'Replacing the xor with another operation changes the gain per value.' },
+    { name: 'Edge pairs only', text: 'If only tree edges may be flipped, parity of the count is still the key.' },
   ],
   patterns: [
-    { name: 'Parity state', text: 'Track whether an even or odd number of changes has been made.' },
-    { name: 'Choice per item', text: 'Each item either keeps its value or takes the changed value.' },
+    { name: 'Gain per value', text: 'Flip every value whose xor with k raises it.' },
+    { name: 'Odd count', text: 'If an odd number of flips is chosen, give up the smallest change in magnitude.' },
   ],
 };

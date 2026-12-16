@@ -1,17 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
+
+const SIMILAR = [
+  { number: 3265, title: "Count Almost Equal Pairs I", relation: "similar_to", pattern: "same idea with one swap" },
+  { number: 1790, title: "Check if One String Swap Can Make Strings Equal", relation: "similar_to", pattern: "equality after a swap" },
+];
 
 export const template = {
   category: "Array",
   pattern: "Enumerate two-swap reachable numbers",
   templateName: "count-almost-equal-pairs-ii",
   title: "Count Almost Equal Pairs II",
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Swap count", text: "Change the number of allowed swaps; each one expands the reachable set." },
+    { name: "Digit width", text: "Pad every number to the same width so zeros can move." },
+    { name: "One side only", text: "Allow swaps on either number of the pair, since the pair is unordered." },
+  ],
   patterns: [
-    { name: "Enumerate two-swap reachable numbers", text: "Generate every number reachable by up to two digit swaps and count matching pairs." },
+    { name: "Two-swap set", text: "Build all numbers reachable with up to two digit swaps." },
+    { name: "Count in a map", text: "Count earlier numbers in a map and add the matches for each new number." },
   ],
 };

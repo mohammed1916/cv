@@ -2,7 +2,7 @@
 // The template is an offline sweep: sort queries and points together, and keep the best sum that qualifies.
 
 const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
+  { number: 1851, title: 'Minimum Interval to Include Each Query', relation: 'similar_to', pattern: 'sort queries offline and sweep while keeping a useful structure' },
   { number: 315, title: 'Count of Smaller Numbers After Self', relation: 'similar_to', pattern: 'offline sweep with a Fenwick tree' },
 ];
 

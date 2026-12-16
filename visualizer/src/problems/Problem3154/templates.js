@@ -1,8 +1,9 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the step DP: count the ways to reach a target position with moves that change by a power of two.
 
 const SIMILAR = [
-  { number: 70, title: 'Climbing Stairs', relation: 'similar_to', pattern: 'count ways to reach a position with step rules' },
+  { number: 70, title: "Climbing Stairs", relation: "similar_to", pattern: "count paths to a step with memoised states" },
+  { number: 1155, title: "Number of Dice Rolls With Target Sum", relation: "similar_to", pattern: "memoised count over a small state tuple" },
+  { number: 62, title: "Unique Paths", relation: "similar_to", pattern: "count ways to reach a target with move rules" },
 ];
 
 const CODE = `from functools import lru_cache
@@ -10,12 +11,10 @@ const CODE = `from functools import lru_cache
 def ways_to_reach(k):
     @lru_cache(maxsize=None)
     def go(pos, jump, back):
-        ways = 0
-        if pos == k:
-            ways += 1
         if pos > k + 1:
             return 0
-        if pos - 1 > 0 and not back:           # step down once, at most one time in a row
+        ways = 1 if pos == k else 0
+        if pos > 0 and not back:               # step down one, never twice in a row
             ways += go(pos - 1, jump, True)
         ways += go(pos + (1 << jump), jump + 1, False)
         return ways
@@ -30,11 +29,13 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Step rule', text: 'Change the jump and step-back rules to the statement.' },
-    { name: 'Bounds', text: 'Change the stop test when positions can go past the target.' },
+    { name: "Back-step rule", text: "Change how many back steps may follow each other; this only changes the flag in the state." },
+    { name: "Jump growth", text: "Change the jump size from doubling to another growth; positions then grow differently, so recheck the stop test." },
+    { name: "Stop bound", text: "Stop when the position can no longer return to the target; with one-step back moves that is just past the target." },
   ],
   patterns: [
-    { name: 'Memoised states', text: 'The state is the position with the jump size and a flag.' },
-    { name: 'Count paths', text: 'Each reachable path to the target adds one way.' },
+    { name: "State triple", text: "The state is position, jump count and whether the last move was a step back." },
+    { name: "Count at target", text: "Reaching the target adds one way, but the walk continues because it can leave and return." },
+    { name: "Prune overshoot", text: "Beyond target plus one a path cannot come back, so return zero there." },
   ],
 };

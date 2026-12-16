@@ -1,28 +1,24 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template splits the number into ones with a greedy rule, which is cheapest when each split costs the same.
-
-const SIMILAR = [
-  { number: 1005, title: 'Maximize Sum Of Array After K Negations', relation: 'similar_to', pattern: 'a greedy choice applied in sorted order until the budget is used' },
-];
-
-const CODE = `def min_cost_split_ones(n, split_cost):
-    # every split of a piece into two costs split_cost, so the count of splits is fixed
-    return (n - 1) * split_cost
-`;
-
 export const template = {
-  category: 'Greedy',
-  pattern: 'Fixed split count',
-  templateName: 'fixed-split-cost',
-  title: 'Minimum cost to split into ones',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Dynamic Programming",
+  pattern: "Split DP by size",
+  templateName: "fixed-split-cost",
+  title: "Minimum cost to split into ones",
+  similarProblems: [
+    { number: 343, title: "Integer Break", relation: "similar_to", pattern: "best value for a size built from two smaller parts" },
+    { number: 1130, title: "Minimum Cost Tree From Leaf Values", relation: "similar_to", pattern: "cost of combining two parts, minimised over splits" },
+    { number: 312, title: "Burst Balloons", relation: "similar_to", pattern: "interval DP trying every split point" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Cost rule', text: 'If split costs depend on size, use a DP over piece sizes instead.' },
-    { name: 'Piece count', text: 'Change the count formula if the statement does not require single units.' },
+    { name: "Different join cost", text: "Replace a * (x - a) by the statement cost for joining two parts." },
+    { name: "Closed form", text: "For a product join cost, every split ends at the same total, so the answer is n(n-1)/2." },
+    { name: "Limit part size", text: "Restrict a to a range to model a limit on part sizes." },
   ],
   patterns: [
-    { name: 'Count the splits', text: 'Turning one piece into n ones takes a fixed number of splits.' },
-    { name: 'Check the cost model', text: 'Use the formula only when every split has the same cost.' },
+    { name: "Build up from small sizes", text: "best[x] uses best for smaller sizes, so fill sizes in increasing order." },
+    { name: "Size one is free", text: "A part of size one needs no more splits, so best[1] = 0." },
   ],
 };

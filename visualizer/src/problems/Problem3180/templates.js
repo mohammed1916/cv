@@ -1,8 +1,8 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the sorted reward DP: sort the rewards and keep the best total that stays below each reward.
 
 const SIMILAR = [
-  { number: 416, title: 'Partition Equal Subset Sum', relation: 'similar_to', pattern: 'subset sums with a bound on the running total' },
+  { number: 416, title: "Partition Equal Subset Sum", relation: "similar_to", pattern: "reachable subset sums with a bound" },
+  { number: 3181, title: "Maximum Total Reward Using Operations II", relation: "similar_to", pattern: "same rule with larger values" },
 ];
 
 const CODE = `def max_total_reward(rewards):
@@ -22,11 +22,13 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Bound', text: 'Change the bound test when the constraint is different.' },
-    { name: 'Repeats', text: 'Allow reuse of a value by processing it in a different order when the rule permits.' },
+    { name: "Bound", text: "A reward is taken only when the current total is below it; change this test to the stated rule." },
+    { name: "Duplicates", text: "Duplicate rewards are useless, so use the set of distinct values." },
+    { name: "Bitset form", text: "Use a bitmask of reachable totals when the values become large." },
   ],
   patterns: [
-    { name: 'Sorted items', text: 'Sorting lets each item be checked against a single bound.' },
-    { name: 'Reachable set', text: 'Keep every total that the chosen items can reach.' },
+    { name: "Sorted items", text: "Sorted rewards mean each is checked against a single bound." },
+    { name: "Reachable set", text: "Keep every total reachable with the rewards used so far." },
+    { name: "Best total", text: "The answer is the largest reachable total." },
   ],
 };

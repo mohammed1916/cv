@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 70, title: 'Climbing Stairs', relation: 'similar_to', pattern: 'count ways by adding the choices for each step' },
+  { number: 91, title: 'Decode Ways', relation: 'similar_to', pattern: 'count arrangements by summing earlier counts' },
 ];
 
 const CODE = `MOD = 10**9 + 7

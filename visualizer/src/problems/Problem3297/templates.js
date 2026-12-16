@@ -1,14 +1,25 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
+const SIMILAR = [
+  { number: 76, title: "Minimum Window Substring", relation: "similar_to", pattern: "window that must cover required letters" },
+  { number: 567, title: "Permutation in String", relation: "similar_to", pattern: "window compared with a letter count" },
+];
+
 export const template = {
-  category: "Tree",
-  pattern: "Tree approach",
-  templateName: "count-substrings-that-can-be-rearranged-to-contain-a-string-i",
+  category: "Sliding Window",
+  pattern: "Count windows that cover the required letters",
+  templateName: "window-covers-required",
   title: "Count Substrings That Can Be Rearranged to Contain a String I",
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Count Substrings That Can Be Rearranged to Contain a String I", text: "A substring can be rearranged to start with word2 when it holds at least as many of each letter as word2 does." }],
+  commonChanges: [
+    { name: "Exact count", text: "Count windows whose letters match exactly instead of covering." },
+    { name: "Substring length", text: "Add a minimum length to the window." },
+    { name: "Both words", text: "Count against several words, one by one." },
+  ],
+  patterns: [
+    { name: "Two pointers", text: "Move the right end until the window covers the target, then count the starts that work." },
+    { name: "Count suffix", text: "Once covered, every longer end also works, so add the remaining lengths." },
+  ],
 };

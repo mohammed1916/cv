@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template tests each integer grid point and sums the signal from every tower in range.
-
-const SIMILAR = [
-  { number: 1453, title: 'Maximum Number of Darts Inside of a Circular Dartboard', relation: 'similar_to', pattern: 'test candidate points and count those inside range' },
-];
-
+// Method: Candidate grid points with a score.
 const CODE = `def best_coordinate(towers, radius):
     best_quality = -1
     best_point = [0, 0]
@@ -23,11 +18,14 @@ const CODE = `def best_coordinate(towers, radius):
 `;
 
 export const template = {
-  category: 'Geometry',
+  category: 'Enumeration',
   pattern: 'Candidate grid points with a score',
   templateName: 'grid-point-score',
   title: 'Coordinate with the maximum network quality',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1453, title: 'Maximum Number of Darts Inside of a Circular Dartboard', relation: 'similar_to', pattern: 'test candidate points and count those inside range' },
+    { number: 1828, title: 'Queries on Number of Points Inside a Circle', relation: 'similar_to', pattern: 'distance test against a radius' },
+  ],
   code: CODE,
   commonChanges: [
     { name: 'Coordinate range', text: 'Change the scan bounds to the coordinate range the statement allows.' },

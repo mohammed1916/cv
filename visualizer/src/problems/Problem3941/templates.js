@@ -1,14 +1,23 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Placeholder fields: similarProblems and commonChanges are empty until authored; patterns uses the meta description.
-const CODE = "def password_strength(text):\n    seen = set()\n    score = 0\n    for ch in text:\n        if ch in seen:\n            continue\n        seen.add(ch)\n        if ch.islower():\n            score += 1\n        elif ch.isupper():\n            score += 2\n        elif ch.isdigit():\n            score += 3\n        else:\n            score += 5\n    return score";
+import { python } from './algorithm';
 
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 export const template = {
-  category: "Hash Table",
-  pattern: "Hash Table + String",
+  category: "String",
+  pattern: "Score distinct characters by class",
   templateName: "password-strength",
   title: "Password Strength",
-  similarProblems: [],
-  code: CODE,
-  commonChanges: [],
-  patterns: [{ name: 'Core idea', text: "Each distinct character scores once by its class: lowercase 1, uppercase 2, digit 3, and a listed symbol 5. Repeats add nothing." }],
+  similarProblems: [
+    { number: 1832, title: "Check if the Sentence Is Pangram", relation: "similar_to", pattern: "track which characters have appeared in a set" },
+    { number: 2351, title: "First Letter to Appear Twice", relation: "similar_to", pattern: "seen-set scan over a string" },
+  ],
+  code: python,
+  commonChanges: [
+    { name: "Count repeats", text: "Drop the seen set so repeated characters also score." },
+    { name: "Different class scores", text: "Change the point values per class." },
+    { name: "Symbol list", text: "Restrict symbols to a listed set and give other characters no score." },
+  ],
+  patterns: [
+    { name: "Seen set", text: "A set records distinct characters so repeats add nothing." },
+    { name: "Class by test", text: "Lowercase, uppercase, digit and other are tested in turn." },
+  ],
 };

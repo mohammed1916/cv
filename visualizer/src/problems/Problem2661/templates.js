@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a position map: record where each value sits, then count painted cells per row and column.
 
-const SIMILAR = [
-  { number: 36, title: 'Valid Sudoku', relation: 'similar_to', pattern: 'track filled cells per row and column' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def first_painted(arr, mat):
     rows, cols = len(mat), len(mat[0])
     where = {}
@@ -22,6 +17,11 @@ const CODE = `def first_painted(arr, mat):
             return i
     return -1
 `;
+
+const SIMILAR = [
+  { number: 1275, title: 'Find Winner on a Tic Tac Toe Game', relation: 'similar_to', pattern: 'row and column counters detect a complete line' },
+  { number: 1582, title: 'Special Positions in a Binary Matrix', relation: 'general_pattern', pattern: 'row and column counts' },
+];
 
 export const template = {
   category: 'Arrays',

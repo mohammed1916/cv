@@ -1,8 +1,9 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the subsequence DP with a limit on changes: dp over the last chosen value and the count of picks.
 
 const SIMILAR = [
-  { number: 300, title: 'Longest Increasing Subsequence', relation: 'similar_to', pattern: 'best subsequence ending at each value' },
+  { number: 300, title: "Longest Increasing Subsequence", relation: "similar_to", pattern: "best subsequence ending at each value" },
+  { number: 2370, title: "Longest Ideal Subsequence", relation: "similar_to", pattern: "best length stored per last value" },
+  { number: 3177, title: "Find the Maximum Length of a Good Subsequence II", relation: "similar_to", pattern: "same rule with larger limits" },
 ];
 
 const CODE = `def max_good_subsequence(nums, limit):
@@ -34,11 +35,13 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Budget', text: 'Change the limit to the number of allowed changes in the statement.' },
-    { name: 'Good rule', text: 'Change the test that decides when two neighbours are good together.' },
+    { name: "Budget", text: "Change k to the allowed number of changes in the statement." },
+    { name: "Good rule", text: "Change the test that says two neighbours are acceptable together." },
+    { name: "Larger limits", text: "Track the best length per value and per budget, plus the best of each budget, to avoid scanning all earlier values." },
   ],
   patterns: [
-    { name: 'State by last value', text: 'Track the best length for each last value and budget used.' },
-    { name: 'Spend the budget', text: 'Each change uses one unit of the budget.' },
+    { name: "State by last value", text: "Track the best length per last value and per number of changes used." },
+    { name: "Spend the budget", text: "A change is spent only when neighbours differ." },
+    { name: "Take the maximum", text: "The answer is the best length over all values and budgets." },
   ],
 };

@@ -1,18 +1,25 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
+// Method: Bipartite matching on adjacent ones.
 import { python } from './algorithm';
 
 export const template = {
-  category: 'Array',
-  pattern: 'Bipartite matching',
+  category: 'Graph',
+  pattern: 'Bipartite matching on adjacent ones',
   templateName: 'problem2123-main',
   title: 'Minimum Operations to Remove Adjacent Ones in Matrix',
-  similarProblems: [],
+  similarProblems: [
+    { number: 1349, title: 'Maximum Students Taking Exam', relation: 'similar_to', pattern: 'maximum independent set found with matching' },
+    { number: 785, title: 'Is Graph Bipartite?', relation: 'general_pattern', pattern: 'colour a grid or graph in two classes' },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Colour cells by the parity of row plus column; adjacent ones lie on opposite sides, so the answer is the maximum matching between the two sides.' },
+    { name: 'Eight neighbours', text: 'The conflict graph is no longer bipartite and needs a different approach.' },
+    { name: 'Weights', text: 'Use minimum-weight vertex cover for different costs.' },
+    { name: 'Large grid', text: 'Use Hopcroft-Karp for faster matching.' },
   ],
   patterns: [
-    { name: 'Bipartite matching', text: 'Colour cells by the parity of row plus column; adjacent ones lie on opposite sides, so the answer is the maximum matching between the two sides.' },
+    { name: 'Chessboard colouring', text: 'Cells of the same colour never touch by an edge.' },
+    { name: 'Matching size', text: 'The smallest number of removals equals the maximum matching.' },
+    { name: 'Augmenting paths', text: 'Find a matching with repeated augmenting path searches.' },
   ],
 };

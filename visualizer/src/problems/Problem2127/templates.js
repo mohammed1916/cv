@@ -1,6 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,10 +6,18 @@ export const template = {
   pattern: "Cycles and chains of a functional graph",
   templateName: "maximum-employees-to-be-invited-to-a-meeting",
   title: "Maximum Employees to Be Invited to a Meeting",
-  similarProblems: [],
+  similarProblems: [
+    { number: 207, title: "Course Schedule", relation: "similar_to", pattern: "cycle detection by peeling nodes with no incoming edges" },
+    { number: 802, title: "Find Eventual Safe States", relation: "similar_to", pattern: "peel nodes from the outside of a functional-style graph" },
+    { number: 565, title: "Array Nesting", relation: "similar_to", pattern: "follow a permutation into its cycles and measure each" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Mutual pair rule", text: "If seats are only needed for a two-person cycle, add the longest chains hanging into both members; longer cycles cannot take chains." },
+    { name: "Different graph", text: "If each person may have several favorites, the graph is no longer functional and the cycle and chain split stops working." },
+  ],
   patterns: [
-    { name: "Cycles and chains of a functional graph", text: "A cycle of length two combines with the longest chains into its two members; a longer cycle can seat only itself plus its own chains." },
+    { name: "Peel then split", text: "Remove nodes with no incoming edge first, then classify what is left as cycles and record chain depth into each cycle member." },
+    { name: "Two answers", text: "Take the larger of the longest single cycle and the sum over all two-cycles with their chains." },
   ],
 };

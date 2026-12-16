@@ -1,14 +1,23 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
 export const template = {
   category: "Array",
-  pattern: "Array approach",
+  pattern: 'Cut DP with a running AND',
   templateName: "minimum-sum-of-values-by-dividing-array",
   title: "Minimum Sum of Values by Dividing Array",
-  similarProblems: [],
+  similarProblems: [
+    { number: 2871, title: 'Split Array Into Maximum Number of Subarrays', relation: 'similar_to', pattern: 'partition judged by bitwise AND' },
+    { number: 1043, title: 'Partition Array for Maximum Sum', relation: 'similar_to', pattern: 'DP over where to cut the array' },
+  ],
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Minimum Sum of Values by Dividing Array", text: "Split the array into pieces whose ANDs match the target values, paying each piece its last element, and keep the cheapest split." }],
+  commonChanges: [
+    { name: 'Cost of a piece', text: 'Change the cost from the last element to the first or to the sum.' },
+    { name: 'Fewer targets', text: 'With one target, the DP collapses to a single AND test.' },
+  ],
+  patterns: [
+    { name: 'DP over cuts', text: 'State is the position and the number of pieces used.' },
+    { name: 'AND per piece', text: 'Track the running AND of a piece and cut when it equals the target.' },
+  ],
 };

@@ -1,37 +1,24 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template normalises each address, then groups the entries with a union-find style merge.
-
-const SIMILAR = [
-  { number: 721, title: 'Accounts Merge', relation: 'similar_to', pattern: 'merge groups that share a key with union-find' },
-];
-
-const CODE = `from collections import defaultdict
-
-def normalize(email):
-    local, domain = email.split("@")
-    local = local.split("+")[0].replace(".", "")
-    return local + "@" + domain
-
-def unique_email_groups(emails):
-    groups = defaultdict(set)
-    for e in emails:
-        groups[normalize(e)].add(e)
-    return [sorted(v) for v in groups.values()]
-`;
-
 export const template = {
-  category: 'Hashing',
-  pattern: 'Normalise then group',
-  templateName: 'normalise-group-key',
-  title: 'Unique email groups',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Hash Table",
+  pattern: "Normalise then count distinct",
+  templateName: "normalise-group-key",
+  title: "Unique email groups",
+  similarProblems: [
+    { number: 929, title: "Unique Email Addresses", relation: "similar_to", pattern: "strip dots and plus tags in the local part" },
+    { number: 721, title: "Accounts Merge", relation: "similar_to", pattern: "group email addresses" },
+    { number: 49, title: "Group Anagrams", relation: "similar_to", pattern: "group items by a canonical key" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Normal form', text: 'Change the normalising rule to the one in the statement.' },
-    { name: 'Merge', text: 'Use union-find when two keys link through shared values.' },
+    { name: "Dots in the domain", text: "Leave dots in the domain alone; only the local part drops them." },
+    { name: "Group lists", text: "Store the original emails under each key to output the groups." },
+    { name: "Case rule", text: "Skip the lowercase step if case matters in the statement." },
   ],
   patterns: [
-    { name: 'Canonical key', text: 'Equal canonical forms place entries in one group.' },
-    { name: 'Group map', text: 'A map from key to group keeps the grouping in one pass.' },
+    { name: "Canonical form", text: "Reduce every address to one normal form, then a set counts the groups." },
+    { name: "Split on the at sign", text: "Local and domain parts follow different rules." },
   ],
 };

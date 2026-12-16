@@ -1,16 +1,21 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the year-over-year growth: compare each year with the one before, then round the percentage.
 
 const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'a pass that uses the previous value' },
+  { number: 197, title: "Rising Temperature", relation: "similar_to", pattern: "compare a row with the one before it" },
+  { number: 1321, title: "Restaurant Growth", relation: "similar_to", pattern: "windows over ordered rows" },
 ];
 
-const CODE = `# Sketch in Python: rows are (year, amount), sorted by year.
-def growth_rates(rows):
+const CODE = `def growth_rates(rows):
+    # rows: (product_id, year, spend)
+    total = {}
+    for product, year, spend in rows:
+        total[(product, year)] = total.get((product, year), 0) + spend
     out = []
-    for (y0, a0), (y1, a1) in zip(rows, rows[1:]):
-        rate = round((a1 - a0) * 100 / a0, 2) if a0 else None
-        out.append((y1, rate))
+    for (product, year), spend in sorted(total.items()):
+        before = total.get((product, year - 1))
+        if before:
+            rate = round((spend - before) * 100 / before, 2)
+            out.append((product, year, spend, before, rate))
     return out
 `;
 
@@ -22,11 +27,12 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Baseline', text: 'Compare with the first year instead of the previous year when the statement asks for that.' },
-    { name: 'Rounding', text: 'Change the number of decimal places to the statement rule.' },
+    { name: "Month growth", text: "Group by month instead of year to get monthly growth." },
+    { name: "Zero previous", text: "Skip or null the rate when the earlier value is zero." },
+    { name: "Rounding", text: "Round the rate to the number of places in the statement." },
   ],
   patterns: [
-    { name: 'Lag comparison', text: 'Each row is compared with the row before it.' },
-    { name: 'Zero guard', text: 'A zero baseline needs a separate result.' },
+    { name: "Yearly totals", text: "Sum the spend per product and year before comparing." },
+    { name: "Join to previous year", text: "Pair each year with the same product in the year before." },
   ],
 };

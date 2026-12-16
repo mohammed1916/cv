@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 53, title: 'Maximum Subarray', relation: 'similar_to', pattern: 'keep the best value that ends at each position' },
+  { number: 198, title: 'House Robber', relation: 'similar_to', pattern: 'best value so far from a short recurrence' },
 ];
 
 const CODE = `def max_constrained_value(vals, limit):

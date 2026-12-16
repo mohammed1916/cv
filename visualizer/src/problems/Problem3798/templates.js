@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 179, title: 'Largest Number', relation: 'similar_to', pattern: 'sort values with a custom order so the concatenation is largest' },
+  { number: 2864, title: 'Maximum Odd Binary Number', relation: 'similar_to', pattern: 'arrange digits greedily with a parity constraint on the last one' },
 ];
 
 const CODE = `def largest_even_number(digits):

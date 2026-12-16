@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 674, title: 'Longest Continuous Increasing Subsequence', relation: 'similar_to', pattern: 'split the array into strictly increasing runs in one scan' },
+  { number: 2110, title: 'Number of Smooth Descent Periods of a Stock', relation: 'similar_to', pattern: 'split a sequence into runs by a neighbour rule' },
 ];
 
 const CODE = `MOD = 10**9 + 7

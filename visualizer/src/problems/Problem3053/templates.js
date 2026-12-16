@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the case classifier: test the three sides for equal, two-equal or distinct lengths.
-
-const SIMILAR = [
-  { number: 176, title: 'Second Highest Salary', relation: 'similar_to', pattern: 'a single rule per row, returned as a label' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `# Sketch in Python: each row is (a, b, c) and the label is decided by equal sides.
 def classify(a, b, c):
     if a + b <= c or a + c <= b or b + c <= a:
@@ -21,14 +16,17 @@ export const template = {
   pattern: 'Case expression on row values',
   templateName: 'case-rule-label',
   title: 'Classifying triangles by lengths',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 610, title: 'Triangle Judgement', relation: 'similar_to', pattern: 'test the triangle inequality on each row' },
+    { number: 3024, title: 'Type of Triangle', relation: 'variation_of', pattern: 'same classification written on an array' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Labels', text: 'Change the returned labels to the names the statement uses.' },
-    { name: 'Order of tests', text: 'Test the invalid triangle first so later rules never see it.' },
+    { name: 'Strict or loose', text: 'Allow flat triangles by changing the inequality from greater-than to at-least.' },
+    { name: 'More labels', text: 'Add a label such as right-angled with one more branch in the CASE.' },
   ],
   patterns: [
-    { name: 'Ordered cases', text: 'Put the most specific rule first, as a case expression is read in order.' },
-    { name: 'Equal-side count', text: 'Equal sides separate equilateral, isosceles and scalene.' },
+    { name: 'Inequality first', text: 'Check that two sides exceed the third before naming the shape.' },
+    { name: 'CASE on equal sides', text: 'Count equal sides to choose equilateral, isosceles or scalene.' },
   ],
 };

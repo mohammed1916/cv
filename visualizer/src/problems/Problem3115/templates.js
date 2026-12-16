@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the sieve and scan: mark primes up to the maximum, then take the gap between the first and last primes.
-
-const SIMILAR = [
-  { number: 204, title: 'Count Primes', relation: 'similar_to', pattern: 'sieve of Eratosthenes up to a bound' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def maximum_prime_difference(nums):
     top = max(nums)
     is_prime = [False, False] + [True] * (top - 1)
@@ -21,14 +16,17 @@ export const template = {
   pattern: 'Sieve then first and last hit',
   templateName: 'sieve-first-last',
   title: 'Maximum prime difference',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 204, title: 'Count Primes', relation: 'similar_to', pattern: 'sieve of Eratosthenes up to a bound' },
+    { number: 2523, title: 'Closest Prime Numbers in Range', relation: 'similar_to', pattern: 'scan prime positions in a range' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Bound', text: 'Size the sieve to the largest value in the input.' },
-    { name: 'Pick rule', text: 'Change the index rule when the answer uses the largest gap instead of the span.' },
+    { name: 'Bound', text: 'Use a sieve up to the largest value.' },
+    { name: 'Count not index', text: 'Return the number of primes between the ends instead of their distance.' },
   ],
   patterns: [
-    { name: 'Sieve once', text: 'One sieve answers every primality query.' },
-    { name: 'Extremes of matches', text: 'The span is decided by the first and last matching index.' },
+    { name: 'Mark primes', text: 'Build a prime table once.' },
+    { name: 'First and last', text: 'The answer is the last prime index minus the first.' },
   ],
 };

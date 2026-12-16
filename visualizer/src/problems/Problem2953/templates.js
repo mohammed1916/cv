@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the split-into-runs method: each run of close neighbours is counted with a sliding window.
-
-const SIMILAR = [
-  { number: 3, title: 'Longest Substring Without Repeating Characters', relation: 'similar_to', pattern: 'sliding window over substrings with a count rule' },
-];
 
 const CODE = `def count_complete(word, k):
     def count_in_run(run):
@@ -41,14 +36,18 @@ export const template = {
   pattern: 'Split into runs, then count windows',
   templateName: 'run-split-window-count',
   title: 'Count complete substrings',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 395, title: "Longest Substring with At Least K Repeating Characters", relation: "similar_to", pattern: "count letter occurrences in windows" },
+    { number: 992, title: "Subarrays with K Different Integers", relation: "similar_to", pattern: "sliding windows tuned by a count" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Window size', text: 'Change the required count per letter, and the allowed number of distinct letters.' },
-    { name: 'Gap rule', text: 'Change the distance test that splits the string into runs.' },
+    { name: "Window size", text: "Change the required count per letter, and the allowed number of distinct letters." },
+    { name: "Gap rule", text: "Change the distance test that splits the string into runs." },
   ],
   patterns: [
-    { name: 'Break first', text: 'Split the input into valid runs so each window only checks one run.' },
-    { name: 'Exact counts', text: 'Track how many letters hit exactly k so the window test is O(1).' },
+    { name: "Break first", text: "Split the input into valid runs so each window only checks one run." },
+    { name: "Exact counts", text: "Track how many letters hit exactly k so the window test is O(1)." },
+    { name: "Split first", text: "Break the word where two neighbours differ by more than 2." },
   ],
 };

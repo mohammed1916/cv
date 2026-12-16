@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the binary search on the answer: the median of the distinct counts is found with a window count check.
-
-const SIMILAR = [
-  { number: 995, title: 'Minimum Number of K Consecutive Bit Flips', relation: 'similar_to', pattern: 'binary search with a window feasibility check' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def median_uniqueness(nums):
     n = len(nums)
     total = n * (n + 1) // 2
@@ -40,14 +35,17 @@ export const template = {
   pattern: 'Search the answer with a window count',
   templateName: 'search-answer-window-count',
   title: 'Find the median of the uniqueness array',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 992, title: 'Subarrays with K Different Integers', relation: 'similar_to', pattern: 'count subarrays with at most k distinct values' },
+    { number: 1248, title: 'Count Number of Nice Subarrays', relation: 'similar_to', pattern: 'at-most counting with a sliding window' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Rank', text: 'Change the target rank when the statement asks for another percentile.' },
-    { name: 'Count function', text: 'Replace at_most with the counter the question defines.' },
+    { name: 'Another statistic', text: 'Replace median by another rank and the same count works.' },
+    { name: 'Window count', text: 'The count of subarrays with at most m distinct comes from a two-pointer pass.' },
   ],
   patterns: [
-    { name: 'Monotone count', text: 'at_most(k) grows with k, so binary search on k works.' },
-    { name: 'Window counting', text: 'A sliding window counts the subarrays for each k.' },
+    { name: 'Binary search the answer', text: 'Search the number of distinct values.' },
+    { name: 'Count at most', text: 'Count subarrays with at most that many distinct values, then compare to the middle rank.' },
   ],
 };

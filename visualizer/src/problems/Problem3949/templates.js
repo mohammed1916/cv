@@ -1,17 +1,23 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 export const template = {
-  category: "Graph",
-  pattern: "Tree DP with distance states",
+  category: "Tree DP",
+  pattern: "Tree DP with a distance gap",
   templateName: "subtree-inversion-sum-ii",
   title: "Subtree Inversion Sum II",
-  similarProblems: [],
+  similarProblems: [
+    { number: 337, title: "House Robber III", relation: "similar_to", pattern: "tree DP that restricts nearby choices" },
+    { number: 124, title: "Binary Tree Maximum Path Sum", relation: "similar_to", pattern: "combine child results in a tree" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Gap of one", text: "With k = 1 the rule is no two adjacent inversions, as in the house robber on a tree." },
+    { name: "Count inversions", text: "Track the number of inversions as an extra dimension if capped." },
+    { name: "Different sign rule", text: "Change what an inversion does to the subtree values." },
+  ],
   patterns: [
-    { name: "Tree DP with distance states", text: "For each node keep rows indexed by distance to the nearest inverted ancestor, and merge children." },
+    { name: "Distance since the last inversion", text: "The state carries how far a node is from the nearest inverted ancestor, capped at k." },
+    { name: "Sign flips below", text: "Inside an inverted subtree every value is negated, which flips the best choices." },
   ],
 };

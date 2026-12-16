@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 2275, title: 'Largest Combination With Bitwise AND Greater Than Zero', relation: 'similar_to', pattern: 'count set bits per position to build the best AND' },
+  { number: 2419, title: 'Longest Subarray With Maximum Bitwise AND', relation: 'similar_to', pattern: 'reason about bits to find the best AND' },
 ];
 
 const CODE = `def max_and_after_increments(nums, ops):

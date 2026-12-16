@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 1704, title: 'Determine if String Halves Are Alike', relation: 'similar_to', pattern: 'count vowels in a character class with a fixed set' },
+  { number: 345, title: 'Reverse Vowels of a String', relation: 'similar_to', pattern: 'classify each letter as vowel or consonant' },
 ];
 
 const CODE = `def vowel_consonant_score(s):

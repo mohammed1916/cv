@@ -1,6 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,10 +6,18 @@ export const template = {
   pattern: "Binary search on value",
   templateName: "median-of-a-row-wise-sorted-matrix",
   title: "Median of a Row Wise Sorted Matrix",
-  similarProblems: [],
+  similarProblems: [
+    { number: 378, title: "Kth Smallest Element in a Sorted Matrix", relation: "similar_to", pattern: "binary search on the value with a count per row" },
+    { number: 668, title: "Kth Smallest Number in Multiplication Table", relation: "similar_to", pattern: "count values at most mid, then adjust" },
+    { number: 4, title: "Median of Two Sorted Arrays", relation: "similar_to", pattern: "find the median by counting" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Other order statistic", text: "Replace the median target with any kth index." },
+    { name: "Row counts", text: "Use binary search in each row to count values at most mid." },
+  ],
   patterns: [
-    { name: "Binary search on value", text: "Binary search the value range and count how many entries are at most the midpoint using each sorted row." },
+    { name: "Search on value", text: "Search the value range, not the positions." },
+    { name: "Median rank", text: "The median is the smallest value with at least half plus one elements at most it." },
   ],
 };

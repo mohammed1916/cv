@@ -1,8 +1,8 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the remainder pair count: group hours by their sum modulo 24 and count pairs that complete a day.
 
 const SIMILAR = [
-  { number: 1010, title: 'Pairs of Songs With Total Durations Divisible by 60', relation: 'variation_of', pattern: 'count pairs by remainder class' },
+  { number: 1010, title: "Pairs of Songs With Total Durations Divisible by 60", relation: "similar_to", pattern: "count pairs by remainder class" },
+  { number: 3185, title: "Count Pairs That Form a Complete Day II", relation: "similar_to", pattern: "same rule with larger input" },
 ];
 
 const CODE = `from collections import Counter
@@ -27,11 +27,12 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Period', text: 'Change the modulus to the period in the statement.' },
-    { name: 'Ordering', text: 'Count ordered pairs by multiplying the class sizes without the half.' },
+    { name: "Period", text: "Change the modulus to the period in the statement." },
+    { name: "Ordered pairs", text: "Count ordered pairs by multiplying class sizes without halving." },
+    { name: "Different condition", text: "Use a different pair test, such as a sum equal to a multiple of the period." },
   ],
   patterns: [
-    { name: 'Complement class', text: 'Each remainder pairs with one complement remainder.' },
-    { name: 'Same class', text: 'A remainder that is its own complement pairs within its group.' },
+    { name: "Complement class", text: "Each remainder pairs with one complement remainder." },
+    { name: "Same class", text: "A remainder that is its own complement pairs within its group." },
   ],
 };

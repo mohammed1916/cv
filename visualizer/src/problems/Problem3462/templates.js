@@ -7,8 +7,15 @@ export const template = {
   pattern: 'Top values per row',
   templateName: 'approach-top-values-per-row',
   title: 'Maximum Sum With at Most K Elements',
-  similarProblems: [],
+  similarProblems: [
+    { number: 215, title: 'Kth Largest Element in an Array', relation: 'similar_to', pattern: 'keep the largest values' },
+    { number: 703, title: 'Kth Largest Element in a Stream', relation: 'similar_to', pattern: 'maintain the top values with a heap' },
+  ],
   code: SOLUTION,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'No row limit', text: 'Without row limits, one sort of all values gives the answer.' },
+    { name: 'Smallest values', text: 'To take the smallest values, sort ascending.' },
+    { name: 'Heap merge', text: 'A heap of row candidates avoids sorting all values.' },
+  ],
   patterns: [],
 };

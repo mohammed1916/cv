@@ -1,14 +1,23 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Placeholder fields: similarProblems and commonChanges are empty until authored; patterns uses the meta description.
-const CODE = "def minimum_capacity_box(capacity, item_size):\n    best = -1\n    for i, cap in enumerate(capacity):\n        if cap < item_size:\n            continue\n        if best == -1 or cap < capacity[best]:\n            best = i\n    return best";
+import { python } from './algorithm';
 
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 export const template = {
   category: "Array",
-  pattern: "Array + Greedy",
+  pattern: "Smallest value that still fits",
   templateName: "minimum-capacity-box",
   title: "Minimum Capacity Box",
-  similarProblems: [],
-  code: CODE,
-  commonChanges: [],
-  patterns: [{ name: 'Core idea', text: "Find the index of the smallest box that still fits the item, taking the lowest index on a tie, or return -1 if no box is large enough." }],
+  similarProblems: [
+    { number: 744, title: "Find Smallest Letter Greater Than Target", relation: "similar_to", pattern: "smallest candidate above a threshold" },
+    { number: 1475, title: "Final Prices With a Special Discount in a Shop", relation: "similar_to", pattern: "pick a nearby qualifying element" },
+  ],
+  code: python,
+  commonChanges: [
+    { name: "Closest fit by sorting", text: "Sort by capacity and binary search when there are many queries." },
+    { name: "Tie rule", text: "Use the highest index on a tie by changing the strict < to <=." },
+    { name: "Largest box", text: "Keep the largest cap that fits to get the loosest choice." },
+  ],
+  patterns: [
+    { name: "Track the best index", text: "Keep the index with the least capacity that is still at least the item size." },
+    { name: "No fit", text: "If no box is big enough, return -1." },
+  ],
 };

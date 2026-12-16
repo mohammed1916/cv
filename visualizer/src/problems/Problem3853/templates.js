@@ -1,34 +1,24 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template keeps the last index of each character and merges the pair of close characters in one scan.
-
-const SIMILAR = [
-  { number: 3, title: 'Longest Substring Without Repeating Characters', relation: 'similar_to', pattern: 'track the last position of each character' },
-];
-
-const CODE = `def merge_close_characters(s, gap):
-    last = {}
-    out = []
-    for i, ch in enumerate(s):
-        if ch in last and i - last[ch] <= gap:
-            out.pop()                # merge with the close earlier copy
-        last[ch] = i
-        out.append(ch)
-    return "".join(out)
-`;
-
 export const template = {
-  category: 'Strings',
-  pattern: 'Last seen within a gap',
-  templateName: 'last-seen-merge',
-  title: 'Merge close characters',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "String",
+  pattern: "Repeated merge simulation",
+  templateName: "last-seen-merge",
+  title: "Merge close characters",
+  similarProblems: [
+    { number: 1047, title: "Remove All Adjacent Duplicates In String", relation: "similar_to", pattern: "repeatedly remove equal characters" },
+    { number: 1209, title: "Remove All Adjacent Duplicates in String II", relation: "similar_to", pattern: "merge matching characters under a distance rule" },
+    { number: 316, title: "Remove Duplicate Letters", relation: "similar_to", pattern: "remove repeated letters from a string" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Gap rule', text: 'Change the distance test to the statement limit.' },
-    { name: 'Merge action', text: 'Change what the merge does to the characters, such as keeping one.' },
+    { name: "Adjacent only", text: "Set k to 1 and this is a plain adjacent-duplicate removal." },
+    { name: "Delete the left one", text: "Delete the left character instead; the final string can differ." },
+    { name: "Count merges", text: "Return the number of deletions instead of the string." },
   ],
   patterns: [
-    { name: 'Last index', text: 'Only the most recent copy of a character matters for the distance.' },
-    { name: 'Output stack', text: 'The output acts as a stack, so a merge removes the last kept copy.' },
+    { name: "Lowest pair first", text: "Scan left positions in order and take the first equal pair within k." },
+    { name: "Restart after each merge", text: "Because indices shift after a deletion, rescan from the start." },
   ],
 };

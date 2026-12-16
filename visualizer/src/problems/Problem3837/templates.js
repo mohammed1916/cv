@@ -1,38 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template keeps, for each value, the positions where it appeared so a delayed count is a lookup.
-
-const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'a hash map from each value to earlier positions' },
-];
-
-const CODE = `from collections import defaultdict
-from bisect import bisect_left
-
-def delayed_equal_count(nums, delay):
-    where = defaultdict(list)
-    for i, x in enumerate(nums):
-        where[x].append(i)
-    result = []
-    for i, x in enumerate(nums):
-        pos = where[x]
-        lo = bisect_left(pos, i - delay)
-        result.append(sum(1 for p in pos[lo:] if p < i))
-    return result
-`;
-
 export const template = {
-  category: 'Hashing',
-  pattern: 'Positions per value',
-  templateName: 'positions-per-value',
-  title: 'Delayed count of equal elements',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Hash Table",
+  pattern: "Right-to-left running tally",
+  templateName: "positions-per-value",
+  title: "Delayed count of equal elements",
+  similarProblems: [
+    { number: 219, title: "Contains Duplicate II", relation: "similar_to", pattern: "compare values that are at most a fixed distance apart" },
+    { number: 1512, title: "Number of Good Pairs", relation: "similar_to", pattern: "count equal values with a running map" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Delay rule', text: 'Change the window of earlier positions to the delay in the statement.' },
-    { name: 'Count', text: 'Use a prefix count or a binary search to avoid the inner loop when the input is large.' },
+    { name: "Count to the left", text: "Sweep left to right and count equal values at least k+1 places behind." },
+    { name: "Distance bound", text: "Use a distance of at most k instead of at least, and remove old entries as the window moves." },
+    { name: "Total only", text: "Sum the counts if a single total is asked." },
   ],
   patterns: [
-    { name: 'Position lists', text: 'Each value keeps the sorted positions it appears at.' },
-    { name: 'Range by search', text: 'A binary search finds the earliest position inside the delay window.' },
+    { name: "Delayed insertion", text: "Add nums[i + k + 1] to the tally before reading the count for index i." },
+    { name: "Edge cases", text: "Indices without a value k+1 ahead get count 0." },
   ],
 };

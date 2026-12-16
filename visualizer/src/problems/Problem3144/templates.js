@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the greedy segment DP: cut the string where each part has equal counts, using the fewest parts.
-
-const SIMILAR = [
-  { number: 139, title: 'Word Break', relation: 'similar_to', pattern: 'dynamic programming over prefixes of the string' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def min_partitions(s):
     n = len(s)
     dp = [0] + [float("inf")] * n        # fewest parts for each prefix
@@ -24,14 +19,17 @@ export const template = {
   pattern: 'Prefix DP with a segment test',
   templateName: 'prefix-dp-segment-test',
   title: 'Minimum substring partition of equal character frequency',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 132, title: 'Palindrome Partitioning II', relation: 'similar_to', pattern: 'minimum pieces by prefix DP' },
+    { number: 139, title: 'Word Break', relation: 'similar_to', pattern: 'dynamic programming over prefixes' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Segment test', text: 'Change the balance test when the rule is not equal counts.' },
-    { name: 'Objective', text: 'Use a max or a count when the answer is not the fewest parts.' },
+    { name: 'Different piece rule', text: 'Swap the balanced test for another piece rule.' },
+    { name: 'Count ways', text: 'Count partitions instead of the minimum.' },
   ],
   patterns: [
-    { name: 'Prefix DP', text: 'dp[end] is the best answer for the first end characters.' },
-    { name: 'Segment test', text: 'A candidate segment is accepted only when its counts pass the rule.' },
+    { name: 'Prefix table', text: 'best[i] is the fewest pieces for the first i letters.' },
+    { name: 'Balanced piece', text: 'A piece is balanced when every letter in it appears the same number of times.' },
   ],
 };

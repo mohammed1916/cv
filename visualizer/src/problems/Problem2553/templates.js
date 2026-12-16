@@ -1,17 +1,17 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a flatten-and-keep-order pass: each number is split into its digits in place.
 
-const SIMILAR = [
-  { number: 341, title: 'Flatten Nested List Iterator', relation: 'similar_to', pattern: 'expand each item into its parts, keeping order' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def separateDigits(nums):
     result = []
     for x in nums:
         result.extend(int(d) for d in str(x))   # digits stay in their original order
     return result
 `;
+
+const SIMILAR = [
+  { number: 66, title: 'Plus One', relation: 'general_pattern', pattern: 'digits handled one at a time in order' },
+  { number: 2544, title: 'Alternating Digit Sum', relation: 'general_pattern', pattern: 'digit walk over a number' },
+];
 
 export const template = {
   category: 'Arrays',

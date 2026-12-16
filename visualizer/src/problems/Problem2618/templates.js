@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a prototype-chain check: walk the object's prototype links until the class prototype is found.
 
-const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-  { number: 2727, title: 'Is Object Empty', relation: 'similar_to', pattern: 'inspect properties of an object without a full copy' },
-];
-
 const CODE = `def is_instance_of(obj, cls):
     if obj is None or cls is None:
         return False
@@ -16,6 +11,11 @@ const CODE = `def is_instance_of(obj, cls):
         proto = proto.__mro__[1] if len(proto.__mro__) > 1 else None
     return False
 `;
+
+const SIMILAR = [
+  { number: 2619, title: 'Array Prototype Last', relation: 'general_pattern', pattern: 'extend or inspect prototypes' },
+  { number: 2620, title: 'Counter', relation: 'general_pattern', pattern: 'JavaScript closures and function objects' },
+];
 
 export const template = {
   category: 'Objects',

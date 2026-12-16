@@ -1,44 +1,23 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the Fenwick tree count: for each new value, count how many earlier values in one array are greater.
-
-const SIMILAR = [
-  { number: 315, title: 'Count of Smaller Numbers After Self', relation: 'similar_to', pattern: 'Fenwick tree over compressed values for running counts' },
-];
-
-const CODE = `def count_greater_before(values):
-    ranks = {v: i + 1 for i, v in enumerate(sorted(set(values)))}   # compress values
-    size = len(ranks)
-    tree = [0] * (size + 1)
-    def add(i):
-        while i <= size:
-            tree[i] += 1
-            i += i & -i
-    def prefix(i):
-        total = 0
-        while i > 0:
-            total += tree[i]
-            i -= i & -i
-        return total
-    out = []
-    for seen, v in enumerate(values):
-        out.append(seen - prefix(ranks[v]))   # earlier values strictly greater than v
-        add(ranks[v])
-    return out
-`;
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
+import { python } from './algorithm';
 
 export const template = {
   category: 'Data Structures',
-  pattern: 'Fenwick tree with compressed values',
+  pattern: 'Two Fenwick trees over ranks',
   templateName: 'fenwick-greater-count',
   title: 'Distribute elements into two arrays',
-  similarProblems: SIMILAR,
-  code: CODE,
+  similarProblems: [
+    { number: 3069, title: 'Distribute Elements Into Two Arrays I', relation: 'variation_of', pattern: 'same rule on small input with plain counting' },
+    { number: 315, title: 'Count of Smaller Numbers After Self', relation: 'similar_to', pattern: 'Fenwick tree over compressed ranks' },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Comparison', text: 'Count smaller instead of greater by changing the prefix query.' },
-    { name: 'Two arrays', text: 'Keep one tree per array when the counts must be split by destination.' },
+    { name: 'Tie rule', text: 'The rule for equal counts decides which array gets the element.' },
+    { name: 'Larger input', text: 'Keep two Fenwick trees so each count stays a log-time query.' },
   ],
   patterns: [
-    { name: 'Coordinate compression', text: 'Map values to ranks so the tree size stays small.' },
-    { name: 'Running count', text: 'Query before inserting so only earlier values are counted.' },
+    { name: 'Rank values', text: 'Compress values so the tree can index them.' },
+    { name: 'Greater-than count', text: 'Each array tree answers how many stored values are larger than the new one.' },
   ],
 };

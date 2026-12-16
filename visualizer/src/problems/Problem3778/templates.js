@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 743, title: 'Network Delay Time', relation: 'similar_to', pattern: 'Dijkstra over weighted edges with a priority queue' },
+  { number: 787, title: 'Cheapest Flights Within K Stops', relation: 'similar_to', pattern: 'shortest path with an extra state for a limited resource' },
 ];
 
 const CODE = `import heapq

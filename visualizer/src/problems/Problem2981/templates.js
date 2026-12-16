@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the run-length count: for each letter, collect run lengths and check the longest length that appears enough times.
-
-const SIMILAR = [
-  { number: 3, title: 'Longest Substring Without Repeating Characters', relation: 'similar_to', pattern: 'sliding window over substrings with a count rule' },
-];
 
 const CODE = `from collections import defaultdict
 
@@ -32,14 +27,19 @@ export const template = {
   pattern: 'Run lengths per letter',
   templateName: 'run-length-threshold',
   title: 'Longest special substring that occurs thrice',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 2982, title: "Find Longest Special Substring That Occurs Thrice II", relation: "variation_of", pattern: "same task with larger input" },
+    { number: 1156, title: "Swap For Longest Repeated Character Substring", relation: "similar_to", pattern: "longest run of one repeated letter" },
+    { number: 1446, title: "Consecutive Characters", relation: "similar_to", pattern: "run lengths in a string" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Occurrence count', text: 'Change the threshold of repeats to the number in the question.' },
-    { name: 'Character class', text: 'Group letters by class instead of by exact character when the rule allows.' },
+    { name: "Occurrence count", text: "Change the threshold of repeats to the number in the question." },
+    { name: "Character class", text: "Group letters by class instead of by exact character when the rule allows." },
   ],
   patterns: [
-    { name: 'Runs first', text: 'Break the string into runs so each letter is handled in blocks.' },
-    { name: 'Count by length', text: 'A run of length r gives r - L + 1 substrings of length L.' },
+    { name: "Runs first", text: "Break the string into runs so each letter is handled in blocks." },
+    { name: "Count by length", text: "A run of length r gives r - L + 1 substrings of length L." },
+    { name: "Run lengths", text: "Record every run length of each letter." },
   ],
 };

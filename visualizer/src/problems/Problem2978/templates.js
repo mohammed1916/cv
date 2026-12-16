@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the self join: match each row with its mirror row and keep one copy of each pair.
-
-const SIMILAR = [
-  { number: 180, title: 'Consecutive Numbers', relation: 'similar_to', pattern: 'self join on the same table to compare rows' },
-];
 
 const CODE = `# Sketch in Python: rows are (x, y) pairs from one table.
 def symmetric_pairs(rows):
@@ -20,14 +15,18 @@ export const template = {
   pattern: 'Self join with a mirror check',
   templateName: 'self-join-mirror-pairs',
   title: 'Symmetric coordinates',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 612, title: "Shortest Distance in a Plane", relation: "similar_to", pattern: "self join of a points table" },
+    { number: 603, title: "Consecutive Available Seats", relation: "similar_to", pattern: "self join comparing rows" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Key columns', text: 'Change the join keys to the columns that define a pair.' },
-    { name: 'Order', text: 'Change the ordering rule for the output pairs.' },
+    { name: "Key columns", text: "Change the join keys to the columns that define a pair." },
+    { name: "Order", text: "Change the ordering rule for the output pairs." },
   ],
   patterns: [
-    { name: 'Mirror join', text: 'Joining a table to itself finds rows whose reversed values also exist.' },
-    { name: 'Keep one copy', text: 'A strict comparison keeps each symmetric pair once.' },
+    { name: "Mirror join", text: "Joining a table to itself finds rows whose reversed values also exist." },
+    { name: "Keep one copy", text: "A strict comparison keeps each symmetric pair once." },
+    { name: "Self join", text: "Join the table to itself on x = y and y = x." },
   ],
 };

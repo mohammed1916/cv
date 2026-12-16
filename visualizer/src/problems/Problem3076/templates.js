@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the substring count map: for each string, collect its substrings and keep the shortest one unique to it.
-
-const SIMILAR = [
-  { number: 14, title: 'Longest Common Prefix', relation: 'similar_to', pattern: 'compare strings through shared prefixes' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def shortest_unique(arr):
     owners = {}                                   # substring -> set of string indices
     for i, s in enumerate(arr):
@@ -28,14 +23,17 @@ export const template = {
   pattern: 'Substring ownership map',
   templateName: 'substring-owner-map',
   title: 'Shortest uncommon substring in an array',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1408, title: 'String Matching in an Array', relation: 'similar_to', pattern: 'test whether a string appears in other strings' },
+    { number: 1044, title: 'Longest Duplicate Substring', relation: 'similar_to', pattern: 'track substrings shared across text' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Tie rule', text: 'Change the lexicographic tie break to the one in the statement.' },
-    { name: 'Scope', text: 'Limit the substring length when the input is large.' },
+    { name: 'Longest not shortest', text: 'Reverse the search order to find the longest unique piece.' },
+    { name: 'Ties', text: 'Break ties by alphabetical order or by first position, depending on the rule.' },
   ],
   patterns: [
-    { name: 'Owner sets', text: 'A substring is uncommon when only one string owns it.' },
-    { name: 'Shortest first', text: 'Scan candidates by length so the first unique one wins.' },
+    { name: 'Collect substrings', text: 'For each string, list substrings by length.' },
+    { name: 'Ownership map', text: 'A substring is unique when only one string owns it.' },
   ],
 };

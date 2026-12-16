@@ -7,8 +7,14 @@ export const template = {
   pattern: "Graph",
   templateName: "modify-graph-edge-weights",
   title: "Modify Graph Edge Weights",
-  similarProblems: [],
+  similarProblems: [
+    { number: 743, title: 'Network Delay Time', relation: 'similar_to', pattern: 'Dijkstra shortest distance from one source' },
+    { number: 1631, title: 'Path With Minimum Effort', relation: 'similar_to', pattern: 'shortest path with a custom edge cost' },
+  ],
   code: CODE,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Directed edges', text: 'Add each edge to one adjacency list only if the graph is directed.' },
+    { name: 'Weight bounds', text: 'Change the starting weight of open edges (1) or the parked weight if the allowed range changes.' },
+  ],
   patterns: [{ name: 'Core idea', text: "Park every unknown edge at a huge weight, then open them one at a time until the shortest distance lands exactly on the target." }],
 };

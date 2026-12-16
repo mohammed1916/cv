@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the sliding window with counts: grow the right end and shrink the left until no character appears more than twice.
-
-const SIMILAR = [
-  { number: 3, title: 'Longest Substring Without Repeating Characters', relation: 'similar_to', pattern: 'sliding window with character counts' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def max_length_two_occurrences(s):
     counts = {}
     left = 0
@@ -23,14 +18,18 @@ export const template = {
   pattern: 'Window with a count limit',
   templateName: 'window-count-limit',
   title: 'Maximum length substring with two occurrences',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 3, title: 'Longest Substring Without Repeating Characters', relation: 'similar_to', pattern: 'sliding window over characters' },
+    { number: 159, title: 'Longest Substring with At Most Two Distinct Characters', relation: 'similar_to', pattern: 'window with a count limit' },
+    { number: 904, title: 'Fruit Into Baskets', relation: 'similar_to', pattern: 'longest window within a limit' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Limit', text: 'Change the count limit in the shrink test.' },
-    { name: 'Scope', text: 'Track several limits when more than one character has a rule.' },
+    { name: 'Limit of three', text: 'Allow three copies by changing the shrink test.' },
+    { name: 'Distinct letters', text: 'Count distinct letters instead of copies of one letter.' },
   ],
   patterns: [
-    { name: 'Shrink on violation', text: 'The left end moves only when the rule breaks.' },
-    { name: 'Best length', text: 'Record the best window after each right step.' },
+    { name: 'Grow the window', text: 'Add one letter at a time on the right.' },
+    { name: 'Shrink on a third copy', text: 'Move the left edge until the letter has at most two copies.' },
   ],
 };

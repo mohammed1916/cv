@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the union-find with AND weights: components share the AND of their edge weights, and each query asks for one component.
-
-const SIMILAR = [
-  { number: 684, title: 'Redundant Connection', relation: 'similar_to', pattern: 'union-find over edges to group nodes' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def min_cost_walk(n, edges, queries):
     parent = list(range(n))
     mask = [(1 << 20) - 1] * n            # AND of all edge weights in a component
@@ -36,14 +31,17 @@ export const template = {
   pattern: 'Union-find with a bitwise merge',
   templateName: 'union-find-bit-merge',
   title: 'Minimum cost walk in weighted graph',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 2492, title: 'Minimum Score of a Path Between Two Cities', relation: 'similar_to', pattern: 'combine edge weights inside a connected component' },
+    { number: 684, title: 'Redundant Connection', relation: 'similar_to', pattern: 'union-find over edges' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Merge operator', text: 'Change the bitwise operator when the cost combines differently.' },
-    { name: 'Query', text: 'Change the query output when the answer is a path cost instead of a component value.' },
+    { name: 'Other operator', text: 'Replace the bitwise AND with min or max; the component logic stays.' },
+    { name: 'Query cost', text: 'If queries are many, store one value per component root.' },
   ],
   patterns: [
-    { name: 'Component summary', text: 'Keep one value per connected group.' },
-    { name: 'Merge on union', text: 'Combine the summaries of two groups when they join.' },
+    { name: 'Union the edges', text: 'Join the endpoints of every edge.' },
+    { name: 'AND per component', text: 'The cost of a component is the AND of all its edge weights.' },
   ],
 };

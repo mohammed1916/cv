@@ -1,6 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,10 +6,17 @@ export const template = {
   pattern: "Count suits and ranks",
   templateName: "best-poker-hand",
   title: "Best Poker Hand",
-  similarProblems: [],
+  similarProblems: [
+    { number: 169, title: "Majority Element", relation: "similar_to", pattern: "count occurrences to find the biggest group" },
+    { number: 1394, title: "Find Lucky Integer in an Array", relation: "similar_to", pattern: "frequency counts compared to a rule" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "More categories", text: "Add rules for new hand types by checking counts in the same order of strength." },
+    { name: "Count of counts", text: "Count the frequency of each rank first, then test the largest frequency." },
+  ],
   patterns: [
-    { name: "Count suits and ranks", text: "Count the suits and the rank frequencies, then match the counts to the hand categories." },
+    { name: "Flush first", text: "If all suits match, report the strongest hand." },
+    { name: "Largest rank group", text: "Otherwise the largest group of equal ranks decides the category." },
   ],
 };

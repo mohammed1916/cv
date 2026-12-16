@@ -1,14 +1,26 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
+const SIMILAR = [
+  { number: 3195, title: "Find the Minimum Area to Cover All Ones I", relation: "similar_to", pattern: "bounding box of ones in a grid" },
+  { number: 85, title: "Maximal Rectangle", relation: "similar_to", pattern: "rectangles over the ones of a grid" },
+];
+
 export const template = {
   category: "Greedy",
   pattern: "Greedy approach",
   templateName: "find-the-minimum-area-to-cover-all-ones-ii",
   title: "Find the Minimum Area to Cover All Ones II",
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Find the Minimum Area to Cover All Ones II", text: "Three non-overlapping rectangles can always be separated by straight cuts, so try every such split and keep the smallest total box area." }],
+  commonChanges: [
+    { name: "Rectangle count", text: "Change from three rectangles to another count; the split cases grow with it." },
+    { name: "Overlap rule", text: "Allow overlap, and the split into parts no longer needs to be disjoint." },
+    { name: "Cost", text: "Measure perimeter or another cost instead of area." },
+  ],
+  patterns: [
+    { name: "Bounding box", text: "The smallest box over the ones in a region is found from the min and max rows and columns." },
+    { name: "Try the splits", text: "Split the grid with two cuts in every arrangement and add the three box areas." },
+    { name: "Empty region", text: "A region with no ones costs zero." },
+  ],
 };

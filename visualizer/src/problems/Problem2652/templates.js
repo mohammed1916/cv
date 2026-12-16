@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is inclusion-exclusion over the multiples of 3, 5 and 7 up to n.
 
-const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'set membership over a range' },
-  { number: 56, title: 'Merge Intervals', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def sumOfMultiples(n):
     total = 0
     for x in range(1, n + 1):
@@ -13,6 +8,11 @@ const CODE = `def sumOfMultiples(n):
             total += x
     return total
 `;
+
+const SIMILAR = [
+  { number: 412, title: 'Fizz Buzz', relation: 'similar_to', pattern: 'test divisibility by several numbers' },
+  { number: 1201, title: 'Ugly Number III', relation: 'general_pattern', pattern: 'multiples of several divisors' },
+];
 
 export const template = {
   category: 'Math',

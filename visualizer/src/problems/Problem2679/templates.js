@@ -7,8 +7,19 @@ export const template = {
   pattern: "Array + Sorting",
   templateName: "sum-in-a-matrix",
   title: "Sum in a Matrix",
-  similarProblems: [],
+  similarProblems: [
+    // Only loosely related matches exist for the sort-each-row-then-read-columns step.
+    { number: 1329, title: 'Sort the Matrix Diagonally', relation: 'similar_to', pattern: 'sort lines of a matrix so later reads follow the order' },
+    { number: 1337, title: 'The K Weakest Rows in a Matrix', relation: 'similar_to', pattern: 'summarise each row, then compare the rows' },
+  ],
   code: CODE,
-  commonChanges: [],
-  patterns: [{ name: 'Core idea', text: "Each round removes the largest value from every row and scores the largest of those removed values; sort the rows so each round reads one column." }],
+  commonChanges: [
+    { name: 'Score rule', text: 'Score the smallest removed value, or the sum, by changing the max in the column loop.' },
+    { name: 'Removal rule', text: 'Remove the smallest per row by sorting ascending instead of descending.' },
+  ],
+  patterns: [
+    { name: 'Core idea', text: "Each round removes the largest value from every row and scores the largest of those removed values; sort the rows so each round reads one column." },
+    { name: 'Column per round', text: 'After sorting each row, round k removes exactly column k from every row.' },
+    { name: 'Equal row length', text: 'All rows have the same length, so the loop over columns is safe for every row.' },
+  ],
 };

@@ -7,8 +7,15 @@ export const template = {
   pattern: 'Walk the hierarchy',
   templateName: 'approach-walk-the-hierarchy',
   title: 'Analyze Organization Hierarchy',
-  similarProblems: [],
+  similarProblems: [
+    { number: 1270, title: 'All People Report to the Given Manager', relation: 'similar_to', pattern: 'walk the reporting chain' },
+    { number: 570, title: 'Managers with at Least 5 Direct Reports', relation: 'similar_to', pattern: 'group employees by manager' },
+  ],
   code: SOLUTION,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Depth limit', text: 'Stop the recursive query at a chosen level.' },
+    { name: 'Direct reports only', text: 'Count only direct reports by dropping the recursion.' },
+    { name: 'Budget rule', text: 'Sum salaries over the subtree for the budget column.' },
+  ],
   patterns: [],
 };

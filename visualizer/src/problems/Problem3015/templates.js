@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the BFS by distance: for a fixed source, count the nodes at each distance.
-
-const SIMILAR = [
-  { number: 200, title: 'Number of Islands', relation: 'similar_to', pattern: 'breadth-first search over a grid of cells' },
-];
 
 const CODE = `from collections import deque
 
@@ -36,14 +31,18 @@ export const template = {
   pattern: 'BFS from every source',
   templateName: 'bfs-from-each-source',
   title: 'Count the number of houses at a certain distance',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 3017, title: "Count the Number of Houses at a Certain Distance II", relation: "variation_of", pattern: "same task, larger input" },
+    { number: 1334, title: "Find the City With the Smallest Number of Neighbors at a Threshold Distance", relation: "similar_to", pattern: "all-pairs shortest distances" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Extra edges', text: 'Change the extra connection when the graph has a different shape.' },
-    { name: 'Output', text: 'Return the count for one source, or the total, depending on the question.' },
+    { name: "Extra edges", text: "Change the extra connection when the graph has a different shape." },
+    { name: "Output", text: "Return the count for one source, or the total, depending on the question." },
   ],
   patterns: [
-    { name: 'Unweighted BFS', text: 'All edges cost one, so BFS gives shortest distances.' },
-    { name: 'Per-source count', text: 'Each source keeps its own distance table.' },
+    { name: "Unweighted BFS", text: "All edges cost one, so BFS gives shortest distances." },
+    { name: "Per-source count", text: "Each source keeps its own distance table." },
+    { name: "Two paths", text: "The distance is the line distance or a route through the extra street." },
   ],
 };

@@ -8,9 +8,15 @@ export const template = {
   pattern: "Check for keys",
   templateName: "is-object-empty",
   title: "Is Object Empty",
-  similarProblems: [],
+  similarProblems: [
+    { number: 2705, title: 'Compact Object', relation: 'similar_to', pattern: 'inspect the entries of an object or array' },
+    { number: 2822, title: 'Inversion of Object', relation: 'similar_to', pattern: 'iterate over the keys of an object' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Deep emptiness', text: 'Treat an object as empty if all its values are themselves empty, by recursing.' },
+    { name: 'Arrays too', text: 'Count an empty array as empty by checking its length.' },
+  ],
   patterns: [
     { name: "Check for keys", text: "Check whether the list of own keys is empty." },
   ],

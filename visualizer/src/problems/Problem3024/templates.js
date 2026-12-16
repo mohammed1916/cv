@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the side check: sort the three lengths, then compare the sums and the equal pairs.
-
-const SIMILAR = [
-  { number: 611, title: 'Valid Triangle Number', relation: 'similar_to', pattern: 'sort the sides, then compare the sum of the two smaller ones' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def triangle_type(nums):
     a, b, c = sorted(nums)
     if a + b <= c:
@@ -21,14 +16,17 @@ export const template = {
   pattern: 'Sort, then compare side sums',
   templateName: 'sorted-sides-classify',
   title: 'Type of triangle',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 611, title: 'Valid Triangle Number', relation: 'similar_to', pattern: 'sort the sides, then compare two shorter sides to the longest' },
+    { number: 976, title: 'Largest Perimeter Triangle', relation: 'similar_to', pattern: 'sorted sides with the same inequality test' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Labels', text: 'Change the returned labels to the ones the statement uses.' },
-    { name: 'Degenerate case', text: 'Change the closing test when a zero-area triangle counts.' },
+    { name: 'Degenerate sides', text: 'If a flat triangle is allowed, use at least instead of strictly greater in the inequality.' },
+    { name: 'Other output', text: 'Return the perimeter or area instead of a name once the inequality passes.' },
   ],
   patterns: [
-    { name: 'Sorted sides', text: 'After sorting, only the two smallest sides need the sum test.' },
-    { name: 'Equal count', text: 'Count equal pairs to tell equilateral, isosceles and scalene apart.' },
+    { name: 'Sort first', text: 'After sorting, one comparison with the largest side settles validity.' },
+    { name: 'Count equal sides', text: 'Three equal is equilateral, two equal is isosceles, none is scalene.' },
   ],
 };

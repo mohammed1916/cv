@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the character class scan: a word is valid when it has enough letters, digits and no forbidden letter.
-
-const SIMILAR = [
-  { number: 125, title: 'Valid Palindrome', relation: 'similar_to', pattern: 'scan characters with simple class tests' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def is_valid(word):
     if len(word) < 3:
         return False
@@ -20,14 +15,17 @@ export const template = {
   pattern: 'Character class checks',
   templateName: 'character-class-validation',
   title: 'Valid word',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1704, title: 'Determine if String Halves Are Alike', relation: 'similar_to', pattern: 'test vowels in a string' },
+    { number: 345, title: 'Reverse Vowels of a String', relation: 'similar_to', pattern: 'scan by character class' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Allowed set', text: 'Change the allowed characters to the set in the statement.' },
-    { name: 'Length', text: 'Change the minimum length rule.' },
+    { name: 'Length rule', text: 'Change the minimum length.' },
+    { name: 'Allowed symbols', text: 'Permit a different set of non-letter characters.' },
   ],
   patterns: [
-    { name: 'Any and all', text: 'Each rule is a single pass check over the word.' },
-    { name: 'Class sets', text: 'Vowels and consonants are sets, so a test is one lookup.' },
+    { name: 'Classify each character', text: 'Letters, digits, vowels and consonants are the only classes.' },
+    { name: 'Need both', text: 'A valid word has a vowel and a consonant.' },
   ],
 };

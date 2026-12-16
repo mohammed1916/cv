@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a greedy split: sort the digits and deal them alternately into two numbers.
 
-const SIMILAR = [
-  { number: 1362, title: 'Closest Divisors', relation: 'similar_to', pattern: 'split a value into two near-equal parts' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def min_split_sum(num):
     digits = sorted(str(num))
     a = b = ""
@@ -16,6 +11,11 @@ const CODE = `def min_split_sum(num):
             b += d
     return int(a or 0) + int(b or 0)
 `;
+
+const SIMILAR = [
+  { number: 2160, title: 'Minimum Sum of Four Digit Number After Splitting Digits', relation: 'variation_of', pattern: 'sort digits and deal them to two numbers' },
+  { number: 561, title: 'Array Partition', relation: 'similar_to', pattern: 'sort, then pair neighbours for the best total' },
+];
 
 export const template = {
   category: 'Greedy',

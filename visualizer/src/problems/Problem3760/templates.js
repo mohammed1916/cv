@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 3, title: 'Longest Substring Without Repeating Characters', relation: 'similar_to', pattern: 'track the last seen position of each character' },
+  { number: 2405, title: 'Optimal Partition of String', relation: 'similar_to', pattern: 'cut a new piece whenever a character repeats in the current piece' },
 ];
 
 const CODE = `def max_substrings_distinct_start(s):

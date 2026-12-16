@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the monotonic stack count: for each element, count subarrays where it is the largest boundary value.
-
-const SIMILAR = [
-  { number: 907, title: 'Sum of Subarray Minimums', relation: 'similar_to', pattern: 'monotonic stack gives how far each value dominates' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `from collections import defaultdict
 
 def count_boundary_max(nums):
@@ -27,14 +22,17 @@ export const template = {
   pattern: 'Count by largest boundary',
   templateName: 'boundary-max-count',
   title: 'Count subarrays where boundary elements are maximum',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 907, title: 'Sum of Subarray Minimums', relation: 'similar_to', pattern: 'monotonic stack to find each value reach' },
+    { number: 2104, title: 'Sum of Subarray Ranges', relation: 'similar_to', pattern: 'count subarrays where an element is the extreme' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Boundary', text: 'Change the boundary test to the rule in the statement.' },
-    { name: 'Faster', text: 'Replace the inner scan with a monotonic stack when the input is large.' },
+    { name: 'Both ends maximum', text: 'Only the ends of the subarray need to equal the max; a map from value to count handles this.' },
+    { name: 'Minimum instead', text: 'Flip the comparison to count subarrays whose ends are the minimum.' },
   ],
   patterns: [
-    { name: 'Group by value', text: 'Subarrays are counted by the value they are bounded by.' },
-    { name: 'Dominance range', text: 'A value only counts where no larger value sits between the ends.' },
+    { name: 'Stack of values', text: 'Keep a decreasing stack with counts of equal values.' },
+    { name: 'Count pairs', text: 'Each time a value is pushed, it pairs with equal values on the stack to make subarrays.' },
   ],
 };

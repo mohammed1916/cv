@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a recursive structural comparison: equal types first, then keys and values, with a stack for cycles.
 
-const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'compare values by key lookup' },
-  { number: 56, title: 'Merge Intervals', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def deep_equal(a, b):
     if type(a) is not type(b):
         return False
@@ -19,6 +14,11 @@ const CODE = `def deep_equal(a, b):
         return all(deep_equal(x, y) for x, y in zip(a, b))
     return a == b
 `;
+
+const SIMILAR = [
+  { number: 100, title: 'Same Tree', relation: 'similar_to', pattern: 'compare two structures node by node' },
+  { number: 572, title: 'Subtree of Another Tree', relation: 'similar_to', pattern: 'recursive structure comparison' },
+];
 
 export const template = {
   category: 'Recursion',

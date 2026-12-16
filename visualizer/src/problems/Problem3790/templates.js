@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 1015, title: 'Smallest Integer Divisible by K', relation: 'similar_to', pattern: 'track remainders and stop when a remainder repeats' },
+  { number: 166, title: 'Fraction to Recurring Decimal', relation: 'similar_to', pattern: 'remainders repeat, so remember each one seen' },
 ];
 
 const CODE = `def smallest_all_ones_multiple(k):

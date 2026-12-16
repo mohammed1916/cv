@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 8, title: 'String to Integer (atoi)', relation: 'similar_to', pattern: 'single left-to-right scan that matches fixed prefixes' },
+  { number: 13, title: 'Roman to Integer', relation: 'similar_to', pattern: 'map tokens to digit values while scanning left to right' },
 ];
 
 const CODE = `WORDS = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4",

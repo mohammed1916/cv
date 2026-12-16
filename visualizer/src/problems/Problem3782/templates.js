@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 390, title: 'Elimination Game', relation: 'similar_to', pattern: 'alternating elimination from each end, tracked with a first value and a step' },
+  { number: 1823, title: 'Find the Winner of the Circular Game', relation: 'similar_to', pattern: 'survivor index from a recurrence over shrinking size' },
 ];
 
 const CODE = `def last_remaining(n):

@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 462, title: 'Minimum Moves to Equal Array Elements II', relation: 'similar_to', pattern: 'move every value to the median with absolute distance' },
+  { number: 2448, title: 'Minimum Cost to Make Array Equal', relation: 'similar_to', pattern: 'pick the target that minimises total movement' },
 ];
 
 const CODE = `def min_moves_balance(nums):

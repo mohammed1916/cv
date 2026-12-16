@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the greedy pair removal: take the two ends and count how many operations keep the same score.
-
-const SIMILAR = [
-  { number: 881, title: 'Boats to Save People', relation: 'similar_to', pattern: 'pair the two ends of a sorted list' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def max_operations(nums):
     score = nums[0] + nums[1]
     count = 0
@@ -22,14 +17,17 @@ export const template = {
   pattern: 'Fixed target pair removal',
   templateName: 'fixed-score-pairs',
   title: 'Maximum number of operations with the same score',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 3040, title: 'Maximum Number of Operations With the Same Score II', relation: 'variation_of', pattern: 'same score rule with removals from either end' },
+    { number: 1679, title: 'Max Number of K-Sum Pairs', relation: 'similar_to', pattern: 'count pairs that reach one target sum' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Pair choice', text: 'Change which two items an operation removes.' },
-    { name: 'Score rule', text: 'Change the target score test when the operation sums differently.' },
+    { name: 'Pairs from the back', text: 'Taking pairs from the end changes only which indices are read.' },
+    { name: 'Any pair allowed', text: 'If pairs may come from anywhere, count with a map of seen values.' },
   ],
   patterns: [
-    { name: 'Fix the target', text: 'The first operation sets the score that every later operation must match.' },
-    { name: 'Consume in order', text: 'Removing from the front keeps the state simple.' },
+    { name: 'Fix the target', text: 'The first pair sets the score every later pair must match.' },
+    { name: 'Stop at a mismatch', text: 'The first pair that differs ends the run.' },
   ],
 };

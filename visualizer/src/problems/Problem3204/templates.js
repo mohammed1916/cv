@@ -1,31 +1,34 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the grouped permission summary: aggregate each user's permission bits, then report the combined set.
 
 const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'a hash map summarises values per key' },
+  { number: 201, title: "Bitwise AND of Numbers Range", relation: "similar_to", pattern: "fold many numbers with AND" },
+  { number: 136, title: "Single Number", relation: "similar_to", pattern: "fold many numbers with a bitwise operator" },
 ];
 
-const CODE = `# Sketch in Python: rows are (user, permission_bits).
-def combined_permissions(rows):
-    out = {}
-    for user, bits in rows:
-        out[user] = out.get(user, 0) | bits      # OR the bit flags of one user
-    return dict(sorted(out.items()))
+const CODE = `def permission_summary(permissions):
+    common = permissions[0]
+    combined = permissions[0]
+    for value in permissions[1:]:
+        common &= value        # a bit stays only if every row has it
+        combined |= value      # a bit appears if any row has it
+    return common, combined
 `;
 
 export const template = {
-  category: 'SQL',
-  pattern: 'Aggregate flags per group',
-  templateName: 'group-flag-aggregate',
+  category: "SQL",
+  pattern: "Bitwise AND and OR over a column",
+  templateName: "bitwise-aggregate-column",
   title: 'Bitwise user permissions analysis',
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Operation', text: 'Use AND to keep only permissions every row has.' },
-    { name: 'Output', text: 'Report the count of bits instead of the mask when the question asks for it.' },
+    { name: "Per user", text: "Group by user first when the statement wants one result per user." },
+    { name: "Different operator", text: "Use XOR for a parity of permission flags instead of AND or OR." },
+    { name: "Named flags", text: "Test one flag with a bitwise AND against its mask." },
   ],
   patterns: [
-    { name: 'Bitmask per group', text: 'A group stores its permissions as one number.' },
-    { name: 'Combine with OR', text: 'Any row that has a permission adds it to the group.' },
+    { name: "Fold with AND", text: "The common permissions are the bits that every row has." },
+    { name: "Fold with OR", text: "The combined permissions are the bits that any row has." },
+    { name: "Start values", text: "Start AND from the first row, or from all ones, and OR from zero." },
   ],
 };

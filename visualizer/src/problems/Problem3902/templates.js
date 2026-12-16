@@ -1,46 +1,24 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template runs a level-order traversal and alternates the direction of each level's sum.
-
-const SIMILAR = [
-  { number: 102, title: 'Binary Tree Level Order Traversal', relation: 'similar_to', pattern: 'breadth-first walk that processes one level at a time' },
-];
-
-const CODE = `from collections import deque
-
-def zigzag_level_sum(root):
-    if root is None:
-        return 0
-    queue = deque([root])
-    total = 0
-    level = 0
-    while queue:
-        size = len(queue)
-        level_sum = 0
-        for _ in range(size):
-            node = queue.popleft()
-            level_sum += node.val
-            if node.left:
-                queue.append(node.left)
-            if node.right:
-                queue.append(node.right)
-        total += level_sum if level % 2 == 0 else -level_sum
-        level += 1
-    return total
-`;
-
 export const template = {
-  category: 'Tree Traversal',
-  pattern: 'Level by level with sign',
-  templateName: 'level-sum-sign',
-  title: 'Zigzag level sum of binary tree',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Binary Tree",
+  pattern: "Level sums with alternating direction",
+  templateName: "level-sum-sign",
+  title: "Zigzag level sum of binary tree",
+  similarProblems: [
+    { number: 103, title: "Binary Tree Zigzag Level Order Traversal", relation: "variation_of", pattern: "levels read in alternating directions" },
+    { number: 102, title: "Binary Tree Level Order Traversal", relation: "similar_to", pattern: "collect a level at a time" },
+    { number: 637, title: "Average of Levels in Binary Tree", relation: "similar_to", pattern: "one number per tree level" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Sign rule', text: 'Change the sign of each level to the rule in the statement.' },
-    { name: 'Aggregate', text: 'Replace the sum with the level value the statement asks for.' },
+    { name: "Plain sums", text: "Ignore the direction rule and sum the whole level." },
+    { name: "Start with the other direction", text: "Swap which depth uses the left child." },
+    { name: "Return the nodes", text: "Return the visited values per level, as the zigzag traversal does." },
   ],
   patterns: [
-    { name: 'Level batches', text: 'Processing the queue in batches keeps each level separate.' },
-    { name: 'Alternate sign', text: 'The level parity decides the sign of its sum.' },
+    { name: "Breadth-first by level", text: "Process one full level at a time and compute its sum." },
+    { name: "Stop on a missing child", text: "A node without the child the direction needs ends the sum for that level." },
   ],
 };

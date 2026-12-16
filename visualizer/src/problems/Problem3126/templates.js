@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the interval merge: sort the busy intervals and add up the time when at least one server is working.
-
-const SIMILAR = [
-  { number: 56, title: 'Merge Intervals', relation: 'similar_to', pattern: 'sort intervals and merge overlaps' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def utilization_time(intervals):
     events = sorted(intervals)
     total = 0
@@ -26,14 +21,17 @@ export const template = {
   pattern: 'Merge busy intervals',
   templateName: 'merge-busy-intervals',
   title: 'Server utilization time',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 56, title: 'Merge Intervals', relation: 'similar_to', pattern: 'sort intervals and merge them' },
+    { number: 253, title: 'Meeting Rooms II', relation: 'similar_to', pattern: 'pair start and end times' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Overlap rule', text: 'Change the merge test when touching intervals should not merge.' },
-    { name: 'Weight', text: 'Weight each merged interval when the measure is not plain time.' },
+    { name: 'Open sessions', text: 'Decide whether a server still running at the end counts as busy.' },
+    { name: 'Round up', text: 'Round partial days up instead of down.' },
   ],
   patterns: [
-    { name: 'Sort by start', text: 'Sorting makes each overlap a neighbour check.' },
-    { name: 'Merge then sum', text: 'Sum lengths only after overlaps are merged.' },
+    { name: 'Pair events', text: 'Match each start with the next stop for the same server.' },
+    { name: 'Add durations', text: 'Sum the busy seconds and convert to whole days.' },
   ],
 };

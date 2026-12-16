@@ -2,7 +2,7 @@
 // The template is a circular gap check: for each value, the time to reach its next equal value around the circle.
 
 const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
+  { number: 164, title: 'Maximum Gap', relation: 'similar_to', pattern: 'the answer depends on the largest gap between neighbouring positions' },
   { number: 2202, title: 'Maximize the Topmost Element After K Moves', relation: 'similar_to', pattern: 'reason about how far a position spreads over a cycle' },
 ];
 

@@ -1,34 +1,23 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the bit-by-bit recovery: each bit is found by asking which answer shows it.
-
-const SIMILAR = [
-  { number: 136, title: 'Single Number', relation: 'similar_to', pattern: 'bitwise XOR and bit tests' },
-];
-
-const CODE = `def recover_number(ask, bits):
-    # ask(mask) returns the bitwise OR of the hidden number with mask (interactive query)
-    total = ask(0)
-    result = 0
-    for b in range(bits):
-        bit = 1 << b
-        if ask(bit) & bit:     # the bit is set in the hidden number
-            result |= bit
-    return result
-`;
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
+import { python } from './algorithm';
 
 export const template = {
   category: 'Bit Manipulation',
   pattern: 'Recover bits with queries',
   templateName: 'bit-by-bit-query',
   title: 'Guess the number using bitwise questions',
-  similarProblems: SIMILAR,
-  code: CODE,
+  similarProblems: [
+    { number: 3094, title: 'Guess the Number Using Bitwise Questions II', relation: 'variation_of', pattern: 'same oracle idea with two numbers' },
+    { number: 191, title: 'Number of 1 Bits', relation: 'similar_to', pattern: 'read a number one bit at a time' },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Query type', text: 'Change the probe when the query returns AND or XOR instead of OR.' },
-    { name: 'Width', text: 'Change the bit count to the maximum value in the statement.' },
+    { name: 'Two hidden numbers', text: 'Version II asks about both numbers and uses the shared bits to separate them.' },
+    { name: 'Fewer questions', text: 'Group several bits into one mask only when the oracle answers allow it.' },
   ],
   patterns: [
-    { name: 'One bit at a time', text: 'Each query isolates one bit position.' },
-    { name: 'Bit test', text: 'Use an AND with a single-bit mask to read one bit.' },
+    { name: 'One bit at a time', text: 'Ask about each power of two to learn whether that bit is set.' },
+    { name: 'Rebuild the number', text: 'OR the confirmed bits together.' },
   ],
 };

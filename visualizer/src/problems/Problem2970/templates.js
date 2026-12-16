@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the strictly increasing check: count subarrays whose removal leaves a strictly increasing array.
-
-const SIMILAR = [
-  { number: 674, title: 'Longest Continuous Increasing Subsequence', relation: 'similar_to', pattern: 'scan for runs of strictly increasing values' },
-];
 
 const CODE = `def incremovable_subarrays(nums):
     def increasing(arr):
@@ -23,14 +18,18 @@ export const template = {
   pattern: 'Remove a block and test the rest',
   templateName: 'remove-block-check',
   title: 'Count the number of incremovable subarrays',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1574, title: "Shortest Subarray to be Removed to Make Array Sorted", relation: "similar_to", pattern: "an increasing prefix and suffix limit what is removed" },
+    { number: 2972, title: "Count the Number of Incremovable Subarrays II", relation: "variation_of", pattern: "same task at larger size" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Strictness', text: 'Use <= in the check when equal neighbours are allowed.' },
-    { name: 'Faster check', text: 'Precompute the increasing prefix and suffix lengths to avoid rebuilding each array.' },
+    { name: "Strictness", text: "Use <= in the check when equal neighbours are allowed." },
+    { name: "Faster check", text: "Precompute the increasing prefix and suffix lengths to avoid rebuilding each array." },
   ],
   patterns: [
-    { name: 'Remove then check', text: 'Each candidate removes a contiguous block, then the rest is tested.' },
-    { name: 'Brute first', text: 'Start with the direct check so the rule is clear before optimising.' },
+    { name: "Remove then check", text: "Each candidate removes a contiguous block, then the rest is tested." },
+    { name: "Brute first", text: "Start with the direct check so the rule is clear before optimising." },
+    { name: "Increasing prefix", text: "Find the longest strictly increasing prefix and suffix first." },
   ],
 };

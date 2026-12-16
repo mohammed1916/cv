@@ -1,17 +1,17 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a single map pass: apply the transform to each element with its index.
 
-const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-  { number: 2634, title: 'Filter Elements from Array', relation: 'similar_to', pattern: 'pass each element through a callback with its index' },
-];
-
 const CODE = `def map_items(arr, fn):
     result = []
     for i, x in enumerate(arr):
         result.append(fn(x, i))     # the callback gets the value and its index
     return result
 `;
+
+const SIMILAR = [
+  { number: 2634, title: 'Filter Elements from Array', relation: 'similar_to', pattern: 'build a new array with a callback' },
+  { number: 2626, title: 'Array Reduce Transformation', relation: 'similar_to', pattern: 'callback applied across an array' },
+];
 
 export const template = {
   category: 'Functions',

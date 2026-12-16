@@ -1,17 +1,26 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
+
+const SIMILAR = [
+  { number: 307, title: "Range Sum Query - Mutable", relation: "similar_to", pattern: "point updates and range sums with a Fenwick tree" },
+  { number: 315, title: "Count of Smaller Numbers After Self", relation: "similar_to", pattern: "Fenwick counts built as items arrive" },
+];
 
 export const template = {
   category: "Array",
   pattern: "Fenwick tree of peak marks",
   templateName: "peaks-in-array",
   title: "Peaks in Array",
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Valleys", text: "Mark local minimums instead of maxima by flipping the comparison." },
+    { name: "Window", text: "A change at index i can alter the marks at i-1, i and i+1, so refresh exactly those three." },
+    { name: "Segment tree", text: "Use a segment tree for a different range aggregate than a count." },
+  ],
   patterns: [
-    { name: "Fenwick tree of peak marks", text: "A peak changes only near an update, so three positions are rechecked, and range counts come from a Fenwick tree." },
+    { name: "Local mark", text: "A position is a peak when it beats both neighbours; the two ends never are." },
+    { name: "Point update", text: "An update refreshes three marks, each adjusting the tree by plus or minus one." },
+    { name: "Range query", text: "Count marks strictly inside the query range, so the range ends are excluded." },
   ],
 };

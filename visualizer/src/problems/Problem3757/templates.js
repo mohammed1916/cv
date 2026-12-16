@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 1498, title: 'Number of Subsequences That Satisfy the Given Sum Condition', relation: 'similar_to', pattern: 'sort, then two pointers with powers of two for each safe window' },
+  { number: 167, title: 'Two Sum II - Input Array Is Sorted', relation: 'similar_to', pattern: 'two pointers on sorted values against a sum limit' },
 ];
 
 const CODE = `MOD = 10**9 + 7

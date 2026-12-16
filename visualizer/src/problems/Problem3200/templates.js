@@ -1,23 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the layer sum: the tallest triangle uses rows of alternating colour, and each row cost adds the next row length.
 
 const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'a simple scan that tracks the best candidate' },
+  { number: 441, title: "Arranging Coins", relation: "similar_to", pattern: "rows grow by one and use up a supply" },
+  { number: 1103, title: "Distribute Candies to People", relation: "similar_to", pattern: "simulate rows of growing size from a stock" },
 ];
 
 const CODE = `def max_height(red, blue):
     def build(first, second):
+        stock = [first, second]
         height = 0
         row = 1
         while True:
-            need = first if row % 2 == 1 else second   # the row alternates colours
-            if need < row:
-                break
-            need -= row
-            first, second = second, first
+            side = (row - 1) % 2            # odd rows use the first colour
+            if stock[side] < row:
+                return height
+            stock[side] -= row
             height += 1
             row += 1
-        return height
     return max(build(red, blue), build(blue, red))
 `;
 
@@ -29,11 +28,13 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Start colour', text: 'Try both colours as the first row and keep the best height.' },
-    { name: 'Row rule', text: 'Change the row cost when the rows grow by a different amount.' },
+    { name: "Colour order", text: "Try both starting colours and take the better height." },
+    { name: "Row cost", text: "Change the row size growth when rows cost differently." },
+    { name: "Single colour", text: "With one colour the rows no longer alternate; use one stock for all rows." },
   ],
   patterns: [
-    { name: 'Try both starts', text: 'The first row colour changes the outcome, so both are tried.' },
-    { name: 'Grow until stuck', text: 'Stop at the first row that the remaining items cannot fill.' },
+    { name: "Alternate stocks", text: "Odd rows use the first colour and even rows use the second." },
+    { name: "Stop when short", text: "Stop at the first row the active colour cannot cover." },
+    { name: "Both starts", text: "The best height is the maximum from the two starting colours." },
   ],
 };

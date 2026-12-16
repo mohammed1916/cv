@@ -1,32 +1,24 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template uses a DP over positions where each special index adds a cost to make it larger than its neighbours.
-
-const SIMILAR = [
-  { number: 2155, title: 'All Divisions With the Highest Score of a Binary Array', relation: 'similar_to', pattern: 'prefix costs over split points, then the cheapest choice' },
-];
-
-const CODE = `def min_increase_special(nums):
-    n = len(nums)
-    best = float("inf")
-    for i in range(1, n - 1):
-        cost = max(0, max(nums[i - 1], nums[i + 1]) + 1 - nums[i])
-        best = min(best, cost)
-    return 0 if best == float("inf") else best
-`;
-
 export const template = {
-  category: 'Greedy',
-  pattern: 'Cheapest raise per index',
-  templateName: 'cheapest-raise-index',
-  title: 'Minimum increase to maximize special indices',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Dynamic Programming",
+  pattern: "Peaks with least added cost",
+  templateName: "cheapest-raise-index",
+  title: "Minimum increase to maximize special indices",
+  similarProblems: [
+    { number: 198, title: "House Robber", relation: "similar_to", pattern: "choose non-adjacent positions with a DP" },
+    { number: 213, title: "House Robber II", relation: "similar_to", pattern: "the same choice when the line wraps into a circle" },
+    { number: 162, title: "Find Peak Element", relation: "similar_to", pattern: "local maxima in an array" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Special rule', text: 'Change the special test to the neighbour rule in the statement.' },
-    { name: 'Count', text: 'Choose several indices with a DP when the statement asks for more than one.' },
+    { name: "Circular line", text: "Treat the ends as neighbours and try both choices for the first position." },
+    { name: "Maximum raise", text: "Keep the count the same but choose the cost to be the largest instead of the smallest." },
+    { name: "Exactly k peaks", text: "Store the number of peaks as a dimension of the DP." },
   ],
   patterns: [
-    { name: 'Local cost', text: 'Making one index special costs only the raise it needs.' },
-    { name: 'Cheapest index', text: 'The best single choice is the one with the least cost.' },
+    { name: "Cost to be a peak", text: "An interior index costs max(0, max(neighbours) + 1 - value)." },
+    { name: "Count first, then cost", text: "Compare by the largest peak count and, on ties, by the smallest total cost." },
   ],
 };

@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a counting DP over sorted values: count sets where no two chosen values differ by k.
 
-const SIMILAR = [
-  { number: 198, title: 'House Robber', relation: 'similar_to', pattern: 'DP that skips conflicting neighbours' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `from collections import Counter
 
 def count_k_free(nums, k):
@@ -26,6 +21,11 @@ def count_k_free(nums, k):
         ways *= b
     return ways - 1
 `;
+
+const SIMILAR = [
+  { number: 198, title: 'House Robber', relation: 'similar_to', pattern: 'take or skip along a chain with no two neighbours' },
+  { number: 740, title: 'Delete and Earn', relation: 'similar_to', pattern: 'values grouped into chains where neighbours conflict' },
+];
 
 export const template = {
   category: 'Dynamic Programming',

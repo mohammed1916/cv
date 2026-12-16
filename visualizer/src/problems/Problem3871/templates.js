@@ -1,38 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template counts by digit length in closed form, so large ranges need no loop over every value.
-
-const SIMILAR = [
-  { number: 233, title: 'Number of Digit One', relation: 'similar_to', pattern: 'count by digit position instead of scanning every value' },
-];
-
-const CODE = `def count_commas_fast(lo, hi):
-    def upto(n):
-        total = 0
-        length = 1
-        start = 1
-        while start <= n:
-            end = min(n, start * 10 - 1)
-            if length >= 4:
-                total += (end - start + 1) * ((length - 1) // 3)
-            start *= 10
-            length += 1
-        return total
-    return upto(hi) - upto(lo - 1)
-`;
-
 export const template = {
-  category: 'Digit Processing',
-  pattern: 'Closed-form digit lengths',
-  templateName: 'digit-length-closed-form',
-  title: 'Count commas in range II',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Math",
+  pattern: "Count by power-of-1000 thresholds",
+  templateName: "digit-length-closed-form",
+  title: "Count commas in range II",
+  similarProblems: [
+    { number: 400, title: "Nth Digit", relation: "similar_to", pattern: "reason about numbers by digit-length groups" },
+    { number: 357, title: "Count Numbers with Unique Digits", relation: "similar_to", pattern: "count by how many digits a number has" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Range size', text: 'Use the difference of two prefix counts, as in the code.' },
-    { name: 'Separator', text: 'Change the group size and the per-length rule together.' },
+    { name: "Larger limit", text: "Use a big-integer n; the same loop works because it runs only a few times." },
+    { name: "Other separator width", text: "Change the group size from 1000 to the statement size." },
+    { name: "Digits written", text: "Count digits instead of commas by adding the length of each size class." },
   ],
   patterns: [
-    { name: 'Blocks by length', text: 'All values with the same digit length share one comma count.' },
-    { name: 'Prefix difference', text: 'The answer is the count up to the high end minus the count up to the low end minus one.' },
+    { name: "One comma per threshold", text: "Each power of 1000 up to n adds one comma for every number at or above it." },
+    { name: "Closed form", text: "Summation is a short loop, not a scan of every integer." },
   ],
 };

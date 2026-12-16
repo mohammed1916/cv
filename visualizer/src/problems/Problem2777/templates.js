@@ -7,8 +7,17 @@ export const template = {
   pattern: "Generator approach",
   templateName: "date-range-generator",
   title: "Date Range Generator",
-  similarProblems: [],
+  similarProblems: [
+    { number: 2649, title: 'Nested Array Generator', relation: 'similar_to', pattern: 'a generator that produces values lazily' },
+    { number: 2803, title: 'Factorial Generator', relation: 'similar_to', pattern: 'a generator that advances state at every request' },
+  ],
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Date Range Generator", text: "Yield calendar dates one step at a time, from a start date toward an end date. The" }],
+  commonChanges: [
+    { name: 'Step size', text: 'Change the number of days added at each step to change the spacing of the dates.' },
+    { name: 'Backward range', text: 'Allow a negative step by flipping the stop test to compare against the end from above.' },
+  ],
+  patterns: [
+    { name: "Date Range Generator", text: "Yield one date, add the step, and stop once the next date would pass the end." },
+    { name: 'Inclusive end', text: 'The end date is included, so the last yield may equal the end exactly.' },
+  ],
 };

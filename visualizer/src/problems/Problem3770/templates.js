@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 204, title: 'Count Primes', relation: 'similar_to', pattern: 'sieve of Eratosthenes up to a bound' },
+  { number: 2523, title: 'Closest Prime Numbers in Range', relation: 'similar_to', pattern: 'sieve the range, then scan the primes' },
 ];
 
 const CODE = `def largest_prime_consecutive_sum(limit):

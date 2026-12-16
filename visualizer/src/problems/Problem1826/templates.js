@@ -1,25 +1,22 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template tests each sensor as the faulty one, and checks whether the other sensor can be explained by one dropped reading.
-
-const SIMILAR = [
-  { number: 28, title: 'Find the Index of the First Occurrence in a String', relation: 'similar_to', pattern: 'find the first position where two sequences disagree' },
-];
-
+// Method: One dropped reading check.
 const CODE = `def faulty_sensor(sensor1, sensor2):
-    def explained(bad, good):
-        # bad has one extra reading; skip it and compare the rest
-        i = 0
-        while i < len(good) and bad[i] == good[i]:
-            i += 1
-        if i == len(good):
-            return True
-        return bad[i + 1:] == good[i:]
-
-    if explained(sensor1, sensor2):
-        return 1
-    if explained(sensor2, sensor1):
-        return 2
-    return -1
+    n = len(sensor1)
+    found = []
+    for candidate in (1, 2):
+        faulty = sensor1 if candidate == 1 else sensor2
+        good = sensor2 if candidate == 1 else sensor1
+        for drop in range(n):                      # position the faulty sensor dropped
+            ok = True
+            for k in range(n - 1):                 # later readings sit one slot to the left
+                src = k if k < drop else k + 1
+                if faulty[k] != good[src]:
+                    ok = False
+                    break
+            if ok:
+                found.append(candidate)
+                break
+    return found[0] if len(found) == 1 else -1
 `;
 
 export const template = {
@@ -27,7 +24,10 @@ export const template = {
   pattern: 'One dropped reading check',
   templateName: 'drop-one-compare',
   title: 'Find the sensor that gave one bad reading',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 680, title: 'Valid Palindrome II', relation: 'similar_to', pattern: 'allow one skip, then check the rest' },
+    { number: 1909, title: 'Remove One Element to Make the Array Strictly Increasing', relation: 'similar_to', pattern: 'try dropping one element and compare the rest' },
+  ],
   code: CODE,
   commonChanges: [
     { name: 'Two-sided rule', text: 'Test both sensors as the faulty one, as the code does.' },

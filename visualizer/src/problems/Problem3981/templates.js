@@ -7,8 +7,20 @@ export const template = {
   pattern: "String + Bit Manipulation",
   templateName: "count-distinct-ways-to-form-target-from-two-strings",
   title: "Count Distinct Ways to Form Target from Two Strings",
-  similarProblems: [],
+  similarProblems: [
+    { number: 1639, title: "Number of Ways to Form a Target String Given a Dictionary", relation: "similar_to", pattern: "count ways to build a target letter by letter from positions" },
+    { number: 115, title: "Distinct Subsequences", relation: "similar_to", pattern: "count ways to match a target inside a source string" },
+    { number: 97, title: "Interleaving String", relation: "similar_to", pattern: "two source strings feed one target in order" },
+  ],
   code: CODE,
-  commonChanges: [],
-  patterns: [{ name: 'Core idea', text: "Track how many ways reach each pair of next-free indices in the two words, one target character at a time." }],
+  commonChanges: [
+    { name: "Many words", text: "With more than two words, the state grows to one next-free index per word; keep it small or switch to a table per word." },
+    { name: "Both words required", text: "Here a way must use at least one letter from each word. Drop that final check if either source may be unused." },
+    { name: "Modulus", text: "Reduce every addition modulo the given prime so counts stay small." },
+  ],
+  patterns: [
+    { name: "Pair of positions", text: "The state is how far each word has been consumed; a target letter extends one of them." },
+    { name: "Layer by target letter", text: "Process the target one letter at a time and rebuild the state map for the next letter." },
+    { name: "Final filter", text: "Sum only states where both words were used." },
+  ],
 };

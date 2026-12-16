@@ -1,8 +1,8 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the circular window run: track the alternating run length and count windows of size k that stay alternating.
 
 const SIMILAR = [
-  { number: 3206, title: 'Alternating Groups I', relation: 'variation_of', pattern: 'circular neighbours checked over a longer window' },
+  { number: 3206, title: "Alternating Groups I", relation: "similar_to", pattern: "alternating idea with a fixed window of three" },
+  { number: 978, title: "Longest Turbulent Subarray", relation: "similar_to", pattern: "run lengths of an alternating pattern" },
 ];
 
 const CODE = `def count_alternating_windows(colors, k):
@@ -29,11 +29,12 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Window length', text: 'Change the window size k to the value in the statement.' },
-    { name: 'Counting', text: 'Count only windows that start at a chosen index when the question needs that.' },
+    { name: "Window size", text: "Change k; a group counts when the current alternating run reaches at least k." },
+    { name: "Circle wrap", text: "Extend the array by k-1 items so groups crossing the end are counted once." },
+    { name: "Count rule", text: "Count each start once, so stop counting starts beyond the original length." },
   ],
   patterns: [
-    { name: 'Unroll the circle', text: 'Repeat the first k - 1 items at the end to scan windows without modulo.' },
-    { name: 'Run length', text: 'A run of at least k alternating items gives one window per start.' },
+    { name: "Run length", text: "Track the length of the current alternating run." },
+    { name: "Extended array", text: "Appending the first k-1 colours makes the circle a straight line." },
   ],
 };

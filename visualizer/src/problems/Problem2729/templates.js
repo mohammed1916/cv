@@ -3,7 +3,7 @@
 
 const SIMILAR = [
   { number: 1295, title: 'Find Numbers with Even Number of Digits', relation: 'similar_to', pattern: 'inspect the digits of a number' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
+  { number: 242, title: 'Valid Anagram', relation: 'similar_to', pattern: 'compare the multiset of characters with an expected one' },
 ];
 
 const CODE = `def isFascinating(n):

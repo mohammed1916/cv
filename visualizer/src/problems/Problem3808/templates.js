@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 596, title: 'Classes More Than 5 Students', relation: 'similar_to', pattern: 'group rows by a key and filter the groups by a count rule' },
+  { number: 1141, title: 'User Activity for the Past 30 Days I', relation: 'similar_to', pattern: 'group rows by user and filter by a rule' },
 ];
 
 const CODE = `from collections import defaultdict

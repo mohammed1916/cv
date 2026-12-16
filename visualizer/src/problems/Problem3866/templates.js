@@ -1,33 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template scans the array once and returns the first value that is even and appears exactly once.
-
-const SIMILAR = [
-  { number: 387, title: 'First Unique Character in a String', relation: 'similar_to', pattern: 'count occurrences, then scan in order for the first count of one' },
-];
-
-const CODE = `from collections import Counter
-
-def first_unique_even(nums):
-    count = Counter(nums)
-    for x in nums:
-        if x % 2 == 0 and count[x] == 1:
-            return x
-    return -1
-`;
-
 export const template = {
-  category: 'Hashing',
-  pattern: 'First value with count one',
-  templateName: 'first-unique-filter',
-  title: 'First unique even element',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Hash Table",
+  pattern: "Count, then first match",
+  templateName: "first-unique-filter",
+  title: "First unique even element",
+  similarProblems: [
+    { number: 387, title: "First Unique Character in a String", relation: "variation_of", pattern: "count every item, then scan for the first one that appears once" },
+    { number: 2085, title: "Count Common Words With One Occurrence", relation: "similar_to", pattern: "frequency table with an exactly-once test" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Filter', text: 'Change the even test to the filter in the statement.' },
-    { name: 'Missing answer', text: 'Return the sentinel the statement uses when nothing qualifies.' },
+    { name: "Odd values", text: "Change the parity test to find the first unique odd value." },
+    { name: "Last instead of first", text: "Scan the array from the right to get the last unique even value." },
+    { name: "Appears exactly m times", text: "Replace the count of one by m." },
   ],
   patterns: [
-    { name: 'Count then scan', text: 'Counting first lets one ordered scan answer the question.' },
-    { name: 'Original order', text: 'The scan follows the input order, so the first match is correct.' },
+    { name: "Two passes", text: "The first pass counts, the second finds the first value that is even and counted once." },
+    { name: "No match", text: "Return -1 when the scan ends without a hit." },
   ],
 };

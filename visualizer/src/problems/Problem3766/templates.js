@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 680, title: 'Valid Palindrome II', relation: 'similar_to', pattern: 'two pointers from both ends, counting mismatches' },
+  { number: 125, title: 'Valid Palindrome', relation: 'similar_to', pattern: 'compare mirrored positions from both ends' },
 ];
 
 const CODE = `def min_operations_binary_palindrome(s):

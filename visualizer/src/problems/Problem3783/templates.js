@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 7, title: 'Reverse Integer', relation: 'similar_to', pattern: 'rebuild a number from its digits in reverse order' },
+  { number: 9, title: 'Palindrome Number', relation: 'similar_to', pattern: 'reverse the digits and compare with the original' },
 ];
 
 const CODE = `def mirror_distance(n):

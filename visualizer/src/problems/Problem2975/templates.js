@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the pairwise difference set: every gap between two fence positions is a possible side length.
-
-const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'a set of seen values finds a matching pair' },
-];
 
 const CODE = `def max_square_area(m, n, hfences, vfences):
     MOD = 10**9 + 7
@@ -21,14 +16,18 @@ export const template = {
   pattern: 'Common differences from two sides',
   templateName: 'common-difference-set',
   title: 'Maximum square area by removing fences',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 2943, title: "Maximize Area of Square Hole in Grid", relation: "similar_to", pattern: "largest gap on both axes" },
+    { number: 1465, title: "Maximum Area of a Piece of Cake After Horizontal and Vertical Cuts", relation: "similar_to", pattern: "largest gaps from two sets of cuts" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Shape', text: 'Use a different final measure when the shape is not a square.' },
-    { name: 'Border', text: 'Change the border points when the field edges are not fences.' },
+    { name: "Shape", text: "Use a different final measure when the shape is not a square." },
+    { name: "Border", text: "Change the border points when the field edges are not fences." },
   ],
   patterns: [
-    { name: 'Gap sets', text: 'Every achievable side is the difference between two positions on one axis.' },
-    { name: 'Intersect', text: 'A square needs one side length that exists on both axes.' },
+    { name: "Gap sets", text: "Every achievable side is the difference between two positions on one axis." },
+    { name: "Intersect", text: "A square needs one side length that exists on both axes." },
+    { name: "All gaps", text: "Add the field borders and compute every gap between any two bars, including removals." },
   ],
 };

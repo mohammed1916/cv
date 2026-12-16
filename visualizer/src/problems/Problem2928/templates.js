@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the bounded enumeration: count every split where each share stays within the cap.
-
-const SIMILAR = [
-  { number: 15, title: '3Sum', relation: 'similar_to', pattern: 'enumerate combinations under a sum constraint' },
-];
 
 const CODE = `def distribute_candies(n, limit):
     count = 0
@@ -20,14 +15,18 @@ export const template = {
   pattern: 'Bounded nested enumeration',
   templateName: 'bounded-split-count',
   title: 'Distribute candies among children',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 2929, title: "Distribute Candies Among Children II", relation: "variation_of", pattern: "same task with larger limits" },
+    { number: 2927, title: "Distribute Candies Among Children III", relation: "variation_of", pattern: "same task with the largest limits" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Number of parts', text: 'Add one nested loop for each extra part.' },
-    { name: 'Lower bound', text: 'Change the range start when every part must receive at least one item.' },
+    { name: "Number of parts", text: "Add one nested loop for each extra part." },
+    { name: "Lower bound", text: "Change the range start when every part must receive at least one item." },
   ],
   patterns: [
-    { name: 'Clamp loops', text: 'Limit each loop by the remaining total and the cap so no branch is wasted.' },
-    { name: 'Last part free', text: 'Compute the final part as the remainder and only check its bound.' },
+    { name: "Clamp loops", text: "Limit each loop by the remaining total and the cap so no branch is wasted." },
+    { name: "Last part free", text: "Compute the final part as the remainder and only check its bound." },
+    { name: "Two nested loops", text: "Fix the first two shares; the third is whatever remains and must fit." },
   ],
 };

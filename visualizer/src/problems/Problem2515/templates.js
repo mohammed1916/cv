@@ -3,7 +3,8 @@
 import { python } from './algorithm';
 
 const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'a search for a value in a list' },
+  { number: 821, title: 'Shortest Distance to a Character', relation: 'similar_to', pattern: 'distance to the nearest match from both sides' },
+  { number: 1752, title: 'Check if Array Is Sorted and Rotated', relation: 'general_pattern', pattern: 'circular indexing in a list' },
 ];
 
 export const template = {

@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the running position: track the ant's offset and count returns to zero.
-
-const SIMILAR = [
-  { number: 657, title: 'Robot Return to Origin', relation: 'similar_to', pattern: 'track a running position and test for zero' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def return_count(steps):
     pos = 0
     returns = 0
@@ -20,14 +15,17 @@ export const template = {
   pattern: 'Running position',
   templateName: 'running-position-count',
   title: 'Ant on the boundary',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 657, title: 'Robot Return to Origin', relation: 'similar_to', pattern: 'track a running position and test for zero' },
+    { number: 1732, title: 'Find the Highest Altitude', relation: 'similar_to', pattern: 'running sum over a list of steps' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Boundary', text: 'Change the test when the ant is counted only on a boundary crossing.' },
-    { name: 'Step rule', text: 'Change how each step adds to the position.' },
+    { name: 'Count passes', text: 'To count crossings instead of landings, test the sign change between steps.' },
+    { name: 'Two dimensions', text: 'On a grid, keep a pair of coordinates and test for the origin.' },
   ],
   patterns: [
-    { name: 'Prefix sum', text: 'A running sum gives the position after every step.' },
-    { name: 'Zero test', text: 'Counting returns to zero is one comparison per step.' },
+    { name: 'Prefix sum', text: 'The position after each step is the prefix sum so far.' },
+    { name: 'Count zeros', text: 'Add one each time the prefix sum equals zero.' },
   ],
 };

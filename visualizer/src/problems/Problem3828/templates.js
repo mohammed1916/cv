@@ -1,31 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template tracks the one value that can survive all deletion rounds by a greedy scan of the ends.
-
-const SIMILAR = [
-  { number: 53, title: 'Maximum Subarray', relation: 'similar_to', pattern: 'a single scan keeps the best running value so far' },
-];
-
-const CODE = `def final_element(nums):
-    # the last element survives when only its neighbours can be removed
-    best = nums[0]
-    for x in nums[1:]:
-        best = max(best, x)           # keep the largest value that can stay last
-    return best
-`;
-
 export const template = {
-  category: 'Greedy',
-  pattern: 'Survivor after deletions',
-  templateName: 'survivor-scan',
-  title: 'Final element after subarray deletions',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Greedy",
+  pattern: "Endpoints decide the survivor",
+  templateName: "survivor-scan",
+  title: "Final element after subarray deletions",
+  similarProblems: [
+    { number: 877, title: "Stone Game", relation: "similar_to", pattern: "two players take from the ends, and the ends matter" },
+    { number: 486, title: "Predict the Winner", relation: "similar_to", pattern: "turn-based choices on the ends of an array" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Deletion rule', text: 'Change the survivor test to match the deletion rule in the statement.' },
-    { name: 'Ends', text: 'If the left end is fixed, scan only from that side.' },
+    { name: "Fixed player order", text: "If a player must act first on a given end, split the answer by who moves first." },
+    { name: "Minimise instead", text: "Return the smaller end if the last survivor should be as small as possible." },
+    { name: "Keep a middle element", text: "If deletions cannot touch the ends, the survivor would be an inner value and the rule changes." },
   ],
   patterns: [
-    { name: 'Survivor value', text: 'Deletions remove values, so the answer is one of the original values.' },
-    { name: 'One scan', text: 'A running choice is enough once the rule is known.' },
+    { name: "Only the ends can stay", text: "A kept value must be at one end, so the answer is the larger of the first and the last." },
+    { name: "Edge case", text: "A one-element array is returned as is." },
   ],
 };

@@ -2,7 +2,7 @@
 // The template is a throttle: a call runs only if the wait since the last run has passed, and the latest pending call is kept.
 
 const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
+  { number: 2627, title: 'Debounce', relation: 'similar_to', pattern: 'delay a call and let a newer call replace the pending one' },
   { number: 2622, title: 'Cache With Time Limit', relation: 'similar_to', pattern: 'store timed state and check it at each call' },
 ];
 

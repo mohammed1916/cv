@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 523, title: 'Continuous Subarray Sum', relation: 'similar_to', pattern: 'prefix remainders with the first index of each remainder' },
+  { number: 974, title: 'Subarray Sums Divisible by K', relation: 'similar_to', pattern: 'prefix remainders counted in a hash map' },
 ];
 
 const CODE = `from collections import Counter

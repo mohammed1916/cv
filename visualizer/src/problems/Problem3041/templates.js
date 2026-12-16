@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the sorted chain DP: after sorting, keep the longest run of values that each fit one step above the last.
-
-const SIMILAR = [
-  { number: 128, title: 'Longest Consecutive Sequence', relation: 'similar_to', pattern: 'chains of values that differ by one step' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def max_consecutive(nums):
     values = sorted(nums)
     best = {}                        # best chain length ending at each value
@@ -21,14 +16,18 @@ export const template = {
   pattern: 'Sorted chain with a step limit',
   templateName: 'sorted-chain-step',
   title: 'Maximize consecutive elements after modification',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 128, title: 'Longest Consecutive Sequence', relation: 'similar_to', pattern: 'chains of values that differ by one' },
+    { number: 300, title: 'Longest Increasing Subsequence', relation: 'similar_to', pattern: 'best chain ending at each value' },
+    { number: 1218, title: 'Longest Arithmetic Subsequence of Given Difference', relation: 'similar_to', pattern: 'extend a chain by a fixed step' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Step size', text: 'Change the allowed difference between neighbours in the chain.' },
-    { name: 'Modification', text: 'Let each value cover a range when a modification can change it by a bound.' },
+    { name: 'Larger raise', text: 'If a value can grow by more than one, a run can reach across bigger gaps.' },
+    { name: 'Also shrink', text: 'Allowing decreases adds a second candidate value per element.' },
   ],
   patterns: [
-    { name: 'Sort first', text: 'Sorting lets each value only look back at nearby values.' },
-    { name: 'Best per value', text: 'Store the longest chain that ends at each value.' },
+    { name: 'Sort then chain', text: 'Sorting puts each element next to the values it can extend.' },
+    { name: 'Two states', text: 'Track the run length ending at the value itself and at the value plus one.' },
   ],
 };

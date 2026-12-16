@@ -1,14 +1,23 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
 export const template = {
   category: "Database",
-  pattern: "Database approach",
+  pattern: 'Group average, then filter above it',
   templateName: "employees-project-allocation",
   title: "Employees Project Allocation",
-  similarProblems: [],
+  similarProblems: [
+    { number: 184, title: 'Department Highest Salary', relation: 'similar_to', pattern: 'group statistic then compare each row with it' },
+    { number: 185, title: 'Department Top Three Salaries', relation: 'similar_to', pattern: 'rank rows inside each group' },
+  ],
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Employees Project Allocation", text: "SQL teaching model. Average the workload inside each team, then list the assignments that sit above their team average. This teaching rule is not claimed to be the official averaging rule." }],
+  commonChanges: [
+    { name: 'Strict or equal', text: 'Include or exclude people exactly at the team average by changing the comparison.' },
+    { name: 'Median instead', text: 'Compare with the team median in place of the mean.' },
+  ],
+  patterns: [
+    { name: 'Average per team', text: 'Aggregate workload for each team first.' },
+    { name: 'Join back', text: 'Join assignments to their team average and keep those above it.' },
+  ],
 };

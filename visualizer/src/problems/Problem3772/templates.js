@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 337, title: 'House Robber III', relation: 'similar_to', pattern: 'tree DP with a take and skip state at each node' },
+  { number: 124, title: 'Binary Tree Maximum Path Sum', relation: 'similar_to', pattern: 'post-order tree DP that drops negative branches' },
 ];
 
 const CODE = `def max_subgraph_score(n, edges, score):

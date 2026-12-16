@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the sweep over right ends with a segment tree that stores, per left end, the distinct-count contribution.
-
-const SIMILAR = [
-  { number: 307, title: 'Range Sum Query - Mutable', relation: 'similar_to', pattern: 'segment tree with point and range updates' },
-];
 
 const CODE = `def sum_of_squares_of_distinct_counts(nums):
     # tree stores, over left ends, the sum of squared distinct counts
@@ -26,14 +21,19 @@ export const template = {
   pattern: 'Sweep right end with range updates',
   templateName: 'sweep-with-lazy-segment-tree',
   title: 'Sum of squares of distinct counts over subarrays',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 2913, title: "Subarrays Distinct Element Sum of Squares I", relation: "variation_of", pattern: "the brute-force version" },
+    { number: 828, title: "Count Unique Characters of All Substrings", relation: "similar_to", pattern: "contribution of each element by last occurrence" },
+    { number: 2262, title: "Total Appeal of A String", relation: "similar_to", pattern: "track the last position of each value" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Aggregate', text: 'Store sums or maxima in each node depending on the question.' },
-    { name: 'Update rule', text: 'Replace the range add with the update that matches the value change.' },
+    { name: "Aggregate", text: "Store sums or maxima in each node depending on the question." },
+    { name: "Update rule", text: "Replace the range add with the update that matches the value change." },
   ],
   patterns: [
-    { name: 'Last occurrence', text: 'Each value only changes the range after its previous occurrence.' },
-    { name: 'Right-end sweep', text: 'Add one right end at a time and record the running total.' },
+    { name: "Last occurrence", text: "Each value only changes the range after its previous occurrence." },
+    { name: "Right-end sweep", text: "Add one right end at a time and record the running total." },
+    { name: "Previous occurrence", text: "When x appears at i, every start after its previous position gains one distinct value." },
   ],
 };

@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 834, title: 'Sum of Distances in Tree', relation: 'similar_to', pattern: 'subtree sizes and a rerooting pass over tree edges' },
+  { number: 2477, title: 'Minimum Fuel Cost to Reach the Capital', relation: 'similar_to', pattern: 'each tree edge is weighted by the subtree size beneath it' },
 ];
 
 const CODE = `def total_interaction_cost(n, edges):

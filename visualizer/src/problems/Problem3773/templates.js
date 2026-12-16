@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 443, title: 'String Compression', relation: 'similar_to', pattern: 'scan runs of equal characters and record their lengths' },
+  { number: 1446, title: 'Consecutive Characters', relation: 'similar_to', pattern: 'measure each run of equal characters in one scan' },
 ];
 
 const CODE = `from collections import defaultdict

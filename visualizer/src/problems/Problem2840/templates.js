@@ -3,7 +3,7 @@
 
 const SIMILAR = [
   { number: 1502, title: 'Can Make Arithmetic Progression From Sequence', relation: 'similar_to', pattern: 'sort and compare a sequence against a target shape' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
+  { number: 2839, title: 'Check if Strings Can be Made Equal With Operations I', relation: 'variation_of', pattern: 'the same parity-group swap idea on a four-letter string' },
 ];
 
 const CODE = `def can_be_equal(s1, s2):

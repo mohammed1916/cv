@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 233, title: 'Number of Digit One', relation: 'similar_to', pattern: 'count numbers up to a bound with digit positions and a tight flag' },
+  { number: 902, title: 'Numbers At Most N Given Digit Set', relation: 'similar_to', pattern: 'digit by digit counting against an upper bound' },
 ];
 
 const CODE = `from functools import lru_cache

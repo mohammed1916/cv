@@ -1,5 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
@@ -7,12 +6,17 @@ export const template = {
   pattern: 'Try removing each letter',
   templateName: 'problem2423-main',
   title: 'Remove Letter To Equalize Frequency',
-  similarProblems: [],
+  similarProblems: [
+    { number: 1941, title: "Check if All Characters Have Equal Number of Occurrences", relation: "similar_to", pattern: "compare letter counts" },
+    { number: 680, title: "Valid Palindrome II", relation: "similar_to", pattern: "try one deletion" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Remove one occurrence of each letter in turn and test whether all remaining counts match.' },
+    { name: "Remove one only", text: "Exactly one removal is required, even if counts are already equal." },
+    { name: "Faster check", text: "Use counts of counts to avoid rebuilding for each letter." },
   ],
   patterns: [
-    { name: 'Try removing each letter', text: 'Remove one occurrence of each letter in turn and test whether all remaining counts match.' },
+    { name: "Try each letter", text: "Subtract one from each letter and check the rest." },
+    { name: "Zero counts ignored", text: "Ignore letters whose count dropped to zero." },
   ],
 };

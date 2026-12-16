@@ -1,33 +1,23 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the greedy pick: sort by the cost of each item, then take the cheapest items that fit the budget.
-
-const SIMILAR = [
-  { number: 455, title: 'Assign Cookies', relation: 'similar_to', pattern: 'sort both sides and take the first fit greedily' },
-];
-
-const CODE = `def maximize_items(costs, budget):
-    taken = 0
-    for cost in sorted(costs):       # cheapest items first keep the most items
-        if cost > budget:
-            break
-        budget -= cost
-        taken += 1
-    return taken
-`;
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
+import { python } from './algorithm';
 
 export const template = {
   category: 'Greedy',
-  pattern: 'Sort then take the cheapest',
+  pattern: 'Smallest sets first, then fill leftover',
   templateName: 'sorted-greedy-take',
   title: 'Maximize items',
-  similarProblems: SIMILAR,
-  code: CODE,
+  similarProblems: [
+    { number: 1833, title: 'Maximum Ice Cream Bars', relation: 'similar_to', pattern: 'sort and take the cheapest first to fill a budget' },
+    { number: 2279, title: 'Maximum Bags With Full Capacity of Rocks', relation: 'similar_to', pattern: 'fill the smallest gaps first with limited extra' },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Sort key', text: 'Change the sort key to the value the question ranks by.' },
-    { name: 'Budget', text: 'Change the budget test when the limit is per group instead of total.' },
+    { name: 'Fill largest first', text: 'Taking big sets first instead of small ones usually packs fewer sets.' },
+    { name: 'Different category rule', text: 'Change the test that picks which category is packed first.' },
   ],
   patterns: [
-    { name: 'Greedy by cost', text: 'Taking cheaper items first maximises the count under one budget.' },
-    { name: 'Stop on first miss', text: 'After sorting, the first item that does not fit ends the loop.' },
+    { name: 'Total per category', text: 'Each category becomes one set sized by its summed footprint.' },
+    { name: 'Smallest first, then fill', text: 'Pack the smallest prime sets first, then use the leftover space for the others.' },
   ],
 };

@@ -1,8 +1,8 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the circular window count: a group is alternating when its neighbours differ, and the wrap-around counts too.
 
 const SIMILAR = [
-  { number: 3101, title: 'Count Alternating Subarrays', relation: 'similar_to', pattern: 'count runs where neighbours alternate' },
+  { number: 3208, title: "Alternating Groups II", relation: "similar_to", pattern: "same alternating idea over a longer window" },
+  { number: 3101, title: "Count Alternating Subarrays", relation: "similar_to", pattern: "count runs where neighbours alternate" },
 ];
 
 const CODE = `def count_alternating_groups(colors):
@@ -21,15 +21,16 @@ export const template = {
   category: 'Arrays',
   pattern: 'Circular neighbours',
   templateName: 'circular-neighbour-check',
-  title: 'Alternating groups I',
+  title: "Alternating Groups I",
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Group size', text: 'Check a longer window of neighbours when the group size changes.' },
-    { name: 'Wrap', text: 'Remove the modulo when the array is not circular.' },
+    { name: "Group length", text: "Check a longer window and use a run counter, as in the next folder." },
+    { name: "Circle wrap", text: "Use modulo indexing so the first and last tiles neighbour each other." },
+    { name: "Colour test", text: "Change what counts as alternating when more than two colours exist." },
   ],
   patterns: [
-    { name: 'Circular index', text: 'Use modulo to wrap the ends of the array.' },
-    { name: 'Local check', text: 'Each group depends only on its nearby values.' },
+    { name: "Three in a row", text: "A group is a tile whose two neighbours both differ from it." },
+    { name: "Circular indexing", text: "Index with modulo n so every tile has a left and right neighbour." },
   ],
 };

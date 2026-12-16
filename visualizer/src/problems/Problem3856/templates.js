@@ -1,31 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template removes the vowels from the end of the string while the rule still holds.
-
-const SIMILAR = [
-  { number: 1119, title: 'Remove Vowels from a String', relation: 'similar_to', pattern: 'filter characters by a vowel set' },
-];
-
-const CODE = `def trim_trailing_vowels(s):
-    vowels = set("aeiou")
-    end = len(s)
-    while end > 0 and s[end - 1] in vowels:
-        end -= 1
-    return s[:end]
-`;
-
 export const template = {
-  category: 'Strings',
-  pattern: 'Trim from the end',
-  templateName: 'trim-suffix-class',
-  title: 'Trim trailing vowels',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "String",
+  pattern: "Trim from the end",
+  templateName: "trim-suffix-class",
+  title: "Trim trailing vowels",
+  similarProblems: [
+    { number: 1119, title: "Remove Vowels from a String", relation: "similar_to", pattern: "test characters for vowels" },
+    { number: 2000, title: "Reverse Prefix of Word", relation: "similar_to", pattern: "find a boundary in a string and cut there" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Class', text: 'Change the set to the character class in the statement.' },
-    { name: 'Direction', text: 'Trim from the front instead if the statement says so.' },
+    { name: "Trim leading vowels", text: "Walk from the front instead and cut the prefix." },
+    { name: "Other character set", text: "Replace the vowel set with the statement set, such as digits." },
+    { name: "Both ends", text: "Trim from both ends and return the middle slice." },
   ],
   patterns: [
-    { name: 'Suffix scan', text: 'Only the end of the string is inspected until the rule fails.' },
-    { name: 'Slice result', text: 'One slice returns the kept prefix.' },
+    { name: "Move the end pointer", text: "Step the end back while the last kept character is a vowel." },
+    { name: "Edge cases", text: "All vowels give an empty string; no trailing vowel leaves the string unchanged." },
   ],
 };

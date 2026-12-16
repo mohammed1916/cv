@@ -1,43 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template keeps orders in a dictionary and a heap so each operation stays fast.
-
-const SIMILAR = [
-  { number: 146, title: 'LRU Cache', relation: 'similar_to', pattern: 'a design class that combines a map with an ordering structure' },
-];
-
-const CODE = `import heapq
-
-class OrderManager:
-    def __init__(self):
-        self.orders = {}              # order id -> (priority, item)
-        self.heap = []                # lazy min-heap by priority
-
-    def add(self, oid, priority, item):
-        self.orders[oid] = (priority, item)
-        heapq.heappush(self.heap, (priority, oid))
-
-    def next_order(self):
-        while self.heap:
-            pr, oid = self.heap[0]
-            if oid in self.orders and self.orders[oid][0] == pr:
-                return oid
-            heapq.heappop(self.heap)  # stale entry
-        return None
-`;
-
 export const template = {
-  category: 'Design',
-  pattern: 'Map with lazy heap',
-  templateName: 'design-map-heap',
-  title: 'Design order management system',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Design",
+  pattern: "Map of orders with an active flag",
+  templateName: "design-map-heap",
+  title: "Design order management system",
+  similarProblems: [
+    { number: 1797, title: "Design Authentication Manager", relation: "similar_to", pattern: "keep records by id and update or expire them by operation" },
+    { number: 355, title: "Design Twitter", relation: "similar_to", pattern: "a class whose methods update and query records stored in maps" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Operations', text: 'Add the operations the statement lists, each with a matching structure.' },
-    { name: 'Priority', text: 'Change the heap key to the ordering the statement uses.' },
+    { name: "Faster price lookup", text: "Keep a map from (side, price) to a set of ids so a query does not scan every order." },
+    { name: "Modify changes side", text: "Allow the side to change too; update the index entry for the old and the new side." },
+    { name: "Cancel removes", text: "Delete the record on cancel instead of marking it inactive, which frees memory." },
   ],
   patterns: [
-    { name: 'Map for lookup', text: 'A map finds an order by id.' },
-    { name: 'Lazy removal', text: 'Stale heap entries are discarded when they reach the top.' },
+    { name: "Id to record", text: "A map from order id to its side, price and active flag handles add, modify and cancel in constant time." },
+    { name: "Query filters", text: "A price query keeps only active orders of the asked side and price, sorted by id." },
   ],
 };

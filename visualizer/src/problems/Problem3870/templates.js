@@ -1,30 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template counts the commas in a range of integers by the number of digit groups each value has.
-
-const SIMILAR = [
-  { number: 233, title: 'Number of Digit One', relation: 'similar_to', pattern: 'count a digit property across a range by digit position' },
-];
-
-const CODE = `def count_commas(lo, hi):
-    total = 0
-    for x in range(lo, hi + 1):
-        total += (len(str(x)) - 1) // 3   # one comma per full group of three digits
-    return total
-`;
-
 export const template = {
-  category: 'Digit Processing',
-  pattern: 'Digit groups of three',
-  templateName: 'digit-group-count',
-  title: 'Count commas in range',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Math",
+  pattern: "Count by power-of-1000 thresholds",
+  templateName: "digit-group-count",
+  title: "Count commas in range",
+  similarProblems: [
+    { number: 400, title: "Nth Digit", relation: "similar_to", pattern: "reason about numbers by digit-length groups" },
+    { number: 357, title: "Count Numbers with Unique Digits", relation: "similar_to", pattern: "count by how many digits a number has" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Separator rule', text: 'Change the group size if the separator rule differs.' },
-    { name: 'Range size', text: 'Use a closed-form count per digit length for a large range.' },
+    { name: "Other separator width", text: "Use a group size of ten or a million to model a different grouping rule." },
+    { name: "Range [a, b]", text: "Answer the count up to b minus the count up to a - 1." },
+    { name: "Count digits instead", text: "Count digits written by summing lengths per group in the same way." },
   ],
   patterns: [
-    { name: 'Digit length', text: 'The comma count of a value depends only on its digit length.' },
-    { name: 'Closed form', text: 'Counting by digit length replaces a loop over the range.' },
+    { name: "One comma per threshold", text: "Every number at least 1000 has one comma, at least 10^6 a second, and so on." },
+    { name: "Closed form", text: "The loop runs a few times, adding n - threshold + 1 for each." },
   ],
 };

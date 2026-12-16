@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 7, title: 'Reverse Integer', relation: 'similar_to', pattern: 'extract digits one at a time with divmod by 10' },
+  { number: 1281, title: 'Subtract the Product and Sum of Digits of an Integer', relation: 'similar_to', pattern: 'one pass over the digits that builds a sum and a product' },
 ];
 
 const CODE = `def concat_nonzero_times_sum(n):

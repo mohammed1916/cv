@@ -1,35 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template counts paths over the reachable values with a DP that builds each value from the one before.
-
-const SIMILAR = [
-  { number: 70, title: 'Climbing Stairs', relation: 'similar_to', pattern: 'count sequences by adding the ways from each previous step' },
-];
-
-const CODE = `MOD = 10**9 + 7
-
-def count_sequences_to_k(k, steps):
-    dp = [0] * (k + 1)
-    dp[0] = 1
-    for v in range(1, k + 1):
-        for s in steps:
-            if v - s >= 0:
-                dp[v] = (dp[v] + dp[v - s]) % MOD
-    return dp[k]
-`;
-
 export const template = {
-  category: 'Dynamic Programming',
-  pattern: 'Count sequences by last step',
-  templateName: 'count-sequences-dp',
-  title: 'Count sequences to K',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Dynamic Programming",
+  pattern: "Reachable-state counting",
+  templateName: "count-sequences-dp",
+  title: "Count sequences to K",
+  similarProblems: [
+    { number: 494, title: "Target Sum", relation: "similar_to", pattern: "count ways to reach a target by choosing an operation per element" },
+    { number: 416, title: "Partition Equal Subset Sum", relation: "similar_to", pattern: "DP over reachable values, element by element" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Steps', text: 'Change the allowed step set to the one in the statement.' },
-    { name: 'Order', text: 'Swap the loops if the statement distinguishes the order of steps.' },
+    { name: "Different operations", text: "Change multiply, divide or skip to the statement operations and update the transition tuple." },
+    { name: "Counting modulo", text: "Add a modulus when counts grow large." },
+    { name: "Value cap", text: "Drop states that can never reach k, such as numerators that already exceed it." },
   ],
   patterns: [
-    { name: 'Step DP', text: 'Each target value adds the counts from every allowed previous value.' },
-    { name: 'Modular count', text: 'Keep counts modulo the required prime.' },
+    { name: "Fraction as state", text: "Store a reduced fraction p/q so that equal values merge." },
+    { name: "Count per state", text: "Each state keeps the number of ways to reach it; the answer is the count for k/1." },
   ],
 };

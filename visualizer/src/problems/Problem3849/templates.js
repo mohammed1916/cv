@@ -1,17 +1,23 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 export const template = {
-  category: "String",
-  pattern: "Greedy by bit counts",
+  category: "Greedy",
+  pattern: "Greedy bit assignment",
   templateName: "maximum-bitwise-xor-after-rearrangement",
   title: "Maximum Bitwise XOR After Rearrangement",
-  similarProblems: [],
+  similarProblems: [
+    { number: 421, title: "Maximum XOR of Two Numbers in an Array", relation: "similar_to", pattern: "build the XOR bit by bit from the top" },
+    { number: 2429, title: "Minimize XOR", relation: "similar_to", pattern: "choose bits greedily to optimise an XOR" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Minimise the XOR", text: "Pick the same bit as s whenever possible, so the XOR is zero." },
+    { name: "Fixed bit counts", text: "The counts of ones and zeros in t are the stock to spend; changing t changes only these counts." },
+    { name: "Order matters", text: "Go from the most significant bit down, since earlier bits dominate the value." },
+  ],
   patterns: [
-    { name: "Greedy by bit counts", text: "Give each bit of s the target that yields a 1 in the XOR when one is available." },
+    { name: "Prefer the opposite bit", text: "For each bit of s, spend a bit of t that differs when one is left." },
+    { name: "Fallback", text: "When the wanted bit is used up, spend the other one." },
   ],
 };

@@ -1,6 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,10 +7,17 @@ export const template = {
   pattern: "Tag then aggregate",
   templateName: "find-trending-hashtags",
   title: "Find Trending Hashtags",
-  similarProblems: [],
+  similarProblems: [
+    { number: 3103, title: 'Find Trending Hashtags II', relation: 'variation_of', pattern: 'same ranking with a date range' },
+    { number: 596, title: 'Classes More Than 5 Students', relation: 'similar_to', pattern: 'count rows per group and keep the top ones' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Top N', text: 'Change how many tags are returned, or the tie order.' },
+    { name: 'Month', text: 'Change the date filter to a different month.' },
+  ],
   patterns: [
-    { name: "Tag then aggregate", text: "Take each tweet's first hashtag, keep February rows, count per tag, then sort by count and name." },
+    { name: 'Extract the tag', text: 'Take the first hashtag from each tweet.' },
+    { name: 'Group and rank', text: 'Count per tag, then take the three highest.' },
   ],
 };

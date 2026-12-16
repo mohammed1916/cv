@@ -1,43 +1,23 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the greedy subsequence match: remove items in order while the remaining pattern is still a subsequence.
-
-const SIMILAR = [
-  { number: 392, title: 'Is Subsequence', relation: 'similar_to', pattern: 'two-pointer subsequence test' },
-];
-
-const CODE = `def max_removals(source, pattern, targets):
-    removed = set()
-    def is_subsequence(removed_set):
-        j = 0
-        for i, ch in enumerate(source):
-            if i in removed_set:
-                continue
-            if j < len(pattern) and ch == pattern[j]:
-                j += 1
-        return j == len(pattern)
-    count = 0
-    for t in targets:                     # try removals in the given order
-        removed.add(t)
-        if is_subsequence(removed):
-            count += 1
-        else:
-            removed.discard(t)
-    return count
-`;
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
+import { python } from './algorithm';
 
 export const template = {
-  category: 'Greedy',
-  pattern: 'Greedy removals with a subsequence test',
-  templateName: 'greedy-removal-subsequence',
-  title: 'Maximum number of removal queries',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: 'Dynamic Programming',
+  pattern: 'Surviving windows per query',
+  templateName: 'two-ended-window-states',
+  title: 'Maximum Number of Removal Queries That Can Be Processed I',
+  similarProblems: [
+    { number: 486, title: 'Predict the Winner', relation: 'similar_to', pattern: 'take from either end of an array, tracking which windows remain' },
+    { number: 877, title: 'Stone Game', relation: 'similar_to', pattern: 'both ends are choices, so the live windows form the state' },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Check', text: 'Replace the subsequence test with the condition the statement uses.' },
-    { name: 'Order', text: 'Change the order the queries are tried when the input is not sorted.' },
+    { name: 'Ends only', text: 'If skipping inside the array is not allowed, the state set collapses to a single window.' },
+    { name: 'Threshold test', text: 'Changing the comparison against the query value changes which end values can serve it.' },
   ],
   patterns: [
-    { name: 'Try then undo', text: 'Accept a removal only when the constraint still holds, else undo it.' },
-    { name: 'Subsequence scan', text: 'One pointer over the pattern is enough to test a subsequence.' },
+    { name: 'One state per window', text: 'Each state is a window of nums still available; keep them all so no choice is lost.' },
+    { name: 'Stop when empty', text: 'If no window can serve a query, the answer is the count so far.' },
   ],
 };

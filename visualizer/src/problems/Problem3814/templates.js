@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 416, title: 'Partition Equal Subset Sum', relation: 'similar_to', pattern: 'subset sums with a boolean table over the budget' },
+  { number: 474, title: 'Ones and Zeroes', relation: 'similar_to', pattern: 'knapsack table over a budget' },
 ];
 
 const CODE = `def max_capacity_within_budget(items, budget):

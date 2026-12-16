@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the window with letter counts: a self-contained window has each letter occurring as a closed block.
-
-const SIMILAR = [
-  { number: 3, title: 'Longest Substring Without Repeating Characters', relation: 'similar_to', pattern: 'sliding window with counts that must satisfy a rule' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def longest_self_contained(s):
     best = 0
     n = len(s)
@@ -26,14 +21,17 @@ export const template = {
   pattern: 'Window whose letters are closed',
   templateName: 'closed-letter-window',
   title: 'Find longest self-contained substring',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1520, title: 'Maximum Number of Non-Overlapping Substrings', relation: 'similar_to', pattern: 'extend a substring until its letters are closed' },
+    { number: 76, title: 'Minimum Window Substring', relation: 'similar_to', pattern: 'expand and shrink windows over letters' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Closure rule', text: 'Change the closure test to the statement condition.' },
-    { name: 'Speed', text: 'Use prefix counts per letter to avoid recounting in the inner loop.' },
+    { name: 'Shortest not longest', text: 'Keep the smallest closed window instead.' },
+    { name: 'Whole string', text: 'Ignore the whole string if the rule forbids it.' },
   ],
   patterns: [
-    { name: 'Closed window', text: 'A window is valid when no chosen letter appears outside it.' },
-    { name: 'Count to check', text: 'Compare window counts with total counts per letter.' },
+    { name: 'Closed set', text: 'A window is closed when no letter inside appears outside.' },
+    { name: 'Grow from first', text: 'Start at each letter first occurrence and extend to cover all its copies.' },
   ],
 };

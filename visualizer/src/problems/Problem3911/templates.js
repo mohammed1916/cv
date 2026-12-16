@@ -1,30 +1,24 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template keeps the even values of the subarray in a sorted list and reads the k-th one for each query.
-
-const SIMILAR = [
-  { number: 215, title: 'Kth Largest Element in an Array', relation: 'similar_to', pattern: 'select the k-th value from a sorted collection' },
-];
-
-const CODE = `def kth_smallest_even(nums, lo, hi, k):
-    evens = sorted(x for x in nums[lo:hi + 1] if x % 2 == 0)
-    if k < 1 or k > len(evens):
-        return -1
-    return evens[k - 1]
-`;
-
 export const template = {
-  category: 'Sorting',
-  pattern: 'k-th value in a range',
-  templateName: 'range-kth-select',
-  title: 'K-th smallest remaining even integer in subarray queries',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Math",
+  pattern: "Skip removed evens",
+  templateName: "range-kth-select",
+  title: "K-th smallest remaining even integer in subarray queries",
+  similarProblems: [
+    { number: 1539, title: "Kth Missing Positive Number", relation: "similar_to", pattern: "the kth value that is not in a list" },
+    { number: 215, title: "Kth Largest Element in an Array", relation: "similar_to", pattern: "kth in order of a collection" },
+    { number: 1060, title: "Missing Element in Sorted Array", relation: "similar_to", pattern: "count values missing below a bound" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Remaining rule', text: 'Change the filter to the values that remain after the statement operations.' },
-    { name: 'Queries', text: 'For many queries, keep a sorted structure and update it as the range changes.' },
+    { name: "Odd integers", text: "Start from 2k - 1 and skip removed odd values." },
+    { name: "Sorted removals", text: "Sort the removed values and use binary search per query." },
+    { name: "Offline queries", text: "Process all queries together with a persistent structure when ranges overlap." },
   ],
   patterns: [
-    { name: 'Filter then sort', text: 'Keep the qualifying values, then read the k-th in sorted order.' },
-    { name: 'Range query', text: 'The query window selects which values take part.' },
+    { name: "Start at 2k", text: "The kth even is 2k; each removed even at or below the answer pushes it up by two." },
+    { name: "Order matters", text: "Check removed values in increasing order so one push cannot be missed." },
   ],
 };

@@ -1,14 +1,22 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
 export const template = {
   category: "Math",
   pattern: "Math approach",
   templateName: "number-of-valid-clock-times",
   title: "Number of Valid Clock Times",
-  similarProblems: [],
+  similarProblems: [
+    { number: 1736, title: "Latest Time by Replacing Hidden Digits", relation: "similar_to", pattern: "options for each hidden digit" },
+    { number: 949, title: "Largest Time for Given Digits", relation: "similar_to", pattern: "valid clock values" },
+  ],
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Number of Valid Clock Times", text: "Count the hours and minutes that fit each half of the pattern, then multiply the two counts." }],
+  commonChanges: [
+    { name: "Counts by case", text: "Hour digit options depend on the other digit." },
+    { name: "Different clock", text: "For a 12-hour clock change the limits." },
+  ],
+  patterns: [
+    { name: "Hour count", text: "Count valid hours for the pattern." },
+    { name: "Minute count", text: "Count valid minutes and multiply." },
+  ],
 };

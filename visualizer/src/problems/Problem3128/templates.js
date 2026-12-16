@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the row and column count: a cell is the right angle corner when its row or column has another one.
-
-const SIMILAR = [
-  { number: 447, title: 'Number of Boomerangs', relation: 'similar_to', pattern: 'count partners that share a row or column' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def number_of_right_triangles(grid):
     rows = [sum(row) for row in grid]
     cols = [sum(grid[r][c] for r in range(len(grid))) for c in range(len(grid[0]))]
@@ -22,14 +17,17 @@ export const template = {
   pattern: 'Row and column counts at each corner',
   templateName: 'row-column-corner-count',
   title: 'Right triangles',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 447, title: 'Number of Boomerangs', relation: 'similar_to', pattern: 'count partners that share one pivot point' },
+    { number: 1582, title: 'Special Positions in a Binary Matrix', relation: 'similar_to', pattern: 'count by row and column totals' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Shape', text: 'Change the product when the corner needs a different pair of partners.' },
-    { name: 'Value', text: 'Count only cells with a chosen value in the statement.' },
+    { name: 'Diagonal allowed', text: 'Right triangles from diagonals need slopes and are a different count.' },
+    { name: 'Weighted', text: 'Weight each one before multiplying.' },
   ],
   patterns: [
-    { name: 'Precomputed counts', text: 'Row and column totals are computed once.' },
-    { name: 'Corner product', text: 'Each corner multiplies its row partners by its column partners.' },
+    { name: 'Row and column totals', text: 'Count ones in every row and column.' },
+    { name: 'Corner at each one', text: 'For a corner, multiply the other ones in its row by those in its column.' },
   ],
 };

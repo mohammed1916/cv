@@ -7,8 +7,15 @@ export const template = {
   pattern: 'Single pass build',
   templateName: 'approach-single-pass-build',
   title: 'Generate Tag for Video Caption',
-  similarProblems: [],
+  similarProblems: [
+    { number: 151, title: 'Reverse Words in a String', relation: 'similar_to', pattern: 'split text on spaces' },
+    { number: 58, title: 'Length of Last Word', relation: 'similar_to', pattern: 'walk words' },
+  ],
   code: SOLUTION,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Strip symbols', text: 'Drop non-letter characters before joining.' },
+    { name: 'Other length', text: 'Change the length limit.' },
+    { name: 'Title case', text: 'Capitalise every word, including the first, for another format.' },
+  ],
   patterns: [],
 };

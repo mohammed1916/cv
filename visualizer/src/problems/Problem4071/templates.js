@@ -7,8 +7,19 @@ export const template = {
   pattern: "Math + String",
   templateName: "minimum-rotations-to-dial-a-number-ii",
   title: "Minimum Rotations to Dial a Number II",
-  similarProblems: [],
+  similarProblems: [
+    { number: 1974, title: "Minimum Time to Type Word Using Special Typewriter", relation: "similar_to", pattern: "circular distance between two symbols" },
+    { number: 752, title: "Open the Lock", relation: "similar_to", pattern: "rotating dial digits to reach a target" },
+  ],
   code: CODE,
-  commonChanges: [],
-  patterns: [{ name: 'Core idea', text: "Before dialing, you may reverse one tail of the digit string. Price every tail reversal in one sweep, since only its link into the prefix changes." }],
+  commonChanges: [
+    { name: "Dial size", text: "Here digits go round a 10-position dial. For another size, change 10 in the cost helper." },
+    { name: "Reversal choice", text: "The answer takes the best of reversing some tail or not reversing at all." },
+    { name: "Start position", text: "The dial starts at 0; change prev if it starts elsewhere." },
+  ],
+  patterns: [
+    { name: "Circular step cost", text: "Moving between digits costs min(diff, 10 - diff)." },
+    { name: "Suffix sums", text: "Precompute the cost of dialing each tail so each reversal point is priced in constant time." },
+    { name: "No reversal", text: "Also compare against the plain left-to-right cost." },
+  ],
 };

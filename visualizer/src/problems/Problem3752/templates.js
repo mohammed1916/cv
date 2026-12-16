@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 46, title: 'Permutations', relation: 'variation_of', pattern: 'build a permutation position by position and try values in order' },
+  { number: 60, title: 'Permutation Sequence', relation: 'similar_to', pattern: 'pick the smallest feasible value at each position' },
 ];
 
 const CODE = `def smallest_negated_permutation(n, target):

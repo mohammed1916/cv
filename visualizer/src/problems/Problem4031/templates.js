@@ -7,8 +7,20 @@ export const template = {
   pattern: "Array + Math",
   templateName: "find-all-numbers-disappeared-in-an-array-ii",
   title: "Find All Numbers Disappeared in an Array II",
-  similarProblems: [],
+  similarProblems: [
+    { number: 448, title: "Find All Numbers Disappeared in an Array", relation: "variation_of", pattern: "find which numbers in a range are absent" },
+    { number: 228, title: "Summary Ranges", relation: "similar_to", pattern: "merge consecutive numbers into ranges" },
+    { number: 163, title: "Missing Ranges", relation: "variation_of", pattern: "report gaps inside a lower to upper bound as ranges" },
+  ],
   code: CODE,
-  commonChanges: [],
-  patterns: [{ name: 'Core idea', text: "Sort the values that are present, then walk the gaps inside [lower, upper] and merge consecutive missing numbers into ranges." }],
+  commonChanges: [
+    { name: "Large bounds", text: "If upper minus lower is huge, sort the values and walk the gaps instead of stepping through each number." },
+    { name: "Output format", text: "Here a range is [start, end]; a single missing number could be reported as a one-item range instead." },
+    { name: "Duplicates", text: "A set makes repeated values harmless." },
+  ],
+  patterns: [
+    { name: "Open and close a range", text: "Start a range at the first missing value and close it when a present value appears." },
+    { name: "Final range", text: "After the loop, close any range still open at the upper bound." },
+    { name: "Nothing missing", text: "If every value is present, return an empty list." },
+  ],
 };

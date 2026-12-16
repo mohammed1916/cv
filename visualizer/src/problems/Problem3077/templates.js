@@ -1,14 +1,24 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
 export const template = {
   category: "Array",
-  pattern: "Array approach",
+  pattern: 'Open and closed state per subarray count',
   templateName: "maximum-strength-of-k-disjoint-subarrays",
   title: "Maximum Strength of K Disjoint Subarrays",
-  similarProblems: [],
+  similarProblems: [
+    { number: 53, title: 'Maximum Subarray', relation: 'similar_to', pattern: 'best sum of a contiguous run' },
+    { number: 689, title: 'Maximum Sum of 3 Non-Overlapping Subarrays', relation: 'similar_to', pattern: 'disjoint subarrays with a fixed count' },
+    { number: 188, title: 'Best Time to Buy and Sell Stock IV', relation: 'similar_to', pattern: 'DP over how many pieces used so far, open or closed' },
+  ],
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Maximum Strength of K Disjoint Subarrays", text: "Scan left to right with two states per subarray count, open or closed, and weight the j-th chosen subarray by its alternating sign and k - j + 1." }],
+  commonChanges: [
+    { name: 'Weights', text: 'Change the sign and weight of the j-th subarray to change the objective.' },
+    { name: 'Overlap allowed', text: 'If subarrays may overlap, the open and closed states merge.' },
+  ],
+  patterns: [
+    { name: 'Two states', text: 'For each count j, track a subarray that is still open and one that is closed.' },
+    { name: 'Weighted gain', text: 'Each chosen subarray multiplies its sum by the sign and weight for its rank.' },
+  ],
 };

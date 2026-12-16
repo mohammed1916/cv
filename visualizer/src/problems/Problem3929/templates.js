@@ -1,17 +1,24 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 export const template = {
-  category: "Array",
-  pattern: "Table of best costs over prefixes",
+  category: "Dynamic Programming",
+  pattern: "Layered partition DP",
   templateName: "minimum-partition-score-ii",
   title: "Minimum Partition Score II",
-  similarProblems: [],
+  similarProblems: [
+    { number: 410, title: "Split Array Largest Sum", relation: "similar_to", pattern: "split an array into exactly k contiguous parts" },
+    { number: 813, title: "Largest Sum of Averages", relation: "similar_to", pattern: "k-layer DP over prefixes with a block score" },
+    { number: 3826, title: "Minimum Partition Score", relation: "variation_of", pattern: "the same task in its earlier form" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Different block cost", text: "Replace the triangular cost by the new cost of a block sum." },
+    { name: "Convex speed-up", text: "If the cost is convex, use divide and conquer optimisation to cut the inner loop." },
+    { name: "At most k blocks", text: "Take the best over every number of blocks up to k." },
+  ],
   patterns: [
-    { name: "Table of best costs over prefixes", text: "Fill a DP table over prefix end and part count, using prefix sums for each candidate part." },
+    { name: "Layer by block count", text: "dp[j][i] is the best cost for the first i values using j blocks." },
+    { name: "Prefix sums", text: "Every block sum comes from a difference of two prefix sums." },
   ],
 };

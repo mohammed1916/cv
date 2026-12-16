@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 596, title: 'Classes More Than 5 Students', relation: 'similar_to', pattern: 'group rows by a key and filter the groups with a count threshold' },
+  { number: 182, title: 'Duplicate Emails', relation: 'similar_to', pattern: 'group rows and keep groups whose count exceeds one' },
 ];
 
 const CODE = `from collections import defaultdict

@@ -1,6 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,10 +7,17 @@ export const template = {
   pattern: "Sort and push the median",
   templateName: "minimum-operations-to-make-median-of-array-equal-to-k",
   title: "Minimum Operations to Make Median of Array Equal to K",
-  similarProblems: [],
+  similarProblems: [
+    { number: 462, title: 'Minimum Moves to Equal Array Elements II', relation: 'similar_to', pattern: 'cost measured from a median' },
+    { number: 2033, title: 'Minimum Operations to Make a Uni-Value Grid', relation: 'similar_to', pattern: 'moves to one shared value' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Even length', text: 'For an even length, the larger middle value is the one to land on k.' },
+    { name: 'Unit steps', text: 'Each operation changes a value by one, so the cost is the difference.' },
+  ],
   patterns: [
-    { name: "Sort and push the median", text: "Only the median position decides the median, so from the sorted array the numbers from the median onward (or up to it) are moved toward k." },
+    { name: 'Sort', text: 'Sort so the median sits in the middle.' },
+    { name: 'Pay one side', text: 'If the median is below k raise the middle and above values; if above, lower the middle and below values.' },
   ],
 };

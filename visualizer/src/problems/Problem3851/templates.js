@@ -1,34 +1,24 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template sorts the requests by cost and takes them greedily while the running limit holds.
-
-const SIMILAR = [
-  { number: 455, title: 'Assign Cookies', relation: 'similar_to', pattern: 'sort and match greedily under a capacity' },
-];
-
-const CODE = `def max_requests(costs, limit):
-    count = 0
-    used = 0
-    for c in sorted(costs):           # cheapest requests first
-        if used + c > limit:
-            break
-        used += c
-        count += 1
-    return count
-`;
-
 export const template = {
-  category: 'Greedy',
-  pattern: 'Sort then take under a limit',
-  templateName: 'sorted-greedy-limit',
-  title: 'Maximum requests without violating the limit',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Greedy",
+  pattern: "Per-user sliding limit",
+  templateName: "sorted-greedy-limit",
+  title: "Maximum requests without violating the limit",
+  similarProblems: [
+    { number: 362, title: "Design Hit Counter", relation: "similar_to", pattern: "count events inside a time window" },
+    { number: 933, title: "Number of Recent Calls", relation: "similar_to", pattern: "drop events that fall out of a window" },
+    { number: 2402, title: "Meeting Rooms III", relation: "similar_to", pattern: "process events in time order under a capacity" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Value', text: 'Sort by the value the statement uses if requests have different values.' },
-    { name: 'Limit', text: 'Change the running limit to the constraint in the statement.' },
+    { name: "Global limit", text: "Drop the grouping by user and apply the limit to the whole stream." },
+    { name: "Half-open window", text: "If the window excludes its right end, change the gap test from > span to >= span." },
+    { name: "Weighted requests", text: "If requests have weights, keep a running weight and compare it to the limit instead of a count." },
   ],
   patterns: [
-    { name: 'Cheapest first', text: 'Taking the cheapest items first maximises the count under a budget.' },
-    { name: 'Stop at overflow', text: 'Once the next item breaks the limit, no later item fits either.' },
+    { name: "Group, sort, keep", text: "Group by user, sort the times, and keep a request when fewer than k kept ones fall in its window." },
+    { name: "Greedy is safe", text: "Keeping the earliest possible requests never blocks a later feasible one." },
   ],
 };

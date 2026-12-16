@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 1262, title: 'Greatest Sum Divisible by Three', relation: 'similar_to', pattern: 'group by remainder mod 3 and keep the best candidates per remainder' },
+  { number: 1590, title: 'Make Sum Divisible by P', relation: 'similar_to', pattern: 'track remainders to fix a modular sum' },
 ];
 
 const CODE = `def max_sum_three_divisible(nums):

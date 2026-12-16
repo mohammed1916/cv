@@ -1,42 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template finds each peak, then counts the valid subarrays that contain exactly one peak.
-
-const SIMILAR = [
-  { number: 845, title: 'Longest Mountain in Array', relation: 'similar_to', pattern: 'find peaks and extend left and right from each one' },
-];
-
-const CODE = `def count_one_peak_subarrays(nums):
-    n = len(nums)
-    peak = [False] * n
-    for i in range(1, n - 1):
-        if nums[i - 1] < nums[i] > nums[i + 1]:
-            peak[i] = True
-    total = 0
-    for lo in range(n):
-        found = 0
-        for hi in range(lo, n):
-            if peak[hi]:
-                found += 1
-            if found == 1:
-                total += 1
-            elif found > 1:
-                break
-    return total
-`;
-
 export const template = {
-  category: 'Scanning',
-  pattern: 'Exactly one marked position',
-  templateName: 'one-peak-window',
-  title: 'Valid subarrays with exactly one peak',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Array",
+  pattern: "Count windows by the one peak",
+  templateName: "one-peak-window",
+  title: "Valid subarrays with exactly one peak",
+  similarProblems: [
+    { number: 162, title: "Find Peak Element", relation: "similar_to", pattern: "identify local maxima in an array" },
+    { number: 845, title: "Longest Mountain in Array", relation: "similar_to", pattern: "reason about peaks and the stretches around them" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Peak rule', text: 'Change the peak test to the rule in the statement.' },
-    { name: 'Count target', text: 'Change the count of peaks to the number the statement asks for.' },
+    { name: "At most one peak", text: "Count windows with zero or one peak by also adding the peak-free windows." },
+    { name: "No distance limit", text: "Drop k and let the window grow to the neighbouring peaks." },
+    { name: "Valleys", text: "Use local minima instead of peaks with the inequality flipped." },
   ],
   patterns: [
-    { name: 'Mark positions', text: 'Mark the positions with the property first, then count windows.' },
-    { name: 'Stop at two', text: 'Once a second marked position appears, longer windows cannot work.' },
+    { name: "Peaks bound the choices", text: "For each peak, the window can extend left up to the previous peak and right up to the next one, and at most k from the peak." },
+    { name: "Multiply the choices", text: "Left choices times right choices counts the windows for one peak." },
   ],
 };

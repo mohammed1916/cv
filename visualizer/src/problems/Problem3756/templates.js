@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 3754, title: 'Concatenate Non-Zero Digits and Multiply by Sum I', relation: 'variation_of', pattern: 'the same digit filter, with prefix data for many queries' },
+  { number: 303, title: 'Range Sum Query - Immutable', relation: 'similar_to', pattern: 'prefix array so each range query is answered in constant time' },
 ];
 
 const CODE = `MOD = 10**9 + 7

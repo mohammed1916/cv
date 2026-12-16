@@ -8,10 +8,17 @@ export const template = {
   pattern: "Constant return",
   templateName: "create-hello-world-function",
   title: "Create Hello World Function",
-  similarProblems: [],
+  similarProblems: [
+    { number: 2620, title: 'Counter', relation: 'similar_to', pattern: 'return a function from a function' },
+    { number: 2665, title: 'Counter II', relation: 'similar_to', pattern: 'return functions that close over a value' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Greeting text', text: 'Return a different fixed string without changing the shape of the outer function.' },
+    { name: 'Capture a value', text: 'Take a parameter in the outer function so each returned function says something different.' },
+  ],
   patterns: [
     { name: "Constant return", text: "Return the literal string on each call." },
+    { name: 'Function as a value', text: 'The outer call returns the inner function itself; calling it is a separate step.' },
   ],
 };

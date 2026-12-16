@@ -1,38 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template uses a DP over positions with the last digit sum as the state.
-
-const SIMILAR = [
-  { number: 1794, title: 'Count Pairs of Equal Substrings With Minimum Difference', relation: 'similar_to', pattern: 'DP over positions carrying the last value as state' },
-];
-
-const CODE = `from functools import lru_cache
-
-def count_non_decreasing(digit_sums, limit):
-    @lru_cache(maxsize=None)
-    def go(i, prev):
-        if i == len(digit_sums):
-            return 1
-        total = 0
-        for v in range(prev, limit + 1):
-            if digit_sums[i] == v:
-                total += go(i + 1, v)
-        return total
-    return go(0, 0)
-`;
-
 export const template = {
-  category: 'Dynamic Programming',
-  pattern: 'Monotone state DP',
-  templateName: 'monotone-state-dp',
-  title: 'Count non decreasing arrays with given digit sums',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Dynamic Programming",
+  pattern: "Running total over smaller values",
+  templateName: "monotone-state-dp",
+  title: "Count non decreasing arrays with given digit sums",
+  similarProblems: [
+    { number: 300, title: "Longest Increasing Subsequence", relation: "similar_to", pattern: "DP over positions with a smaller-value condition" },
+    { number: 940, title: "Distinct Subsequences II", relation: "similar_to", pattern: "count sequences with a running total modulo a prime" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Digit rule', text: 'Change how the digit sum of each value is computed.' },
-    { name: 'Monotone rule', text: 'Change the direction if the statement needs non-increasing order.' },
+    { name: "Strictly increasing", text: "Use the running total before adding the current value." },
+    { name: "Value limit", text: "Change the cap on the array values and the table length with it." },
+    { name: "Prefix sums", text: "Keep a prefix sum of ways so each value reads its running total in constant time." },
   ],
   patterns: [
-    { name: 'Last value state', text: 'The DP carries the last value so the next one must not be smaller.' },
-    { name: 'Memoised walk', text: 'Caching the states avoids repeated work.' },
+    { name: "Table of ways per value", text: "Ways[v] counts arrays ending in value v with the right digit sum at each position." },
+    { name: "Running total", text: "A value inherits the sum of ways for all smaller or equal values." },
   ],
 };

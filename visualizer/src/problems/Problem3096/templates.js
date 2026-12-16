@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the prefix sum comparison: a level is good for Alice when its prefix beats the rest.
-
-const SIMILAR = [
-  { number: 724, title: 'Find Pivot Index', relation: 'similar_to', pattern: 'prefix sums compared with the remainder' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def min_levels(points):
     n = len(points)
     total = sum(1 if p == 1 else -1 for p in points)   # one level gives +1 or -1
@@ -21,14 +16,17 @@ export const template = {
   pattern: 'Prefix against the remainder',
   templateName: 'prefix-versus-rest',
   title: 'Minimum levels to gain more points',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 724, title: 'Find Pivot Index', relation: 'similar_to', pattern: 'prefix sum against the remainder' },
+    { number: 2270, title: 'Number of Ways to Split Array', relation: 'similar_to', pattern: 'compare a prefix with the rest' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Value map', text: 'Change the per-level value when the points or the rule differ.' },
-    { name: 'Compare rule', text: 'Change the comparison when the goal is a tie or a margin.' },
+    { name: 'Both must play', text: 'Each player must play at least one level, so the split cannot be at an end.' },
+    { name: 'Tied score', text: 'Require strictly more points, not equal points.' },
   ],
   patterns: [
-    { name: 'Prefix and rest', text: 'Compare the prefix with the total minus the prefix.' },
-    { name: 'First index', text: 'The first prefix that wins gives the minimum count.' },
+    { name: 'Score each level', text: 'Plus one for a win and minus one for a loss.' },
+    { name: 'First valid split', text: 'Find the first prefix whose total beats the rest.' },
   ],
 };

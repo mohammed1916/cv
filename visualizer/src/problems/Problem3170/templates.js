@@ -1,8 +1,9 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the stack with removal: a star removes the smallest remaining character to its left.
 
 const SIMILAR = [
-  { number: 1047, title: 'Remove All Adjacent Duplicates In String', relation: 'similar_to', pattern: 'a stack removes characters as a rule fires' },
+  { number: 1047, title: "Remove All Adjacent Duplicates In String", relation: "similar_to", pattern: "stack-based removal as a rule fires" },
+  { number: 402, title: "Remove K Digits", relation: "similar_to", pattern: "remove characters to make the result smallest" },
+  { number: 316, title: "Remove Duplicate Letters", relation: "similar_to", pattern: "keep the result lexicographically smallest" },
 ];
 
 const CODE = `import heapq
@@ -30,11 +31,13 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Which item', text: 'Change the letter order to remove the largest or a different item.' },
-    { name: 'Tie rule', text: 'Change which occurrence is removed when letters repeat.' },
+    { name: "Which letter", text: "Remove the largest letter instead by scanning the alphabet from the end." },
+    { name: "Which copy", text: "The latest copy of the smallest letter is removed; the earliest copy would give a different string." },
+    { name: "Heap version", text: "A heap keyed by letter and negative index replaces the 26-letter scan." },
   ],
   patterns: [
-    { name: 'Bucket by letter', text: 'Keep indices per letter so the smallest available letter is quick to find.' },
-    { name: 'Remove on star', text: 'A star removes one character and itself.' },
+    { name: "Bucket by letter", text: "Keep a stack of indices per letter so the smallest available letter is quick to find." },
+    { name: "Star removes two", text: "A star removes itself and one earlier character." },
+    { name: "Mark and rebuild", text: "Mark removed indices, then rebuild the string once." },
   ],
 };

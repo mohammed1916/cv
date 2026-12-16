@@ -1,31 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template sorts the values and checks each neighbouring pair, since the minimum difference lies between neighbours.
-
-const SIMILAR = [
-  { number: 532, title: 'K-diff Pairs in an Array', relation: 'similar_to', pattern: 'sort, then compare neighbours to find the closest values' },
-];
-
-const CODE = `def min_abs_difference_two_values(nums, k):
-    nums = sorted(nums)
-    best = float("inf")
-    for i in range(len(nums) - 1):
-        best = min(best, nums[i + 1] - nums[i])
-    return best
-`;
-
 export const template = {
-  category: 'Sorting',
-  pattern: 'Closest neighbours after sort',
-  templateName: 'sorted-neighbour-min',
-  title: 'Minimum absolute difference between two values',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Array",
+  pattern: "Track last position of each value",
+  templateName: "sorted-neighbour-min",
+  title: "Minimum absolute difference between two values",
+  similarProblems: [
+    { number: 243, title: "Shortest Word Distance", relation: "similar_to", pattern: "smallest distance between two target values in a list" },
+    { number: 821, title: "Shortest Distance to a Character", relation: "similar_to", pattern: "distance to the nearest target by index" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Pair rule', text: 'Change the pair rule to the constraint on the two values in the statement, such as index gap.' },
-    { name: 'Index gap', text: 'If the two values need an index gap, use a sorted index list instead.' },
+    { name: "More than two values", text: "Keep a last-position entry per value and compare against every other value." },
+    { name: "Count pairs", text: "Count the pairs at the smallest distance instead of just reporting it." },
+    { name: "Value distance", text: "Replace index distance by value distance if the statement asks for it." },
   ],
   patterns: [
-    { name: 'Sorted neighbours', text: 'The closest pair is always adjacent in sorted order.' },
-    { name: 'One pass', text: 'A single scan over neighbours gives the answer.' },
+    { name: "Remember the last index", text: "For each new value, compare it only against the latest index of the other value." },
+    { name: "Edge cases", text: "If either value is missing the answer is -1." },
   ],
 };

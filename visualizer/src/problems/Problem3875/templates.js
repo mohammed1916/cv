@@ -1,29 +1,24 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template checks the parity pattern of the array and counts the moves needed to make all values share one parity.
-
-const SIMILAR = [
-  { number: 2011, title: 'Final Value of Variable After Performing Operations', relation: 'similar_to', pattern: 'a simple state update over a sequence' },
-];
-
-const CODE = `def construct_uniform_parity(nums):
-    even = sum(1 for x in nums if x % 2 == 0)
-    odd = len(nums) - even
-    return min(even, odd)            # convert the smaller parity group
-`;
-
+// Checked against the folder: any odd value in the list can serve as the subtrahend, so the method reduces to a parity test.
 export const template = {
-  category: 'Parity',
-  pattern: 'Smaller parity group',
-  templateName: 'parity-smaller-group',
-  title: 'Construct uniform parity array I',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Math",
+  pattern: "Parity of a difference",
+  templateName: "parity-smaller-group",
+  title: "Construct uniform parity array I",
+  similarProblems: [
+    { number: 922, title: "Sort Array By Parity II", relation: "similar_to", pattern: "work with the parity of array values" },
+    { number: 2549, title: "Count Distinct Numbers on Board", relation: "similar_to", pattern: "reason about what an operation can reach" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Target parity', text: 'Change the target to the parity the statement requires.' },
-    { name: 'Conversion', text: 'Count the cost of each conversion the statement allows.' },
+    { name: "Strictly smaller subtrahend", text: "Require the subtracted value to be smaller, as in the harder version." },
+    { name: "Target parity chosen", text: "Pick odd or even as the shared parity and test both." },
+    { name: "Sum or XOR", text: "Replace the difference with another operation and recheck the parity effect." },
   ],
   patterns: [
-    { name: 'Two groups', text: 'Values split into even and odd groups.' },
-    { name: 'Cheaper side', text: 'Converting the smaller group is the cheapest way to unify parity.' },
+    { name: "One odd value rescues evens", text: "With an odd value present, subtracting it from each even value makes that value odd, so every value ends odd." },
+    { name: "All same parity", text: "If every value has the same parity, nothing needs changing." },
   ],
 };

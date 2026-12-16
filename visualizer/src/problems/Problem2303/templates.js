@@ -1,5 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
 export const template = {
@@ -7,12 +6,17 @@ export const template = {
   pattern: 'Walk the brackets',
   templateName: 'problem2303-main',
   title: 'Calculate Amount Paid in Taxes',
-  similarProblems: [],
+  similarProblems: [
+    { number: 12, title: "Integer to Roman", relation: "similar_to", pattern: "walk ordered thresholds and take a slice from each" },
+    { number: 168, title: "Excel Sheet Column Title", relation: "similar_to", pattern: "peel the number apart level by level" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Apply each rate to the slice of income that falls inside its bracket, then add the results.' },
+    { name: "Marginal rates", text: "A single flat rate would need only one multiplication; brackets need one per slice." },
+    { name: "Over the top", text: "Income above the last bracket usually belongs to the last bracket, so cap by the bracket bound only when it is below the income." },
   ],
   patterns: [
-    { name: 'Walk the brackets', text: 'Apply each rate to the slice of income that falls inside its bracket, then add the results.' },
+    { name: "Slice per bracket", text: "Each bracket taxes only the part between its previous bound and the smaller of its bound and the income." },
+    { name: "Stop early", text: "Stop when the income is fully covered." },
   ],
 };

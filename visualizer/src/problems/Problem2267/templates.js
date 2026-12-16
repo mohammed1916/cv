@@ -1,6 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,10 +6,18 @@ export const template = {
   pattern: "Dynamic programming over reachable balances",
   templateName: "check-if-there-is-a-valid-parentheses-string-path",
   title: "Check if There Is a Valid Parentheses String Path",
-  similarProblems: [],
+  similarProblems: [
+    { number: 20, title: "Valid Parentheses", relation: "similar_to", pattern: "a balance that must never drop below zero" },
+    { number: 62, title: "Unique Paths", relation: "similar_to", pattern: "count or test reachability over grid moves" },
+    { number: 22, title: "Generate Parentheses", relation: "similar_to", pattern: "track the open balance while building" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Bound the balance", text: "Prune any balance greater than the cells left, since it can never return to zero." },
+    { name: "Odd length", text: "If the path length is odd the answer is false before any search." },
+  ],
   patterns: [
-    { name: "Dynamic programming over reachable balances", text: "Each cell keeps the set of balances reachable along a path into it, and the grid is valid when the end reaches zero." },
+    { name: "Set of balances", text: "Store the reachable balances at each cell as a set or bit mask, merged from the top and left neighbours." },
+    { name: "Valid end", text: "The path is valid when balance zero is reachable at the last cell." },
   ],
 };

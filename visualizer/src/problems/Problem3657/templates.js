@@ -1,14 +1,25 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 import { python } from './algorithm';
 
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
+
 export const template = {
-  category: "Database",
-  pattern: "Database approach",
+  category: 'Database',
+  pattern: 'Window filter then group count',
   templateName: "find-loyal-customers",
   title: "Find Loyal Customers",
-  similarProblems: [],
+  similarProblems: [
+    { number: 1141, title: 'User Activity for the Past 30 Days I', relation: 'similar_to', pattern: 'filter rows to a date window, then group' },
+    { number: 182, title: 'Duplicate Emails', relation: 'similar_to', pattern: 'group rows and keep groups past a count' },
+    { number: 596, title: 'Classes More Than 5 Students', relation: 'similar_to', pattern: 'group by a key and filter by a count threshold' },
+  ],
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Find Loyal Customers", text: "Teaching rule: a customer is loyal when at least three purchases fall inside the last 10 days up to a chosen date. Count the purchases in the window, then keep the customers that reach the minimum." }],
+  commonChanges: [
+    { name: 'Window length', text: 'Change the 10-day window or the minimum count by editing the two constants in the filter.' },
+    { name: 'Extra condition', text: 'Add a second rule, such as total spend, with another aggregate in the same group step.' },
+  ],
+  patterns: [
+    { name: 'Filter then count', text: 'Restrict purchases to the date window first, then count per customer.' },
+    { name: 'Edge case', text: 'Customers with no purchase in the window never appear, which is correct because zero is below the minimum.' },
+  ],
 };

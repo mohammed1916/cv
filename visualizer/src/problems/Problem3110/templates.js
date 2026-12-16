@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the adjacent difference sum: add the absolute gap between each pair of neighbours.
-
-const SIMILAR = [
-  { number: 1480, title: 'Running Sum of 1d Array', relation: 'similar_to', pattern: 'one pass that uses each value and its neighbour' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def score_of_string(s):
     total = 0
     for i in range(1, len(s)):
@@ -17,14 +12,17 @@ export const template = {
   pattern: 'Adjacent pair sum',
   templateName: 'adjacent-difference-sum',
   title: 'Score of a string',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1685, title: 'Sum of Absolute Differences in a Sorted Array', relation: 'similar_to', pattern: 'sum absolute differences' },
+    { number: 1480, title: 'Running Sum of 1d Array', relation: 'similar_to', pattern: 'one pass over neighbouring elements' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Distance', text: 'Change the gap formula when the score uses a different distance.' },
-    { name: 'Cyclic', text: 'Include the wrap-around pair when the string is circular.' },
+    { name: 'Wrap around', text: 'Add the difference between last and first letter for a circular string.' },
+    { name: 'Squared', text: 'Squaring each difference changes the scoring rule.' },
   ],
   patterns: [
-    { name: 'Neighbour pairs', text: 'Each pair is visited once in a single pass.' },
-    { name: 'Absolute gap', text: 'Use the absolute difference so order of the pair does not matter.' },
+    { name: 'Neighbour pairs', text: 'Compare each letter with the next.' },
+    { name: 'Add the gaps', text: 'Sum the absolute differences of their codes.' },
   ],
 };

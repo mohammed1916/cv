@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the prefix minimum and suffix minimum: each middle index is checked against both sides.
-
-const SIMILAR = [
-  { number: 42, title: 'Trapping Rain Water', relation: 'similar_to', pattern: 'prefix maximum and suffix maximum around each position' },
-];
 
 const CODE = `def minimum_sum(nums):
     n = len(nums)
@@ -25,14 +20,18 @@ export const template = {
   pattern: 'Prefix and suffix minimum',
   templateName: 'prefix-suffix-middle-check',
   title: 'Minimum sum of mountain triplets',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 2908, title: "Minimum Sum of Mountain Triplets I", relation: "variation_of", pattern: "the smaller-input version" },
+    { number: 2874, title: "Maximum Value of an Ordered Triplet II", relation: "similar_to", pattern: "prefix and suffix extremes around a middle" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Condition', text: 'Change the comparison in the if-test to match the shape rule.' },
-    { name: 'Objective', text: 'Swap min for max when the best value is a maximum.' },
+    { name: "Condition", text: "Change the comparison in the if-test to match the shape rule." },
+    { name: "Objective", text: "Swap min for max when the best value is a maximum." },
   ],
   patterns: [
-    { name: 'Middle pivot', text: 'Fix the middle index and combine the best value on each side.' },
-    { name: 'Running best', text: 'Keep the left side as a running value while scanning once.' },
+    { name: "Middle pivot", text: "Fix the middle index and combine the best value on each side." },
+    { name: "Running best", text: "Keep the left side as a running value while scanning once." },
+    { name: "Suffix minimum", text: "Precompute the minimum to the right so each peak checks in constant time." },
   ],
 };

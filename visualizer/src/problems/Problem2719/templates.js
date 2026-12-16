@@ -7,8 +7,14 @@ export const template = {
   pattern: "Math + Digit DP",
   templateName: "count-of-integers",
   title: "Count of Integers",
-  similarProblems: [],
+  similarProblems: [
+    { number: 233, title: 'Number of Digit One', relation: 'similar_to', pattern: 'count numbers up to a bound digit by digit' },
+    { number: 2376, title: 'Count Special Integers', relation: 'similar_to', pattern: 'digit DP over a bound with a per-number condition' },
+  ],
   code: CODE,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Other digit condition', text: 'Replace the digit-sum range with another condition, such as no repeated digit, by changing the state.' },
+    { name: 'Single bound', text: 'Count from 1 up to one bound, then use the difference of two such counts for a range.' },
+  ],
   patterns: [{ name: 'Core idea', text: "Count integers up to each bound by digit DP over digit sums, then subtract the lower bound from the upper bound and add it back." }],
 };

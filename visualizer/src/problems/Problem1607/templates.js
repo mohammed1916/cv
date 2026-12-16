@@ -1,17 +1,26 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
+// Method: Anti-join for missing partners.
 import { python } from './algorithm';
 
 export const template = {
-  category: "Database",
-  pattern: "SQL anti-join",
-  templateName: "sellers-with-no-sales",
-  title: "Sellers With No Sales",
-  similarProblems: [],
+  category: 'Database',
+  pattern: 'Anti-join for missing partners',
+  templateName: 'sellers-with-no-sales',
+  title: 'Sellers With No Sales',
+  similarProblems: [
+    { number: 183, title: 'Customers Who Never Order', relation: 'similar_to', pattern: 'keep rows with no matching row in another table' },
+    { number: 1581, title: 'Customer Who Visited but Did Not Make Any Transactions', relation: 'similar_to', pattern: 'anti-join with a left join and IS NULL' },
+    { number: 584, title: 'Find Customer Referee', relation: 'general_pattern', pattern: 'filter that must treat NULL carefully' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Another year', text: 'Add a date filter inside the subquery.' },
+    { name: 'NOT IN versus NOT EXISTS', text: 'Prefer NOT EXISTS when the subquery column can hold NULL.' },
+    { name: 'Count instead', text: 'Count sellers rather than listing them.' },
+  ],
   patterns: [
-    { name: "SQL anti-join", text: "Keep sellers with no sales rows in the year, using a left join or a not-exists test." },
+    { name: 'Absence test', text: 'A seller qualifies when no order row for that seller satisfies the condition.' },
+    { name: 'NULL trap', text: 'NOT IN fails on NULL values, so NOT EXISTS is safer.' },
+    { name: 'Sort the output', text: 'Order sellers by name for a stable result.' },
   ],
 };

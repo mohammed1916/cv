@@ -1,14 +1,22 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
 export const template = {
   category: "Greedy",
   pattern: "Greedy approach",
   templateName: "minimum-fuel-cost-to-report-to-the-capital",
   title: "Minimum Fuel Cost to Report to the Capital",
-  similarProblems: [],
+  similarProblems: [
+    { number: 979, title: "Distribute Coins in Binary Tree", relation: "similar_to", pattern: "cost per edge from subtree size" },
+    { number: 834, title: "Sum of Distances in Tree", relation: "similar_to", pattern: "subtree size aggregates" },
+  ],
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Minimum Fuel Cost to Report to the Capital", text: "Each city sends its subtree of people upward in cars holding a fixed number of seats, so every edge costs the ceiling of its subtree size over the seats." }],
+  commonChanges: [
+    { name: "Car capacity", text: "Seats change the ceiling divisor." },
+    { name: "Root choice", text: "The capital is the root." },
+  ],
+  patterns: [
+    { name: "Subtree size", text: "Each edge carries the people of its subtree." },
+    { name: "Ceiling per edge", text: "Cars on an edge are ceil(size / seats)." },
+  ],
 };

@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 310, title: 'Minimum Height Trees', relation: 'similar_to', pattern: 'tree structure reasoning over edges and degrees' },
+  { number: 979, title: 'Distribute Coins in Binary Tree', relation: 'similar_to', pattern: 'settle each tree edge from the leaves upward' },
 ];
 
 const CODE = `def min_edge_toggles(n, edges, target):

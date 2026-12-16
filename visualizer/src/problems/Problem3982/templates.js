@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 1748, title: 'Sum of Unique Elements', relation: 'similar_to', pattern: 'sum values that pass a count test' },
+  { number: 2535, title: 'Difference Between Element Sum and Digit Sum of an Array', relation: 'similar_to', pattern: 'combine digit-level work with a running sum' },
 ];
 
 const CODE = `def sum_max_digit_range(nums):

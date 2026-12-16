@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the greedy pairing by length: sort the words, then give the shortest words the most palindrome slots.
-
-const SIMILAR = [
-  { number: 409, title: 'Longest Palindrome', relation: 'similar_to', pattern: 'pair up equal characters, keep one odd one for the centre' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `from collections import Counter
 
 def max_palindromes(words):
@@ -27,14 +22,17 @@ export const template = {
   pattern: 'Pair characters by count',
   templateName: 'character-pair-greedy',
   title: 'Maximum palindromes after operations',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 409, title: 'Longest Palindrome', relation: 'similar_to', pattern: 'pair equal letters and spend one odd letter in the middle' },
+    { number: 1400, title: 'Construct K Palindrome Strings', relation: 'similar_to', pattern: 'letter counts decide how many palindromes fit' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Operation', text: 'Change the counting when operations can move characters between words.' },
-    { name: 'Length order', text: 'Sort the words by length and fill the shortest first when the word lengths matter.' },
+    { name: 'No swaps across words', text: 'If letters stay in their word, check each word on its own letter counts.' },
+    { name: 'Odd centers', text: 'Each odd-length word needs one single letter; count how many centers exist.' },
   ],
   patterns: [
-    { name: 'Pairs', text: 'Each palindrome needs pairs of equal characters.' },
-    { name: 'Centre slot', text: 'One odd character can go in the middle of an odd-length palindrome.' },
+    { name: 'Pool the letters', text: 'Swaps let any letter move, so only totals matter.' },
+    { name: 'Shortest first', text: 'Fill the shortest words first to complete the most palindromes.' },
   ],
 };

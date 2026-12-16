@@ -1,6 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,10 +6,17 @@ export const template = {
   pattern: "Loop over the smaller number",
   templateName: "number-of-common-factors",
   title: "Number of Common Factors",
-  similarProblems: [],
+  similarProblems: [
+    { number: 1390, title: "Four Divisors", relation: "similar_to", pattern: "enumerate divisors" },
+    { number: 1979, title: "Find Greatest Common Divisor of Array", relation: "similar_to", pattern: "gcd as shortcut" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Via gcd", text: "All common factors are the factors of gcd(a, b), so loop only up to that." },
+    { name: "Square root", text: "Count factors up to the square root and pair them." },
+  ],
   patterns: [
-    { name: "Loop over the smaller number", text: "Test each candidate up to the smaller number and count the common divisors." },
+    { name: "Upper bound", text: "The loop runs to the smaller number." },
+    { name: "Both divide", text: "A number counts when it divides both inputs." },
   ],
 };

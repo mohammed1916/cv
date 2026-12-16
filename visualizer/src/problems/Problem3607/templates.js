@@ -1,6 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,9 +7,16 @@ export const template = {
   pattern: "Union-find with pointers",
   templateName: "power-grid-maintenance",
   title: "Power Grid Maintenance",
-  similarProblems: [],
+  similarProblems: [
+    { number: 547, title: 'Number of Provinces', relation: 'similar_to', pattern: 'connected groups' },
+    { number: 721, title: 'Accounts Merge', relation: 'similar_to', pattern: 'union-find' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Offline', text: 'Process queries backwards to avoid deletion.' },
+    { name: 'Lowest id', text: 'Keep a sorted set of online stations per grid.' },
+    { name: 'Larger input', text: 'Use a heap with lazy deletion.' },
+  ],
   patterns: [
     { name: "Union-find with pointers", text: "Group connected stations with union-find, and keep a pointer to the smallest online station in each component." },
   ],

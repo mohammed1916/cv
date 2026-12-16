@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the Dijkstra with deadlines: a node is only accepted when it is reached before it disappears.
-
-const SIMILAR = [
-  { number: 743, title: 'Network Delay Time', relation: 'similar_to', pattern: 'Dijkstra with a heap of shortest arrival times' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `import heapq
 
 def min_visit_times(n, edges, disappear, source):
@@ -33,14 +28,17 @@ export const template = {
   pattern: 'Shortest path with time limits',
   templateName: 'dijkstra-deadline',
   title: 'Minimum time to visit disappearing nodes',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 743, title: 'Network Delay Time', relation: 'similar_to', pattern: 'Dijkstra with a heap' },
+    { number: 1514, title: 'Path with Maximum Probability', relation: 'similar_to', pattern: 'best path with a priority queue' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Deadline rule', text: 'Change the comparison when a node may be visited at its deadline.' },
-    { name: 'Output', text: 'Change the return value when unreachable nodes need another marker.' },
+    { name: 'Deadline', text: 'Reject an arrival that reaches a node at or after its disappearance time.' },
+    { name: 'Multiple edges', text: 'Keep the smallest travel time between each pair of nodes.' },
   ],
   patterns: [
-    { name: 'Heap by arrival', text: 'Settle nodes in order of arrival time.' },
-    { name: 'Deadline prune', text: 'Drop any path that arrives after the node disappears.' },
+    { name: 'Heap of times', text: 'Always expand the earliest arrival.' },
+    { name: 'Skip dead nodes', text: 'An arrival at or after the node disappearance time is not allowed.' },
   ],
 };

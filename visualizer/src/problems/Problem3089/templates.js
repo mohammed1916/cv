@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the rolling window count: for each day, count the events inside the last window of days.
-
-const SIMILAR = [
-  { number: 180, title: 'Consecutive Numbers', relation: 'similar_to', pattern: 'compare rows inside a fixed neighbourhood' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `# Sketch in Python: rows are (user, day, amount).
 def bursty_users(rows, window, threshold):
     by_day = {}
@@ -26,14 +21,17 @@ export const template = {
   pattern: 'Rolling window per row',
   templateName: 'rolling-window-sum',
   title: 'Find bursty behavior',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1321, title: 'Restaurant Growth', relation: 'similar_to', pattern: 'rolling window over dates' },
+    { number: 579, title: 'Find Cumulative Salary of an Employee', relation: 'similar_to', pattern: 'window total over neighbouring rows' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Window length', text: 'Change the number of days in the window.' },
-    { name: 'Threshold', text: 'Change the comparison when the threshold is a ratio instead of a total.' },
+    { name: 'Window length', text: 'Change the 7 days to another span.' },
+    { name: 'Threshold', text: 'Use a different multiple of the average to flag bursts.' },
   ],
   patterns: [
-    { name: 'Range frame', text: 'Each row sums the rows whose day falls in its window.' },
-    { name: 'Group first', text: 'Aggregate per user and day before the rolling check.' },
+    { name: 'Window per day', text: 'For each date, add posts in the next seven days.' },
+    { name: 'Peak versus average', text: 'Keep users whose peak reaches twice their weekly average.' },
   ],
 };

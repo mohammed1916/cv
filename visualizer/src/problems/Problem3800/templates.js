@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 1653, title: 'Minimum Deletions to Make String Balanced', relation: 'similar_to', pattern: 'prefix costs over a split point, then take the cheapest split' },
+  { number: 1347, title: 'Minimum Number of Steps to Make Two Strings Anagram', relation: 'similar_to', pattern: 'count the mismatches between two strings' },
 ];
 
 const CODE = `def min_cost_equal(a, b, flip_cost, swap_cost):

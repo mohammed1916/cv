@@ -7,8 +7,20 @@ export const template = {
   pattern: "Array + Prefix Sum",
   templateName: "count-subarrays-with-even-odd-ratio-i",
   title: "Count Subarrays With Even Odd Ratio I",
-  similarProblems: [],
+  similarProblems: [
+    { number: 525, title: "Contiguous Array", relation: "similar_to", pattern: "subarrays judged by a ratio of two kinds of value" },
+    { number: 930, title: "Binary Subarrays With Sum", relation: "similar_to", pattern: "count subarrays by a counter kept while extending" },
+    { number: 560, title: "Subarray Sum Equals K", relation: "similar_to", pattern: "count subarrays that meet a condition" },
+  ],
   code: CODE,
-  commonChanges: [],
-  patterns: [{ name: 'Core idea', text: "Extend each subarray to the right, keeping even and odd counts; a subarray counts when it has an odd value and its even-to-odd ratio is at most a/b, compared without division." }],
+  commonChanges: [
+    { name: "Different ratio", text: "Change a and b; the cross-multiplied test avoids any division." },
+    { name: "Need an odd value", text: "Here at least one odd value is required so the ratio is defined. Drop that check if zero odds is allowed." },
+    { name: "Faster counting", text: "For a fixed ratio, turn each value into a weight and use prefix sums with a hash map." },
+  ],
+  patterns: [
+    { name: "Extend to the right", text: "Fix a left end, add one value at a time, and update the even and odd counts." },
+    { name: "Compare without division", text: "Test evens * b <= a * odds so no fraction is needed." },
+    { name: "No odds", text: "A window with no odd value is never counted." },
+  ],
 };

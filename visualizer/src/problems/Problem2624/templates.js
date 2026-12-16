@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a zigzag fill: walk the matrix in a fixed order, placing values into a grid of given shape.
 
-const SIMILAR = [
-  { number: 54, title: 'Spiral Matrix', relation: 'similar_to', pattern: 'walk a grid in a fixed order' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def snail(arr, rows, cols):
     if len(arr) != rows * cols:
         return []
@@ -17,6 +12,11 @@ const CODE = `def snail(arr, rows, cols):
         grid[r][c] = value
     return grid
 `;
+
+const SIMILAR = [
+  { number: 2022, title: 'Convert 1D Array Into 2D Array', relation: 'similar_to', pattern: 'fill a grid from a flat list' },
+  { number: 6, title: 'Zigzag Conversion', relation: 'similar_to', pattern: 'alternating direction fill' },
+];
 
 export const template = {
   category: 'Arrays',

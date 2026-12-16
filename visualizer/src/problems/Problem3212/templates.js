@@ -1,8 +1,8 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the prefix count over a grid: for each submatrix corner, compare the X and Y counts with prefix sums.
 
 const SIMILAR = [
-  { number: 304, title: 'Range Sum Query 2D - Immutable', relation: 'similar_to', pattern: '2D prefix sums for submatrix totals' },
+  { number: 304, title: "Range Sum Query 2D - Immutable", relation: "similar_to", pattern: "2D prefix sums for submatrix totals" },
+  { number: 1074, title: "Number of Submatrices That Sum to Target", relation: "similar_to", pattern: "count submatrices using prefix sums" },
 ];
 
 const CODE = `def count_equal_frequency(grid):
@@ -30,11 +30,12 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Symbols', text: 'Change the two symbols counted when the grid uses others.' },
-    { name: 'Equality rule', text: 'Change the test when the counts need a different relation.' },
+    { name: "Anchor", text: "Here every submatrix starts at the top-left corner; a free anchor would need hashing over row pairs." },
+    { name: "Presence rule", text: "Change the extra requirement, such as at least one X." },
+    { name: "Letters", text: "Use another pair of letters or a difference of two counts." },
   ],
   patterns: [
-    { name: 'Corner prefixes', text: 'Every submatrix is read from four prefix corners.' },
-    { name: 'Equal counts', text: 'Compare two prefix counts to check the submatrix in constant time.' },
+    { name: "Two prefix tables", text: "One table counts X in every top-left rectangle, one counts Y." },
+    { name: "Equal counts", text: "A rectangle counts when both totals are equal and at least one X exists." },
   ],
 };

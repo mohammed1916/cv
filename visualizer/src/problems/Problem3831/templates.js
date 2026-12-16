@@ -1,44 +1,24 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template walks the tree level by level and reads the median of the values on the chosen level.
-
-const SIMILAR = [
-  { number: 102, title: 'Binary Tree Level Order Traversal', relation: 'similar_to', pattern: 'breadth-first walk that collects each level' },
-];
-
-const CODE = `from collections import deque
-
-def median_of_level(root, level):
-    queue = deque([(root, 0)])
-    values = []
-    while queue:
-        node, depth = queue.popleft()
-        if depth == level:
-            values.append(node.val)
-        elif depth > level:
-            break
-        for child in (node.left, node.right):
-            if child:
-                queue.append((child, depth + 1))
-    values.sort()
-    n = len(values)
-    if n == 0:
-        return None
-    return values[n // 2] if n % 2 else (values[n // 2 - 1] + values[n // 2]) / 2
-`;
-
 export const template = {
-  category: 'Tree Traversal',
-  pattern: 'Level collection',
-  templateName: 'level-median',
-  title: 'Median of a binary search tree level',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Binary Search Tree",
+  pattern: "Level-order collection and median",
+  templateName: "level-median",
+  title: "Median of a binary search tree level",
+  similarProblems: [
+    { number: 102, title: "Binary Tree Level Order Traversal", relation: "similar_to", pattern: "collect the values of one level in a breadth-first walk" },
+    { number: 701, title: "Insert into a Binary Search Tree", relation: "similar_to", pattern: "insert values one by one using the search rule" },
+    { number: 295, title: "Find Median from Data Stream", relation: "similar_to", pattern: "pick a middle value from a collection" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Level choice', text: 'Change the depth test to the level the statement chooses.' },
-    { name: 'Statistic', text: 'Replace the median with the statistic the statement asks for.' },
+    { name: "Lower median", text: "Use index (len - 1) // 2 instead of len // 2 for the lower middle." },
+    { name: "Another statistic", text: "Return the sum or the maximum of the level instead of the median." },
+    { name: "Missing level", text: "Decide the return for a level beyond the tree height; here it is -1." },
   ],
   patterns: [
-    { name: 'Breadth first', text: 'A queue visits one level at a time.' },
-    { name: 'Sort the level', text: 'Sorting the collected values gives the median by index.' },
+    { name: "Build, walk, sort", text: "Insert in order, walk breadth-first to the depth, sort that level and take the middle." },
+    { name: "Edge cases", text: "A level past the height gives -1; a single node level returns its value." },
   ],
 };

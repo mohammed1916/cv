@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a greedy bit walk: fill powers of two in order until one is missing from the set.
 
-const SIMILAR = [
-  { number: 268, title: 'Missing Number', relation: 'similar_to', pattern: 'find the first value missing from an expected sequence' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def minimum_impossible_or(nums):
     present = set(nums)
     p = 1
@@ -13,6 +8,11 @@ const CODE = `def minimum_impossible_or(nums):
         p <<= 1
     return p
 `;
+
+const SIMILAR = [
+  { number: 41, title: 'First Missing Positive', relation: 'similar_to', pattern: 'smallest value that never appears' },
+  { number: 268, title: 'Missing Number', relation: 'similar_to', pattern: 'find the missing value in a range' },
+];
 
 export const template = {
   category: 'Bit Manipulation',

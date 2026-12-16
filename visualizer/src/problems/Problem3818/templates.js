@@ -1,30 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template scans from the right to find the longest strictly increasing suffix, and removes the prefix before it.
-
-const SIMILAR = [
-  { number: 300, title: 'Longest Increasing Subsequence', relation: 'similar_to', pattern: 'compare each value with its neighbour to find increasing runs' },
-];
-
-const CODE = `def min_prefix_removal(nums):
-    i = len(nums) - 1
-    while i > 0 and nums[i - 1] < nums[i]:
-        i -= 1                        # walk left while the suffix stays strictly increasing
-    return i                          # remove nums[0:i]
-`;
-
 export const template = {
-  category: 'Scanning',
-  pattern: 'Longest valid suffix',
-  templateName: 'suffix-scan',
-  title: 'Minimum prefix removal to make array strictly increasing',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "Array",
+  pattern: "Longest valid suffix",
+  templateName: "suffix-scan",
+  title: "Minimum prefix removal to make array strictly increasing",
+  similarProblems: [
+    { number: 1800, title: "Maximum Ascending Subarray Sum", relation: "similar_to", pattern: "find a strictly increasing run by comparing neighbours" },
+    { number: 674, title: "Longest Continuous Increasing Subsequence", relation: "similar_to", pattern: "strictly increasing run found in one scan" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Direction', text: 'Change the comparison to decreasing if the statement needs that order.' },
-    { name: 'Removal cost', text: 'If removals have a cost, compare the cut points by their total.' },
+    { name: "Decreasing order", text: "Flip the comparison to keep a strictly decreasing suffix." },
+    { name: "Allow equal values", text: "Use a non-strict comparison to keep a non-decreasing suffix." },
+    { name: "Remove from the other end", text: "Scan from the left to find the longest valid prefix and cut the suffix." },
   ],
   patterns: [
-    { name: 'Scan from the end', text: 'The longest valid suffix is found from the right in one pass.' },
-    { name: 'Cut point', text: 'The answer is the index where the kept suffix starts.' },
+    { name: "Scan from the right", text: "Move left while each value is smaller than its right neighbour; the stop index is the answer." },
+    { name: "Edge cases", text: "A single element or an already increasing array removes nothing; a fully falling array leaves one element." },
   ],
 };

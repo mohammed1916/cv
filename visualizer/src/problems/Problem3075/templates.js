@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the sorted greedy: take the largest values first and lower each by its position.
-
-const SIMILAR = [
-  { number: 1005, title: 'Maximize Sum Of Array After K Negations', relation: 'similar_to', pattern: 'sort, then greedily adjust the best candidates' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def max_happiness(happiness, k):
     values = sorted(happiness, reverse=True)
     total = 0
@@ -18,14 +13,17 @@ export const template = {
   pattern: 'Sorted values with a position penalty',
   templateName: 'sorted-penalty-greedy',
   title: 'Maximize happiness of selected children',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1710, title: 'Maximum Units on a Truck', relation: 'similar_to', pattern: 'sort values and take the best first' },
+    { number: 1561, title: 'Maximum Number of Coins You Can Get', relation: 'similar_to', pattern: 'sort then pick from a pattern of positions' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Penalty', text: 'Change the per-turn decrease to the rule in the statement.' },
-    { name: 'Floor', text: 'Remove the zero floor when values may go negative.' },
+    { name: 'Penalty size', text: 'A larger penalty per turn changes when values reach zero.' },
+    { name: 'Floor at zero', text: 'Without a floor, values may go negative, so stop once they do.' },
   ],
   patterns: [
-    { name: 'Largest first', text: 'Picking the largest values first maximises the total.' },
-    { name: 'Position penalty', text: 'Later picks lose more, so the subtraction uses the pick index.' },
+    { name: 'Sort descending', text: 'Take the highest happiness first.' },
+    { name: 'Subtract the turn', text: 'The i-th pick loses i points, never below zero.' },
   ],
 };

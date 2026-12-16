@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a cancellation flag: the task runs step by step and checks a shared flag before each step.
 
-const SIMILAR = [
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'a lookup decides when to stop' },
-  { number: 56, title: 'Merge Intervals', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def run_with_cancel(steps, cancel_at):
     done = []
     for i, step in enumerate(steps):
@@ -14,6 +9,11 @@ const CODE = `def run_with_cancel(steps, cancel_at):
         done.append(step())
     return done
 `;
+
+const SIMILAR = [
+  { number: 2715, title: 'Timeout Cancellation', relation: 'similar_to', pattern: 'cancelling a pending timer' },
+  { number: 2637, title: 'Promise Time Limit', relation: 'general_pattern', pattern: 'timing decides which result wins' },
+];
 
 export const template = {
   category: 'Functions',

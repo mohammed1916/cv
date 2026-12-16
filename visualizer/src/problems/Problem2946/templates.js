@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the modular shift check: a cyclic shift by k matches when the row equals its rotation.
-
-const SIMILAR = [
-  { number: 189, title: 'Rotate Array', relation: 'similar_to', pattern: 'shift by k modulo the length' },
-];
 
 const CODE = `def are_similar(mat, k):
     for r, row in enumerate(mat):
@@ -23,14 +18,18 @@ export const template = {
   pattern: 'Cyclic shift modulo length',
   templateName: 'cyclic-shift-compare',
   title: 'Matrix similarity after cyclic shifts',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 189, title: "Rotate Array", relation: "similar_to", pattern: "cyclic shift of a list" },
+    { number: 796, title: "Rotate String", relation: "similar_to", pattern: "check equality after a cyclic shift" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Direction', text: 'Change the sign of the shift when rows move in the other direction.' },
-    { name: 'Shift rule', text: 'Compare with the rotated row instead of the original when the rule changes.' },
+    { name: "Direction", text: "Change the sign of the shift when rows move in the other direction." },
+    { name: "Shift rule", text: "Compare with the rotated row instead of the original when the rule changes." },
   ],
   patterns: [
-    { name: 'Reduce shift', text: 'Shift by k modulo the row length so large k is cheap.' },
-    { name: 'Compare rotation', text: 'A row matches when it equals its own rotation.' },
+    { name: "Reduce shift", text: "Shift by k modulo the row length so large k is cheap." },
+    { name: "Compare rotation", text: "A row matches when it equals its own rotation." },
+    { name: "Row parity", text: "Even rows shift one way and odd rows the other, so check each by its index." },
   ],
 };

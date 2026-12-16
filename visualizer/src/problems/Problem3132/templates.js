@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the sorted candidate check: sort both arrays and test each candidate shift against the target array.
-
-const SIMILAR = [
-  { number: 1346, title: 'Check If N and Its Double Exist', relation: 'similar_to', pattern: 'check a candidate value against the other array with a set' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def minimum_added_integer(nums1, nums2):
     nums1 = sorted(nums1)
     nums2 = sorted(nums2)
@@ -21,14 +16,17 @@ export const template = {
   pattern: 'Candidate shift from sorted ends',
   templateName: 'candidate-shift-check',
   title: 'Find the integer added to array II',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 3131, title: 'Find the Integer Added to Array I', relation: 'variation_of', pattern: 'same shift without removals' },
+    { number: 1346, title: 'Check If N and Its Double Exist', relation: 'similar_to', pattern: 'check whether a partner value exists' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Removal', text: 'Change how many elements may be removed before matching.' },
-    { name: 'Candidates', text: 'Add more candidate shifts from the sorted ends when removals are allowed.' },
+    { name: 'Number removed', text: 'Removing more elements raises the number of candidate shifts.' },
+    { name: 'Smallest shift', text: 'Return the largest shift instead by reversing the comparison.' },
   ],
   patterns: [
-    { name: 'Few candidates', text: 'Sorted ends give only a handful of possible shifts.' },
-    { name: 'Test each shift', text: 'Each candidate is checked against the whole array.' },
+    { name: 'Candidate shifts', text: 'The smallest values of nums2 pair with one of the first three values of nums1.' },
+    { name: 'Verify each', text: 'Remove two values, then check the rest match after sorting.' },
   ],
 };

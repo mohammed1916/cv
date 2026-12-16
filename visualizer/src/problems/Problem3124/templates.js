@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the grouped longest run: sort each user's calls by time and track the longest consecutive streak.
-
-const SIMILAR = [
-  { number: 180, title: 'Consecutive Numbers', relation: 'similar_to', pattern: 'compare consecutive rows in order' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `# Sketch in Python: calls are (user, time) pairs with a state per call.
 def longest_run_per_user(calls):
     by_user = {}
@@ -25,14 +20,17 @@ export const template = {
   pattern: 'Longest run per group',
   templateName: 'group-longest-run',
   title: 'Find longest calls',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 185, title: 'Department Top Three Salaries', relation: 'similar_to', pattern: 'rank rows inside each group' },
+    { number: 184, title: 'Department Highest Salary', relation: 'similar_to', pattern: 'group maximum per department' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Gap rule', text: 'Change the allowed gap between consecutive events.' },
-    { name: 'Output', text: 'Return the run start or end instead of its length when asked.' },
+    { name: 'Rank rule', text: 'Use DENSE_RANK or ROW_NUMBER to change how ties are shown.' },
+    { name: 'Format', text: 'Change the time display from HH:MM:SS to minutes.' },
   ],
   patterns: [
-    { name: 'Sort then scan', text: 'Order each group first, then scan neighbours.' },
-    { name: 'Reset on break', text: 'A broken link starts a new run at one.' },
+    { name: 'Join the contact', text: 'Join each call with the contact for the first name.' },
+    { name: 'Rank per type', text: 'Rank calls by duration in each type and keep ranks one to three.' },
   ],
 };

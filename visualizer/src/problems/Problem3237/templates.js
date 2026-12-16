@@ -1,14 +1,25 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
+const SIMILAR = [
+  { number: 1409, title: "Queries on a Permutation With Key", relation: "similar_to", pattern: "move an item to the front for each query" },
+  { number: 146, title: "LRU Cache", relation: "similar_to", pattern: "most-recent-first ordering" },
+];
+
 export const template = {
   category: "Array",
   pattern: "Array approach",
   templateName: "alt-and-tab-simulation",
   title: "Alt and Tab Simulation",
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Alt and Tab Simulation", text: "Each activated window moves to the front of the switcher while every other window keeps its relative order." }],
+  commonChanges: [
+    { name: "Large input", text: "Walk the queries backward and take each window the first time it appears." },
+    { name: "Move to back", text: "Reverse the order if the statement moves windows to the back." },
+    { name: "Duplicates", text: "Skip a repeated window already placed." },
+  ],
+  patterns: [
+    { name: "Reverse walk", text: "The last mention of a window decides its place at the front." },
+    { name: "Untouched windows", text: "Windows never mentioned follow in their original order." },
+  ],
 };

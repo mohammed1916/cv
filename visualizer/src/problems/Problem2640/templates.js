@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a running prefix pass: each prefix score adds the element and the running maximum.
 
-const SIMILAR = [
-  { number: 1480, title: 'Running Sum of 1d Array', relation: 'similar_to', pattern: 'accumulate a prefix value in one pass' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def prefix_scores(nums):
     result = []
     total = 0
@@ -16,6 +11,11 @@ const CODE = `def prefix_scores(nums):
         result.append(total)
     return result
 `;
+
+const SIMILAR = [
+  { number: 1480, title: 'Running Sum of 1d Array', relation: 'similar_to', pattern: 'running total over prefixes' },
+  { number: 238, title: 'Product of Array Except Self', relation: 'general_pattern', pattern: 'prefix pass that builds every answer' },
+];
 
 export const template = {
   category: 'Prefix Sums',

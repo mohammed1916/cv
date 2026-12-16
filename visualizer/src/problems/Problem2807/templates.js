@@ -8,9 +8,15 @@ export const template = {
   pattern: "Single pass insertion",
   templateName: "insert-greatest-common-divisors-in-linked-list",
   title: "Insert Greatest Common Divisors in Linked List",
-  similarProblems: [],
+  similarProblems: [
+    { number: 24, title: 'Swap Nodes in Pairs', relation: 'similar_to', pattern: 'work on each pair of neighbouring nodes in one pass' },
+    { number: 1979, title: 'Find Greatest Common Divisor of Array', relation: 'similar_to', pattern: 'apply gcd to two values' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Other inserted value', text: 'Insert the sum or the larger value of each pair by changing what is computed.' },
+    { name: 'Copy instead of edit', text: 'Build a new list when the original must stay unchanged.' },
+  ],
   patterns: [
     { name: "Single pass insertion", text: "Walk the list, and insert the gcd between each node and its successor." },
   ],

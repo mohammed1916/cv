@@ -1,31 +1,23 @@
+import { python } from './algorithm';
+
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template checks each index of a digit string against a condition on its own digit.
-
-const SIMILAR = [
-  { number: 1295, title: 'Find Numbers with Even Number of Digits', relation: 'similar_to', pattern: 'test each position with a simple digit rule' },
-];
-
-const CODE = `def good_indices(s):
-    result = []
-    for i, ch in enumerate(s):
-        if int(ch) == i % 10:        # digit equals the index modulo ten
-            result.append(i)
-    return result
-`;
-
 export const template = {
-  category: 'Digit Processing',
-  pattern: 'Index-digit check',
-  templateName: 'index-digit-check',
-  title: 'Good indices in a digit string',
-  similarProblems: SIMILAR,
-  code: CODE,
+  category: "String",
+  pattern: "Check a window against the index text",
+  templateName: "index-digit-check",
+  title: "Good indices in a digit string",
+  similarProblems: [
+    { number: 28, title: "Find the Index of the First Occurrence in a String", relation: "similar_to", pattern: "compare a slice of the string with a target text" },
+    { number: 1455, title: "Check If a Word Occurs As a Prefix of Any Word in a Sentence", relation: "similar_to", pattern: "compare a short slice with a given word" },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Rule', text: 'Change the test between the digit and the index to the statement rule.' },
-    { name: 'Output', text: 'Return the indices, a count or the digits, as the statement asks.' },
+    { name: "Text of the index", text: "Use another base or fixed width for the index text and the slice length changes with it." },
+    { name: "Where the match must sit", text: "Require the match to start at the index rather than end there, and shift the slice start." },
+    { name: "Output", text: "Return a count or the first good index when the statement asks for that instead of the full list." },
   ],
   patterns: [
-    { name: 'One pass', text: 'Each index is tested independently.' },
-    { name: 'Digit value', text: 'Convert each character to a number before the test.' },
+    { name: "One pass over indices", text: "Each index is tested alone, so the loop is linear in the string length times the digit count." },
+    { name: "Bounds first", text: "If the index text is longer than the prefix available, the slice would start before 0, so skip it." },
   ],
 };

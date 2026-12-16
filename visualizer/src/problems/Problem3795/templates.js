@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 209, title: 'Minimum Size Subarray Sum', relation: 'similar_to', pattern: 'shrink from the left while the window still meets the target' },
+  { number: 3, title: 'Longest Substring Without Repeating Characters', relation: 'similar_to', pattern: 'sliding window that tracks distinct values' },
 ];
 
 const CODE = `from collections import Counter

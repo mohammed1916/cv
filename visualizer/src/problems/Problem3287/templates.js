@@ -1,17 +1,26 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
+
+const SIMILAR = [
+  { number: 898, title: "Bitwise ORs of Subarrays", relation: "similar_to", pattern: "distinct OR values built from prefixes" },
+  { number: 3171, title: "Find Subarray With Bitwise OR Closest to K", relation: "similar_to", pattern: "OR values kept in a small set" },
+];
 
 export const template = {
   category: "Array",
   pattern: "Dynamic programming over OR values",
   templateName: "find-the-maximum-sequence-value-of-array",
   title: "Find the Maximum Sequence Value of Array",
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Sequence size", text: "Change k, the number of picks on each side of the split." },
+    { name: "Operator", text: "Change the combine operator on either side." },
+    { name: "Small values", text: "The small value limit makes a set of reachable OR values small enough to store." },
+  ],
   patterns: [
-    { name: "Dynamic programming over OR values", text: "Track the sets of reachable OR values for each subsequence length, with values bounded by 5 bits." },
+    { name: "Prefix reach", text: "For every prefix, the set of OR values of k items." },
+    { name: "Suffix reach", text: "Do the same for every suffix." },
+    { name: "Split point", text: "Combine the two sides with XOR at each split and keep the maximum." },
   ],
 };

@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the prefix and suffix product: each cell is the product of everything outside it.
-
-const SIMILAR = [
-  { number: 238, title: 'Product of Array Except Self', relation: 'variation_of', pattern: 'prefix products times suffix products, excluding the current item' },
-];
 
 const CODE = `def product_matrix(grid, mod):
     flat = [v for row in grid for v in row]
@@ -25,14 +20,18 @@ export const template = {
   pattern: 'Prefix and suffix products',
   templateName: 'prefix-suffix-product-matrix',
   title: 'Construct product matrix',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 238, title: "Product of Array Except Self", relation: "variation_of", pattern: "prefix and suffix products over a flat array" },
+    { number: 724, title: "Find Pivot Index", relation: "similar_to", pattern: "prefix and suffix totals around a position" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Modulus', text: 'Reduce after every multiplication so values stay small.' },
-    { name: 'Shape', text: 'Flatten the grid in row order, then cut it back into rows of the original width.' },
+    { name: "Modulus", text: "Reduce after every multiplication so values stay small." },
+    { name: "Shape", text: "Flatten the grid in row order, then cut it back into rows of the original width." },
   ],
   patterns: [
-    { name: 'Two passes', text: 'One pass builds prefixes, one pass from the right applies suffixes.' },
-    { name: 'Exclude self', text: 'Multiply the prefix before an index by the suffix after it, never including the value itself.' },
+    { name: "Two passes", text: "One pass builds prefixes, one pass from the right applies suffixes." },
+    { name: "Exclude self", text: "Multiply the prefix before an index by the suffix after it, never including the value itself." },
+    { name: "Prefix then suffix", text: "First fill each cell with the product before it, then multiply by the product after it." },
   ],
 };

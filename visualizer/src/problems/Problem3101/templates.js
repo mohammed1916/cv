@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the run count: track the length of the current alternating run and add it to the total.
-
-const SIMILAR = [
-  { number: 978, title: 'Longest Turbulent Subarray', relation: 'similar_to', pattern: 'track a run where neighbours alternate direction' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def count_alternating(nums):
     total = 0
     run = 0                          # subarrays ending here with no equal neighbours
@@ -22,14 +17,17 @@ export const template = {
   pattern: 'Alternating run length',
   templateName: 'alternating-run-count',
   title: 'Count alternating subarrays',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 978, title: 'Longest Turbulent Subarray', relation: 'similar_to', pattern: 'track a run of alternating comparisons' },
+    { number: 2348, title: 'Number of Zero-Filled Subarrays', relation: 'similar_to', pattern: 'count subarrays from run lengths' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Alternation rule', text: 'Change the neighbour test to the alternation the statement uses.' },
-    { name: 'Length cap', text: 'Cap the run when subarrays may not exceed a length.' },
+    { name: 'Strict alternation', text: 'Equal neighbours break a run, so reset the length.' },
+    { name: 'Largest run', text: 'Keep the maximum length instead of summing counts.' },
   ],
   patterns: [
-    { name: 'Run ending here', text: 'Each position extends the run that ends just before it.' },
-    { name: 'Add the run', text: 'The run length counts the subarrays ending at this index.' },
+    { name: 'Run length', text: 'Extend the run when the next value differs from the previous one.' },
+    { name: 'Add the run', text: 'Each end index adds as many subarrays as the run length.' },
   ],
 };

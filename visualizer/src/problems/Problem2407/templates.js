@@ -1,6 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
@@ -8,10 +6,18 @@ export const template = {
   pattern: "Segment tree over values",
   templateName: "longest-increasing-subsequence-ii",
   title: "Longest Increasing Subsequence II",
-  similarProblems: [],
+  similarProblems: [
+    { number: 2370, title: "Longest Ideal Subsequence", relation: "similar_to", pattern: "best earlier value within a bounded difference" },
+    { number: 300, title: "Longest Increasing Subsequence", relation: "similar_to", pattern: "longest chain by increasing values" },
+    { number: 307, title: "Range Sum Query - Mutable", relation: "similar_to", pattern: "segment tree with point update and range query" },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: "Range of values", text: "The tree must cover the whole value range, so size it from the maximum value." },
+    { name: "Min instead", text: "Query a range minimum for a shortest-chain variation." },
+  ],
   patterns: [
-    { name: "Segment tree over values", text: "Store the best length ending at each value in a segment tree and query the range of values within k below." },
+    { name: "Query then update", text: "For each number query the max over the allowed window below it, add one, and update." },
+    { name: "Global best", text: "The answer is the largest value written to the tree." },
   ],
 };

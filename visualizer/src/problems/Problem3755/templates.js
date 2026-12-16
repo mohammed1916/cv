@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 525, title: 'Contiguous Array', relation: 'variation_of', pattern: 'prefix balance with the first index of each balance value' },
+  { number: 1442, title: 'Count Triplets That Can Form Two Arrays of Equal XOR', relation: 'similar_to', pattern: 'prefix XOR so that equal prefixes mean a zero-XOR range' },
 ];
 
 const CODE = `def max_balanced_xor_length(nums):

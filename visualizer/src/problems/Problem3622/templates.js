@@ -7,8 +7,15 @@ export const template = {
   pattern: 'Digit pass',
   templateName: 'approach-digit-pass',
   title: 'Check Divisibility by Digit Sum and Product',
-  similarProblems: [],
+  similarProblems: [
+    { number: 1281, title: 'Subtract the Product and Sum of Digits of an Integer', relation: 'similar_to', pattern: 'one pass over the digits' },
+    { number: 3099, title: 'Harshad Number', relation: 'similar_to', pattern: 'divisibility by digit sum' },
+  ],
   code: SOLUTION,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Other base', text: 'Use the digits of another base.' },
+    { name: 'Zero digit', text: 'A zero digit makes the product 0, so the divisor is the sum.' },
+    { name: 'Single test', text: 'Test only the sum or only the product.' },
+  ],
   patterns: [],
 };

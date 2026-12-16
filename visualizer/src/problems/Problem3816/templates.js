@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 316, title: 'Remove Duplicate Letters', relation: 'similar_to', pattern: 'monotonic stack that keeps the smallest order while keeping each letter once' },
+  { number: 402, title: 'Remove K Digits', relation: 'similar_to', pattern: 'monotonic stack that drops larger earlier items' },
 ];
 
 const CODE = `def smallest_after_deleting_duplicates(s):

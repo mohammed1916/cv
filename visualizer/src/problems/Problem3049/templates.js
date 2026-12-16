@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the binary search on the answer with a greedy feasibility check using a heap.
-
-const SIMILAR = [
-  { number: 630, title: 'Course Schedule III', relation: 'similar_to', pattern: 'greedy with a max-heap that drops the costliest item' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `import heapq
 
 def earliest_second(nums, change_indices):
@@ -32,14 +27,17 @@ export const template = {
   pattern: 'Binary search on the answer with a heap check',
   templateName: 'search-answer-heap-check',
   title: 'Earliest second to mark indices',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 3048, title: 'Earliest Second to Mark Indices I', relation: 'variation_of', pattern: 'same marking goal with only decrements' },
+    { number: 630, title: 'Course Schedule III', relation: 'similar_to', pattern: 'greedy with a max-heap that drops the costliest item' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Feasibility', text: 'Replace the feasibility test with the greedy check the statement requires.' },
-    { name: 'Bounds', text: 'Change the search range when the answer has a different upper limit.' },
+    { name: 'Only decrement', text: 'Without resets, each index just needs its value spent in time, as in version I.' },
+    { name: 'Binary search bound', text: 'Because more time never hurts, search the earliest second with a yes-or-no check.' },
   ],
   patterns: [
-    { name: 'Monotone answer', text: 'If a time works, every later time works, so binary search applies.' },
-    { name: 'Heap in check', text: 'The check uses a heap to pick which work to do first.' },
+    { name: 'Check a second', text: 'For a fixed horizon, decide whether every index can be zeroed and marked in time.' },
+    { name: 'Heap of costs', text: 'Keep the costs of reset choices in a heap and drop the weakest when time runs short.' },
   ],
 };

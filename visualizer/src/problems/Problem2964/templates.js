@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the remainder count: group values by remainder, then count triples whose remainders add up.
-
-const SIMILAR = [
-  { number: 1010, title: 'Pairs of Songs With Total Durations Divisible by 60', relation: 'similar_to', pattern: 'count by remainder class' },
-];
 
 const CODE = `def count_divisible_triplet_sums(nums, d):
     n = len(nums)
@@ -23,14 +18,18 @@ export const template = {
   pattern: 'Count by remainder',
   templateName: 'remainder-triplet-count',
   title: 'Number of divisible triplet sums',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 923, title: "3Sum With Multiplicity", relation: "similar_to", pattern: "count triples with a sum rule" },
+    { number: 1262, title: "Greatest Sum Divisible by Three", relation: "similar_to", pattern: "track sums by remainder" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Tuple size', text: 'Change the number of nested indices when the question uses pairs or quadruples.' },
-    { name: 'Divisor', text: 'Change the modulus value to the divisor in the question.' },
+    { name: "Tuple size", text: "Change the number of nested indices when the question uses pairs or quadruples." },
+    { name: "Divisor", text: "Change the modulus value to the divisor in the question." },
   ],
   patterns: [
-    { name: 'Remainder table', text: 'Store counts of each remainder and combine them rather than the values.' },
-    { name: 'Ordered indices', text: 'Use increasing indices so each triple is counted once.' },
+    { name: "Remainder table", text: "Store counts of each remainder and combine them rather than the values." },
+    { name: "Ordered indices", text: "Use increasing indices so each triple is counted once." },
+    { name: "Order of indices", text: "Count index triples, so equal values at different positions count separately." },
   ],
 };

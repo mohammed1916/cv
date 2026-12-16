@@ -7,8 +7,16 @@ export const template = {
   pattern: 'Convert each part',
   templateName: 'approach-convert-each-part',
   title: 'Hexadecimal and Hexatrigesimal Conversion',
-  similarProblems: [],
+  similarProblems: [
+    { number: 504, title: 'Base 7', relation: 'similar_to', pattern: 'repeated division' },
+    { number: 405, title: 'Convert a Number to Hexadecimal', relation: 'similar_to', pattern: 'digit conversion' },
+    { number: 168, title: 'Excel Sheet Column Title', relation: 'similar_to', pattern: 'base conversion with letters' },
+  ],
   code: SOLUTION,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Other base', text: 'Change the base and the digit table.' },
+    { name: 'Negative numbers', text: 'Handle the sign separately.' },
+    { name: 'Zero', text: 'Return "0" for zero.' },
+  ],
   patterns: [],
 };

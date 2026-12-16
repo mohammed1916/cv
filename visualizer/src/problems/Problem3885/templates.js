@@ -1,18 +1,24 @@
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
 
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 export const template = {
-  category: 'Design',
-  pattern: 'Scan the active map',
-  templateName: 'problem3885-main',
-  title: 'Design Event Manager',
-  similarProblems: [],
+  category: "Design",
+  pattern: "Map of active items with scan",
+  templateName: "problem3885-main",
+  title: "Design Event Manager",
+  similarProblems: [
+    { number: 1845, title: "Seat Reservation Manager", relation: "similar_to", pattern: "design class that always takes the best available item" },
+    { number: 355, title: "Design Twitter", relation: "similar_to", pattern: "a class whose methods update and read records" },
+    { number: 1797, title: "Design Authentication Manager", relation: "similar_to", pattern: "keep records by id with updates" },
+  ],
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Each poll scans every active event for the highest priority, breaking ties by the smaller id.' },
+    { name: "Heap for fast poll", text: "Keep a max-heap with lazy deletion so poll is O(log n)." },
+    { name: "Lowest priority first", text: "Poll the smallest priority instead of the highest." },
+    { name: "Tie-break change", text: "Break ties by the larger id by changing the sort key." },
   ],
   patterns: [
-    { name: 'Scan the active map', text: 'Each poll scans every active event for the highest priority, breaking ties by the smaller id.' },
+    { name: "Id to priority map", text: "Updates are map writes and polls scan or heap the active entries." },
+    { name: "Tie-break", text: "The highest priority wins; on a tie the smaller id wins." },
   ],
 };

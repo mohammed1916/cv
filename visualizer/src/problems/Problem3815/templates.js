@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 146, title: 'LRU Cache', relation: 'similar_to', pattern: 'a design class that keeps the operations fast with supporting structures' },
+  { number: 2353, title: 'Design a Food Rating System', relation: 'similar_to', pattern: 'heap with lazy deletion to keep a best item per group' },
 ];
 
 const CODE = `import heapq

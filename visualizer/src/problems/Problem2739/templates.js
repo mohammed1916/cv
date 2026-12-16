@@ -7,8 +7,15 @@ export const template = {
   pattern: "General",
   templateName: "total-distance-traveled",
   title: "Total Distance Traveled",
-  similarProblems: [],
+  similarProblems: [
+    // Only loose matches exist: both are plain simulations of an exchange rule.
+    { number: 1518, title: 'Water Bottles', relation: 'similar_to', pattern: 'simulate consuming a resource and refilling by a fixed exchange rule' },
+    { number: 1716, title: 'Calculate Money in Leetcode Bank', relation: 'similar_to', pattern: 'simulate by fixed-size chunks with a changing amount' },
+  ],
   code: CODE,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Chunk size', text: 'Change the number of units burned before each refill, which changes the loop step.' },
+    { name: 'Closed form', text: 'Replace the loop with a formula using the chunk count, capped by what the second tank can supply.' },
+  ],
   patterns: [{ name: 'Core idea', text: "Burn fuel in chunks of five liters, topping up the main tank from the auxiliary tank after each chunk." }],
 };

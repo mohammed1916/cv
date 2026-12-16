@@ -1,14 +1,26 @@
+// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
+// Method: Subset enumeration with a diameter check.
 import { python } from './algorithm';
 
-// Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not listed yet; the pattern is the core idea from the problem's own description.
 export const template = {
-  category: "Tree",
-  pattern: "Tree approach",
-  templateName: "count-subtrees-with-max-distance-between-cities",
-  title: "Count Subtrees With Max Distance Between Cities",
-  similarProblems: [],
+  category: 'Tree',
+  pattern: 'Subset enumeration with a diameter check',
+  templateName: 'count-subtrees-with-max-distance-between-cities',
+  title: 'Count Subtrees With Max Distance Between Cities',
+  similarProblems: [
+    { number: 1245, title: 'Tree Diameter', relation: 'similar_to', pattern: 'longest path of a tree' },
+    { number: 78, title: 'Subsets', relation: 'general_pattern', pattern: 'enumerate every subset with a bitmask' },
+    { number: 543, title: 'Diameter of Binary Tree', relation: 'general_pattern', pattern: 'longest path through a node' },
+  ],
   code: python,
-  commonChanges: [],
-  patterns: [{ name: "Count Subtrees With Max Distance Between Cities", text: "Enumerate every subset of cities, keep the connected ones, and count each subtree by its largest pairwise distance." }],
+  commonChanges: [
+    { name: 'Larger n', text: 'Switch to a tree DP over subtrees once the subset count is too large.' },
+    { name: 'Edge weights', text: 'Use weighted distances in the all-pairs table.' },
+    { name: 'Connectivity test', text: 'Use union-find or a flood fill to check a subset is one tree.' },
+  ],
+  patterns: [
+    { name: 'Distance table', text: 'Precompute all pairwise distances once with shortest paths.' },
+    { name: 'Check connectivity', text: 'A subset counts only if it forms a connected subtree.' },
+    { name: 'Max distance', text: 'The diameter of a subset is the largest distance between two of its members.' },
+  ],
 };

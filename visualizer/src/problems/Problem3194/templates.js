@@ -1,8 +1,8 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the sorted pairing average: sort the values and average the smallest with the largest, pair by pair.
 
 const SIMILAR = [
-  { number: 1056, title: 'Two Sum Less Than K', relation: 'similar_to', pattern: 'sorted two-pointer pairing' },
+  { number: 881, title: "Boats to Save People", relation: "similar_to", pattern: "sort then pair the smallest with the largest" },
+  { number: 1877, title: "Minimize Maximum Pair Sum in Array", relation: "similar_to", pattern: "pair the smallest with the largest after sorting" },
 ];
 
 const CODE = `def minimum_average(nums):
@@ -24,11 +24,12 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Pairing', text: 'Change the pair rule when the statement pairs values differently.' },
-    { name: 'Output', text: 'Return the average list or a sum when the question asks for that.' },
+    { name: "Aggregate", text: "Return the largest average, or the sum, instead of the smallest average." },
+    { name: "Odd length", text: "Decide what happens to a middle element if the length is odd." },
+    { name: "Pair rule", text: "Pair the smallest two instead of smallest with largest for a different goal." },
   ],
   patterns: [
-    { name: 'Two pointers', text: 'Ends of a sorted list give the pairs in order.' },
-    { name: 'Track the best', text: 'Keep the smallest pair value as the pointers move.' },
+    { name: "Sorted ends", text: "After sorting, the smallest and largest remaining items are the two ends." },
+    { name: "Two pointers", text: "Move both pointers inward until they meet." },
   ],
 };

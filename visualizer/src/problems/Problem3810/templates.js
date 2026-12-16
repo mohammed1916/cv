@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 1526, title: 'Minimum Number of Increments on Subarrays to Form a Target Array', relation: 'similar_to', pattern: 'sum the positive differences between neighbours' },
+  { number: 1558, title: 'Minimum Numbers of Function Calls to Make Target Array', relation: 'similar_to', pattern: 'count the operations needed to reach a target array' },
 ];
 
 const CODE = `def min_operations_to_target(target):

@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the sorted sliding window: for each window, the cost to raise it to the target is checked against the budget.
-
-const SIMILAR = [
-  { number: 1838, title: 'Frequency of the Most Frequent Element', relation: 'variation_of', pattern: 'sort, then slide a window while the raise cost stays within budget' },
-];
 
 const CODE = `def max_frequency_score(nums, k):
     nums = sorted(nums)
@@ -26,14 +21,18 @@ export const template = {
   pattern: 'Sorted window with a cost budget',
   templateName: 'sorted-window-cost-budget',
   title: 'Apply operations to maximize frequency score',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1838, title: "Frequency of the Most Frequent Element", relation: "similar_to", pattern: "sort and slide a window under a budget" },
+    { number: 462, title: "Minimum Moves to Equal Array Elements II", relation: "similar_to", pattern: "cost to reach the median" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Cost model', text: 'Change the window cost formula to the rule in the question.' },
-    { name: 'Score', text: 'Count distinct values or the window length depending on the score rule.' },
+    { name: "Cost model", text: "Change the window cost formula to the rule in the question." },
+    { name: "Score", text: "Count distinct values or the window length depending on the score rule." },
   ],
   patterns: [
-    { name: 'Sorted window', text: 'Sorting makes the target the largest value in the window, so the cost is simple.' },
-    { name: 'Prefix sums', text: 'Window sums come from prefix sums in constant time.' },
+    { name: "Sorted window", text: "Sorting makes the target the largest value in the window, so the cost is simple." },
+    { name: "Prefix sums", text: "Window sums come from prefix sums in constant time." },
+    { name: "Cost to median", text: "The cost to equalise a window is the sum of distances to its median, from prefix sums." },
   ],
 };

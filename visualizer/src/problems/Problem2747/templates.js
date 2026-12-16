@@ -8,9 +8,15 @@ export const template = {
   pattern: "Sort and sliding window",
   templateName: "count-zero-request-servers",
   title: "Count Zero Request Servers",
-  similarProblems: [],
+  similarProblems: [
+    { number: 1851, title: 'Minimum Interval to Include Each Query', relation: 'similar_to', pattern: 'sort queries and events together, then sweep with a window' },
+    { number: 2251, title: 'Number of Flowers in Full Bloom', relation: 'similar_to', pattern: 'answer sorted queries offline against time-ordered events' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Window edges', text: 'Make the window exclusive at either end by changing the comparison used when requests enter or leave.' },
+    { name: 'Report which servers', text: 'Return the idle server ids instead of the count by keeping a set of active ids.' },
+  ],
   patterns: [
     { name: "Sort and sliding window", text: "Sort requests and queries, then count distinct servers within each window." },
   ],

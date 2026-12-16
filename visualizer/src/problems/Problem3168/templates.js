@@ -1,8 +1,8 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the running occupancy: track how many people are inside, and record the peak.
 
 const SIMILAR = [
-  { number: 253, title: 'Meeting Rooms II', relation: 'similar_to', pattern: 'sweep arrival and departure events to find the peak' },
+  { number: 253, title: "Meeting Rooms II", relation: "similar_to", pattern: "peak of running occupancy over time" },
+  { number: 1094, title: "Car Pooling", relation: "similar_to", pattern: "running load compared with a capacity" },
 ];
 
 const CODE = `def min_chairs(events):
@@ -25,11 +25,12 @@ export const template = {
   similarProblems: SIMILAR,
   code: CODE,
   commonChanges: [
-    { name: 'Event names', text: 'Change the event labels to the ones in the statement.' },
-    { name: 'Starting count', text: 'Start the running count from a non-zero value when people are already inside.' },
+    { name: "Event names", text: "Change the event labels to the ones in the statement." },
+    { name: "Starting count", text: "Start the running count above zero when people are already inside." },
+    { name: "Peak time", text: "Also record when the peak happens if the question asks for it." },
   ],
   patterns: [
-    { name: 'Peak of a running total', text: 'The chairs needed equals the highest count reached.' },
-    { name: 'One pass', text: 'Events are processed once in order.' },
+    { name: "Peak of a running total", text: "Chairs needed equals the highest count reached." },
+    { name: "One pass", text: "Events are processed once in order." },
   ],
 };

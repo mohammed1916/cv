@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 215, title: 'Kth Largest Element in an Array', relation: 'similar_to', pattern: 'order statistics picked from a sorted or selected list' },
+  { number: 1913, title: 'Maximum Product Difference Between Two Pairs', relation: 'similar_to', pattern: 'compare the largest and smallest values of the array' },
 ];
 
 const CODE = `def abs_diff_max_min_k(nums, k):

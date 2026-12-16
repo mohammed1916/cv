@@ -3,7 +3,7 @@
 
 const SIMILAR = [
   { number: 337, title: 'House Robber III', relation: 'similar_to', pattern: 'bottom-up values carried from children to parent' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
+  { number: 124, title: 'Binary Tree Maximum Path Sum', relation: 'similar_to', pattern: 'combine the two child branches at each node, bottom-up' },
 ];
 
 const CODE = `def min_increments(n, cost):

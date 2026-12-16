@@ -7,8 +7,14 @@ export const template = {
   pattern: "Database approach",
   templateName: "total-traveled-distance",
   title: "Total Traveled Distance",
-  similarProblems: [],
+  similarProblems: [
+    { number: 1407, title: 'Top Travellers', relation: 'similar_to', pattern: 'left join users to rides and sum distance, keeping users with none' },
+    { number: 1280, title: 'Students and Examinations', relation: 'similar_to', pattern: 'join so that rows with no matches still appear' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Only riders', text: 'Use an inner join to hide users who have taken no rides.' },
+    { name: 'Output order', text: 'Change the order to sort by distance first and by id second, or the reverse.' },
+  ],
   patterns: [{ name: "Total Traveled Distance", text: "SQL walkthrough: left-join rides onto users so that riders and non-riders both appear, then sum distances. The sample tables are invented for teaching." }],
 };

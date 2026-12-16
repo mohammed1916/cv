@@ -1,32 +1,23 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the prefix and suffix match: keep the longest matched prefix and suffix that together cover one string.
-
-const SIMILAR = [
-  { number: 28, title: 'Find the Index of the First Occurrence in a String', relation: 'similar_to', pattern: 'match a string against a prefix or suffix' },
-];
-
-const CODE = `def make_equal(source, target):
-    # the longest common prefix and suffix that a string can keep
-    best = 0
-    for k in range(min(len(source), len(target)) + 1):
-        if source[:k] == target[:k]:
-            best = max(best, k)
-    return len(source) + len(target) - 2 * best
-`;
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
+import { python } from './algorithm';
 
 export const template = {
   category: 'Strings',
   pattern: 'Common prefix and suffix',
   templateName: 'prefix-suffix-match',
   title: 'Equalize strings by adding or removing characters at ends',
-  similarProblems: SIMILAR,
-  code: CODE,
+  similarProblems: [
+    { number: 718, title: 'Maximum Length of Repeated Subarray', relation: 'similar_to', pattern: 'longest common run between two sequences' },
+    { number: 583, title: 'Delete Operation for Two Strings', relation: 'similar_to', pattern: 'edit cost based on the shared part' },
+  ],
+  code: python,
   commonChanges: [
-    { name: 'Match side', text: 'Check the suffix as well when characters can be removed from both ends.' },
-    { name: 'Cost', text: 'Change the cost formula when each edit costs something other than one.' },
+    { name: 'Delete only', text: 'If only deletions are allowed, the cost uses the longest common subsequence instead.' },
+    { name: 'Edit cost', text: 'Charge a different price for adding and removing.' },
   ],
   patterns: [
-    { name: 'Kept middle', text: 'The characters that stay are a shared middle block.' },
-    { name: 'Cost from kept size', text: 'Everything outside the kept block is removed or added.' },
+    { name: 'Longest shared run', text: 'Use a DP table of matching suffixes to find the longest common substring.' },
+    { name: 'Cost', text: 'Remove the rest of one string and add the rest of the other.' },
   ],
 };

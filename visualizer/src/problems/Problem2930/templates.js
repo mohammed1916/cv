@@ -1,9 +1,4 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the count-by-letters check: a window needs enough of each required letter.
-
-const SIMILAR = [
-  { number: 567, title: 'Permutation in String', relation: 'similar_to', pattern: 'compare letter counts in a fixed window' },
-];
 
 const CODE = `def count_rearrangeable(n):
     MOD = 10**9 + 7
@@ -28,14 +23,18 @@ export const template = {
   pattern: 'State of required letter counts',
   templateName: 'capped-letter-count-dp',
   title: 'Count strings that can be rearranged to contain a substring',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1220, title: "Count Vowel Permutation", relation: "similar_to", pattern: "count strings of a given length by state" },
+    { number: 1641, title: "Count Sorted Vowel Strings", relation: "similar_to", pattern: "counting strings under a letter rule" },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Target word', text: 'Change the capped counts to the letters of the target.' },
-    { name: 'Alphabet size', text: 'Change the number of free letter choices to match the alphabet.' },
+    { name: "Target word", text: "Change the capped counts to the letters of the target." },
+    { name: "Alphabet size", text: "Change the number of free letter choices to match the alphabet." },
   ],
   patterns: [
-    { name: 'Capped state', text: 'Cap each count at the number needed so the state space stays small.' },
-    { name: 'Letter choice', text: 'Each position either adds a needed letter or a free letter.' },
+    { name: "Capped state", text: "Cap each count at the number needed so the state space stays small." },
+    { name: "Letter choice", text: "Each position either adds a needed letter or a free letter." },
+    { name: "Track l, e, t", text: "Count how many l, e and t letters are used, with e capped at 2 and l and t at 1." },
   ],
 };

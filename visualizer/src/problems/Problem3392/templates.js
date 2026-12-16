@@ -7,7 +7,8 @@ export const template = {
   templateName: 'fixed-window-count',
   title: 'Count subarrays of length three with a condition',
   similarProblems: [
-    { number: 643, title: 'Maximum Average Subarray I', relation: 'similar_to', pattern: 'a fixed-length window over the array' },
+    { number: 643, title: 'Maximum Average Subarray I', relation: 'similar_to', pattern: 'fixed-length window over the array' },
+    { number: 1343, title: 'Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold', relation: 'similar_to', pattern: 'count windows that pass a test' },
   ],
   code: `def count_windows(nums):
     count = 0
@@ -20,6 +21,8 @@ export const template = {
 `,
   commonChanges: [
     { name: 'Window length', text: 'Change the window length; the fixed-window loop stays.' },
+    { name: 'Different test', text: 'Swap the half-the-middle test for another relation on the window and the count is unchanged.' },
+    { name: 'Best instead of count', text: 'Track the best window value instead of the number of passing windows.' },
   ],
   patterns: [
     { name: 'Fixed window', text: 'Check every window of the same length in one pass.' },

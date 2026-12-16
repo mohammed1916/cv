@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 344, title: 'Reverse String', relation: 'similar_to', pattern: 'reverse a sequence with two pointers or a slice' },
+  { number: 541, title: 'Reverse String II', relation: 'similar_to', pattern: 'reverse a chosen prefix of each block' },
 ];
 
 const CODE = `def reverse_string_prefix(s, k):

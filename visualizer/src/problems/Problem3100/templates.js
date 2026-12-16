@@ -1,10 +1,5 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the greedy exchange simulation: drink full bottles, then trade empties for full ones with a cost that rises each time.
-
-const SIMILAR = [
-  { number: 1518, title: 'Water Bottles', relation: 'similar_to', pattern: 'drink and exchange empties in a loop' },
-];
-
+// Similar problems are nearby problems that use the same kind of method; changes show how the method moves when the rule moves.
 const CODE = `def max_bottles_drunk(full, exchange):
     drunk = 0
     empty = 0
@@ -24,14 +19,17 @@ export const template = {
   pattern: 'Drink and exchange loop',
   templateName: 'drink-exchange-simulation',
   title: 'Water bottles II',
-  similarProblems: SIMILAR,
+  similarProblems: [
+    { number: 1518, title: 'Water Bottles', relation: 'similar_to', pattern: 'drink and exchange empties' },
+    { number: 1716, title: 'Calculate Money in Leetcode Bank', relation: 'similar_to', pattern: 'simulate a loop with a changing step' },
+  ],
   code: CODE,
   commonChanges: [
-    { name: 'Exchange cost', text: 'Change how the cost grows after each exchange.' },
-    { name: 'Exchange count', text: 'Allow more than one exchange per step when the rule permits.' },
+    { name: 'Fixed cost', text: 'With a fixed exchange cost, the loop is simple division.' },
+    { name: 'Cost growth', text: 'Changing how the cost grows alters when the loop ends.' },
   ],
   patterns: [
-    { name: 'Simulate rounds', text: 'Each round drinks, then tries to exchange.' },
-    { name: 'Rising cost', text: 'Raising the exchange cost limits how many trades happen.' },
+    { name: 'Drink all full', text: 'Add all full bottles to the total drunk.' },
+    { name: 'Exchange while possible', text: 'While empties cover the cost, trade, drink, and raise the cost by one.' },
   ],
 };

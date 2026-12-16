@@ -1,11 +1,6 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // The template is a memoized wrapper: cache results by argument so repeated calls return the stored value.
 
-const SIMILAR = [
-  { number: 509, title: 'Fibonacci Number', relation: 'similar_to', pattern: 'cache results so repeated calls are cheap' },
-  { number: 1, title: 'Two Sum', relation: 'similar_to', pattern: 'shares the same core scan or search' },
-];
-
 const CODE = `def memoize(fn):
     cache = {}
     def wrapper(*args):
@@ -15,6 +10,11 @@ const CODE = `def memoize(fn):
         return cache[key]
     return wrapper
 `;
+
+const SIMILAR = [
+  { number: 2623, title: 'Memoize', relation: 'variation_of', pattern: 'cache results by argument list' },
+  { number: 146, title: 'LRU Cache', relation: 'general_pattern', pattern: 'store results to skip repeat work' },
+];
 
 export const template = {
   category: 'Functions',

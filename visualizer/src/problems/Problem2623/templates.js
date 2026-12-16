@@ -1,18 +1,24 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// Similar problems are not authored yet for this entry; the Template stage shows this problem's own solution.
 import { python } from './algorithm';
+
+const SIMILAR = [
+  { number: 2630, title: 'Memoize II', relation: 'variation_of', pattern: 'cache keyed by exact argument identity' },
+  { number: 146, title: 'LRU Cache', relation: 'general_pattern', pattern: 'cache lookups before recomputing' },
+];
 
 export const template = {
   category: 'JavaScript',
   pattern: 'Cache keyed by arguments',
   templateName: 'problem2623-main',
   title: 'Memoize',
-  similarProblems: [],
+  similarProblems: SIMILAR,
   code: python,
   commonChanges: [
-    { name: 'Main approach', text: 'Serialize the argument list into a key and store the result the first time it is seen.' },
+    { name: 'Weak cache', text: 'Dropping entries keyed by objects needs a weak map to avoid leaks.' },
+    { name: 'Argument order', text: 'Keys that ignore order need a sorted key.' },
   ],
   patterns: [
-    { name: 'Cache keyed by arguments', text: 'Serialize the argument list into a key and store the result the first time it is seen.' },
+    { name: 'Cache by args', text: 'Use the argument list as the cache key.' },
+    { name: 'Count calls', text: 'Count real calls to see how many repeats were saved.' },
   ],
 };

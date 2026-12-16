@@ -1,17 +1,24 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
 // Generated from meta.js and the main approach. The Python code is the folder's own solution (algorithm.js).
-// Similar problems and common changes are not authored yet: the stage shows the pattern only until they are.
 import { python } from './algorithm';
 
 export const template = {
-  category: "Dynamic Programming",
-  pattern: "Extend or restart",
+  category: 'Dynamic Programming',
+  pattern: 'Extend or restart',
   templateName: "longest-fibonacci-subarray",
   title: "Longest Fibonacci Subarray",
-  similarProblems: [],
+  similarProblems: [
+    { number: 873, title: 'Length of Longest Fibonacci Subsequence', relation: 'similar_to', pattern: 'a sequence where each item is the sum of two before' },
+    { number: 978, title: 'Longest Turbulent Subarray', relation: 'similar_to', pattern: 'extend the current run or restart' },
+    { number: 674, title: 'Longest Continuous Increasing Subsequence', relation: 'similar_to', pattern: 'run length reset when a rule fails' },
+  ],
   code: python,
-  commonChanges: [],
+  commonChanges: [
+    { name: 'Minimum run length', text: 'Runs of any two values count, so the answer is at least two, or one for a single element.' },
+    { name: 'Subsequence', text: 'If items need not be adjacent, track pairs of last values in a map.' },
+  ],
   patterns: [
-    { name: "Extend or restart", text: "Scan once, extending the current run when the next value fits and restarting otherwise." },
+    { name: 'Compare with two earlier', text: 'Extend the run when nums[i] equals the sum of the previous two.' },
+    { name: 'Edge case', text: 'Restart at length two, not one, because any adjacent pair starts a run.' },
   ],
 };

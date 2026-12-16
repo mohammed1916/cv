@@ -3,6 +3,7 @@
 
 const SIMILAR = [
   { number: 560, title: 'Subarray Sum Equals K', relation: 'variation_of', pattern: 'prefix sums with a count of earlier prefixes' },
+  { number: 974, title: 'Subarray Sums Divisible by K', relation: 'similar_to', pattern: 'count earlier prefixes that match the current one' },
 ];
 
 const CODE = `from collections import Counter
