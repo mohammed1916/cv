@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest cycle in a graph where each node has at most one outgoing edge.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Walk from each node, marking steps, until a node is revisited.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 edge entries.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each entry is -1 for no outgoing edge, or a node index in range.",
+      "visual": "graph"
+    }
+  ]
+}

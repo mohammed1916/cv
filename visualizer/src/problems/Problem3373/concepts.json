@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of nodes of one tree that can be paired with nodes of the other.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Parse each tree and compare their paths.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each tree must be a valid tree from its edges.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each input is a JSON object with edges1 and edges2 as trees.",
+      "visual": "graph"
+    }
+  ]
+}

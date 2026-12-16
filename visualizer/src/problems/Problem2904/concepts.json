@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest substring of a binary string that contains exactly k ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window across the string, add ones on the right, and shrink from the left while the count stays at k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Among substrings of equal shortest length, the first one found is kept.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a non-empty string of 0 and 1 within the visual length cap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the visual cap.",
+      "visual": "sequence"
+    }
+  ]
+}

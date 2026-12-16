@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find users who have both a mortgage loan and a refinance loan.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group loans by user and keep the users whose loan types include both kinds.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A user with two loans of the same kind does not qualify.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with a Loans table.",
+      "visual": null,
+      "note": "Structure check only."
+    }
+  ]
+}

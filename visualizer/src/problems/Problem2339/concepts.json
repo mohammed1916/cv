@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every match between two different teams, once for each home and away order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Form every ordered pair of teams, remove the pairs where a team meets itself, and sort the pairs.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A team never plays itself, so pairs with the same name are removed.",
+      "visual": "grid"
+    },
+    {
+      "text": "Both orders are kept, so each two-team pair appears twice.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Teams has at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Team names are unique.",
+      "visual": null,
+      "note": "a uniqueness rule"
+    }
+  ]
+}

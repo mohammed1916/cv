@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the books whose rating is missing, using a null check on each row.",
+    "visual": null,
+    "note": "A table of books; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Walk the book rows and count the ones whose rating is null.",
+    "visual": null,
+    "note": "A table of books; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a books array of at most 12 rows.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "book_id values are unique integers.",
+      "visual": null,
+      "note": "A table check; no listed visual shows it."
+    },
+    {
+      "text": "rating is null or a number from 0 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

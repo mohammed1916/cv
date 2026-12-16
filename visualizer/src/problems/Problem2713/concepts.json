@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest chain of strictly increasing cells that moves only along rows or columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Process values from smallest to largest, updating the best row and column results.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The matrix has 1 to 5 rows of equal length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are whole numbers from -20 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the values that occur exactly three times with equal gaps between their positions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record the positions of each value, then test each value for exactly three equal gaps.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of 3 to the visualization cap of values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

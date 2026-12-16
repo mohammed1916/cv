@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the triplets whose XOR has an even number of set bits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Choose one value from each array, XOR them, count the set bits, and keep the even ones.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each choice of positions is counted separately, even when values repeat.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "a, b and c each have 1 to 8 integers from 0 to 255.",
+      "visual": "sequence"
+    }
+  ]
+}

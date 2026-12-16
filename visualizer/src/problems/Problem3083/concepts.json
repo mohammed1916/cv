@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether some letter pair appears twice in a string, with its reversed pair also present.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record each adjacent letter pair and check whether its reverse was seen earlier.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with exactly the key \"s\".",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Buy two chocolates with the most money left over, or keep all the money if no pair fits.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track the cheapest and second cheapest prices in one pass, then compare their sum with the money.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the two cheapest cost more than the money, the answer is the full amount.",
+      "visual": "bars"
+    },
+    {
+      "text": "Two equal prices are two different chocolates, so both can be used.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "prices has 2 to 12 integers from 1 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "money is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

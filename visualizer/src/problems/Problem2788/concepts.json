@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split each word on a single separator character and collect the pieces into one list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the words one at a time, splitting each and appending its pieces.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Separator must be exactly one character.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a words array and a one-character separator.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word must be a string of at most 30 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "separator must be exactly one character.",
+      "visual": "sequence"
+    }
+  ]
+}

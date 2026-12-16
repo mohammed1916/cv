@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose one land ride and one water ride to finish the trip as early as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each ride order, take the first ride, then wait for the second ride to open and track the finish.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with land and water lists.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "Each list has 1 to 6 rides.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each ride is [opening time, duration] with integers from 0 to 100 and a duration of at least 1.",
+      "visual": "sequence"
+    }
+  ]
+}

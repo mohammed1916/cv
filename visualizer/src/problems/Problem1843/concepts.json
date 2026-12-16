@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flag accounts whose incoming credits pass the limit in two consecutive months.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Total the credits per account per month, then compare each month with the next.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "day must be YYYY-MM-DD.",
+      "visual": "bars"
+    }
+  ]
+}

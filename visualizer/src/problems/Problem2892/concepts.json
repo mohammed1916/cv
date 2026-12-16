@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the list into the fewest consecutive groups whose products each stay within k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep multiplying the current group while its product stays within k, and start a new group when the next value would overflow.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single value larger than k still needs its own group.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 values, each an integer from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 1000000.",
+      "visual": "sequence"
+    }
+  ]
+}

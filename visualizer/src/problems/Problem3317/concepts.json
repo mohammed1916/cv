@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split performers into stages with scores in a range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Combine Stirling numbers of the second kind with the score choices.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

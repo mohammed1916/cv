@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the one word whose pattern of adjacent letter differences is unique among the words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build a difference pattern for each word, count how often each pattern appears, and return the word with the single count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Exactly one pattern must be unique, so the answer is always a single word.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words has 3 to 10 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word has 2 to 8 lowercase letters, and all words have the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Exactly one difference pattern appears only once.",
+      "visual": "sequence"
+    }
+  ]
+}

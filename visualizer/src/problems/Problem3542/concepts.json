@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make every element zero with the fewest operations, where each operation zeroes a run of values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the array and count the runs of non-zero values, since each run needs one operation.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zeros separate runs and need no operation.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 0 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

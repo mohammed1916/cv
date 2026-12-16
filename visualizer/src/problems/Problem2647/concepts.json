@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Color a triangle in rows, where each row alternates the color of its neighbours.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill the next row from the previous one with the alternating four-step cycle.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "n is an integer from 1 to a fixed visualization cap.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the commas inserted into the numbers up to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add one comma for each group of 1000.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

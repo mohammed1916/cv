@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Clean the product names and count sales for each month.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Normalise each product name, then group rows by year and month.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Rows with the same month and name collapse into one count.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "sales has at most 12 rows, each with a numeric sale_id, a text product_name and a YYYY-MM-DD sale_date.",
+      "visual": "sequence"
+    }
+  ]
+}

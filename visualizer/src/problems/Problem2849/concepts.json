@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the target cell can be reached at exactly time t.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Measure the king-move distance from start to target, then check t against it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Staying on the start cell is allowed only when t is not 1.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "sx, sy, fx and fy are integers from 1 to 1e9, and t is from 0 to 1e9.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest finishing time for a river crossing with a limited boat.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run a priority search over the states of people at each bank.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n must be a positive integer.",
+      "visual": "graph"
+    },
+    {
+      "text": "k must be an integer from 1 to 5.",
+      "visual": "graph"
+    },
+    {
+      "text": "m must be an integer from 1 to 5.",
+      "visual": "graph"
+    },
+    {
+      "text": "time must have n entries.",
+      "visual": "graph"
+    }
+  ]
+}

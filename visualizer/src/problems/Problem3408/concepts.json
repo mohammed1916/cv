@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a task manager that adds, edits and removes tasks, and reports the top task at each execTop.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep each task's priority and owner in a map, and find the top task by priority and time for each request.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A task id can only be added once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "operations and arguments have the same length, from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "add takes [userId, taskId, priority] within the listed ranges.",
+      "visual": "sequence"
+    },
+    {
+      "text": "edit and rmv refer only to tasks that already exist.",
+      "visual": "sequence"
+    }
+  ]
+}

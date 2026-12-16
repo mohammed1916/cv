@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest subarray in each window that must be sorted to sort the window.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the window and compare its smallest and largest values with the boundaries.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 integers from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a window length from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

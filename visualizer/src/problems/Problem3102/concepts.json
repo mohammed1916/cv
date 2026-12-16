@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest largest Manhattan distance after removing one point, by comparing each removal.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "For each removed point, recompute the largest distance from the remaining points and keep the best.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Points must be distinct.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each point is [x, y] with integers from -20 to 20.",
+      "visual": "graph"
+    },
+    {
+      "text": "Points must be distinct.",
+      "visual": "graph"
+    },
+    {
+      "text": "Use an object with an array points of [x, y] pairs.",
+      "visual": "graph"
+    }
+  ]
+}

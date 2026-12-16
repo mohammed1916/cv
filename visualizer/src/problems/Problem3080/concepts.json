@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the unmarked sum after each query marks elements.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark the chosen index, then mark the k smallest unmarked values, breaking ties by index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value already marked is skipped in later queries.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers and queries has 1 to 12 index and count pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

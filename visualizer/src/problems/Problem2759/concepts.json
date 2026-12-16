@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a JSON string into its value.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "next": {
+    "text": "Parse the text once and return the resulting value.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "boundaries": [
+    {
+      "text": "Text longer than 120 characters is rejected.",
+      "visual": null,
+      "note": "Input check only; no structure view."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is JSON text of at most 120 characters.",
+      "visual": null,
+      "note": "Input check only; no structure view."
+    }
+  ]
+}

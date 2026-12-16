@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Call a function on each array element, passing the value, its index and the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start at the first index, call the function with value and index, and move on until the end.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with an arr array.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many people still know a secret after n days.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Update a day-by-day table of who learns, forgets and shares the secret.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Delay and forget days must satisfy one less than forget less than or equal to n.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with exactly the keys n, delay, and forget.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is an integer from 2 to 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use integers with 1 <= delay < forget <= n.",
+      "visual": "sequence"
+    }
+  ]
+}

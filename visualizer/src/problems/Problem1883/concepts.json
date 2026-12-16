@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest skipped rests that still reach the meeting on time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "After each road, either round up to a whole hour or skip the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last road is never rounded, so its time is exact.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "dist has 1 to 5 road lengths, each an integer from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "speed is from 1 to 4 and hours_before is from 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

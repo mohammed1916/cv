@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest Manhattan distance reachable from the origin after k direction changes.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each pair of compass directions and add the changes that move the most distance.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with s and k.",
+      "visual": "grid"
+    },
+    {
+      "text": "s must be a string of 1 to 12 characters for this visualization.",
+      "visual": "grid"
+    },
+    {
+      "text": "s may contain only N, S, E and W.",
+      "visual": "grid"
+    },
+    {
+      "text": "k must be an integer from 0 to s.length.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the number of pairs whose combined value meets a rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the numbers and count the pairs that satisfy the rule with two pointers.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 2 to 9 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

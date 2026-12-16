@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the nearest marked vertex from the start in a weighted graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Settle vertices in order of distance, and stop at the first marked one.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are n vertices and a list of [from, to, weight] edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "Weights are non-negative whole numbers.",
+      "visual": "graph"
+    },
+    {
+      "text": "marked lists vertices from 0 to n minus 1.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the edges that are critical or pseudo-critical for the minimum spanning tree of a weighted graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Compute the base tree weight, then remove or force each edge and compare the weight with the base.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 6.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edges are 1 to 8 entries of the form [a, b, weight].",
+      "visual": "graph"
+    },
+    {
+      "text": "Endpoints are different vertices from 0 to n - 1.",
+      "visual": "graph"
+    },
+    {
+      "text": "Weights are integers from 1 to 6.",
+      "visual": "bars"
+    },
+    {
+      "text": "The graph must be connected.",
+      "visual": "graph"
+    }
+  ]
+}

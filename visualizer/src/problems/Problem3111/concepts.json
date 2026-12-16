@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest rectangles of width w needed to cover all points.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep the x values from the left, starting a rectangle at the first uncovered x.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 points with whole-number coordinates from 0 to 40.",
+      "visual": "grid"
+    },
+    {
+      "text": "w is a whole number from 0 to 40.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

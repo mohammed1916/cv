@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most points visible from one location within a fixed viewing angle.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the directions by angle and slide a window of the given width around the circle.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each point is [x, y] with integers from -10 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "angle is an integer from 0 to 360.",
+      "visual": "sequence"
+    },
+    {
+      "text": "location is [x, y] with integers from -10 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

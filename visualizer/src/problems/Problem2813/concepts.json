@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose k items to maximize total profit plus a bonus for each new category.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort by profit, keep the top items, and swap a duplicate category for a new one when it helps.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A duplicate category adds profit but no category bonus.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "items has 1 to 8 pairs with profit 1 to 10 and category 1 to 4.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is from 1 to the number of items.",
+      "visual": "sequence"
+    }
+  ]
+}

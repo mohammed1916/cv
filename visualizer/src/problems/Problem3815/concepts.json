@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Design an auction that records bids per item and reports the highest bidder.",
+    "visual": null,
+    "note": "Item and bid records; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Store or change each user's bid on an item, then compare amounts and user ids to find the winner.",
+    "visual": null,
+    "note": "Item and bid records; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "ops has 1 to 12 operations: addBid, updateBid, removeBid or getHighestBidder.",
+      "visual": null,
+      "note": "A command list; no listed visual shows it."
+    },
+    {
+      "text": "Each argument is an integer from 1 to 30.",
+      "visual": "bars"
+    }
+  ]
+}

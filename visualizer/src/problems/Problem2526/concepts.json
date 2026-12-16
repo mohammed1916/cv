@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each arriving number, report the consecutive-run answer over the last k values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of the last k values, moving its left end as the right end advances.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "value is an integer, and k is from 1 to 8.",
+      "visual": "bars"
+    },
+    {
+      "text": "stream holds 1 to 20 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

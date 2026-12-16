@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Stack boxes into a full pyramid on the floor, and find the fewest floor boxes that support a given count.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Grow the pyramid height by height, and compare each height's total with the number of boxes.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Only whole-number boxes from 1 to 1000000000 are accepted.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a whole number of boxes from 1 to 1000000000.",
+      "visual": "bars"
+    }
+  ]
+}

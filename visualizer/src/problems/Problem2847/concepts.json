@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number whose digits multiply to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Divide out the largest digit factors first, then arrange the digits smallest first.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a positive integer n up to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

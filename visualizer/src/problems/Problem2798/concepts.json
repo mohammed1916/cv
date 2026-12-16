@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the employees who worked at least the target number of hours.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare each employee’s hours with the target and count the matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "hours has 1 to 50 integers from 0 to 100000.",
+      "visual": "bars"
+    },
+    {
+      "text": "target is an integer from 0 to 100000.",
+      "visual": "bars"
+    }
+  ]
+}

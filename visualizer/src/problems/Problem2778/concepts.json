@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add the squares of the positions whose index divides the array length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each 1-indexed position; when it divides the length, add its square to the total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Positions that do not divide the length are skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

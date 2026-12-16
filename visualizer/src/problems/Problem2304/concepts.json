@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest path from the top row to the bottom row, where moving costs depend on the value you leave.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill the best cost for each cell from the row above, adding the move cost for the value it came from.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The path takes exactly one cell from each row.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to the visual cap of rows, all the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid holds each integer from 0 to m times n minus 1 exactly once.",
+      "visual": "grid"
+    },
+    {
+      "text": "move_cost has one row for each grid value, each with n integer entries.",
+      "visual": "grid"
+    }
+  ]
+}

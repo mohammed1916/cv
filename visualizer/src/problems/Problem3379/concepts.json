@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Move each value by its own amount, wrapping around the array, to build a new array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each index, step by its value and read the element at the wrapped index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero value keeps the element in place.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

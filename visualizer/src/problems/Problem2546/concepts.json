@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn one binary string into another by swapping or flipping pairs, comparing the two strings position by position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the mismatched positions and find whether the moves can fix them in pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both strings must use only the characters 0 and 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with s and target.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use only the characters 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

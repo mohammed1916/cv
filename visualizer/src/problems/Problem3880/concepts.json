@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest distance between a 1 and a 2 in a list of 0s, 1s and 2s.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the last position of each value, and compare when a new match appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 entries, each 0, 1 or 2.",
+      "visual": "sequence"
+    }
+  ]
+}

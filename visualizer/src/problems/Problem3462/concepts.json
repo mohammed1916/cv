@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum from a grid when each row contributes at most its limit and the total picks at most k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Choose the largest values in each row within its limit, then keep the best overall k.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "grid is n by n with values from 0 to 9.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with grid, limits and k.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid is an n by n matrix with n from 1 to 5.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid values are from 0 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

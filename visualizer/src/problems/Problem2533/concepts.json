@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the good binary strings whose runs of zeros and ones fit the given group sizes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the lengths and count valid run patterns with dynamic programming.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "All four parameters are whole numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "zero_group and one_group are from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

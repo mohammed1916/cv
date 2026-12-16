@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the total seconds an elevator needs to serve each request, moving floor by floor.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each request moves the elevator from its current floor to the requested floor, and the seconds are added.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "n must be an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 100 requests.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use an object with n and a requests array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n must be an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

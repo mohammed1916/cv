@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the stores whose stock is imbalanced around the average price.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find each store's average price, then add up stock above and below it.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A store with balanced stock is skipped.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "stores and inventory are lists, and each product has a positive price and non-negative quantity.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ]
+}

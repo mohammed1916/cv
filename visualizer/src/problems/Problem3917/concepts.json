@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence whose adjacent elements are far apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each pair and extend the best chain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair that is too close cannot extend the chain.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

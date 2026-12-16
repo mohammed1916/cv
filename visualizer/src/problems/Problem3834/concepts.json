@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove adjacent equal values with a stack.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push each value and pop when it matches its neighbour.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each value must be an integer from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

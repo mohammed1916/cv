@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to split the array into consecutive pieces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute each piece's cost from its right end and its position, then choose the split with the smallest total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each piece must be non-empty.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums and cost have the same length, with values within the caps, and k is a positive integer within the cap.",
+      "visual": "sequence"
+    }
+  ]
+}

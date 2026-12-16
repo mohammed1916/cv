@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of students that can sit on a bench without conflict, by reading the table.",
+    "visual": "grid",
+    "note": "Students are table rows in a grid."
+  },
+  "next": {
+    "text": "Group students by bench and count the largest valid group.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Use an object with a students list of at most 15 rows.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row needs an integer student_id and a text bench_id.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use an object with a students list of at most 15 rows.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep a queue that accepts pushes and pops at the front, middle and back.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "After each change, move items between the front and back halves so the front half keeps its size.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A middle push goes just after the front half.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 40 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Push operations take one integer value from 1 to 99.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Pop operations take no value.",
+      "visual": "sequence"
+    }
+  ]
+}

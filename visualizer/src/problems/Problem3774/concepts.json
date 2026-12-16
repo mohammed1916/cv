@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the difference between the largest and smallest values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort a copy and subtract the smallest from the largest.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums needs 1 to 20 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums values are integers from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

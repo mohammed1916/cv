@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to reach a target stair using up and down jumps with limits on consecutive down moves.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track counts for each stair, jump size and whether a down move is allowed, then read the target stair.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with an integer k.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "k is an integer from 0 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

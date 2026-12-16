@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track which letters appear an odd number of times while spelling out the digits of a number.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Spell each digit in turn and flip the parity of each letter it uses.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a whole number from 0 to 999999999 with no leading zeros.",
+      "visual": "sequence"
+    }
+  ]
+}

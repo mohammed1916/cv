@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest index whose digit sum equals that index.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each index in order by computing its digit sum, and return the first match.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

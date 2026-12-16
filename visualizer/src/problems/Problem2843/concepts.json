@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the symmetric numbers in the range from low to high.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Test each number in the range for symmetry of its digits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number with an odd digit count is never symmetric here.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "low and high are integers with 1 <= low <= high <= 10000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The range holds at most the visualization cap of numbers.",
+      "visual": "sequence",
+      "note": "Visualization cap, not the official limit."
+    }
+  ]
+}

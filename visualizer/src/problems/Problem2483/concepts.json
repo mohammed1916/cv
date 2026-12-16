@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest hour with the lowest closing penalty for a shop.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sweep the closing hour across the customers, updating the penalty at each step.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

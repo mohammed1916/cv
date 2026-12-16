@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that sort a string made of lowercase letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the letters, then sort them with the fewest moves that keep their order.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

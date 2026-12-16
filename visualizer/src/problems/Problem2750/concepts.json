@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split a 0-1 array into blocks that each hold exactly one 1, modulo a prime.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each prefix, add the counts from earlier start points that leave exactly one 1 in the block.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 50 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every value is 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

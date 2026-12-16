@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rank the teams in the premier table by points, using the team stats rows.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort the teams by points, and break ties by the next rule.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each team needs a unique integer team_id.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each team needs a team_name.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each team needs a unique integer team_id.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use an object with a TeamStats list.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most common answer among the days, counting each answer once per day.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each answer in a table and report the largest count.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with responses.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each answer is 1 to 10 lowercase English letters.",
+      "visual": "bars"
+    }
+  ]
+}

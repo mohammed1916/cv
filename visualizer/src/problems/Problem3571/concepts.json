@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the shortest string that contains both words as substrings, by overlapping them where possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the two words, find the longest overlap, and join them into one string.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each word is 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with first and second.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

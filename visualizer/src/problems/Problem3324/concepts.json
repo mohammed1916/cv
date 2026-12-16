@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the sequence of screen contents needed to type a word with a keypad that has a key for each letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Append the first letter, then press the advance key to change the last letter until it matches the next target letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each recorded screen is one step of typing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "target is 1 to 5 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

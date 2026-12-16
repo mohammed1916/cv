@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn each product's store price columns into one row per product and store, skipping missing prices.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read each store column in turn and emit one row for every product that has a price there.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A null price means the product is not sold in that store, so no row is written.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Products has 1 to 30 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row needs an integer product_id.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every store price must be a number or null.",
+      "visual": "grid"
+    }
+  ]
+}

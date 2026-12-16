@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the tasks submitted on weekdays and on weekends.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find the weekday of each submission and add it to one of the two counts.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Both counts are returned together, even when one is zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Tasks has 1 to 30 rows with task_id, assignee_id and submit_date.",
+      "visual": "sequence"
+    },
+    {
+      "text": "submit_date must be a real YYYY-MM-DD date.",
+      "visual": "sequence"
+    }
+  ]
+}

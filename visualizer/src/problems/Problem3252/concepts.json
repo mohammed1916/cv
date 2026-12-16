@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rank teams by their stats, using a table of team rows.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort the team rows by the ranking keys, then give each team its position in order.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Teams with equal keys keep a fixed tie order by team id.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "TeamStats lists 1 to the visual cap of teams.",
+      "visual": "grid"
+    },
+    {
+      "text": "team_id is a unique integer and team_name is non-empty text.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each stat is a non-negative whole number.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximize the sum of edge values when every node keeps degree at most two.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Arrange the nodes into a cycle or a path, pairing them to get the largest sum.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A cycle uses n edges and a path uses n - 1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 12, with node labels from 0 to n - 1.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges has n - 1 or n pairs, with no repeats.",
+      "visual": "graph"
+    }
+  ]
+}

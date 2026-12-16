@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add the values whose frequency is divisible by k.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value's frequency, keep the matches, and add them.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 values from 1 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is a whole number from 1 to 100.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

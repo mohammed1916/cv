@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track the shortest route from node 0 to the last node after each new road.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Add each road, then recompute the shortest distances.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 3 to 12.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "Each query adds a road from u to v with u below v.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest window whose bitwise OR reaches k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the window on the right and shrink it on the left once the OR reaches k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A window with an OR below k cannot be shortened yet.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 values from 1 to 255.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 255.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number of digit swaps that makes one digit string equal another.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the positions of each digit and pick the next matching digit from the front of the string.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Give s and t as digit strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s and t must have the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use only the digits 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

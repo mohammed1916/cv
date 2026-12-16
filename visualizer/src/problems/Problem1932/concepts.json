@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge several small binary trees into one by repeatedly replacing a leaf with a tree whose root matches it.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Each merge is checked against the valid BST order, and the final root shows whether a single tree is possible.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each tree has at most three nodes: a root and up to two leaves.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "trees is a list of 1 to 4 nested value, left and right objects.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each tree has at most three nodes.",
+      "visual": "tree"
+    }
+  ]
+}

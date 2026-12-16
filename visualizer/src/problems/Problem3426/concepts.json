@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of cells in a grid that share the same row or column, from the pieces placed.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the placed pieces per row and column, and add the pairs from each.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The visual caps m times n at 36 cells.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid needs at least 2 cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "The visual caps m times n at 36 cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use a JSON object with m, n and k.",
+      "visual": "grid"
+    }
+  ]
+}

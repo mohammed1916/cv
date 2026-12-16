@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Swap the k-th node from the start with the k-th node from the end of a linked list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Locate both nodes by position, then swap their values.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "head is a non-empty list of node values from 0 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "head has at most the visualization cap of 30 nodes.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of head.",
+      "visual": "sequence"
+    }
+  ]
+}

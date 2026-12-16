@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the points from every starting room of a dungeon run, where health changes as rooms are entered.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start at each room, step through the rooms in order, and add the points earned from that start.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run that drops health below the requirement stops earning points.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "hp is an integer from 1 to 100.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "damage and requirement are equal-length lists of 1 to 10 integers from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

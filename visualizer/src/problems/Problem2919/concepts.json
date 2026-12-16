@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest increment operations that make every window beautiful.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the array and decide, for each position, whether to pay to raise it.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 values, each from 0 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 1 to 20.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

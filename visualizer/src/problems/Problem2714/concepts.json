@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest route from source to destination that uses at most k free hops.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Relax each outgoing edge twice, once at full cost and once free while hops remain.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each state holds a city plus the free hops used so far.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to the node limit set in the code.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges lists directed [from, to, weight] triples up to the edge limit.",
+      "visual": "graph"
+    }
+  ]
+}

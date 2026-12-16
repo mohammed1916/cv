@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the beautiful indices where a and b occur close together, by searching for both patterns and comparing positions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each match of a is checked for a match of b within k positions, and matching indices are collected.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both patterns must appear in s, and the distance is measured in positions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with s, a, b and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 0 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

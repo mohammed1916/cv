@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the next larger palindrome that uses the same digits as the given palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "In the first half, find the pivot digit, swap it with the smallest larger digit to its right, and reverse the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the first half is already in its largest order, no larger palindrome exists.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is 1 to 10 digits and must already be a palindrome.",
+      "visual": "sequence"
+    }
+  ]
+}

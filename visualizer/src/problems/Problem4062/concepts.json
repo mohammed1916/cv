@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a source array into a target array with the same total, using operations that keep each pair's sum fixed.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each position except the last, choose the change that sets it to its target, and let the last position take the remainder.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last position matches its target only when the totals are equal.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "source and target have the same length, from 2 to 12 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from -1000000000 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

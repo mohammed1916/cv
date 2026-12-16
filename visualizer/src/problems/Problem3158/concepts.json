@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the XOR of all values that appear exactly twice in an array.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value, then XOR together the values whose count is two.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A value seen once or three times does not join the XOR.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

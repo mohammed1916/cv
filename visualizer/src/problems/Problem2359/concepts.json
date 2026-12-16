@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the node reachable from both start nodes with the smallest worse distance.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Walk each start forward along its one outgoing edge, recording the step count of each node.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A node with no outgoing edge ends the walk.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 2 to 12 edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is -1 for none, or a node index inside the array.",
+      "visual": "graph"
+    },
+    {
+      "text": "first and second must be node indexes inside the array.",
+      "visual": "graph"
+    }
+  ]
+}

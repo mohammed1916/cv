@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the weight assignments for the path of each query, modulo 1000000007.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Find each query path from the root and combine the choices of weight on its edges.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each edge on the path takes weight 1 or 2.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 10, and edges holds n - 1 pairs of nodes from 1 to n.",
+      "visual": "graph"
+    }
+  ]
+}

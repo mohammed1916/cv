@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the integers up to n that can be written as a sum of two values in at least two different ways.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each starting value, add the pairs it forms and count how many ways each sum has.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only sums with at least two different ways are listed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 5000.",
+      "visual": "sequence"
+    }
+  ]
+}

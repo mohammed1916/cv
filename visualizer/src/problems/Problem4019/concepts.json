@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove close characters to make the smallest string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Delete a right character within distance k.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 16.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that empty an array, where each operation removes two or three equal values.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value and cover that count with as many triples as possible, using pairs for the rest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears once can never be removed, so the answer is -1.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 2 to 20 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect every coin in a tree with the fewest moves.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Peel off leaves that hold no coins twice, then walk the tree that remains.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 8 coin entries, each 0 or 1.",
+      "visual": "tree"
+    },
+    {
+      "text": "edges form one connected tree with one fewer edge than coins.",
+      "visual": "tree"
+    }
+  ]
+}

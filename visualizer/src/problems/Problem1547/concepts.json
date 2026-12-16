@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest order to make the cuts on a stick, where each cut costs the current length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try cutting each section between the ends and keep the cheapest split.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each cut must be at a different position between the ends.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 20 giving the stick length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "cuts lists 1 to 6 positions.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each cut is a distinct position from 1 to n minus 1.",
+      "visual": "sequence"
+    }
+  ]
+}

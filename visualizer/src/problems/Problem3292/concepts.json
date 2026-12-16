@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a target string into the fewest pieces, where each piece is a prefix of one of the given words.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Store the words in a trie, walk it from each target position, and carry the cheapest piece count forward.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If no split exists, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words has a capped number of lowercase words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is a lowercase string within the length limit.",
+      "visual": "sequence"
+    }
+  ]
+}

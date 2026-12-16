@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the largest values removed in each round as rows are emptied of their greatest value.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each round removes the greatest value from every row and adds the largest removed value to the total.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Ties in a row remove one copy each round.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has at most a capped number of rows, each with the same capped width.",
+      "visual": "grid"
+    }
+  ]
+}

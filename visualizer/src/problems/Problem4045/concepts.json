@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the time when all robots have passed the distance target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute each robot's arrival time and keep the one that finishes last.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Positions are strictly increasing, so no two robots start together.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "positions and speeds have equal lengths of 1 to 8 robots.",
+      "visual": "sequence"
+    },
+    {
+      "text": "positions are integers from 1 to 1000000000, strictly increasing.",
+      "visual": "sequence"
+    }
+  ]
+}

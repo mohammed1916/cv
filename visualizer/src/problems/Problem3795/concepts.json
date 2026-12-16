@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest subarray whose distinct values add up to at least k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow a window to the right, add each new distinct value, and shrink it from the left while the sum stays large enough.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Repeated values in the window count only once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 values from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 60.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

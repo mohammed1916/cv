@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Route each request to a free server and report which servers handled the most requests.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Free servers wait in one pool, busy servers wait in a finish-time queue, and each request takes the lowest free index.",
+    "visual": null,
+    "note": "Heap state needs a dedicated view; the existing heap panels are the visual."
+  },
+  "boundaries": [
+    {
+      "text": "A server that finishes exactly as a request arrives is free for it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 6, the number of servers.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "arrival and load have 1 to 12 matching entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Arrival times are strictly increasing, 1 to 60.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each load is an integer from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

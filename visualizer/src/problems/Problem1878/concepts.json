@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the three largest distinct sums of a rhombus-shaped border of cells inside a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try every centre cell and every radius that fits, and keep the top three distinct sums.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A radius of 0 is just the centre cell, so its sum is the cell value itself.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has at most 6 rows and 6 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid must be rectangular, with integers from 0 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

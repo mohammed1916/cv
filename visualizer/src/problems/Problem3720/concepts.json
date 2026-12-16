@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest permutation of a string that is greater than a target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the longest matching prefix, then pick the next larger letter and sort the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with string fields s and target.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use strings of 1 to 8 letters for the visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s and target must have the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use lowercase letters only.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate a text editor with add, delete and cursor moves, then report the text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the text as two parts split at the cursor and apply each operation to the nearest side.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "operations needs 1 to 16 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each operation is [",
+      "visual": "sequence"
+    },
+    {
+      "text": "addText takes 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

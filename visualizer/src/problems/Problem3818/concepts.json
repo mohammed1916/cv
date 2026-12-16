@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many elements to remove so the array has no increasing suffix pair.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start with the last element and extend the suffix leftward while pairs increase.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair that does not increase ends the suffix.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers, each between -1000 and 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

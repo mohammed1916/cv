@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add one fixed value to a subarray to reach the largest number of equal elements.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try moving each value to k and count the best gain from one subarray shift.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values already equal to k add no gain.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 1 to 9.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to 9.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the letters of a string while keeping the special characters in their places.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect the letters, reverse their order, and put them back in the letter positions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "s may contain only letters and the special characters ! @ # -.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with exactly one key, s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s may contain only letters and the special characters ! @ # -.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be a string of 1 to 30 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

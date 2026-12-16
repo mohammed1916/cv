@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply a multiplier to the smallest value k times, each time choosing the smallest current value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each operation finds the smallest value, multiplies it, and leaves the rest of the array unchanged.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A tie for the smallest value goes to the earliest index.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 10, and multiplier is an integer from 1 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

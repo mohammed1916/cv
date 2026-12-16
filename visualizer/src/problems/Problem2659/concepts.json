@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the operations needed to empty an array by removing its smallest values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values and remove the smallest one at each step, counting removals.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums is a list of 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every value in nums is an integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The values in nums are distinct.",
+      "visual": "sequence"
+    }
+  ]
+}

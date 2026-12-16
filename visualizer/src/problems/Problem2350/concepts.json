@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest roll sequence that cannot be made from the given rolls.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track which faces have appeared in the current block; when every face has shown, start a new block.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A block closes as soon as every face has appeared.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 4.",
+      "visual": "bars"
+    },
+    {
+      "text": "rolls has 1 to 10 entries, each from 1 to k.",
+      "visual": "sequence"
+    }
+  ]
+}

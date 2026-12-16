@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest palindrome with n digits that is divisible by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix digits from the outside in, using remainder reachability to keep a valid completion.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A leading digit cannot be zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer of at least 1, up to the visualization cap.",
+      "visual": "sequence"
+    }
+  ]
+}

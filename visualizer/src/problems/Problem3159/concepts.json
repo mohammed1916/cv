@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the positions of x in nums for each query.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build an index of positions for each value, then answer queries from it.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 values, each from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries lists 1 to 20 values from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is a whole number from 1 to 20.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a counter that returns its start value first and one more on each later call.",
+    "visual": null,
+    "note": "Function behaviour; no shared view fits."
+  },
+  "next": {
+    "text": "Store the current value in a closure, return it, then increase it for the next call.",
+    "visual": null,
+    "note": "Function behaviour; no shared view fits."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "init is from -20 to 20 and calls is from 1 to 10.",
+      "visual": null,
+      "note": "Function behaviour; no shared view fits."
+    }
+  ]
+}

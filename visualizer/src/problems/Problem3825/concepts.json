@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest strictly increasing subsequence whose running bitwise AND stays non-zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track, for each ending index, the longest run for each AND value it can produce.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An AND that drops to zero ends the run.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from 0 to 63.",
+      "visual": "sequence"
+    }
+  ]
+}

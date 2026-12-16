@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make a chosen leaf the new root of a binary tree and return the reshaped tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk from the leaf up to the old root, re-hanging each parent as a child of the node below it.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The chosen node must be a leaf with no children before the change.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a level-order list of 1 to 31 slots that starts with a value.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are distinct integers from 1 to 99.",
+      "visual": "tree"
+    },
+    {
+      "text": "leaf must be the value of a node that has no children.",
+      "visual": "tree"
+    }
+  ]
+}

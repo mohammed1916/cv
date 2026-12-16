@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find when the last worker arrives after crossing a bridge in a fixed order with box pick-ups.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "The least efficient free worker takes the bridge to the right to fetch a box.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A worker carrying a box returns to the left and waits for the bridge.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 6, and k is an integer from 1 to 4.",
+      "visual": "sequence"
+    },
+    {
+      "text": "time has k rows of four integers from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

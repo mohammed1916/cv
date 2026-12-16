@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the users who made two purchases within seven days of each other.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "next": {
+    "text": "Compare each purchase pair by the same user, keeping the row order to tell ties apart.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The Users table has integer user ids and YYYY-MM-DD dates.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    }
+  ]
+}

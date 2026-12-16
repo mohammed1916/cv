@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct XOR values that come from triplets of a list of distinct values.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Collect every pair XOR, then XOR each pair value with each value and count the distinct results.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with nums.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 1 to 12 integers, each from 1 to 31.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose spell powers to maximize total damage, where using a power blocks the neighbours that are one value apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare skipping a power with casting it and all its allowed companions, keeping the best total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Spell powers are integers from 1 to 10.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an array of 1 to 10 spell powers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Spell powers are integers from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

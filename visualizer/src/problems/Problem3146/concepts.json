@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Measure how far each letter of t sits from its position in s, and total the gaps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record each letter's position in s, then add the gap for each letter of t.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each letter appears at most once in s.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with strings s and t.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "s is 1 to 26 lowercase letters with no repeats.",
+      "visual": "sequence"
+    },
+    {
+      "text": "t uses the same letters as s.",
+      "visual": "sequence"
+    }
+  ]
+}

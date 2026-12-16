@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the row with the most ones.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the ones in each row and keep the first row that reaches the largest count.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Ties keep the earlier row.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mat has rows and columns within the visualization cap.",
+      "visual": "grid"
+    },
+    {
+      "text": "Entries are 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

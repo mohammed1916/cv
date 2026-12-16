@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the account balances after all transactions and keep the accounts above a threshold.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add each transaction amount to its account balance.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A negative amount is a withdrawal, so it lowers the balance.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "users has at most 8 rows, each with an account and a name.",
+      "visual": "sequence"
+    },
+    {
+      "text": "transactions has at most 16 rows, each with a whole-number amount.",
+      "visual": "sequence"
+    }
+  ]
+}

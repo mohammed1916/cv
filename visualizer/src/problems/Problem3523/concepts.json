@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge neighbouring values so the array never decreases, using the fewest merges.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a stack of merged blocks and merge the top block while the order breaks.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from 1 to 200000.",
+      "visual": "sequence"
+    }
+  ]
+}

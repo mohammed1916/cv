@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer each query with the product of a range of powers of two.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split n into the powers of two given by its set bits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A query is valid only when its range lies inside the bit count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is a pair [left, right] with 0 <= left <= right < the number of powers.",
+      "visual": "sequence"
+    }
+  ]
+}

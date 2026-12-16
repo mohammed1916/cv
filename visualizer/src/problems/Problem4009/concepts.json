@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest longest wait for every car to get fuel from two dispensers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the states as layers of fuel levels, and let each car keep only the states that can serve it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A state reached with the same or a better wait is not kept again.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "demand has 1 to 8 integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "fuel has exactly two amounts, each from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

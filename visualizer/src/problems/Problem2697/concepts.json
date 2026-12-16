@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make a string a palindrome with the fewest changes, choosing the smallest letter when there is a tie.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each letter with its mirror position, and set both to the smaller of the two letters.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A middle letter in an odd-length string stays as it is.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 30 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s may contain only lowercase English letters.",
+      "visual": "sequence"
+    }
+  ]
+}

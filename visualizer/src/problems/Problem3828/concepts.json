@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the final element left after repeatedly deleting subarrays from the ends.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the first and last elements and decide which one survives the deletions.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with a \"nums\" array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must have 1 to 30 entries for this visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value must be an integer from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

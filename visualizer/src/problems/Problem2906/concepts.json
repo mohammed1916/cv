@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a grid where each cell holds the product of all other cells, taken modulo 12345.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compute prefix and suffix products over the flattened grid, then combine them for each cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Every product is reduced modulo 12345 at each step.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 4 rows of equal length.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid has at most 12 cells in total.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are integers from 1 to one billion.",
+      "visual": "grid"
+    }
+  ]
+}

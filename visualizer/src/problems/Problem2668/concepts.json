@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find each employee's latest salary record.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Find each employee's highest salary with a grouped maximum, then join back to keep the matching row.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Each employee has one latest row in the output.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The Salary list has at most 14 rows, each with the named columns and a positive employee id.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

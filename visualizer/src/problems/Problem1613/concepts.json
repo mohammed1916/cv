@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the ids that are missing from a run of customer ids.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Generate the number run and mark which values appear among the given ids.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Customer ids are distinct whole numbers from 1 to 60; at most 12 customers.",
+      "visual": "sequence"
+    }
+  ]
+}

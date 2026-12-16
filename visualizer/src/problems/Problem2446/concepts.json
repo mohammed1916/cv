@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two closed time ranges overlap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each range must start no later than the other ends, so compare the start of one with the end of the other.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ranges that only touch at one minute still conflict.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each event is a [start, end] pair of 24-hour HH:MM times, and start is not after end.",
+      "visual": "sequence"
+    }
+  ]
+}

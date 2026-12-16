@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest k for which the permutation can reach sorted order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try candidate k values from large to small and explore the arrangements for each.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A k that fails sends the search to the next smaller k.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a permutation of 0 to n-1 with n from 1 to 7.",
+      "visual": "sequence"
+    }
+  ]
+}

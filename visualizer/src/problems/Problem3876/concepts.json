@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best sequence of distinct integers under the stated rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values and check each candidate sequence against the rule.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums1, a list of distinct integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums1 has 1 to 12 values in this visual.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values must be distinct.",
+      "visual": "sequence"
+    }
+  ]
+}

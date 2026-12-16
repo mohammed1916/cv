@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays that can be removed while the rest stays strictly increasing.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix the kept prefix, then move a pointer into the increasing suffix to count removable middles.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A removal that leaves the array not increasing does not count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

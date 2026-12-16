@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recommend pairs of users who are not friends and share a listened song on the same day.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Count shared songs per pair and day, keep pairs with enough shared songs, then output both directions.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input has Listens and Friendship lists.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "There are at most 60 listen rows and 30 friendships.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each user, song and day combination appears once.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each friendship joins two different integer user ids.",
+      "visual": "graph"
+    }
+  ]
+}

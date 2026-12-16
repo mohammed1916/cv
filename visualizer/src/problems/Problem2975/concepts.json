@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest square area after removing some fences from a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Collect every horizontal and vertical gap, then pick the largest matching pair.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with exactly the keys \"m\", \"n\", \"h_fences\" and \"v_fences\".",
+      "visual": "grid"
+    },
+    {
+      "text": "m and n are integers from 3 to 10.",
+      "visual": "grid"
+    }
+  ]
+}

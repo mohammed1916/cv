@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer path queries on a tree with the fewest weight changes so all edges on each path match.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Root the tree at node 0 and count the weights along each query path.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The cost of a path is its length minus the count of its most common weight.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 10, and edges lists exactly n - 1 [u, v, w] triples.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each weight is an integer from 1 to 26.",
+      "visual": "tree"
+    }
+  ]
+}

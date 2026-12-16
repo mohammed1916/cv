@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest binary subsequence whose value is at most k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the subsequence from the right, keeping a 1 only while the value stays within k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Leading zeros add no value, so they can always be kept.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s must be 1 to 20 binary digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 1000000.",
+      "visual": "sequence"
+    }
+  ]
+}

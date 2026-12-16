@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the blocks of equal values in a sorted array you can query one position at a time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use binary search to find each block boundary, then move past the block.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A sorted array lets equal values sit in one block.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values has 1 to 40 integers from -20 to 20, in nondecreasing order.",
+      "visual": "sequence"
+    }
+  ]
+}

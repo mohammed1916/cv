@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest string reachable with one prefix or suffix reversal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try one prefix or suffix reversal and keep the smallest candidate.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A reversal that makes the string larger is discarded.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a JSON string of 1 to 50 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

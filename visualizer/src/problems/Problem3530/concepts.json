@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order the nodes of a directed acyclic graph to get the largest profit from a valid topological order.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Try each set of already-placed nodes as a bitmask and extend it with each node whose parents are placed.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A node can only be placed after all its parents.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 8 nodes.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is a pair of different nodes, with no repeats.",
+      "visual": "graph"
+    },
+    {
+      "text": "The graph must be acyclic.",
+      "visual": "graph"
+    },
+    {
+      "text": "score needs n integers from 1 to 100000.",
+      "visual": "bars"
+    }
+  ]
+}

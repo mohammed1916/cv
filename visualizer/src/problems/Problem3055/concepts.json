@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the top 5 percent of policies by fraud score inside each state.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Rank the policies inside each state, then keep the top 5 percent, rounded up.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Ranking is done inside one state only, never across states.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Fraud has 1 to 16 rows with unique policy_id values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each state is text and each fraud_score is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide, day by day, which dry day to use for each lake so that no lake floods.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep dry days in a sorted set, and when a lake is full, use the first dry day after its last rain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A dry day is free until a lake needs one, so it is set to 1 by default.",
+      "visual": "sequence"
+    },
+    {
+      "text": "If no dry day fits before the next rain on the same lake, the plan fails.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "rains is a list of 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry is 0 for a dry day or a lake number from 1 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the largest gains up to m times and report the total value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a priority queue of gains.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use {",
+      "visual": "sequence"
+    },
+    {
+      "text": "value and decay must have the same length, 1 to 6.",
+      "visual": "sequence"
+    },
+    {
+      "text": "value entries are integers from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "decay entries are integers from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

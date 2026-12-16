@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the matching pairs after each update changes a range of nums2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each update to nums2, then recount the matching pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 has 1 to 4 values, and nums2 has 1 to 8, each from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are 1 to 8 queries, each an update or a count.",
+      "visual": "sequence"
+    }
+  ]
+}

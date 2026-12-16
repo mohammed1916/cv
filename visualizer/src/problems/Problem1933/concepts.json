@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a digit string splits into equal-value blocks with exactly one block of length two.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the left, testing blocks of length two or three and tracking which prefixes can be split.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Blocks of length three must be all one digit; only one length-two block is allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 20 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest square that fits in the overlap of two rectangles.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compute the overlap width and height of each pair and take the smaller side.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Enter 2 to 8 rectangles as [x1, y1, x2, y2].",
+      "visual": "grid"
+    },
+    {
+      "text": "Each rectangle is [x1, y1, x2, y2] with integers from 0 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each rectangle needs x1 < x2 and y1 < y2 (bottom-left, then top-right).",
+      "visual": "grid"
+    }
+  ]
+}

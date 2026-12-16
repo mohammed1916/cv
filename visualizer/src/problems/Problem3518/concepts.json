@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th smallest palindrome that can be formed by rearranging a palindrome's letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Only the left half matters: build palindromes by choosing letters in order and skipping whole blocks of them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If fewer than k palindromes exist, the answer is empty.",
+      "visual": null,
+      "note": "A short rule; shown in the text."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a palindrome of 1 to 60 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to one million.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write a throttle that runs at most once per wait window and uses the latest call’s arguments.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "The first call runs now, and later calls wait until the window ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the latest waiting call runs when the window ends.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "wait is an integer from 1 to 500.",
+      "visual": "sequence"
+    },
+    {
+      "text": "calls holds at most 8 ascending times from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

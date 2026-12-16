@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest non-decreasing subarray after at most one change.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the runs from each side and combine them at the change.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

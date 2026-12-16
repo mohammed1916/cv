@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the routes from a start city to a finish city when each move uses fuel equal to the distance.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Memoize the count for each (city, fuel left) state so repeated states are reused.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "locations must be an array of 2 to 8 integers.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each location is an integer from 1 to 1000.",
+      "visual": "graph"
+    },
+    {
+      "text": "Locations must be distinct.",
+      "visual": "graph"
+    },
+    {
+      "text": "start must be a valid index into locations.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the names of heavy animals with a chained filter and sort.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "next": {
+    "text": "Build a mask of rows whose weight is over the limit, then sort the kept rows.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with an animals table.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "animals is a list of at most 12 rows here.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "Each row needs name, species, age and weight.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "name and species must be text.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "age and weight must be integers.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ]
+}

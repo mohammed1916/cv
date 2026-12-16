@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of numbers that digit swaps can make equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the reachable words in two rounds, then check each pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 2 to 12 whole numbers from 1 to 999999.",
+      "visual": "sequence"
+    }
+  ]
+}

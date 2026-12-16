@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest palindrome built from a substring of s followed by a substring of t.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try every pair of substrings and keep the longest palindrome they form together.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"s\": \"abc\", \"t\": \"def\"}.",
+      "visual": "grid"
+    },
+    {
+      "text": "s and t each have 1 to 30 letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "s and t use lowercase letters only.",
+      "visual": "grid"
+    }
+  ]
+}

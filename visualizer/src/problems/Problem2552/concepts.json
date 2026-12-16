@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the increasing quadruples of positions in a permutation.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fix a middle pair of positions and multiply the choices on each side, filling a table of pair counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A quadruple needs four distinct positions in increasing order of value pattern.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 4 to 12 values.",
+      "visual": "grid"
+    },
+    {
+      "text": "nums must be a permutation of 1 to its length.",
+      "visual": "grid"
+    }
+  ]
+}

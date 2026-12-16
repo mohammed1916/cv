@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the candidate value from the average of the numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the total and test the rounded average.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each value must be an integer from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

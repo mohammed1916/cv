@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each grid cell, compute its remoteness: the total size of the other groups it cannot reach.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Label each connected group of cells, then sum the sizes of the groups not reachable from each cell.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 6 rows of 1 to 6 values, all the same width.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is -1 (blocked) or an integer from 0 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

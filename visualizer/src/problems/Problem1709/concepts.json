@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the visits for each user, with a note of the visit dates.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "next": {
+    "text": "Sort the users by their visit counts and report the leaders.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are at most 12 visit rows with dates written as YYYY-MM-DD.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    },
+    {
+      "text": "Visit dates must be on or before 2021-01-01.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    }
+  ]
+}

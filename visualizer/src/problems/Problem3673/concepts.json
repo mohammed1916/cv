@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the sessions that are still active at the current minute, given each session's last active minute.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each session's last active minute with now minus the idle limit, and count the ones that are still in range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A session exactly at the idle limit counts as still active.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "now is a minute of the day from 0 to 1439.",
+      "visual": "sequence"
+    },
+    {
+      "text": "idle is a whole number of minutes from 1 to 240.",
+      "visual": "sequence"
+    },
+    {
+      "text": "sessions has 1 to 8 rows with distinct session ids.",
+      "visual": "sequence"
+    }
+  ]
+}

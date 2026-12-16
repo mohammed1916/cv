@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Give each member a category based on their visit count and their charges, and list the members in id order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Attach each purchase to its visit, count visits and charges for each member, then assign the category.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A member with no visits still gets a row, with the lowest category.",
+      "visual": "grid"
+    },
+    {
+      "text": "Members are listed in id order in the output.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Members, Visits and Purchases each have at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "visit_id is unique in Visits.",
+      "visual": "grid"
+    },
+    {
+      "text": "Purchases rows carry a visit_id and a charged_amount.",
+      "visual": "bars"
+    }
+  ]
+}

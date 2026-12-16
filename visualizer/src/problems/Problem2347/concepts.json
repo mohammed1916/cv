@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Classify a five-card poker hand from its ranks and suits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check for a flush first, then count how many cards share each rank.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "ranks must be five integers from 1 to 13.",
+      "visual": "sequence"
+    },
+    {
+      "text": "suits must be five letters from a to d.",
+      "visual": "sequence"
+    }
+  ]
+}

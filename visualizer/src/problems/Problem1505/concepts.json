@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number reachable with at most k swaps of adjacent digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move the smallest digit within reach to the front, paying the swaps it costs.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "num must be a string of 1 to 8 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

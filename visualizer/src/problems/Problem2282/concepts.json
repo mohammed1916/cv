@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many people each cell can see along its row and column.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use monotonic stacks along rows and columns to find the blocking heights.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The height grid is rectangular, with each height from 1 to the limit.",
+      "visual": "grid"
+    }
+  ]
+}

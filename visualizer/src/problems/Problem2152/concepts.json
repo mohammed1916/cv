@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest straight lines that together cover every point.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Take the lowest uncovered point and try every line through it that covers more points.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single point needs one line through it.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to the maximum number of points, given as [x, y] pairs.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each coordinate is an integer within the allowed range.",
+      "visual": "grid"
+    },
+    {
+      "text": "Points must be distinct.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Connect both groups with the cheapest set of edges, tracking the best cost for each set of covered points.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read the full-coverage cell of the cost table after every point has been considered.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each point in both groups must receive at least one edge.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Costs are whole numbers from 0 to 100.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row must have the same length, with 1 to a few entries per row.",
+      "visual": "grid"
+    },
+    {
+      "text": "The cost table must have one row per first-group point.",
+      "visual": "grid"
+    }
+  ]
+}

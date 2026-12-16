@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the sets of branches to keep so that every kept pair stays within maxDistance.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Try each subset of branches and check the shortest paths using only the kept branches.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Only the kept branches and the roads between them count.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 6 and maxDistance is from 1 to 60.",
+      "visual": "graph"
+    },
+    {
+      "text": "roads holds at most 15 [u, v, w] triples with w from 1 to 20.",
+      "visual": "graph"
+    }
+  ]
+}

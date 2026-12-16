@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the minimum operations to reduce n to zero by folding each shifted value into a running result.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each step XORs the current value, then shifts right by one bit to read the next.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero needs no operations, so the result stays at 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Provide one object with a single key, n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is an integer from 0 to 1023.",
+      "visual": "sequence"
+    }
+  ]
+}

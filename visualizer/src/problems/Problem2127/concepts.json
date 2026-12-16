@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Seat the largest group at a round table where each person sits next to their chosen favourite.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Remove people nobody names, count chain depth, then pair two-person cycles or keep the longest longer cycle.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "favorite lists 2 to 8 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each favorite is another employee's index from 0 to n - 1.",
+      "visual": "graph"
+    }
+  ]
+}

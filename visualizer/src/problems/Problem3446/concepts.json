@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort each diagonal of a square matrix in the chosen direction.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Collect each diagonal's values, sort them, and write them back along the same diagonal.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each diagonal is sorted on its own, not with the others.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is square with side 1 to 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cell values are integers from 0 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

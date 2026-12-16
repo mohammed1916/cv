@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill a grid with distinct values that keep each row and column in order, with the largest value as small as possible.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Visit cells from smallest original value to largest and give each the next free value its row and column allow.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Equal original values share a rank, so they can take the same count.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 6 rows of equal length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has 1 to 6 values.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from 1 to 100 and all are distinct.",
+      "visual": "grid"
+    }
+  ]
+}

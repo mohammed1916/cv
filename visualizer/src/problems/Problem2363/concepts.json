@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge two item lists by value, adding the weights of matching values together.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Read the merged totals in value order to produce the final list.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears only once keeps its weight unchanged.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with items1 and items2.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each item list holds 1 to 10 [value, weight] pairs.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each value appears once within its own list.",
+      "visual": "bars"
+    }
+  ]
+}

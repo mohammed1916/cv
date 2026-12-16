@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign robots on a line to factories with repair limits so total travel distance is smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the robots and factories by position, then give each factory the robots nearest to it within its limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "robot is a list of 1 to 5 integer positions from -20 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "factory is a list of 1 to 3 [position, limit] pairs, with limits from 1 to 4.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The total repair limit must cover every robot.",
+      "visual": "bars"
+    }
+  ]
+}

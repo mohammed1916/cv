@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to paint a grid with three colours so that no two neighbours match.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run a dynamic programme over the valid column patterns, since each column depends only on the one before.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

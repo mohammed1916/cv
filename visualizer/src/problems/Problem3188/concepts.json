@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the students who meet the course and grade rules for their major.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Check each student's mandatory courses, elective count and average, then keep those who pass all three.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "A student id must be unique.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each table is a list of rows with a unique integer student id and text fields, within size limits.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

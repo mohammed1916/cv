@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Gather k ones next to each other with the fewest adjacent swaps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "List the positions of the ones and pick a window of k around the median.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each move towards the median reduces the total distance.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 entries, each 0 or 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the number of ones in nums.",
+      "visual": "sequence"
+    }
+  ]
+}

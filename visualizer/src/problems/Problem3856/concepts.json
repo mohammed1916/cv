@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Trim the trailing vowels from a string and report what is left.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the end, skipping vowels until a consonant appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

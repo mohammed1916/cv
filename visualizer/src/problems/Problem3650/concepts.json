@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest path from node 0 to node n minus 1, with reversed arcs allowed.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Take the cheapest node and relax its forward and reversed arcs.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "An unreachable target means the answer is -1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 6 and edges has 1 to 8 [from, to, weight] triples.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge's nodes are in range and the weight is non-negative.",
+      "visual": "graph"
+    }
+  ]
+}

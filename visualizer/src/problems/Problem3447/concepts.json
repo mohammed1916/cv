@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign each element to the first group that divides it, or to none.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each element, scan the groups in order and keep the first match.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "groups has 1 to 8 values, each from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "elements has 1 to 8 values, each from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

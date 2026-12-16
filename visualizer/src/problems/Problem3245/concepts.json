@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the alternating windows on a circle of tiles.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the runs of differing neighbours and count windows of a given size.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "colors has 3 to 10 entries, each 0 or 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is an array.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the index pairs where both of the two inequalities about the values hold.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each pair i less than j against the two inequalities and count the pairs that pass.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pairs are counted once, with the earlier index first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -50 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

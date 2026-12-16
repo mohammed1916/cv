@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query, find the height of the tree after removing the query's subtree, using the two tallest branches.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Record the best and second-best heights at each node, then answer every query from those values.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Node values are distinct integers from 1 to the number of nodes.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use at most 15 nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "Use 1 to 15 queries, each the value of a node in the tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root is a level-order array of up to 64 entries with a non-null root.",
+      "visual": "tree"
+    }
+  ]
+}

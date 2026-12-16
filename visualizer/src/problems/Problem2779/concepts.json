@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of values that can be kept within a spread of two times k after each value moves by at most k.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the values, then slide a window whose first and last values differ by at most twice k, keeping the longest window.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value can be shifted by up to k in either direction, so the window spread is two times k.",
+      "visual": "bars"
+    },
+    {
+      "text": "Sorting lets the window move forward only, so each value is visited once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 entries, each an integer from 0 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

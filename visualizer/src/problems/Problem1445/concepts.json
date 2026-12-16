@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Subtract the orange count from the apple count for each date.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Group the rows by date, total each fruit, then list the differences in date order.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Sales is a list of at most 12 rows.",
+      "visual": null,
+      "note": "A table of rows; no listed visual shows a table."
+    },
+    {
+      "text": "sale_date must be written as YYYY-MM-DD.",
+      "visual": null,
+      "note": "A text format rule; no listed visual shows text."
+    },
+    {
+      "text": "fruit is either apples or oranges.",
+      "visual": null,
+      "note": "A category check; no listed visual shows categories."
+    },
+    {
+      "text": "sold_num is a non-negative integer.",
+      "visual": "bars"
+    }
+  ]
+}

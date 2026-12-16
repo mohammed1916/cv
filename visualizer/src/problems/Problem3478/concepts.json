@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose k elements to maximise the sum of values compatible with the chosen ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the groups, keep the k largest values in the pool, and read the pool total for each group.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 have equal lengths from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to the array length.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest chairs needed when people arrive and leave, given a string of E for arrival and L for leave.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk the string, add one chair for each arrival and remove one for each departure, and keep the peak count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A departure when no one is seated is not allowed by the input.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 50 letters, each E or L.",
+      "visual": "bars"
+    }
+  ]
+}

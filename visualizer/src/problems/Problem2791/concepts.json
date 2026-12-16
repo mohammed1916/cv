@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of nodes in a tree whose letters on the path between them can be rearranged into a palindrome.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Check each pair of nodes: read the letters on the path, count the letters that appear an odd number of times, and count the pair if that number is at most one.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A path with at most one letter that appears an odd number of times can form a palindrome.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each pair is counted once, with the smaller node first.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "parent has 1 to 10 entries, and node 0 is the root with parent -1.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each parent is an earlier node, so the parents form a tree rooted at 0.",
+      "visual": "tree"
+    },
+    {
+      "text": "s has one letter per node.",
+      "visual": "sequence"
+    }
+  ]
+}

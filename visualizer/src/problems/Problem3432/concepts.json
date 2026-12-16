@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the split points where the left and right sums differ by an even number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the split points, track the running left sum, and count splits where the difference is even.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The split must leave at least one element on each side.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

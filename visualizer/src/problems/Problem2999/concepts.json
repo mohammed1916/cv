@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the powerful integers in a range that end with a fixed suffix.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the prefixes that keep every digit within the limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {\"start\": \"digits\", \"finish\": \"digits\", \"limit\": integer, \"s\": \"digits\"}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "start and finish are positive integers without leading zeros.",
+      "visual": "sequence"
+    },
+    {
+      "text": "finish is at most 100000 in this visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "start must not exceed finish.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is a digit string with no leading zero, no longer than finish.",
+      "visual": "sequence"
+    }
+  ]
+}

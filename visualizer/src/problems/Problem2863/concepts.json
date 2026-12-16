@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray whose first value is strictly greater than its last value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each left end, scan from the right end inward and stop at the first right end that is smaller, recording the length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A subarray of length one never counts, because its first and last value are the same.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Once a longer length is found from a left end, nearer right ends cannot beat it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visualization caps the array at a short length.",
+      "visual": "bars"
+    }
+  ]
+}

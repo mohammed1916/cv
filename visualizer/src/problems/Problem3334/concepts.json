@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest factor score of an array after removing one value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Score the full array, then score it again with each element removed, and keep the best.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the visualization cap of values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to the visualization cap.",
+      "visual": "bars"
+    }
+  ]
+}

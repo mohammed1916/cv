@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick two points to maximise the sum of their y values plus their x gap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right and keep the best candidate of y minus x so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only pairs whose x gap is at most k are allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 2 to 12 points as [x, y] pairs with coordinates from -10 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x values must be strictly increasing.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 10.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "At least one neighbouring pair must be within k.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cut the string into pieces that each differ from every piece kept before.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the current piece until it differs from all kept pieces, keep it, then start the next.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A piece that matches a kept piece keeps growing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to a capped length of lowercase English letters.",
+      "visual": "sequence"
+    }
+  ]
+}

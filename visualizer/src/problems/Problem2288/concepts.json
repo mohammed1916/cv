@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply a percentage discount to each word in the sentence that looks like a price, and leave other words alone.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the sentence into words, and for each price word compute the discounted amount in cents, then write it back with two decimals.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word is a price only when it starts with a dollar sign and the rest are digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Words that are not prices stay exactly as they were.",
+      "visual": null,
+      "note": "a text rule with no shape"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with exactly the keys sentence and discount.",
+      "visual": null,
+      "note": "a shape rule"
+    },
+    {
+      "text": "sentence is 1 to 80 characters of lowercase letters, digits and dollar signs, with single spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "discount is an integer from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

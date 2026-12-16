@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Deliver boxes to ports in the fewest trips, limited by box count and total weight.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Price each trip that ends at a box, checking the box and weight limits.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input must have exactly the keys boxes, ports_count, max_boxes and max_weight.",
+      "visual": null,
+      "note": "A key-set check; no listed visual shows it."
+    },
+    {
+      "text": "ports_count is an integer from 1 to 5, max_boxes from 1 to 5, and max_weight from 1 to 10.",
+      "visual": "bars"
+    },
+    {
+      "text": "boxes lists 1 to 8 [port, weight] pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each port is from 1 to ports_count, and each weight is from 1 to max_weight.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of nodes whose combined degree passes each query threshold, using sorted degrees.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Sort the degrees and use two pointers to count pairs for each threshold.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A pair of nodes is counted once, with smaller number first.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each edge is two different nodes from 1 to n.",
+      "visual": "graph"
+    },
+    {
+      "text": "n is an integer from 2 to 8 in this visual.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges needs 1 to 12 pairs.",
+      "visual": "graph"
+    }
+  ]
+}

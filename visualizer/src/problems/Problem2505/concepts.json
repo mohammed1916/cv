@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the set of sums reachable from the numbers and OR them together.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Bring the next number into the choices and mark each new sum as reachable.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each reachable sum is marked once and never re-counted.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 6 numbers, each a whole number from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The sum of nums is at most 54 in this view.",
+      "visual": "bars",
+      "note": "Visualization cap, not the official limit."
+    }
+  ]
+}

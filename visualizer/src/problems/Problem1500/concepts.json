@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate users joining, leaving and requesting chunks, in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "A new user takes the smallest free id, and a request lists every owner of the chunk.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 20 operations, each join, leave or request.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A join lists up to 5 chunk numbers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A request names a user id and a chunk from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

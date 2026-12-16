@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the good integers between l and r, where a good integer's digits meet the rule for k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count good integers up to each bound with a memoized digit walk, then subtract the lower count from the upper count.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The bounds l and r are both included in the count.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "l, r and k are integers with 10 at most l at most r at most 5000.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 0 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

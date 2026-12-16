@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the array can be made strictly increasing by subtracting primes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Subtract the largest prime that keeps each value above its predecessor.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that cannot exceed its predecessor makes the answer false.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 values, each an integer from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

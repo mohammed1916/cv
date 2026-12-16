@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the best set of non-overlapping intervals by weight, trying combinations of up to four.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each candidate group is scored, and the highest score is returned.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Consider groups of at most four intervals that share no point.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each interval is [start, end, weight] with integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each interval needs 1 <= start <= end and weight at least 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use an object with an intervals list.",
+      "visual": "sequence"
+    }
+  ]
+}

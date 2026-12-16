@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest index where the left and right parts share the same dominant value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the majority value, then move the split right while tracking its counts on each side.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums is an array of 2 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 1000.",
+      "visual": "bars"
+    },
+    {
+      "text": "nums must contain a value that appears more than half the time.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the arrays that satisfy the k-even condition.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use the parity of a*b - a - b to decide which pairs count.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 12.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "m is a whole number from 1 to 30.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "k is a whole number from 0 to 11.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

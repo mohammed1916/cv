@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number that is at least num and whose digit product is divisible by t.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split t into powers of 2, 3, 5 and 7, then build the smallest digit string that covers those powers.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prime factor other than 2, 3, 5 or 7 makes the answer impossible.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a positive integer string of at most 6 digits without leading zeros.",
+      "visual": "sequence"
+    },
+    {
+      "text": "t is an integer from 1 to the visual limit.",
+      "visual": "sequence"
+    }
+  ]
+}

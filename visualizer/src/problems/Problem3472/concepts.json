@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest palindromic subsequence of a string after at most k letter changes.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of intervals, shortest first, and let each cell use the best of its neighbours.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 lowercase letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 0 to 30.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest difference across all cut positions of the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test each cut position and recheck both parts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A cut that leaves a part with a bad run is rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 20 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

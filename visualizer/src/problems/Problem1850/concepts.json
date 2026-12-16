@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th wonderful integer above num, using rearrangements of its digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Step to the next digit arrangement k times, keeping the result each time.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "num is a digit string of 2 to 10 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num must have at least k larger arrangements.",
+      "visual": "sequence"
+    }
+  ]
+}

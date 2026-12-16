@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the bad pairs, where the index gap differs from the value gap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count, for each position, the earlier positions that make a matching difference, then subtract.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pairs with equal differences are good and are not counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from 0 up to the value cap.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort only the vowels in a string, keeping consonants in place.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect the vowels, sort them, and place them back in their slots.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 English letters.",
+      "visual": "sequence"
+    }
+  ]
+}

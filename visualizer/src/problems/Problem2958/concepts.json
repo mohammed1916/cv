@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray where each value appears at most k times, using a sliding window and a tally.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the window to the right, and move the left edge when a value goes over k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value may appear at most k times in the window.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with an integer array nums and an integer k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value in nums must be an integer from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide the winner of a two-player game in which some turns score double pins.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Score each turn, doubling a pin count when the rule applies, and compare the two running totals.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal totals at the end give a tie.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each player has 1 to 10 turns, and both players have the same number of turns.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each pin count is an integer from 0 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

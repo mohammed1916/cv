@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Score each element with a fixed k value, then find the best total from the scores.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each element's score is computed and the total is compared across the array.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each value must be an integer from 1 to the visual's maximum.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each value must be an integer from 1 to the visual's maximum.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use a JSON array of 1 to the visual's maximum values.",
+      "visual": "sequence"
+    }
+  ]
+}

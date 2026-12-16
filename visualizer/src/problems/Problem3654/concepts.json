@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove blocks whose sums are divisible by k and report the remaining sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track prefix sums modulo k to find removable blocks.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

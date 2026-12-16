@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to reach the last index by jumping over peaks, using stacks to track the candidate sources.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each index pops the stacks whose candidates it beats, then records its own cost.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The last index is always reachable from the first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums and costs need the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each array has 2 to a fixed maximum number of entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums holds whole numbers from 0 to the visual's maximum.",
+      "visual": "sequence"
+    }
+  ]
+}

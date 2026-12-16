@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose how many rotations to run so that the boarding profit is as high as possible, or report -1.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each rotation boards up to four waiting groups, pays the running cost, and adds the earned profit to the total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No rotation is needed if none makes a profit.",
+      "visual": "bars"
+    },
+    {
+      "text": "Groups that do not fit this rotation wait in the queue for the next one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "customers holds 1 to 20 group sizes.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each group size is an integer from 0 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "boardingCost and runningCost are integers from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

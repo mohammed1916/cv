@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the distinct titles of kid-friendly movies that aired in June 2020.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep content rows that are kid-friendly movies, then keep airings inside June 2020.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An airing outside June 2020 never reaches the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "content has at most 12 rows, each with an integer id, a title and Kids_content Y or N.",
+      "visual": "sequence"
+    },
+    {
+      "text": "tv_program has at most 30 airings with a YYYY-MM-DD date and an integer content_id.",
+      "visual": "sequence"
+    }
+  ]
+}

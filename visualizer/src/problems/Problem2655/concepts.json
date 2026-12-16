@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximal ranges of cells that no given range covers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the covered ranges by their left end and move a cursor past each one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Cells between the cursor and the next covered range are uncovered.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 30, and ranges holds at most 12 [l, r] pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each range needs 0 <= l <= r <= n - 1.",
+      "visual": "sequence"
+    }
+  ]
+}

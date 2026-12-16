@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join two lists of objects by id, merging the values of any id that appears in both.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Insert each object from the first list by id, then merge matching objects from the second list.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "When an id appears in both lists, the second list's values overwrite the first's.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr1 and arr2 each hold 1 to 8 objects.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each object has an integer id from 1 to 50, and each id appears once per list.",
+      "visual": "grid"
+    },
+    {
+      "text": "Other values are integers from 0 to 99.",
+      "visual": "grid"
+    }
+  ]
+}

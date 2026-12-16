@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find customers whose spending clears the threshold in both of two months.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Total each customer's spending per month, then keep those above the threshold in both.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "A customer missing from one month is excluded.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "At most 12 customers, 12 products and 30 orders, with integer ids.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    },
+    {
+      "text": "Dates use YYYY-MM-DD and quantities are not negative.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

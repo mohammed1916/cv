@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest swaps needed to move every zero to the end of the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pair each misplaced zero at the front with a misplaced value at the back; one swap per pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zeros already in the last slots need no swap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 digits from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

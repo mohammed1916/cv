@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Resolve a value only after a set number of milliseconds.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start a timer, then pass the stored value to the resolve step.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "value can be any JSON value.",
+      "visual": null,
+      "note": "A free-form value has no matching visual."
+    },
+    {
+      "text": "ms is a non-negative whole number.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

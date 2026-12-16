@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum sum of a mountain triplet in an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep prefix minima and suffix minima, and check each middle peak.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "each nums value must be an integer from 1 to 100000000",
+      "visual": "sequence"
+    }
+  ]
+}

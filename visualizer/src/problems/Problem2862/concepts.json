@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of values at indices whose products are perfect squares.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Group indices by their square-free part, then take the largest group sum.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Indices in the same group multiply to a perfect square.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers from 1 to 1000000000.",
+      "visual": "bars"
+    }
+  ]
+}

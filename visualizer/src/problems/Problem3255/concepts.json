@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the power of every window of k consecutive values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track how long each run of consecutive increasing values is, then check the window.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 40 values, each from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 1 to the length of nums.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

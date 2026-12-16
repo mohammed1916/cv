@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Share the send and open time within each age bucket.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Join each user to an age bucket, then total send and open time per bucket, ignoring other activity types.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Other activity types are ignored.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Activities has at most 14 rows and Age at most 10, each with the required integer and text fields.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

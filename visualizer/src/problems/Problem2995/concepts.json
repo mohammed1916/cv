@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the users who went from viewing to streaming.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find each user's earliest session, then look for a later streamer session.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A user whose first session was streaming is not counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Sessions holds 1 to 12 rows with session_type Viewer or Streamer.",
+      "visual": "sequence"
+    }
+  ]
+}

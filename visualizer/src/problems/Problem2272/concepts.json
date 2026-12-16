@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest variance between any two letters, using a running best for each pair of letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the string for each pair, resetting the running window when it no longer helps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair needs both letters to appear, otherwise its variance is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with one key, s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

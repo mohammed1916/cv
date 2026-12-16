@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many arrivals must be discarded when a fixed number of slots is available.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Process arrivals in order and discard any that find no free slot.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Only arrivals beyond the available slots are discarded.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with arrivals, w and m.",
+      "visual": "bars"
+    },
+    {
+      "text": "arrivals has 1 to 20 item types from 1 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "m is an integer from 1 to w.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove each word that is an anagram of the word just before it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the letters of each word and compare with the last kept word.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only neighbouring words are compared, so a word can return after a different word.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words is a list of 1 to 20 strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word has 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

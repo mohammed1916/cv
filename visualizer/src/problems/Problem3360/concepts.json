@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide who wins a stone-removal game that starts with n stones, where each turn removes a fixed number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each turn removes the next required amount from the stone pile, and the player who cannot move loses.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The player facing too few stones to move loses.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split a number list into alternating-xor partitions that end with each target value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the prefixes and add the ways that end with each target, using the running counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "nums has at most 10 values in this visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with a nums array and integers target1 and target2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums values are integers from 0 to 15.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums needs 1 to 10 values in this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

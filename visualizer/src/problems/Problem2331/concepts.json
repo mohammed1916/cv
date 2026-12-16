@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evaluate a binary tree whose leaves are true or false and whose inner nodes combine them.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Evaluate the children first, then combine their results at the parent.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The tree is a level-order list of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Leaves hold 0 or 1, meaning false or true.",
+      "visual": "tree"
+    },
+    {
+      "text": "Inner nodes hold 2 (OR) or 3 (AND) and have exactly two children.",
+      "visual": "tree"
+    }
+  ]
+}

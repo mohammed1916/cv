@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return a function that gives the same string however it is called.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Create the function once, then call it with any arguments and read the same result.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "calls has 1 to 6 entries, each a list of up to 4 arguments.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a knight’s tour that visits every square of a small board exactly once.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "From the start square, try each knight move and backtrack when a square leads nowhere.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Some boards have no tour, so the search can fail.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "rows and cols are integers from 1 to 5.",
+      "visual": "grid"
+    },
+    {
+      "text": "start is a [row, column] pair inside the board.",
+      "visual": "grid"
+    }
+  ]
+}

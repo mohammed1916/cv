@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove a suspicious method together with every method that calls into the removed set.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Mark the suspicious method, mark everything it invokes, and check which methods call into the marked set.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 10, the number of methods.",
+      "visual": "graph"
+    },
+    {
+      "text": "k is a method number from 0 to n minus 1.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each invocation is a pair of method numbers from 0 to n minus 1.",
+      "visual": "graph"
+    }
+  ]
+}

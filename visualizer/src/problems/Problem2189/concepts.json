@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to build a house that uses exactly n cards, where each row of triangles can be used once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start with one empty house, then add each row in turn, updating the count for every card total from high to low.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With zero cards there is one way: the empty house.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A row costs a fixed number of cards, so only totals that are large enough can use it.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 40.",
+      "visual": "bars"
+    }
+  ]
+}

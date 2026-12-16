@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the tree nodes whose distances to three marked nodes form a right triangle.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute distances from each target by a search, then test the squares.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The tree has 3 to 14 nodes and n minus 1 edges.",
+      "visual": "tree"
+    },
+    {
+      "text": "x, y and z are three different nodes.",
+      "visual": "tree"
+    }
+  ]
+}

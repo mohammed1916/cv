@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one original string can produce both encoded strings, where digit runs stand for skipped characters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk both encodings together with a count of pending skipped characters, trying each option and skipping any state seen before.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A digit run cannot start with zero, and skipped counts stay within the bound used by the visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each encoded string has 1 to 40 lowercase letters or digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A number inside the string has no leading zero and is at most 999.",
+      "visual": "sequence"
+    }
+  ]
+}

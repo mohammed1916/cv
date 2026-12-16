@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest square window whose rows, columns and both diagonals share one sum.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each window of the current size, starting from the largest size and moving smaller.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 5 rows and 1 to 5 columns, with every row the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each grid value is a digit from 0 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

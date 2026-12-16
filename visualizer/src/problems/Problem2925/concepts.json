@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove a set of connected parts of the tree so the score, the total minus the kept values, is as large as possible.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Root the tree at node 0, handle children before parents, and at each node keep the smaller of keeping it or keeping its children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each node is either kept or its children are kept, so the cost is the smaller of the two.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root's best value decides the final score.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values has 2 to 10 integers, each from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "edges describes a tree on those nodes.",
+      "visual": "tree"
+    }
+  ]
+}

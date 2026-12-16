@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the non-empty subsets in which no two numbers differ by exactly k.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the numbers in order, deciding whether each one joins the subset, and skip any choice that clashes with one already picked.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The empty subset is not counted.",
+      "visual": "tree"
+    },
+    {
+      "text": "Numbers that differ by k cannot be together, so each choice rules some others out.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 integers, each from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

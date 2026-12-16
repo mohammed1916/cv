@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the triplets where the middle value has the target value on both sides, using counts from both directions.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each middle value, multiply the counts on its left and right.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Values are integers from 0 to 100.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an array nums of 3 to 30 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Values are integers from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

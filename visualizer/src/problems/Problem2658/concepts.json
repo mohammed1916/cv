@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total of fish collectable from one connected patch of water in a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Scan the grid, and from each unvisited water cell gather every connected water cell.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid is at most 7 by 7 and rectangular.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is an integer from 0 to 10, where 0 is land.",
+      "visual": "grid"
+    }
+  ]
+}

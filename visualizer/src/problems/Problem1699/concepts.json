@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the calls and total duration for each pair of people, ignoring the order of the two names.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Give each call a sorted pair key and add its count and duration to that pair's running total.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A call from A to B and a call from B to A belong to the same pair.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with a Calls list of at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each call needs integer from_id and to_id and a non-negative integer duration.",
+      "visual": "grid"
+    }
+  ]
+}

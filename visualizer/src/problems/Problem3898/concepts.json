@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the vertex degrees from an adjacency matrix.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the nonzero entries in each row.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use {",
+      "visual": "grid"
+    },
+    {
+      "text": "The matrix must be square.",
+      "visual": "grid"
+    },
+    {
+      "text": "Entries must be 0 or 1.",
+      "visual": "grid"
+    },
+    {
+      "text": "Diagonal entries must be 0 (no self-loops).",
+      "visual": "grid"
+    }
+  ]
+}

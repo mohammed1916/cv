@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum XOR over pairs that are strong, where two values are strong when their gap is at most the smaller value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the numbers and slide a window so that each pair inside it can be compared.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

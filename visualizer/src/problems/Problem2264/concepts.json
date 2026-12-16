@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest three-digit string made of one repeated digit inside a digit string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each window of three digits, and keep the largest window that is one repeated digit.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with exactly one key, num.",
+      "visual": null,
+      "note": "A key-set check; no listed visual shows it."
+    },
+    {
+      "text": "num is a string of 3 to 30 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num may only contain the digits 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

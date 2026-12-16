@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest divisions that make the array non-decreasing, where each division replaces a value with its smallest divisor.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Work from the right, and divide each value only as far as needed to stay at most the next value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prime value cannot shrink below one and cannot be fixed by division.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 whole numbers from 1 to 1000000.",
+      "visual": "bars"
+    }
+  ]
+}

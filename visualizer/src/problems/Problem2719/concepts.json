@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the integers between two digit strings whose digit sum falls in a given range.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count how many integers up to each bound have a digit sum in range, then subtract to get the count between them.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Both bounds are included in the count.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A digit sum that is too small or too large is never counted.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num1 and num2 are digit strings of 1 to 4 characters, with no leading zeros.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num1 must not be greater than num2.",
+      "visual": "bars"
+    },
+    {
+      "text": "The input is a JSON object with num1, num2, min_sum and max_sum.",
+      "visual": null,
+      "note": "a format rule"
+    }
+  ]
+}

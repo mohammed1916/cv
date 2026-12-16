@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete every copy of one chosen value, then find the largest sum of a contiguous run that remains.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try each value to delete, find the best run in what remains, and keep the largest sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Deleting nothing is also allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from -9 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count, for each query range, the words that start and end with a vowel.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build running totals of vowel-bounded words, then subtract two totals to get each range count.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "words is an array of 1 to 10 lowercase words of up to 6 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries is an array of 1 to 10 [l, r] pairs with 0 <= l <= r < words length.",
+      "visual": "sequence"
+    }
+  ]
+}

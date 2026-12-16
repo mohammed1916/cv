@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest common ancestor of two values in a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Start two walkers at p and q and move them up until they meet.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "root is a level-order tree, and p and q must both be values in it.",
+      "visual": "tree"
+    }
+  ]
+}

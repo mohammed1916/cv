@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Shift each letter of a string forward by k places, wrapping around the alphabet.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each position takes the letter k places ahead, wrapping from z back to a.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k is an integer from 1 to 20 in this visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with s and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

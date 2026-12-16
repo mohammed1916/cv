@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the largest number of groups that can be formed with growing sizes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Form a group one student larger than the last while enough students remain.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A group larger than the students left is not formed.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grades has 1 to 12 entries, each an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

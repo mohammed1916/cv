@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute each lot's total parked minutes and the hourly rate for each car and lot.",
+    "visual": null,
+    "note": "A table of parking rows; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Turn each entry and exit pair into minutes, then total the minutes and fees per lot and car.",
+    "visual": null,
+    "note": "A table of parking rows; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a ParkingTransactions table.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "IDs and times are integers, and exit_time is after entry_time within one day.",
+      "visual": "sequence"
+    },
+    {
+      "text": "fee_paid is a non-negative number.",
+      "visual": "bars"
+    }
+  ]
+}

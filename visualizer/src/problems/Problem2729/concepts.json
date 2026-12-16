@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether n, 2n and 3n together use each digit from 1 to 9 exactly once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Join n, 2n and 3n into one string, then count each digit.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A zero digit means the number is not fascinating.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 100 to 999.",
+      "visual": "sequence"
+    }
+  ]
+}

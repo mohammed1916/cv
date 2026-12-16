@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the tree into the largest number of pieces with equal sums, then count them.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Measure each connected piece from a start node and add its best level count.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An odd cycle inside one level makes grouping impossible.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values has 1 to 10 nodes, each an integer from 1 to 50.",
+      "visual": "tree"
+    },
+    {
+      "text": "Edges join two different nodes and connect every node.",
+      "visual": "tree"
+    }
+  ]
+}

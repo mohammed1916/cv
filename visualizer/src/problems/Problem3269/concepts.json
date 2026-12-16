@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the arrays whose integers follow the parity rules.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the smallest integer above each value with the matching parity.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 hold only 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a counter that can be incremented, decremented and reset.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each operation in order and track the value after each one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "ops is a list of at most 20 items, each increment, decrement or reset.",
+      "visual": "sequence"
+    }
+  ]
+}

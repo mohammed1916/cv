@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the users who posted on selected February dates.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "next": {
+    "text": "Keep dates 1 to 28 February and place each user on their own calendar row.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each row is [post_id, user_id, post_date].",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "post_id and user_id are integers.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ]
+}

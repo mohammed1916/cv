@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the most non-overlapping palindromes of length at least k, using a table of the best count for each prefix.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each end position considers whether the last palindrome ends there, and keeps the larger count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Palindromes must not overlap, and each must be at least k long.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a lowercase string s and an integer k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be from 1 up to the length of s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must have 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

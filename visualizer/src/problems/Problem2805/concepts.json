@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Schedule a repeating timer whose waiting time grows each round until it is cancelled.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each round waits delay plus period times the count, then reschedules itself.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with integer delay, period and cancelTime, for example {\"delay\":50,\"period\":20,\"cancelTime\":225}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "delay and period are from 20 to 250.",
+      "visual": "sequence"
+    },
+    {
+      "text": "cancelTime is from 0 to 1000 milliseconds.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest length the array can shrink to by repeatedly removing pairs, using the smallest value as the test.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the smallest value, then check whether any value fails to be a multiple of it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If one value is not a multiple of the smallest, the answer is 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the visual cap of values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a positive integer within the visual cap.",
+      "visual": "sequence"
+    }
+  ]
+}

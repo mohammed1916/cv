@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most energy collected over the hours when you may switch drinks at a cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the best energy ending on each drink at each hour, then take the larger final value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A switch costs the hour in between, so staying and switching are compared each hour.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both drinks have the same number of hours, from 1 to 8, with values from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

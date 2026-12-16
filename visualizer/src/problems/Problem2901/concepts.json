@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest chain of words where each word links to the previous one, with groups alternating.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each word, keep the longest chain that ends at it, reusing earlier words that can sit just before it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every word on its own is a chain of length one.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The longest chain is read back through its links.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words holds up to the cap of lowercase words of 1 to 3 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "groups has one 0 or 1 for each word.",
+      "visual": "bars"
+    }
+  ]
+}

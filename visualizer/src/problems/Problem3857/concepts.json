@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the least cost of splitting n units into single units, where each split costs the product of its parts.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Try every split of each part and keep the cheapest total cost.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "One unit costs nothing.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 30.",
+      "visual": "tree"
+    }
+  ]
+}

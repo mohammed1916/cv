@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run all tasks at once, then collect each result in input order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each task writes its value into its own slot after its delay.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The results keep the input order, not the finishing order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tasks is a list of {value, delay} objects with non-negative delays.",
+      "visual": "sequence"
+    }
+  ]
+}

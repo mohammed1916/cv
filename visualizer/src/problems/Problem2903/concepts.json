@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a pair of indices that satisfy both an index gap and a value gap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan pairs of positions and check the index and value thresholds together.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object such as {\"nums\":[5,1,4,1],\"indexDifference\":2,\"valueDifference\":4}.",
+      "visual": "sequence"
+    }
+  ]
+}

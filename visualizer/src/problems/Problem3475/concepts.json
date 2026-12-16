@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flag each sample whose DNA sequence matches a pattern, sorted by sample id.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test the start, then the end, then look for three identical bases in a row.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A sample is listed once even when several tests match.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "samples has at most 12 rows with unique integer sample_id values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "dna_sequence uses only A, C, G and T, up to 30 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

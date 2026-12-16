@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each index, count later values of the opposite parity that are strictly smaller than it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the right, keeping sorted shelves for each parity, and count the smaller values on the opposite shelf.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a nums list.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 1 to 12 integers from -9 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

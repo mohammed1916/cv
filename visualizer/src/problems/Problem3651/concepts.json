@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum cost to reach the bottom-right cell of a grid using at most k teleports.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use one layer of the grid per teleport count, and carry the cheapest cost to each cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Layer zero uses no teleports.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 4 rows and 1 to 4 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is a digit from 0 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is from 0 to 2.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

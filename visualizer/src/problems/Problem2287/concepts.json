@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many full copies of the target can be made from the letters of s.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each letter in s and in the target; the answer is the smallest ratio of available to needed.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A letter missing from s makes the answer zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and target are lowercase letters within their length caps.",
+      "visual": "bars"
+    }
+  ]
+}

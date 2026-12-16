@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track which indices hold each number so a query can return the smallest index that matches.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "A change moves an index from its old number's set to the new one, and a find returns the smallest index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A find with no matching index returns -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use between 1 and 30 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A change is [change, index, number], and a find is [find, number].",
+      "visual": "sequence"
+    },
+    {
+      "text": "index is an integer from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

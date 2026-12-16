@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number whose total price of set bits stays within k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the set bits at positions divisible by x, then build running totals up to k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Positions are counted from 1, so bits at x, 2x and so on carry a price.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is from 1 to 200, and x is from 1 to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

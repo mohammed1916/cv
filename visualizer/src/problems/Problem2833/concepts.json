@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the furthest position reachable from the origin using L, R and blank moves.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the L and R moves, then use the blanks to go in the farther direction.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "moves has 1 to 50 characters, each L, R or underscore.",
+      "visual": "sequence"
+    }
+  ]
+}

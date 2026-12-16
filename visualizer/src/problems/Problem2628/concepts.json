@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two JSON-like values are deeply equal.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compare the two values by type, then by contents, recursing into arrays and objects.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each value stays within the nesting depth and node limits set in the code.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with o1 and o2 JSON values.",
+      "visual": "tree"
+    }
+  ]
+}

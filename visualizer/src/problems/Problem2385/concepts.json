@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many minutes an infection needs to reach every node of a binary tree from one start node.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Infect the start node at minute 0, then spread to neighbours one minute at a time.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is the last minute that infects a node.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a level-order array of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are distinct integers from 1 to 100, or null.",
+      "visual": "tree"
+    }
+  ]
+}

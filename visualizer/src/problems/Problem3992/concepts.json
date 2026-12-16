@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange the letters of a string so that every y appears before every x.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move every y to the front group, keep the other letters in place, and place x after them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "x and y must be different letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x and y are each one lowercase letter.",
+      "visual": "sequence"
+    }
+  ]
+}

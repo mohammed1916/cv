@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest value changes so every pair of mirrored positions has the same difference.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pair outer and inner positions, try each common difference, and count the cheapest change per pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair that already matches costs nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has an even length from 2 to 8, values from 0 to k, and k is from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest score after swapping one subarray between two arrays.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the best gain in each direction with a running subarray sum, then combine them.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 have the same length, from 1 to 16.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

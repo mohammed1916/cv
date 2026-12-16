@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a word whose pairwise longest-common-prefix table matches the given matrix.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Assign letters greedily to positions that share a prefix, then compute the table of the candidate word and compare every cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "More than 26 distinct letters makes the answer impossible.",
+      "visual": "bars"
+    },
+    {
+      "text": "If any cell disagrees with the candidate's table, no string matches.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "lcp is a square matrix of size 1 to 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each entry is an integer from 0 to n.",
+      "visual": "bars"
+    }
+  ]
+}

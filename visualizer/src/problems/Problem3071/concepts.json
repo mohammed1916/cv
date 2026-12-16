@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that turn a grid into the letter-Y pattern.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the cells that must change for each value in the Y shape and pick the cheapest.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON grid of odd size from 3 to 7.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid is square with values 0, 1 or 2.",
+      "visual": "grid"
+    }
+  ]
+}

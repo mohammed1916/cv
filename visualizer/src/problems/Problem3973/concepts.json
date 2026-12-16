@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer XOR queries over pairs of tree nodes that carry gates.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Find where each start node is, climb by depth, and combine the jump matrices for the counts.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A long climb is built from jumps of doubling length.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "parent is one tree rooted at node 0 with 2 to 15 nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "gates has one entry per node.",
+      "visual": "tree"
+    }
+  ]
+}

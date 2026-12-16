@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest multiple of k, above k, that uses only the two allowed digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build candidates from the allowed digits in increasing order and check each one against the multiple rule.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If only zero is allowed, no positive number can be built.",
+      "visual": null,
+      "note": "A short rule; the text states it."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is a positive integer up to one million.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "Each allowed digit is an integer from 0 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

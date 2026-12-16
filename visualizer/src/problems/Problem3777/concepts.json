@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the deletions a range needs to become alternating, without changing the string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply flip queries to the string, then answer each range query by counting mismatches with the two alternating patterns.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A flip changes the string for later queries only.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 characters from A and B, with 1 to 8 queries.",
+      "visual": "sequence"
+    }
+  ]
+}

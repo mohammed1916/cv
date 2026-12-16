@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many words are a prefix of the string s.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Check whether s starts with the next word.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word longer than s cannot be a prefix.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words has 1 to 10 lowercase words of up to 10 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the orders whose largest quantity is above the average of the per-order largest quantities.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find the largest quantity per order, average those maxima, then keep the orders above the average.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with an OrdersDetails table.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "order_id is an integer from 1 to 20, product_id from 1 to 200, and quantity from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

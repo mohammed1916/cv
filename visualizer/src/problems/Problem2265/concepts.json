@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the nodes whose value equals the average of their subtree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute each subtree sum and count bottom-up, then compare with the node value.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a level-order tree, for example {\"tree\":[4,8,5,0,1]}.",
+      "visual": "tree"
+    },
+    {
+      "text": "tree has 1 to 15 entries and a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are integers from 0 to 50, or null.",
+      "visual": "tree"
+    }
+  ]
+}

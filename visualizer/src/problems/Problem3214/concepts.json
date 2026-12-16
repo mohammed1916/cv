@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "From a transactions table, pair up product-year summaries and report the matching sales pairs.",
+    "visual": null,
+    "note": "A table of transactions; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Group rows by product and year, then match the groups that form a pair.",
+    "visual": null,
+    "note": "A table of transactions; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a user_transactions table.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "transaction_date uses YYYY-MM-DD.",
+      "visual": null,
+      "note": "A text format rule; no listed visual shows text."
+    },
+    {
+      "text": "spend is a non-negative integer.",
+      "visual": "bars"
+    }
+  ]
+}

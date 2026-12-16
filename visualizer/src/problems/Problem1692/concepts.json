@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split n items into k groups, using a table of subproblems.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill the table row by row, where each cell adds the new group choice to the previous row.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with n and k.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use integers with 1 <= k <= n <= 12.",
+      "visual": "grid"
+    }
+  ]
+}

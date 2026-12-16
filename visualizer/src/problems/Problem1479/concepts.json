@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Total each item category's sales by weekday from the order dates.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Map each order date to a weekday and add the quantity to that category's total.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use Items and Orders lists.",
+      "visual": "bars"
+    },
+    {
+      "text": "Use at most 12 items and 20 orders.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each item needs an integer item_id and an item_category.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each order needs integer order_id, item_id and a non-negative quantity.",
+      "visual": "bars"
+    }
+  ]
+}

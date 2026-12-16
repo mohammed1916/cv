@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Arrange a flat list of values into a matrix that snakes down even columns and up odd columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill each column in turn, going down on even columns and up on odd columns.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If the row and column counts do not multiply to the list length, the answer is an empty list.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "rowsCount and colsCount are integers from 1 to 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "arr is a list of at most 64 integers.",
+      "visual": "grid"
+    }
+  ]
+}

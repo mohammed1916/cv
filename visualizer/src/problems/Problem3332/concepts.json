@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most points a tourist can collect over the days, staying or travelling.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep the best score for ending each day in each city, moving the day forward with a stay or a travel.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each day the tourist stays or travels, never both.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and k are from 1 to 6, with score tables of matching sizes.",
+      "visual": "grid"
+    }
+  ]
+}

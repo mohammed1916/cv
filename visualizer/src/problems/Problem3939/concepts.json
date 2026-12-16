@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the valid subsets of a rooted tree with sums taken modulo k.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Process nodes from the leaves upward and combine the subset counts at each node.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The tree has between one and eight nodes.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use {\"parent\": [...], \"nums\": [...], \"k\": k}.",
+      "visual": "tree"
+    },
+    {
+      "text": "The tree must have 1 to 8 nodes for the visualization.",
+      "visual": "tree"
+    },
+    {
+      "text": "nums must have one value per node.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node 0 is the root, so parent[0] must be -1.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each parent index must be smaller than its child index.",
+      "visual": "tree"
+    }
+  ]
+}

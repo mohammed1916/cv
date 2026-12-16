@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximize the points two mice earn while one of them may take k rewards.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Give the second mouse the reward gaps it prefers and sum the chosen totals.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with reward1, reward2 and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "reward1 and reward2 must be equal-length arrays of 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Rewards are integers from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 0 to the number of cheese types.",
+      "visual": "sequence"
+    }
+  ]
+}

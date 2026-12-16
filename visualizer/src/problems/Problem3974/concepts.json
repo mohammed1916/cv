@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total from choosing k values and multiplying them by the multipliers.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Take the k largest values and pair the largest with the largest multiplier.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Only k values are selected.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 1 to 20, and k is from 1 to the length.",
+      "visual": "bars"
+    }
+  ]
+}

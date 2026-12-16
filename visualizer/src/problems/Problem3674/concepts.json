@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations to make all values equal using AND.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check whether the values are already equal, then AND them together.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An AND of all the values decides whether one operation is enough.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from 1 to 31.",
+      "visual": "sequence"
+    }
+  ]
+}

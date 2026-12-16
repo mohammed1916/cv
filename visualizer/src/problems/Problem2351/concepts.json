@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the letter whose second copy appears earliest in the string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right, keeping a set of letters seen; the first repeat is the answer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter that never repeats is ignored.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string is 2 to 50 lowercase letters, and at least one letter repeats.",
+      "visual": "sequence"
+    }
+  ]
+}

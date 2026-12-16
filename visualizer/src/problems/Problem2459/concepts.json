@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves that sort a permutation using the empty slot 0.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Follow each cycle of misplaced values and swap them through the empty slot.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A cycle that does not contain 0 costs one extra move.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a permutation of 0 to n-1 with n from 1 to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

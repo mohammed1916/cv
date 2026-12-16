@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep the set of positive integers that are not yet taken, and hand out the smallest one on each pop.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "A returned value joins a heap of freed numbers, which is checked before the running counter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The set is infinite, so the counter covers numbers that were never taken.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Operations are popSmallest or addBack.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use at most 40 popSmallest calls.",
+      "visual": "sequence"
+    },
+    {
+      "text": "addBack takes one integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

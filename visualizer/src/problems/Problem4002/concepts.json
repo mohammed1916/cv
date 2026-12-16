@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to cut n into k positive parts, with the answer depending on whether n minus k is even.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compute the binomial coefficient C(a, b) for the needed sizes and combine the even and odd cases.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "When n minus k is odd, only the odd-sized cases are counted.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 30.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 1 to n.",
+      "visual": "grid"
+    }
+  ]
+}

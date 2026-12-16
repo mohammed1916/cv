@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the employees matching a rule using an Employees table.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare each row with the rule and keep the rows that pass, in order.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The result can be empty when no row matches.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with an Employees table of 1 to 20 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has the columns the query needs.",
+      "visual": "grid"
+    }
+  ]
+}

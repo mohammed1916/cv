@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair the values by removing the smallest and largest each round, and find the smallest resulting average.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values, pair the outermost ones, and take the smallest average.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each pair gives one average, and the minimum wins.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 2 to 40 numbers with an even count.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 1 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

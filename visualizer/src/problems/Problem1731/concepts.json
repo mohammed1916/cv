@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each employee, count the direct reports and find their average age.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Group employees by their manager, then take the count and average age of each group.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "An employee with no reports gets a count of zero.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Employees lists at most 12 rows.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each row has an integer employee_id, a name, reports_to as an integer or null, and a non-negative integer age.",
+      "visual": null,
+      "note": "Field types; shown in the text."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rank the teams by points, then goal difference, then name.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "next": {
+    "text": "Give each match a row for the home team and one for the away team.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are team and match tables, and every match names two known teams.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of equal values after removing gaps that cost more than k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group the positions of one value, then move the left end forward while the gaps cost more than k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The gaps removed have a total cost, and it must stay at most k.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values, each an integer from 1 to 4.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

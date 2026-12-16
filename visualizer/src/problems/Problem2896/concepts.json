@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to make two binary strings equal using two flip operations with different costs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the positions where the strings differ and update a carry table at each one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input has exactly the keys s1, s2 and x.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s1 and s2 are binary strings of 1 to 12 digits and equal length; x is an integer from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

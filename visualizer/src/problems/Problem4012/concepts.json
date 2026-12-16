@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Feed a shift budget through a queue of tasks, carrying partial progress forward, and count unfinished tasks after each shift.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start each shift with its budget, finish tasks in order while the budget lasts, and carry any partial progress.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with tasks and shifts lists.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "Each list holds positive integers within the visualization caps.",
+      "visual": "sequence"
+    }
+  ]
+}

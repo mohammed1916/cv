@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Filter a table of students down to the rows that match a condition.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare each row with the condition in order and keep the rows that pass.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If no rows match, the result is an empty table.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with a students list of at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each student needs an integer student_id, a text name and an integer age.",
+      "visual": "grid"
+    }
+  ]
+}

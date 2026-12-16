@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest suffix flips that make every entry of a binary array equal to 1.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the left, and whenever an entry reads 0 after the current flips, flip the suffix from there.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A suffix flip changes every entry from a position to the end.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a binary array of 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry is 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

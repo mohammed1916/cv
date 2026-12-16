@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest possible sum of n distinct positive values where no two values add to k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Greedily add the smallest candidate that does not pair with a value already chosen.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with n and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is an integer from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

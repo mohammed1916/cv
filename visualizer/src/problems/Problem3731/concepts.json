@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the integers missing from an array within its range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values, then check each integer in the range and record the absent ones.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a nums list.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 2 to 12 unique integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from -100 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

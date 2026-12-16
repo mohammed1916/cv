@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the least total time for workers to remove a mountain's layers together.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Binary search the total time; each worker removes as many layers as that time allows.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A faster worker removes more layers in the same time.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mountainHeight is from 1 to 12, and there are 1 to 4 worker times from 1 to 8.",
+      "visual": "bars"
+    }
+  ]
+}

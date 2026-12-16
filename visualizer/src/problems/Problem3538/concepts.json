@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge adjacent travel segments on a road to minimise total travel time with exactly k merges.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Price every stretch of road between kept signs, then take the cheapest route with exactly k merges.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with l, n, k, position and time.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "position is a strictly increasing list from 0 to l with n entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "time has n entries from 1 to 100 that sum to at most 100.",
+      "visual": "bars"
+    }
+  ]
+}

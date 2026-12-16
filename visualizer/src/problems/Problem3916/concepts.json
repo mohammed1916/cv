@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the zigzag arrays of length n whose values lie between l and r, where steps alternate up and down.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each value, track how many arrays end there after an up step and how many after a down step, then extend one value at a time.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A length-one array is counted directly without steps.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "l and r are integers with 1 at most l at most r, and r minus l at most 5.",
+      "visual": "grid"
+    }
+  ]
+}

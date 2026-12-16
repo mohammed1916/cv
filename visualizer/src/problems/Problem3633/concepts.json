@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest finish time for one land ride and one water ride in either order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each land and water ride pair in either order, waiting when needed, and keep the earliest finish.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A ride can wait for the other ride to finish first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each of the four lists has 1 to 5 whole numbers from 1 to 1000, and land lists match in length.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Seat groups in batches so that as many groups as possible get fresh donuts.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search over the group sizes still waiting, reusing results for the same remaining counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A group that fills a batch exactly causes no extra waste.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "batchSize is an integer from 1 to 4.",
+      "visual": "sequence"
+    },
+    {
+      "text": "groups lists 1 to 8 sizes, each from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer queries that count or update values in a sequence.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each query in order, keeping the array current.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 3 to 14 values from 0 to 100000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [type, a, b] with type 1 or 2.",
+      "visual": "sequence"
+    }
+  ]
+}

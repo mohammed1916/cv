@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to choose values from matrix rows whose greatest common divisor is 1.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sum over divisors, adding each divisor’s Möbius weight times the picks it divides.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A divisor whose Möbius value is zero contributes nothing.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mat has 1 to 4 rows and 1 to 4 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Entries are integers from 1 to 150.",
+      "visual": "grid"
+    }
+  ]
+}

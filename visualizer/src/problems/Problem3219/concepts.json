@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest order for cutting a cake into single pieces.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Make the costliest cuts first, weighting each by how many pieces it splits.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "m and n are whole numbers from 1 to 30.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "Each cut cost is a whole number from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

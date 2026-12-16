@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th character of a string that grows by appending a shifted copy of itself each round.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Append the shifted copy each round until the length reaches k.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 500.",
+      "visual": "sequence"
+    }
+  ]
+}

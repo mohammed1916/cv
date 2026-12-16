@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the paths through a grid from top-left to bottom-right whose sum is divisible by k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill each cell with counts of paths by remainder, shifting the counts from the cell above and the cell to the left.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid has 1 to the visualization cap of rows, each with the same number of cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cell values are integers from 0 to 9.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to the visualization cap.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rank wineries by total points within each country and report the top three.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "next": {
+    "text": "Add each row to its country and winery totals, then sort one country at a time.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 24 rows, each with a unique id.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    }
+  ]
+}

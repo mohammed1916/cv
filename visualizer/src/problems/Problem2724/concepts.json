@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort the items by the number each comparison gives them.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use the key name to read each item's value, then reorder the items by those values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values keep their original order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "A key name is text, and items has 1 to 8 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every item has a numeric value under the key.",
+      "visual": "sequence"
+    }
+  ]
+}

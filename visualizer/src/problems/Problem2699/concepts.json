@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign the unknown edge weights so the shortest path from source to target equals the target value.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Set each unknown edge to a trial weight, rerun the shortest path, and adjust until it matches.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Weights must stay positive integers.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 5 nodes, with 1 to 8 edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "Source and destination are node numbers inside the graph.",
+      "visual": "graph"
+    },
+    {
+      "text": "target is an integer from 1 to 12.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

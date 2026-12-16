@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest split of the values into k parts.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find the cheapest last part for each table cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A part with no values cannot be formed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 9 integers from 0 to 9, and k is from 1 to its length.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the elements that have at least k other elements strictly greater than them.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each element, count how many values are strictly greater and compare that with k.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values are not counted as greater.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 14 integers from 0 to 99.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 0 to 14.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest fruit total collected by three paths through a square grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk the three paths in step order, keeping the best cells at each step.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "fruits is a square grid of 2 to 8 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each fruit count is a whole number from 0 to 99.",
+      "visual": "grid"
+    }
+  ]
+}

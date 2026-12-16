@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs whose first and last digits have a greatest common divisor of one.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Scan left to right, keep a count of first digits seen, and add the matches for each new number.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A number paired with itself does not count.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 2 to the maximum number of values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to the maximum allowed.",
+      "visual": "bars"
+    }
+  ]
+}

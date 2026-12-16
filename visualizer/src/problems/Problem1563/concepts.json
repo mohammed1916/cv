@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Score a row of stones by repeatedly splitting it and keeping the better half.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each segment, try every split point and keep the best score.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "stones is a list of 1 to 8 values (the visualization cap).",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each stone value is an integer from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

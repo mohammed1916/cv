@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the windows of three where the outer pair sums to half the middle value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of three across the array and test the condition at each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The window must fit fully inside the array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 12 integers in range.",
+      "visual": "sequence"
+    }
+  ]
+}

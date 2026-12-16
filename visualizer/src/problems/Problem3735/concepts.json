@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse exactly one nonempty prefix or suffix of a string to make the result as small as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try reversing each prefix and suffix, then compare the results and keep the smallest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The original string is not a valid choice when a reversal is required.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

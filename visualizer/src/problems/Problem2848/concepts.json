@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the integer points covered by at least one car, using a difference array over positions.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add 1 where each car starts and remove it after the car ends, then count the non-zero positions.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each car is a [start, end] pair with 1 at most start at most end at most 100.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each car is a [start, end] pair of integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each pair needs 1 <= start <= end <= 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "Use an object with nums.",
+      "visual": "bars"
+    }
+  ]
+}

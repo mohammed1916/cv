@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Divide the nodes into the fewest groups where linked nodes are in different groups.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Group nodes by BFS levels inside each piece and check for odd cycles.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "An edge inside one level makes a valid grouping impossible.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 6, and edges has at most 15 pairs.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each undirected edge appears once and joins two different nodes.",
+      "visual": "graph"
+    }
+  ]
+}

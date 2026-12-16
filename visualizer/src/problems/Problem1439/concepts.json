@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th smallest sum when you pick one value from each sorted row.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep the smallest sums in a heap and expand the next candidate choices.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each row is sorted, so a later choice in a row is never smaller.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mat has 1 to 4 rows, each with the same length of 1 to 4.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from 1 to 20 and each row is non-decreasing.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 1 to cols raised to the number of rows.",
+      "visual": "sequence"
+    }
+  ]
+}

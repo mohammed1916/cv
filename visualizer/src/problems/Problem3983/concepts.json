@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether one string can be formed from another.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare with the reference recurrence step by step.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use s with 1 to 12 letters and t with 1 to 16 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both strings must use lowercase letters a to z only.",
+      "visual": "sequence"
+    }
+  ]
+}

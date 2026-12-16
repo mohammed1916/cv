@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the houses at each distance along a street with two linked houses.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each start house, count houses reachable by stepping one at a time.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 2 to 30.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "x and y are house numbers from 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split an array into two parts and count the distinct primes in each part for each query.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Apply each query update, then score every split point.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 10 integers from 1 to 50.",
+      "visual": "grid"
+    },
+    {
+      "text": "queries has 1 to 6 pairs.",
+      "visual": "grid"
+    }
+  ]
+}

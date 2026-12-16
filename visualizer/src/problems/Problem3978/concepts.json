@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the target value at the middle index of an odd-length array occurs exactly once in the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the middle value as the target, then count how many positions hold it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A target that occurs more than once gives false.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array is odd-length, with 1 to 15 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

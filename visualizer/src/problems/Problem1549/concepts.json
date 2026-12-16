@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most recent order for each product, with the larger order id breaking date ties.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each product, keep the row with the latest order_date, then the larger order_id.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "orders has at most 12 rows, each with order_id, a YYYY-MM-DD order_date and product_id.",
+      "visual": "grid"
+    },
+    {
+      "text": "products has at most 8 rows, each with product_id and product_name.",
+      "visual": "grid"
+    }
+  ]
+}

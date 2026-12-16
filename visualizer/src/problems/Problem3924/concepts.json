@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest weight threshold that lets a path reach the target with at most k heavy edges.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Try each weight as a threshold in increasing order, and search for a path with few heavy edges.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "An edge is heavy when its weight is above the threshold.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 8, with at most 10 edges given as [u, v, w] triples.",
+      "visual": "graph"
+    }
+  ]
+}

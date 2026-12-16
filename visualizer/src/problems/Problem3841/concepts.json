@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer queries about strings on a tree, comparing letters along the paths between nodes.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree from the root and record the letter at each node, then answer each query from those records.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A query only looks at nodes on its own path.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 12, and edges lists n minus 1 pairs of node labels.",
+      "visual": "tree"
+    },
+    {
+      "text": "s has n lowercase letters, and queries has 1 to 12 entries.",
+      "visual": "tree"
+    }
+  ]
+}

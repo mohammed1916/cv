@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the removals that keep the array strictly increasing, by finding where the increasing run breaks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each removal candidate and count those that leave a strictly increasing array.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "nums has 1 to 50 positive integers in this visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object such as nums with a list of positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must be an array of 1 to 50 positive integers.",
+      "visual": "sequence"
+    }
+  ]
+}

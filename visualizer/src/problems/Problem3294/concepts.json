@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a linked list from a list of values, starting from the given node.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each value is attached after the one before, and the given node's position is the start.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each value is an integer from -99 to 99.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with values and node.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -99 to 99.",
+      "visual": "sequence"
+    },
+    {
+      "text": "node is the position of the given node in values.",
+      "visual": "sequence"
+    }
+  ]
+}

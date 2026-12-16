@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add a bonus column for each employee based on the salary rule.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Read each employee's salary and write the matching bonus.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A salary too large for the safe number range is rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "employees has 1 to 12 rows, each with a non-empty name and a whole-number salary.",
+      "visual": "sequence"
+    }
+  ]
+}

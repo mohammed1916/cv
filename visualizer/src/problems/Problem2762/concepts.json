@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays whose largest and smallest values differ by at most 2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use two monotonic queues to track the window’s maximum and minimum while shrinking it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The window shrinks from the left until its maximum minus its minimum is at most 2.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

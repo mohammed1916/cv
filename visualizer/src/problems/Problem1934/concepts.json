@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find each user's share of confirmed events, rounded to two decimals.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Count each user's confirmed and total events, divide, and round.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "A user with no events shows zero.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "At most 30 signups and 60 confirmations, with integer user ids.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose cost is at most k, using a two-pointer window.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the window while its cost stays within k, and add the count of valid subarrays.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each value must be an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with a nums array and an integer k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value must be an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 0 to 1000000000 for this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

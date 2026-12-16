@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th character of a rope tree’s final string without building the string.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Start at the root and move left or right by comparing k with each left length.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A leaf holds its own text, so the character is read from that leaf.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer, and root is a tree of nodes with integer len of at least 1.",
+      "visual": "tree"
+    },
+    {
+      "text": "Leaves hold letters, and the tree stays within the node limit set in the code.",
+      "visual": "tree"
+    }
+  ]
+}

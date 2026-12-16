@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest common ancestor of several target nodes by walking the tree and returning the first node that covers them all.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Each subtree reports how many targets it contains, and the first node holding all of them is returned.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A child cannot sit under a missing parent.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Provide an object with root and nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "Every node must be a distinct value in the tree.",
+      "visual": "tree"
+    }
+  ]
+}

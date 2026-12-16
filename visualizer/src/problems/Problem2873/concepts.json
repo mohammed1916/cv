@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum value of an ordered triplet of indices in an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each middle index, combine the largest value before it with the largest after it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each value must be an integer from 1 to 1000000.",
+      "visual": "sequence"
+    }
+  ]
+}

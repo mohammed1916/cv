@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the last two digits of a repeated mixing process are equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Combine each neighbouring pair of digits mod 10 and keep the new row, shrinking it by one each step.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each step removes one digit, so the row shrinks to two digits.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a string of 3 to 12 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

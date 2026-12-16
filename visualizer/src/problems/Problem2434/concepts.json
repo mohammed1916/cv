@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Print the smallest possible string by moving letters one at a time through a stack.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push each letter onto the stack, and pop from the stack to print whenever its top letter is no larger than every unread letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When no letters are unread, the stack is emptied to the output.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The smallest unread letter is found at each step, so printing stays in order.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON string of 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "After removing at most one character from one string, find the longest common prefix with the other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the two strings position by position, allowing one removal from one of them.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "first and second are lowercase strings of 1 to 20 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

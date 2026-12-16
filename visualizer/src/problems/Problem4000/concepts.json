@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the digit sequences of a fixed length that reach a target sum, placing one digit at a time.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Place digits one position at a time, tracking the running sum counts, and read the target count.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with n and s.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "n is an integer from 1 to 10, the sequence length.",
+      "visual": "bars"
+    },
+    {
+      "text": "s is an integer from 0 to 90, the target sum.",
+      "visual": "bars"
+    }
+  ]
+}

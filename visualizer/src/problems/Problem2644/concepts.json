@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the divisor that divides the most numbers, preferring the smaller on a tie.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Score each divisor by how many values it divides; keep the highest score.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A tie in score goes to the smaller divisor.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list has a capped number of integers from 1 to 10^9.",
+      "visual": "bars"
+    }
+  ]
+}

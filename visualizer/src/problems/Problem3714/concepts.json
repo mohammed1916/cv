@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest balanced substring.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track a running balance and the first position where it was seen.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 letters, each a, b or c.",
+      "visual": "sequence"
+    }
+  ]
+}

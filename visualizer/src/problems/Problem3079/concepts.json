@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the encrypted numbers, where each digit becomes the largest digit of its number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the largest digit in each number, rewrite every digit as that value, and sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each number is encrypted on its own.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 50 integers, each from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

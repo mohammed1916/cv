@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest score from choosing one number from each range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the ranges and place each number as early as its gap allows.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "start needs 2 to 8 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each start is an integer from 0 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "d is an integer from 0 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest left rotation of the string that makes it a palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try every left rotation, then price each mirror pair of positions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A rotation costs its shift amount on top of the mirror-pair prices.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 2 to 12 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

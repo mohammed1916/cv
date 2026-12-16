@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest days needed to score exactly n points, where a run of L scoring days earns 1 plus 2 up to L.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the fewest days for each score, and add a run of each length after a skipped day.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first run needs no skipped day before it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to the visual limit.",
+      "visual": "sequence"
+    }
+  ]
+}

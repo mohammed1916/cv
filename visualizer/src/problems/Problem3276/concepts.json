@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick cells from a grid for the highest score, taking at most one cell from each row and never two equal values.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Process the distinct values in order and keep the best total that can be built from earlier rows.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Two picked cells cannot come from the same row.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 4 rows, all with the same length from 1 to 4.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from 1 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

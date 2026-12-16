@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether an array contains any value more than once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right with a set of seen values and stop at the first repeat.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The array must have between 1 and 10^5 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number must be an integer from -10^9 to 10^9.",
+      "visual": "sequence"
+    }
+  ]
+}

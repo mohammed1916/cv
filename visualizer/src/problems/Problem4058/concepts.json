@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best pulse value after one rotation of a segment.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Alternating signs decide the pulse; each right end only needs the best earlier left end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A rotation only changes the two ends of the segment.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has values within the length cap, each within the size cap.",
+      "visual": "sequence"
+    }
+  ]
+}

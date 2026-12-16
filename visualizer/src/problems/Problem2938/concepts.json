@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest adjacent swaps that gather all ones on the right of a binary string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the string and count how far each one must move to reach its place on the right.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a string key s.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "s is 1 to 50 characters, each 0 (white) or 1 (black).",
+      "visual": "sequence"
+    }
+  ]
+}

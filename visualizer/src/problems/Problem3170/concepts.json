@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove the stars from a string, where each star deletes the nearest letter to its left, and return the smallest result.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read left to right, keep letters in a list, and let each star remove the smallest letter it can reach.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A star with no letter to its left is invalid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 14 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only lowercase letters and stars are allowed.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each star needs a letter to its left that is still present.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer path queries on a tree by finding the nodes whose values differ by at most the limit.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree between the two query nodes, and count the steps that stay within the limit.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each query is a pair of node indices.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each entry of nums is an integer from 0 to 100000.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each query is a pair of node indices.",
+      "visual": "tree"
+    },
+    {
+      "text": "Use an object with nums, maxDiff and queries.",
+      "visual": "tree"
+    }
+  ]
+}

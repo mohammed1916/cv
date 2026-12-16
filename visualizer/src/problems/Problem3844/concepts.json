@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring that reads as a palindrome after one mismatch is allowed.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Match from both ends, and at the first mismatch try dropping either side.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 2 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

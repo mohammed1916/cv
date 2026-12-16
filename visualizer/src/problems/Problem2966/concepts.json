@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split an array into triples whose range is at most k, or report that no split exists.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the values and take consecutive triples, then check each triple's range against k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If any triple is too wide, the answer is an empty array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3, 6, 9 or 12 integers from 0 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 0 to 50.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

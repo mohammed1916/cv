@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the waviness of all numbers in a range, where waviness counts peaks and valleys in digits.",
+    "visual": null,
+    "note": "Digit DP; no shared view fits."
+  },
+  "next": {
+    "text": "Count completions with a digit DP for each bound, then subtract the count up to the lower bound minus one.",
+    "visual": null,
+    "note": "Digit DP; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "A number with fewer than three digits has no peaks or valleys.",
+      "visual": null,
+      "note": "Digit DP; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num1 is at least 1, num2 is at most the cap, and num1 is not larger than num2.",
+      "visual": null,
+      "note": "Digit DP; no shared view fits."
+    }
+  ]
+}

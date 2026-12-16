@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many records each artist has in the ranking and list the artists by count.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the records for each artist, then sort by count, breaking ties by artist name.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each record adds one to its artist's count.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Ties are ordered by the artist name.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The ranking table has 1 to 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has the columns the query uses.",
+      "visual": "grid"
+    }
+  ]
+}

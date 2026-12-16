@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest palindrome that can be made from s and is above the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the letters, then test the palindrome built from the target half.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "More than one odd count means no palindrome can be built.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and target are equal-length lowercase strings of 1 to 8 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

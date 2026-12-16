@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the numbers in a range whose digits never decrease in base b.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each shorter length, then walk the digits of the upper bound.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "l and r are decimal strings of up to 30 digits, with l at most r.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The base b is a whole number from 2 to 10.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

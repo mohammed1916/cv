@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct values that can be reached in the target set.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Give each value a new distinct target, in order from smallest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value with no new target is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 0 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the asterisks that are outside every bar pair.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Toggle a flag at each bar and count stars only while the flag is off.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with exactly the key \"s\".",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 30 characters from lowercase letters, \"*\" and \"|\".",
+      "visual": "sequence"
+    }
+  ]
+}

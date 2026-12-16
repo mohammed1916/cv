@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Concatenate a digit string with itself and multiply the parts for each query.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the concatenated value digit by digit using modular arithmetic.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with s and queries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s has 1 to 20 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries has 1 to 8 pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

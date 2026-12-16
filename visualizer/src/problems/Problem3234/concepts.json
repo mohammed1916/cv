@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the substrings with more ones than zeros, using prefix counts of the balance.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track each prefix balance and count pairs with a suitable difference.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The key s may contain only the characters 0 and 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be an object with key s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Key s may contain only the characters 0 and 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Key s must be a string of 0 and 1 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

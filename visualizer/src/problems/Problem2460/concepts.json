@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply the doubling rule to adjacent equal pairs, then push the zeros to the end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Double each adjacent equal pair in turn, zero the partner, then shift the nonzero values to the front.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair that is not equal is left alone.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 30 integers from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

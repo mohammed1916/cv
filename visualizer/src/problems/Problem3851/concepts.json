@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep as many requests as possible so no user has more than k kept requests in any time window.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the requests in time order, keep each one that fits the limit, and drop the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with k, span and requests.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "k is an integer from 1 to 5, and span from 0 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "requests lists 1 to 14 [user, time] pairs with times from 0 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

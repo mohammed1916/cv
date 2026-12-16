@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the top-left to bottom-right path with the smallest largest height step between neighbours.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Expand the cell with the smallest effort so far using a priority queue.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

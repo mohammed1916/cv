@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the course pairs that users take back to back, among the qualifying users.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep users with at least five courses and a mean rating of four or more, sort their courses, then count adjacent pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair is counted once for each adjacent step in a user's sorted course list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 30 completion rows with integer user_id and course_id.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Ratings are integers from 1 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

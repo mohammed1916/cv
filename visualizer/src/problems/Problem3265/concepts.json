@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs whose product matches the grid rule.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each pair of values against the grid.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A pair that fails the rule is not counted.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has at least 2 and at most the visualization cap of integers from 1 to the value cap.",
+      "visual": "sequence"
+    }
+  ]
+}

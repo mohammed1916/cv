@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place as many boxes as possible into rooms, entering from either end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the smaller open end, check the room height, and place the box if it fits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A box that fits neither end is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Boxes and rooms each hold 1 to 10 integer heights.",
+      "visual": "sequence"
+    }
+  ]
+}

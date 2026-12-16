@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each sell date, count the distinct products sold.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the rows by sell date and count each product name once per group.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A product sold twice on one date still counts once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each sell_date is a YYYY-MM-DD string.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each product name has 1 to 20 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "At most 30 activity rows.",
+      "visual": "sequence"
+    }
+  ]
+}

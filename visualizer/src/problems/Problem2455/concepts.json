@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Average the values that are even and divisible by six.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the matching values, then divide their sum by how many were kept, rounding down.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 50 whole numbers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

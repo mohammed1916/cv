@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the users at churn risk from their subscription events.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Gather each user's peak, first and last dates, and whether a downgrade happened, then test the rules.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Cancelled users are removed before the other rules apply.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "subscription_events has 1 to 30 rows with unique positive event_id values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "event_type is start, upgrade, downgrade or cancel.",
+      "visual": "sequence"
+    }
+  ]
+}

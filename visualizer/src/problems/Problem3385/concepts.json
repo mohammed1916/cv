@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest passes that break every lock.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the matrix of lock costs and find the cheapest order.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A lock of strength that cannot be reached is left unbroken.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "strength has 1 to 8 entries in this view, each from 1 to MAX.",
+      "visual": "sequence",
+      "note": "Visualization cap; the official limit is larger."
+    }
+  ]
+}

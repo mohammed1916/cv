@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest XOR between any two values in the list.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Insert each value's bits into a binary trie, and at each bit prefer the opposite bit when it exists.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Opposite bits give the largest XOR at every level, so the greedy choice is safe.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 integers, each from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

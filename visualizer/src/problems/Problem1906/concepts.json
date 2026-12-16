@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer range queries for the smallest gap between two values in a slice.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each query, look at the values in its range and compare neighbouring sorted values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values in a range give a gap of zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries has 1 to 5 [l, r] pairs with 0 <= l <= r < length.",
+      "visual": "sequence"
+    }
+  ]
+}

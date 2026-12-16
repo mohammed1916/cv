@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the plane can be cut by two parallel lines so each section holds rectangles from one group.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort rectangles by their start along one axis, group the overlapping spans, and count the sections.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 12.",
+      "visual": "grid"
+    },
+    {
+      "text": "rectangles has 1 to 12 [startX, startY, endX, endY] entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each rectangle has 0 <= start < end <= n on both axes.",
+      "visual": "grid"
+    }
+  ]
+}

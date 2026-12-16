@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split an array into three subarrays with the least total cost, where each cost is its first value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start the first part at position 0, then pick two later starts among the smallest values.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums is an array of 3 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

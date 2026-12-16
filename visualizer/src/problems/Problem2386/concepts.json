@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th largest subsequence sum of an integer array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the absolute values and use a heap to list sums in order from the smallest adjustment.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use ",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from -20 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

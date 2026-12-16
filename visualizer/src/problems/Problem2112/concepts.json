@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the airport with the most total traffic, counting departures and arrivals together.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Credit each flight count to its departure airport and its arrival airport, then sum per airport.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

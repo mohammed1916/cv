@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence where neighbouring groups differ.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the first word of each run of equal groups; the number of runs is the answer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run of equal groups contributes only one word.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words is a list of strings, groups has the same length, and each group is 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

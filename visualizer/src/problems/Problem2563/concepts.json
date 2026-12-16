@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs whose sum falls inside a range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the numbers and move two pointers to count pairs inside the bounds.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a \"nums\" array, \"lower\" and \"upper\".",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums holds 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from -20 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "lower and upper are integers from -40 to 40 with lower at most upper.",
+      "visual": "sequence"
+    }
+  ]
+}

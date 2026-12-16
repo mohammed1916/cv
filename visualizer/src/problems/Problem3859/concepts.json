@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the windows where each value appears at least m times and there are exactly k distinct values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the window and check the value counts at each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k is an integer from 1 to 9, and m is from 1 to 12.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums, k and m.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m is an integer from 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

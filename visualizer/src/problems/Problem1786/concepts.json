@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count paths from the first node to the last that always step to a closer node.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run Dijkstra from the last node, then count paths in increasing distance order.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Edges that do not lead strictly closer are ignored.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 2 to 8 nodes and up to 14 edges, each with a weight from 1 to 10.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edge endpoints are valid, distinct and not repeated.",
+      "visual": "graph"
+    }
+  ]
+}

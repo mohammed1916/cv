@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the complete substrings of word, where each letter appears a fixed number of times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Cut the word wherever neighbours drift more than two letters apart, then slide a window.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only letters within two places of each other can share a complete substring.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

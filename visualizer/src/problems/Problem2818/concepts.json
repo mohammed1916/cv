@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise a score by applying exactly k operations to a list of values, choosing the largest value at each step.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track each value's prime-count factor, then repeatedly apply the best value from the list in order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each operation uses one value from the list, and the score is a product of powers.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 50 values, each an integer from 1 to 100000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the visual cap.",
+      "visual": "sequence"
+    }
+  ]
+}

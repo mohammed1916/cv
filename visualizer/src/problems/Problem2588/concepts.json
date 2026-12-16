@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the beautiful subarrays, meaning subarrays whose XOR is zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the running XOR prefix and count how many earlier prefixes matched it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prefix of 0 is counted once before the first value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry is an integer from 0 to 255.",
+      "visual": "sequence"
+    }
+  ]
+}

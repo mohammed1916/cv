@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs where one value is a multiple of another times k, by counting divisors in each array.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk the values of nums1 and count the matching values of nums2 for each.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "k must be an integer from 1 to 50.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object with nums1, nums2 and k.",
+      "visual": "grid"
+    },
+    {
+      "text": "k must be an integer between 1 and 50.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each array must be 1 to 20 integers in this visual.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way from city 0 to the last city within a time limit.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Relax each road by arrival time, keeping the lowest total fee at each city.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Arriving later at the same city only helps if the fee is lower.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "max_time is an integer from 1 to 8.",
+      "visual": "graph"
+    },
+    {
+      "text": "passing_fees has 2 to 4 integers from 1 to 9, and edges has 1 to 6 triples [x, y, time].",
+      "visual": "graph"
+    }
+  ]
+}

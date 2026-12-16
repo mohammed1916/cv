@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the string into the fewest pieces so that no piece repeats a letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the string, add each letter to the current piece, and start a new piece when a letter has already appeared in it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A piece that holds every letter once can be as long as the alphabet allows.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Cutting as late as possible keeps the piece count smallest.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

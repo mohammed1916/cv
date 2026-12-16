@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest cube of values whose layers stay within the sum limit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Grow the cube one layer at a time, using the bitwise OR of each pair, until the next layer would exceed the limit.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A layer that would push the sum past the limit is not added.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is an integer from 0 to 5000.",
+      "visual": "bars"
+    }
+  ]
+}

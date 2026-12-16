@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value of the last element built from x and n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each zero bit of x takes the next bit of n minus 1, and set bits are kept.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A set bit of x is kept and never used for placement.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and x are integers from 1 to 200.",
+      "visual": "sequence"
+    }
+  ]
+}

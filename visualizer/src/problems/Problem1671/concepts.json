@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest removals that leave a mountain shape.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the longest rising run from the left and falling run to the right at each peak.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 12 whole numbers from 0 to 1000.",
+      "visual": "bars"
+    },
+    {
+      "text": "nums must contain a peak with a smaller value on each side.",
+      "visual": "sequence"
+    }
+  ]
+}

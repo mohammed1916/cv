@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value of a receiver passing along a chain of k steps, using the doubling trick on the number of passes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each doubling step adds the sum of the passers reached so far, and the total is returned.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k is from 1 to 10000000000 in this visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object with receiver and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 1 to 10000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "receiver must be an array of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

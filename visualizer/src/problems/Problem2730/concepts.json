@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring with at most one pair of equal neighbouring digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a window with at most one equal adjacent pair by moving its start past the older pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A substring with no equal neighbours is always valid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 20 digits from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

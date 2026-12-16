@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a digit string into the fewest pieces where each piece's value is at most k, using dynamic programming on prefixes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each prefix tries every valid last piece, and keeps the smallest count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A piece cannot start with 0, so those pieces are skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a digit string s and an integer k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be 1 to 12 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

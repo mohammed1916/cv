@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most common vowel count plus the most common consonant count in s.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track the best vowel count and the best consonant count, then add them.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A letter that is neither a vowel nor a consonant is not in the input.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

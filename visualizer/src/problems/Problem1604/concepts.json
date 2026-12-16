@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flag each worker who uses the key three times within one hour.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort each worker's swipe times, then check every run of three.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run of three swipes that spans more than 60 minutes does not raise an alert.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "keyName and keyTime have the same length, from 1 to 20 swipes.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Names are 1 to 10 lowercase letters, and times are HH:MM in 24-hour format.",
+      "visual": "sequence"
+    }
+  ]
+}

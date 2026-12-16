@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Clone an n-ary tree by visiting each node and copying its children.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Create the copy of a node before recursing into each child so shared links are kept intact.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The root is the only node without a parent.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with val and children arrays.",
+      "visual": "tree"
+    },
+    {
+      "text": "val and children must have the same length.",
+      "visual": "tree"
+    },
+    {
+      "text": "The tree has at most 10 nodes (visualization cap).",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from 0 to 9 (visualization cap).",
+      "visual": "tree"
+    },
+    {
+      "text": "Each children entry is a list of node indices.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to reach every position of an array, where each position has a cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the array, keeping the cheapest cost seen so far, and record it for each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a cost array.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "cost has 1 to 100 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each cost is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

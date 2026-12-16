@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a caption into words, each word contributing a piece to the result.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the words and build the output from each piece.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "caption must be a string of at most 150 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "caption may contain only letters and spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

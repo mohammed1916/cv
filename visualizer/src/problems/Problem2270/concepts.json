@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the split points where the left sum is at least the right sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a running left sum and compare it with the total minus the left sum at each split.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

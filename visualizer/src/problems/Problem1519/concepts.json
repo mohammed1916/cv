@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each node, count the nodes in its subtree that share its letter.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Collect letter counts from each node's children and add the node itself.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node with no children counts only itself.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 12.",
+      "visual": "tree"
+    },
+    {
+      "text": "edges must hold exactly n minus 1 pairs of node numbers from 0 to n minus 1.",
+      "visual": "tree"
+    },
+    {
+      "text": "labels is a string of n lowercase letters.",
+      "visual": "tree"
+    },
+    {
+      "text": "The edges must form a tree with no cycles.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that turn x into y using division or adding or subtracting one.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Search outward from x in a queue, visiting every value one operation away, until y is reached.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "x is an integer from 1 to 200.",
+      "visual": "bars"
+    },
+    {
+      "text": "y is an integer from 1 to 200.",
+      "visual": "bars"
+    }
+  ]
+}

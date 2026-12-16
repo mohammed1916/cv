@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a small spreadsheet where cells can be set, reset, read and summed.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Store each value in its cell, clear reset cells to zero, and add the operands when asked.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "rows is an integer from 1 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "ops is a list of 1 to 30 set, reset or get operations on valid cell names.",
+      "visual": "grid"
+    }
+  ]
+}

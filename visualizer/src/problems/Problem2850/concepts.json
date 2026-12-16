@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to spread stones so every cell holds exactly one.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Pair each surplus stone with an empty cell, and prune any branch already worse than the best total.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell with a stone already in place needs no move.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is 3 by 3 with values from 0 to 9, and the stone count matches the cell count.",
+      "visual": "grid"
+    }
+  ]
+}

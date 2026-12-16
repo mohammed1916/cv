@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the buildings that have a neighbour on all four sides in the grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the nearest building in each row and column, in both directions.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 2 to 12.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "buildings lists 1 to 30 distinct [x, y] positions inside the grid.",
+      "visual": "grid"
+    }
+  ]
+}

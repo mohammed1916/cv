@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count special subsequences by matching ratios of values on each side of a middle pair.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each middle pair, match the left ratios against the right ratios using reduced fractions.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Ratios are compared as reduced fractions so equal ratios match.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 14 integers from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

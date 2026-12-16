@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the index triples whose values add to a multiple of d.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Build a table of subsequence counts by size and remainder, adding one number at a time.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each number is used at most once in a triple.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 10 entries, each an integer from 0 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "d is an integer from 1 to 10.",
+      "visual": "grid"
+    }
+  ]
+}

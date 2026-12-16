@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill a bag of fixed weight with the highest total price, taking fractions allowed.",
+    "visual": null,
+    "note": "Fractional selection; no shared view fits."
+  },
+  "next": {
+    "text": "Rank items by price per unit, then take as much as possible of the best ones first.",
+    "visual": null,
+    "note": "Fractional selection; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "The bag holds at most the stated weight; leftover room is not priced.",
+      "visual": null,
+      "note": "Fractional selection; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "items has 1 to 8 [price, weight] pairs, each a whole number up to 100.",
+      "visual": null,
+      "note": "Fractional selection; no shared view fits."
+    }
+  ]
+}

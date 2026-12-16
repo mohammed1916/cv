@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the rotations with exactly k equal adjacent pairs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Rotate each prefix and count the matching neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 2 to 100 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to len(s) - 1.",
+      "visual": "sequence"
+    }
+  ]
+}

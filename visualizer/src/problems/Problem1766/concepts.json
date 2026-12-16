@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each node, find its nearest ancestor whose value is coprime with it.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk up the ancestor stack from nearest to farthest and stop at the first coprime value.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If no ancestor is coprime, the answer for that node is -1.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "edges has n minus 1 pairs and must form a tree without cycles.",
+      "visual": "tree"
+    }
+  ]
+}

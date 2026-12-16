@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most walls that robots can hit, given each robot's starting position and reach.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the robots, and for each one choose the best range of walls it can cover within its distance.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Robot and wall positions are each distinct.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "robots has 1 to 5 distinct integers from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "distance has one integer from 1 to 10 per robot.",
+      "visual": "sequence"
+    },
+    {
+      "text": "walls has 1 to 12 distinct integers from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track how many distinct colours are present after a sequence of ball repaints.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remove each ball from its old colour’s count, paint it, and record the distinct count.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "limit is an integer from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Between 1 and 30 queries of [ball, colour] integers, with ball from 0 to limit.",
+      "visual": "sequence"
+    }
+  ]
+}

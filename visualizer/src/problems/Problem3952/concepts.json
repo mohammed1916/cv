@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Each token either stays put or steps one place left, choosing moves that maximise the total value of occupied indices.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the tokens left to right, deciding for each whether it stays or moves into the previous slot.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with values and tokens.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "values holds 1 to 12 integers from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "tokens is a binary string with one character per value.",
+      "visual": "sequence"
+    }
+  ]
+}

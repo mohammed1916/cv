@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply a list of path writes to a nested object, creating any missing keys on the way.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Each write walks down its path and sets the value at the end.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Paths have 1 to 3 keys or indices.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each write is [path, value], where path is 1 to 3 keys or indices.",
+      "visual": "tree"
+    },
+    {
+      "text": "Use an object with obj and writes.",
+      "visual": "tree"
+    },
+    {
+      "text": "writes holds 1 to 4 assignments.",
+      "visual": "tree"
+    }
+  ]
+}

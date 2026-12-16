@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the score of a string as the sum of absolute differences between neighbouring letter codes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk each neighbouring pair of letters and add the gap between their codes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal neighbours add zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with exactly one key, s.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "s is 2 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

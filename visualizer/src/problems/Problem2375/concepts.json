@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the smallest number that matches a string of I and D moves, by pushing digits onto a stack.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the pattern from left to right; a D pushes onto a stack, and an I flushes the stack to the output.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The number uses each digit from 1 to 9 at most once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON string of 1 to 8 characters, each I or D.",
+      "visual": "sequence"
+    }
+  ]
+}

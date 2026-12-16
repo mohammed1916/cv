@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each cap value, check whether a subsequence of values no larger than the cap sums to k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try caps from 1 up to the list length, and record which caps allow a subsequence summing to k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values larger than the cap are excluded before the sum is tested.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 positive integers, each up to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 200.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the values g that can be the gcd of some subsequence.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "A value g qualifies when the gcd of the array's multiples of g equals g.",
+    "visual": null,
+    "note": "Divisor check; no shared view fits."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Between 1 and the length cap of integers, each from 1 to the value cap.",
+      "visual": "bars"
+    }
+  ]
+}

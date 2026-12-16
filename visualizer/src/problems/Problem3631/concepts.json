@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Score each threat by ranking its severity and exploitability together, then sort by the score.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compute each threat's score and list the threats from highest to lowest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Threat ids must be unique.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each threat is [id, severity, exploitability] with integers from 0 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "Threat ids must be unique.",
+      "visual": "bars"
+    }
+  ]
+}

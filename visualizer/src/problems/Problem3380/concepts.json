@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest axis-aligned rectangle whose corners are points and that contains no other point.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each pair of points as opposite corners; keep the largest rectangle with no other point on or inside it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A point on the edge of a rectangle blocks it.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 10 distinct points, each coordinate an integer from 0 to 10.",
+      "visual": "grid"
+    }
+  ]
+}

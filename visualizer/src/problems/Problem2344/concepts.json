@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete the fewest values from one array so the smallest remaining value divides every value in the other.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find the gcd of the second array, then delete every value that does not divide it.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If no value is left, the answer is -1.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the maximum allowed values.",
+      "visual": "bars"
+    },
+    {
+      "text": "nums_divide has 1 to the maximum allowed values.",
+      "visual": "bars"
+    },
+    {
+      "text": "All values are integers within the allowed range.",
+      "visual": "bars"
+    }
+  ]
+}

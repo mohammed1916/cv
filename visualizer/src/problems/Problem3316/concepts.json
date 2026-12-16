@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove as many characters as possible from a source string while the pattern is still a subsequence.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the source and match pattern letters in order, keeping the fewest protected targets.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "source is 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "pattern is 1 to source-length lowercase letters, and targetIndices has at most 12 entries.",
+      "visual": "sequence"
+    }
+  ]
+}

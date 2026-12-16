@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest valid subarray for the given k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the residue tables with the next element.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The k limit sets the largest length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from -1000 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

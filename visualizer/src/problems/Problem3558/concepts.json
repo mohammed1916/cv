@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign weights to the edges of a tree so that the total is a set value, using the path lengths.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Sum the path lengths through each edge and assign the weights in order.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The edges must connect all nodes into one tree.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "An edge joins two different nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "The edges must connect all nodes into one tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each edge joins two labels from 1 to n.",
+      "visual": "tree"
+    }
+  ]
+}

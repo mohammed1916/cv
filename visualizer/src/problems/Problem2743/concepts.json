@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the substrings that do not repeat any character.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window to the right, and when a character repeats, jump the left end past its earlier copy.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each right end adds the number of valid starts in the current window.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An empty window is the start before the first character.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string is short enough for the visual, capped by the visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A JSON input must be a string.",
+      "visual": null,
+      "note": "a format rule"
+    }
+  ]
+}

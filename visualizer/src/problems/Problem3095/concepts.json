@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest subarray whose bitwise OR reaches at least k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Widen a window and shrink it from the left while the OR stays at or above k.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must be an array of 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 255.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 1 to 255.",
+      "visual": "sequence"
+    }
+  ]
+}

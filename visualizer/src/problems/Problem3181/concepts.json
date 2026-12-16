@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total you can reach by choosing some rewards.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the reachable totals below each reward by taking it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A total is reachable only if an earlier choice made it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has 1 to 10 values, each an integer from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

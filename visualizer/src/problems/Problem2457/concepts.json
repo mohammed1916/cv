@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest amount to add to n so that its digit sum reaches the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Adjust the candidate's digits in turn until the digit sum fits the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

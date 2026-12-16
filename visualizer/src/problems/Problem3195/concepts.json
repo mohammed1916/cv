@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest rectangle that covers every 1 in the grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the top, bottom, left and right edges of the 1s.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 6 rows and columns, with cells of 0 or 1.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid has at least one 1.",
+      "visual": "grid"
+    }
+  ]
+}

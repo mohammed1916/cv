@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first player to win k games in a row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Play the two players at the front; the winner stays at the front and the loser goes to the back.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Skills are distinct, so every game has exactly one winner.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "skills has 2 to 12 distinct values, each from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

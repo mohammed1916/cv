@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to get from the start to the target using walks and special roads.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Treat the start, the target and each road end as points, then settle the cheapest cost to each point.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A special road can be cheaper than walking the same distance.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "start and target are points with coordinates in range.",
+      "visual": "grid"
+    },
+    {
+      "text": "special_roads has 1 to 5 roads, each with valid endpoints and cost.",
+      "visual": "graph"
+    }
+  ]
+}

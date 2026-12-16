@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a k by k matrix that satisfies the row and column order rules.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place each value in its row and column position from a topological order.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each condition list holds at most eight pairs.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with the keys k, row_conditions and col_conditions.",
+      "visual": "grid"
+    },
+    {
+      "text": "k must be an integer from 1 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

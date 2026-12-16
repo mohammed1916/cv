@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check that the two copies of each letter sit exactly the distance given for that letter apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record each letter’s first position, then compare the gap at its second copy with its distance.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 2 to 52 lowercase letters, and each letter appears exactly twice.",
+      "visual": "sequence"
+    },
+    {
+      "text": "distance has 26 integers from 0 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

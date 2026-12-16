@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the button that was held down the longest, using the press and release events.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Pair each button's press with its release and compare the push times.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Times must increase with each event.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "events has 1 to 40 [index, time] pairs of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Button indexes are not negative and times increase.",
+      "visual": "sequence"
+    }
+  ]
+}

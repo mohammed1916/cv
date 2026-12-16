@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest increasing subsequences needed to remove the whole list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place each value on the pile whose top is the largest value below it.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values, each from 0 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

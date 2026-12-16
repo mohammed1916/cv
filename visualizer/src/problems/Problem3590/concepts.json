@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th smallest path XOR in each subtree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Collect the subtree, sort its distinct path XORs, and read the k-th.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A k larger than the number of distinct values is rejected.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "vals has 1 to 8 entries, each from 0 to 15, with par the same length.",
+      "visual": "tree"
+    },
+    {
+      "text": "par[0] is -1 and the parent array describes a tree rooted at 0.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the beautiful integers in a range: integers with equal numbers of even and odd digits that are divisible by k.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Check each integer in the range, count its even and odd digits, and test divisibility by k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An integer with an unequal count of even and odd digits is not beautiful.",
+      "visual": "bars"
+    },
+    {
+      "text": "Both ends of the range are included.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "low and high are integers with 1 at most low at most high at most 10000.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

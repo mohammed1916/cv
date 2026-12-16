@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest balanced subarray, where the number of distinct even values equals the number of distinct odd values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each start, extend the end while tracking distinct even and odd values, and keep the longest balanced length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A subarray with no values can not be the best answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 16 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

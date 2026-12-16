@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to make an amount from coins of 1, 2 and 6, plus at most two coins of 4.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the ways with 1, 2 and 6 first, then add the ways for each count of 4s.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The amount is a whole number from 0 to 200.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

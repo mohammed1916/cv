@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many arrivals beat the current selection.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the selection, and replace it only with a strictly smaller rank.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 16 arrival ranks, each from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

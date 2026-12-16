@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each combination of three toppings, compute the pizza cost and rank the results by cost.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Loop over every triple of toppings, add their costs, and sort the totals.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Fewer than three toppings gives no combination.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Toppings has 1 to 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has a unique topping_name and a cost.",
+      "visual": "grid"
+    }
+  ]
+}

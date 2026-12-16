@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove every trailing zero from a digit string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move a pointer left from the end while the digit is zero, then keep the digits before it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string with no trailing zeros comes back unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a string of 1 to 1000 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num must contain digits only and must not have leading zeros.",
+      "visual": "sequence"
+    }
+  ]
+}

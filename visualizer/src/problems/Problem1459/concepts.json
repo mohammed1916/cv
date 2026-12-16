@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest axis-aligned rectangle whose two opposite corners are given points.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each pair of points and record the area when they are opposite corners.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a Points list of at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each point needs integer id, x_value and y_value.",
+      "visual": "grid"
+    },
+    {
+      "text": "Point ids must be unique.",
+      "visual": "grid"
+    }
+  ]
+}

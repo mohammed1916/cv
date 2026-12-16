@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest total loss that lets every device hold the same capacity.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort each device's units so the two smallest lead, then pick the device that loses least.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A device that sends a lone unit ends up empty.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "units has 1 to 8 devices with the same number of units, 1 to 8 each.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each capacity is an integer from 1 to the value cap.",
+      "visual": "sequence"
+    }
+  ]
+}

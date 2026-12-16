@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the number of subsets whose total equals the bitwise combination of the values, scored with a sign rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the combined total, then check each subset's sum against it and add its signed count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The empty subset has sum 0 and is handled as a separate case.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 1 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

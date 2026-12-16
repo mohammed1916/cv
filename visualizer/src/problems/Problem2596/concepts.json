@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a square board holds a knight's tour in move order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check that each move number is one knight move from the previous one, starting at the top-left corner.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each move number from 0 to n squared minus 1 appears exactly once.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is a square array of 3 to 7 rows and columns.",
+      "visual": "grid"
+    }
+  ]
+}

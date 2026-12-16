@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the numbers below n that become 1 after at most k steps of a digit operation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count values below N grouped by how many set bits they have, then keep those reducible within k steps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The value 1 needs no operations.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a binary string of up to 12 digits with no leading zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

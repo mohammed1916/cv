@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the longest substring of a binary string whose zeros and ones are equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the string, keep a running balance of zeros and ones, and record the longest stretch where the balance returns to the same value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty balanced substring is not counted.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The answer is always even, since zeros and ones are paired.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON object with the single key s.",
+      "visual": null,
+      "note": "a format rule"
+    },
+    {
+      "text": "s holds only zeros and ones.",
+      "visual": "sequence"
+    }
+  ]
+}

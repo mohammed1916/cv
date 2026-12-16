@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the substrings that are beautiful, meaning their vowel and consonant counts balance and the product is divisible by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a running balance and count the earlier prefixes that match the current one, adding them to the total at each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal balances at two positions enclose a balanced substring.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A substring with an unbalanced count does not add to the total.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

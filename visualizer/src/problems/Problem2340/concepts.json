@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest adjacent swaps that move the largest value to the end and the smallest to the start.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the positions of the largest and smallest values and count the swaps each one needs.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of 1 to the visualization cap of integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to the visualization cap.",
+      "visual": "bars"
+    }
+  ]
+}

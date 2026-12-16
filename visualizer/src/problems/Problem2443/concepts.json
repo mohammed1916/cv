@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a number equals some x plus its reversed digits, by trying each x in turn.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each x is added to its reverse, and the search stops when the sum matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "num must be from 0 to 1000 in this visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with num.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num must be an integer from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

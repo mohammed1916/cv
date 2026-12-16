@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs that can be formed from an array and report the leftover values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count repeated values and pair them off, letting any value left alone count as leftover.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Values are counted within a small fixed range.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 1 to 20 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 0 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

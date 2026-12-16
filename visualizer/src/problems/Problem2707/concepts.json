@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a string into dictionary words, leaving the fewest characters unused.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each end position, either leave the last character unused or end a dictionary word there.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "dictionary has 1 to 4 words, each 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

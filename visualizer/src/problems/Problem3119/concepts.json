@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the operations needed on a road with obstacles and a budget.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the road and spend the budget to clear each obstacle segment.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with road and budget.",
+      "visual": "sequence"
+    },
+    {
+      "text": "road has 1 to 24 characters, each x or period.",
+      "visual": "sequence"
+    },
+    {
+      "text": "budget is an integer from 0 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

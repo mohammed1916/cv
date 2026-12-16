@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the users whose email uses the expected domain format, using a table query.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "next": {
+    "text": "Filter the rows of the Users table by the mail pattern and keep the matching user fields.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a Users list of at most 12 rows.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "Each user needs an integer user_id, a name and a mail.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ]
+}

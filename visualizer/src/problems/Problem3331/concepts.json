@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Re-parent each node to its nearest ancestor with the same letter, then find subtree sizes.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree depth first, recording the latest ancestor seen for each letter.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node with no ancestor of its own letter keeps its original parent.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "parent has 1 to 10 entries; the root has parent -1 and every other parent is an earlier node.",
+      "visual": "tree"
+    },
+    {
+      "text": "s has one letter from a to e per node.",
+      "visual": "tree"
+    }
+  ]
+}

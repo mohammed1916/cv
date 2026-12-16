@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the sum of all pairwise distances after robots move left or right for a given number of seconds.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move each robot to its final position, sort those positions, and add each position's distance to the earlier ones.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The order of the robots stops mattering once positions are sorted.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The sum is reported modulo 1000000007.",
+      "visual": null,
+      "note": "a modulus rule"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 distinct integers, each within 2e9 in size.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s has one L or R per robot.",
+      "visual": "sequence"
+    }
+  ]
+}

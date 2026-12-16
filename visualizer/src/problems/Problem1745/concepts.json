@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a string splits into three palindromes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark every palindromic substring in a table, then try pairs of cut points.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each cut must leave palindromes on both sides.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 3 to 30 characters, all lowercase letters a to z.",
+      "visual": "sequence"
+    }
+  ]
+}

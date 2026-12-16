@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the two primes in the range whose gap is smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sieve the primes up to right, then scan neighbouring primes for the closest pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "left and right are integers with 1 <= left <= right <= 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

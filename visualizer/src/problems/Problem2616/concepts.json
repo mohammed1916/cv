@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick p pairs from the numbers so that the largest pair difference is as small as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the numbers, then test a limit and pair neighbours whose gap fits under it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each number can be used in at most one pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 10 integers from 0 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "p is an integer from 0 to half the length, rounded down.",
+      "visual": "sequence"
+    }
+  ]
+}

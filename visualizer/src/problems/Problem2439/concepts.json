@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest possible maximum value after moving units left, as the rule allows.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Guess a maximum, check whether units can move left to keep every value under it, and narrow the guess.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Units only move left, so the rightmost value sets the limit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each number is an integer from 0 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

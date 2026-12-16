@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Scale one nonempty interval by k or divide it by k, then find the best subarray sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the best sums ending and starting at each index, then sweep the right end with the best left end.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 8 integers from -20 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

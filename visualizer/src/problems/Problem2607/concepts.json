@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest changes that make every circular window of size k have the same sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group positions into cycles that reach each other, then pick the median value within each cycle.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Positions in one cycle must all end at the same value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 200 integers, each from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to arr.length.",
+      "visual": "sequence"
+    }
+  ]
+}

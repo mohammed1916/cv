@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to give each person one hat from their own list, with no hat used twice.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Process hats one at a time, keeping a bit mask of the people who already hold a hat.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "hats must list 1 to 5 people.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each person lists 1 to 5 hats.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Hat numbers are integers from 1 to 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A person lists each hat at most once.",
+      "visual": "sequence"
+    }
+  ]
+}

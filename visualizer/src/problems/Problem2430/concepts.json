@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum number of operations to delete a string, where each step removes a prefix repeated right after it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the best count from each suffix start with dynamic programming.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s uses lowercase letters only.",
+      "visual": "sequence"
+    }
+  ]
+}

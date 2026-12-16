@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a message into numbered parts that each fit the length limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the fewest parts whose counters and suffixes still fit the limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "message is 1 to 50 lowercase letters and spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "limit is a whole number in the visualization range.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the horizontal line that splits the union area of several squares into two equal halves.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep the strips between square edges, add the covered width times height, and find where half the area is reached.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "squares lists 1 to the visualization cap of [x, y, side] entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Corners run from 0 to the cap, and side lengths from 1 to the cap.",
+      "visual": "bars"
+    }
+  ]
+}

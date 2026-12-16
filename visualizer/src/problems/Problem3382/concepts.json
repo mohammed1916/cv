@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest axis-aligned rectangle whose four corners are points and which contains no other point.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Pick two points as opposite corners, check the other two corners exist, and check that no point lies inside.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "points has 1 to 30 [x, y] pairs.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each coordinate is an integer from 0 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "Points must be distinct.",
+      "visual": "grid"
+    }
+  ]
+}

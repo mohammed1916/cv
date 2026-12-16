@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lexicographically smallest string after removing duplicate letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a stack of letters and pop a letter when a smaller one comes later.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with a string s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be 1 to 10 lowercase letters (visualization cap).",
+      "visual": "sequence"
+    }
+  ]
+}

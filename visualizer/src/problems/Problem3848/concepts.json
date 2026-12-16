@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the digits of n form a digitorial permutation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the digits of n and the digits of each candidate, and compare the two sorted lists.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no permutation of n can match, the answer is no.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 999999999.",
+      "visual": "sequence"
+    }
+  ]
+}

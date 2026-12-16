@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves a queen needs to travel between two squares on a board.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check the same-line cases first, then count the shortest route through an intermediate square.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with source and target squares.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each square is [row, column] with values from 1 to 8.",
+      "visual": "grid"
+    }
+  ]
+}

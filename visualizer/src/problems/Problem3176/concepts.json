@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence where at most k neighbours differ.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track a table indexed by end position and the number of changes used, then take the best entry.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each change between neighbours uses one of the k allowed changes.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is from 0 to 3 and nums has values within the length cap.",
+      "visual": "sequence"
+    }
+  ]
+}

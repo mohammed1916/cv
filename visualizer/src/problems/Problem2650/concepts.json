@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a sequence of timed steps that a cancel call can stop before the next step starts.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each step starts after the previous one; once the cancel time passes, no later step runs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A step that ends exactly at the cancel time still runs.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "steps has 1 to 8 durations, each from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "cancelAt is an integer from 0 to 1000.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

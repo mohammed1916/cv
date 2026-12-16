@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick disjoint triples from an array to maximise the sum of their medians.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the values, then take the largest unused value and the one just below it as each group's top pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The median of each triple is the middle value after sorting it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3, 6, 9 or 12 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each number is an integer from 1 to 30.",
+      "visual": "bars"
+    }
+  ]
+}

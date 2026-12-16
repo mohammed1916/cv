@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the highest score of a linear stock run where prices move in one direction, by tracking the run's length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the prices and extend or restart the current run, keeping the best score.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each price is an integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a prices list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "prices has 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each price is an integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest flips that make a binary string coherent, by tracking progress pairs along the string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each position updates the cheapest cost for each progress state, and the final state gives the answer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "s may contain only 0 and 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use s with a binary string.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s may contain only 0 and 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must have 1 to 12 characters for the visual.",
+      "visual": "sequence"
+    }
+  ]
+}

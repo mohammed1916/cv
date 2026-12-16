@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest path in a tree whose adjacent nodes carry different letters.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Each node joins its two longest downward chains whose letters differ from its own.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "parent has 1 to 12 entries.",
+      "visual": "tree"
+    },
+    {
+      "text": "parent[0] must be -1, because node 0 is the root.",
+      "visual": "tree"
+    },
+    {
+      "text": "parent links must reach the root 0 without a cycle.",
+      "visual": "tree"
+    },
+    {
+      "text": "s has one lowercase letter per node.",
+      "visual": "tree"
+    }
+  ]
+}

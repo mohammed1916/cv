@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide how many row or column flips clear every 1 from a small 0/1 grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each row and column choice, flipping it when that helps clear the 1s.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 4 rows and 1 to 4 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same width and holds only 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

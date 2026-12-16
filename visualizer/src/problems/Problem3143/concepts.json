@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of points inside a square whose letters are all distinct.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the points by distance from the origin and add them while letters stay distinct.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with points and s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "points must list 1 to 8 pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each point is a pair of integers from -10 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Points must be distinct.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be lowercase letters, one per point.",
+      "visual": "sequence"
+    }
+  ]
+}

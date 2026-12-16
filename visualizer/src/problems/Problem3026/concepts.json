@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest subarray sum where the first and last values differ by exactly k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right, remember the best start for each value, and check each end against those starts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A subarray of one value does not qualify when k is at least one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 integers from -10 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 10.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

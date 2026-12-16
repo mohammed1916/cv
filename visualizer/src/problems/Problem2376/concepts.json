@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the integers from 1 to n whose digits are all different.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the shorter numbers with distinct digits, then count the same-length ones digit by digit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single repeated digit disqualifies the whole number.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

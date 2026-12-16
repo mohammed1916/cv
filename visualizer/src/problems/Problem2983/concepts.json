@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer whether each query can make the string a palindrome by rearranging its two ranges.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the letter counts of the two halves inside each query range, using running counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A query can rearrange only letters inside its two given ranges.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has an even length from 2 to 50 and holds lowercase letters only.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [a, b, c, d] with bounds inside each half.",
+      "visual": "sequence"
+    }
+  ]
+}

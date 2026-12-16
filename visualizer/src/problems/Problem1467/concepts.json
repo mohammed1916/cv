@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the chance that two boxes hold the same number of distinct colours.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count how each colour can split between the two boxes with a DP over ball counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Only even totals can be split into two equal boxes.",
+      "visual": null,
+      "note": "Parity is shown in the counts, not as a separate view."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Between 2 and 8 colour counts, each an integer from 1 to 6.",
+      "visual": "bars"
+    },
+    {
+      "text": "The total number of balls is even and at most 16.",
+      "visual": "bars"
+    }
+  ]
+}

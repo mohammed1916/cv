@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "On a circular array, find the fewest seconds to make all values equal, where each second spreads a value to its neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each value, find the longest gap between its positions around the circle, then halve it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is the worst gap for the best value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 50 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to one billion.",
+      "visual": null,
+      "note": "Large range; shown in the text."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest sum of a mountain triplet, where the middle value is larger than both outer values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test each middle position against its neighbours on both sides.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums is an array of integers within the length limits set in the code.",
+      "visual": "sequence"
+    }
+  ]
+}

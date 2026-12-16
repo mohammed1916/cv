@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the latest valid 12-hour time that matches a pattern of digits and question marks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill each question mark with the largest digit that still makes a valid time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Times run between 00:00 and 11:59 in this visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object with s, such as a time string with question marks.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be a string.",
+      "visual": "sequence"
+    }
+  ]
+}

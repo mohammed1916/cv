@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cut a tree into the most components whose value sums are each divisible by k.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Pass each subtree’s sum up to its parent unless the sum is divisible by k, then cut that edge.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A divisible subtree becomes a component, and its edge to the parent is cut.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 12, and edges holds n - 1 pairs.",
+      "visual": "tree"
+    },
+    {
+      "text": "values holds n integers from 0 to 50, and k is an integer from 1 to 10.",
+      "visual": "tree"
+    }
+  ]
+}

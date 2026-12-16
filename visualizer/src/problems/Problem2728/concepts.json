@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the houses a walker can reach on a street where each house is a 0 or 1, by walking left and right.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Starting from the given index, walk outward and count the valid houses on the way.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "start is a valid index into the street.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "street entries are 0 or 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "street has 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "start is a valid index.",
+      "visual": "sequence"
+    }
+  ]
+}

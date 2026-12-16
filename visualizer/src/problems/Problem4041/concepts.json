@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that make a subset of the values add up to target.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find the cheapest cost to reach each value, then combine the costs for the target.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 6 values, each from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "target is a whole number from 1 to 30.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

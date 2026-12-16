@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flip a square block of a grid in place, changing each cell inside the k by k square.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk the square from its top-left corner and reverse the rows inside it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "grid must be a non-empty matrix of at most 8 by 8.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with grid, x, y and k.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid must be rectangular, with integers from 1 to 100.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid must be a non-empty matrix of at most 8 by 8.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick a set of rows of a binary grid whose column sums stay within the limit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try subsets of rows from smallest upward, add each column, and stop at the first subset that passes.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 6 rows of 1 to 5 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Entries are 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

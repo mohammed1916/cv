@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a count of prime factors into parts that maximise the number of divisors of the product.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Peel off a part of 3 while more than 4 factors remain, then multiply the divisor counts of the parts.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "prime_factors is an integer from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

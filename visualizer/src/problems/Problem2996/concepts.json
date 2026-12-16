@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest missing integer at or above the sum of the longest sequential prefix.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sum the longest prefix whose values rise by one each step, then search upward for a missing value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prefix of length one counts as sequential.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 50 integers in range.",
+      "visual": "sequence"
+    }
+  ]
+}

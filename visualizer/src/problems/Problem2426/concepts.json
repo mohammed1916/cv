@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs (i, j) whose differences satisfy the diff rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute each difference d[i] and count the earlier values that fit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An earlier value that is too far apart never counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 have 2 to 14 entries each, with values from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "diff is an integer from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

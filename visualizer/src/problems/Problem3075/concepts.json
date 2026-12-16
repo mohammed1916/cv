@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick k children with the highest happiness, where each later pick lowers the rest.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the values high to low, subtract the turns taken from each, and stop at zero.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "happiness has 1 to 8 values from 1 to 1000.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is a whole number from 1 to the number of children.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

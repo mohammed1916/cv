@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the total ride distance for each user, including users with no rides.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Attach each user's rides, then add the distances and show zero when there are none.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A user with no rides shows zero, not an empty value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "User ids are unique and every ride names a known user.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Distances are non-negative.",
+      "visual": "sequence"
+    }
+  ]
+}

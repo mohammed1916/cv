@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the leftover balance of a and b letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each a adds one to the balance and each b subtracts one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The absolute balance is the number of leftover letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 letters, each a or b.",
+      "visual": "sequence"
+    }
+  ]
+}

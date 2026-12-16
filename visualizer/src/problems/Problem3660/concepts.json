@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the reachable positions for each start index in an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from each index and record how far the rule allows a jump.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums is 1 to 10 integers from 1 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

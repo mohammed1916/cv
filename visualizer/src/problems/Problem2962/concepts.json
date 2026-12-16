@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays in which the largest value appears at least k times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the right end, count the largest values, and shrink the left end while k maximums remain.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with nums and k.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 1 to 12 values, each an integer from 1 to 5.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 4.",
+      "visual": "bars"
+    }
+  ]
+}

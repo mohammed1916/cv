@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer each range query with the best value over the sub-array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build each window from two shorter windows, then read the answer for each query.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A window of length 1 is its own value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 0 to 1023.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is a pair [l, r] with 0 <= l <= r < nums.length.",
+      "visual": "sequence"
+    }
+  ]
+}

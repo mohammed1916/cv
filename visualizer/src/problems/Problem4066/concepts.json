@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of equal adjacent pairs achievable after changing at most one value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how often each unordered neighbour pair appears, then take the most frequent one.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Neighbours that already match count as equal pairs.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of 2 to 20 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

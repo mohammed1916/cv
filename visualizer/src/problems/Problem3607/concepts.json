@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer station check and shutdown queries on a graph, where a shutdown removes a station from its group.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Each shutdown removes a station, and checks report the lowest online station in its group.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each connection joins two different stations from 1 to c.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each connection joins two different stations from 1 to c.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each query is [1, x] for a check or [2, x] for a shutdown.",
+      "visual": "graph"
+    },
+    {
+      "text": "Use an object with c, connections and queries.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose bitwise OR is good.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the window to the right and update the OR, then check membership.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A window is good only if its OR is in the allowed set.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 0 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

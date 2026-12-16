@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum number of extra starting runes needed to cover a string using a rune graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Compute the reachable pairs with a closure, then search for the fewest extra starts.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "The runes are numbered from 0 to n minus 1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n, initial and edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "n is an integer from 1 to 8 (runes 0 to n-1).",
+      "visual": "graph"
+    },
+    {
+      "text": "initial lists rune ids from 0 to n-1.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges holds at most 16 pairs.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is [from, to] with rune ids from 0 to n-1.",
+      "visual": "graph"
+    }
+  ]
+}

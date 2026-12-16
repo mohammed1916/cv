@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check a value against each expected result with toBe and notToBe.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run the checks in order and report an error when one fails.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "toBe uses strict equality, so 1 and \"1\" differ.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "value is a number, string or boolean; checks has at most 8 pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

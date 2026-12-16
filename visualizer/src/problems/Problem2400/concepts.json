@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to reach a target position in exactly k unit steps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track a count for each displacement step by step and read the target at the end.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

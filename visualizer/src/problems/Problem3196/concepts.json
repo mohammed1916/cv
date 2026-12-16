@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split an array into pieces and maximise the total of alternating sums, where each piece starts with a plus sign.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each end position, try each possible last piece and keep the best total so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The empty prefix has a total of zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array holds integers from -10 to 10, within the length limit in the code.",
+      "visual": "sequence"
+    }
+  ]
+}

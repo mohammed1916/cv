@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Take the best running sum from two sorted lists, switching lists at shared values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move one pointer in each list and at each shared value keep the larger running sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 each hold 1 to 8 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every value is an integer from 1 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each list must be strictly increasing.",
+      "visual": "sequence"
+    }
+  ]
+}

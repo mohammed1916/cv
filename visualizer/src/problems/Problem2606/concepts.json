@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value a string can reach by choosing characters from a set, using the tracked values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the string and accumulate values for the chosen characters, keeping the best result.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Characters are distinct lowercase letters, and each value is from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object with keys s, chars and vals.",
+      "visual": "sequence"
+    },
+    {
+      "text": "chars must be distinct lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value in vals must be an integer from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

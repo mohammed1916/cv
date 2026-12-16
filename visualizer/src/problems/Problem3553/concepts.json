@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest tree distance for each query of three nodes.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute the pairwise distances of the three nodes, then take half their sum.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The cheapest subgraph joining three nodes is half the total of their distances.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 8, and edges has n minus 1 [u, v, weight] triples with weight 1 to 9.",
+      "visual": "tree"
+    },
+    {
+      "text": "Queries are three node numbers each from 0 to n minus 1, with 1 to 6 queries.",
+      "visual": "tree"
+    }
+  ]
+}

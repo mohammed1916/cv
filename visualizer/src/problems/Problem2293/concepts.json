@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Repeatedly pair up values with min and max until one value is left.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each pass builds a shorter list by alternating min and max on neighbouring pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A list of one value is already the final answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has a power-of-two length from 1 to 32.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

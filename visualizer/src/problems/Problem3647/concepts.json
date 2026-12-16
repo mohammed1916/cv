@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split items between two bags with separate capacities to maximise their total weight.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of reachable weights for each bag, adding one item at a time.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "items has 1 to the visualization cap of weights, each from 1 to the cap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Capacities w1 and w2 are integers from 0 to the cap.",
+      "visual": "bars"
+    }
+  ]
+}

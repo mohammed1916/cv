@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest score from picking one of the ones in a binary string, using the matching numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build a table of scores for the first one, then extend it for each later one at its position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the string has no ones, the answer is 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums and s have the same length from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums values are integers from 1 to 9, and s uses only 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

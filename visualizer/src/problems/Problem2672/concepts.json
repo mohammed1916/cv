@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track how many adjacent positions share a colour after each colouring query.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Before changing a position, remove the pairs it formed with its neighbours, then add the new pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An uncoloured position (0) forms no pairs.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries has 1 to 50 [index, color] pairs, with index from 0 to n minus 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each colour is an integer from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

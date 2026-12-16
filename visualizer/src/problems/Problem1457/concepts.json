@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count root-to-leaf paths whose digits can be rearranged into a palindrome.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Track which digits appear an odd number of times as you walk down the tree.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A path counts when at most one digit has an odd count.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values is a level-order list of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each node value is a digit from 1 to 9, or null for a missing child.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every index pair whose values are close enough, and count them.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Walk the array and check each pair whose index gap and value gap are both within the limits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair outside the index or value limits is not counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the visualization cap of values, each an integer from 0 to the value cap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "indexDifference and valueDifference are non-negative integers within their caps.",
+      "visual": "sequence"
+    }
+  ]
+}

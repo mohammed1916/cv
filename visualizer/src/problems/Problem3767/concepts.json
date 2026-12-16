@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose k tasks to switch to the better technique so that the total points are maximised.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the gains from switching, take the k largest that help, and add them to the base total.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with technique1, technique2 and an integer k.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "Both arrays have the same length from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "Points are integers from 1 to 1000.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 0 to n.",
+      "visual": "bars"
+    }
+  ]
+}

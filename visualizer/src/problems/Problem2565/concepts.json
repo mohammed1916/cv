@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make the smallest score by choosing one character from s and one from t at each position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Match t from the left and from the right as far as s allows, then join the two parts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A cut that meets a matched prefix and suffix gives the smallest score.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 14 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "t has 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest bit flips that make a binary string beautiful, with each pair of positions forming a valid block.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the string in pairs, and count the flips each pair needs for the block to be valid.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a string key s.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "s has an even length from 2 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s contains only 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep only the people whose company list is not contained in another person's list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn each list into a bitmask and compare every mask with the others.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A mask that is a subset of another mask is dropped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 6 people, each with 1 to 4 distinct lowercase company names.",
+      "visual": "sequence"
+    },
+    {
+      "text": "No two people may have the same list, and at most 12 companies appear in total.",
+      "visual": null,
+      "note": "Sets of sets have no view yet."
+    }
+  ]
+}

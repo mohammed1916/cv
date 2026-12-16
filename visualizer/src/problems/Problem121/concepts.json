@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest gain from buying on one day and selling on a later day.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the prices once, keeping the lowest price seen so far and the best gain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A gain of zero is the answer when prices only fall.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Prices are integers from 0 up, and there are at most 100 of them.",
+      "visual": "sequence"
+    },
+    {
+      "text": "At least one price is required.",
+      "visual": "sequence"
+    }
+  ]
+}

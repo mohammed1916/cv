@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that sort a string, where each operation sorts one shorter substring.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Explore the strings reachable after each operation, level by level, until the sorted string appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with s.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "s has 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

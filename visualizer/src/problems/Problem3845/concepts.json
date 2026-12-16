@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest XOR of a subarray whose maximum and minimum differ by at most k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow a window from each start, and stop when its range is too wide for k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The largest XOR seen so far is kept.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 0 to 63.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 63.",
+      "visual": "sequence"
+    }
+  ]
+}

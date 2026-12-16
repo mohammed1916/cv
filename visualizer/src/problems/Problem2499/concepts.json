@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest total cost to make the two arrays differ at every position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each position, pick the cheapest way to remove a clash, and add up the costs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A position where the two arrays already differ costs nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 are equal-length arrays of 1 to 6 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

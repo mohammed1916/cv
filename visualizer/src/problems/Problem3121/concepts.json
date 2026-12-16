@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the letters that appear in both upper and lower case with the right order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record the first uppercase and the last lowercase position, then compare them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter with its uppercase after its lowercase does not count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word is 1 to 30 English letters.",
+      "visual": "sequence"
+    }
+  ]
+}

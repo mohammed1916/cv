@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each start node in a directed tree, find the fewest edge reversals needed to reach every other node.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Count the reversals from node 0, then move the start across each edge and adjust the count by one.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 12.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges holds exactly n - 1 directed pairs that form a tree.",
+      "visual": "graph"
+    }
+  ]
+}

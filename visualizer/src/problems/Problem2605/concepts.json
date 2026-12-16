@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number built from one digit of each of two digit lists.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Look for a shared digit first; otherwise combine the two smallest digits.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {",
+      "visual": "sequence"
+    }
+  ]
+}

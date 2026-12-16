@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a sorted array of n distinct positive numbers, with no two summing to target, and the smallest possible sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take each candidate in order and skip any that would pair with a chosen value to make the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is the sum taken modulo 1000000007.",
+      "visual": null,
+      "note": "Modular arithmetic, no picture."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 1 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether str2 can match inside str1 when each letter may move forward once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk both strings and match each letter of str2 with the current letter or the next one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Letter z wraps around to a, so the wrap is allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each string has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

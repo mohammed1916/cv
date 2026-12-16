@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many passengers are on each flight and cap it at the flight capacity.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the passengers for each flight, then clamp the count to its capacity.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A flight over capacity is capped at its capacity.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "flights and passengers are arrays, and flight_id is unique.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    },
+    {
+      "text": "Each capacity is a whole number of 0 or more.",
+      "visual": "bars"
+    }
+  ]
+}

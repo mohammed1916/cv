@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the alternating subarrays of a 0/1 array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the streak length ending at each index and add it to a running total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Every value in nums must be 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

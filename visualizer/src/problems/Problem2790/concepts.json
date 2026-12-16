@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most groups that can be formed with strictly increasing sizes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Binary search the group count; check whether groups of sizes 1 up to k can be filled from the limits.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each group must be larger than the group before it.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "usageLimits has 1 to 6 integers from 1 to 6.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the perfect-square ancestor counts over a rooted tree, using a depth-first walk from the root.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk down from the root, counting the ancestors whose values are perfect squares.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Edges must connect every node to node 0.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n, edges and nums.",
+      "visual": "tree"
+    },
+    {
+      "text": "edges lists n minus 1 pairs of node numbers.",
+      "visual": "tree"
+    },
+    {
+      "text": "edges must connect every node to node 0.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose two windows of length k on the prize line to collect the most prizes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the best window ending at each position, then pair it with a second window.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "prize_positions is sorted and has 1 to 40 values from 0 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 0 to 50.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

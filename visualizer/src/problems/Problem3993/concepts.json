@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value an alternating sequence can reach from a start value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the best value for each step and each sign.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "start is a whole number from 1 to 50.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "n is from 1 to 12 and m is from 1 to 20.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

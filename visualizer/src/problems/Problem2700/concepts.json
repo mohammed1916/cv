@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the keys that differ between two nested objects.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compare the keys at each level and recurse into nested values.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "obj1 and obj2 are both objects or arrays.",
+      "visual": "tree"
+    },
+    {
+      "text": "The input stays under 1000 characters.",
+      "visual": "tree"
+    }
+  ]
+}

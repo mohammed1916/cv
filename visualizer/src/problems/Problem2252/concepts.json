@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pivot the sales table so each product shows its price in every store.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "next": {
+    "text": "Collect the stores and fill each product row with its price per store.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a rows list.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "rows has 1 to 12 [product_id, store, price] triples.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "Each row is [product_id, store, price].",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "product_id is an integer from 1 to 999.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "store is 1 to 20 lowercase letters or underscores.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ]
+}

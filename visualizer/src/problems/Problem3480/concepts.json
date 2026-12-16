@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays that avoid every conflicting pair, after removing the one pair that helps the most.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try removing each pair in turn, and build a table of the largest allowed left end for each right end.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A subarray that contains both numbers of a remaining pair is not allowed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "conflictingPairs has 1 to 2n pairs, each two different integers from 1 to n.",
+      "visual": "grid"
+    }
+  ]
+}

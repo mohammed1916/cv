@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the orderings where each neighbour divides the next, or the reverse.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Use a bitmask over used numbers and extend each set by one valid neighbour.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each number is used exactly once in an ordering.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 8 distinct integers from 1 to 100.",
+      "visual": "graph"
+    }
+  ]
+}

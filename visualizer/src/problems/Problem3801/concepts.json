@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest order for merging several sorted lists into one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each merge history is a binary split, so a subset DP tries every split and keeps the cheapest.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each list must be sorted before merging.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 2 to 4 sorted lists of integers from -20 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the unique even value in nums that appears exactly once.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Tally each value, then scan for the first even value with count 1.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears twice or more is not the answer.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

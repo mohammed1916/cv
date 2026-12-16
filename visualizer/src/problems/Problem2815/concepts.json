@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of two numbers that share the same largest digit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each largest digit, keep the largest number seen so far, and pair each new number with that record.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers with different largest digits are never paired.",
+      "visual": "bars"
+    },
+    {
+      "text": "If no two numbers match, the answer is -1.",
+      "visual": null,
+      "note": "a plain fallback"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 9999.",
+      "visual": "bars"
+    }
+  ]
+}

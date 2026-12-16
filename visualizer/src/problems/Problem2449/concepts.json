@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make one array match another by adding or subtracting 2, using the fewest operations.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the odd values and the even values separately, pair them in order, and add up the differences.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 6 entries, and target has the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "Both arrays must have the same sum and the same count of odd values.",
+      "visual": "bars"
+    }
+  ]
+}

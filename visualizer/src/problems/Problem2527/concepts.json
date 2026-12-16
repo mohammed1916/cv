@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the XOR beauty of an array of integers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Combine the values with XOR and count the triples that match the rule.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"nums\":[1,4]}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 12 entries in this visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 0 to 63 in this visualization.",
+      "visual": "sequence"
+    }
+  ]
+}

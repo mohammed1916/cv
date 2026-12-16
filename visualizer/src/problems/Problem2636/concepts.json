@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a list of timed tasks with a concurrency limit and report when all of them finish.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start the next waiting task whenever a running slot frees, and track the clock as tasks end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No more than limit tasks run at the same time.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "limit is a whole number from 1 to 4.",
+      "visual": "sequence"
+    },
+    {
+      "text": "durations has at most 8 tasks, each a whole number of milliseconds from 0 to 500.",
+      "visual": "sequence"
+    }
+  ]
+}

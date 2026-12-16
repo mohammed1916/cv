@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Book seats in the earliest row that fits, or scatter them across rows up to a limit.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Ask the segment tree for the first row with enough free seats, then update its count.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A scatter booking fills rows from the top and stops at maxRow.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 4 rows and m from 1 to 6 seats per row.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each operation is gather or scatter with k and maxRow between 0 and n - 1.",
+      "visual": "sequence"
+    }
+  ]
+}

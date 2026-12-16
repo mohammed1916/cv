@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange an array using allowed swaps to maximise its alternating sum.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Join the indices that swaps connect, then place the largest values of each group on the even positions.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with exactly the keys nums and swaps.",
+      "visual": null,
+      "note": "A key-set check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 2 to 10 integers from 1 to 99.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each swap is [p, q] with 0 <= p < q < nums length, and appears once.",
+      "visual": "graph"
+    }
+  ]
+}

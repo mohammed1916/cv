@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the products whose description contains a three-digit run.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan each description for three digits in a row and keep the products that match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Matching products are listed in product_id order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "products has at most 12 rows with unique integer product_id values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "description is up to 60 letters, digits, spaces, commas or periods.",
+      "visual": "sequence"
+    }
+  ]
+}

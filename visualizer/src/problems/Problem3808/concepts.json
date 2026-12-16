@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find users whose reactions stay consistent across the content they reacted to.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "next": {
+    "text": "Group the reactions by user, then check each user's rows.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There is a list of at most 60 reaction rows with unique user and content pairs.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    }
+  ]
+}

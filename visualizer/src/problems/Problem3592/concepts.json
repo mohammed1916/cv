@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the coin values that produce the given count of ways for each amount.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Read the counts in order, and add a coin whenever a count rises above what existing coins explain.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "numWays has 1 to 10 counts, each from 0 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the nearest equal value to each queried index on a circle.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check the two neighbours of each query index among the positions holding an equal value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears only once has no equal neighbour.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 values from 1 to 9, and queries has 1 to 10 indices.",
+      "visual": "sequence"
+    }
+  ]
+}

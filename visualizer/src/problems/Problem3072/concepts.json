@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split distinct integers into two arrays by a rule that compares each value with the last value of each array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place the first two values in separate arrays, then add each later value to the array whose last value is closer to it under the rule.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first two values always go to different arrays.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 12 distinct integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

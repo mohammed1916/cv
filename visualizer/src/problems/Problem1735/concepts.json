@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count arrays of n positive integers whose product is k, for each query.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Factor k, then multiply the binomial counts for each prime exponent.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "queries lists 1 to 4 pairs [n, k].",
+      "visual": "grid"
+    },
+    {
+      "text": "n is an integer from 1 to 6, and k is an integer from 1 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

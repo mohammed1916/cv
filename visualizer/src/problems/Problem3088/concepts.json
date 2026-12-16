@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange a lowercase string so no mirrored pair of positions holds equal letters, or report -1.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the letters, then place them into mirrored position pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no arrangement works, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

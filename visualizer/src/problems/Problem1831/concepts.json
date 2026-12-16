@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest transaction on each day.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the rows by day and keep the maximum amount seen for each day.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each day produces exactly one result row, even if it has a single transaction.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with a Transactions table of 1 to 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "day must start with a YYYY-MM-DD date.",
+      "visual": "grid"
+    }
+  ]
+}

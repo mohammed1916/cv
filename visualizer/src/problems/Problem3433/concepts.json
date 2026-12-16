@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many mentions each user receives from the event log.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk the events in time order: OFFLINE events switch users off, MESSAGE events add mentions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A user is offline for 60 time units and then returns.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "numberOfUsers is from 1 to 10, and events has 1 to 20 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each event is [type, timestamp, value] with type MESSAGE or OFFLINE.",
+      "visual": "sequence"
+    }
+  ]
+}

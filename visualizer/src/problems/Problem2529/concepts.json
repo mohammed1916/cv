@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the larger count of positive or negative numbers in a sorted array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find where the negatives end and where the positives begin.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero counts as neither negative nor positive.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from -2000 to 2000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums is sorted in non-decreasing order.",
+      "visual": "sequence"
+    }
+  ]
+}

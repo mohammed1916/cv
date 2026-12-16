@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the remaining account balance after a purchase, where the purchase is rounded first.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add 5 to the purchase amount, round down to the nearest multiple of 10, then subtract that from 100.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A purchase of 100 leaves a balance of 0 after rounding.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "purchaseAmount is an integer from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest integer x so that removing two values from nums1 and adding x to the rest makes nums2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each pair of removed positions, shift the remaining values by a candidate x, and keep the smallest x that fits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each candidate shift must line up every remaining value exactly.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 has 3 to 10 integers and nums2 has two fewer values than nums1.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose XOR is at least k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use prefix XORs and a trie to count the earlier prefixes that give a large enough XOR.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each prefix XOR pairs with an earlier one to form a subarray.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the length cap of values, each from 0 to the value cap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 31.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate a cricket score from runs and wicket events.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each event token to the score and the wicket count.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Tokens are 0, 1, 2, 3, 4, 6, WD, NB or W.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Total the sale prices credited to each salesperson.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Attach each sale to the salesperson who owns its customer, then add per salesperson.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are Salesperson, Customer and Sales tables.",
+      "visual": null,
+      "note": "Tables have no matching visual."
+    }
+  ]
+}

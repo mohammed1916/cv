@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the infection orders for a line of healthy children between the sick ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the healthy children into gaps, count the orders inside each gap, and combine them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Gaps at the ends and gaps between sick children follow different rules.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 10.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "sick has between 1 and n minus 1 strictly increasing positions from 0 to n minus 1.",
+      "visual": "sequence"
+    }
+  ]
+}

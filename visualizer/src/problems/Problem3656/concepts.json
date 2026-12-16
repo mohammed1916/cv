@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a list of degrees can belong to a simple graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Check that the total is even, then test the largest degrees against the rest.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A degree can never exceed the number of other vertices.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to the vertex cap of degrees, each from 0 to the degree cap.",
+      "visual": "graph"
+    }
+  ]
+}

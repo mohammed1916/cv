@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the account with the longest run of consecutive login days.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Remove repeat logins on the same day, then measure each run of consecutive dates.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are at most 12 accounts with an integer id and a name.",
+      "visual": null,
+      "note": "Account table rows have no matching visual."
+    },
+    {
+      "text": "There are at most 60 logins with dates in YYYY-MM-DD form.",
+      "visual": "sequence"
+    }
+  ]
+}

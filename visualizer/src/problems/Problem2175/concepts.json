@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report how far each team moves in the ranking after its point changes.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Rank teams with old points, rank them again with new points, then subtract.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Equal points share a rank.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "At most 10 teams, with distinct team ids and names.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

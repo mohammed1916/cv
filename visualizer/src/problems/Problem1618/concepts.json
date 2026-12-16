@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest font size at which the sentence still fits the width and height.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Probe the middle size, measure the glyphs, then move the search range up or down.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The visualization uses a stand-in glyph width, not real font metrics.",
+      "visual": null,
+      "note": "Real glyph metrics are not modelled; no listed visual shows them."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "text has 1 to 20 lowercase letters or spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "sizes lists 1 to 10 strictly increasing integers from 1 to 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "w and h are integers from 1 to 200.",
+      "visual": "bars"
+    }
+  ]
+}

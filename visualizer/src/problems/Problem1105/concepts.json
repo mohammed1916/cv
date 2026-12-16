@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest total height that holds the first n books on shelves.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For the current book, try every shelf that ends here and keep the cheapest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Once a shelf is too wide, stop extending it backward.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 8 books, each a pair of integers [thickness, height].",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each thickness must fit on an empty shelf of width 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each height is an integer from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

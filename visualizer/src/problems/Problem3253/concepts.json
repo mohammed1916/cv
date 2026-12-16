@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to build the target by joining words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the cheapest word that matches the next part of the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word that does not match the next part is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "target has 1 to 30 lowercase letters, and words lists 1 to 8 words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "costs has one entry per word, each from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

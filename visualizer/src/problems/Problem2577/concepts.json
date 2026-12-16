@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest second at which the bottom-right cell can be reached.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Settle the cell with the earliest known arrival and expand its neighbours.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A neighbour that is not open yet makes the walker wait before entering.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 2 to 5 rows and 2 to 5 columns, with values from 0 to 12.",
+      "visual": "grid"
+    },
+    {
+      "text": "The top-left cell must hold 0.",
+      "visual": "grid"
+    }
+  ]
+}

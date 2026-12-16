@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the students who never reached the lowest or highest score in any exam they took.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark each exam's lowest and highest scores, then drop every student who was marked.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A student who took no exam is not in the result.",
+      "visual": "grid"
+    },
+    {
+      "text": "Ties count: every student who shares the lowest or highest score is marked.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The students list has 1 to 8 rows with unique integer ids.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each name is 1 to 12 letters with no other characters.",
+      "visual": null,
+      "note": "a text rule with no shape to show"
+    },
+    {
+      "text": "Each exam row names a listed student and has an integer exam_id.",
+      "visual": "grid"
+    },
+    {
+      "text": "A score is an integer from 0 to 100, and a student appears once per exam.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to form happy groups by checking each student's value against the group size.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each student with a value below the group size is counted, and the total is returned.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A group of the right size is counted once.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "bars"
+    },
+    {
+      "text": "nums has 1 to 12 integers, each from 0 to len(nums) minus 1.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Catch as many people as possible with the taggers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the line in index order and match each tagger with a reachable person.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A tagger who cannot reach anyone further along is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "team has 1 to 30 entries, each 0 (not it) or 1 (it).",
+      "visual": "sequence"
+    },
+    {
+      "text": "dist is a whole number from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

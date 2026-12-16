@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a list of parent links describes a valid preorder traversal of a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the nodes in input order, and check each one against the stack of open ancestors.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A parent is -1 for the root, or a node value from 1 to 99.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each pair is [node, parent] with integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are 1 to 99.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest second by which every index can be marked.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the deadline and test each second with a heap of work.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A deadline too short for the work fails the test.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 entries, each from 0 to 10^9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "changeIndices has 1 to 8 indexes, each from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

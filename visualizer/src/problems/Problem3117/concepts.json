@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split nums into as many segments as there are and_values, so that each segment's AND equals its target, and minimize the total of the last values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a table for each prefix and target, where each cell is the cheapest split so far, and read the last cell as the answer.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An empty prefix costs zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "If no split fits, the answer is -1.",
+      "visual": null,
+      "note": "a plain fallback"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 entries and and_values has 1 to min(n, 10) entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from 0 to 63.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the nodes each start can visit in a graph where every node has one exit.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Follow each path until it loops or reaches a known answer; a loop fixes its members and the path into it adds one per step.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A loop is counted once for every node on it.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 2 to 12 edges, and each edge points to a different node inside the array.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose prime values are balanced by a gap rule, given a target k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each start, extend the end and track the prime values seen, counting the subarrays that meet the gap rule.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A subarray with fewer than two primes is never counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 entries, each an integer from 1 to 60.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

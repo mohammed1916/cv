@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest index gap between a pair of values where one is the reverse of the other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store each value reversed, and when a later value matches, measure the index gap.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th nearest query point from the origin.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push each distance onto a heap and read the k-th smallest value at the end.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with the keys queries and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries needs 1 to 8 [x, y] points.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 1 to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

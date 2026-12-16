@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the anagrams of a sentence made by rearranging letters within each word, modulo a prime.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the arrangements of each word from its letter counts, and multiply them together.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a string field s.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "s is lowercase words separated by single spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The sentence has at most 6 words and 40 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether every position can be reduced to zero using blocks of k consecutive decrements.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep from the left; wherever a position still needs work, start a block of length k there.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A block that would run past the end makes the answer false.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 0 to 10.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

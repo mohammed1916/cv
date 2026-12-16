@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a number with the same count of set bits as num1 that gives the smallest XOR with num2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Match the set bits of num2 from the top, then fill any shortfall with the lowest bits.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "num1 is an integer from 1 to 1023.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num2 is an integer from 1 to 1023.",
+      "visual": "sequence"
+    }
+  ]
+}

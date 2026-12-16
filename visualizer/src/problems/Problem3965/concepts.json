@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order the nodes of a tree so children are finished before their parents.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "List the nodes depth-first from the root, then process that list in reverse.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Durations are integers, one per node.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with durations and edges.",
+      "visual": "tree"
+    },
+    {
+      "text": "durations holds 1 to 12 integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each duration is an integer from 1 to 100.",
+      "visual": "tree"
+    },
+    {
+      "text": "edges must have exactly one pair per non-root task.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each edge is [parent, child] with valid task numbers.",
+      "visual": "tree"
+    }
+  ]
+}

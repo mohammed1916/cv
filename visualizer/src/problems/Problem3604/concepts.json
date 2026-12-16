@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest arrival time at the destination when each edge is open only in a time window.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run a shortest-time search where each edge can be taken only inside its window.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is between 2 and 6, with 1 to 8 edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is [from, to, start, end] with start at most end, up to 10.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the tallest triangle that the red and blue balls can build.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Stack rows of 1, 2, 3 and so on balls, alternating colours by row; try both starting colours.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A row needs its full count of balls to be built.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "red and blue are whole numbers from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

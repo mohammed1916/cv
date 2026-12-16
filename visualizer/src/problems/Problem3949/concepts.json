@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best sum after inverting some nodes, with inverted nodes at least k apart.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Hang the tree from node 0, solve the children first, and track whether each node is inverted.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Two inverted nodes must be at least k apart along the tree.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 14 values and edges forms a tree with n - 1 pairs.",
+      "visual": "graph"
+    },
+    {
+      "text": "k is from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

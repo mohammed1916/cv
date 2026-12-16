@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest profit from buying and selling a stock with holding costs and a cooldown.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the holding, sold and cooldown states for each day, and carry the best value forward.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A cooldown day blocks buying on the next day.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "prices has 1 to 12 days, each from 0 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "costs has one entry per day from 0 to 100, and cooldown is from 0 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

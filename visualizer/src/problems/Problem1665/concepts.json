@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the least starting energy needed to finish every task in a safe order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort tasks by their slack and track the energy spent so far against each minimum.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a tasks key.",
+      "visual": "sequence"
+    },
+    {
+      "text": "tasks needs 1 to 12 pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each task is [actual, minimum] with 1 <= actual <= minimum <= 100.",
+      "visual": "sequence"
+    }
+  ]
+}

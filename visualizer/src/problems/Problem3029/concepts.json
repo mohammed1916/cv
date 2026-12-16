@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest seconds for a word to return to its start after removing letters each second.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each time step and check whether the remaining prefix matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "word has 1 to 50 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the word length.",
+      "visual": "sequence"
+    }
+  ]
+}

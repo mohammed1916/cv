@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest possible largest waiting time at a traffic signal with a green period.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search over the waiting time and test whether all arrivals fit the green windows.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with period, green and arrivals.",
+      "visual": "sequence"
+    },
+    {
+      "text": "period is an integer from 2 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "green lists 1 to 6 lights.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each green time is an integer from 1 to period minus 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "arrivals lists 1 to 12 car times.",
+      "visual": "sequence"
+    }
+  ]
+}

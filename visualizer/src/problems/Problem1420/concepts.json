@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the arrays of length n with exactly k search costs, built value by value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a table of counts indexed by largest value and cost, and extend it one position at a time.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Costs only grow when a new position is a new maximum or matches a value below it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with integer fields n, m and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n must be an integer from 1 to 8.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m must be an integer from 1 to 6.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 0 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

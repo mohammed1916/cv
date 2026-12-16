@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Score an array by repeatedly marking the smallest unmarked value and its neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Order positions by value then position, mark each one, and add its value to the score.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {",
+      "visual": "sequence"
+    },
+    {
+      "text": "Numbers are integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

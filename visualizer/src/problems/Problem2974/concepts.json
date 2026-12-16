@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate a game where two players alternately take the smallest values and append them in reverse.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values, then each round takes the two smallest and appends them in the reverse order.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with an array key nums.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has an even count from 2 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

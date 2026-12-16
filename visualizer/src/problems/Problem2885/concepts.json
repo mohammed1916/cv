@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rename the columns of a table using a mapping from old to new names.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "next": {
+    "text": "Write each old name beside its new name and apply the mapping to the headers.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each student is an object.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "Each student has exactly id, first, last and age.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "id and age are integers.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "first and last are text.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ]
+}

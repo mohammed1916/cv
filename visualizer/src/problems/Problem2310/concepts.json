@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest numbers ending in digit k that add up to num, by trying each count of numbers.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare each count's units digit and sum with the target, and keep the smallest count that works.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Zero needs no numbers, and an impossible combination reports -1.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with num and k.",
+      "visual": "bars"
+    },
+    {
+      "text": "num must be an integer from 0 to 3000.",
+      "visual": "bars"
+    },
+    {
+      "text": "k must be an integer from 0 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

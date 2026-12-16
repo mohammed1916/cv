@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a task or a timer wins a race.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start the task and the timer together and wait for the first to settle.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the timing race is modelled, not the user function.",
+      "visual": null,
+      "note": "The visualization does not run the task itself."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "delay and limit are integers from 0 to 500.",
+      "visual": "sequence"
+    },
+    {
+      "text": "value is a string of at most 20 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

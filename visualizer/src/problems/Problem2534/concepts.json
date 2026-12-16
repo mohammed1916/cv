@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate the crossing of a door where people arrive at set times, tracking who passes each second.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each second, the door lets one waiting person through, following the priority rules.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When nobody is waiting, the door stays idle.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Arrival times are integers from 0 to 20 in this visual.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual caps the people at 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "arrival and state lists must have the same length.",
+      "visual": "sequence"
+    }
+  ]
+}

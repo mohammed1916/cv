@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest chain of points that strictly increases in both coordinates and passes through a given point.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "From the given point, follow each direction of increasing x and y and remember the best chain length at each point.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Points that do not increase in both coordinates cannot follow each other.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "coordinates has 1 to 10 points, each [x, y] with whole numbers from 0 to 100.",
+      "visual": "grid"
+    },
+    {
+      "text": "Points are distinct, and k is a valid index into coordinates.",
+      "visual": "grid"
+    }
+  ]
+}

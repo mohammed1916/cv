@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a palindrome built from the numbers by expanding outward from the centre.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start at the centre with two ends, and widen the ends while the values match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No palindrome is recorded until one has been found.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

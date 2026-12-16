@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th permutation of 1 to n among those whose neighbours alternate odd and even.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place one value at a time, counting how many alternating completions each choice leaves.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Permutations are ordered from smallest to largest.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 8.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "k is from 1 to the number of alternating permutations of n.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find runs of at least three consecutive days where each day’s amount is larger than the day before.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort each customer’s transactions by date and track the length of each rising run.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A customer has at most one transaction per day.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Transactions rows have integer customer_id and amount, and a YYYY-MM-DD transaction_date.",
+      "visual": "grid"
+    }
+  ]
+}

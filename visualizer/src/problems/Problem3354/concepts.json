@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the starting choices that lead to a valid end, by simulating the walk from each zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Simulate each starting zero with its direction, and count the valid endings.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each value is an integer from 0 to 5.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums holds 1 to 10 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

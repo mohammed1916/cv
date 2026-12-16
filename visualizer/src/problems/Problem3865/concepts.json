@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse each consecutive block of k values in the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each block, swap values from the two ends inward until the block is reversed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k must divide the length of nums, so every block is full.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 16 integers from -9 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is between 1 and the length of nums and divides it exactly.",
+      "visual": "sequence"
+    }
+  ]
+}

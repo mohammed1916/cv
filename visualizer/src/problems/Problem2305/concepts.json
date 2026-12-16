@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the cookie bags among k children so the most-loaded child has as little as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Hand the next bag to one child, recurse, and keep the smallest worst total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A child whose total already exceeds the best answer is pruned.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "cookies holds 2 to 8 bag sizes, each an integer from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 2 to 4, and at most the number of bags.",
+      "visual": "sequence"
+    }
+  ]
+}

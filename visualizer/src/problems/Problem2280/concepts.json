@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the fewest straight line segments needed to join the points in order.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Start a segment at the first point and add a new segment each time the slope changes.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "One point needs no segment, and two points need one.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to 10 points as [day, price] pairs.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each day and price is an integer from 1 to 20.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each day appears only once.",
+      "visual": "graph"
+    }
+  ]
+}

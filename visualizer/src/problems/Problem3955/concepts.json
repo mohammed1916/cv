@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build every string of n letters with at most k inversions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add each finished string that fits the cost limit to the answers.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string whose cost is too high is dropped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 8, and k is from 0 to n(n-1)/2.",
+      "visual": "sequence"
+    }
+  ]
+}

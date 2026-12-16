@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support the search, rent, drop and report operations on a movie rental system.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep each movie's unrented copies and rented copies in sorted order, and move a copy between them when it is rented or dropped.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A search returns at most five shops, cheapest first.",
+      "visual": "bars"
+    },
+    {
+      "text": "A report lists at most five rented copies, cheapest first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "entries holds at most 12 [shop, movie, price] triples.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each shop carries a movie at most once.",
+      "visual": "grid"
+    },
+    {
+      "text": "ops holds at most 20 operations of search, rent, drop or report.",
+      "visual": "sequence"
+    }
+  ]
+}

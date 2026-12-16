@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count palindromic digit strings of length five, by adding up the ways each middle digit can complete them.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move through each middle position and add the counts of matching outer pairs to the running total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The count of length-five palindromes is read at the end and reported.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON string of 5 to 40 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

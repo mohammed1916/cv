@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the longest balanced subarray, where the count of distinct even and odd values match.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend a window to the right, track distinct even and odd values, and keep the longest balanced window.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with nums.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 1 to 16 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

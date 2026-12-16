@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest area among rectangles that have the longest diagonal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each rectangle, compare the squared diagonal first, and break ties by the larger area.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A rectangle with the same diagonal and a smaller area is ignored.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "dimensions holds 1 to 50 rectangles.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each rectangle is [length, width] with integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

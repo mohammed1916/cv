@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the typing distance along a keyboard.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the finger position between keys.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 40 lowercase letters.",
+      "visual": "grid"
+    }
+  ]
+}

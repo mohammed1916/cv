@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest changes that make the array non-decreasing or non-increasing.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use the existing values as targets and fill a cost table one element at a time for each direction.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A target can only be a value already in the array, so the candidate set stays small.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The answer is the cheaper of the two directions.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has between 1 and 50 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from negative 1000 to 1000 in this visualization.",
+      "visual": "bars"
+    }
+  ]
+}

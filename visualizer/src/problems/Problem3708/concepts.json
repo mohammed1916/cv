@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest Fibonacci-style run in an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the current run whenever the next value equals the sum of the two before it.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a nums array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 3 to 12 values for the visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

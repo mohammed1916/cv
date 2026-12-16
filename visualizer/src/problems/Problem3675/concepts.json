@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest step-by-step letter changes that transform the string into the target form.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Change each letter along the shorter way around the alphabet and add the steps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter already in place costs zero steps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

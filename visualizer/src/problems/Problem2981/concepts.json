@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring made of one repeated letter that occurs at least three times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track runs of equal letters and count how often each run length appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s must be a string.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must contain lowercase English letters only.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest length the string can be reduced to.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each letter, then keep one letter when its count is odd and two when it is even.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter that appears once or twice cannot be reduced further.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a string of 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

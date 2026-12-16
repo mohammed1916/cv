@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query, find the shortest substring whose binary value XORs with the query pair to a given value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each query's target against the binary substrings of s, keeping the shortest match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no substring matches a query, its answer is [-1, -1].",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a binary string of 1 to 40 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries lists 1 to 8 pairs of integers from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the node with the highest edge score, where a node's score is the sum of indices pointing at it.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Add each index to the score of the node it points to, then take the maximum.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use 2 to 12 edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge must point to a node index inside the array.",
+      "visual": "graph"
+    }
+  ]
+}

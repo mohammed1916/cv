@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest block of cities that appears in every path.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try window lengths and check each window of the first path against the others.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A length that every path contains becomes the new candidate.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 4 paths, each with 1 to 8 city ids.",
+      "visual": "sequence"
+    },
+    {
+      "text": "City ids are integers from 0 to 4.",
+      "visual": "sequence"
+    }
+  ]
+}

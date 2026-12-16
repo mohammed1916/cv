@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most coins collected from k consecutive bags.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect candidate window starts from the bag edges and slide the window.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each bag is [start, end, coins] with integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Bags must not overlap.",
+      "visual": "sequence"
+    }
+  ]
+}

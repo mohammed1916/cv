@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the root that gives the earliest finish time across the tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Try each root with a full traversal and keep the fastest.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A root that leaves a node unvisited is not valid.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "baseTime has 1 to the visualization cap of integers from 1 to MAX.",
+      "visual": "tree"
+    },
+    {
+      "text": "edges has n minus 1 pairs and connects every node.",
+      "visual": "tree"
+    }
+  ]
+}

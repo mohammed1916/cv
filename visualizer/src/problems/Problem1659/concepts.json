@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place introverts and extroverts in a small grid for the best total happiness.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill cells in row order, keeping a profile of the last row and the counts placed so far.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A placed person changes the score of each neighbour.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Grid sides and person counts are integers within the cap and the grid size.",
+      "visual": "grid"
+    }
+  ]
+}

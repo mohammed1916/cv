@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Filter a nested object using a named predicate on its values.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the object recursively and keep the values that pass the predicate.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "obj is a JSON object or array.",
+      "visual": "tree"
+    }
+  ]
+}

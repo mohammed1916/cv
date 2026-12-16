@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer a sequence of cursor calls over a sorted list: next, prev, hasNext and hasPrevious.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move the cursor one place forward or back, or answer a yes or no check about the cursor's neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "next at the last value and prev before the first value do not move the cursor.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values is a list of 1 to 10 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "values must be strictly increasing.",
+      "visual": "sequence"
+    },
+    {
+      "text": "ops is a list of 1 to 20 calls, each next, prev, hasNext or hasPrevious.",
+      "visual": "sequence"
+    }
+  ]
+}

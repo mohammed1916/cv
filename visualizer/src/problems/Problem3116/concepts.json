@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest amount that is a multiple of at least one coin, for the k-th such amount.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Binary search the amount and count multiples with inclusion-exclusion over groups of coins.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A shared multiple of two coins is counted once.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "coins has 1 to 8 denominations from 1 to 25, and k is from 1 to 60.",
+      "visual": "bars"
+    }
+  ]
+}

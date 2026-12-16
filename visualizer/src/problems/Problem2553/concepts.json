@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split each number into its digits and return the flattened digit list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read each number's digits from left to right and append them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number with a single digit adds one entry.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 positive integers, each up to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the invalid IP rows for each IP address.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Test each IP against the octet rules and count the invalid rows per IP.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Only the octet rules decide validity; text that fails them is invalid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "logs has at most 12 rows with an integer log_id and a text ip.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each string, find the shortest substring that appears in no other string, breaking ties alphabetically.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Test substrings from shortest to longest and reject any that appear in another string.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Among equal lengths, the alphabetically smallest unique substring is chosen.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr holds 1 to 8 strings of 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to buy k apples across the road network.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Find shortest paths from each city, try buying apples there, and add the return cost.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A road used on the way out and the way back is paid for twice.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 7 cities, with one apple price from 1 to 99 per city.",
+      "visual": "graph"
+    },
+    {
+      "text": "roads has at most 12 triples [a, b, cost].",
+      "visual": "graph"
+    },
+    {
+      "text": "k is an integer from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer range-mode queries offline by sorting the queries into blocks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the queries by block, then extend and roll back the window to answer each one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and queries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [l, r, threshold].",
+      "visual": "sequence"
+    }
+  ]
+}

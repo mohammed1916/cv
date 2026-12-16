@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep each query word that differs from some dictionary word in at most two letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the query with each dictionary word, counting mismatched letters.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Once a query matches, its other dictionary words are not checked.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "queries and dictionary each hold 1 to 8 words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 8 lowercase letters, and all words have the same length.",
+      "visual": "sequence"
+    }
+  ]
+}

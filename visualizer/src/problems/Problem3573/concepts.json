@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most profit from buying and short-selling over at most k transactions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the prices day by day, tracking the open transaction and the number opened so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A transaction is either a buy or a short sale, never both at once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "prices has 2 to 10 integers from 1 to 100, and k is from 1 to half the length.",
+      "visual": "sequence"
+    }
+  ]
+}

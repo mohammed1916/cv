@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List each person under the CEO with their level and how many people report to them.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Walk the reporting tree down from the CEO, give each person a level, then count the people below.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Direct and indirect reports both count.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each table is a list of at most a capped number of rows with the named columns.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest string left after deleting at most k characters, by checking how each run of equal letters shrinks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Carry the best result for each position and deletion count forward, then return the minimum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Deleting every character is allowed when k covers the whole string.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The text is 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 0 up to the length of the text.",
+      "visual": "sequence"
+    }
+  ]
+}

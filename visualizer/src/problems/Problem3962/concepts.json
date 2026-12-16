@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest block sum after at most k swaps that move stronger values into the block.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each block, trade its weakest values for the strongest outside values while each trade still gains.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A swap that gains nothing is not made.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from -20 to 20, and k is from 0 to the length.",
+      "visual": "sequence"
+    }
+  ]
+}

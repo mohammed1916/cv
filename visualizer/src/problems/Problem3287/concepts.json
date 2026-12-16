@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum value of a sequence formed by picking pairs from an array.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the best value for each length of subsequence using a table of prefix choices.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Input must be valid JSON, for example {\"nums\": [4, 2, 5, 6, 7], \"k\": 2}.",
+      "visual": "grid"
+    }
+  ]
+}

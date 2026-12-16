@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each question mark in the string so that the total value of the string is as small as possible, and return the smallest string with that value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the fixed letters, then for each question mark pick the letter with the lowest count so far, and sort the picks.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each question mark takes the least used letter, which keeps the value low.",
+      "visual": "bars"
+    },
+    {
+      "text": "Picks are sorted so the final string is the smallest among equal values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 20 characters of lowercase letters and question marks.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visualization allows at most 3 question marks.",
+      "visual": "bars"
+    }
+  ]
+}

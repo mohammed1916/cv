@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a nested value into its JSON string text, using the rules for each kind of value.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk the value recursively, writing arrays in brackets, objects in braces, and scalars as their text.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A null, boolean or number is written as its plain text.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Items and keys appear in the order they are given.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Nesting is at most 3 levels deep.",
+      "visual": "tree"
+    },
+    {
+      "text": "Numbers are whole numbers and strings use lowercase letters and spaces.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Arrays hold at most 5 items, and objects hold at most 5 keys made of lowercase letters.",
+      "visual": "bars"
+    }
+  ]
+}

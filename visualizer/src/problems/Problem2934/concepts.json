@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make the last elements of two arrays as large as possible with the fewest swaps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the two possible ways to fix the last pair and keep the smaller number of swaps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values are integers from 1 to 9.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with array keys nums1 and nums2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums1 and nums2 have equal length from 1 to 8.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

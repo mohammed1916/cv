@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether any phone number is a prefix of another using a trie.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Insert each number into a trie and check whether a number ends at an existing branch.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with numbers.",
+      "visual": "tree"
+    },
+    {
+      "text": "numbers lists 1 to 8 digit strings.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each number is 1 to 10 digits.",
+      "visual": "tree"
+    }
+  ]
+}

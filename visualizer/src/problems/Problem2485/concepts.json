@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the pivot x where the sum from 1 to x equals the sum from x to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the total, then walk x upward while the left sum matches the right.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no pivot exists, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

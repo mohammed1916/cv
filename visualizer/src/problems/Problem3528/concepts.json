@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many units each unit is worth in terms of unit 0, following conversion arrows.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the arrows outward from unit 0 in breadth-first order and multiply each factor along the way.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each unit except 0 is the target of exactly one arrow.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "conversions has 1 to 15 [source, target, factor] entries.",
+      "visual": "tree"
+    },
+    {
+      "text": "Factors are integers from 1 to 10 and units are between 0 and n minus 1.",
+      "visual": "tree"
+    },
+    {
+      "text": "Every unit must be reachable from unit 0.",
+      "visual": "tree"
+    }
+  ]
+}

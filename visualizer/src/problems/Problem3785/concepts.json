@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Swap positions of an array until no index holds a forbidden value, using as few swaps as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Tally values across both arrays, then find the indices where nums matches forbidden.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is ceil(conflicts / 2) when the groups allow it, otherwise -1.",
+      "visual": "sequence",
+      "note": "Formula summary, not a picture."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums and forbidden have equal length, from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every value is an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

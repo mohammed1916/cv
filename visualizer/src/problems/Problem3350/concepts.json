@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest k where two adjacent strictly increasing subarrays of length k exist.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the array into strictly increasing runs, then compare each pair of neighbouring runs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run's length can be split in half to give two runs.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -100 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

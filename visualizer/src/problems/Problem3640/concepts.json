@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum over a subarray that rises, falls, then rises again.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the best rise, fall and climb ending at each index.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 4 to 30 integers from -50 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

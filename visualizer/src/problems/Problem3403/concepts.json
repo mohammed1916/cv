@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest string the box can give when the word is split among the friends.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each start position, taking the longest piece that still leaves room for the other friends.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Pieces are compared as strings, so the larger leading letters win.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word is 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "numFriends is from 1 to the length of word.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report each city's busiest hour with its call count, keeping every hour that ties.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Count calls per city and hour, find the top count, and keep each tied hour.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Every hour that ties the top count is reported.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Calls has at most 16 rows, each with caller, recipient, time and city fields that are integers or text.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

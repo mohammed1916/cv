@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose a price for each node of a tree so the total cost of all trips is as small as possible.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Root the tree, then for each node compare keeping and halving its price, children first.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 8, and edges has n - 1 entries forming a tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "price has one even integer from 2 to 20 per node.",
+      "visual": "bars"
+    },
+    {
+      "text": "trips holds 1 to 4 pairs of nodes.",
+      "visual": "graph"
+    }
+  ]
+}

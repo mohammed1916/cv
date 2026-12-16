@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count monotonic pairs of arrays built from a list of values.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table where each cell counts monotonic ways for a value at each index.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums must be 1 to 6 integers, each from 0 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one comparison between two named variables is true.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Look up both operands in the variable table, then apply the operator.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "A missing operand stops the check with an error.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each variable has a name and an integer value; at most 12 rows.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    },
+    {
+      "text": "Operators are less-than, greater-than or equals only.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

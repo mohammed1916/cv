@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compress the word into runs of at most nine equal letters, each written as count then letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the letters, extending a run while it stays at most nine long, then write its count and letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run longer than nine starts a new group.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word is 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

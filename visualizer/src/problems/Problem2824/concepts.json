@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs whose sum is below the target by sorting the values and using two pointers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move the two pointers inward and count all pairs from each valid position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The order of pairs does not matter for counting.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with an integer array nums and an integer target.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value in nums must be an integer from -50 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must have 1 to 30 values.",
+      "visual": "sequence"
+    }
+  ]
+}

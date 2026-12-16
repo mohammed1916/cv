@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each node, count how many nodes in the other tree are reachable within k edges.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Collect the nodes reachable from each source within the edge limit, using breadth-first search.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A limit of 0 reaches only the node itself.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each tree is an edge list over nodes 0 to n minus 1, forming a connected tree.",
+      "visual": "graph"
+    },
+    {
+      "text": "k is a non-negative integer, and the node count is within the visual cap.",
+      "visual": "graph"
+    }
+  ]
+}

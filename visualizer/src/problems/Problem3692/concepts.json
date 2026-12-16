@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the frequency shared by the most letters.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each letter, bucket the letters by count, and keep the bucket with the most letters.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A tie in bucket size goes to the larger frequency.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

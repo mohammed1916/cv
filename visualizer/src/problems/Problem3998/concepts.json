@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide which patterns a binary string can reach by sorting chosen subsequences.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sorting a subsequence only moves zeros left, so check whether some filling of the question marks keeps the zeros ahead.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A question mark can be filled with either 0 or 1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a binary string of 1 to 12 characters, with 1 to 5 patterns of the same length.",
+      "visual": "sequence"
+    }
+  ]
+}

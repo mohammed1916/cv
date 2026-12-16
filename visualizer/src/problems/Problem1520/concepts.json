@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the most substrings that do not overlap, where each holds every copy of its letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow each letter's span until every copy of its letters lies inside, then sort spans by end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A span that overlaps an already taken span is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

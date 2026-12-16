@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the coins each hero can collect from the monsters it can beat.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort monsters by strength, precompute coin prefix sums, and find how many each hero can beat.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A hero beats a monster only when its strength is at least the monster's.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "heroes has 1 to 6 strengths from 1 to 20, and monsters has 1 to 8 [strength, coins] pairs.",
+      "visual": "bars"
+    }
+  ]
+}

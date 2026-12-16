@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the squares of the numbers whose square splits into parts that add up to the number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test whether the digits of i squared can be cut into pieces that sum to i.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number whose square fails the cut test adds nothing to the total.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 100 in this visualization.",
+      "visual": "sequence"
+    }
+  ]
+}

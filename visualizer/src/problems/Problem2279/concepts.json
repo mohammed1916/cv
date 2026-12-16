@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the bags that can be filled completely with the extra rocks.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Fill the bag that needs the fewest rocks first.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The next bag needs more rocks than remain, so the search stops.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "capacity has 1 to 12 bags, and rocks has the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each bag holds 0 up to its capacity; capacities run from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

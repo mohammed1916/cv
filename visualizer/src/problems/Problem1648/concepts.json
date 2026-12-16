@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sell balls one at a time, each sale earning the current count of its colour, for the best total.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each sale takes the colour with the most balls left and earns that count, then that count drops by one.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Totals are reported modulo one billion seven, as the problem asks.",
+      "visual": null,
+      "note": "A number-theory rule; shown in the text."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "inventory has 1 to 4 colours.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each colour has 1 to 8 balls.",
+      "visual": "bars"
+    },
+    {
+      "text": "orders is at most the total number of balls and at most 20.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

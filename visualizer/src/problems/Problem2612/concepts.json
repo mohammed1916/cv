@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest reversal operations that move a single 1 from its start to every other position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run a breadth-first search over positions, where each reversal of a window of length k moves the 1 to a new place.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A banned position can never hold the 1, so it stays unreachable.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "p is a position from 0 to n minus 1, and k is a window length from 1 to n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "banned lists distinct positions, and the start position p cannot be banned.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer each range query with 2 raised to the exponent sum, modulo the query modulus.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the block that fits, then sum the block counts over the range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A query whose range runs past the blocks uses the last block only.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "queries has 1 to 6 [from, to, mod] triples.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Indices satisfy 0 <= from <= to <= 300, and mod is from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

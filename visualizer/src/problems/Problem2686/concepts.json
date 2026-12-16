@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the deliveries that arrive on the customer's preferred date.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "next": {
+    "text": "Compare each order date with the preferred date.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "boundaries": [
+    {
+      "text": "Rows where the dates differ are not counted.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Delivery is a table with the required columns.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    },
+    {
+      "text": "Dates use YYYY-MM-DD.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ]
+}

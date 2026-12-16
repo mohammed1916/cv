@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct users who have a qualifying purchase inside a date window.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the purchases whose date is inside the window and whose amount reaches the minimum, then count distinct user ids.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The window includes both its start and end dates.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "purchases is a list of 1 to 10 rows.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each user_id is an integer from 1 to 99, and each amount is an integer from 0 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each time_stamp is a real date such as 2024-01-31.",
+      "visual": "sequence"
+    },
+    {
+      "text": "startDate must not be after endDate, and minAmount is an integer from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

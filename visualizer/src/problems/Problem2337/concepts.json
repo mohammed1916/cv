@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the L and R pieces can slide to turn the start string into the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk both strings left to right, matching each L and R in order and checking which way it may move.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An L can only move left and an R can only move right.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "start and target have the same length, from 1 to 12 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only L, R and blank characters are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

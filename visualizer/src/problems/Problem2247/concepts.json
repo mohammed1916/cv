@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most costly trip of k highways by building a best-cost table over cities.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Extend each trip by one highway at a time, keeping the best total per city.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A trip with k highways needs k plus one cities, so it is rejected when there are too few.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each highway is [a, b, cost].",
+      "visual": "graph"
+    },
+    {
+      "text": "Highway endpoints must be distinct cities below n.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges is a list of highway triples.",
+      "visual": "graph"
+    }
+  ]
+}

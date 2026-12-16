@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest finish time for serving all requests from the start floor.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Set up the table of subsets, then extend each stop by travelling to a new request.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A stored time that is already faster is kept.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "start is a floor from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "requests has 1 to 6 [arrival, floor] pairs with arrival from 0 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

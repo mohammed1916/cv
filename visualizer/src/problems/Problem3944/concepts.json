@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Change array values with the fewest operations so that even and odd positions use different residues modulo k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Price each residue for the even positions and for the odd positions, then pick one even and one different odd residue.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 0 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 2 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

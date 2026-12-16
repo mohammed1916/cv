@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Raise every grid cell to a common target by adding k by k squares, using the fewest squares.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each target, then sweep the cells in order and place a square at each cell that still needs more.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with grid and k.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "grid has 1 to 4 rows and 1 to 4 columns of integers from 0 to 4.",
+      "visual": "grid"
+    },
+    {
+      "text": "k fits inside the grid.",
+      "visual": "grid"
+    }
+  ]
+}

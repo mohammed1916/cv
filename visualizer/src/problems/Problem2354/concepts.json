@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the number of each k-sized group of values.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Tally how often each distinct value appears and sum the groups of k.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 values in nums.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each value in nums is an integer from 1 to 1000.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to 60.",
+      "visual": "bars"
+    }
+  ]
+}

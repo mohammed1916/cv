@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the fewest unlock actions needed to make an array sortable with swaps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track which positions must be unlocked to allow each value to move into its place.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and locked.",
+      "visual": "sequence"
+    },
+    {
+      "text": "locked has the same length as nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry of nums is 1, 2 or 3.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry of locked is 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

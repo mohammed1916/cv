@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum total price to get every fruit when each purchase makes the next few fruits free.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "From each reachable fruit, choose the cheapest next purchase within reach.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "prices holds 1 to 10 integers from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

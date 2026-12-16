@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count, for each month, the distinct customers who placed orders above the invoice threshold.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the kept orders by their year and month and count each group's distinct customers.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Orders at or below the threshold are removed before any month is counted.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with an orders list of at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each order needs order_id, a YYYY-MM-DD order_date, customer_id and a numeric invoice.",
+      "visual": "grid"
+    }
+  ]
+}

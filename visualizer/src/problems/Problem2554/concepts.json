@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick as many integers from 1 to n as possible, skipping banned values, with the sum at most a limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the smallest allowed number each time until the next one would pass the limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Banned numbers are skipped entirely, never counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "banned lists up to 15 integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is an integer from 1 to 15.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "maxSum is an integer from 1 to 60.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

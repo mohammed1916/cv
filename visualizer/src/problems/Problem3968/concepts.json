@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fixed moves set a position, and each wildcard can be any direction; find the largest Manhattan distance from the origin.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Add the fixed moves, then decide the wildcard direction so each one pushes away from the origin.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Wildcards split their moves between the two axes.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "moves has 1 to 30 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only U, D, L, R and underscore are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

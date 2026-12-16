@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value of a bounded sum over triples of bars.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare the three bars of each triple and keep the best value.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A triple with a shorter bar in the middle does not count.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a JSON array of 3 to 20 integers from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill every null drink with the most recent drink above it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the rows in id order and carry the last known drink forward.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first row, in id order, must already have a drink.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "CoffeeShop has 1 to 12 rows.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each id is an integer that appears once; drink is a string or null.",
+      "visual": "sequence"
+    }
+  ]
+}

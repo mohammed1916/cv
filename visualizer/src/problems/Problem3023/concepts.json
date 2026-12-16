@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find where a binary pattern first appears in a bit stream.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a sliding window of the latest bits and compare it with the pattern.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with stream and pattern.",
+      "visual": "sequence"
+    },
+    {
+      "text": "pattern is 1 to 12 binary digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "stream is 1 to 60 binary digits, the bits it yields in order.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The stream must contain the pattern.",
+      "visual": "sequence"
+    }
+  ]
+}

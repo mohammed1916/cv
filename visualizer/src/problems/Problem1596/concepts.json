@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each customer, list the product ordered most often.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count orders for each customer and product pair, then keep the top count per customer.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Ties keep every product that reaches the top count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "At most 16 orders and 8 products.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each order has numeric order_id, customer_id and product_id.",
+      "visual": "sequence"
+    }
+  ]
+}

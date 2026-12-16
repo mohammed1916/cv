@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flatten each object into dotted key paths, then build a matrix with sorted columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Collect all dotted keys across the rows, sort them, and fill each cell.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "rows holds at most 6 objects or arrays.",
+      "visual": "tree"
+    },
+    {
+      "text": "Nesting is limited to 4 levels.",
+      "visual": "tree"
+    }
+  ]
+}

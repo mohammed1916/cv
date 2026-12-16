@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the calendar date one day after a given date.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add one to the day, carry into the month and year only when the day runs past the month's length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Dates in a leap year treat February as 29 days long.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "date must look like YYYY-MM-DD.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The year must be from 0001 to 9998, and the month from 01 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The day must be a real day in that month.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the valid clock times that match a pattern with ? placeholders.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count valid hours and valid minutes separately, then multiply the two counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A ? in the hour position can be any digit that keeps the hour valid.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "time is HH:MM with each place a digit or ?.",
+      "visual": "grid"
+    }
+  ]
+}

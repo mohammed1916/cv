@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest jumps from home to the target with a breadth-first search over positions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Expand each reachable position by a forward jump, a backward jump, and the backward-jump rule, and stop when the target is reached.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Forbidden positions are never visited.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The forbidden list holds 1 to 10 distinct positions from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "a and b are integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The target x is from 1 to 30 and is not forbidden.",
+      "visual": "sequence"
+    }
+  ]
+}

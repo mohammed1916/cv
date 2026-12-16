@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the users who verified on the day after signing up.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Match each signup to a text sent the next day, using the email_id link.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Emails rows have integer email_id and user_id and a YYYY-MM-DD signup_date.",
+      "visual": "grid"
+    },
+    {
+      "text": "Texts rows have integer text_id and email_id.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the coloured cells after some minutes, when each minute adds a ring around the centre.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use the formula for the total cells in the growing ring pattern.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "minutes is a whole number from 1 to 200.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

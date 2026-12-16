@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find customers whose yearly totals rise across each consecutive year.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Total each customer per year, compare each year with the one before, and keep the rising runs.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "A customer missing a year breaks the run.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "orders has at most 14 rows, each with the named columns and a YYYY-MM-DD date.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

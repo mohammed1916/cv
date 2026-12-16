@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the tallest height any building can reach while keeping each cap and the step rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Lower each cap so neighbours differ by at most one, then find the highest point between caps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Building one is fixed at height zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 8.",
+      "visual": "sequence"
+    },
+    {
+      "text": "restrictions holds at most n minus 1 pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each restricted building is numbered from 2 to n, appears once, and has a cap from 0 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

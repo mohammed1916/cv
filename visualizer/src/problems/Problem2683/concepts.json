@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a binary array could come from an original binary array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try both start values and follow the XOR rule across the derived array.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"derived\":[1,1,0]}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "derived has 1 to 12 entries in this visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "derived holds only 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

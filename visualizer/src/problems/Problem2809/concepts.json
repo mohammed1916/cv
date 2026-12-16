@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest seconds needed to bring the sum to at most x by zeroing one value per second.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Choose which values to zero, first by the savings each gives.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 have the same length, from 1 to 8.",
+      "visual": "bars"
+    },
+    {
+      "text": "x is a whole number from 0 to 200.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

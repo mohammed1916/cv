@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest free gap after moving up to k meetings.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try which k meetings to shift, merge the free gaps they leave, and keep the largest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The order of meetings stays fixed; only the gaps change.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "eventTime is from 1 to 1000 and there are 1 to 8 meetings, each with start before end.",
+      "visual": "sequence"
+    }
+  ]
+}

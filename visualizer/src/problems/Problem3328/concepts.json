@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each state, list the cities that match a condition, sorted by score and then by name.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Filter the cities by the condition, group them by state, then sort each group.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Cities has at most 14 rows of state and city names.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each state and city pair is unique.",
+      "visual": "grid"
+    }
+  ]
+}

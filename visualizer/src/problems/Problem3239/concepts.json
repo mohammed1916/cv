@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest flips needed to make a grid palindromic by rows and columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count mismatched cell pairs in each row and column, and sum the cheapest flips.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a grid array.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid must be at most 6 by 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid must be rectangular, with only 0 and 1 values.",
+      "visual": "grid"
+    }
+  ]
+}

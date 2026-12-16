@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest possible time to finish all jobs when each job goes to one worker.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the jobs and the worker speeds, pair them in order, and take the largest finishing time.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Pairing the largest job with the fastest worker keeps the maximum low.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "jobs and workers are lists of equal length, within the size cap.",
+      "visual": "bars"
+    },
+    {
+      "text": "Values are integers within the value cap.",
+      "visual": "sequence"
+    }
+  ]
+}

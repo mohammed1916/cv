@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the median of the distinct-value counts taken over every subarray.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Binary search on a limit and count the subarrays with at most that many distinct values.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each subarray is counted once for each start and end position.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 1 to 8.",
+      "visual": "bars"
+    }
+  ]
+}

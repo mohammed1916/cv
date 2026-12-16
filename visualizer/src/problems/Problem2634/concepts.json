@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep only the array elements for which a chosen test on the value and index holds.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the array, test each element with its index, and keep the ones that pass.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "arr has at most 10 whole numbers from -5 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "fn is aboveIndex, positive or even.",
+      "visual": null,
+      "note": "A name check; no listed visual shows it."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the squares of the distinct-value counts over every subarray of the input.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix the right end, track the distinct count of each subarray that ends there, and add the squares of those counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single value makes a subarray with one distinct value.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Repeated values do not add to the distinct count.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON object with the key nums.",
+      "visual": null,
+      "note": "a format rule"
+    },
+    {
+      "text": "nums holds a short list of integers.",
+      "visual": "sequence"
+    }
+  ]
+}

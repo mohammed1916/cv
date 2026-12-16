@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rank teams in a season's league table, breaking ties by the stated rules.",
+    "visual": null,
+    "note": "A table of season rows; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Read the season rows, order teams by points, then break ties with the stated stats.",
+    "visual": null,
+    "note": "A table of season rows; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "season_stats has 1 to the view cap of rows.",
+      "visual": null,
+      "note": "A table of rows; no listed visual shows a table."
+    },
+    {
+      "text": "Each team appears once per season, with distinct names within a season.",
+      "visual": null,
+      "note": "A table check; no listed visual shows it."
+    },
+    {
+      "text": "Stat fields are non-negative integers.",
+      "visual": "bars"
+    }
+  ]
+}

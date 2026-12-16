@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best profit when each day can be bought, sold or held, within a window of k days.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare the window profit with and without each strategy change.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "prices holds 1 to 12 whole numbers.",
+      "visual": "bars"
+    },
+    {
+      "text": "strategy gives -1, 0 or 1 for each day.",
+      "visual": "bars"
+    }
+  ]
+}

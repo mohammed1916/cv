@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest jumps from the start to the end of an array, where a prime-valued cell allows a teleport.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Expand each neighbour, and for prime values, add the teleport targets.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each prime teleport is used at most once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of 1 to 30 integers from 1 to 1000000.",
+      "visual": "sequence"
+    }
+  ]
+}

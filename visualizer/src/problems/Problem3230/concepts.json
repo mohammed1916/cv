@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Analyse each customer's purchases by joining transactions to products and ranking per customer.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Join each transaction to its product, then rank the products for each customer.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A transaction with an unknown product is rejected.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Every transaction's product_id must exist in the products table.",
+      "visual": "grid"
+    },
+    {
+      "text": "amount is a non-negative integer.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Earn the most points from enemies while spending energy, with each enemy used once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the enemies, fight the cheapest first, and spend leftover energy on the best option.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "enemies has 1 to 8 values, each from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "energy is a whole number from 0 to 40.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

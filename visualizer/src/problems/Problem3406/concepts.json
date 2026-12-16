@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lexicographically largest string that can be formed from a word for a given number of friends.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the word into pieces for each friend, and keep the largest piece that can start the result.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "word has 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "numFriends is an integer from 1 to the length of word.",
+      "visual": "bars"
+    }
+  ]
+}

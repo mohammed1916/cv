@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many times a single character appears in a string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the string left to right, comparing each character to the target and adding one for each match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A string with no matching character gives 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a string of 1 to 50 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "c is a single character.",
+      "visual": "sequence"
+    }
+  ]
+}

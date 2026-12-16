@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring that has at most two of each letter, using a sliding window.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move the right edge forward, and move the left edge when a letter's count goes past its limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "s may contain only lowercase English letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a string s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s may contain only lowercase English letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must have 1 to 30 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

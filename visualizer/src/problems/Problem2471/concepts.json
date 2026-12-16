@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest swaps needed to sort each level of a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Find the cycles of each level's target order; a cycle of length k needs k minus one swaps.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Every value must belong to the tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "root must be a level-order array of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are distinct integers from 1 to 50.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values must be distinct.",
+      "visual": "tree"
+    }
+  ]
+}

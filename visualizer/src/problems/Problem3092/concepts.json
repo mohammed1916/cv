@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the largest ID count after each step of adds and removes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Keep a running count per ID, drop IDs that reach zero, and track the largest count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "An ID count that reaches zero no longer counts.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums and freq have the same length, from 1 to 10, with IDs from 1 to 6 and changes from -5 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

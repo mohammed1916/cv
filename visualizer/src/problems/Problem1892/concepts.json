@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recommend pages that the user's friends like but the user has not liked.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "next": {
+    "text": "Count each friend once, then total the friends behind each page.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Friendship rows name two different users from 1 to 20.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    },
+    {
+      "text": "Likes rows give a user from 1 to 20 and a page from 1 to 99.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the characters of the string after the reversal rule is applied.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the string and swap the characters at each end of the prefix.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A character outside the prefix is left in place.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split a string of presses into letter groups, where each run of equal digits is split into groups.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each run length, add up the ways to end a group of 1 to 3 presses, or 1 to 4 for the keys 7 and 9.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Keys 7 and 9 allow groups of four presses, while the other keys allow up to three.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "pressed_keys is 1 to 12 digits, each from 2 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

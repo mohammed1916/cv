@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum time for hens at fixed positions to eat every grain.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search over the time, checking whether the hens can reach every grain within it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any answer lies between 0 and the time one hen needs to walk to one end and then the other.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "hens is a list of 1 to a capped number of integer positions.",
+      "visual": "sequence"
+    },
+    {
+      "text": "grains is a list of integer positions, possibly empty.",
+      "visual": "sequence"
+    }
+  ]
+}

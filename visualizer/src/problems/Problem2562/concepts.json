@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair values from both ends of an array, concatenate each pair, and sum the results.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the values from the outside in, joining each pair and adding them to the total.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with an array key nums.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 1 to 40 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every value is a positive integer up to 10000.",
+      "visual": "bars"
+    }
+  ]
+}

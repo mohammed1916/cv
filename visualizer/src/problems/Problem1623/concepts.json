@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every triplet that takes one member from each of three school lists.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each member of school A with each member of school B and each member of school C.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each list is short, so the full set of triplets stays small.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with SchoolA, SchoolB and SchoolC lists.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "Each school list has 1 to 6 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each student has a numeric student_id and a text student_name.",
+      "visual": null,
+      "note": "Field types; shown in the text."
+    }
+  ]
+}

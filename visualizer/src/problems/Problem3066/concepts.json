@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations to make every number reach k, by doubling and combining values.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each operation halves the distance to k, and the total is the number of steps used.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If no sequence of operations reaches k, the answer is -1.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 30.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each number is an integer from 1 to 30.",
+      "visual": "bars"
+    }
+  ]
+}

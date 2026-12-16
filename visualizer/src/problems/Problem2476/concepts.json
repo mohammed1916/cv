@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query, find the nearest tree value below it and the nearest value above it.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree in order to get sorted values, then find the neighbours of each query.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "root is a level-order array of 1 to 31 entries with a non-null first entry.",
+      "visual": "tree"
+    },
+    {
+      "text": "Tree values are integers from 0 to 50, with null for a missing child.",
+      "visual": "tree"
+    },
+    {
+      "text": "The tree must be a binary search tree with distinct values.",
+      "visual": "tree"
+    },
+    {
+      "text": "queries holds 1 to 8 integers from 0 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

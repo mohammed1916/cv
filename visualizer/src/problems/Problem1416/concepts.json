@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split a digit string into pieces that are each at most k, with no leading zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a count for every prefix, adding the splits whose last piece is small enough.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object holding a digit string s and an integer k.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "s must be 1 to 12 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 1 to 10000.",
+      "visual": "bars"
+    }
+  ]
+}

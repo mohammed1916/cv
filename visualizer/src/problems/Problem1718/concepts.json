@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the largest valid sequence where each value appears twice, except one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill left to right with the largest value that still fits, backtracking when a gap appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A dead end removes the last placement and tries the next option.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the maximum number of palindromes that can be built from a set of words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count letters across all words and greedily spend them on palindromes.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 1 to 6 lowercase words, each up to 6 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

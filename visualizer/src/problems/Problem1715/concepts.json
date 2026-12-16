@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the apples and oranges held by all the boxes.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Join each box to its chest and add the chest counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A box with no chest contributes nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Boxes and Chests have at most 12 rows each.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Chest ids are unique integers and counts are non-negative.",
+      "visual": "sequence"
+    }
+  ]
+}

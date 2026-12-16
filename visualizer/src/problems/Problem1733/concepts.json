@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the fewest languages to teach so every friendship shares one.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Count how many users in each unmatched pair would need each language.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 10, and there are 2 to 12 users.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each friendship joins two different users.",
+      "visual": "graph"
+    },
+    {
+      "text": "There are at most 20 friendships.",
+      "visual": "graph"
+    }
+  ]
+}

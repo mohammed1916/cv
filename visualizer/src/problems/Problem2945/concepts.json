@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest non-decreasing array length after merging neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the best piece count ending at each index from earlier pieces.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

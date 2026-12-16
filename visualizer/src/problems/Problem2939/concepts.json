@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum XOR product of two numbers modulo a fixed prime.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Choose each bit from the top down, keeping the product as large as possible.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a, b and n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "a is an integer from 0 to 255.",
+      "visual": "sequence"
+    },
+    {
+      "text": "b is an integer from 0 to 255.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is an integer from 1 to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

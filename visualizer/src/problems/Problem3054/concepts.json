@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Classify each node of a tree as root, leaf or inner node from its parent link.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the rows and mark each node by how many children it has.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "N values must be unique.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row needs an integer N and an integer or null P.",
+      "visual": "tree"
+    },
+    {
+      "text": "N values must be unique.",
+      "visual": "tree"
+    },
+    {
+      "text": "Tree has 1 to 15 rows.",
+      "visual": "tree"
+    }
+  ]
+}

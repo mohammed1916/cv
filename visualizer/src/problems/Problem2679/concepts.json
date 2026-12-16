@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Repeatedly take the largest value from each row and add the biggest value taken.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort each row, then add the largest value from each column.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each row gives up exactly one value per round.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 6 rows of equal width, from 1 to 6 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

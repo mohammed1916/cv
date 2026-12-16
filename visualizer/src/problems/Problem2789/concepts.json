@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value left after merging values into their neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the right, merging a value into its left neighbour whenever that neighbour is not larger.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A merged value is at least as large as either part.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers, each from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

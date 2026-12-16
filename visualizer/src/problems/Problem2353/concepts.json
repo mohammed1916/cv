@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep a food rating system that updates ratings and reports the top food for a cuisine.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Keep one heap per cuisine, push a fresh entry on each change, and skip stale entries when answering.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "foods is a list of 1 to 8 unique lowercase names.",
+      "visual": "sequence"
+    },
+    {
+      "text": "cuisines has one lowercase name per food.",
+      "visual": "sequence"
+    },
+    {
+      "text": "ratings are integers from 1 to 20, one per food.",
+      "visual": "bars"
+    },
+    {
+      "text": "operations and arguments have the same length, from 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

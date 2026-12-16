@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find which numbered subtasks never ran, using the list of tasks and the list of executed records.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark each executed subtask and list the subtasks that remain unmarked.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A record for a subtask that does not exist is ignored.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Tasks has 1 to 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each task row has a task_id and a subtasks_count from 1 to 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "Executed holds at most 12 rows, each with task_id and subtask_id.",
+      "visual": "grid"
+    }
+  ]
+}

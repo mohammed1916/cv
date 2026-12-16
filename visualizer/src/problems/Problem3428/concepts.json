@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the largest and smallest values of every subsequence of at most k items.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values; each pair of ends contributes its sum times the count of valid middle choices.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A subsequence's maximum and minimum come from its ends after sorting.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 values from 0 to 99, and k is from 1 to the smaller of 70 and the length.",
+      "visual": "sequence"
+    }
+  ]
+}

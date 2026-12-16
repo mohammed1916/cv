@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Paint every wall at the lowest total cost, where a paid wall also covers its time in free walls.",
+    "visual": null,
+    "note": "Knapsack over covered counts; no shared view fits."
+  },
+  "next": {
+    "text": "Each paid wall covers its time plus one more; keep the cheapest set that covers all walls.",
+    "visual": null,
+    "note": "Knapsack over covered counts; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "A free wall needs a paid wall painted, so free walls cannot cover themselves.",
+      "visual": null,
+      "note": "Knapsack over covered counts; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "cost and time have the same length, from 1 to 10 entries, with integer values in small ranges.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to turn source into target with string rewrite rules.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Let each rule string act as a stepping stone and find the cheapest path between them.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A rule string with no path to a needed piece cannot be used.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "source and target have the same length, from 1 to 8, with letters a to c.",
+      "visual": "sequence"
+    },
+    {
+      "text": "There are at most 6 rules, each with an equal-length pair and a cost from 1 to 20.",
+      "visual": "graph"
+    }
+  ]
+}

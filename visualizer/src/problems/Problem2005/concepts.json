@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide the winner of a removal game played on a Fibonacci tree of order n.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Work out each subtree’s value from smaller orders, then record it as a branch of its parent.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Order zero is empty, so it has no root to remove.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 100.",
+      "visual": "tree"
+    }
+  ]
+}

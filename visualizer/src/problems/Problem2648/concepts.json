@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Produce the first count values of the Fibonacci sequence one at a time as a generator.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep two running values and each step yield the older one, then move both values forward.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A count of 0 yields nothing, so the generator finishes immediately.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "count is an integer from 0 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

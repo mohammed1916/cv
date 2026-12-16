@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of points that form an empty fence.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check every ordered pair and the points inside its fence.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Another point on or inside the fence blocks the pair.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "points has 2 to 10 distinct [x, y] pairs with values from 0 to 50.",
+      "visual": "grid"
+    }
+  ]
+}

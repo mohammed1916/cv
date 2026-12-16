@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most index pairs that can be marked so that each marked pair has a small value before a large one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values, then greedily pair the smallest unused value with a larger one until no more pairs fit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is twice the number of pairs, because each pair marks two indices.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

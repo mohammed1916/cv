@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the polarized books from their ratings.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the high and low ratings for each book.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use books, reviews and a whole-number min_reviews of at least 1.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each rating is a whole number from 1 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

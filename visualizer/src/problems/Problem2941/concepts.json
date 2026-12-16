@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest product of a subarray where every value is in the group.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend every group by the next number and keep the best product.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A group shorter than k is too short to score.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 positive integers up to 60.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

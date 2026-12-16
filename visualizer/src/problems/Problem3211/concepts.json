@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every binary string of length n with no two adjacent zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend each valid string with a 1, or with a 0 only when its last character is 1.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two zeros in a row are never allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The length n is an integer from 1 to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

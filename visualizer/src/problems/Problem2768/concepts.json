@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the 2 by 2 blocks that contain exactly 0, 1, 2, 3 or 4 black cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place each black cell on the blocks that contain it, and tally the block counts.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input has exactly the keys m, n and coordinates.",
+      "visual": null,
+      "note": "A key-set check; no listed visual shows it."
+    },
+    {
+      "text": "m and n are integers from 2 to 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "There are 1 to 12 distinct black cells, each inside the grid.",
+      "visual": "grid"
+    }
+  ]
+}

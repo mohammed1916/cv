@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick multiplied pairs from two lists in increasing index order to maximise the total score.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table where each cell is the best score using the first picks of a and the first items of b.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Picks must keep the indices of b increasing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "a has exactly 4 integers, each from -100 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "b has 4 to 20 integers, each from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

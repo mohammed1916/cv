@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the interview candidates from the contest and user tables by checking which rows match the rule.",
+    "visual": "grid",
+    "note": "The tables are shown as rows, so a grid is the closest fit."
+  },
+  "next": {
+    "text": "Filter the rows that satisfy each condition, then list the matching users.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each table needs 1 to 12 rows in this visual.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with Contests and Users tables.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each table row must contain the named columns.",
+      "visual": "grid"
+    }
+  ]
+}

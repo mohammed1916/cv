@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the two values that appear twice in a list of 0 to n minus 1.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk the list, remember each value, and report the repeats in ascending order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A repeated value is a candidate for the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 4 to 30 entries, with every value from 0 to n minus 1 appearing.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Exactly two values appear twice.",
+      "visual": "bars"
+    }
+  ]
+}

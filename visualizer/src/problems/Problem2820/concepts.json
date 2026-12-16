@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Share each voter's single vote equally among their distinct choices, then report the top candidate.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add each voter's share to each candidate they chose, then compare the candidate totals.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A voter who picks the same candidate twice still counts once.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input has a votes list.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "Each vote has a voter name and a list of choices.",
+      "visual": null,
+      "note": "Field types; shown in the text."
+    }
+  ]
+}

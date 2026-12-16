@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the users with a given permission pattern, using a table of permission values.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each row's permission bits against the required pattern and keep the matching rows.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Permissions are whole numbers below the visual limit.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object whose keys name the tables, each a list of up to the visual limit of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "permissions is an integer from 0 up to the visual limit minus one.",
+      "visual": "grid"
+    }
+  ]
+}

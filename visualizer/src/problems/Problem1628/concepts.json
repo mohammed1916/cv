@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an expression tree from postfix tokens and evaluate it.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Push each number as a leaf, then let each operator join the two subtrees on top of the stack.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The stack must end with exactly one tree, and its value is the answer.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "postfix is a list of 1 to 15 tokens.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each token is a single digit or one of + - * /.",
+      "visual": "tree"
+    }
+  ]
+}

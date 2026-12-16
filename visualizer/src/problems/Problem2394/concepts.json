@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the employees whose logged hours fall short of the hours they need.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Add up each employee's logged seconds from their in and out times, then compare the total with the needed hours.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "An employee with no logs has zero worked seconds, so they are short.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Employees has 1 to 12 rows and Logs has at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each employee needs an integer employee_id and a non-negative integer needed_hours.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each log needs an integer employee_id, and out_time cannot be before in_time.",
+      "visual": "grid"
+    },
+    {
+      "text": "Times are whole seconds from 0 to 86400.",
+      "visual": "grid"
+    }
+  ]
+}

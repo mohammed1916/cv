@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the square blocks of ones in a grid across all side lengths.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each cell as a top-left corner for every side length, and count the all-one squares.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Squares of different sizes are counted separately.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 6 rows and 1 to 6 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every cell is 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

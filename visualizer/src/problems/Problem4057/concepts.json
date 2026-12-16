@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many intervals can be chosen without overlapping.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the start values so each end can be compared quickly.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "intervals holds 2 to 12 pairs with 0 <= start <= end <= 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

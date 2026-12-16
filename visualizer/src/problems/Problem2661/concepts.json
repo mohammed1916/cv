@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first index that completes a full row or column of the grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Paint the cell for each value and update its row and column counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A row or column is complete when every one of its cells is painted.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "mat is at most 6 by 6, and arr has one entry for each cell.",
+      "visual": "grid"
+    },
+    {
+      "text": "arr and mat each hold every integer from 1 to rows times cols, exactly once.",
+      "visual": "grid"
+    }
+  ]
+}

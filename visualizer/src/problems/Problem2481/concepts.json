@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest straight cuts that split a circle into n equal pieces.",
+    "visual": null,
+    "note": "No listed visual shows a cut circle."
+  },
+  "next": {
+    "text": "Even n uses diameters through the centre; odd n needs one cut per piece.",
+    "visual": null,
+    "note": "No listed visual shows a cut circle."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 100.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

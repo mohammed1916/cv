@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a word is valid: long enough, made of allowed characters, with a vowel and a consonant.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan each character, noting whether a vowel and a consonant have appeared.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any broken rule makes the word invalid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word is 1 to 20 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Allowed characters are letters, digits, @, # and $.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose a set of non-overlapping offers along a row of houses so the total gold is as large as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each house, keep the best gold so far, and compare it with taking an offer that ends there.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Offers that share a house cannot both be taken.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to the visual cap of houses.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each offer is [start, end, gold] with 0 at most start, start at most end, and end below n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Gold is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

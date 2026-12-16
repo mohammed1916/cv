@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest possible stability of a spanning tree after a few upgrades.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Try each candidate strength and check whether a spanning tree still forms.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with n, edges and k, for example {\"n\":3,\"edges\":[[0,1,2,1],[1,2,3,0]],\"k\":1}.",
+      "visual": "graph"
+    },
+    {
+      "text": "n must be an integer from 2 to 6.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges must have 1 to 8 entries.",
+      "visual": "graph"
+    },
+    {
+      "text": "k must be an integer from 0 to n.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is [u, v, s, must].",
+      "visual": "graph"
+    }
+  ]
+}

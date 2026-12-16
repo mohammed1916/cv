@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest gap between an odd letter count and an even letter count in a string.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each letter, sort the counts into odd and even, then subtract the smallest even from the largest odd.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is a string of lowercase letters with the visualization length limits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s needs at least one letter with an odd count and one with an even count.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make every value in each window of length k equal, using the fewest unit changes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Slide a window of length k, sort its values, and compute the cost to bring them to the middle value.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The window with the smallest cost wins.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 digits from 0 to 9.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is from 1 to the length of nums.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

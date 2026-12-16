@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose candidates for each project by matching their skills to the project's required skill.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each project, list the candidates with that skill and rank them by proficiency and importance.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A project with no matching candidate gets no choice.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Projects has at most 8 rows and Candidates at most 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each skill is lowercase text and each project_id and candidate_id is an integer.",
+      "visual": "grid"
+    },
+    {
+      "text": "importance and proficiency are whole numbers from 1 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

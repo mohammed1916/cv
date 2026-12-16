@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count ordered pairs of disjoint subsequences whose gcds are equal and non-empty.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Process each number and extend a table of pair counts by the gcd values that can be matched.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Empty subsequences do not count toward the equal non-empty gcd.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an array of 1 to 8 numbers from 1 to 40.",
+      "visual": "grid"
+    }
+  ]
+}

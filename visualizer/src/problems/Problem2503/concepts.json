@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum sum over all cells of a small grid after a row by row rule.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compute the best value for each cell from its neighbours in the grid.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use \"grid\" with 2 to 4 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each grid row is an array.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same length, from 2 to 4.",
+      "visual": "grid"
+    },
+    {
+      "text": "Grid values are integers from 0 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use \"queries\" as an array of 1 to 4 values.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Move one meeting into a gap that fits, then measure the longest free stretch that remains.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try moving each meeting into each gap; keep the arrangement with the longest free stretch.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A meeting can only move into a gap that fits its length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "eventTime is from 1 to 30, and there are 2 to 8 meetings with matching start and end lists.",
+      "visual": "sequence"
+    }
+  ]
+}

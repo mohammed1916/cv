@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a hidden number by asking bitwise questions through an oracle.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Ask one bit question at a time and build the hidden number from the answers.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The hidden number is an integer from 1 to 2^30 - 1.",
+      "visual": "sequence"
+    }
+  ]
+}

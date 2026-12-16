@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the seconds needed to sort a binary string when the 01 pairs move.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each second swaps every 01 pair, and the count runs until no pair remains.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is a binary string of 1 to 30 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

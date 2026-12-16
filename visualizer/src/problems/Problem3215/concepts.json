@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the even-sum triples formed from three lists.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the parities in each list and combine the counts that make an even total.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each list holds between one and forty values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with arrays a, b and c.",
+      "visual": "sequence"
+    }
+  ]
+}

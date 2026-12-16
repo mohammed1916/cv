@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rotate each row left by its shift, then rotate each column up by its shift.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Apply the row shifts first, then the column shifts, each one moving cells in place.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A shift of zero leaves its row or column unchanged.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is n by n with n from 1 to 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from 1 to 100.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each shift is an integer from 0 to n minus 1.",
+      "visual": "bars"
+    }
+  ]
+}

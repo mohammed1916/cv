@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most edges that can be removed from a tree so every piece has the same total.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Try each piece total that divides the overall sum, and count the cuts from the leaves up.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 values from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "edges must form a tree: one fewer edge than nodes, with no cycles.",
+      "visual": "tree"
+    }
+  ]
+}

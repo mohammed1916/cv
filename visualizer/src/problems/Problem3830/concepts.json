@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest alternating run after deleting one element.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Measure the baseline run, then try each removal and keep the best.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Deleting one element can only help if it breaks a bad pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 30 integers from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

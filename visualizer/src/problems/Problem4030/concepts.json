@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Write each letter as its 8-bit ASCII code, join the bits, and check whether the bit string reads the same backwards.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write the next letter as 8 bits, then compare the joined bit string with its reverse.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

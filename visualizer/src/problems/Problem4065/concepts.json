@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange the array into the order that repeated removal of distinct values produces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each round removes one copy of every value still present, taking them in increasing order.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 24 whole numbers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

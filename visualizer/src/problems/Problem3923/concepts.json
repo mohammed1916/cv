@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the target triple appears after repeated generations of midpoints.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Pair each distinct known triple, take floored midpoints, and keep the new ones for the next generation.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "When a generation adds no new triple, no later one can either.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "points has 1 to 20 distinct triples with coordinates from 0 to 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "target is one triple with coordinates from 0 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

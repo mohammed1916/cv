@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest circle that encloses every point.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Grow the circle one point at a time, and when a point lies outside, rebuild the circle with it on the boundary.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Two points can define a circle with the segment between them as a diameter.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of 1 to 8 points.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each point is [x, y] with integer coordinates from -100 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a word can be made by one typing mistake, by splitting it into runs of equal letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the runs and check whether one run can be extended to the target length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "word length must be from 1 to 100.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object with word.",
+      "visual": "sequence"
+    },
+    {
+      "text": "word length must be from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

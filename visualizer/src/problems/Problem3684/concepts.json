@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of distinct values chosen from an array using at most k picks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the distinct values from largest to smallest and take the top k.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with \"nums\" and \"k\".",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must be an array of 1 to 20 positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each nums value must be an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 1 to nums.length.",
+      "visual": "sequence"
+    }
+  ]
+}

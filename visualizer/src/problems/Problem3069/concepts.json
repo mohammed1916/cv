@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the distinct numbers into two arrays by a rule about the last element of each array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put the first two numbers into separate arrays, then send each later number to the array whose last element is larger.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first two numbers always go to different arrays.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The result is the two arrays joined one after the other.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 3 to 50 distinct integers, each from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

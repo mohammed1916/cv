@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a string equals the first letters of a list of words, taken in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the words in order and take each first letter, comparing it with the string.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with words and s.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "words has 1 to 100 entries, each 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 100 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

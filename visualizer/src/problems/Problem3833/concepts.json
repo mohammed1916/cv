@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the elements that are greater than the average of all elements after them.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk from the right, keeping the suffix sum and comparing each value with its suffix average.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

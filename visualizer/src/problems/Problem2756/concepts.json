@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split values into consecutive batches of at most k items and report each batch sum.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add each value to the open batch, close it when full, and report the batch sums.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "values has 1 to 12 integers, each from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 4.",
+      "visual": "bars"
+    }
+  ]
+}

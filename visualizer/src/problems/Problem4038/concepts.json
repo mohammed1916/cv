@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the values whose occurrences form one contiguous block.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the blocks each value starts, since a new block begins wherever the value changes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears in two separate blocks is not counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the visual length cap of values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

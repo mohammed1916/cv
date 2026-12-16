@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the substrings in a range whose two ends hold the same letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each query, count each letter inside the range and add up the pairs.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is a [l, r] range inside the string.",
+      "visual": "sequence"
+    }
+  ]
+}

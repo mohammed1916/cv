@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of a given length whose digits sum to a given total, with the largest squares.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill digits from the left with nines, then place the leftover digit, and fill the rest with zeros.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the sum is too large for the length, the answer is the empty string.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is an integer from 1 to 50, the number of digits.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "sum is an integer from 1 to 450.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

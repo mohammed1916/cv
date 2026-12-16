@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn a date written like 11th Mar 1987 into 1987-03-11.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Map the month name to its number, then write the year, month and day in order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The ordinal suffix (st, nd, rd, th) is dropped, not used.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "date must be an ordinal day, a three-letter month and a four-digit year.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The day must be from 1 to 31.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The year must be from 1900 to 2100.",
+      "visual": "sequence"
+    }
+  ]
+}

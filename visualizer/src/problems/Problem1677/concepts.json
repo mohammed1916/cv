@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add each product's invoice amounts into one total per product.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sum the four amounts for each product, keeping products with no invoices as zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A product with no invoices still reports zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Product has 1 to 8 rows and Invoice has at most 12 rows.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each amount is a whole, non-negative number.",
+      "visual": "sequence"
+    }
+  ]
+}

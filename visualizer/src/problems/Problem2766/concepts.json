@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track which positions hold marbles after each move.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remove the source position from the occupied set and add the destination.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A move from an empty position is ignored.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 10 starting marbles, with the same number of moves and destinations.",
+      "visual": "sequence"
+    }
+  ]
+}

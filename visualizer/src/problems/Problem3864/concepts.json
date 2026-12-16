@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum cost to partition a binary string into encoded and flat blocks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each block length from each start and keep the cheapest total with memoization.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with s, encCost and flatCost.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is a binary string from 1 to 16 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "encCost is an integer from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "flatCost is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

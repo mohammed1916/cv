@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the passes each team makes during a match, using the team of each player.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Look up the team of each pass sender and receiver, and add each pass to its team's total.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A pass only counts when both players are listed in the teams table.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "teams and passes are lists within the visual player and pass caps.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each player_id is an integer that appears once, and a match has at most two teams.",
+      "visual": "graph"
+    },
+    {
+      "text": "pass_from and pass_to must both be listed players.",
+      "visual": "graph"
+    }
+  ]
+}

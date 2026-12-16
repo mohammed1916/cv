@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find three equal values whose index gaps add up to the smallest total.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group indices by value; for each value, check consecutive triples of its positions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no triple of equal values exists, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 16 integers in range.",
+      "visual": "sequence"
+    }
+  ]
+}

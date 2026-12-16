@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a cache whose entries expire, supporting set, get and a count of live keys.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Process operations in time order, dropping expired entries before each set, get or count.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "ops has 1 to 10 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each operation starts with a whole time that never decreases.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Commands are set, get or count with their matching argument lists.",
+      "visual": null,
+      "note": "A command format; no listed visual shows it."
+    }
+  ]
+}

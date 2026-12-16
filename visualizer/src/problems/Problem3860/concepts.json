@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Normalize each email address so the local part is lowercase.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read each address, lowercase the local part, and keep the domain as written.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The domain keeps its dots and case, only the local part changes.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "emails lists 1 to 12 addresses, each with one @ sign.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each address has a local part and a domain.",
+      "visual": "sequence"
+    }
+  ]
+}

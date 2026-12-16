@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest key presses to type a word when letters are placed on keys in rounds of eight.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each letter, rank letters by frequency, and charge the press count of their rank.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Letters after the eighth in a round cost an extra press.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word is a text value of 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

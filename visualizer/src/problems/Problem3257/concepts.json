@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum sum of three rooks on a grid with no shared rows or columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep the three largest cells per row and try every triple of rows.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has 3 to 6 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row must have the same length, and each value is an integer from -9 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

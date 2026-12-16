@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the winning pairs in a two-direction flower game on fields numbered 1 to n and 1 to m.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the odd and even fields on each side, then add the two products of opposite parity.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A pair wins only when one field is odd and the other is even.",
+      "visual": "grid"
+    },
+    {
+      "text": "The counts come from simple arithmetic on the sizes, not from a loop over all pairs.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and m are integers from 1 to 100000.",
+      "visual": "bars"
+    },
+    {
+      "text": "The input is a JSON object with n and m.",
+      "visual": null,
+      "note": "a format rule"
+    }
+  ]
+}

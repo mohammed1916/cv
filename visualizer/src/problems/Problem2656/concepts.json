@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum from exactly k picks where each pick adds one to the chosen maximum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Always take the current maximum, then increase it by one for the next pick.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each pick reuses the same maximum with a larger value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 100 integers from 1 to 100, and k is from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

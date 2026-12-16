@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the power of every subsequence of length k, where the power is its smallest adjacent gap in sorted order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values and count the subsequences whose smallest gap is at least each threshold.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The result is reported modulo one billion seven.",
+      "visual": null,
+      "note": "A number-theory rule; shown in the text."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 10 integers from -50 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 2 to the length of nums.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

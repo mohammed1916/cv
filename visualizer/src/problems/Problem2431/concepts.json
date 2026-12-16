@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose fruits and coupons to maximize tastiness, using a table over coupons used and money spent.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each fruit updates the table by considering buying it at full price or with a coupon.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Every (coupons, money) pair starts at 0, so unreachable cells stay at 0.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each price is an integer from 1 to 12 in this visual.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each tastiness is an integer from 0 to 20 in this visual.",
+      "visual": "grid"
+    },
+    {
+      "text": "price and tastiness lists have the same length.",
+      "visual": "grid"
+    }
+  ]
+}

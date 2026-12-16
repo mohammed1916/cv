@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to cut two logs into pieces that fit on three trucks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Consider each way of splitting each log; the cost of cutting a log into a and b is a times b.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "At most one log can be longer than the truck limit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is from 2 to 100000, and each log length is from 1 to 2k.",
+      "visual": "sequence"
+    }
+  ]
+}

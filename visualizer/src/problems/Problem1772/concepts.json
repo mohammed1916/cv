@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort features by how many responses mention them, keeping the original order for ties.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Split each response into words and count how many responses contain each feature.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "features has 1 to 8 distinct lowercase words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "responses has 1 to 6 strings of lowercase words separated by single spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

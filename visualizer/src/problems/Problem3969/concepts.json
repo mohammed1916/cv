@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose digit sum matches x.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track each subarray's digit sum as it grows.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 integers from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is a digit from 1 to 9.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

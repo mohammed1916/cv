@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a password meets the strength rules.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check the minimum length, the four character classes, and that no two neighbours match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A repeated character in a row fails the check.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The password is 1 to 30 visible ASCII characters, in an object with only the key password.",
+      "visual": "sequence"
+    }
+  ]
+}

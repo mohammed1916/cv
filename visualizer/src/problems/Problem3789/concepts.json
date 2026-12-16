@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to buy the required items using single or combined units.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try a few counts of combined units; buy the rest of each requirement as single units.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A combined unit covers both needs at a fixed price.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "cost1, cost2 and the combined cost are integers in range, and the needs are non-negative integers.",
+      "visual": "bars"
+    }
+  ]
+}

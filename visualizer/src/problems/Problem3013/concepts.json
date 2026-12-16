@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum total cost of choosing k-element subarrays of a bounded distance.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each start position and pick the cheapest window values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A window outside the distance limit is not allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 12 integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 3 to the length of nums, and dist is from k minus 2 to n minus 2.",
+      "visual": "sequence"
+    }
+  ]
+}

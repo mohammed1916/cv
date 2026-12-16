@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a binary string into the fewest pieces where each piece is a power of five written in binary.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the fewest pieces for each prefix, reusing earlier answers, and take the minimum over every valid last piece.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A piece with a leading zero is not allowed.",
+      "visual": "sequence"
+    },
+    {
+      "text": "If no split works, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 15 characters, each 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

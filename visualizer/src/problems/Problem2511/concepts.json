@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most enemy forts you can capture in one move between two of your forts.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan for an empty stretch between your fort and an enemy fort and count it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Empty spaces between two of your forts are not captured.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "forts has 1 to 1000 values, each -1, 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether every pair of neighbours alternates between odd and even.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each adjacent pair; one pair with the same parity fails the test.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single value always passes.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 100 integers, each from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest time to defeat every monster, trying orders over subsets.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the set of defeated monsters as bits and extend that set one monster at a time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each subset of defeated monsters is solved once and reused.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a list of 1 to 6 monster powers, each from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum alternating sum of a subarray when exactly one element may be deleted.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track plus and minus states ending at each index, and keep the best alternating sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a nums array.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 1 to 12 integers from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

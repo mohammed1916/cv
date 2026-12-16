@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest semesters needed to finish every course when each semester takes at most k courses.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Each semester, take up to k courses whose prerequisites are already finished.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A course can only be taken after all of its prerequisite courses are finished.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to the solver's course limit.",
+      "visual": "graph"
+    },
+    {
+      "text": "k is an integer from 1 to n.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each relation is a pair [before, after] of course numbers from 1 to n.",
+      "visual": "graph"
+    },
+    {
+      "text": "A course cannot list itself as its own prerequisite, and each pair may appear once.",
+      "visual": "graph"
+    },
+    {
+      "text": "The prerequisites must not contain a cycle.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the alternating sum of an array, adding even positions and subtracting odd ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add or subtract each value depending on its index parity, keeping a running total.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an array of 1 to 100 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

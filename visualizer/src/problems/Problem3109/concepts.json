@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the last element of the permutation that is built from the bit pattern.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each zero bit of x takes the next bit of n minus 1, and set bits stay fixed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A set bit is kept and never reused.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a permutation of 1 to n, with 1 to 8 entries.",
+      "visual": "sequence"
+    }
+  ]
+}

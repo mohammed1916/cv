@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose sum lies within k of the goal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the next value to the running sum and count the earlier prefixes that fit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prefix too far from the goal is not counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from -100 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "goal is from -1000 to 1000, and k is from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

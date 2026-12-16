@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the numbers in a range that are fancy, meaning the number or its digit sum has strictly monotone digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each number’s digits and its digit sum for strictly increasing or decreasing order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number counts if either its digits or its digit sum qualify.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "l and r are integers with 1 <= l <= r <= 10^15.",
+      "visual": "sequence"
+    },
+    {
+      "text": "r - l is at most 60.",
+      "visual": "sequence"
+    }
+  ]
+}

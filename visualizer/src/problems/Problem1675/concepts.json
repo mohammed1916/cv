@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make the values as close together as possible, where odd values may be doubled and even values halved.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Always halve the current maximum and track the smallest gap between the largest and smallest value.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use ",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

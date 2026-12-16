@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of words that are similar, where two words are similar when their letter gaps from the first letter match.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute each word's gap signature from its first letter, and count earlier words that share the same signature.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "All words must have the same length, so their signatures line up.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words has 1 to 12 strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word has 1 to 8 lowercase letters, and all words have the same length.",
+      "visual": "sequence"
+    }
+  ]
+}

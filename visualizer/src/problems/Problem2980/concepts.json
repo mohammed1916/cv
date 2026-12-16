@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether some subset of at least two numbers has a bitwise OR with a trailing zero bit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the even numbers, since two even values are needed for a trailing zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 2 to 20 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

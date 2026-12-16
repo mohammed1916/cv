@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort the values by their absolute value, placing the closest to zero first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Repeatedly pick the smallest absolute value and place it next.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each value is an integer within the visual's range.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each value is an integer from -MAX to MAX in this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

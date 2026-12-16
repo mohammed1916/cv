@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a per-user todo list that adds tasks, completes them, and lists pending ones by due date.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each add stores a task for its user, and each list sorts that user's pending tasks by due date.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Completed tasks never appear in a list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "ops has 1 to 20 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Operations are add, complete, list or tag, each with its own fields.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Ids and user numbers are integers.",
+      "visual": null,
+      "note": "Field types; shown in the text."
+    }
+  ]
+}

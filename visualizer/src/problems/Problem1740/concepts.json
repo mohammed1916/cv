@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the number of edges between two nodes p and q in a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Record each node's parent and depth, mark the ancestors of p, then climb from q to the first marked node.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The first shared ancestor is where the two paths meet.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a binary tree and both p and q must be values in it.",
+      "visual": "tree"
+    }
+  ]
+}

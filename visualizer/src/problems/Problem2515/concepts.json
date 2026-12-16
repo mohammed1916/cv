@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the closest target word to a start index in a circular list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan outward in both directions from the start index and stop at the first match.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Input must be valid JSON, for example {\"words\": [\"a\", \"b\"], \"target\": \"a\", \"startIndex\": 0}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Input must be a JSON object.",
+      "visual": "sequence"
+    },
+    {
+      "text": "words must be an array with between 1 and 100 strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word must be a string of 1 to 100 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target must be a string of 1 to 100 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

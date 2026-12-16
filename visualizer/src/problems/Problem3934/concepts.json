@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest unique subarray, meaning the shortest one that appears only once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each candidate length from shortest to longest and return the first unique one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

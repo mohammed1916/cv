@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a two-column table of student id and age from the given rows.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read each row in order, check that it has two integers, and place it in the table with the columns named.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rows keep the order they were given.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The table has exactly two columns, student_id and age.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "data holds 1 to 10 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row is a pair of two integers, [student_id, age].",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the players who have won a ball game where each player must collect enough balls of one colour.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track the count for each player and colour, and count the players that reach their target.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with exactly the keys n and pick.",
+      "visual": null,
+      "note": "A key-set check; no listed visual shows it."
+    },
+    {
+      "text": "n is an integer from 2 to 6.",
+      "visual": "bars"
+    },
+    {
+      "text": "pick lists 1 to 20 [player, colour] pairs, with colours from 0 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

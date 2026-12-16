@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest string-word arrangement from a list of words with a fixed count.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Choose words in order and track the best choice for each count.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with words and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "words has 1 to 8 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

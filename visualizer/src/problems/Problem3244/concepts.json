@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "After each road is added, find the shortest distance from city 0 to the last city.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Update the shortest distances after each new road is added.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer of at least 3, up to the node limit in the code.",
+      "visual": "graph"
+    },
+    {
+      "text": "queries is a non-empty list of [u, v] pairs, up to the query limit.",
+      "visual": "graph"
+    }
+  ]
+}

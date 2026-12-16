@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Process buy and sell orders, match the best prices, and count what remains unmatched.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each new order matches against the best opposite side first, and any remainder joins its backlog.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A buy and a sell match when the buy price reaches the sell price.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "orders has 1 to 8 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each order is [price, amount, type].",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each price and amount is an integer from 1 to one billion.",
+      "visual": "bars"
+    },
+    {
+      "text": "Type is 0 for a buy or 1 for a sell.",
+      "visual": "sequence"
+    }
+  ]
+}

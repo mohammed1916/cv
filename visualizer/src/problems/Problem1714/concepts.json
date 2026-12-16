@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer each stride query by summing the elements visited in that stride, using prefix sums per step size.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each query reads the sums along its stride, then the total is recorded in the answer list.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every query starts inside the array and uses a positive stride.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from 0 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is a start position and a step.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many times the first three elements must be removed until the array has no repeated value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check the remaining array for a repeat, and if there is one, remove the first three elements.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a list of 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

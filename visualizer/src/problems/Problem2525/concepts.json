@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Label a box as Bulky, Heavy, both or neither, based on its size and mass.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compute the volume, set the bulky flag from the size and volume, set the heavy flag from the mass, then combine the two flags.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A box is Bulky if any side is at least 10000, or if the volume is at least 10^9.",
+      "visual": "bars"
+    },
+    {
+      "text": "A box is Heavy if its mass is at least 100.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON object with length, width, height and mass.",
+      "visual": null,
+      "note": "a format rule"
+    },
+    {
+      "text": "length, width and height are integers from 1 to 10^5.",
+      "visual": "bars"
+    }
+  ]
+}

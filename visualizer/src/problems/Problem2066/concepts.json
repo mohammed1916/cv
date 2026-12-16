@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute each account's running balance from the transactions table.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "next": {
+    "text": "Add deposits and subtract withdrawals for each account and day.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "boundaries": [
+    {
+      "text": "A withdrawal is subtracted from the balance, not added.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Transactions has at most 16 rows, with type Deposit or Withdraw.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    },
+    {
+      "text": "Each account has at most one transaction per day, and amounts are non-negative whole numbers.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ]
+}

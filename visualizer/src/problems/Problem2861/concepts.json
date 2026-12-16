@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most alloys the machines can make without going over budget.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Search over the number of alloys, checking the cheapest way each machine can make them.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each machine's composition sets how much of each metal one alloy needs.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n metals, k machines and budget are small whole numbers within the stated caps.",
+      "visual": "sequence"
+    },
+    {
+      "text": "composition has k rows of n values from 1 to 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "stock has n values from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

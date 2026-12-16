@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a sorted array by inserting values, paying the cheaper of the smaller or larger counts.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count smaller and larger values already present, using a Fenwick tree.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 30 instructions.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each instruction is a whole number from 1 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

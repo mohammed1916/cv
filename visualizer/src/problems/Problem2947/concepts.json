@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the beautiful substrings, where vowels and consonants match and their product divides by k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track vowel and consonant counts for each substring and test the two conditions.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A substring is counted only when its vowels equal its consonants.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 50 lowercase letters and k is from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

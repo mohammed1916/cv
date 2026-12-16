@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether flipping one cell can cut every path of ones from top-left to bottom-right.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find a route of ones, then flip one of its interior cells and search again.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Only cells on the first route found need testing, since any cut must lie on it.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is rectangular, at most 7 by 7, with at least two cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are only 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

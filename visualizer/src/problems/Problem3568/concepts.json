@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves for a robot to pick up all litter while its energy lasts.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Search by move count, keeping the best energy seen at each cell.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The classroom is a grid with exactly one S, using S, L, R, X and dots.",
+      "visual": "grid"
+    },
+    {
+      "text": "energy is a whole number from 1 to 50.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find which person holds a passed item after repeated passes, by moving around a circle of people.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each pass moves the item one step, and the holder at the end of the time is returned.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "n is from 2 to 1000 and time is from 1 to 1000 in this visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object with keys n and time.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n must be an integer from 2 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "time must be an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

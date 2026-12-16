@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the drone nearest to a target, reporting ties that are reachable but not closer.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Measure the distance from each drone to the target, keep the nearest, and check its range.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "target is an [x, y] point with coordinates from -25 to 25.",
+      "visual": "grid"
+    },
+    {
+      "text": "drones lists 1 to 10 [x, y, range] entries with ranges from 1 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

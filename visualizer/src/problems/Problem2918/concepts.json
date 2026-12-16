@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace zeros in two arrays with positive numbers so both sums match, and find the smallest possible equal sum.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare the smallest possible sum of each array; zeros add at least one each.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If an array has no zero, its sum is fixed and may block a match.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 each have 1 to 8 entries.",
+      "visual": "bars"
+    },
+    {
+      "text": "Entries are integers from 0 to 6.",
+      "visual": "bars"
+    }
+  ]
+}

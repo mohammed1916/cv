@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the root of a rooted tree given each node and its list of children.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "The root is the one value that never appears as anyone's child.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Every node must be reachable from the root, so no separate tree is allowed.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each child in a children list must be one of the supplied node values.",
+      "visual": "tree"
+    },
+    {
+      "text": "Exactly one node is never a child, and every other node is a child exactly once.",
+      "visual": "tree"
+    }
+  ]
+}

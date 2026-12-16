@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the zigzag arrays of a given length with values in a range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend arrays one value at a time, tracking the count that ends on each last value and direction.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A zigzag array alternates going up and going down.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input has exactly the keys n, l and r.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "n is from 3 to 12.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "l and r are integers with 1 at most l, l below r, and r at most 12.",
+      "visual": "sequence"
+    }
+  ]
+}

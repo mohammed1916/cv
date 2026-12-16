@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the floor of every divisor pair of the numbers, using the number that may divide them.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Build prefix counts of the values, then for each divisor count the blocks of quotients and add their contribution.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each number is divided by every other value in turn, so repeated values count repeatedly.",
+      "visual": "bars"
+    },
+    {
+      "text": "The result is taken modulo 1000000007.",
+      "visual": null,
+      "note": "a modulus rule, not a shape"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an array of 1 to 20 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

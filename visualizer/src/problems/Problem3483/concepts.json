@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct three-digit even numbers that can be made from the digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each even last digit and each ordered pair of other digits, skipping leading zeros.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 3 to 12 digits, each from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

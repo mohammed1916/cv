@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the peaks in a range and keep the count up to date as values change.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark each interior position as a peak or not, and refresh the marks next to each change.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first and last positions are never peaks.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 12 integers, each from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [1, l, r] or [2, index, value] inside the array.",
+      "visual": "sequence"
+    }
+  ]
+}

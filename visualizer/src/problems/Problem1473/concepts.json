@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to paint the row of houses so it has exactly the target number of neighbourhoods.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of house by colour by neighbourhood count, adding one house at a time.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Houses that are already painted keep their colour and cannot be repainted.",
+      "visual": "grid"
+    },
+    {
+      "text": "If no painting gives the target count, the answer is -1.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m is an integer from 1 to 6 and n is an integer from 1 to 3.",
+      "visual": "grid"
+    },
+    {
+      "text": "target is an integer from 1 to m.",
+      "visual": "grid"
+    },
+    {
+      "text": "houses has m entries, each 0 for unpainted or a colour from 1 to n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "cost has m rows of n integers, each from 1 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

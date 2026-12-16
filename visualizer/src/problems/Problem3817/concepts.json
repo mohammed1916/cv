@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the integers whose decimal text appears as a window of the digit string.",
+    "visual": "sequence",
+    "note": "Goal phrasing follows the solver's frames; verify against the official statement."
+  },
+  "next": {
+    "text": "For each integer, write it in decimal and check whether that text fits as a window in the string.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only matches that fit fully inside the string are listed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 30 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the arguments a function receives by walking through the argument list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each argument increments the count, and the total is returned at the end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "args has at most 10 entries in this visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with an args list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "args has at most 10 entries in this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest insertions needed so the target becomes a subsequence of arr.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the smallest target position that ends each increasing run and search it with binary search.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {",
+      "visual": "sequence"
+    },
+    {
+      "text": "target has 1 to 8 distinct values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "arr has 1 to 10 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

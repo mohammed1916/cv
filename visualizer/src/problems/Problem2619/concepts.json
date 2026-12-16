@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the last item of an array, or -1 when it is empty.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check whether the array has any item, then read the item at its last position.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty array returns -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "items is a list with at most 10 values.",
+      "visual": "sequence"
+    }
+  ]
+}

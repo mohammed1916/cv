@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Bump values on a ring upward so that at least k peaks exist, using as few bumps as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each set of peak positions on the ring and keep the one with the fewest bumps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Too many peaks for the ring size makes the answer impossible.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a ring of 3 to 10 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is between 0 and the length of nums.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose k non-overlapping special substrings from a string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find each start position's closing block, then pick non-overlapping blocks greedily.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Chosen blocks may not share any letter position.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 2 to 16 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 0 to 26.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

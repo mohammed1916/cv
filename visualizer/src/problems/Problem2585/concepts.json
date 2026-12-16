@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to score exactly the target number of points from the given question types.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start with one way to score zero, then for each question type add its points to every total it can reach.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Questions of the same type are interchangeable, so the count uses how many of each type.",
+      "visual": "bars"
+    },
+    {
+      "text": "A total larger than the target is never counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "target is an integer from 1 to 30.",
+      "visual": "bars"
+    },
+    {
+      "text": "types lists 1 to 4 pairs of [count, marks].",
+      "visual": "grid"
+    },
+    {
+      "text": "Each count is 1 to 8 and each marks value is 1 to 12.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep at most k distinct letters and delete the rest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the letters and remove the least frequent until k distinct letters remain.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a string s of 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use an integer k from 0 to 26.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the products of the first n increasing blocks, modulo a fixed value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add each block product to the total, extending the blocks one at a time.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n is an integer from 1 to 8 in this visualization.",
+      "visual": "sequence"
+    }
+  ]
+}

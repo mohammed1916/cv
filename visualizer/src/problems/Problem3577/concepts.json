@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether computer 0 can unlock every other computer, given each computer's complexity.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each later computer in order, and stop with a blocked result at the first one whose complexity exceeds computer 0's.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Computers with equal or lower complexity than computer 0 can be unlocked by it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "complexity has 2 to 7 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each complexity is an integer from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

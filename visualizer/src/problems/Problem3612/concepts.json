@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Process a string of letters and special marks, applying each special operation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan characters in order and apply each special mark to the result so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 30 characters: lowercase letters, *, # or %.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The processed string may be at most 5000 characters in this visualization.",
+      "visual": "sequence"
+    }
+  ]
+}

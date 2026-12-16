@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest prime on either diagonal of a square matrix, or 0 if none is prime.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk the main and anti diagonals and keep the largest value that is prime.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The centre cell of an odd matrix lies on both diagonals and counts once.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is square with 1 to 6 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each value is an integer from 1 to 50.",
+      "visual": "grid"
+    }
+  ]
+}

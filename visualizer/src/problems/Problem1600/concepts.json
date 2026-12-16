@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track a royal family as members are born and die, and list the living heirs in order.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the family tree in birth order and collect the living people.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A dead person stays in the tree but is skipped in the order.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The king is a lowercase name of 1 to 12 letters.",
+      "visual": null,
+      "note": "A name check; no listed visual shows names."
+    },
+    {
+      "text": "There are 1 to 20 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A birth needs an existing parent and a new child name.",
+      "visual": "tree"
+    },
+    {
+      "text": "A death must refer to a known name.",
+      "visual": "tree"
+    }
+  ]
+}

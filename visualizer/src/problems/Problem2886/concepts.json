@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Convert each student record's data type to match the given rule, one student at a time.",
+    "visual": "grid",
+    "note": "Students are shown as rows in a grid."
+  },
+  "next": {
+    "text": "Read each student record and apply the conversion to its fields.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each student is an object, and this visual shows up to 12 students.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a students array.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each student is an object.",
+      "visual": "grid"
+    }
+  ]
+}

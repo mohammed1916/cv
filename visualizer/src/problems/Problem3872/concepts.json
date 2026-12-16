@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of neighbours that stays in the wanted order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the array, extend the current run while the order holds, and record the longest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any two neighbours form a run, so the answer is at least 2.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 4 to 30 integers, each from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

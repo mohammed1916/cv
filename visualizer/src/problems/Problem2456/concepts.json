@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the creators with the most total views, and each one’s most-viewed video.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add each video’s views to its creator’s total and track that creator’s best video.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "creators, ids and views are lists of equal length from 1 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "Creator names are 1 to 10 lowercase letters.",
+      "visual": "grid"
+    }
+  ]
+}

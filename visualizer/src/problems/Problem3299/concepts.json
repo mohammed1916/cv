@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the values of consecutive subsequences with a modulo.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track counts and sums of rising runs, adding each new value to the running totals.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -20 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

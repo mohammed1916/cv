@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a signed permutation of 1 to n that sums to the target, the smallest in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each sign and value at each position, and check the rest can still reach the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A choice that leaves no valid completion is undone.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from -55 to 55.",
+      "visual": "sequence"
+    }
+  ]
+}

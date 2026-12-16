@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest plus-or-minus-one steps that make every number divisible by three.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each number, check its remainder mod 3, and add one step when it is off by one.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an array of 1 to 40 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 1 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

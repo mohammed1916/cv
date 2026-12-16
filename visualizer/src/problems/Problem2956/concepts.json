@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the elements of each array that also appear in the other array.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Put each array in a set, then check each entry against the other set.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 each hold 1 to 20 integers from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

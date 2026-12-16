@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the days a server was up, using the start and stop events from the table.",
+    "visual": "bars",
+    "note": "Server events come from a table."
+  },
+  "next": {
+    "text": "Pair each start with its stop and count the full days in between.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "session_status must be start or stop.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Servers needs 1 to 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use an object with a Servers table.",
+      "visual": "grid"
+    },
+    {
+      "text": "session_status must be start or stop.",
+      "visual": "grid"
+    }
+  ]
+}

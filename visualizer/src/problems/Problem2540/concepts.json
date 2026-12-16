@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest value that appears in both sorted lists.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move a pointer in whichever list has the smaller value until both pointers show the same value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If one list runs out before a match, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each list has 1 to 10 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 100, and each list is sorted in non-decreasing order.",
+      "visual": "sequence"
+    }
+  ]
+}

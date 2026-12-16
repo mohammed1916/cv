@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two plus-only expression trees use the same letters.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Tally each leaf letter, adding for the first tree and subtracting for the second.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Only addition is used, so the order of operands does not change the result.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each root must be a tree of plus nodes and letter leaves.",
+      "visual": "tree"
+    }
+  ]
+}

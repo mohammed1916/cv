@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest right rotations after which the array is sorted.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find where the sorted run breaks and count the rotations it takes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A second break in the order means the array cannot be sorted by rotation.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 100 distinct integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

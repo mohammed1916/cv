@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace the value with the sum of its prime factors until it stops changing.",
+    "visual": null,
+    "note": "A single number has no matching visual."
+  },
+  "next": {
+    "text": "Factor the value, sum its prime factors, and repeat until the value is stable.",
+    "visual": null,
+    "note": "A single number has no matching visual."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 2 to 1000.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

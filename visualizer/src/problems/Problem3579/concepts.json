@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that turn one word into another, where pieces can be swapped or reversed at extra cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the two words position by position and mark each mismatch that needs an operation.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both words must have the same length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word1 and word2 are lowercase letters only.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Both words are at most the visualization's length limit and equal in length.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that make two arrays match.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the arrays position by position and count the mismatches.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 must have the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every value is an integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums2 must be a permutation of nums1.",
+      "visual": "sequence"
+    }
+  ]
+}

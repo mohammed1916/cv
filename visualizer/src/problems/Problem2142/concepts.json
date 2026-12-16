@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many passengers board each bus, where each passenger takes the first bus that arrives at or after their own arrival time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each passenger, find the earliest bus time at or after their arrival, then count the passengers that land on each bus.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A bus with no matching passengers still appears in the result with a count of 0.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Buses and Passengers are tables of 1 to 12 rows with whole-number columns.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Bus arrival times must all be different.",
+      "visual": "sequence"
+    }
+  ]
+}

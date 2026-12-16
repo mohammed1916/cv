@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer queries asking whether two nodes can be joined using only edges shorter than a limit, returning the smallest such path cost.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Build a minimum spanning forest once, then answer each query by walking the forest path and taking its largest edge.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If the two nodes are not connected under the limit, the answer is -1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 10.",
+      "visual": "graph"
+    },
+    {
+      "text": "edgeList has 1 to 15 edges, each [u, v, distance] with valid node numbers and distance at least 1.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each query is [p, q, limit] with valid node numbers and limit at least 1.",
+      "visual": "graph"
+    }
+  ]
+}

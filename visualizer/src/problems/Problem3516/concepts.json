@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide which of two people reaches a third person first, given their distances.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Measure each person's distance to the third person, then compare the two values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal distances need a tie rule, so the answer is handled separately.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "x, y and z are integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

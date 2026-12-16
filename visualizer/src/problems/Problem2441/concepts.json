@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest positive k where both k and -k appear, or return -1.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put every number in a set, then look up the negative of each positive value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Negative numbers are never candidates, so only positive values are checked.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 30 distinct nonzero integers from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

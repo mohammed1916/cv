@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the least time that lets the mechanics repair all cars together, by searching on time.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Test a candidate time: each mechanic can repair as many cars as they fit in that time.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Ranks are integers from 1 to 8, and cars is from 1 to 10 in this visual.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each rank is an integer from 1 to 8.",
+      "visual": "bars"
+    },
+    {
+      "text": "Give ranks as an array of 1 to 4 mechanics.",
+      "visual": "bars"
+    },
+    {
+      "text": "cars is an integer from 1 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

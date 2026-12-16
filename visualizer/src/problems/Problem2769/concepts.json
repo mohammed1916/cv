@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number reachable after at most t operations, each adding or subtracting one from the current number.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each operation raises the number by two, and the answer is the start plus twice t.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with num and t.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num must be an integer from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "t must be an integer from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

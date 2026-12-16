@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the numbers into two groups to minimise the difference of their sums.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the group sums with a subset approach.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an array of 1 to 20 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers within 1000000000 in absolute value.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest brackets to insert so that every open bracket has two closing brackets after it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right and pair each two closing brackets; a lone closing bracket costs one insertion.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An open bracket waiting at the end of the scan needs two insertions for each open bracket.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with a string s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s has 1 to 20 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s may contain only ( and ) characters.",
+      "visual": "sequence"
+    }
+  ]
+}

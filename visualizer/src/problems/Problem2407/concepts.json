@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest increasing subsequence whose neighbours differ by at most k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the best length ending at each value, looking back within a window of size k.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Enter an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

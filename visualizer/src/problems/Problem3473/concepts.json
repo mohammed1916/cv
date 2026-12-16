@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum total for choosing at most m subarrays.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run a dynamic programme over prefixes and the number of subarrays chosen.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums must be an array of 1 to 12 integers.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each nums value is an integer from -10000 to 10000.",
+      "visual": "grid"
+    },
+    {
+      "text": "m must be an integer from 1 to 3.",
+      "visual": "grid"
+    },
+    {
+      "text": "k must be an integer from 1 to floor(length / m).",
+      "visual": "grid"
+    }
+  ]
+}

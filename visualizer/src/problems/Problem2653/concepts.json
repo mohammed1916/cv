@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the beauty of every window of a fixed length, where beauty is the x-th smallest negative value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the window and count its negative values by magnitude.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums must have 1 to 40 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry of nums is an integer from -50 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be from 1 up to the length of nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x must be from 1 up to k.",
+      "visual": "sequence"
+    }
+  ]
+}

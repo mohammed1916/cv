@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest palindrome that can be built by taking letters from both strings.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a matching table for every pair of positions, then grow outward from centres that match.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A palindrome may have one centre letter that stands alone.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t each have 1 to 12 characters.",
+      "visual": "grid"
+    },
+    {
+      "text": "Both strings use lowercase English letters only.",
+      "visual": "grid"
+    }
+  ]
+}

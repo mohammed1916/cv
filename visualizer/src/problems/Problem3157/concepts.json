@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the level sums of a binary tree and report the best level.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree level by level and total each level's values.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A null entry means no node is there, and it adds nothing.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree is given in level order with 1 to the visualization cap of entries.",
+      "visual": "tree"
+    },
+    {
+      "text": "Entries are integers from -MAX to MAX, or null.",
+      "visual": "tree"
+    }
+  ]
+}

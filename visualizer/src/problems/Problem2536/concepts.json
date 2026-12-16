@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add one to every cell inside each query rectangle of an n by n grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark the four corners of each rectangle in a difference grid, then take prefix sums.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Corners are marked with opposite signs so overlaps cancel correctly.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 8, with up to 8 queries of four integers each.",
+      "visual": "grid"
+    }
+  ]
+}

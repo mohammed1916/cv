@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split an array into k contiguous parts so the sum of their XOR values is as small as possible.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of the cheapest split for each count of pieces, trying every start for the last piece.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 6 integers, each from 1 to 15.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": "bars"
+    }
+  ]
+}

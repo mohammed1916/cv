@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Score each string as its number if it is all digits, or by its length otherwise, then take the maximum.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Score each string in turn and keep the highest score seen so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The object has exactly one key, strs, holding 1 to 20 strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each string is 1 to 9 lowercase letters or digits.",
+      "visual": "sequence"
+    }
+  ]
+}

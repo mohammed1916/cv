@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the champion: the only team with no stronger team pointing at it.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Count incoming edges for each team; the single team with none is the champion.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If more than one team has no incoming edge, there is no champion.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 24, and edges is a list of [a, b] pairs.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest possible minimum distance when points are placed on a board.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Enumerate the legal walks and track the best minimum.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "points has 1 to 4 integers from 1 to 9.",
+      "visual": "graph"
+    },
+    {
+      "text": "m is an integer from 1 to 6.",
+      "visual": "graph"
+    }
+  ]
+}

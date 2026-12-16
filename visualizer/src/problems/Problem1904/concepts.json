@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many full 15-minute rounds fit between the login and logout times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Step from the first round boundary and count each round that ends before logout.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A round counts only if it is complete before logout.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with login_time and logout_time.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each time must be a 24-hour clock value such as 09:31.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether each block of minutes has a valid order count pattern.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the rows in blocks and check each block's order count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A row whose minute is out of order is rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "rows has a length that is a multiple of the block width, up to the cap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each minute is an integer in order 1, 2, 3, and order_count is a whole number of 0 or more.",
+      "visual": "sequence"
+    }
+  ]
+}

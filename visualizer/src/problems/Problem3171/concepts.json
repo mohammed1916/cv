@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a subarray whose bitwise OR is as close as possible to k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the set of OR values ending at each position, and compare them to k.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 values, each from 1 to 255.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 1 to 255.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

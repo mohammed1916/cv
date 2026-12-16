@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an array in which each position keeps or changes its number so the result shares one parity.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pick one parity to aim for, then give each slot the keep or subtract choice that reaches it.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with nums1, a list of distinct integers.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums1 has 1 to 12 distinct integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

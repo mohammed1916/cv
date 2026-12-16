@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer whether each query range has only alternating-parity neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count neighbouring same-parity pairs with a prefix count, so each query compares two prefix values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A range with one value is always special.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to a capped length of values from 1 to 10, and up to 6 queries of two indices.",
+      "visual": "sequence"
+    }
+  ]
+}

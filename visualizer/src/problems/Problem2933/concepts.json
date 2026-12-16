@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find employees with high access: three access times within one hour.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group each employee's times, sort them, and compare each time with the one two places earlier.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "access_times has 1 to 100 records.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each record is [name, time].",
+      "visual": "sequence"
+    },
+    {
+      "text": "A name is 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A time is four digits in 24-hour HHMM form.",
+      "visual": "sequence"
+    }
+  ]
+}

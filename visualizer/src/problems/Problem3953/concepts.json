@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best score using a chosen element that is co-prime with its neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each index and check whether the chosen value is co-prime with the others.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {\"nums\": [...], \"maxVal\": m} with integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must have 1 to 4 entries for the visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums entries are integers from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "maxVal is an integer from 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

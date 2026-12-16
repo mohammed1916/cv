@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the bulbs that are on after toggling each listed bulb.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Flip each bulb named by an entry, then list the bulbs that are on.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A bulb flipped twice ends in its starting state.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "bulbs has 1 to 20 entries, each an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

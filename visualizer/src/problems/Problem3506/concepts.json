@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how long it takes to remove all strains when strains merge in pairs.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Merge the strains in pairs, each merge takes the split time, and the merged strain keeps the longer time.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A single strain needs only its own elimination time.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "splitTime is an integer from 1 to 9.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "strains lists 1 to 8 elimination times from 1 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

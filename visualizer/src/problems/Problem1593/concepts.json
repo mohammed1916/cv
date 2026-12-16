@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a lowercase string into the largest number of different non-empty pieces.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each possible next piece, skip any piece already used, and backtrack when stuck.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Repeated pieces are not counted twice.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s holds 1 to 12 lowercase letters from a to z.",
+      "visual": "sequence"
+    }
+  ]
+}

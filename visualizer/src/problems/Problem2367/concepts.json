@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count increasing triplets whose first two gaps and last two gaps both equal a fixed difference.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put every value in a set, then for each middle value check the two values at the fixed difference.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 20 strictly increasing integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 0 to 200.",
+      "visual": "bars"
+    },
+    {
+      "text": "diff is an integer from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

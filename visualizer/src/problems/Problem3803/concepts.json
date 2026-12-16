@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the prefixes of a string whose distinct-letter count is congruent to their length mod 3.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the prefix one letter at a time, update the distinct count, and test the residue.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a string s.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "s has 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

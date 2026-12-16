@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair up the prefix gcds of an array to maximise the sum of the pair gcds.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compute each prefix gcd, sort them, then pair the largest with the smallest in the way the rule allows.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each gcd is used in exactly one pair.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to one billion.",
+      "visual": "bars"
+    }
+  ]
+}

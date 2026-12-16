@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest seconds the computer must be on to run all tasks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Handle tasks by end time and switch the computer on at the latest free second in each window.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A second already on is shared by every task that covers it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tasks has 1 to 3 entries, each [start, end, duration] with start at most end.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Times run from 1 to 10, and the duration fits inside its interval.",
+      "visual": "sequence"
+    }
+  ]
+}

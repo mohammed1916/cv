@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total of node values after any number of flips that change two values at once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Flip each value whose xor with k raises the sum; if the count is odd, give up the smallest gain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Flipping two values keeps the parity of the flipped count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 10 integers from 0 to 50, and k is from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

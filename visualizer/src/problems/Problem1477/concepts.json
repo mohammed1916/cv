@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find two windows that do not overlap, each summing to the target, with the smallest total length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store each prefix sum with its latest index, then track the best window that ends before each position.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 12 whole numbers from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is a whole number from 1 to 12.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

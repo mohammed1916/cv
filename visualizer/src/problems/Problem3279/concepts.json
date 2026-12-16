@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total area covered by pistons as they bounce.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track each piston's position at each time step with a triangle wave.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "height is a whole number from 1 to 20.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "positions lists 1 to 8 values from 0 to height.",
+      "visual": "sequence"
+    },
+    {
+      "text": "directions gives up or down for each piston.",
+      "visual": "sequence"
+    }
+  ]
+}

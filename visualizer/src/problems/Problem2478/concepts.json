@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split a digit string into k parts, each long enough, whose starts and ends have the right digits.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of ways to cover each prefix with each number of parts, reading the total at the end.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each part must be at least min_length digits long and must start with a digit that can begin a part.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 digits, each from 1 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 1 to 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "min_length is an integer from 1 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

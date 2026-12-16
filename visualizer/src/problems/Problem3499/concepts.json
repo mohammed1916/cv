@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most active sections after at most one trade of blocks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Measure the blocks of zeros and ones, then test each trade of neighbouring blocks.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A trade helps only when it turns a zero block between ones into ones.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a binary string of 1 to the length cap.",
+      "visual": "sequence"
+    }
+  ]
+}

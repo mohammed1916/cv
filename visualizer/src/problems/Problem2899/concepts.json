@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each prev with the last integer visited.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the words, keep the integers, and count consecutive prev words to look back.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Consecutive prev words each look further back in the list of integers.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words has 1 to 20 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is prev or an integer from 1 to 100 written as text.",
+      "visual": "sequence"
+    }
+  ]
+}

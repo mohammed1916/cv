@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rewrite each calendar date as weekday, month name, day and year.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Format each date from its calendar parts.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Days rows must be real calendar dates in YYYY-MM-DD form.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

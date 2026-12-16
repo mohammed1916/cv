@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th smallest subarray sum among the array elements.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sum every subarray, then read off the k-th value in sorted order.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums is 1 to 10 integers from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

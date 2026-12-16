@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the largest prime values found among the substrings of a digit string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read each substring as a number and keep the distinct primes found.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prime that was already counted is not added again.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a string of 1 to 10 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

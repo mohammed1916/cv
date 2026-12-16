@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest possible longest identical run in a binary string, after the allowed flips.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Guess a longest run length, count the flips it needs, and narrow the guess.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each flip changes one character.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a binary string of 1 to 10 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "numOps is from 0 to the length of s.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

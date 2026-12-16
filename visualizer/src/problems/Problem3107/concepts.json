@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest changes that make the median of an array equal k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values and move the median element toward k, adjusting neighbours as needed.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {\"nums\": [...], \"k\": n} with 1 to 40 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 1 to 60.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

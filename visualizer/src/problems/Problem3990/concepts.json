@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a small grid of corridors in which the number of paths from the start to the corner is exactly k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the paths to every free cell, then add or double corridors and blocks to reach the target count bit by bit.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A 2 by 2 open block doubles the count, and an edge corridor adds one path.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 1000.",
+      "visual": "grid"
+    }
+  ]
+}

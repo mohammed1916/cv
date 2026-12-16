@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a grid can be cut into two parts with equal sums, by checking the total and cut positions.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each horizontal and vertical cut and compare the two sums.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The grid needs at least two cells.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row has 1 to 6 values.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same length, and each cell is an integer from 1 to 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid needs at least two cells.",
+      "visual": "grid"
+    }
+  ]
+}

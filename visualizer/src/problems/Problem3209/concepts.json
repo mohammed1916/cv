@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose bitwise AND equals k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the set of AND values that end at each index.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums must be an array of 1 to 20 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 63.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 0 to 63.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many operations remove the first two values while their sum stays the same target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix the target from the first pair, then take pairs from the front while each sums to it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first failing pair ends the count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 40 integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

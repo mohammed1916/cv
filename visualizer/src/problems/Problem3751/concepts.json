@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the waviness of every number in a range, where waviness counts the peaks and valleys in the digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk through each number in the range, count its peaks and valleys, and sum the totals.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The visual accepts ranges of at most 301 numbers.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with integer num1 and num2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 <= num1 <= num2 <= 100000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual accepts ranges of at most 301 numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

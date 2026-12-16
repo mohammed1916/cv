@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "On a tree, choose nodes to invert so that the total subtree sum is as large as possible.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Fill the best sums for each distance and parity of inverted ancestors, from the leaves up.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The best sum at the root is the answer.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 integers from -20 to 20.",
+      "visual": "tree"
+    },
+    {
+      "text": "k is an integer from 1 to 6, and edges forms a tree.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the three most recent orders for each customer.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Rank each customer's orders from newest to oldest and keep the top three.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A customer with fewer than three orders keeps all of them.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "At most 12 customers and 30 orders.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each id and cost is an integer; each order_date is YYYY-MM-DD.",
+      "visual": "sequence"
+    }
+  ]
+}

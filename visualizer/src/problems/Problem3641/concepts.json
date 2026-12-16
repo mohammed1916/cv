@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray that contains at most k repeats of one value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow the window while the repeat count stays within k, and shrink it when it does not.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has values from 0 to the value limit set in the code.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

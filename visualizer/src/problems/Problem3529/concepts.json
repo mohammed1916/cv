@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the matches of the pattern in the letter grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk each cell and check the pattern from there.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A pattern longer than the grid cannot match.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has equal-length rows of lowercase letters, up to the visualization cap of cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "pattern is lowercase letters, no longer than the number of cells.",
+      "visual": "sequence"
+    }
+  ]
+}

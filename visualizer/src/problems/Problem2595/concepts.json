@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the one bits at even positions and at odd positions in n.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk the set bits from the lowest position and add each to the even or odd count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Bit positions start at zero, so the lowest bit is even.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

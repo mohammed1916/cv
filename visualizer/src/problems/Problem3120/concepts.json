@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the letters that appear in the word in both lowercase and uppercase.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect the lowercase letters and the uppercase letters, then count each lowercase letter whose uppercase form is present.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter that appears only in one case does not count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with exactly the key word.",
+      "visual": "sequence"
+    },
+    {
+      "text": "word is 1 to 30 English letters.",
+      "visual": "sequence"
+    }
+  ]
+}

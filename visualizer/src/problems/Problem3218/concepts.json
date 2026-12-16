@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum total cost of cutting a cake into pieces, where each cut costs its value times the pieces it crosses.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort the cuts from most to least costly and apply them, counting pieces in the other direction.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The first cut in each direction costs its face value.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m and n are integers from 1 to 30, the cake's rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "horizontalCut has m minus 1 costs and verticalCut has n minus 1 costs.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cut costs are integers from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Hire exactly k workers with the lowest total cost, where each hire comes from one of two candidate pools at the ends.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a front pool and a back pool of candidates, and each round hire the cheapest worker in either pool.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only candidate workers at the two ends can be hired, so the pools stay small.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A worker hired from one pool is removed, and the pools refill from the middle.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "costs is an array of 1 to 10 workers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each cost is an integer from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

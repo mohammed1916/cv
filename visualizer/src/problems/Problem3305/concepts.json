@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the substrings containing all five vowels with exactly k consonants.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep a window that tracks vowel and consonant counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Give word as 1 to 14 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 4.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the value at position n after k seconds of a repeated update rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each second updates every position from the running sums of the previous values.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with integer fields n and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n must be an integer from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest letter changes that make all letter counts equal.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try each final frequency and count the changes it needs.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

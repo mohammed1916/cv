@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest factor that the pairwise Manhattan distances can achieve.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Test whether a candidate factor can be achieved with a bipartite check.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A candidate with an odd cycle cannot be bipartite, so it fails.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "points has 2 to 8 [x, y] pairs with coordinates up to the limit.",
+      "visual": "graph"
+    }
+  ]
+}

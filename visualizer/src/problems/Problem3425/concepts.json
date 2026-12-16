@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest special path in a tree and its node count.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Extend each path from its endpoints while the special condition holds.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums must have 2 to 8 values.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each value is an integer from 0 to 4.",
+      "visual": "tree"
+    },
+    {
+      "text": "A tree on n nodes needs n - 1 edges.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each edge is [u, v, weight].",
+      "visual": "tree"
+    }
+  ]
+}

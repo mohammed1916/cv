@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the values into the fewest groups whose spread is at most k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values, then start a new group when a value is more than k above the group's first value.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 whole numbers from 0 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 0 to 100.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

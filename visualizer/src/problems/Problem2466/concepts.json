@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the binary strings whose length lies between low and high.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each length adds the ways from the shorter lengths made of zero and one blocks.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A length above high is never added to the total.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "high is an integer from 1 to 14, and low from 1 to high.",
+      "visual": "sequence"
+    },
+    {
+      "text": "zero and one are integers from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

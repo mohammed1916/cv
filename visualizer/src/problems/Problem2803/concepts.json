@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Produce the factorials of the numbers from 1 to n one at a time, as a generator.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a running product, and yield it after each step, then finish when the last number is reached.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The factorial of 0 is 1, so the first value is handled as a base case.",
+      "visual": "sequence"
+    },
+    {
+      "text": "After the last value, the generator reports that it is done.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 0 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

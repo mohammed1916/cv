@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the trapezoids that can be formed from a set of points, using pairs of parallel segments.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the point pairs by their direction, then count the pairs of segments that share a direction.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Segments on the same line do not form a trapezoid.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "points has the visual minimum to maximum number of entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each point is [x, y] with integer coordinates, and points are distinct.",
+      "visual": "grid"
+    }
+  ]
+}

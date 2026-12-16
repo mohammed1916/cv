@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest pair sum of values k apart in the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Admit the index that is now k places behind, and update the best left value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A left value only replaces the best if it is larger.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 integers from 1 to 50, and k is from 1 to length minus 1.",
+      "visual": "sequence"
+    }
+  ]
+}

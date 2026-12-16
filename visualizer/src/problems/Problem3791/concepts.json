@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the integers in a range whose odd-position digits and even-position digits have equal sums.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split each number into digits, sum the odd-position and even-position digits, and compare them.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with integers low and high.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "1 <= low <= high <= 3000, and the range spans at most 301 numbers.",
+      "visual": "sequence"
+    }
+  ]
+}

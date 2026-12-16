@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest digit string reachable by adding to odd positions and rotating.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Explore every reachable string and keep the smallest one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is an even-length string of 2 to 8 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "a is a whole number from 1 to 9.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "b is a whole number from 1 to the length of s minus 1.",
+      "visual": "sequence"
+    }
+  ]
+}

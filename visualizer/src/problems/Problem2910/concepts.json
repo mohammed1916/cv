@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number of groups for a list of numbers, by counting each value's occurrences.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Read the counts for each value and compute the groups from them.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each nums value must be an integer from 1 to 1000000000.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object with key nums.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each nums value must be an integer from 1 to 1000000000.",
+      "visual": "bars"
+    }
+  ]
+}

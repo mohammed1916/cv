@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximize a score from a sequence by taking the largest value available at each position.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk the positions in order and add the current largest value to the score.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each number is an integer from 1 to 50.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each number is an integer from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "Use an array of 2 to 30 numbers.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remap one digit to another so the largest and smallest results differ as much as possible, then report the gap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each digit replacement to make the biggest number, then the smallest, and subtract.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Remapping to the same digit leaves the number unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with an integer key num.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "num is a positive integer of at most 8 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Combine two time series into one sorted series by timestamp.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Merge the two series by timestamp, combining values at equal times.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with series1 and series2.",
+      "visual": "sequence"
+    }
+  ]
+}

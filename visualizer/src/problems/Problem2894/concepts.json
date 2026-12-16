@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the sum of numbers not divisible by m minus the sum of those that are, for numbers from 1 to n.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use the total of 1 to n and the multiples of m, so the difference is total minus twice the multiples.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If m is larger than n, there are no multiples to subtract.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "m is an integer from 1 to 1000.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

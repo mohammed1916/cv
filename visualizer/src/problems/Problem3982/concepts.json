@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find each number’s digit range, then add up the numbers that reach the largest range.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compute each number’s largest digit minus its smallest, and keep a running total for the best range.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A smaller range changes nothing.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each number is an integer from 10 to 100000.",
+      "visual": "bars"
+    }
+  ]
+}

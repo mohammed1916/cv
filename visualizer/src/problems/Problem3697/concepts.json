@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a whole number into its non-zero digit components and list them from largest to smallest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read each digit with its place value, skip zeros, and sort the resulting components in descending order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zero digits contribute nothing to the list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is a single integer from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

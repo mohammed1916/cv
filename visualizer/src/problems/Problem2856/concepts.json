@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove pairs of equal values from a sorted array and return the smallest length that can remain.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value; the answer is the number of values with odd count if no value dominates, otherwise the leftover size.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If one value outnumbers the rest, the leftover is that surplus.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 sorted values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "Values are in non-decreasing order.",
+      "visual": "sequence"
+    }
+  ]
+}

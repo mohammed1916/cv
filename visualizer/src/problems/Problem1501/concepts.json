@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the countries whose average call duration is above the overall average.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find each person’s country from the phone prefix, then add each call to the countries of both callers.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Person has at most 12 rows, each with an integer id, a name and a phone_number.",
+      "visual": "grid"
+    },
+    {
+      "text": "Country has at most 8 rows with a name and a country_code; Calls has at most 20 rows.",
+      "visual": "grid"
+    }
+  ]
+}

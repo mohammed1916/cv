@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a graph contains a path between two vertices.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Explore outward from the source and stop early when the destination appears.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "An edge connects two distinct vertices below n.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter JSON like {\"n\":6,\"edges\":[[0,1],[1,2]],\"source\":0,\"destination\":2}.",
+      "visual": "graph"
+    },
+    {
+      "text": "n is an integer from 1 to 16.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges holds pairs of distinct vertices below n.",
+      "visual": "graph"
+    },
+    {
+      "text": "source and destination are vertices below n.",
+      "visual": "graph"
+    }
+  ]
+}

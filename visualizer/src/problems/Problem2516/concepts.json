@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest characters to take from the ends of a string so that each of a, b and c appears at least k times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the longest middle window that can be removed while the remaining counts still reach k, and take the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the counts can never reach k, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 40 characters, all from a, b and c.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 up to the length of s.",
+      "visual": "sequence"
+    }
+  ]
+}

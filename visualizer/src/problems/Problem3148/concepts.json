@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum score of a grid path, where the score is the last cell’s value minus the first cell’s value.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each cell, track the smallest earlier value that can reach it and score against it.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid is at most 6 by 6 with integers from 1 to 100 and at least two cells.",
+      "visual": "grid"
+    }
+  ]
+}

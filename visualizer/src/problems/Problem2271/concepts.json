@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most white tiles a carpet of fixed length can cover.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the tiles and slide a window of the carpet length, counting covered tiles.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Give tiles as 1 to 6 [start, end] pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each tile is [start, end] with 1 <= start <= end <= 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Tile ranges must not overlap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "carpet_length is an integer from 1 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

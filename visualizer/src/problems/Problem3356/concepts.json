@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first prefix of queries after which every value reaches zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add each query to a supply array in order; the first prefix whose supply covers every value is the answer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A query with zero value adds nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 0 to 6, and queries has 1 to 8 [l, r, value] triples.",
+      "visual": "sequence"
+    }
+  ]
+}

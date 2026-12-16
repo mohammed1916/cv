@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum sum after replacing values by their divisors.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Replace each value by a divisor from the present set and total the smallest choices.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 1 to 12 positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

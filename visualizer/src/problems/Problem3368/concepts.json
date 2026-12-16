@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild each text so its first character is uppercase and the rest are lowercase.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Apply the case rule to each row with string functions, then return the rebuilt rows.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "content has at most 12 rows, each with a unique integer id.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the strings of length n that can be rearranged to contain the letters of leet.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place letters one position at a time, tracking how many of l, e and t are still needed.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Extra copies of other letters are allowed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer length from 1 to 40.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

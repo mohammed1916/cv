@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace nodes a through b of list1 with the whole of list2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk to node a minus 1 and node b plus 1, then link list2 between them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The removed nodes are unlinked and never reached again.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "list1 has 3 to 10 integers from 0 to 99, and 1 <= a <= b <= length of list1 minus 2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "list2 has 1 to 5 integers from 0 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

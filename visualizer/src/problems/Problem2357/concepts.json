@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the operations needed to make every entry zero, where one operation removes the smallest positive value from all positive entries.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect the distinct positive values, since each distinct value costs exactly one operation.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zeros need no operation and are skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 24 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry is an integer from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

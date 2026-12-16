@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the two endpoints of the longest path in a tree using two breadth-first searches.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Search from any node to find the farthest node, then search from that node to find the diameter.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A tree on n nodes has n minus 1 edges.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each edge is [u, v].",
+      "visual": "tree"
+    },
+    {
+      "text": "Edge endpoints must be distinct nodes below n.",
+      "visual": "tree"
+    },
+    {
+      "text": "A tree on n nodes has n minus 1 edges.",
+      "visual": "tree"
+    }
+  ]
+}

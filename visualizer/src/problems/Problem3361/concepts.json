@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to shift the letters of s to match t.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each position: matching letters cost nothing, and the cheaper direction wins.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The forward and backward costs are summed and the smaller is kept.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are equal-length lowercase strings of at most 6 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each cost array has 26 integers from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

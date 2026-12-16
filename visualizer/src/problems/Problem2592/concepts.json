@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Permute an array so as many positions as possible hold a value greater than the original.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort a copy and match each candidate with the smallest value it can still beat.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that cannot beat the smallest unbeaten value is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array holds 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 0 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

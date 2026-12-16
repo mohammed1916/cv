@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the string has a run of exactly k equal letters that is bounded by different letters on both sides.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each window of k letters for a single repeated letter, and confirm the letters just outside differ from it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The start and end of the string count as a boundary.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of s.",
+      "visual": "sequence"
+    }
+  ]
+}

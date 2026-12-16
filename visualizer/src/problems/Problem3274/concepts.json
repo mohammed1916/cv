@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two chessboard squares have the same colour.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Convert each square to column and row numbers, add them, and compare the parity of the two squares.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "coordinate1 and coordinate2 are squares from a1 to h8.",
+      "visual": "grid"
+    }
+  ]
+}

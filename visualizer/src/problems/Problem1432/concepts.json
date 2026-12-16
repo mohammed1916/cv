@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest and smallest numbers you can make by replacing one digit everywhere it appears, then subtract.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn every copy of the first digit that is not 9 into 9 to get the largest value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If every digit is already 9, the largest value is the number itself.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A leading 1 cannot become 0, so the smallest value uses a different digit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is an integer from 1 to 99999999.",
+      "visual": "sequence"
+    }
+  ]
+}

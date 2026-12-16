@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest route across a grid of the given size.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk the grid cell by cell, following the allowed move at each step.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each step must follow the move pattern.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "rows and cols are integers from 1 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

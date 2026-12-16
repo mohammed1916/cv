@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the indices of the words that contain a given character.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the words in order and keep each index whose word contains the character.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty answer is returned when no word matches.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is a JSON object with a words list and a character x.",
+      "visual": null,
+      "note": "Structure check only."
+    }
+  ]
+}

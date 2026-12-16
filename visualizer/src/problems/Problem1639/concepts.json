@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to build the target by taking one column letter from each word, in order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table row by row from the cell above and the diagonal cell.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "words has 1 to 6 strings, all the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each word uses lowercase letters only, 1 to 6 of them.",
+      "visual": "grid"
+    },
+    {
+      "text": "target has 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

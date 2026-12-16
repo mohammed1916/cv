@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether any two words differ in exactly one position by comparing the words that share a masked form.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each word is hidden one position at a time; a repeated hidden form means a one-letter match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Words of different lengths can never match, so the check stops early.",
+      "visual": null,
+      "note": "The check is a set lookup, not a picture of the words."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "All words must have the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual takes 2 to 12 words in a JSON array of strings.",
+      "visual": "sequence"
+    }
+  ]
+}

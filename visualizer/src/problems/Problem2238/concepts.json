@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many rides each driver took as a passenger.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Scan the rides table and add one to each passenger’s count for every ride.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Rides rows have ride_id, driver_id and passenger_id.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the sellers who had no order in 2020.",
+    "visual": null,
+    "note": "A list of names has no matching visual."
+  },
+  "next": {
+    "text": "Sort the idle sellers by name.",
+    "visual": null,
+    "note": "A list of names has no matching visual."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 8 sellers and at most 12 orders.",
+      "visual": null,
+      "note": "Table rows have no matching visual."
+    },
+    {
+      "text": "Each sale date is written as YYYY-MM-DD.",
+      "visual": null,
+      "note": "Dates are text, so no visual fits."
+    }
+  ]
+}

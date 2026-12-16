@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the next string in alphabetical order that uses the first k letters and has no palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try a larger letter at the last position, and backtrack when a palindrome appears.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 40 lowercase letters, all within the first k letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 4 to 26.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

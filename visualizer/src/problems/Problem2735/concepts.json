@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest total cost of buying one of each type, with rotation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each type may come from one index further back, paying a rotation cost each time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Rotating the types costs x per step, so waiting is priced in.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from 1 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

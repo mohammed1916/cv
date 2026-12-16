@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of a row and a column that hold exactly the same values in the same order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read each column as a list, count the copies of each list, then match every row against those counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A row can match several columns, and each match counts once.",
+      "visual": "grid"
+    },
+    {
+      "text": "The order inside the row and column matters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is square with at most 6 rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

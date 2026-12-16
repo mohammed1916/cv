@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest swaps that make two baskets of fruit hold the same costs, or report that it cannot be done.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count how often each cost appears in each basket, then pair up the surplus fruit and swap the cheapest way.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If any cost appears an odd number of extra times, the baskets can never match.",
+      "visual": "bars"
+    },
+    {
+      "text": "Swapping through the cheapest fruit can be cheaper than a direct swap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "basket1 and basket2 are equal-length arrays of 1 to 4 costs.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cost is an integer from 1 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

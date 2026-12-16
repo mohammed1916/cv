@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick three points with distinct x values to maximize their y sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each x value, keep its largest y, then take the three largest of those.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Only one point per x value can be picked.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "x and y are equal-length arrays of 3 to 30 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x values are from 1 to 10 and y values from 1 to 50, with at least three distinct x.",
+      "visual": "sequence"
+    }
+  ]
+}

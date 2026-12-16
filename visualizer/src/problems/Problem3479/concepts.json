@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the fruits that no remaining basket can hold.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place each fruit in the first basket that fits and count those that do not fit.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Enter an object with fruits and baskets.",
+      "visual": "sequence"
+    },
+    {
+      "text": "fruits has 1 to 12 integers from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "baskets has 1 to 12 integers from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

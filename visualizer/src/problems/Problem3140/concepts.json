@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List every seat in the longest run of adjacent free seats.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Find the longest runs of adjacent free seats, then return all seats in the longest run or runs.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Ties for the longest run are all returned.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Rows have 1 to 12 entries with positive integer seat ids.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

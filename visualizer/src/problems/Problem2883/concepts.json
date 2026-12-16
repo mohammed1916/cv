@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep only the rows whose name is present.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "next": {
+    "text": "Test the name in each row, then keep the rows that pass.",
+    "visual": null,
+    "note": "A table has no matching visual, so the rule is shown as text."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "students has at most 14 rows, each with an integer id and age.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    },
+    {
+      "text": "name is text, or null when it is missing.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    }
+  ]
+}

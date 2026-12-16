@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest walk through the road graph whose vertex names match a target path.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Fill a table one position at a time, keeping the cheapest cost into each vertex.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The graph has 1 to 6 vertices, and roads join two different vertices.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each vertex has a name of 1 to 4 characters.",
+      "visual": "graph"
+    },
+    {
+      "text": "The target path has 1 to 6 names.",
+      "visual": "sequence"
+    }
+  ]
+}

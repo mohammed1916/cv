@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the digits of num that divide num evenly.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the digits of num one at a time, test each one, and count the ones that divide it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A digit that leaves a remainder is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is an integer from 1 to 10^9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num must not contain the digit 0.",
+      "visual": "sequence"
+    }
+  ]
+}

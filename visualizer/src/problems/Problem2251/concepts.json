@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each arrival time, count the flowers in bloom at that moment.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the start and end times, then count starts at or before each arrival and ends before it.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "flowers is a list of 1 to 10 [start, end] pairs with 1 <= start <= end <= 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "people is a list of 1 to 10 arrival times from 1 to 25.",
+      "visual": "sequence"
+    }
+  ]
+}

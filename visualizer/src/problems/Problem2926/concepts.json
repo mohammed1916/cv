@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of a subsequence whose picks follow a balance rule on values shifted by index.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Attach each index to an earlier balanced chain, keeping the best sum per chain.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from -10 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

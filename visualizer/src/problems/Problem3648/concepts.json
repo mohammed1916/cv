@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest sensors needed to cover a grid of size n by m.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Cover the grid in blocks of the sensor size and count the blocks needed.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with n, m and k.",
+      "visual": "grid"
+    },
+    {
+      "text": "n must be an integer from 1 to 1000.",
+      "visual": "grid"
+    },
+    {
+      "text": "m must be an integer from 1 to 1000.",
+      "visual": "grid"
+    },
+    {
+      "text": "k must be an integer from 0 to 1000.",
+      "visual": "grid"
+    }
+  ]
+}

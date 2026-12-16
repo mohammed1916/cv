@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a target point can be reached from (1, 1) on a grid of moves.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk backwards from the target: halve when both coordinates are even, otherwise subtract.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "targetX and targetY are whole numbers from 1 to 1000.",
+      "visual": "grid"
+    }
+  ]
+}

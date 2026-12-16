@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest set of points that can become connected after one added point.",
+    "visual": null,
+    "note": "Union-find grouping; no shared view fits."
+  },
+  "next": {
+    "text": "Join points that share an x or y label, then combine the two largest groups with one added point.",
+    "visual": null,
+    "note": "Union-find grouping; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Points must be distinct.",
+      "visual": null,
+      "note": "Union-find grouping; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "points has 1 to 12 distinct pairs with coordinates from 0 to 20.",
+      "visual": null,
+      "note": "Union-find grouping; no shared view fits."
+    }
+  ]
+}

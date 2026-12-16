@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs whose product equals each square, then combine the counts.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each value's count is added to the answer, summed over both lists.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Pairs taken from the same list are not counted, only pairs across the two lists.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both lists hold integers from 1 to 100000.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each list has between 1 and 8 integers.",
+      "visual": "bars"
+    }
+  ]
+}

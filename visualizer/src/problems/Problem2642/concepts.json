@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maintain a directed graph and answer shortest-path queries after edges are added.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Each added edge updates the reachable distances, and queries read the current table.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Edges are directed and can be added later.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Operations must be a valid list of graph commands.",
+      "visual": "graph"
+    }
+  ]
+}

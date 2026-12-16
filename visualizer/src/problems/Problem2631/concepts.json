@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group objects into buckets by the value of one property.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Create a bucket for each new key value and add the item's id to it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Items with the same key value share one bucket.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "items has at most 8 objects and key is a lowercase property name.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each item has an integer id and a string under that key.",
+      "visual": "sequence"
+    }
+  ]
+}

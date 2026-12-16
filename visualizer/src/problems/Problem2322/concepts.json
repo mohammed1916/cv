@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove two edges from a tree so the three parts have the smallest score, by measuring each cut's subtree xors.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Each pair of cut edges gives three parts, and the largest difference between their xors is the score.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The edges must form a tree with no cycle.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use nums of 3 to 12 integers from 1 to 1000.",
+      "visual": "tree"
+    },
+    {
+      "text": "Use n minus 1 edges, each a pair of distinct node indices.",
+      "visual": "tree"
+    }
+  ]
+}

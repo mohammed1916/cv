@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a string into the fewest pieces where each piece has every letter it contains appear the same number of times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each end position, try every earlier start that makes a balanced piece and keep the smallest count so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single letter is always a balanced piece.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a string of 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

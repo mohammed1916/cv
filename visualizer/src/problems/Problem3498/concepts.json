@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the reverse degree of a string by ranking each letter's position from the end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each letter's rank counted from the end is added, and the sum is returned.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "s must be a string of 1 to 50 letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with exactly one key, s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s may contain only lowercase letters a to z.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be a string of 1 to 50 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

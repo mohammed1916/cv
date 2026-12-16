@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays that contain at least k pairs of equal values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window to the right, adding the number of equal pairs it gains, then move the left end until the pairs drop below k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every start to the left of the window's left end also works, so each end adds a block of starts.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Pairs are counted by value, so each new value adds the count of its earlier copies.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

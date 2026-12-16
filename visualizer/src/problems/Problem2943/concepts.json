@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest square hole by removing bars from a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find the longest run of consecutive removed bars on each axis, then take the smaller.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n and m are whole numbers from 1 to 8.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "Each bar list holds at most 6 distinct positions.",
+      "visual": "sequence"
+    }
+  ]
+}

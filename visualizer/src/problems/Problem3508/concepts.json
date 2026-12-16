@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Implement a packet router that stores packets in arrival order, with a size limit and per-destination lookup.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Reject duplicates, evict the oldest packet when memory is full, then store the new packet.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Forwarding removes the oldest stored packet and returns it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "memory_limit is an integer within the limit set in the code.",
+      "visual": "sequence"
+    },
+    {
+      "text": "operations lists calls such as addPacket, forwardPacket and getCount.",
+      "visual": "sequence"
+    }
+  ]
+}

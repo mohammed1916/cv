@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Repair a binary tree whose one bad pointer points sideways to a node that is already at the same depth.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree level by level, find the pointer that points to an already-seen node, and remove that node from its parent.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The root is never the defective node, so the walk always starts at a valid root.",
+      "visual": "tree"
+    },
+    {
+      "text": "The node the bad pointer points to keeps its real parent.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a level-order list of 1 to 15 entries, with null for a missing node.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root cannot be null, and node values are distinct integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "A child cannot sit under a missing parent.",
+      "visual": "tree"
+    },
+    {
+      "text": "bad is a pair of values that both appear in the tree, with the defect to the right at the same depth.",
+      "visual": "tree"
+    }
+  ]
+}

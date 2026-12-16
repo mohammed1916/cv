@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count substrings of a digit string that are divisible by their last digit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each end digit, count the start positions whose substring divides it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A zero last digit is never valid.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a digit string of 1 to 20 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

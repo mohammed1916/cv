@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest walk between pairs of nodes, where the cost of a walk is the bitwise AND of its edge weights.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Within each connected group, start with all bits set and try to clear more bits by walking edges.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Nodes that cannot reach each other give -1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 8.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges holds at most 12 [u, v, w] entries with distinct endpoints from 0 to n minus 1.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edge weights are integers from 0 to 31, and queries holds 1 to 6 [s, t] pairs.",
+      "visual": "graph"
+    }
+  ]
+}

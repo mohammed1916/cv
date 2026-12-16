@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of hours whose sum is a multiple of 24.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track remainders modulo 24 and count earlier hours that complete a full day.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Hours is a list of 1 to 24 integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest key presses to type a word when letters are assigned to keys in rounds of eight.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count letter frequencies, sort them from high to low, and charge each letter by its key round.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The word is 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

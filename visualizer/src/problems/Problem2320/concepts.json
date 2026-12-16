@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the house layouts on one side of the street where no two houses are adjacent.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each count is the sum of the two before it, so build the sequence forward.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The two sides of the street are independent, so the total is the one-side count squared.",
+      "visual": null,
+      "note": "A product of two counts, no picture needed."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an integer number of plots from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the routes that climb a grid of cells, moving to nearby cells and never making two sideways moves in a row.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Start each route at an available bottom cell, then move within each row without two sideways steps in a row.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Routes that end on the top row are summed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has rows of equal length, up to the size limit set in the code.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row uses only the allowed cell characters.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Double a number stored as a linked list of digits and return the result as a digit list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start at the least significant digit, double each digit, add the carry, and write the low digit.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "head is a list of 1 to 12 digits from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The most significant digit must not be 0 when there is more than one digit.",
+      "visual": "sequence"
+    }
+  ]
+}

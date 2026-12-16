@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the pairs of users with the greatest number of followers in common.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Pair up users who share a follower, count the shared followers for each pair, and keep the pairs tied for the largest count.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A pair is listed once, in one order, even though both users share the same followers.",
+      "visual": "grid"
+    },
+    {
+      "text": "Ties at the top are all reported.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Relations has 1 to 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has a user_id and a follower_id.",
+      "visual": "grid"
+    }
+  ]
+}

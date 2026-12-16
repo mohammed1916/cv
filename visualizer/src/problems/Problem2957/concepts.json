@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the changes needed so that no two neighbouring letters are almost equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right and change any letter that is almost equal to its neighbour.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "word is 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

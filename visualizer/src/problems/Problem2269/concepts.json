@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the k-digit windows of the number that divide it evenly.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of k digits along the number and test each value.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "num is a whole number from 1 to 1000000000.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "k is at least 1 and at most the number of digits in num.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

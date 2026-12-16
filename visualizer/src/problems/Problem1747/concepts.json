@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find every account that had two sessions from different IP addresses that overlap in time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each pair of sessions for the same account and mark the account when two overlap with different IP addresses.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Sessions from the same IP address do not count as a conflict.",
+      "visual": "grid"
+    },
+    {
+      "text": "Sessions that only touch at an end point are checked against the same rule the code uses.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a list of 1 to 12 login rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has account_id, ip_address, login and logout.",
+      "visual": "grid"
+    },
+    {
+      "text": "login is a whole number no later than logout.",
+      "visual": "sequence"
+    }
+  ]
+}

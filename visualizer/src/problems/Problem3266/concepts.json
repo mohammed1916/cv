@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply k operations that each multiply the smallest value, then report the final array modulo a bound.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each round finds the first smallest value and multiplies it, then the array changes.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Ties are broken by taking the first occurrence.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is from 1 to 30.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "multiplier is from 1 to 5.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

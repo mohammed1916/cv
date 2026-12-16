@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find each index that has a long non-increasing run before it and a long non-decreasing run after it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Precompute how long each non-increasing run ends at a position and how long each non-decreasing run starts there.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The k neighbours on each side must fit inside the array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has at least 2k+1 integers from 1 to 10, and k is a whole number.",
+      "visual": "sequence"
+    }
+  ]
+}

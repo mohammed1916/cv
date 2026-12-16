@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the ratio of vowels to consonants, rounded down.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count vowels and consonants in one pass, then divide the vowel count by the consonant count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Spaces are not counted as letters.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 characters, lowercase letters and spaces only.",
+      "visual": "bars"
+    }
+  ]
+}

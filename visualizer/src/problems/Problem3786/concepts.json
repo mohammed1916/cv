@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the total interaction cost from breadth-first distances.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run breadth-first search from each node and add the distances.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "edges needs n - 1 pairs and group needs n labels.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge joins two different nodes from 0 to n - 1.",
+      "visual": "graph"
+    },
+    {
+      "text": "group labels are integers from 1 to 20.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges must form a tree.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to make every value equal to the largest, when only increases are allowed.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add up the gap between each value and the maximum.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 integers from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

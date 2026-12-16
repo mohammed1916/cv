@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the string into k parts with the fewest changes to make each part a semi-palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Cost each substring's changes, then fill a table over prefixes and part counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A part of length one needs no change.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 2 to 12 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to half the length of s, rounded down.",
+      "visual": "sequence"
+    }
+  ]
+}

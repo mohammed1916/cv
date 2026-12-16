@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "In a tree with node prices, find the largest spread of path costs over all roots.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Try each root, walk all paths from it, and measure the gap between the largest and smallest price sums.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with n, edges and price.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "n is an integer from 1 to 15.",
+      "visual": "tree"
+    },
+    {
+      "text": "A tree with n nodes has n - 1 edges that connect every node.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each price is an integer from 1 to 100000.",
+      "visual": "bars"
+    }
+  ]
+}

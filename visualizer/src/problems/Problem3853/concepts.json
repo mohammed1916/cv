@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Repeatedly remove close equal pairs of letters until none remain, and return the resulting string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the leftmost pair of equal letters that are close enough, remove the right one, and repeat from the start.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no such pair exists, the current string is returned unchanged.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

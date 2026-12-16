@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of hours whose sum is a multiple of 24.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track each remainder and pair it with its complement.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Hours are integers from 1 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

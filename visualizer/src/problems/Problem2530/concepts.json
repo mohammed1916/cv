@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximise the score after k operations that each take the largest value and put back its third, rounded up.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Keep the values in a max-heap so each operation takes the current largest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A value that becomes one stays in the heap.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 numbers, each from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to 12.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most frequent even value in the list.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count only the even values, then keep the highest count, preferring the smaller value on a tie.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If there are no even values, the answer is -1.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The list has 1 to 20 integers from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

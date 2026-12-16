@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest increments to cover every target value by combining numbers from nums.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table over subsets of targets, adding each number in turn and keeping the cheapest cover of each subset.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A number may be used for any subset of targets it divides.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 5 entries and target has 1 to 4 entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from 1 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

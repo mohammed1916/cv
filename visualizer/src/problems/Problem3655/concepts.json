@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply a series of multiply queries to an array, visiting each index in a range in steps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each query walks its range with its step and multiplies each visited value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each k is from 1 to n.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each query is [l, r, k, v] with integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query needs 0 <= l <= r < n.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each k is from 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

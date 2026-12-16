@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Map each array value to a 0 or 1 by its parity.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Replace every even value with 0 and every odd value with 1.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 integers from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

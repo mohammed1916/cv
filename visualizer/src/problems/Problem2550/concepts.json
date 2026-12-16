@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways monkeys on a polygon can move so that they never collide.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "List the direction choices, check the all-clockwise and mixed cases, and subtract the safe cases.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 3 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

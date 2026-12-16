@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count horizontal trapezoids formed by pairs of points that share the same height.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Group points by height, then pair each new horizontal segment with every earlier one.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a list of 4 to 8 [x, y] points.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each coordinate is an integer from -1000 to 1000.",
+      "visual": "grid"
+    },
+    {
+      "text": "Points must be distinct.",
+      "visual": "grid"
+    }
+  ]
+}

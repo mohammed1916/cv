@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the difference between the highest salaries of two departments using a table query.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "next": {
+    "text": "Select the largest salary in each department and subtract one from the other.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [],
+  "inputRules": []
+}

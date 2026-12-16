@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the distance between two labelled nodes in a perfect binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Climb both labels to their common ancestor and count the steps.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is the number of levels, an integer from 2 to 4.",
+      "visual": "tree"
+    },
+    {
+      "text": "queries must be an array of 1 to 8 [a, b] pairs.",
+      "visual": "tree"
+    }
+  ]
+}

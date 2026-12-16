@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum product strength of a non-empty group of numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Choose the positive values and the best pairs of negatives, then compare the totals.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with an array key nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums entries are integers from -9 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

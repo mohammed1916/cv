@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the stable binary arrays with a given number of zeros and ones, where every run of equal digits has a limit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of counts by the number of zeros and ones used, adding a block of the same digit for each allowed run length.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The empty prefix can be followed by either digit, so both tables start at one.",
+      "visual": "grid"
+    },
+    {
+      "text": "A run longer than the limit is not allowed.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "zero, one and limit are integers from 1 to the visualization's cap.",
+      "visual": "bars"
+    }
+  ]
+}

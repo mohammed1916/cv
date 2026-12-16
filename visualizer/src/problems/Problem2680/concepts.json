@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest bitwise OR you can get by doubling one element up to k times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Spend all k doublings on each element in turn, using prefix and suffix OR tables.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Doubling a value shifts its bits left by one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 1 to 100, and k is from 0 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

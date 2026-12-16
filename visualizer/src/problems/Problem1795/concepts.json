@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reshape the store price columns into one row per product and store.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "next": {
+    "text": "Pair each product with its price at each store and skip the empty prices.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "boundaries": [
+    {
+      "text": "A null price means the product is not sold at that store.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 rows, each with an integer product_id.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    },
+    {
+      "text": "Each store price is an integer or null.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ]
+}

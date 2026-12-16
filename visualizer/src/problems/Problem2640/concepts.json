@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each prefix, add its values together with the running maximum of that prefix.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the running maximum, add each value to it, and add that result to the running score.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

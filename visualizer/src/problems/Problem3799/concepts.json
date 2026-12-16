@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the word squares of four words, by testing every choice of four distinct words.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each four-word choice is checked for matching rows and columns, and valid squares are counted.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each word must be exactly 4 lowercase letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with a words array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word must be exactly 4 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Words must be distinct.",
+      "visual": "sequence"
+    }
+  ]
+}

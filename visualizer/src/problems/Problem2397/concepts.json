@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose at most a given number of columns to cover as many rows as possible.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each set of columns and count the rows that have a one in a chosen column.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A row counts as covered if any chosen column holds a one in it.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "matrix has 1 to the maximum rows, each with the same column count.",
+      "visual": "grid"
+    },
+    {
+      "text": "Matrix entries are 0 or 1.",
+      "visual": "grid"
+    },
+    {
+      "text": "num_select is from 1 to the number of columns.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

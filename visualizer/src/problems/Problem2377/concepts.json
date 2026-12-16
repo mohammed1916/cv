@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order a medal table by gold, silver and bronze counts, then by country name.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Sort rows by each medal count in turn, using the name to break ties.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Equal medal counts fall back to the name order.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The table has 1 to 12 rows with the named columns.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

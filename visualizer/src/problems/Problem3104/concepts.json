@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring whose letters never appear outside it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow a candidate from each first occurrence and keep the longest one with no outside letters.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A substring that uses a letter outside its range is rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 24 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

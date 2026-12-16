@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest finish time of one task from a list of start and duration pairs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute each task's end time, then take the smallest.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of 1 to 100 [start, duration] pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each start and duration is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

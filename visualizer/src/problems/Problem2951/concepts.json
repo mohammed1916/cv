@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the peak positions in a mountain array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each interior position against its two neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Input must be valid JSON, such as {\"mountain\": [1, 4, 3, 8, 5]}.",
+      "visual": "sequence"
+    }
+  ]
+}

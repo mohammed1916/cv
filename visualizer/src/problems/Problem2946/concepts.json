@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a matrix stays the same after each row is cyclically shifted by k, using the row length.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Shift the even and odd rows in opposite directions and compare each row with the original.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "mat must be at most 6 by 6, and k from 1 to 20.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with mat and k.",
+      "visual": "grid"
+    },
+    {
+      "text": "k must be an integer from 1 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "mat must be at most 6 by 6.",
+      "visual": "grid"
+    }
+  ]
+}

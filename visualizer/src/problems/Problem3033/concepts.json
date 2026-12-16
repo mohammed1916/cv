@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace every -1 in the matrix with the largest non -1 value in its column.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find each column's largest non -1 value, then write that value over each -1 in the column.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Only the -1 cells change; other values stay as they are.",
+      "visual": "grid"
+    },
+    {
+      "text": "A column with only -1 values is not allowed by the input rules.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix is rectangular with 1 to 6 rows and 1 to 6 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each value is an integer from -1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "Every column needs at least one value that is not -1.",
+      "visual": "grid"
+    }
+  ]
+}

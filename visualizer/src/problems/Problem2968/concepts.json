@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply up to k increments to maximise the frequency score of an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values, then test windows whose total increment cost fits within k.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds integers from 1 to 1000000000, within the length limit set in the code.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 100000000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

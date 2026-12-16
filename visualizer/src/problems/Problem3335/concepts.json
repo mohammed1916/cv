@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the total length after applying a letter transformation t times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each letter, then apply the mapping once per round to the counts.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "s has up to a fixed number of lowercase letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": []
+}

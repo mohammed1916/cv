@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest directed route whose vertex labels never repeat one letter more than k times in a row.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Settle the closest unfinished state, then try each outgoing edge that keeps the letter run within k.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "An edge that would extend a run past k is not allowed.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "labels is 1 to 8 lowercase letters, one per vertex.",
+      "visual": "graph"
+    },
+    {
+      "text": "k is an integer from 1 to 4, and edges holds up to 12 [from, to, weight] triples.",
+      "visual": "graph"
+    }
+  ]
+}

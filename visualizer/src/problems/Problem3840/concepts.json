@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best total for robbing houses on a row when adjacent colours cannot both be taken.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track two running totals, one with the current house robbed and one without.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and colors.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums and colors have the same length, 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each amount is an integer from 0 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each colour is an integer from 1 to 4.",
+      "visual": "sequence"
+    }
+  ]
+}

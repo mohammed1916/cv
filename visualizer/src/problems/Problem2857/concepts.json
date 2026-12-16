@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of points whose coordinate distance equals k.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each point, check the other points whose coordinate differences add up to k.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "points holds 1 to 30 [x, y] pairs with coordinates from 0 to 100.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is a whole number from 0 to 100.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

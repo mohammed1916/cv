@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many files contain each target word.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Split each file’s text into words and tally each target word per file.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "files has at most 12 rows, each with a unique file_name and text content.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most substrings that can start with distinct letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pick substrings greedily, starting each with a letter not yet used as a start.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

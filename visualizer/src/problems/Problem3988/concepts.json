@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an m by n grid of free and blocked cells with exactly k right-and-down routes, or report that none exists.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill the route counts cell by cell, moving right and down, and choose the blocked cells to reach exactly k.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "m and n are integers from 1 to 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 1 to 4.",
+      "visual": "bars"
+    }
+  ]
+}

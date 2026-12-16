@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the average of a sliding set of the last m values after dropping the k smallest and k largest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the stream, and on each calc take the last m values, sort them, trim both ends, and average the rest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Before m values have arrived, the answer is -1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each calc uses the same trimmed middle, so only the newest m values matter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m is an integer from 3 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is at least 1, and twice k is less than m.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each operation is an add of a value from 0 to 1000, or a calc.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest coins to add so every sum from 1 to the target can be made.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the coins, then keep a reach value and add a coin of value reach plus one whenever no coin fits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Coins that are already present are used first, so added coins are only needed for gaps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "coins has 1 to 8 entries, each an integer from 1 to 60.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

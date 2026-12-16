@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest ones that must be removed so that no two remaining ones touch sideways.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Colour the ones like a chessboard, then find the largest set of non-touching pairs and remove one from each pair.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Only ones of opposite colour can conflict, so the two colours are handled separately.",
+      "visual": "grid"
+    },
+    {
+      "text": "The answer equals the largest set of paired neighbours.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 6 rows, and each row has at most 6 cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row is the same length, and each cell is 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

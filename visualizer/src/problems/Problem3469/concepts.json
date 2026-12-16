@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum total cost of removing the array in groups of three.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remove two of the first three elements for the cheapest total, then finish the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Fewer than three elements remain, so they are removed together.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 60 integers from 1 to 1000000.",
+      "visual": "sequence"
+    }
+  ]
+}

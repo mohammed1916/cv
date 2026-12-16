@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one flip makes a 2 by 2 square of a single colour on the board.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Test each of the four 2 by 2 squares and count the cells that differ from the square's majority.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Only one cell may change.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is 3 by 3 with each cell B or W.",
+      "visual": "grid"
+    }
+  ]
+}

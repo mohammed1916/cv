@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Classify three side lengths as an acute, right, obtuse or none triangle.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the sides, check that the two smaller ones sum to more than the largest, then compare their squares with the largest square.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the two smaller sides do not sum to more than the largest, the answer is none.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of three integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

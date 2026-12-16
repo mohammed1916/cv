@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum cost to reach each stop on a train line, where each step can use the regular or express cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the cheapest cost to each stop, taking either the regular or express step.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "regular and express are lists of equal length from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Line costs are integers from 1 to 100, and expressCost is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

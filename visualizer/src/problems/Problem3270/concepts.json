@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a four-digit key from three numbers, by padding each number and combining the digits at each position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pad each number to four digits, then take the smallest digit at each place.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each number is an integer from 1 to 9999.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each number is an integer from 1 to 9999.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use an object with num1, num2 and num3.",
+      "visual": "sequence"
+    }
+  ]
+}

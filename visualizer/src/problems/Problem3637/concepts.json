@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an array rises, then falls, then rises again, with strict steps at each change.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the end of the first rising run, then the end of the falling run, and check the tail rises strictly.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal neighbours break a strict run, so the array fails the check.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 12 integers from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

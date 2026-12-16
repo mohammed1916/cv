@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total spending when shops are picked from their sorted price lists.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Merge the shop lists by price, always taking the highest price that is left.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 4 shops, each with 1 to 4 prices.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each shop lists prices from highest to lowest.",
+      "visual": "sequence"
+    }
+  ]
+}

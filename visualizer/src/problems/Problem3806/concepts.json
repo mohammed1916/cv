@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest AND over the subsequences of length m.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each bit in turn and check whether the answer can contain it.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A bit that no subsequence of length m can keep is not set.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 5 values from 1 to 15, and k is from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m is from 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

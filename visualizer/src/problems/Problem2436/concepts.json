@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split an array into the fewest parts where each part has a gcd above one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right and cut when the running gcd drops to one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

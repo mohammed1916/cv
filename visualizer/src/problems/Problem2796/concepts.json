@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a string by repeating the given text a given number of times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Append one copy of the text at a time until the count is reached.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A count of zero gives an empty string.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "str is a text value.",
+      "visual": null,
+      "note": "Text value; shown in the text."
+    },
+    {
+      "text": "times is a non-negative integer.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

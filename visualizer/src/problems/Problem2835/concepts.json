@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum operations to form a target sum from powers of two.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Process bits from smallest to largest, splitting higher powers when needed.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums must be an array of 1 to 12 powers of two.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each element is a power of two from 1 to 1024.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target must be an integer from 1 to 1024.",
+      "visual": "sequence"
+    }
+  ]
+}

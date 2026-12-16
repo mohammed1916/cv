@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the beautiful numbers in a range, where digit sum and digit product satisfy a rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the beautiful numbers up to r, subtract the count below l, and report the difference.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with l and r.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "1 <= l <= r <= 10000 with integers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest decrements needed to make the array sum divisible by k.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each decrement lowers the sum by one, so the answer is the sum modulo k.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A sum already divisible by k needs no change.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 50 integers from 1 to 1000, and k is from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

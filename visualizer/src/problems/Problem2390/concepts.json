@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove each star together with the closest letter to its left, and return what is left.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the string left to right, push each letter onto a stack, and let each star pop the top letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A star with no letter still to its left cannot be valid.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Stars are removed with their letter, so they never appear in the result.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 30 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use lowercase letters and stars only.",
+      "visual": null,
+      "note": "a character rule"
+    },
+    {
+      "text": "Every star needs a letter to its left, counted as letters minus stars so far.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compare the scores of a game over its rounds, tracking whose turn it is by the parity of each score.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each round adds its points to the running difference, and the active player changes on odd points.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "nums has 1 to 16 integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 16 integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

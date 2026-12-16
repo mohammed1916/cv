@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep the longest run of values 1 to 3 that never decreases.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the longest non-decreasing subsequence and remove everything else.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values that break the order are removed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 entries, each 1, 2 or 3.",
+      "visual": "sequence"
+    }
+  ]
+}

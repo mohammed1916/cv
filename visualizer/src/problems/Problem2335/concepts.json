@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest seconds to fill all cups when two cups are filled each second.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each second, pick the two cups with the most water left and lower both by one.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "amount needs exactly 3 cups.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each cup holds an integer from 0 to 12.",
+      "visual": "bars"
+    }
+  ]
+}

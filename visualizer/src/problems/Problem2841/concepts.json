@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest window sum among windows that hold at least m distinct values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window over the array while tracking how many distinct values it contains.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with an integer array nums and integers m and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must have 1 to 40 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry of nums is an integer from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be from 1 up to the length of nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m must be from 1 up to k.",
+      "visual": "sequence"
+    }
+  ]
+}

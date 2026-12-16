@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations to collect every value from 1 to k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the array from the back and collect the values from 1 to k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value already collected does not need another step.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 50 integers from 1 to 50, and k is between 1 and the length of nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must contain every value from 1 to k.",
+      "visual": "sequence"
+    }
+  ]
+}

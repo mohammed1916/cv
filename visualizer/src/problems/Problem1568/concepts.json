@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest water cells to flip that split the land into separate islands.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Flood-fill from one land cell to find every cell connected to it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Two islands that are already apart need no flips.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 6 rows of equal width, with 1 to 6 cells per row.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is 0 (water) or 1 (land).",
+      "visual": "grid"
+    }
+  ]
+}

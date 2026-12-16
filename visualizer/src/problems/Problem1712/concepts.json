@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split an array into three non-empty parts with nondecreasing sums.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use prefix sums to find, for each left cut, the range of valid middle cuts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is reported modulo 1000000007.",
+      "visual": null,
+      "note": "A number result, so no picture fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 3 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

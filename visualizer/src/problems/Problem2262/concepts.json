@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the number of distinct letters in every substring of the string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track how far back each letter last appeared, so each end position adds its new substrings in one step.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter seen before only adds the substrings that start after its last position.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 20 lowercase letters, and the object has only the key s.",
+      "visual": "sequence"
+    }
+  ]
+}

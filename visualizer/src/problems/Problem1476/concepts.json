@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep a small grid and apply rectangle updates, then read single cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each update overwrites every cell in the chosen rectangle with one value.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Corners must be given top-left first and stay inside the grid.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The rectangle is a grid of integers, at most 8 by 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "At most 30 operations are allowed.",
+      "visual": "sequence"
+    },
+    {
+      "text": "An update needs five integers: two corners and a value.",
+      "visual": "grid"
+    },
+    {
+      "text": "A read needs a cell inside the grid.",
+      "visual": "grid"
+    }
+  ]
+}

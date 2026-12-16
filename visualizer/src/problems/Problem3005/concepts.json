@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the counts of the values that appear most often in an array.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Tally how often each value appears, then add up the top frequencies.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

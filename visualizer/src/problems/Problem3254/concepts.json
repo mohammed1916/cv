@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each window of k consecutive values, report its maximum if the values rise by one each step, else -1.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the window one place at a time and check whether each neighbour is exactly one more.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Any gap other than one makes the window fail.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 40 integers from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is from 1 up to the length of nums.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

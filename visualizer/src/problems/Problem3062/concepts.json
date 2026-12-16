@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide the winner of the game from the pair scores, where each pair goes to the team with the larger value.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Give each pair's points to the even or odd team, then compare the two totals.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A tied pair scores for nobody.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values has an even length from 2 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

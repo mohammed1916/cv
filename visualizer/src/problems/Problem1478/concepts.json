@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place k mailboxes on a street to minimise the total distance from each house to its nearest mailbox.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the houses, then price each run of neighbours served by one mailbox at its median.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With one mailbox per house, the total distance is zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "houses lists 1 to 8 distinct integers, each from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the number of houses.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recover a hidden 30-bit number using oracle queries that report how many chosen bit positions match.",
+    "visual": null,
+    "note": "Oracle answers are counts of matching bits; no listed visual shows a hidden number."
+  },
+  "next": {
+    "text": "Choose bit positions for each query, read the match counts, and rebuild the hidden bits.",
+    "visual": null,
+    "note": "Oracle answers are counts of matching bits; no listed visual shows a hidden number."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a JSON integer from 0 to 2^30 - 1.",
+      "visual": null,
+      "note": "A single number; no listed visual shows it."
+    }
+  ]
+}

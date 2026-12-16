@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest subarray with a positive sum that lies in a given range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn values into running totals so each window sum is one subtraction, then test each window in range.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from -100 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "1 <= l <= r <= nums.length.",
+      "visual": "sequence"
+    }
+  ]
+}

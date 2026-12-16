@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Generate permutations where neighbours have opposite parity.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Depth-first search over values, pruning when the parity repeats.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 6 for this view.",
+      "visual": "tree"
+    }
+  ]
+}

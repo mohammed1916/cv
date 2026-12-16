@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group session durations into four fixed time bins and count the sessions in each.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Read each bin's count to see which duration range is most common.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Bins are half-open, so a session exactly on a boundary moves into the higher bin.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Sessions is a list of at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row needs an integer session id and a non-negative whole-number duration in seconds.",
+      "visual": "grid"
+    }
+  ]
+}

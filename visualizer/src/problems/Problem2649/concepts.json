@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flatten a nested array one level at a time, in order.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk into each nested array before its siblings and yield each plain value.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A nested array is opened before the values that follow it.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr is an array nested at most 5 levels deep.",
+      "visual": "tree"
+    },
+    {
+      "text": "arr holds at most 30 integers from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

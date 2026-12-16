@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest total time at which two drones with given blocked hours can finish their work together.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test candidate times from the shared cycle, checking whether each drone has enough free hours and whether together they cover the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each drone's free hours repeat in a cycle, so the search uses their least common multiple.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "d and r each hold exactly two numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each d is an integer from 1 to 20 and each r is an integer from 2 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

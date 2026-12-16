@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the direction assignments for a line of people so that the chosen position sees exactly k others.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the people into the two sides of pos and count the visible choices from each side.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The person at pos has a free choice of direction.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "pos is between 0 and n - 1, and k is between 0 and n.",
+      "visual": "sequence"
+    }
+  ]
+}

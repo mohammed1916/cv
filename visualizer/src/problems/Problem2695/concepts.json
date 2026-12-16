@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an array-like wrapper whose values can be summed and printed in bracket form.",
+    "visual": null,
+    "note": "A class-based wrapper; no listed visual shows an object."
+  },
+  "next": {
+    "text": "Wrap each list, sum its values, add the two sums, then print the result in brackets.",
+    "visual": null,
+    "note": "A class-based wrapper; no listed visual shows an object."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with two lists, a and b.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "Each list has at most 8 integers between -1000 and 1000.",
+      "visual": "bars"
+    }
+  ]
+}

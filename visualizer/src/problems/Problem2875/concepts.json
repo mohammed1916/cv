@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest window whose sum equals target in an endlessly repeated array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use the total sum to skip whole copies, then slide a window over one copy.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Whole copies can be skipped because their sum is known.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers, each from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 1 to 5000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest time to reach the bottom-right room when doors open at set times, using a shortest-path search.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Search the grid from the start, keeping the earliest arrival time for each room.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The grid cells are open or doors that open at set times.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Provide a grid of door times for each room.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each time is a non-negative whole number.",
+      "visual": "grid"
+    }
+  ]
+}

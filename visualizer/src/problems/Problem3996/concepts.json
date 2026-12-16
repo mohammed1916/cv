@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the knight moves from a start square to a target square on the board, using a breadth-first search.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Expand each square's knight moves outward until the target is reached, and report the step count.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each square is [row, column] with both values from 0 to 7.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each square is [row, column] with both values from 0 to 7.",
+      "visual": "grid"
+    },
+    {
+      "text": "Use an object with start and target as [row, column] pairs.",
+      "visual": "grid"
+    }
+  ]
+}

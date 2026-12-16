@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total of k numbers chosen from a bag of ones, zeros and negative ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take as many ones as possible first, then zeros, and fill the rest with negative ones.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Zeros add nothing, so they are used before any negative one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "numOnes, numZeros and numNegOnes are integers from 0 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to the total number of items.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the minimum fuel needed to report to the capital city.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Add up the fuel needed by each subtree of cities, rounded up by seats.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Roads form a tree rooted at city 0.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with roads and seats.",
+      "visual": "tree"
+    },
+    {
+      "text": "seats must be an integer from 1 to 5.",
+      "visual": "tree"
+    },
+    {
+      "text": "roads must list at most 9 pairs of cities.",
+      "visual": "tree"
+    },
+    {
+      "text": "The roads must form a tree that reaches every city: no cycles.",
+      "visual": "tree"
+    }
+  ]
+}

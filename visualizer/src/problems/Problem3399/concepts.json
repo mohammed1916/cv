@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest run of identical characters after a limited number of flips.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the fewest flips for each prefix, by ending character and run length.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is a binary string of 1 to 10 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "numOps is a whole number from 0 to the length of s.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the lexicographically largest array whose mex is maximized, by processing values in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the values and keep the largest candidate that still leaves room for the mex.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each value is an integer from 0 to 20.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each value is an integer from 0 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use a JSON array of 1 to 12 values.",
+      "visual": "sequence"
+    }
+  ]
+}

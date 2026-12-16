@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the smallest string reachable by changing letters within a shared cyclic-distance budget.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "At each position, pick the smallest letter the remaining budget can afford.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with s and k.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "s has 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

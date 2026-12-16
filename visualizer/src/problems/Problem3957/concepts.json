@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose m non-overlapping subarrays with lengths in a range to get the largest sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a table of best sums for each prefix and number of subarrays.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 8 integers from -20 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m, l and r are whole numbers with 1 at most l at most r at most n.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

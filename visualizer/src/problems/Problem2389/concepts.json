@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence whose sum stays within each limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the numbers, build prefix sums, and find the longest prefix that stays within each limit.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A limit below the smallest number gives an empty answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 1 to 20, and queries has 1 to 6 limits from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

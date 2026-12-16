@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the weighted sum of the tree, weighting each node by its depth.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Find each node's depth, weight it, and add up the weighted values.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node whose parent chain never reaches the root is rejected.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "parent has 1 to 12 entries, with parent[0] equal to -1.",
+      "visual": "tree"
+    },
+    {
+      "text": "nums has the same length as parent, each value from 1 to 1000000.",
+      "visual": "tree"
+    }
+  ]
+}

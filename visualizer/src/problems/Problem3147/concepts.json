@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Start at one point and jump by k to collect the most energy.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Process each jump group from the end, keeping running sums.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "energy has 1 to 12 values from -10 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 1 to the length of energy.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

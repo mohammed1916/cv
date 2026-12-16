@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the tree nodes whose subtree holds at least k values smaller than their own.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit each node, collect the values in its subtree, and count the smaller ones against k.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "tree is a level-order list of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each node value is an integer from -99 to 99, or null.",
+      "visual": "tree"
+    },
+    {
+      "text": "k is an integer from 0 to 15.",
+      "visual": "bars"
+    }
+  ]
+}

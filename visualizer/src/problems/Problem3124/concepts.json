@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rank each caller’s calls by duration within each call type and keep ranks one to three.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort each caller’s calls within each type by duration, then keep the top three ranks.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Contacts and Calls each have 1 to 12 rows with their required columns.",
+      "visual": "grid"
+    }
+  ]
+}

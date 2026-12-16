@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose value is centered, meaning the middle element equals the average of the ends.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix each start index and extend the end, checking the centered rule for each window.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with a nums array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums needs 1 to 30 values (visualization cap).",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums values are integers from -20 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

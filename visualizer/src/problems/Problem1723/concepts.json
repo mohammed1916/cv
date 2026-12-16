@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the jobs across k workers so the busiest worker finishes as early as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try placing each job on a worker and keep the lowest possible largest load.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Assigning jobs to the least-loaded worker first gives a quick upper bound.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use {\"jobs\": [...], \"k\": n} with 1 to 8 jobs.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each job time is an integer from 1 to 60.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to 3 and no larger than the number of jobs.",
+      "visual": "bars"
+    }
+  ]
+}

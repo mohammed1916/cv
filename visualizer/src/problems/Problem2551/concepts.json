@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the difference between the highest and lowest split cost of a marble list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the adjacent pair sums and take the difference of the k-1 largest and smallest choices.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Weights are positive integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "weights is a list of 1 to 10 positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Weights are integers from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the number of marbles.",
+      "visual": "sequence"
+    }
+  ]
+}

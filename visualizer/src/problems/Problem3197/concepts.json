@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum total area when a grid is cut into three rectangles covering all ones.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each set of straight cuts and keep the smallest total bounding area.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each row has 1 to 6 cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are 0 or 1, and all rows have the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid needs at least three 1s.",
+      "visual": "grid"
+    }
+  ]
+}

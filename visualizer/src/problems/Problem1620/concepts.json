@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the integer point where the sum of nearby tower qualities is largest.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try every integer point in the bounding box and add the qualities of towers within the radius.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a towers list and an integer radius.",
+      "visual": "grid"
+    },
+    {
+      "text": "towers must have 1 to 6 entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each tower is [x, y, quality] with integers from 0 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "radius must be an integer from 0 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

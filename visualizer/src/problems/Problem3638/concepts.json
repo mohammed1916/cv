@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the shipments that close before the peak parcel is exceeded.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare each parcel with the peak, raise the peak, or close the shipment.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A parcel at least as heavy as the peak raises it and does not close the shipment.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "weight has 2 to 40 integers from 1 to 1000000000.",
+      "visual": "bars",
+      "note": "Visualization cap; the official length is larger."
+    }
+  ]
+}

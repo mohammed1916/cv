@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest group of candidates whose bitwise AND is still greater than zero.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each bit position, count how many candidates have that bit set, and keep the largest count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A group that shares any one bit has a bitwise AND greater than zero.",
+      "visual": "grid"
+    },
+    {
+      "text": "The answer is the size of the best single-bit group.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "candidates holds 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each candidate is an integer from 1 to 1000000.",
+      "visual": "bars"
+    }
+  ]
+}

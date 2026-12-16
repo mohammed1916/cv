@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest string you can make by swapping one adjacent pair of digits that have the same parity.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan adjacent pairs from the left and swap the first pair with the same parity that is out of order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no swap helps, the string stays the same.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a string of 1 to 20 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use only the digits 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

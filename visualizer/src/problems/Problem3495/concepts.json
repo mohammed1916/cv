@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that bring every value in each range to zero, summed over ranges.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each range, use the digit count of its smallest value and the total digits.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "ranges holds pairs of whole numbers [l, r] with 1 at most l at most r.",
+      "visual": "sequence"
+    }
+  ]
+}

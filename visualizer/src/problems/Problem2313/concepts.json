@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest leaf flips in a logic tree so that the root evaluates to the wanted true or false value.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Work from the leaves up, and at each node record the cost to make it false and the cost to make it true.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A NOT node swaps its two costs, because flipping the child flips the result.",
+      "visual": "tree"
+    },
+    {
+      "text": "OR, AND and XOR combine their children's two costs in a different way for each.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each node has a val of 0, 1, 2, 3, 4 or 5, and the input has at most the visualization's node cap.",
+      "visual": "tree"
+    },
+    {
+      "text": "Leaves have no children; NOT has exactly one child; OR, AND and XOR have two.",
+      "visual": "tree"
+    },
+    {
+      "text": "result is true or false.",
+      "visual": null,
+      "note": "a single flag"
+    }
+  ]
+}

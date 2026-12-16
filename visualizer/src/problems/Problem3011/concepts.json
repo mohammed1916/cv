@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an array can be sorted by swapping neighbours that share the same set-bit count.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the array into groups with equal set-bit counts and check each group is sorted within.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with one key, nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must be an array of 1 to 20 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 255.",
+      "visual": "sequence"
+    }
+  ]
+}

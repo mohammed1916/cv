@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each month of 2020, count the drivers who had joined by month end and the accepted rides requested that month.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sweep the twelve months in order and count the drivers and accepted rides that match each month.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A month with no rides still appears, with zeros.",
+      "visual": "bars"
+    },
+    {
+      "text": "A ride counts only when it was accepted by a driver.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Drivers has at most 8 rows, each with a driver_id and a date.",
+      "visual": "grid"
+    },
+    {
+      "text": "Rides has at most 12 rows, each with a ride_id, user_id and date.",
+      "visual": "grid"
+    },
+    {
+      "text": "AcceptedRides has at most 12 rows, each with a ride_id and driver_id.",
+      "visual": "grid"
+    },
+    {
+      "text": "Dates are written as year, month and day.",
+      "visual": null,
+      "note": "a format rule, not a shape"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a sequence of rider and driver operations, matching drivers to riders and cancelling rides as requested.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Process each operation in order, updating the waiting riders and free drivers lists.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each operation takes exactly one id from 1 to 30.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "ops has 1 to 12 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each operation is addRider, addDriver, matchDriverWithRider or cancelRider with the listed id count.",
+      "visual": "sequence"
+    }
+  ]
+}

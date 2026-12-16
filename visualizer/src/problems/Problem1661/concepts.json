@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Average the time each process takes on each machine by pairing start and end rows.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Pair each start with its matching end, subtract the times, then average per machine and process.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "activity is a list of 2 to 20 rows.",
+      "visual": null,
+      "note": "A table of rows; no listed visual shows a table."
+    },
+    {
+      "text": "Each row has a machine_id, a process_id, an activity_type of start or end, and an integer timestamp.",
+      "visual": null,
+      "note": "A row shape check; no listed visual shows it."
+    }
+  ]
+}

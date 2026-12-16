@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count alternating groups of a set length on a circle of two-coloured tiles.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk around the circle, extending the alternating run or resetting it when the pattern breaks.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run of at least k tiles is one alternating group.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "colors has 3 to 40 entries, each 0 or 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 3 up to the length of colors.",
+      "visual": "sequence"
+    }
+  ]
+}

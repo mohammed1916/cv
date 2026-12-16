@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the prime pairs whose sum is n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sieve the primes up to n, then check each partner.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 1000.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

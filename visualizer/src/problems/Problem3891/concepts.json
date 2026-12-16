@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest raises that make every interior index special.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Price each interior index, then choose which indexes to make special with a two-step DP.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The two-step DP forbids two specials side by side.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 0 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

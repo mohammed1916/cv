@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most money a rectangle of wood can earn when cut into priced pieces.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Value each sub-board as its best single piece or its best cut into two smaller boards.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cut that leaves a board unused adds no value.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Prices are 1 to 6 entries, each a whole number from 1 to 6 with a price up to 1000.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each piece fits inside the board's size.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the least frequent digit of a number, breaking ties by the smaller digit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each digit, then pick the smallest digit with the lowest count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Digits that never appear are not candidates.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to one billion.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

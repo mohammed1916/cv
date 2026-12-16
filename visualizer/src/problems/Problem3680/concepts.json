@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a round-robin schedule for n teams.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place a match, recurse on the next free slot, and undo the match when it leads nowhere.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each team plays every other team once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to the team cap.",
+      "visual": "sequence"
+    }
+  ]
+}

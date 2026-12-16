@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of non-overlapping substrings.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run a dynamic programme over prefix lengths.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "word must be 1 to 14 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "word may contain only lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

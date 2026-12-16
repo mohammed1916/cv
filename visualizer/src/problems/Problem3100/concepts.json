@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the total drinks when full bottles are drunk and empties are traded for new full bottles at a rising cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Drink every full bottle, then trade empties for a full bottle while the cost allows, raising the cost by one each trade.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "numBottles and numExchange are integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

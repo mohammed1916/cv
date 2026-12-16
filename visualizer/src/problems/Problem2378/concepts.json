@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose edges of a tree to maximize a score, where no two chosen edges can share a node.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Work from the leaves up, and at each node combine each child's best score with and without its edge.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Choosing an edge means its child cannot be chosen again at the parent.",
+      "visual": "tree"
+    },
+    {
+      "text": "Negative weights are never helpful to choose, so they are skipped.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "parents and weights have the same length, and node 0 is the root with parent -1.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each parent names another node, and the parents form a tree rooted at 0.",
+      "visual": "tree"
+    },
+    {
+      "text": "The tree has at most 10 nodes and weights are integers from -100 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

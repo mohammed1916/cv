@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that make every value equal to one common target.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count how often each value appears, then test each candidate target.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds up to 12 whole numbers from 1 to 1000000000.",
+      "visual": "bars"
+    }
+  ]
+}

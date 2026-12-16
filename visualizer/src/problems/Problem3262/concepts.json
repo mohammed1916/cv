@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the minutes that overlap among a set of employee shifts, under the problem rules.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place each shift on a time line, then count the minutes covered by more than one qualifying shift.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with an EmployeeShifts list of at most 12 rows.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "shift_id values are unique integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each shift has whole-minute start_time before end_time.",
+      "visual": "sequence"
+    }
+  ]
+}

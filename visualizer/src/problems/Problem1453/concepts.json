@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a circle of a fixed radius that covers the most dart points.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try circles through each dart and circles centred on each dart, counting covered points.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A point exactly on the circle's edge counts as covered.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "points lists 1 to the maximum allowed pairs.",
+      "visual": "grid"
+    },
+    {
+      "text": "The radius is an integer within the allowed range.",
+      "visual": null,
+      "note": "A single number has no shape to draw."
+    },
+    {
+      "text": "Each point is [x, y] with integers from -10 to 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "Points must be distinct.",
+      "visual": "grid"
+    }
+  ]
+}

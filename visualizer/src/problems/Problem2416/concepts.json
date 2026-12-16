@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Score each word by how many words share its prefixes.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Build a trie, count visits at each node, then add the prefix counts for each word.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

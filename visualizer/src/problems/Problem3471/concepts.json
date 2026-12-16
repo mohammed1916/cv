@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value that appears in exactly one window of k consecutive numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how many windows contain each value, then pick the largest with count one.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 values, each from 0 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 1 to the length of nums.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

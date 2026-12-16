@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a weighted graph into k connected groups so the most expensive group is as cheap as possible.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Add edges from lightest to heaviest with union-find, and stop once the groups reach the target count.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each group must stay connected by the edges that remain.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 14, and k is from 1 to n.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges has at most 30 [u, v, weight] entries of integers.",
+      "visual": "graph"
+    }
+  ]
+}

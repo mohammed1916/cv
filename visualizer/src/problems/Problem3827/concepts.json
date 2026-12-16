@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the integers from 0 to n whose binary digits are all the same.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start from the monobit count for zero, then add each all-ones number up to n.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with an integer n.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "n is an integer from 0 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

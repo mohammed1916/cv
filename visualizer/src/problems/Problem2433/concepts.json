@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Recover the original array from its prefix xors.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each original value is the xor of two neighbouring prefix values, because xor cancels itself.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first original value equals the first prefix value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "pref has 1 to 12 integers from 0 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays with at most k entries divisible by p.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start from each position and extend the subarray while the divisible count stays within k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two subarrays with the same values count once, not once per position.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers, each from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to the length of nums, and p is from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

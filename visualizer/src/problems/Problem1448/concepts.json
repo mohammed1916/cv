@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the good nodes of a binary tree, where a node is good if no ancestor is larger than it.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk down from the root while carrying the largest value seen on the path.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node equal to the running best still counts as good.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a values array in level order.",
+      "visual": "tree"
+    },
+    {
+      "text": "values has 1 to 15 entries in this visualization.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root must not be null.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are integers from -5 to 5, or null.",
+      "visual": "tree"
+    }
+  ]
+}

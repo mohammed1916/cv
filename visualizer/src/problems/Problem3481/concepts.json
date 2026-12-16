@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Expand the text by replacing each %key% with its value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Expand each key once and remember its result, so the expansion always ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A key that refers to itself is rejected, so the expansion cannot loop.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "text has 1 to 40 characters: lowercase letters, spaces, hyphens and %key% references.",
+      "visual": "sequence"
+    },
+    {
+      "text": "replacements lists 1 to 6 [key, value] pairs with keys of 1 to 3 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

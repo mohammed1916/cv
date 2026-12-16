@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th largest perfect subtree size in a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Check each node for a perfect subtree, record its size, then sort the sizes.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Only full subtrees whose leaves all sit at one depth count as perfect.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tree is a level-order array of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from 0 to 99 or null; k is from 1 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

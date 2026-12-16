@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the array into the most pieces while keeping the total AND score as small as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try where each piece ends, keeping the running best score for each prefix.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 14 whole numbers from 0 to 63.",
+      "visual": "sequence"
+    }
+  ]
+}

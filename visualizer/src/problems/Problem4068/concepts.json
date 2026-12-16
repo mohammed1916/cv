@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose meetings that maximize earnings without overlapping, using a dynamic table over end times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each meeting's candidate value is compared with the best earnings that end before it starts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Need 0 <= start < end <= 1000000000 and revenue from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each meeting is [start, end, revenue] with integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Need 0 <= start < end <= 1000000000 and revenue from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use an array of 1 to 12 [start, end, revenue] triples.",
+      "visual": "sequence"
+    }
+  ]
+}

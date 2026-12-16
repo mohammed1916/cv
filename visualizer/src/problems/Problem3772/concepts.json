@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best subgraph score in a tree whose nodes are good or bad.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Score each subtree from the leaves up, keeping the best choice at each node.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The tree has 2 to 12 nodes and n minus 1 edges.",
+      "visual": "tree"
+    },
+    {
+      "text": "good marks each node as 0 or 1.",
+      "visual": "tree"
+    }
+  ]
+}

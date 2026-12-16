@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an array can be made all equal within k moves.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each target value and count the moves needed to reach it.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 20 entries in this visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry of nums is 1 or -1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

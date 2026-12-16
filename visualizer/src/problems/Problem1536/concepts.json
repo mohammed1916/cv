@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest adjacent row swaps that put a zero-filled staircase in the grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the trailing zeros in each row, then bring the right row up to each position with swaps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A row with more trailing zeros than needed is still valid for a lower position.",
+      "visual": "grid"
+    },
+    {
+      "text": "If no row below has enough trailing zeros, no arrangement exists.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 8 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid is square, so every row has the same length as the number of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

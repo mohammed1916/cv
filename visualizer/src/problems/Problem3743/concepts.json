@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Cut a circular array at one point and split the line into at most k pieces to maximise the total range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Rotate the cycle so the cut is at the start, split the line, and compare the best score over all starts.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a nums array and an integer k.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 1 to 8 values from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to the length of nums.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the popularity percentage of each user, the share of other users who are their friend.",
+    "visual": null,
+    "note": "A table of friendships; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Count each user's friends, divide by the number of other users, and format the percentage.",
+    "visual": null,
+    "note": "A table of friendships; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a Friends table.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "user1 and user2 are integers, and no user befriends themself.",
+      "visual": null,
+      "note": "A table check; no listed visual shows it."
+    },
+    {
+      "text": "Each friendship appears once, in either order.",
+      "visual": null,
+      "note": "A table check; no listed visual shows it."
+    }
+  ]
+}

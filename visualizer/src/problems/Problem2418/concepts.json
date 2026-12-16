@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reorder the names so the tallest person comes first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pair each name with its height, sort by height from high to low, and keep the names.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Heights are distinct, so the order is fixed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "names and heights have the same length, from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each name is 1 to 10 English letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Heights are distinct integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

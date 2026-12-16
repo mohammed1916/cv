@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of houses on a circular street that gain a link from an extra cable.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Count each pair's distance along the circle and the extra link's effect.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 12 in this trace.",
+      "visual": "graph"
+    },
+    {
+      "text": "x and y are houses from 1 to n.",
+      "visual": "graph"
+    }
+  ]
+}

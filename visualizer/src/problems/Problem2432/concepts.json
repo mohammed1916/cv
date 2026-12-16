@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the employee who spent the longest time on a single task.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Walk the logs in order; each task runs from the previous leave time to this one, and track the longest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A tie goes to the smaller employee id.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 20 and logs holds 1 to 20 pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Leave times strictly increase and are at most 200.",
+      "visual": "sequence"
+    }
+  ]
+}

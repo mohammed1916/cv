@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Convert a Celsius temperature into Kelvin and Fahrenheit.",
+    "visual": null,
+    "note": "Two formulas on one number; no shared visual fits."
+  },
+  "next": {
+    "text": "Add 273.15 for Kelvin, then multiply by 9/5 and add 32 for Fahrenheit.",
+    "visual": null,
+    "note": "Formula text only; no shared visual fits."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "celsius is a finite number from 0 to 1000.",
+      "visual": null,
+      "note": "A single number check; no picture needed."
+    }
+  ]
+}

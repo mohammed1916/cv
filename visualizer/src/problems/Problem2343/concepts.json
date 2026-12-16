@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the kth smallest trimmed number for each query.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the last trim digits of each number, then sort by trimmed value and index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ties in the trimmed value are broken by the original index.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 digit strings of the same length, at most 12 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [k, trim] with 1 <= k <= n and 1 <= trim <= the digit length.",
+      "visual": "sequence"
+    }
+  ]
+}

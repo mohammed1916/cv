@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first place where the pattern matches the text with one mismatch allowed.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the pattern along the text and count mismatches at each start.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 2 to 40 lowercase letters, longer than the pattern.",
+      "visual": "sequence"
+    },
+    {
+      "text": "pattern is a non-empty lowercase string shorter than s.",
+      "visual": "sequence"
+    }
+  ]
+}

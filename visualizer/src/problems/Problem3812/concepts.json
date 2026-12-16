@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the start bits can become the target bits by walking the tree.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Walk the tree from node 0 and check which bits must flip along each path.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Only nodes reached from the root are visited.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 12, with n - 1 edges forming a tree.",
+      "visual": "graph"
+    },
+    {
+      "text": "start and target are binary strings of length n.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Give each child at least one dollar and as many 8-dollar shares as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Hand out the remaining money in steps, stopping when a rule would be broken.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "money is a whole number from 0 to 200.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "children is a whole number from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

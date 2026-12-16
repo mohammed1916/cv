@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest product of two different digits of a positive number.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Pick two different digit positions and compare the products; keep the largest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Two positions must be different even if the digits are equal.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The number is an integer from 10 to 10^9.",
+      "visual": "bars"
+    }
+  ]
+}

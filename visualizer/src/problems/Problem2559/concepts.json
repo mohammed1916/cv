@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the words in each range that start and end with a vowel.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark each word as good or not, build running counts, and read each query range in one step.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A one-letter word counts when that letter is a vowel.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words has 1 to 12 lowercase words of 1 to 10 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [l, r] with 0 <= l <= r < words.length.",
+      "visual": "sequence"
+    }
+  ]
+}

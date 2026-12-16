@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the arrangements that reach the given prefix lengths, with breadth-first search.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Breadth-first search over the arrangements, counting how many reach each prefix length.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A prefix length outside 1 to n is rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a permutation of 0 to n minus 1, with up to the visualization cap of entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "pre lists distinct prefix lengths from 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the move sequences that carry a robot from the source to the destination in the grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track four class counts relative to the destination, updating them with each move.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A move jumps along a row or column and stays on the grid.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and m are from 1 to 8, k is from 0 to 12, and source and destination are one-based cells on the grid.",
+      "visual": "grid"
+    }
+  ]
+}

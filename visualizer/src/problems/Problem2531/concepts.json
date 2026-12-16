@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether one letter swap can make the two words have equal distinct-letter counts.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the distinct letters in each word, then test each possible swap.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "word1 and word2 each have 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

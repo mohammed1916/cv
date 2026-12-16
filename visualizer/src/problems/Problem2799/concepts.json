@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays that contain every distinct value of the whole array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track distinct counts with a sliding window.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Give nums as an array of 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value in nums is an integer from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to turn the source string into the target string using letter-change rules.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compute the cheapest cost between every pair of letters, then sum the best cost for each position.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If some letter cannot reach its target, the answer is -1.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "source and target are lowercase strings of the same length from 1 to 8 letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "original and changed hold single lowercase letters, with costs from 1 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

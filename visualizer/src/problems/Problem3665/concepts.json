@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the paths through a grid whose moves are turned by mirrors.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Follow each move from the start; a mirror turns it, and a move off the grid ends the path.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The start and finish cells must be empty.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 2 to 6 rows of 0 and 1 with equal row lengths.",
+      "visual": "grid"
+    }
+  ]
+}

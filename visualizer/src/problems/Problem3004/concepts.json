@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest subtree in which every node has the same colour.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "For each node, combine its children’s results to find the largest uniform subtree below it.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "colors holds 1 to 10 integers from 1 to 9.",
+      "visual": "tree"
+    },
+    {
+      "text": "edges holds n - 1 pairs that form a tree.",
+      "visual": "tree"
+    }
+  ]
+}

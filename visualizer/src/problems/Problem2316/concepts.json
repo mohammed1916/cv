@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of nodes that cannot reach each other in an undirected graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Find each connected group of nodes, then pair every node in one group with every node in the others.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Isolated nodes form groups of one and still pair with every other group.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 20.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges holds at most 30 pairs of nodes from 0 to n minus 1.",
+      "visual": "graph"
+    },
+    {
+      "text": "An edge cannot join a node to itself.",
+      "visual": "graph"
+    }
+  ]
+}

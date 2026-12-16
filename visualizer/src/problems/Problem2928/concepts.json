@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to share n candies among three children, where no child gets more than the limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix how many candies the first child takes and count the ways to share the rest between the other two.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A child can take zero candies.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "limit is an integer from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make a deep copy of a tree whose nodes also point to a random node.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Copy each node once, remember original to copy, then link children and random pointers.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node reached again reuses the copy already made.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree has 1 to 10 nodes with values from 0 to 9.",
+      "visual": "tree"
+    },
+    {
+      "text": "Every node is reachable from node 0, and each child has one parent.",
+      "visual": "tree"
+    }
+  ]
+}

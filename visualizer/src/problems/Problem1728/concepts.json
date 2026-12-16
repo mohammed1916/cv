@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the mouse wins the cat and mouse game on a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark the finished states, then settle any state whose moves all lead to decided outcomes.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A state where the cat reaches the mouse or the food is already decided.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 8 equal-length rows, with exactly one C, one M and one F.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each jump is an integer from 1 to 8.",
+      "visual": "sequence"
+    }
+  ]
+}

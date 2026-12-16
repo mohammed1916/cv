@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total weight that can be gained from the pizzas over the days.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the pizzas heaviest first and take them in pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An odd day gains the heaviest remaining pizza.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "pizzas has 4, 8 or 12 integers from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

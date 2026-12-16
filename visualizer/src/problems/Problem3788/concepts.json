@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the split point that gives the largest score.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute each prefix score from prefix sums and compare the splits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The array has n values, so there are n - 1 possible splits.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 20 integers, each with absolute value at most 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

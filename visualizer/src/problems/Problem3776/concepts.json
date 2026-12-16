@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves that bring every balance up to zero or more.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the shortfall of the one negative person and pull units from the neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A negative total cannot be fixed by any moves.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "balance has 1 to 12 integers from -9 to 9, with at most one negative.",
+      "visual": "sequence"
+    }
+  ]
+}

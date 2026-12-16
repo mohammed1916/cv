@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Give each letter a slot on the keypad so the total presses for the word are as few as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count how often each letter appears, then give the most frequent letters the earliest slots.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each key holds a limited number of letters, so later slots cost more presses.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The word has 1 to the visualization's maximum number of lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

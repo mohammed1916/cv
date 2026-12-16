@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest path in a tree by joining the two tallest branches at each node.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Report each subtree's tallest branch back to its parent.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 nodes, with node 0 as the root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Every node except the root has exactly one parent.",
+      "visual": "tree"
+    },
+    {
+      "text": "Every node must be reachable from node 0.",
+      "visual": "tree"
+    }
+  ]
+}

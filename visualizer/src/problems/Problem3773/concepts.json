@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a string into maximal runs of equal letters and report how many runs share the most common length.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Measure each maximal run of equal letters and tally how often each length appears.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 30 lowercase letters.",
+      "visual": "bars"
+    }
+  ]
+}

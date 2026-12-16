@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a chainable calculator where each operation returns the calculator for the next call.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each operation in order to the running value, then return the calculator.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "init is an integer, and ops holds up to 10 [name, integer] operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A power exponent is from 0 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

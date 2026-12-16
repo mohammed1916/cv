@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum, over every tree edge, the same-group node pairs whose path crosses that edge.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Root the tree and count, for each edge, the same-group nodes on each side.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A pair is counted once for each edge its path crosses.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "groups has 1 to 12 integer labels from 1 to 9.",
+      "visual": "tree"
+    },
+    {
+      "text": "edges holds n - 1 pairs that form a tree.",
+      "visual": "tree"
+    }
+  ]
+}

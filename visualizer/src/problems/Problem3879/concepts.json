@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of a downward path in a binary tree whose values are all distinct.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Start a path at each node, extend it to children with new values, and keep the best total.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A repeated value ends the path.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tree starts with a root value and has at most 25 slots.",
+      "visual": "tree"
+    },
+    {
+      "text": "The tree has at most 12 nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are integers from -9 to 9, or empty.",
+      "visual": "tree"
+    }
+  ]
+}

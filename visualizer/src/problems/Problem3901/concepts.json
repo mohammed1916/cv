@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the answer on the array after each single-value update, using gcd checks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each query to one position, then recompute the gcd-based result over the array.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each query changes one position, and earlier changes stay in place.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 8 integers from 1 to 60.",
+      "visual": "sequence"
+    },
+    {
+      "text": "p is from 1 to 30, and each query is [index, value].",
+      "visual": "sequence"
+    }
+  ]
+}

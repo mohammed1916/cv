@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the good rotations of an array by comparing the two halves of each rotation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each rotation, compare the half sums and count the ones that match the rule.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each value is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each value is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to reach the bottom-right cell of a grid where jumps are allowed.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Relax each cell from the cells that can jump to it, carrying the smallest distance.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid must be rectangular, and every cell must be an integer from 0 to 99.",
+      "visual": "grid"
+    }
+  ]
+}

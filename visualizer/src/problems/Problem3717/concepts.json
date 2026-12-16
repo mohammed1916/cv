@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations to make each element a multiple of the one before it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Raise later elements step by step so each is a multiple of its predecessor, keeping the cheapest chain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An element that is already a multiple needs no change.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 positive integers from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

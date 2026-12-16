@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest elements to remove so the XOR of the rest equals the target, or -1 if that cannot happen.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the set of XOR values reachable by keeping elements, then pick the largest kept size that reaches the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no subset has the target XOR, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 14 entries, each an integer from 0 to 10000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 0 to 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find two runs of the same length that sit next to each other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check the two neighbouring runs starting at each index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair is found once two runs of length k sit side by side.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 40 integers from -50 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer with 1 <= k and 2k <= nums.length.",
+      "visual": "sequence"
+    }
+  ]
+}

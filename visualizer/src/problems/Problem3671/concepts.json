@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the GCD-based scores of beautiful subsequences over an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the array, keep counts of increasing subsequences keyed by their GCD, and add up the weighted totals.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 70000.",
+      "visual": "bars"
+    }
+  ]
+}

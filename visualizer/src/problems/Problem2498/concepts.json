@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest jump when a frog hops over stones, alternating between stones it may land on.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each stone is compared with the stone two places back, and the largest gap is the answer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first stone is at position 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with stones.",
+      "visual": "sequence"
+    },
+    {
+      "text": "stones are strictly increasing integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "stones has 2 to 12 entries.",
+      "visual": "sequence"
+    }
+  ]
+}

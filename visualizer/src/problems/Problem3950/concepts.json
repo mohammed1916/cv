@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the places where two set bits sit next to each other in n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the bits of n from the lowest end, counting each neighbouring pair of set bits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single set bit has no neighbour and adds nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 0 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

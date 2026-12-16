@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each number with its digit sum, then find the smallest value in the new array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add up the digits of each number, one at a time, and keep the smallest total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single-digit number is its own digit sum.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 1 to 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

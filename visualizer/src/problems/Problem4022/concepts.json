@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the digit at position k of the infinite string of joined positive numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Skip whole groups of numbers by digit count, then find the block, the number inside it, and the digit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Blocks alternate between ascending and descending order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 10^15.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray whose sum is divisible by k when at most one element may be negated.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track prefix sums as you extend the array, and check the longest valid window to each index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Negating one element is optional.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from -1000 to 1000.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to 1000.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

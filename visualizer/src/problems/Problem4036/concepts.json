@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the lexicographically largest string after splitting each letter's count into blocks of powers of two.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Split each letter's count into power-of-two blocks, then arrange the blocks from largest to smallest.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with nums.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 1 to 6 counts, each from 1 to 100000000.",
+      "visual": "bars"
+    }
+  ]
+}

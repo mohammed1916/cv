@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th largest level sum in a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Sum each level of the tree, then sort the level sums from largest to smallest.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A level with missing children adds only the values that are present.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a level-order array of 1 to 15 entries whose first entry is not null.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from -20 to 20, or null for a missing child.",
+      "visual": "tree"
+    },
+    {
+      "text": "k is an integer from 1 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

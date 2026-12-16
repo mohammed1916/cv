@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the strictly increasing paths in a grid, where each step goes to a neighbour with a larger value.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count the paths that start at each cell, reusing the stored count when a cell has already been solved.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A single cell with no larger neighbour still counts as one path.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 5 rows, each with 1 to 5 values.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Grid values are integers from 1 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

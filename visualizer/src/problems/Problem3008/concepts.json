@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the indices where pattern a appears with a nearby occurrence of pattern b.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect sorted occurrences of a and b, then sweep both lists with one pointer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An occurrence of a counts only if a b lies within k positions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 40 lowercase letters, a and b are short patterns, and k is from 0 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

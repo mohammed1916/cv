@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest product for a target alternating sum, with zeros handled.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the sign, the running sum and whether a zero has appeared.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each value is an integer from 0 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from -100000 to 100000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "limit is an integer from 1 to 5000.",
+      "visual": "sequence"
+    }
+  ]
+}

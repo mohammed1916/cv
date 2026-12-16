@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the node where the weight along the path first reaches half of the total.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree path between two nodes through their common ancestor, stopping at the half-weight node.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node exactly on the half-way mark is the answer.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 8, with n minus 1 weighted edges forming a tree.",
+      "visual": "tree"
+    }
+  ]
+}

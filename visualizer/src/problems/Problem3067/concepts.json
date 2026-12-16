@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the paths whose total weight is divisible by signalSpeed.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree from each node, keeping path sums modulo signalSpeed.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Only paths whose total weight is divisible by signalSpeed are counted.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "edges has 1 to 8 [a, b, weight] entries forming a tree, with weights from 1 to 20.",
+      "visual": "tree"
+    },
+    {
+      "text": "signalSpeed is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

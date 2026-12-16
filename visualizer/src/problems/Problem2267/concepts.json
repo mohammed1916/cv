@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the grid holds a valid parenthesis path from the top-left to the bottom-right.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Carry the set of balances reachable at each cell from its top and left neighbours.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A balance below zero makes that path invalid.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 6 rows of equal length, each row a string of ( and ).",
+      "visual": "grid"
+    }
+  ]
+}

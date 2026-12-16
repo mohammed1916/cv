@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign each meeting to a room in order of start time, and count how many meetings each room holds.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use the room that frees up first, or the lowest-numbered free room, and record its count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Meeting start times are distinct in this visual.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 5 in this visual.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each meeting is a pair of integers with start before end.",
+      "visual": "bars"
+    },
+    {
+      "text": "Meeting start times must be distinct.",
+      "visual": "bars"
+    }
+  ]
+}

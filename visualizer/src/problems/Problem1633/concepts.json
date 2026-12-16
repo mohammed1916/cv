@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find, for each contest, the share of users who registered.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count distinct registered users per contest, then divide by the total users and round.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Results are sorted by percentage, highest first.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "users has 1 to 10 rows and register has at most 30 rows.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each user has a numeric user_id and a name.",
+      "visual": "sequence"
+    }
+  ]
+}

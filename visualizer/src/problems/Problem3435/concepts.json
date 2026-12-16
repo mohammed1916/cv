@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest string that contains every given two-letter word, and count its letters.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Build a letter graph from the words, then search for the shortest path.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "words has 1 to 4 distinct two-letter words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "At most 4 different letters appear across the words.",
+      "visual": "graph"
+    }
+  ]
+}

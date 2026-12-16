@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest frequency of any value after adjusting each number by at most k, using each adjustment once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the numbers, then slide a window over the sorted values to count the ones within reach of a target.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 10.",
+      "visual": "bars"
+    },
+    {
+      "text": "numOperations is an integer from 0 to the number of elements.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the longest substring whose letters each appear equally often.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix a start index, add letters one at a time, and check whether all counts are equal.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

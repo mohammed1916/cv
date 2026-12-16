@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many times an ant returns to the boundary after moving by the given steps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add each step to the position and count each time the position lands on zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 30 steps.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each step is an integer from -10 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

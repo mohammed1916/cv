@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subsets of numbers whose remainder meets a target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run a dynamic programme over the used set and the remainder.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each number is an integer from 1 to 100000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

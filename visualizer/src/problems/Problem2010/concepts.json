@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Hire the most candidates that fit a salary budget, one level at a time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort each level by salary and hire from cheapest upward until the next salary no longer fits.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Candidates is a list of at most 14 rows here.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each row needs employee_id, experience and salary.",
+      "visual": "sequence"
+    },
+    {
+      "text": "employee_id must be an integer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "experience is Senior or Junior.",
+      "visual": "sequence"
+    }
+  ]
+}

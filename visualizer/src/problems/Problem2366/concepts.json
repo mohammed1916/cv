@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that split large numbers so that the array is non-decreasing.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from the right, keep the smallest value allowed so far, and split each number into the fewest parts that fit under it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number that already fits becomes the new bound.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Splitting a number into the fewest parts keeps the largest possible smallest part.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

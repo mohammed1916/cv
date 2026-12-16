@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves for the traveler to reach the destination before the water arrives.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Flood the grid with one BFS to get each cell's wet minute, then search the traveler route where every step beats the water.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell is only passable if the traveler arrives before the water does.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Rows have the same width, 1 to 8 cells, drawn from S, dot, star, X and D, with exactly one S and one D.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th character after the string is built from letters and operators.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track only the length after each operation, then walk back from position k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A position past the final length gives a dot.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 characters: lowercase letters, *, # or %.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 200.",
+      "visual": "sequence"
+    }
+  ]
+}

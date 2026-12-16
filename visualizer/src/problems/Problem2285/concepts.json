@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign the values 1 to n to cities so the roads with the most total importance get the largest values.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Sort cities by how many roads they have, then give the largest values to the busiest cities.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each pair of cities is joined by at most one road, and cities are numbered from 0 to n minus 1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with n and roads.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each road is a pair of city numbers, with no self-loops.",
+      "visual": "graph"
+    }
+  ]
+}

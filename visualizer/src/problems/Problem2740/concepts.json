@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest difference between two parts of a split of a sorted list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the numbers, then compare each adjacent pair to find the smallest gap.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers are integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use {\"nums\": [...]} with 2 to 12 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Numbers are integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

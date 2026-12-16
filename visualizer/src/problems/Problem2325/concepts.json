@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decode a message written with a scrambled 26-letter key, keeping spaces as they are.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the substitution from the key in alphabetical order, then replace each letter of the message with its plain letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A space in the message stays a space in the output.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The key may repeat letters, but the first occurrence of each letter sets its mapping.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "key holds lowercase letters and spaces only, and it contains all 26 letters.",
+      "visual": "grid"
+    },
+    {
+      "text": "message is 1 to 40 lowercase letters and spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

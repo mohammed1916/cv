@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Type letters on a faulty keyboard where the i key reverses the screen, then show the final text.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Append each letter to the screen, and reverse the whole screen at each i.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 1 to 100 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

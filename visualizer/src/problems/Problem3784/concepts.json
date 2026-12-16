@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest deletions that make all characters equal.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sum the costs for each letter, then keep the letter with the highest total.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 lowercase letters, with one cost per letter.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each cost is a whole number from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

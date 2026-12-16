@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse a number's digits, then add up the primes between the two values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test each number in the range for primality and add the primes to a running total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The range runs from the smaller value to the larger.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with an integer n.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

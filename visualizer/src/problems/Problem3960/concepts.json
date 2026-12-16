@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the subarray whose element frequencies are balanced, using a sliding window over counts.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start a window at each left index with an empty count table, and extend it while the balance holds.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each value is an integer from 1 to 10^9.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each value is an integer from 1 to 10^9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use a JSON array of 1 to 12 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

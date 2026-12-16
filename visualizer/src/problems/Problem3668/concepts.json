@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the friends in the order they finish.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the finishing order and keep each ID that is in the friends list.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Friend IDs are kept in finishing order, not in ID order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "order is a permutation of IDs 1 to n, with 1 to 12 IDs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "friends is a strictly increasing list of 1 to min(8, n) IDs.",
+      "visual": "sequence"
+    }
+  ]
+}

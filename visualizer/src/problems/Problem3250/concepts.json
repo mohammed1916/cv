@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of arrays where one part is non-decreasing and the other non-increasing, adding to each value.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table over positions and values, counting only the earlier values that keep both parts monotonic.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 6 integers, each from 0 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

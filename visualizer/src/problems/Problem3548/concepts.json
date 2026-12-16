@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a grid can be cut into two sections with equal sums after one discounted cell.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each straight cut, then check whether one discounted cell keeps both sides connected and balanced.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The discounted cell must keep its section connected.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 2 to 12 cells, each an integer from 1 to 20, with equal row lengths.",
+      "visual": "grid"
+    }
+  ]
+}

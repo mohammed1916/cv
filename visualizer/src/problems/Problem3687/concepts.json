@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the total late fee for a list of late-day counts, one per book.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Apply the fee rule to each book's late days and add the results.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "An empty list has a total of zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use at most 12 late-day counts.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each late-day count is an integer from 1 to 60.",
+      "visual": "bars"
+    }
+  ]
+}

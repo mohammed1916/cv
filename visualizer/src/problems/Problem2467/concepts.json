@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find Alice's best income on a path from the root to a leaf, while Bob walks toward the root.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Find when Bob reaches each node, then compare the income Alice can collect along her route.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Bob's walk sets which nodes Alice reaches too late to collect their value.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "amount has 2 to 12 entries, each an even integer from -10000 to 10000.",
+      "visual": "bars"
+    },
+    {
+      "text": "edges lists exactly n minus 1 pairs that connect every node into one tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "bob is a node from 0 to n minus 1.",
+      "visual": "tree"
+    }
+  ]
+}

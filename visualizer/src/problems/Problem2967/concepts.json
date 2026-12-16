@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest palindromic value that every number can be changed to.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the values and move outward from the median until a palindrome is found.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 50 whole numbers from 1 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

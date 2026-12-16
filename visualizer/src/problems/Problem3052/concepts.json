@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pack items into a capacity by taking whole categories in a greedy order.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Take whole categories in order while they still fit the remaining capacity.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "capacity is an integer from 1 to 1000.",
+      "visual": "grid"
+    },
+    {
+      "text": "inventory has 1 to 12 rows, each with a unique integer item_id.",
+      "visual": "grid"
+    }
+  ]
+}

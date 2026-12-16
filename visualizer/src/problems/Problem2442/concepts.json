@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct integers after adding each number's reversed digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store every number and its reverse in a set and report its size.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 30 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Numbers are integers from 1 to 1000000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum each warehouse's stock volume after joining product sizes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Multiply units by width, length and height for each stock row.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The warehouse table has at most 12 rows.",
+      "visual": null,
+      "note": "Table rows have no matching visual."
+    },
+    {
+      "text": "The product table has at most 8 rows with positive whole-number sizes.",
+      "visual": null,
+      "note": "Table rows have no matching visual."
+    }
+  ]
+}

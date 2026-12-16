@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest cell changes so every column holds one colour and neighbouring columns differ.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Scan columns left to right, keep the cost of each colour for the column, and choose a different colour from the previous one.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Before the first column every colour costs zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to 4 rows and 1 to 4 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every cell is an integer from 0 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

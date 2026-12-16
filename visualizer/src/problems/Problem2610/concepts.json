@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split an integer array into the fewest rows so that each row holds distinct values.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Number each occurrence of a value, and place it in the row with that number.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of 1 to 16 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 8.",
+      "visual": "bars"
+    }
+  ]
+}

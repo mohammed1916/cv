@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query, find the largest xor with a number that does not exceed its limit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Insert the numbers bit by bit into a binary trie, then walk the trie to pick the best bit at each step.",
+    "visual": null,
+    "note": "A binary trie needs its own view; the trie panel carries the idea."
+  },
+  "boundaries": [
+    {
+      "text": "A query whose limit is below every number has no answer.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from 0 to 30.",
+      "visual": "bars"
+    },
+    {
+      "text": "Use 1 to 6 queries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [x, m] with both values from 0 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

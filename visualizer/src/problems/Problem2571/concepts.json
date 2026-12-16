@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest add or subtract steps, using powers of two, that bring n to 0.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Look at the lowest bits and take a run of ones in one step when that saves steps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run of ones is cheaper to add than to remove one bit at a time.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 10000.",
+      "visual": "sequence"
+    }
+  ]
+}

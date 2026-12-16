@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find users whose third transaction spend is larger than both of their first two spends.",
+    "visual": null,
+    "note": "A table of transactions; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Group the transactions by user, order each group by date, and compare the third spend with the first two.",
+    "visual": null,
+    "note": "A table of transactions; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a Transactions table.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "Each row has user_id, spend and transaction_date.",
+      "visual": null,
+      "note": "A row shape check; no listed visual shows it."
+    }
+  ]
+}

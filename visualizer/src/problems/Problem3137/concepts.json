@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations to make a word k-periodic.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the blocks of the word and remove the most common block.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "word must be a non-empty string of lowercase English letters",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be an integer between 1 and the length of word",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must divide the length of word",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest time an elevator can finish every request, starting from the start floor.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build up finished sets of requests one at a time, keeping the earliest finish time.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "start is a floor from 0 to 20.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "requests holds 1 to 6 [arrival, floor] pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

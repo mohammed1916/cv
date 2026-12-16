@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the days on which Alice and Bob are both in town, using a non-leap year.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Convert each date to a day number, then count the days from the later arrival up to the earlier departure.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the two stays do not overlap, the count is 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each date is an MM-DD string that is a real day in a non-leap year.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Alice and Bob must each arrive no later than they leave.",
+      "visual": "sequence"
+    }
+  ]
+}

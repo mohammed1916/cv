@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide who wins a digit game after the ? marks are filled.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the two halves of the number and check whether the ? marks can balance them.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "num has an even length of 2 to 8 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num holds only digits and ? marks.",
+      "visual": "sequence"
+    }
+  ]
+}

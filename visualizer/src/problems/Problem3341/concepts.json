@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest arrival time through rooms that open at set times.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run Dijkstra over the grid, waiting until each room opens before entering.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

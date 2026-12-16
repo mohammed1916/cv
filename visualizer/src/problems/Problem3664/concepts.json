@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many pairs can be formed from card classes after removing p cards.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Remove cards from the largest class each turn, keeping the classes balanced.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "cards holds 2 to 12 two-letter lowercase strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is one lowercase letter.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

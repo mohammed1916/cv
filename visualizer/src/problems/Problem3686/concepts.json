@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subsequences that give a non-zero sum, modulo the prime.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the subsequences that gain each value, then sum all counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that cannot be added to any subsequence adds nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 1 to 100000.",
+      "visual": "sequence"
+    }
+  ]
+}

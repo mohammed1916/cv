@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split s into blocks of k letters and hash each block into one letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sum each block's letter values, take the remainder mod 26, and map it back to a letter.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each block becomes exactly one output letter.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 24 lowercase letters and its length is a multiple of k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

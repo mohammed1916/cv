@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place coins on each node of a tree so that every node's subtree product rule, based on the best triple, is met.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Work up from the leaves, merge each child's values into its parent's list, and keep the best three values.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A node with fewer than three values in its subtree gets one coin.",
+      "visual": "tree"
+    },
+    {
+      "text": "A node with a best product below zero gets zero coins.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with edges and cost.",
+      "visual": null,
+      "note": "a format rule"
+    },
+    {
+      "text": "edges describe a tree, and cost has one value per node.",
+      "visual": "tree"
+    }
+  ]
+}

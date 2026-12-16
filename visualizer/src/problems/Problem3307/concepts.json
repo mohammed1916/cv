@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th character of the word built by repeated doubling with shifts.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Work backward through the operations, tracking which half the k-th character lies in.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An operation of 1 shifts a letter to the next one.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "operations has 1 to 100 values, each 0 or 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 1 to 1e14 and must fit inside the word built by the operations.",
+      "visual": "sequence"
+    }
+  ]
+}

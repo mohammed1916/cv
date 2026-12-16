@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List each bike with the time of its last ride, most recent first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the latest end time for each bike, then sort the bikes by that time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two bikes with the same last time keep a stable order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with a Bikes table.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "Times use the YYYY-MM-DD HH:MM:SS format.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A ride cannot end before it starts.",
+      "visual": "sequence"
+    }
+  ]
+}

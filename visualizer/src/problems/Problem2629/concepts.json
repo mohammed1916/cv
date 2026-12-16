@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compose a list of simple functions applied to an input value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply the functions one at a time, from the last to the first.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "fns lists up to 5 of inc, dbl or sq.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is a whole number from -99 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

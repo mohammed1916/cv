@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most boxes that fit into a warehouse whose rooms get lower as you go deeper.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the effective room limits and the boxes, then place boxes from smallest to largest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A box taller than every room cannot be placed at all.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with boxes and warehouse lists.",
+      "visual": "bars"
+    },
+    {
+      "text": "Use 1 to 12 boxes in this visualization.",
+      "visual": "bars"
+    },
+    {
+      "text": "Use 1 to 12 rooms in this visualization.",
+      "visual": "bars"
+    },
+    {
+      "text": "Room heights must be integers from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each box must be an integer from 1 to the tallest room height.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the index where the average of the left part and the average of the right part are closest.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Scan each split point, compute both averages, and keep the smallest gap.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Averages are floored before the gap is taken.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an array of 1 to 12 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each entry is an integer from 0 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

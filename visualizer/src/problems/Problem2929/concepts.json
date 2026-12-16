@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many ways children can be split with the limit on each child.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add the inclusion-exclusion term for each count of overfull children.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A child over the limit is counted in the term that removes it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and limit are integers from 1 to 300.",
+      "visual": "sequence"
+    }
+  ]
+}

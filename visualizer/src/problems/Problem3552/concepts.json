@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves from the top-left cell to the bottom-right cell in a grid that has portals.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Expand the frontier one move at a time, and when a portal is reached, jump to its matching portal.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Obstacle cells cannot be entered.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "matrix has 1 to 5 rows of 1 to 5 characters each, all the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are dots for empty, hash for obstacle, or uppercase letters for portals.",
+      "visual": "grid"
+    },
+    {
+      "text": "At most 6 different portal letters are allowed, and the top-left cell cannot be an obstacle.",
+      "visual": "grid"
+    }
+  ]
+}

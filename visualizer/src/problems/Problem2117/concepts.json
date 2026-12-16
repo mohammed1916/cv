@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Multiply every number in the range and show the product without trailing zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count factors of 2 and 5 to remove trailing zeros, then keep the leading digits and count the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each pair of 2 and 5 makes a trailing zero, so they are removed together.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "left and right are integers with 1 <= left <= right <= the maximum allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

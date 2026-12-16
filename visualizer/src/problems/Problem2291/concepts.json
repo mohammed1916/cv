@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose stocks to buy within a budget so the total profit is as large as possible.",
+    "visual": "sequence",
+    "note": "Profit is read as future price minus purchase price; flagged for source check in the solver."
+  },
+  "next": {
+    "text": "Track the best profit for each budget amount, scanning budgets downward so each stock is used once.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A stock is either bought once or skipped, never bought twice.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "present and future are lists of equal length, with 1 to the visual cap of stocks.",
+      "visual": "sequence"
+    },
+    {
+      "text": "budget is an integer from 0 to the visual cap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every price is an integer from 1 to the visual cap.",
+      "visual": "sequence"
+    }
+  ]
+}

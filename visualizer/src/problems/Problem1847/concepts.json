@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick the closest usable room for each query by sorting the rooms and queries by size.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the queries from largest minimum size to smallest, and keep the usable room ids in a sorted set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Room ids are distinct, and if no room is usable the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each room is an id and a size.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is a preferred room id and a minimum size.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 6 rooms and 1 to 6 queries.",
+      "visual": "sequence"
+    }
+  ]
+}

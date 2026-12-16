@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest chain of values where each step is smaller than the last.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend each pair by a third value whose difference is strictly smaller.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pair whose difference is not smaller cannot be extended.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 7 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

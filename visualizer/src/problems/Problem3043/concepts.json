@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest common prefix length between a number from each array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store every prefix of arr1 in a set, then test each prefix of arr2 against it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Prefixes are compared digit by digit from the left.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each array has 1 to 8 values, each from 1 to the value cap.",
+      "visual": "sequence"
+    }
+  ]
+}

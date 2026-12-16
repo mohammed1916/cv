@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether each customer can receive the exact quantity of one repeated value.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count how often each value appears, then test which customers each value can cover.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "One value can serve only one customer, so each count is used once.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has a short list of integers from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "quantity lists 1 to 4 customers, each an integer from 1 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

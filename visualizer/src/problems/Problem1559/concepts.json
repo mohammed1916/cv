@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a letter grid contains a loop of same-letter cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Join neighbouring same-letter cells; joining two cells already connected closes a loop.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Cells that touch only at corners are not neighbours.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 6 rows of equal length, each 1 to 6 lowercase letters.",
+      "visual": "grid"
+    }
+  ]
+}

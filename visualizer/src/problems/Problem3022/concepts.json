@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest possible OR of the remaining values after a limited number of merges.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each bit from the top, test whether k merges can clear it, and keep the bits that cannot be cleared.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums is an array of 1 to 8 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 15.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 0 to 7.",
+      "visual": "bars"
+    }
+  ]
+}

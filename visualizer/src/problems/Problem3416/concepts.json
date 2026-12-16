@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count five-element subsequences whose middle value is the unique most frequent value.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sweep the middle position and keep counts of values on each side, updating them as the middle moves.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The middle value must be strictly more frequent than every other value.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 5 to a capped length of integers in range.",
+      "visual": "sequence"
+    }
+  ]
+}

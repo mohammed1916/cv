@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest seconds after which the word can be rebuilt, removing k letters from the front each second.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the Z-values of the word, then test each second t: the suffix at t times k must match the start.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each second adds any letters at the end, so only a matching suffix is needed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word has 1 to 40 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the word length.",
+      "visual": "sequence"
+    }
+  ]
+}

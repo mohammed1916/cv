@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest changes to nums so that the xor of all values is k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the indices into classes by remainder mod k, then fold each class in and keep the cheapest cost for each xor value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each class must share one value, so the cost of a class is how many entries differ from its best value.",
+      "visual": "bars"
+    },
+    {
+      "text": "The answer is the cheapest state that reaches xor zero after the last class.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 entries, each an integer from 0 to 7.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": "bars"
+    }
+  ]
+}

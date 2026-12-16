@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the submatrices that have equal numbers of X and Y.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use two prefix-count tables, so each submatrix from the top-left corner is checked in one step.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A submatrix with no X or Y counts as equal.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 6 rows and columns, each cell X, Y or dot.",
+      "visual": "grid"
+    }
+  ]
+}

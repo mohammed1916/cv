@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a function only after no new call has arrived for the wait time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Clear the pending timer on each call and start a new one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "wait is a whole number of milliseconds from 1 to 1000.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "calls has 1 to 10 times, in increasing order.",
+      "visual": "sequence"
+    }
+  ]
+}

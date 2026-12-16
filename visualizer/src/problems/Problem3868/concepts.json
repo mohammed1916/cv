@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum cost to make two arrays equal using swaps.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the surplus values in each array, then pay for each swap that moves one.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 have the same length, from 1 to 10.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each value is a whole number from 1 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

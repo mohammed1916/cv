@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply a list of shift ranges to a string, moving each letter forward or backward through the alphabet.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark each shift at its two ends with a difference array, then sum the marks to get each position's net shift.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Shift wrap-around means z moved forward once becomes a.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "shifts has 1 to 8 [start, end, direction] triples.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each shift needs 0 at most start, start at most end, and end below the string length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "direction is 1 for forward or 0 for backward.",
+      "visual": "sequence"
+    }
+  ]
+}

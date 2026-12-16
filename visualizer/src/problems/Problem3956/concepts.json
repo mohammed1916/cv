@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose m non-overlapping subarrays, each with length in an allowed range, to maximise the total sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fill a table row by row: each row is the best total using one more subarray up to each position.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Subarrays may not overlap.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from -20 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "m is from 1 to n.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "l and r satisfy 1 at most l at most r at most n.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decode each encoded value into a pair of numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split each encoded value into its two parts and check the ranges.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each part must have no leading zeros.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 100000 integers, each between 100 and 10^15.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The last digit of each value is a width from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

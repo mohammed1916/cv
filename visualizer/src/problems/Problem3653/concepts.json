@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply range multiplication queries to an array and return the XOR of the final values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each query multiplies every k-th index in its range, then XOR the final values.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 integers from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries has 1 to 8 entries of [l, r, k, v].",
+      "visual": "sequence"
+    }
+  ]
+}

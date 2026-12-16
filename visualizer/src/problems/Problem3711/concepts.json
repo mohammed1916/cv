@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep the largest number of transactions so the running balance never goes negative.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the transactions in order, keep the ones that fit, and drop the most negative kept value when the balance dips.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A transaction can be dropped to rescue later balances.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use at most 14 signed integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each transaction is an integer from -50 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

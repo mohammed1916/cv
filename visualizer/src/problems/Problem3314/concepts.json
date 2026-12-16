@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each prime, find the smallest value whose bitwise OR relation produces that prime.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Check the lowest unset bit of each candidate and build the smallest value that fits.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each answer is found on its own, prime by prime.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 primes.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each number is a prime from 2 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

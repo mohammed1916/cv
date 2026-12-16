@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute tax owed on an income using progressive brackets.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Charge each bracket only on the slice of income that falls inside it.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Upper bounds must be strictly increasing.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with \"brackets\" and \"income\".",
+      "visual": "bars"
+    },
+    {
+      "text": "brackets must hold 1 to 10 [upper, percent] pairs.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each bracket is [upper, percent].",
+      "visual": "bars"
+    },
+    {
+      "text": "Each upper bound is an integer from 1 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "Upper bounds must be strictly increasing.",
+      "visual": "bars"
+    }
+  ]
+}

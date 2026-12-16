@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the digit frequencies of n.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Tally each digit of the input.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {",
+      "visual": "bars"
+    },
+    {
+      "text": "n is an integer from 1 to 1000000000.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove adjacent pairs with the smallest sum until the array is in order, counting each removal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each step merges the adjacent pair with the smallest sum, and the process repeats.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each value is an integer from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -1000 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

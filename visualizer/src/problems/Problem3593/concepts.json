@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "In a tree with edge costs, find the fewest cost increments that make every root-to-leaf total equal.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Start at the leaves, and lift each child whose total falls short of the largest sibling total.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A leaf path total is its own cost.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 8, and edges has n - 1 pairs.",
+      "visual": "tree"
+    },
+    {
+      "text": "cost holds n integers from 1 to 9.",
+      "visual": "tree"
+    }
+  ]
+}

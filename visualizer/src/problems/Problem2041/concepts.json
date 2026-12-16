@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick candidates whose round totals pass a threshold and who have enough experience.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Total each interview's round scores, then filter by experience and total.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "The total must be strictly above 15.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each table has 1 to 12 rows with the named columns.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the n-digit numbers whose digits can be rearranged into a palindrome divisible by k.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count digit multisets that can form a palindrome, then check each arrangement for divisibility.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A leading digit cannot be zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer of at least 1, up to the visualization cap.",
+      "visual": "bars"
+    }
+  ]
+}

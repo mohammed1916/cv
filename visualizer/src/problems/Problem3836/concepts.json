@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest score from pairing one element from each list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Choose k items from the two lists, and keep the pairing with the largest sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The score counts only the chosen pairs, not the unused values.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each list has 1 to 5 integers from -9 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the shorter list length.",
+      "visual": "sequence"
+    }
+  ]
+}

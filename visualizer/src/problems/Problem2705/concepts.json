@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Walk a JSON value and keep only truthy entries, removing null, false, 0 and empty strings.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Recurse into each nested container, keep truthy entries, and leave empty containers in place.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Empty containers stay even after their entries are removed.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Nesting is at most 4 levels and at most 30 entries.",
+      "visual": "tree"
+    }
+  ]
+}

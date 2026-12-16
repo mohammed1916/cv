@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the median of a matrix whose rows are sorted, by binary searching on the value range.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count how many values are at or below a guess, and move the guess toward the median.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The matrix has an odd number of values, so the median is a single element.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row is sorted in non-decreasing order.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same length, with 1 to 6 values per row.",
+      "visual": "grid"
+    },
+    {
+      "text": "The matrix has 1 to 6 rows in this visual.",
+      "visual": "grid"
+    }
+  ]
+}

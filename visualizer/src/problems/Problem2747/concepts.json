@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the servers that were idle during each query window.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the logs by time and count the servers with no request in the window.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A server that sent a request inside the window is busy.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 10, and logs has 1 to 10 [server, time] pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is from 1 to 100, and queries has 1 to 10 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

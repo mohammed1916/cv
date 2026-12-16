@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-or: the bits set in at least k numbers.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the numbers with each bit set and keep the bit when the count reaches k.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A bit set in fewer than k numbers is dropped.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 0 to 31.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

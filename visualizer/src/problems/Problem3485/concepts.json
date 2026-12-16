@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many words start with each prefix and return the answer array.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Count prefixes per word with a trie.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "words needs 2 to 8 entries.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each word is 1 to 5 lowercase letters.",
+      "visual": "tree"
+    },
+    {
+      "text": "k is an integer from 1 to words.length minus 1.",
+      "visual": "tree"
+    }
+  ]
+}

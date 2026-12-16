@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find what percentage of the characters in a string are a given letter.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the matching letters, then divide by the string length and scale to a percent.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A string with no matching letter gives 0 percent.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with exactly the keys letter and s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 30 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "letter is a single lowercase letter.",
+      "visual": "sequence"
+    }
+  ]
+}

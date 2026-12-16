@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many requests can be granted so that every room balance stays zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a running balance per room and accept requests that keep each balance consistent.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with the keys n and requests.",
+      "visual": "sequence"
+    },
+    {
+      "text": "n must be an integer from 1 to 6.",
+      "visual": "sequence"
+    },
+    {
+      "text": "requests needs 1 to 8 [from, to] pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

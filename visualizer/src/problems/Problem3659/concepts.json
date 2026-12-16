@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an array can be split into groups of distinct values, each group of size k.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count how often each value appears, then check that no value exceeds the number of groups.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 16 integers from 1 to 99.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": "bars"
+    }
+  ]
+}

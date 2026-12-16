@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add at most two edges so every node has even degree, or report that it is impossible.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "List the nodes with odd degree, then try to pair them with new edges.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Two odd nodes that are already neighbours need a helper node to link them.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 3 to 12.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges has at most 30 pairs of nodes from 1 to n, with no self-loops.",
+      "visual": "graph"
+    }
+  ]
+}

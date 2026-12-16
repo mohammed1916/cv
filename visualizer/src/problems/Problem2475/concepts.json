@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the triplets of indices where the three values are all different.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count how often each value appears, then count the triplets that use one group as the middle.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Equal values do not form an unequal triplet, so groups of equal values are handled as blocks.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each unequal triplet is counted once, through its middle group.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of 3 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

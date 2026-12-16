@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of two numbers that have the same digit sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the largest number seen for each digit sum, and add it to each new number that matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no two numbers share a digit sum, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 20 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the point that makes the total distance to all given points as small as possible.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Start at the average point, then move toward each point in turn with a step that shrinks each iteration.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A point already on the best spot gives a distance of zero from that point.",
+      "visual": "graph"
+    },
+    {
+      "text": "The answer is an approximation: the step is repeated until it barely moves.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "positions has 1 to 8 points.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each point is an [x, y] pair of integers from 0 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

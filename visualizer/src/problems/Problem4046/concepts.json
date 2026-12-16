@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest path across a grid that uses at most k turns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run a cheapest-first search whose states remember the direction and turns spent; the first time the corner is reached gives the answer.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A turn costs one of the k allowed turns.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has rows of equal width, each value a whole number up to the cap.",
+      "visual": "grid"
+    }
+  ]
+}

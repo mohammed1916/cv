@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the users whose sessions of two types overlap in time, using a Sessions table.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the sessions by user, compare each pair of overlapping time ranges, and keep the users that match the rule.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Sessions that only touch at an end time do not overlap.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Sessions has 1 to 12 rows, each with a unique session_id.",
+      "visual": "grid"
+    },
+    {
+      "text": "session_type is Viewer or Streamer, and times look like YYYY-MM-DD HH:MM:SS.",
+      "visual": "grid"
+    }
+  ]
+}

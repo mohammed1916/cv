@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray that avoids a triple sum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window and check its counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each number must be an integer from 1 to 500.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a digit grid satisfies two rules: each cell matches the cell below, and differs from the cell to its right.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Visit each cell, compare it with the cell below and the cell to its right, and stop at the first failure.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid has at most 6 rows and 6 columns, all the same width.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every cell holds a digit from 0 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

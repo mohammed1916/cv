@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the tasks that overlap for each employee, using half-open time intervals.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group tasks by employee and compare each pair of intervals, treating a shared end and start as no overlap.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A task ending at time t and another starting at t do not overlap.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Tasks has 1 to 12 rows with integer task_id, employee_id, start_time and end_time.",
+      "visual": "grid"
+    },
+    {
+      "text": "Times are whole seconds between 0 and 3600000.",
+      "visual": "grid"
+    }
+  ]
+}

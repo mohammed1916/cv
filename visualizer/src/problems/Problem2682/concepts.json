@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "In a circle of n friends passing the ball by steps of k, find the friends who never receive it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pass the ball around the circle, marking each receipt, until someone receives it twice.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with n and k.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "n is an integer from 1 to 30, the number of friends.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 30.",
+      "visual": "bars"
+    }
+  ]
+}

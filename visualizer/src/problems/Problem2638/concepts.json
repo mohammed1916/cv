@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subsets in which no two values differ by exactly k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build subsets one value at a time, skipping any value whose partner k below is already chosen.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The empty subset counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds at most 12 distinct values from 1 to 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 10.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

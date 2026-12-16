@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the allowed numbers in a range that avoid a banned list, under a sum budget.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the smallest allowed numbers in order while the budget allows.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "banned is a list of at most 20 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

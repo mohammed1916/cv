@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Support append, add-all, multiply-all and index reads on one growing sequence.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store one shared offset and multiplier instead of rewriting every value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A multiply-all changes every stored value in a single step.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "ops has 1 to 40 [name, value] pairs, and each name is append, addAll, multAll or getIndex.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values run from 0 to 1000000006, multAll factors from 1 to 1000, and indexes are not negative.",
+      "visual": "sequence"
+    }
+  ]
+}

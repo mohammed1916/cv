@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two equal-length strings can be made equal by swapping letters at positions with the same parity.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the letters by position parity, then compare the sorted letters of each class.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with exactly the keys s1 and s2.",
+      "visual": null,
+      "note": "A key-set check; no listed visual shows it."
+    },
+    {
+      "text": "s1 is 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s2 has lowercase letters and the same length as s1.",
+      "visual": "sequence"
+    }
+  ]
+}

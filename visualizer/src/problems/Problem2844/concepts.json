@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest digits to delete so the remaining digit string is divisible by 25.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each allowed ending pair (00, 25, 50, 75) and count the digits that must go between and after them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single zero also works as an ending.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a digit string of 1 to 14 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num has no leading zero unless it is a single digit.",
+      "visual": "sequence"
+    }
+  ]
+}

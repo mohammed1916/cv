@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations needed to make every number non-positive with a limited number of picks.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the operation count and test whether each candidate is enough.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

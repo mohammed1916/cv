@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct strings reachable by flipping windows of a binary string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each window flip and track the strings that can appear as the windows move.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with s and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of s.",
+      "visual": "sequence"
+    }
+  ]
+}

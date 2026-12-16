@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Bind a function to a fixed context and leading arguments, then append later call arguments.",
+    "visual": null,
+    "note": "Function behaviour; no shared view fits."
+  },
+  "next": {
+    "text": "Store the context and leading arguments, then join them with the arguments of each later call.",
+    "visual": null,
+    "note": "Function behaviour; no shared view fits."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The name is a string, args and call are lists, and together they hold at most 10 words.",
+      "visual": null,
+      "note": "Function behaviour; no shared view fits."
+    }
+  ]
+}

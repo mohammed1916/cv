@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer queries about the sorted greatest common divisors of all pairs of numbers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the gcd of every pair, sort the results, and read the value at each query index.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each query index must be within the list of pair gcds.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 up to the visual cap of numbers, each from 1 to the visual cap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is an index from 0 to the number of pairs minus 1.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest path in a letter-labelled graph whose letters read the same forwards and backwards.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Grow palindromes outward from each centre, moving to neighbours whose letters match.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A path can have one letter in the centre.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 8 nodes.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges has at most 28 pairs, each between two different nodes.",
+      "visual": "graph"
+    },
+    {
+      "text": "label is one lowercase letter per node.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves for a rook, a bishop and a queen to attack a common square.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check whether the rook captures in one move, then the bishop.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The three pieces must start on different squares.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "a to f are integers from 1 to 8, the board size.",
+      "visual": "grid"
+    },
+    {
+      "text": "Rook, bishop and queen stand on different squares.",
+      "visual": "grid"
+    }
+  ]
+}

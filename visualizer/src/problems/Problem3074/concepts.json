@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest boxes that hold all the apples, taking the largest boxes first.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the box capacities from largest to smallest and add boxes until the apples fit.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If the boxes cannot hold everything, there is no answer.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "apple and capacity each list 1 to 6 integers from 1 to 10.",
+      "visual": "bars"
+    },
+    {
+      "text": "The total capacity must hold all the apples.",
+      "visual": "bars"
+    }
+  ]
+}

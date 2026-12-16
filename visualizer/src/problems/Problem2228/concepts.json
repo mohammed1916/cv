@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the users who bought twice within seven days of each other.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort each user's purchase dates and check neighbouring dates for a gap of seven days or fewer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Exactly seven days apart still counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with a Purchases table.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "Each purchase_date uses the YYYY-MM-DD format.",
+      "visual": "sequence"
+    }
+  ]
+}

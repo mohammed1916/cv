@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the minimum number of blocks that split an array into valid groups.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the array and start a new group whenever the current group rule fails.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values in this visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 30 in this visualization.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest V-shaped diagonal path in a grid of 0, 1 and 2.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Extend each diagonal in four clockwise directions, turning once.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 7 rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells hold only 0, 1 or 2.",
+      "visual": "grid"
+    }
+  ]
+}

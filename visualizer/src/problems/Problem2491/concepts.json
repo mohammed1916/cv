@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split players into equal-size teams whose skill totals match, and add up the products of each team's pairs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the skills, pair the smallest with the largest, and check that every pair adds to the same total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If any pair misses the common total, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "skill has an even number of players from 2 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each skill is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

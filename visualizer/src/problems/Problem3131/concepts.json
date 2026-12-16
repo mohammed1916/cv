@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the integer added to every value of the first array to match the second array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the minimum values of both arrays, since the same offset moves the minimum.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums1 and nums2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums1 and nums2 are equal-length arrays of 1 to 100 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

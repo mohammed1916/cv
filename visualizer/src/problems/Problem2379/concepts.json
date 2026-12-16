@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest recolours needed so a row of blocks has k black blocks in a row.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window of length k, updating the white count as one block leaves and one enters.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "blocks is a string of 1 to 40 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "blocks may only contain W and B.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 up to the length of blocks.",
+      "visual": "bars"
+    }
+  ]
+}

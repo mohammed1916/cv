@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest levels Alice must pass so that her points become greater than Bob's.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add up the points level by level from the start, and stop at the first point where Alice's total exceeds Bob's.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no split lets Alice gain more points, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "possible has 2 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry is 0 for fail or 1 for pass.",
+      "visual": "sequence"
+    }
+  ]
+}

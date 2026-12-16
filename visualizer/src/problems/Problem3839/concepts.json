@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the groups of words that share a common prefix of length k with at least two words.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Bucket each word of length at least k under its first k letters, then count the buckets with two or more words.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with words and k.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "words has 1 to 12 lowercase words of 1 to 6 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 6.",
+      "visual": "bars"
+    }
+  ]
+}

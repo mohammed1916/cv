@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th letter in the sequence of the string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read letters from the string until the k-th one is reached.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A k beyond the letters present is rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 lowercase letters, and k is from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

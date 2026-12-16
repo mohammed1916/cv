@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Merge two nested values so that keys from both appear, with values from the second one winning when they clash.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Compare the two values one position at a time, and recurse into objects or arrays when both sides have one.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "When only one side has a scalar, that value is taken.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Empty objects merge to an empty object.",
+      "visual": null,
+      "note": "a base case with no shape"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with keys a and b, each holding any JSON value.",
+      "visual": null,
+      "note": "a format rule"
+    },
+    {
+      "text": "Objects and arrays may nest, and the visual limits the total size.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the one position whose value is larger than all the others.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the sums of two equal halves; the half with the larger sum holds the answer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A window of one element is the answer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array holds 2 to 20 integers from -1000 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Exactly one element is larger, and all the others are equal.",
+      "visual": "sequence"
+    }
+  ]
+}

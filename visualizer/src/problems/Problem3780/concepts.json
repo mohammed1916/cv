@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of three values whose total is divisible by three.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group the values by remainder mod 3 and pick the best combination.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with a nums array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums needs 3 to 20 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums values are integers from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the good pairs where one value divides another after scaling.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Group equal values of the first list, then for each second-list value add groups it divides.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A pair counts only when the divisibility holds exactly.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 has 1 to 10 integers from 1 to 30, and nums2 has 1 to 8 entries.",
+      "visual": "bars"
+    }
+  ]
+}

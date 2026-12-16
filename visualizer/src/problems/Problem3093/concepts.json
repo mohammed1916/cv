@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query word, find the container word with the longest common suffix, and break ties by the shortest word and then the earliest index.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Store each container word in a trie of its reversed letters, remembering the best index at each node, then walk each query reversed.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A query with no shared suffix still gets an answer, from the best overall container.",
+      "visual": "graph"
+    },
+    {
+      "text": "Ties are settled by length first, then by position in the list.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each word is 1 to 6 lowercase letters and each list has at most the cap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The input is an object with words_container and words_query.",
+      "visual": null,
+      "note": "a format rule"
+    }
+  ]
+}

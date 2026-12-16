@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest time each node can be reached from node 0 when some nodes vanish at fixed deadlines.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Visit the earliest reachable node and try each neighbour before its deadline.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A node that disappears before you arrive cannot be used.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 7, and disappear has one deadline from 1 to 20 per node.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges has at most 12 [u, v, length] triples with lengths from 1 to 6.",
+      "visual": "graph"
+    }
+  ]
+}

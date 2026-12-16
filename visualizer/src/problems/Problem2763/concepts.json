@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the imbalance numbers over all subarrays of an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a sorted window to count gaps in each subarray.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums values must be integers from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

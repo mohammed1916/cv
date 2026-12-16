@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subsets of cities that stay connected, grouped by the largest distance inside each subset.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute the distance between every pair of cities, then check each connected subset and count it by its diameter.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A single city is a subset whose diameter is zero, so it is not counted for any distance.",
+      "visual": "tree"
+    },
+    {
+      "text": "Subsets that are not connected inside the tree are skipped.",
+      "visual": "graph",
+      "note": "shown as a graph because the cut edges matter"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 10, the visual cap.",
+      "visual": "tree"
+    },
+    {
+      "text": "edges has exactly n minus 1 pairs, and they form a tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "Cities are numbered 1 to n, and each edge joins two different cities.",
+      "visual": "graph"
+    }
+  ]
+}

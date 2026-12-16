@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most expensive amount that cannot be made from two coin prices.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark each amount up to the product of the coins that can be paid.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "coins is a pair of two distinct primes from 2 to 17.",
+      "visual": "sequence"
+    }
+  ]
+}

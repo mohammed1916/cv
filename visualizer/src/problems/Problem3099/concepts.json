@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a number is divisible by the sum of its digits.",
+    "visual": null,
+    "note": "A single number has no matching visual."
+  },
+  "next": {
+    "text": "Add the digits, then test whether the number divides evenly.",
+    "visual": null,
+    "note": "A single number has no matching visual."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "x is a whole number from 1 to 100.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

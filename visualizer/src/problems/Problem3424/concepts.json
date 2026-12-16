@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make two arrays identical at the lowest cost, using per-value changes or one fixed-cost reordering option.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Line up the values in order, pair equal ranks, total the gaps, and compare with the direct route.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Choose whichever of the direct and reordered totals is cheaper.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr and brr have equal length from 1 to 8, with values from -100 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

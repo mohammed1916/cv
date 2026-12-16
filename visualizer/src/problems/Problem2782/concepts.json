@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many hidden categories the elements fall into, using only a same-category query.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each element, compare it with one representative per category found so far, and start a new category if none match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each new category gets its own representative element.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The labels list has 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each hidden label is an integer from 0 to 11.",
+      "visual": "sequence"
+    }
+  ]
+}

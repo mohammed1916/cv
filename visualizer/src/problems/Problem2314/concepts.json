@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each city, find the earliest day on which its maximum recorded degree appeared.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Group the rows by city, find each city's maximum degree, and choose the earliest day with it.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input has a Weather list of 1 to 30 rows.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "Each row has city_id, day and degree columns.",
+      "visual": null,
+      "note": "A row shape check; no listed visual shows it."
+    },
+    {
+      "text": "city_id and degree are integers, and day is YYYY-MM-DD.",
+      "visual": "bars"
+    }
+  ]
+}

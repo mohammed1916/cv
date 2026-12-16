@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest number at least n whose binary form has every bit set.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Start from 1, double and add one until the candidate reaches n.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with an integer n.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

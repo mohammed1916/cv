@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest diameter after joining two trees with one new edge.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Measure each tree diameter and connect the two trees at their centres.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with edges1 and edges2.",
+      "visual": "tree"
+    }
+  ]
+}

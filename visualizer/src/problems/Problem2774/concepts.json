@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the last index of a target in a sorted array, or -1 if it is absent.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search for the last position that still holds the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A target that is not in the array gives -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 12 sorted integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer.",
+      "visual": "sequence"
+    }
+  ]
+}

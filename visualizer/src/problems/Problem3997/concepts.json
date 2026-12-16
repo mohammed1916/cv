@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the nodes whose value is the largest in their own subtree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compute each subtree maximum from the bottom up, then compare each node with its own maximum.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A leaf always matches its own value.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values is a level-order array of 1 to 15 integers, each from 1 to 20.",
+      "visual": "tree"
+    }
+  ]
+}

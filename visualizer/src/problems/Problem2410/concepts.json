@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Match as many players to trainers as possible, where each trainer is at least as strong.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort both lists, then match each player with the next trainer that is strong enough.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A trainer too weak for the next player is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "players and trainers each have 1 to 8 abilities.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Abilities are integers from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the upper middle value of one depth of a binary search tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Insert the values in order into the tree, then read the upper middle of the chosen level.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A level with no nodes gives -1.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values lists 1 to 15 distinct integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "level is an integer from 0 to 14.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

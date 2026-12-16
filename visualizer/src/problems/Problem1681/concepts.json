@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split values into equal groups of size k with the smallest total spread.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Over subsets stored as bitmasks, always place the lowest unused value in the next group.",
+    "visual": null,
+    "note": "Bitmask DP; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Each group's spread is its largest value minus its smallest.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are integers from 1 to 16, and k divides the number of values.",
+      "visual": "sequence"
+    }
+  ]
+}

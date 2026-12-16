@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rank drivers by total distance, with ties broken by driver id.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Total each driver's trip distance and average rating, then rank by distance.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Ties on distance go to the smaller driver id.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Drivers, vehicles and trips have capped row counts, each with integer ids and typed fields.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

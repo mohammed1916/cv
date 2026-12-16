@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the houses on a circular street that the walker can reach.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk right to the first open door, take it as the anchor, and count steps around the circle.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A closed door adds no information, and an open door is shut once it has been counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "street has 1 to 24 doors, each 0 or 1, with at least one open.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from the number of houses up to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

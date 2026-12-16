@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the partitions where no value appears in two different parts.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record the first and last positions of each value and merge overlapping spans.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Input must be valid JSON, for example {\"nums\": [1, 2, 1, 3]}.",
+      "visual": "sequence"
+    }
+  ]
+}

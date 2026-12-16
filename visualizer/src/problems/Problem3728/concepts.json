@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count interior sums quickly by using prefix sums.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record each left end with its prefix sum, then subtract to read each interior sum in one step.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only the interior between the chosen ends is summed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 12 integers, each with absolute value at most 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

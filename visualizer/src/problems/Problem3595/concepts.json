@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the one value that occurs once and the one that occurs twice in a list where others repeat three times, using bit counts.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the set bits at each position modulo 3, then rebuild the two odd-occurrence values.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Exactly one value occurs once, exactly one occurs twice and all others occur three times.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each entry is a 32-bit integer.",
+      "visual": "bars"
+    },
+    {
+      "text": "Use an object with nums.",
+      "visual": "bars"
+    }
+  ]
+}

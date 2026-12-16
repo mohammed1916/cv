@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Maximize an alternating sum of squares by squaring each value, sorting, and choosing signs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Square every value, sort the squares from largest to smallest, and take alternate values with plus and minus signs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Use 1 to 8 values for the visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a nums array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers with absolute value at most 40000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 8 values for the visual.",
+      "visual": "sequence"
+    }
+  ]
+}

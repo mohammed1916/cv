@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct integers from 1 to n that remain after every zero digit is removed.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count zero-free numbers digit by digit, using the digits of n as the upper limit.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A number with only zeros removed to nothing is not counted.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with an integer n.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "n is an integer from 1 to 10 to the 15th.",
+      "visual": null,
+      "note": "A large single number; shown in the text."
+    }
+  ]
+}

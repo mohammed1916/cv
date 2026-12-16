@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Manage events by priority, answering each poll with the top event.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each update to the event's priority, then answer the next poll from the top of the queue.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An update changes one event's priority without changing the others.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "events holds at most 12 unique integer ids with integer priorities.",
+      "visual": "sequence"
+    },
+    {
+      "text": "ops holds at most 20 poll or update operations.",
+      "visual": "sequence"
+    }
+  ]
+}

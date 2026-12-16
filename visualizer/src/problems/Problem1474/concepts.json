@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep m nodes, delete the next n, and repeat along the list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk to the last kept node and link it past the deleted block.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A block shorter than n at the end is deleted in full.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "list has 1 to 20 integers from 0 to 99.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m and n are integers from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

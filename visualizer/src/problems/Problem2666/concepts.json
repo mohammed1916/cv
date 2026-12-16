@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make a function run only once, returning its first result for every later call.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "The first call runs the function and saves the result; later calls return the saved value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each call is a list of up to 4 integers.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a calls list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each call is a list of up to 4 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "calls has 1 to 6 entries in this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest add or remove steps that make two strings equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the longest shared run of letters; the cost is the leftover length of both strings.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s and t are lowercase strings of 1 to 12 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

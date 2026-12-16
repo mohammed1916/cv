@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Wrap a callback so it returns a promise that resolves with a value or rejects with an error.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "After the delay, the promise settles with either the success value or the error text.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A failure needs an error text, and a success needs a value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use ok, and ms from 0 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A failure needs an error text.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A success needs a value.",
+      "visual": "sequence"
+    }
+  ]
+}

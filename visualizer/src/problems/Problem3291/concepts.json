@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest words, placed end to end, that build the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use dynamic programming over the prefixes of the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "words holds 1 to 5 lowercase words of up to 5 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is a lowercase string of up to 12 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

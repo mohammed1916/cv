@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest path of moves through a grid where each move goes to a larger neighbouring value.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table of the longest path that reaches each cell, working from the left column across.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A move can only step into a cell with a strictly larger value.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to the visual cap of rows, all with the same number of columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cell values are integers from 1 to 99.",
+      "visual": "grid"
+    }
+  ]
+}

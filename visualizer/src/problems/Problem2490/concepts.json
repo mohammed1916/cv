@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a sentence is circular, where each word ends where the next begins.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the last letter of each word with the first letter of the next, wrapping around.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with sentence.",
+      "visual": "sequence"
+    },
+    {
+      "text": "sentence is words of letters separated by single spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

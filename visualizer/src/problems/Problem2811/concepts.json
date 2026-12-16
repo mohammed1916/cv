@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an array can be split into pairs whose sums stay within a limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check adjacent pair sums and mark the pair that fits.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums entries are integers from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m is an integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

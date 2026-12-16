@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find students whose study sessions repeat a subject pattern every three steps for long enough.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each session with the one three steps earlier and measure the longest repeat run.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A run shorter than min_length does not count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "sessions has rows with a text subject and an ISO study_date.",
+      "visual": "sequence"
+    },
+    {
+      "text": "min_length is a whole number of at least 3.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the alternating groups of tiles on a circle, where neighbouring colours differ.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each tile as a centre and see whether its left and right neighbours differ from it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The circle wraps, so the first and last tiles are neighbours.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "colors has 3 to 100 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each colour is 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

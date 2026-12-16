@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value a constrained sequence can reach, with each step limited.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each cap, then push the limits forward and back along the sequence.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 2 to 30.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "diff gives n minus 1 steps, each from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each restriction is a [index, maximum] pair with a distinct index.",
+      "visual": "sequence"
+    }
+  ]
+}

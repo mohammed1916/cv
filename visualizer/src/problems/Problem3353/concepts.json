@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum operations to make adjacent numbers equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each unequal neighbour pair needs exactly one operation.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 10 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -50 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

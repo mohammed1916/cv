@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum time to brew each potion across wizards whose skill and mana values chain their waits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use prefix sums of skill to compute the start time of each potion from the previous one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each potion waits for the slowest wizard before it can start.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "skill has 1 to the bound of integers from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "mana has 1 to the bound of integers from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Memoize a function so repeated calls with the same arguments reuse the stored result.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each call checks the cache first, then stores the new result for later calls.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Results are stored by argument value, so the cache is consulted before calling the function.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with fn and calls.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every entry of objects is an object or array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "add takes numbers only.",
+      "visual": "sequence"
+    }
+  ]
+}

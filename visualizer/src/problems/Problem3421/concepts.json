@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the students whose score pattern repeats across subjects.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the scores by student, then compare each pair of subjects.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A student with only one subject cannot form a pair.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "scores has at most 16 rows of student_id, subject, score and exam_date.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    },
+    {
+      "text": "Each student, subject and exam_date appears once.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ]
+}

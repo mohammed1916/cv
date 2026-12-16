@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest window of numbers that contains exactly k distinct prime factors.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the window to the right, and move the left edge when there are too many distinct primes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each number must be an integer from 2 to 1000 for the visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each number must be an integer from 2 to 1000 for the visual.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 12 numbers for the visual.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    }
+  ]
+}

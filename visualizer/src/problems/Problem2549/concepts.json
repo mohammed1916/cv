@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct numbers that are on the board after the board grows from the starting value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Repeat passes over the board; in each pass, add any number that is not yet on it and is a valid value, until a pass adds nothing.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A pass that adds nothing means the board is final.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The count is the number of distinct values left on the board.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON object with a key n.",
+      "visual": null,
+      "note": "a format rule"
+    },
+    {
+      "text": "n is the starting value, and the visualization keeps it small.",
+      "visual": "bars"
+    }
+  ]
+}

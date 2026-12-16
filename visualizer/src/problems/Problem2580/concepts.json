@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to put ranges into two groups so that overlapping ranges share a group.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the ranges by left end and merge overlapping ones into components.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each component can go in either group, so the answer is two to the power of the component count.",
+      "visual": null,
+      "note": "A count formula; no picture fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 10 ranges are given as [left, right] pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each range has 0 <= left <= right <= 20.",
+      "visual": "sequence"
+    }
+  ]
+}

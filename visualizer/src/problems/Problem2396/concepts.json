@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether n reads as a palindrome in every base from 2 to n minus 2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Convert n into the next base and read its digits from both ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "One base with unequal digits ends the check at once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 4 to 2000.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Flatten a nested list up to the requested depth.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk into each list that is shallower than the depth, and emit the rest unchanged.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A list at or past the depth limit is emitted as it is.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 0 to 5, and arr is an array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Nesting is at most 4 levels, with at most 24 integers.",
+      "visual": "tree"
+    }
+  ]
+}

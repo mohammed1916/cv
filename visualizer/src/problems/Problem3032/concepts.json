@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the numbers in a range that have all distinct digits.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count distinct-digit numbers up to each bound by walking its digits and adding whole blocks.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Leading zeros are not part of a number's digits.",
+      "visual": null,
+      "note": "Digit-walk step; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "a and b are whole numbers with a at most b, and b is at most 99999.",
+      "visual": "bars"
+    }
+  ]
+}

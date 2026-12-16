@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find employees whose meetings overlap with too many other meetings.",
+    "visual": null,
+    "note": "Employee records alongside meetings; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Count the overlapping meeting pairs per employee, then report those at or above the threshold.",
+    "visual": null,
+    "note": "Employee records alongside meetings; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input has employees, meetings and a whole-number threshold of at least 1.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "Each meeting must end after it starts.",
+      "visual": "sequence"
+    }
+  ]
+}

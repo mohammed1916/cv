@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Change two values so the spread of the list shrinks as far as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the values and test three candidate spans after dropping the smallest or largest pairs.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 40 whole numbers.",
+      "visual": "bars"
+    }
+  ]
+}

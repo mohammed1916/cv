@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up the numbers in a range whose set bits do not overlap with the bits of n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each candidate number in the range, check that it shares no set bit with n and add it when it does.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only numbers in the range from the given limits are tested.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and k are integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the average intensity of each region in an image, by grouping cells by their threshold.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each cell is compared with the threshold, and the region averages are read from the grid.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each row has the same length, with whole intensities from 0 to 255.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with image and threshold.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row has the same length and whole intensities from 0 to 255.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has 3 to 6 columns.",
+      "visual": "grid"
+    }
+  ]
+}

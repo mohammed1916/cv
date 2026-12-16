@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Transform the source string into the target at the lowest rule cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run a shortest path over string positions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "source and target are equal-length lowercase strings of 1 to 12 letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each rule needs pattern, replacement and integer cost.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Pattern and replacement have equal length from 1 to 4.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Patterns hold letters and * wildcards with at least one letter.",
+      "visual": "sequence"
+    }
+  ]
+}

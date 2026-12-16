@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most operations where each removes two numbers from the ends that share one score.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each target score and solve each interval of the array once, keeping the best count.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each interval is solved once and remembered.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of 2 to 10 integers from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

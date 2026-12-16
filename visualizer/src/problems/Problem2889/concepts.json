@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reshape the weather rows into a table with one row per month and one column per city.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Make an empty table of the distinct months and cities, then place each row in the cell its month and city choose.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Distinct months become the sorted row labels.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Distinct cities become the sorted column labels.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "weather has 1 to the visualization's row cap of rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has a city, a month and a temperature.",
+      "visual": "grid"
+    }
+  ]
+}

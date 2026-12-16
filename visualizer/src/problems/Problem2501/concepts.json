@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest chain of numbers where each is the square of the one before it, all present in the array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put every value in a set, and from each value follow squares while they stay in the set, keeping the longest chain.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A chain needs at least two values, so a single value does not count.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Squares of large values leave the set quickly, so chains stay short.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 2 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

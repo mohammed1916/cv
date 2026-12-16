@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each spell, count how many potions are strong enough to make it succeed.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the potions, then for each spell binary-search for the first potion that is strong enough and count the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A spell and a potion succeed when their product reaches the success value.",
+      "visual": "grid"
+    },
+    {
+      "text": "The sorted order means one search per spell is enough.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "spells and potions each hold 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Strengths are integers from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "success is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

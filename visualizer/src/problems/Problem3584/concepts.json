@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest product of the first and last values of a subsequence of length m.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each start and end position with room for the middle values, and keep the best product.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A subsequence of length one uses one value for both ends.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers, each from -100 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m is from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

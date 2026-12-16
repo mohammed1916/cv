@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split a string into k blocks with matching letter counts.",
+    "visual": "sequence",
+    "note": "Wording comes from the frame labels only; check before use."
+  },
+  "next": {
+    "text": "Enumerate group counts with dynamic programming.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

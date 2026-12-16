@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find each user's balance after every transfer is applied.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Total what each user paid out and what each user received, then combine the two.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A user with no transfers still appears, with the stored credit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "At most 8 users and 12 transactions.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each user has a numeric id, a name and a credit.",
+      "visual": "sequence"
+    }
+  ]
+}

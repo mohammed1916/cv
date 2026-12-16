@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest obstacles to remove on a route from the top-left to the bottom-right cell.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Run a shortest-path search where stepping onto an obstacle costs one.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each cell has up to four neighbours.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": []
+}

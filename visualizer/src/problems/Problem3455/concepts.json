@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest substring of s that matches a pattern with two stars.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the pattern at its stars and look for the earliest matching window.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with \"s\" and \"p\" strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s and p must be strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must have 1 to 20 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s uses lowercase letters a to z only.",
+      "visual": "sequence"
+    },
+    {
+      "text": "p must have at most 20 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

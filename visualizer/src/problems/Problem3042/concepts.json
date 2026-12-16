@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of words where the first is both a prefix and a suffix of the second.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each pair of words for the prefix and suffix match, and count the matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each word is 1 to a fixed maximum of lowercase letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object like {\"words\": [...]} with a list of words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to a fixed maximum of lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to a fixed maximum number of words.",
+      "visual": "sequence"
+    }
+  ]
+}

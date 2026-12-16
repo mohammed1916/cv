@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest flips that turn n into a target binary pattern.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the bits that do not match the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a whole number from 1 to 1023.",
+      "visual": "sequence"
+    }
+  ]
+}

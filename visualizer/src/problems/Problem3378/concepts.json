@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the connected groups of numbers, where two numbers join when they are within the threshold.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Join each pair of numbers within the threshold, and count the groups that remain.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers in nums are unique.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "threshold is an integer from 1 to 60.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each number is an integer from 1 to 30.",
+      "visual": "graph"
+    },
+    {
+      "text": "Numbers in nums are unique.",
+      "visual": "graph"
+    }
+  ]
+}

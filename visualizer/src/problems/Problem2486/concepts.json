@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest characters to append to s so that t becomes a subsequence of it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Match t greedily inside s with one pointer; the unmatched tail of t is what must be appended.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A character of t already matched is not matched again.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are lowercase letters, each 1 to 30 characters.",
+      "visual": "sequence"
+    }
+  ]
+}

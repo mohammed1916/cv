@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List each assignment whose workload is above its team's average workload.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Attach each employee's team, average the workload inside each team, then keep the assignments above that team's average.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The average is taken per team, not over all rows.",
+      "visual": "bars"
+    },
+    {
+      "text": "Output is sorted by employee and then project.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Project has 1 to 14 rows and Employees has at most 10 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each project row has integer project_id, employee_id and a non-negative workload.",
+      "visual": "bars"
+    }
+  ]
+}

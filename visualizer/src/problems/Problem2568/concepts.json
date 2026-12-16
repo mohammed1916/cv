@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest power of two that no subset’s OR can produce.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Store the numbers in a set, then test powers of two from 1 upward.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

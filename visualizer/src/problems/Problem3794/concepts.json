@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reverse the prefix of length k in s.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Swap the two characters at the ends of the prefix, moving inward.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The characters after the prefix stay in place.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 lowercase letters, and k is from 1 to the length of s.",
+      "visual": "sequence"
+    }
+  ]
+}

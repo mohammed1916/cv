@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick one supplier and a box size for each package so the total unused space is smallest.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each supplier, assign every package to the smallest box that fits it and add up the leftover space.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A supplier that cannot fit the largest package is skipped.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 6 packages.",
+      "visual": "bars"
+    },
+    {
+      "text": "Use 1 to 3 suppliers, each with 1 to 4 boxes.",
+      "visual": "bars"
+    },
+    {
+      "text": "Sizes are integers from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

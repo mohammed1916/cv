@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each index, count distinct values to its left minus distinct values to its right.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sweep from the right to count distinct suffix values, then sweep from the left to build the difference.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an array of 1 to 20 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 50.",
+      "visual": "bars"
+    }
+  ]
+}

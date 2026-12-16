@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query, find the largest sum of two values from the two arrays that stays within its bounds.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep only the points that no other point beats, then pick the best sum inside each query's bounds.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "If no point fits a query, the answer is -1.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 are equal-length lists of 1 to 8 integers from 1 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "queries has 1 to 6 pairs of integers.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum of distinct values after deleting elements.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep one copy of each distinct positive value, or the largest negative value when none is positive.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Duplicate values count once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

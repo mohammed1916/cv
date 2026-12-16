@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest perimeter of a polygon built from the given sides.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the sides, then from the largest down find the first side shorter than the sum of the rest.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A polygon needs its longest side shorter than the sum of the others.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 50 integers, each from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

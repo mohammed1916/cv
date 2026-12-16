@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the prime with the most occurrences, read in any straight line through the grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read every straight run of digits in eight directions, count the primes above ten, and keep the most frequent.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Primes of ten or less are ignored.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix has 1 to 4 rows of equal length, holding single digits.",
+      "visual": "grid"
+    }
+  ]
+}

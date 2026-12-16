@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves to make every balance non-negative when units pass between neighbours in a circle.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Work around the circle, passing units forward so each person stays at or above zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each move moves one unit to an adjacent person.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "balance has 1 to the visualization's maximum entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each balance is an integer within the allowed absolute value.",
+      "visual": "bars"
+    }
+  ]
+}

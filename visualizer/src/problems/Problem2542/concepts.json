@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose k indices to maximise the sum of nums1 values times the smallest nums2 value among them.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort by nums2 and keep the k largest nums1 values seen so far in a min-heap.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The smallest nums2 among the chosen indices sets the multiplier.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 are equal-length lists of 1 to 8 entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from 0 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is from 1 to the number of entries.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

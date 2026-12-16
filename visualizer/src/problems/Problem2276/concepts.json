@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add integer intervals to a set and report how many distinct integers it covers.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Mark the covered leaves of a segment tree, with whole nodes taking their range count, and read the root.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each add is [\"add\", l, r] with 1 <= l <= r <= the span limit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A count operation is [\"count\"] with no arguments.",
+      "visual": null,
+      "note": "A plain command; no listed visual shows it."
+    }
+  ]
+}

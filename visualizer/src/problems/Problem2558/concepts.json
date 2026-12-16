@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate pile removal each second, taking the pile at a chosen position and keeping the remainder.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each second, the largest pile is reduced to its square root floor, and the total left is recorded.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Piles are integers from 1 to 100, and the visual takes at most 6 piles.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 8.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each pile is an integer from 1 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "gifts is an array of 1 to 6 piles.",
+      "visual": "bars"
+    }
+  ]
+}

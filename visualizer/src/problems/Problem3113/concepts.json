@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose boundary elements are the maximum.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a stack to count subarrays that share the same maximum at both ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each value is an integer from 1 to 20 in this view.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to make every value equal, using two operation costs.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try each target value and compare single raises with paired raises.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Pairing raises costs less only when cost2 is cheaper than two cost1 steps.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the length cap, each a whole number up to the value cap.",
+      "visual": "sequence"
+    },
+    {
+      "text": "cost1 and cost2 are whole numbers within the cost cap.",
+      "visual": "sequence"
+    }
+  ]
+}

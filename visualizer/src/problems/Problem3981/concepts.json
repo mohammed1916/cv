@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct ways to build the target by taking letters from two words in order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track states as the next index in each word, with the number of ways to reach each.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "word1, word2 and target each have 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the highest frequency reachable after a limited number of changes to values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each candidate value and count how many numbers can reach it.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {\"nums\": [...], \"k\": integer, \"numOperations\": integer}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 10 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number is an integer from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "numOperations is an integer from 0 to the number of elements.",
+      "visual": "sequence"
+    }
+  ]
+}

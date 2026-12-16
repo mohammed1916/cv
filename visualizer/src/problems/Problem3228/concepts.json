@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most operations that move each 1 to the right past 0s in a binary string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan left to right, counting the 1s seen so far, and add that count each time a 0 follows a 1.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Consecutive 0s after a 1 each add the same count once per block.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 40 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s may contain only the characters 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

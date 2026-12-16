@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct sequences of n dice rolls that obey the rules on which values can follow each other.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track how many sequences end on each value, and extend them one roll at a time.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Row zero and column zero stand for the empty start.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 10, the number of rolls.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest walk from the top-left to the bottom-right cell, paying each cell's entry cost and wait cost.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare the cost of stepping on each cell against waiting on it, and keep the cheapest route.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The grid needs at least two cells.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m and n are positive integers with at most 36 cells in total.",
+      "visual": "grid"
+    },
+    {
+      "text": "waitCost has m rows of n entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each wait is an integer from 0 to 100000.",
+      "visual": "bars"
+    }
+  ]
+}

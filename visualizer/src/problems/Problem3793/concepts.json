@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the prompt rows that match a rule, using a table of prompts from users.",
+    "visual": "grid",
+    "note": "Teaching model; the rule and sample rows are written for this visualizer."
+  },
+  "next": {
+    "text": "Group the prompt rows by user, compare them in order, and keep the rows that meet the rule.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Empty prompt text is not allowed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with a prompts list of 1 to 40 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "user_id is an integer and prompt is non-empty text.",
+      "visual": "grid"
+    }
+  ]
+}

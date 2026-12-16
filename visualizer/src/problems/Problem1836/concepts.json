@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep only the values that appear exactly once in the list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each value, then rebuild the list with the single values.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A value seen twice is dropped entirely, not kept once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON array of at most 12 integers.",
+      "visual": "sequence"
+    }
+  ]
+}

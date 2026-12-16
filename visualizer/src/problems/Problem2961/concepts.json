@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the indices where the double modular expression equals the target value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Evaluate the expression for each row of inputs, and keep the indices whose result matches the target.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The modular expression is computed in two steps, each with its own modulus.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Indices are reported in their original order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "variables has 1 to 6 rows, each [a, b, c, m] with integers from 1 to 1000.",
+      "visual": "grid"
+    },
+    {
+      "text": "The input is an object with the keys variables and target.",
+      "visual": null,
+      "note": "a format rule"
+    }
+  ]
+}

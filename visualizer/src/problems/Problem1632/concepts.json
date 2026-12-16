@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign each cell a rank so that equal values in the same row or column get equal ranks, while keeping the order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Process values from smallest to largest, one group at a time, and give each group its next rank.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Cells with equal values in the same group share one rank.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a matrix of 1 to 5 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row needs 1 to 5 values with the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from -100 to 100.",
+      "visual": "grid"
+    }
+  ]
+}

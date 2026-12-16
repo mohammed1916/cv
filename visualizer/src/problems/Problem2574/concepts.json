@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each index, find the absolute difference between the sum left of it and the sum right of it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the whole array once, then sweep left to right, updating the left sum and reading the right sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums is an array of 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

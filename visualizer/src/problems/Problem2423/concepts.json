@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether removing exactly one letter can make all remaining letter counts equal.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each letter, then try removing one copy of each letter and check the counts.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a JSON string of 2 to 12 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only lowercase letters a to z are allowed.",
+      "visual": "bars"
+    }
+  ]
+}

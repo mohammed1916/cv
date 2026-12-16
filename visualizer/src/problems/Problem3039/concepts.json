@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the rounds needed to empty the string by removing each letter in turn.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Remove one copy of each letter with the highest count per round.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The string has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

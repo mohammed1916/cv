@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most containers that fit in a grid of n rows and n columns when each container has weight w and the total load stays within the limit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place containers one at a time in order, adding each weight to the load until the next would exceed the limit.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A limit of 0 allows no containers.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "w is an integer from 1 to 10.",
+      "visual": "grid"
+    },
+    {
+      "text": "maxWeight is an integer from 0 to 200.",
+      "visual": "grid"
+    }
+  ]
+}

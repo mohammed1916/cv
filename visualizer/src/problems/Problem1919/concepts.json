@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find friend pairs who listened to at least three of the same songs on the same day.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "For each day, count the songs two users share, and keep the pairs that reach three and are also friends.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each user, song and day combination is counted once even if it was listened to several times.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has at most 60 listen rows and at most 30 friendship rows.",
+      "visual": "graph"
+    },
+    {
+      "text": "user_id and song_id are integers and day is non-empty text.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each user, song and day appears only once in the listens.",
+      "visual": "sequence"
+    },
+    {
+      "text": "A friendship needs two different integer user ids.",
+      "visual": "graph"
+    }
+  ]
+}

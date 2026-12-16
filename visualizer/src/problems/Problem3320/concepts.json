@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the winning sequences of Bob's moves against a given sequence.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track Bob's last move and the running score difference, skipping a move that repeats the previous round.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Bob cannot repeat the previous move.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 10 letters from F, W and E.",
+      "visual": "sequence"
+    }
+  ]
+}

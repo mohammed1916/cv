@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Process the values with a sliding step that tracks the top k results.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each step in order and keep the result for every window.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

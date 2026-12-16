@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose positive sum starts and ends with the digit x.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the positive sums that begin with x for each end position, and add the matching counts.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "x is a single decimal digit from 0 to 9.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and x.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is a single decimal digit from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each entry is an integer from -MAX to MAX in this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to climb n steps where a jump of length d has a cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run a shortest-path DP over steps; each jump of length d costs the step cost plus d squared.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A jump may only land on a step that exists.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to 12, and costs has exactly n entries.",
+      "visual": "sequence"
+    }
+  ]
+}

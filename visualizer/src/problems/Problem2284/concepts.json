@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the sender whose messages contain the most words in total.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add each message's word count to its sender's total and break ties by name.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each message is words of letters separated by single spaces.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each sender is a name of letters.",
+      "visual": "bars"
+    }
+  ]
+}

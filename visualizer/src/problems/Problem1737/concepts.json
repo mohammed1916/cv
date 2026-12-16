@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest character changes so two strings satisfy one of three ordering conditions.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the letters of each string and, for each split letter, compare the two cross-costs.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "a and b are lowercase strings of 1 to 20 letters.",
+      "visual": "bars"
+    }
+  ]
+}

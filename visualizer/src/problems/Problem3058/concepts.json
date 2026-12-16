@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the friend pairs that have no mutual friends.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "For each pair, look for a user who is a friend of both, and keep the pairs with none.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a Friends list.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "Friends has 1 to 20 rows of integer user ids.",
+      "visual": "graph"
+    },
+    {
+      "text": "A user cannot be a friend of themselves.",
+      "visual": "graph"
+    }
+  ]
+}

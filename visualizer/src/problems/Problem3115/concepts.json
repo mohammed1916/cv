@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest distance between two positions that both hold primes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark the prime positions, then take the distance from the first to the last.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single prime gives a distance of zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has 1 to 15 integers, each from 1 to 100, with at least one prime.",
+      "visual": "sequence"
+    }
+  ]
+}

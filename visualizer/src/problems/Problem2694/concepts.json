@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a script of subscribe, unsubscribe and emit operations, and report which listeners run for each emit.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Keep a list of listeners for each event name, add or remove one per operation, and call them in order on each emit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An emit with no listeners runs nothing.",
+      "visual": "graph"
+    },
+    {
+      "text": "Listeners run in the order they were subscribed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "script is a list of at most 10 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each operation is subscribe, unsubscribe or emit, with an event name and, for subscribe and unsubscribe, a listener name.",
+      "visual": "grid"
+    }
+  ]
+}

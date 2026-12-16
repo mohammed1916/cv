@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest non-negative integer that cannot be formed from the numbers after shifting by value.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count the numbers in each remainder class, then walk the answer upward, spending one number per step.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with nums and value.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "nums has 1 to 20 integers from -100 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "value is an integer from 1 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

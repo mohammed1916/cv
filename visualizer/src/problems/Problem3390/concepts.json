@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest streak of passes between players in each team, using the pass records.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Order the passes by time and count the longest run of consecutive passes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Both players of a pass must appear in teams.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Both players of a pass must appear in teams.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each pass is [from, MM:SS, to].",
+      "visual": "sequence"
+    },
+    {
+      "text": "Player ids are integers.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many queries can be processed in order, by removing values from the array in the allowed way.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each query removes a value if it is still available, and the processed count is returned.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Every value is an integer from 1 to 9.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and queries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 8 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Every value is an integer from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest time to reach the target when moves depend on the remaining power.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Finish the state with the least time next, expanding its neighbours until the target is reached.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each vertex has one integer cost.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with cost, edges, source, target and power.",
+      "visual": "graph"
+    },
+    {
+      "text": "cost holds 1 to 8 integers, one per vertex.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each cost is an integer from 1 to 6.",
+      "visual": "graph"
+    },
+    {
+      "text": "source and target are valid vertices.",
+      "visual": "graph"
+    },
+    {
+      "text": "power is an integer from 1 to 8.",
+      "visual": "graph"
+    }
+  ]
+}

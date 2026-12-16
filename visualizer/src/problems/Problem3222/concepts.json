@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide which player wins a coin game, by checking whether the coin counts allow a complete turn.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each turn removes a fixed set of coins, and the player who cannot move loses.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "x must be 1 to 40 and y must be 1 to 80.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with integers x and y.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x must be 1 to 40 and y must be 1 to 80.",
+      "visual": "sequence"
+    }
+  ]
+}

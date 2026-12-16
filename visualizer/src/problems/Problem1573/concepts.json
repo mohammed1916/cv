@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to cut a binary string into three parts that each hold the same number of ones.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the positions of the ones and check that they split evenly into three groups.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the number of ones is not divisible by three, there are no valid cuts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is a string of 3 to 12 characters, each 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

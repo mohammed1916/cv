@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest index sequence in word1 that matches word2, allowing at most one mismatch.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk word1 and greedily match word2 letters, spending the one allowed mismatch when needed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Word2 must be shorter than word1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word1 is up to 30 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "word2 is lowercase letters and shorter than word1.",
+      "visual": "sequence"
+    }
+  ]
+}

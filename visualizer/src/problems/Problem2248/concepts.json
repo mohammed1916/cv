@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the values that appear in every array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how many arrays hold each value, then keep the values whose count equals the array count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value repeated inside one array counts only once for that array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use between 1 and 6 arrays, each with 1 to 8 distinct integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

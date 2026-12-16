@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most edges that can be removed while both travellers can still cross the graph.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Add the shared edges first, then count the private edges each traveller still needs.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each traveller needs every node connected through their own usable edges.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 6 nodes.",
+      "visual": "graph"
+    },
+    {
+      "text": "There are 1 to 10 edges, each [type, u, v] with type 1, 2 or 3.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edge endpoints are different nodes from 1 to n.",
+      "visual": "graph"
+    }
+  ]
+}

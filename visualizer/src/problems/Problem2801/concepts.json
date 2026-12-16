@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the stepping numbers between low and high, where neighbour digits differ by one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build digit by digit, tracking the previous digit and whether the upper bound still limits the choice.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number with a leading zero is not counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "low and high are digit strings of 1 to 4 digits with no leading zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "low must not be greater than high.",
+      "visual": "sequence"
+    }
+  ]
+}

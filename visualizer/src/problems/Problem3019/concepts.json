@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the key changes, where a change of letter case alone does not count.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Lowercase each letter and compare it with the one before it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A change between upper and lower case of the same letter is not a key change.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 100 English letters only.",
+      "visual": "sequence"
+    }
+  ]
+}

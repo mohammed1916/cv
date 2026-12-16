@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Assign four tasks to each processor so the latest finish time is as early as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Pair the largest tasks with the earliest processor times, then take the worst finish.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "processorTime has 1 to 3 values, each from 0 to 1000.",
+      "visual": "bars"
+    },
+    {
+      "text": "tasks has four entries per processor, each from 1 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide which of two sensors has the faulty reading, given one dropped value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test each sensor as the faulty one and check whether a single dropped index explains its readings.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "sensor1 and sensor2 are each a list of 2 to 10 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each reading is an integer from 0 to 99.",
+      "visual": "bars"
+    },
+    {
+      "text": "Both sensor lists must have the same length.",
+      "visual": "sequence"
+    }
+  ]
+}

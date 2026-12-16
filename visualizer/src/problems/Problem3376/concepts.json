@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum time to break every lock, where each lock has a strength and the energy grows each minute.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the factor for the current set of broken locks, then pick the faster next lock.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "strength has 1 to 8 integers from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is an integer from 1 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

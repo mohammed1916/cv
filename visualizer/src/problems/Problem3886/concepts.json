@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the divisors whose equal blocks can be rotated into sorted order.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each divisor of the length, split the array into equal blocks and test whether rotations can sort them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A block can rotate freely, but blocks cannot swap places.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make all values equal to 1 with the fewest operations, using gcd steps on neighbours.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the shortest run of neighbours whose gcd is 1, then count the extra steps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values are integers from 1 to a fixed maximum.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object like nums with a list of values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to a fixed maximum number of values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to the visual's maximum.",
+      "visual": "sequence"
+    }
+  ]
+}

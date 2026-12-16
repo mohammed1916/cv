@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest cost of moving between indices for each query.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run a cheapest-cost search for each query, linking neighbours by value.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums is a strictly increasing list of 2 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is a [start, end] pair of valid indices.",
+      "visual": "sequence"
+    }
+  ]
+}

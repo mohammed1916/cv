@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest stable subarray length possible after at most a given number of edits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window and track how many edits each window would need.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the capped length, with integers from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "maxC is an integer from 0 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

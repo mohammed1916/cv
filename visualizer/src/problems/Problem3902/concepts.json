@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the zigzag sum of each level of a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Sum each level in alternating directions, stopping at the first node missing the needed child.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A missing child stops the zigzag at that node.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The tree has at most 12 nodes with values from -9 to 9, given level by level with nulls.",
+      "visual": "tree"
+    }
+  ]
+}

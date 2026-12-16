@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the odd and even transaction totals for each date.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group transactions by date and add each amount to that date’s odd or even total.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each amount is a non-negative integer.",
+      "visual": "grid"
+    },
+    {
+      "text": "transaction_date is non-empty text.",
+      "visual": "grid"
+    }
+  ]
+}

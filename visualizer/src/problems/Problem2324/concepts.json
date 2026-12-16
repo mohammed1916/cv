@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find each user's top products by spending.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Price each sale, total spending per user and product, and keep the top products for each user.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Ties at the top are kept together.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each table has 1 to 30 rows with the named columns.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

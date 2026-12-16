@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute a sum of products over magical sequences using counts of set bits.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk the bit positions and track the number of copies used and the set-bit count.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with m, k and nums.",
+      "visual": "grid"
+    },
+    {
+      "text": "m is 1 to 6 in this visualization.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is between 1 and m.",
+      "visual": "grid"
+    },
+    {
+      "text": "nums has 1 to 6 entries in this visualization.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each entry of nums is 1 to 100000000.",
+      "visual": "grid"
+    }
+  ]
+}

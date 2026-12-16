@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays in which the target value appears more than half the time.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track a running balance where the target adds one and other values subtract one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 0 to 3.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 0 to 3.",
+      "visual": "sequence"
+    }
+  ]
+}

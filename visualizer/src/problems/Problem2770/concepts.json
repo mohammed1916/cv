@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most jumps that can reach the last index when each jump's value difference stays within the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each index in order, keep the largest jump count reached from any earlier index it can jump to.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the last index cannot be reached, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from -20 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 0 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

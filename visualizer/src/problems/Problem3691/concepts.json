@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total value of up to k subarrays, using the widest subarray from each left end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each left end, record its widest subarray, and pick the best combination.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k is an integer from 1 to the visual's limit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the visual's limit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to the visual's maximum of non-negative integers.",
+      "visual": "sequence"
+    }
+  ]
+}

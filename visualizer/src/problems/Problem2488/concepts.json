@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose median is exactly k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each subarray, sort its values and read the middle one, counting the ones that equal k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A subarray that contains k but has the wrong middle value does not count.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The median of an even-length subarray is the lower middle value.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an array of 1 to 30 values with the same rules as the visual.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer that must appear in the array.",
+      "visual": "bars"
+    }
+  ]
+}

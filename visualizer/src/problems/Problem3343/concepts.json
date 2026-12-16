@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the balanced permutations of the digits, modulo 1000000007.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the digits into two groups with matching odd and even sums, then count the arrangements.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The count is reported modulo 1000000007.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a digit string of 2 to 10 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

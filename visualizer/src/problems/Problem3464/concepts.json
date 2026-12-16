@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest minimum distance that k points on a square's edge can keep apart.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Binary search the distance; for each guess, search for k boundary points that stay that far apart.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Every point must lie on the boundary of the square.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "side is from 1 to 10, and points lie on the boundary with integer coordinates.",
+      "visual": "grid"
+    }
+  ]
+}

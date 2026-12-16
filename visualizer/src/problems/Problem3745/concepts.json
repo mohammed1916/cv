@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value of a three-term expression formed by removing one element and combining the other two.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each index removed, take the two largest of the remaining values and score the expression.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every index can be the one subtracted, so each is tested.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 16 integers from -20 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

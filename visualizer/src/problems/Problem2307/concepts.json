@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the division equations contradict each other.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Link names with weighted union-find and compare ratios whenever two names share a group.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 10 equations, each naming two lowercase variables.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each value is a positive number up to 10 with at most 2 decimals.",
+      "visual": null,
+      "note": "A single ratio has no matching visual."
+    }
+  ]
+}

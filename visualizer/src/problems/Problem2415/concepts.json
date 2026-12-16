@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "In a perfect binary tree, reverse the node values on every odd level.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Read the tree level by level and reverse the values on each odd depth.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "root has 1, 3, 7 or 15 entries, which is a perfect binary tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from 0 to 100 with no nulls.",
+      "visual": "tree"
+    }
+  ]
+}

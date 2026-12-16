@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs whose XOR value falls inside the low-to-high range.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use a binary trie to count the values below each limit.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 whole numbers from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "low and high are whole numbers with low at most high and high at most 60.",
+      "visual": null,
+      "note": "Two limits have no matching visual."
+    }
+  ]
+}

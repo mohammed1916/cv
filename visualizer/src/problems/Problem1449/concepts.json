@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number whose digit costs add up exactly to the target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Record, for each cost up to the target, the most digits that reach it exactly.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the target cannot be paid exactly, the answer is the string 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "cost must hold exactly 9 integers, one for each digit 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each digit cost is an integer from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 1 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

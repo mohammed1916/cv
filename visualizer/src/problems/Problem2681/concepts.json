@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the power of every non-empty group of heroes, where a group's power is its strongest value squared times its weakest.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the strengths, then carry a running factor so each new hero adds its contribution to every group it can lead.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The sort lets each hero be the strongest of a group in a fixed way.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The total is reported modulo 1000000007.",
+      "visual": null,
+      "note": "a modulus rule"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 strengths.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each strength is an integer from 1 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

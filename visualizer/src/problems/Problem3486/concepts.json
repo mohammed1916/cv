@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest path in a tree where each step follows the rule on the node values, using a depth-first search.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk down each branch, tracking the path length and the values, and keep the best.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Edge endpoints are distinct nodes from 0 to n minus 1.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each edge is [u, v, length].",
+      "visual": "tree"
+    },
+    {
+      "text": "Edge endpoints are distinct nodes from 0 to n minus 1.",
+      "visual": "tree"
+    },
+    {
+      "text": "Edge lengths are integers from 1 to 9.",
+      "visual": "tree"
+    }
+  ]
+}

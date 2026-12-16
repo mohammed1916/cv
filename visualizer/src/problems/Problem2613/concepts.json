@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the beautiful pair of points with the smallest distance.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Sort points by x, then query the two trees for the nearest partner on each side.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Ties are broken by the smallest index pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 have the same length, from 2 to 8.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each coordinate is a whole number from -9 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

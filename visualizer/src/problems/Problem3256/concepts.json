@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place three rooks so no two share a row or column, maximising the sum of their cell values.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each set of three rows and each column choice, keeping the best sum.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Only one rook can sit in each row and each column.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 3 to 6 rows and 3 to 6 columns of integers from -9 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

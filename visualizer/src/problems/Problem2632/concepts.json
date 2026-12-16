@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect arguments across several calls until enough have arrived, then run the function once.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep appending arguments in each call; when the count reaches the arity, call the function with them.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Extra arguments past the arity are not needed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arity is from 1 to 4, with up to 6 calls of up to 3 integers each.",
+      "visual": "sequence"
+    }
+  ]
+}

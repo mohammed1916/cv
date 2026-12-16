@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Move a robot from corner to corner of a coin grid, collecting the most money.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill each cell with the best total from the cell above or to the left, adding its coins.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "coins has 1 to the visualization cap of rows, each with the same number of cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Coin values are integers from -10 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

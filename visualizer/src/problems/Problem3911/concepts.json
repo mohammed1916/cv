@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer each query with the k-th smallest even number that remains in a range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Remove the even values that are excluded and read the k-th remaining value.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {\"nums\": [...], \"queries\": [[l, r, k], ...]}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must have 1 to 8 entries for the visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must be strictly increasing integers from 1 to 60.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 6 queries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [l, r, k].",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest prime that can be a running sum of consecutive primes, up to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the next prime to the running sum until it passes n.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A running sum past n stops the scan.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 500 in this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an answer array from the bitwise OR of neighbouring values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute each entry from its pair of adjacent values.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

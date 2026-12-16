@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill each missing product quantity with zero.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each row for a null quantity and write 0 where one is missing.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A row that already has a quantity is left unchanged.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "products has 1 to the row cap, each with a non-empty name.",
+      "visual": "grid"
+    },
+    {
+      "text": "quantity and price are integers or null.",
+      "visual": "grid"
+    }
+  ]
+}

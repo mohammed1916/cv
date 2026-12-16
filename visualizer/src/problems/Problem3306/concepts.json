@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the vowel substrings that contain at least k consonants by using a sliding window.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count windows with at least k consonants, then subtract those with at least k plus one.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Give word as 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Give word as 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 4.",
+      "visual": "sequence"
+    }
+  ]
+}

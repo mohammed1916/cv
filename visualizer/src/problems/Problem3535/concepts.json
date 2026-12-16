@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer unit conversion queries through a tree of conversion factors.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Use weighted union-find to get the factor between any two units.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Converting back uses the reciprocal of the factor.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 8 units, with n - 1 conversions joining different units.",
+      "visual": "graph"
+    }
+  ]
+}

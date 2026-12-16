@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest total from an activation order that respects each element's limit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Activate elements in any order while the active count stays under each limit, adding values to the total.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Once the active count reaches x, elements with a limit at or below it stop counting.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "value and limit have equal length, from 1 to 8 elements, with integer values from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

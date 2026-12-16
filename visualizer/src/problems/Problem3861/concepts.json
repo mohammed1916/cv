@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest box that still fits the item.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Scan the boxes and keep the smallest capacity that is at least the item size; the lowest index breaks ties.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If no box is large enough, the answer is -1.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "capacity has 1 to 12 values, and the item size is an integer from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

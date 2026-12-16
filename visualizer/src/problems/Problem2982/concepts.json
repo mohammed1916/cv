@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest special substring that appears at least three times, by counting runs of each letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the occurrences of each run length for each letter, and return the longest qualifying length.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "s has 3 to 60 characters in this visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s must be a string.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must contain lowercase English letters only.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must have 3 to 60 characters for this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

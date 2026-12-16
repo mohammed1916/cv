@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Delete a customer’s type 1 orders when that customer also has a type 0 order.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find the customers who have a type 0 order, then drop only their type 1 rows.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Orders rows have order_id, customer_id and order_type.",
+      "visual": "grid"
+    },
+    {
+      "text": "order_type must be 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

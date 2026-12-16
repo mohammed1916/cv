@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest letters to insert so that the word becomes a run of the repeated pattern a, b, c.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the word while expecting a, then b, then c, and insert the missing letter each time the expected one does not come.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A word that already follows the pattern needs no insertions.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each insertion moves the expected letter forward, so the count is the number of gaps.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "word is 1 to 40 letters, each a, b or c.",
+      "visual": "sequence"
+    }
+  ]
+}

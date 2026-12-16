@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the horizontal line that crosses the most segments of a zigzag chart.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Try each height that a point sits on or that lies between two neighbouring points, and count how often the line meets the chart.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A point that sits on the line counts once.",
+      "visual": "graph"
+    },
+    {
+      "text": "A segment counts when the line crosses its height inside its span.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "y has 2 to 12 integers, each from 0 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Adjacent values must differ, so every segment is a real slope.",
+      "visual": "graph"
+    }
+  ]
+}

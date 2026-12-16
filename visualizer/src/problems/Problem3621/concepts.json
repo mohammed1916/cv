@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the integers up to n whose popcount depth equals k.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Group numbers by popcount using binomial counts, then apply the depth rule to each group.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A depth of one is reached by any popcount that is a power of two.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 1 to the cap, and k is from 0 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Walk forward through positions, earning each value minus a penalty x whenever the parity changes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each position, take the best earlier score, subtracting x if the parity differs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The walk starts at position 0 with its own value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is an integer from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

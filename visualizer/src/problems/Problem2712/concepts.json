@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make every character of a binary string equal using prefix or suffix flips, at the lowest total cost.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each boundary between neighbours; a mismatch costs the cheaper of flipping the prefix or the suffix.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Matching neighbours cost nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The string has 1 to 30 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Only the characters 0 and 1 are allowed.",
+      "visual": "sequence"
+    }
+  ]
+}

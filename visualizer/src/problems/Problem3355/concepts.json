@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the queries can reduce every value in nums to zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each query as a range decrement and count how many queries cover each position.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A position is decremented once for each query that covers it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 0 to 5.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries has 1 to 6 [l, r] pairs inside nums.",
+      "visual": "sequence"
+    }
+  ]
+}

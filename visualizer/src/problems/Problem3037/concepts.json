@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the start index of the pattern in a bit stream without rereading bits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read one bit, then fall back on the failure table when the next bit does not extend the match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A bit that starts no prefix leaves the state at 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "pattern is 1 to 12 binary digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "stream is 1 to 60 binary digits and must contain the pattern.",
+      "visual": "sequence"
+    }
+  ]
+}

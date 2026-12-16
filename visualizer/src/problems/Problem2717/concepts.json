@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Move 1 to the front and n to the end with the fewest adjacent swaps.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find where 1 and n sit, then count the swaps needed to bring each one to its end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If n sits before 1, one swap is saved when they cross.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 50 integers forming a permutation of 1 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split intervals into the fewest groups so that no two intervals in one group overlap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by start time, then place each interval in a group that is free, or open a new one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "intervals holds 1 to 10 [start, end] pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each start and end is an integer with 1 <= start <= end <= 30.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add a delay to the arrival hour, wrapping past 24.",
+    "visual": null,
+    "note": "A single number has no matching visual."
+  },
+  "next": {
+    "text": "Read the new hour from the sum, using the remainder after 24.",
+    "visual": null,
+    "note": "A single number has no matching visual."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "arrivalTime is a whole number from 1 to 23.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "delayedTime is a whole number from 1 to 24.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

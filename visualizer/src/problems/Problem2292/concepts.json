@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the number of orders that match a purchase rule.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "next": {
+    "text": "Check each order row against the purchase date column.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "boundaries": [
+    {
+      "text": "Rows with a different purchase date are not counted.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Orders has 1 to 30 rows, each with all the required columns.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    },
+    {
+      "text": "purchase_date is a YYYY-MM-DD text value.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ]
+}

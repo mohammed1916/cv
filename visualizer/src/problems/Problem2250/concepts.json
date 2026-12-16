@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query point, count the rectangles that contain it.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Put each rectangle into the bucket for its height, sort each bucket by length, then count the rectangles that reach the point.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A rectangle counts only when both its length and its height reach the point.",
+      "visual": "graph"
+    },
+    {
+      "text": "Points on an edge of a rectangle are still inside it.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "rectangles and points each hold 1 to 12 entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Lengths and x values are from 1 to 100, heights are from 1 to 100, and y is from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

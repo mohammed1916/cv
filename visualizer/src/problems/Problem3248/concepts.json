@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the final cell after a list of up, down, left and right moves.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the row and column through each command, then encode the cell as row times n plus column.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A move that would leave the grid is not allowed.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 8, with 1 to 40 commands each UP, DOWN, LEFT or RIGHT.",
+      "visual": "grid"
+    }
+  ]
+}

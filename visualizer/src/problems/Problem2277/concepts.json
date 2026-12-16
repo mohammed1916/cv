@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the nearest shared node for each query on a tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Lift each query node toward the root until the two paths meet.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A tree on n nodes has exactly n minus one edges.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object like {\"n\":5,\"edges\":[[0,1]],\"queries\":[[0,3,4]]}.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each edge is [a, b] with distinct nodes below n.",
+      "visual": "tree"
+    },
+    {
+      "text": "The edges must connect every node into one tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each query is [start, end, node] with nodes below n.",
+      "visual": "tree"
+    }
+  ]
+}

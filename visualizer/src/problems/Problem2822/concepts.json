@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Invert an object so each value maps to the list of keys that held it.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Add each pair to the inverted map, appending a key when its value repeats.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "pairs holds 1 to 12 [key, value] pairs with unique string keys.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each value is a string or an integer.",
+      "visual": "grid"
+    }
+  ]
+}

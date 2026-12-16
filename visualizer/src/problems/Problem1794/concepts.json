@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the matching letter pairs between the two strings whose start positions are closest together.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each start in s with each start in t, keeping the smallest index gap seen and how many pairs reach it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no letter occurs in both strings, the count is 0.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "t has 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

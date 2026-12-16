@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to choose k non-overlapping segments on a line of n points.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a Pascal triangle of binomial values and read the entry for 2k endpoints chosen from n plus k minus 1 slots.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Segments may share an endpoint, which is why the slot count is n plus k minus 1.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 12.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 1 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

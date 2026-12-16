@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether every row of a 0/1 grid can be made all zeros by flipping whole rows and columns.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Normalize each row against its first bit and check that the rows match.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The grid is at most a fixed size with only 0 or 1 values.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of 0/1 rows, e.g. [[1,0],[0,1]].",
+      "visual": "grid"
+    }
+  ]
+}

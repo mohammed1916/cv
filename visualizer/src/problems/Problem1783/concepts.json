@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the players who won at least one Grand Slam title.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Stack the four tournament columns into rows, then count wins per player.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A player with no wins is left out.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Players and Championships each have 1 to 12 rows.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each player has an integer id and a name.",
+      "visual": "sequence"
+    }
+  ]
+}

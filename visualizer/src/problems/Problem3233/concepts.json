@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the numbers in a range that have exactly three divisors.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use the fact that such numbers are squares of primes.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use integers with 1 <= l <= r <= 200.",
+      "visual": "sequence"
+    }
+  ]
+}

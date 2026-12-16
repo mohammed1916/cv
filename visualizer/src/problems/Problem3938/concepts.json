@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Two walkers start from a grid corner and move in opposite vertical directions to maximise the cells they both visit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Step both walkers one column at a time and track the best total for each row pair.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid has 2 to 8 rows and 2 to 8 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cell values are integers from -100 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer range counts by popcount depth while points are updated.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Keep one tree per depth so an update and a range count each take logarithmic time.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums and queries.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each value is an integer from 1 to 10^15.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each query is [1, l, r, k] or [2, idx, val].",
+      "visual": "bars"
+    },
+    {
+      "text": "A count query is [1, l, r, k] with l <= r inside the array.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is from 0 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

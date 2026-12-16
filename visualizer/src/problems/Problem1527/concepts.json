@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the patients who have a condition code starting with DIAB1.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Split each condition text on spaces and test each code’s prefix.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Patients has at most 12 rows with an integer patient_id, a patient_name and a conditions text.",
+      "visual": "grid"
+    }
+  ]
+}

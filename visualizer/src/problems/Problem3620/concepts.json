@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest lowest edge cost of a route that stays within the budget k through online nodes.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Search the minimum edge cost allowed, then run a cheapest-route pass over online nodes in topological order.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "An edge touching an offline node is never used.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "online has 2 to 10 flags, and the first and last nodes are always online.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is [from, to, cost] within the edge cap.",
+      "visual": "graph"
+    }
+  ]
+}

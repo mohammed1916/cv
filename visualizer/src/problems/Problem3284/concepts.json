@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add up every consecutive run that rises by one or falls by one.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep two running runs, one rising and one falling; each position extends them and adds their sums.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A position that breaks a run starts a new run.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

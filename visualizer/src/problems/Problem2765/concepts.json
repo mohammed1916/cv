@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray that goes up and down by exactly one each step.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend a run while each step alternates direction by one, and restart when it breaks.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single value is the shortest valid run.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 integers, each from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

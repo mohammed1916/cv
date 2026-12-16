@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the valid substrings that appear between stars and walls, in the given order of letters.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Reveal letters in the given order and count the substrings that match the rule at each step.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Order must list each index of s exactly once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is non-empty lowercase letters up to the visualization limit.",
+      "visual": "sequence"
+    },
+    {
+      "text": "order is a permutation of the indexes of s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 1 to one billion.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

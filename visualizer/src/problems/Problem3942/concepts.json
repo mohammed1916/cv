@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Using whole-array reversal and left rotation, find the fewest operations that sort a permutation.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search outward from the permutation, applying reversal or rotation, until the sorted order appears.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If the sorted order is never reached, the answer is -1.",
+      "visual": null,
+      "note": "A short rule; shown in the text."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The permutation has 1 to 8 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value from 0 to n minus 1 appears exactly once.",
+      "visual": "sequence"
+    }
+  ]
+}

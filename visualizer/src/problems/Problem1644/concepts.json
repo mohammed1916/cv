@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest common ancestor of two values in a binary tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk up from each target and return the first node that both paths reach.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If one target is an ancestor of the other, that target is the answer.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "root is a level-order list of 1 to 15 entries, with null for a missing node.",
+      "visual": "tree"
+    },
+    {
+      "text": "The root cannot be null and node values must be unique integers.",
+      "visual": "tree"
+    },
+    {
+      "text": "A child cannot sit under a missing parent.",
+      "visual": "tree"
+    },
+    {
+      "text": "p and q must both be present in the tree.",
+      "visual": "tree"
+    }
+  ]
+}

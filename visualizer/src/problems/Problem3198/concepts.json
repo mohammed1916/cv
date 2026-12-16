@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Group the cities by state from the table, listing each state's cities once.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk the rows and add each city to its state's set.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each state and city pair appears only once.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object whose keys name the tables.",
+      "visual": "grid"
+    },
+    {
+      "text": "state and city are text.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each state and city pair appears only once.",
+      "visual": "grid"
+    }
+  ]
+}

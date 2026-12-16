@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest turns needed to dial a number on a circular dial of ten digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move from each digit to the next one, taking the shorter direction around the dial.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A digit can be reached in either direction; the shorter one is taken.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is exactly ten decimal digits.",
+      "visual": "sequence"
+    }
+  ]
+}

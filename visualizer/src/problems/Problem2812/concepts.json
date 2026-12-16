@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum safeness factor by computing each cell's distance to the nearest thief with a breadth-first search.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Search from the thieves outward, then find the best path that stays as far from them as possible.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A grid cell with a thief has safeness zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid is a rectangle of cells with thieves marked.",
+      "visual": "grid"
+    }
+  ]
+}

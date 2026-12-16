@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rebuild the smallest palindrome from the letters of s.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each letter, put half of each count on the left in alphabetical order, and mirror it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An odd-count letter goes in the centre.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 60 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be a palindrome.",
+      "visual": "sequence"
+    }
+  ]
+}

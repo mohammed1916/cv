@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "In a rooted tree with node values, pick a connected subtree with distinct digits that maximises total value.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Process nodes children first, merging child scores, and add a node's value when its digits are distinct.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "vals has 1 to 8 entries, each an integer from 1 to 999.",
+      "visual": "tree"
+    },
+    {
+      "text": "par has the same length, with par[0] = -1 for the root.",
+      "visual": "tree"
+    },
+    {
+      "text": "The parent array must form a tree rooted at node 0.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the sum of the k best window values in each window of nums.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the window and keep the sorted window values.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Windows that are too short are not formed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to the visualization cap of integers, each from -1000000 to 1000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is from 2 to the length of nums, and k * x is at most the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

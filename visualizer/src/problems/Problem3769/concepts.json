@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort the values by their binary reflection, breaking ties by the original value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Reverse the binary digits of each value to get its key, then sort the pairs by that key.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal keys keep the smaller original value first.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

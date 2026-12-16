@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report driver and ride counts for each month from three linked tables.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "next": {
+    "text": "Join accepted rides to their ride and driver rows.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "boundaries": [
+    {
+      "text": "A ride that was never requested cannot be accepted.",
+      "visual": null,
+      "note": "No table view exists yet."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Drivers, Rides and AcceptedRides are tables, and join dates and request dates are YYYY-MM-DD.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    },
+    {
+      "text": "Every accepted ride_id must exist in Rides.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ]
+}

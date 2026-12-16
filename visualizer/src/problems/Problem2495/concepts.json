@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose product is even.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the last even value; every subarray starting at or before it qualifies.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values, each from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

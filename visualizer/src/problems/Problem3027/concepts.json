@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count valid pairs of points where no other point lies inside the rectangle between them.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Sort the points, then for each left point scan rightward and keep the best bound.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 2 to 12 distinct points with coordinates from 0 to 50.",
+      "visual": "grid"
+    }
+  ]
+}

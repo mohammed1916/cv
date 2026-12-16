@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of words made of the same set of letters, ignoring repeats.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Turn each word into its set of letters and add the number of earlier words with that same set.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Words with different letter sets never pair.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 12 words.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 10 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

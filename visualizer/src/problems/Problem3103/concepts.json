@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the three most used hashtags in a date range.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Keep tag rows in the date range, count each hashtag once per tweet, and rank them.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A hashtag counts once per tweet, even when it repeats inside that tweet.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Tweets has 1 to 12 rows, with tweet_date in YYYY-MM-DD form.",
+      "visual": "sequence"
+    }
+  ]
+}

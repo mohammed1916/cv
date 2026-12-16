@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest minimum gap between k chosen candies.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the prices and test whether a candidate gap can fit k candies.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A candidate gap too large for k candies is rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "price has 2 to 12 integers from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 2 up to the number of prices.",
+      "visual": "sequence"
+    }
+  ]
+}

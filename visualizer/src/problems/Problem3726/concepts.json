@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute a result from the digits of n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the digits of n and combine them.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 10^12.",
+      "visual": "sequence"
+    }
+  ]
+}

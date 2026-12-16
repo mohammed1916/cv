@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the right triangles whose corners are all ones in a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each one, multiply the other ones in its row by the other ones in its column, and add them up.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A corner needs one other one in its row and one in its column.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The grid has 1 to 6 rows of equal width, each cell a 0 or a 1.",
+      "visual": "grid"
+    }
+  ]
+}

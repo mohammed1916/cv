@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the numbers can be split into two groups with equal product.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Test whether a subset multiplies to the target value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A subset with the target product is found and the search stops.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 8 distinct integers from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 1 to 10^10 in this view.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a service that returns the sum of the values next to a given cell in a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Store each value's row and column once, then answer each call by reading its neighbours.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Cells on the edge have fewer neighbours to add.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is square with side 3 to 5.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are distinct whole numbers from 0 to side squared minus one.",
+      "visual": "grid"
+    },
+    {
+      "text": "calls has 1 to 12 entries, each naming a known value.",
+      "visual": "sequence"
+    }
+  ]
+}

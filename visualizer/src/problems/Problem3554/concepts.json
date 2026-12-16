@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "From purchase records, list pairs of categories that users often buy together.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group each user's purchases by category, then count how often each pair of categories appears together.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A pair counts once per user, however often they buy.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use at most 10 products and 20 purchases.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each product has an integer id and a non-empty category.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each purchase names a product_id that exists in product_info.",
+      "visual": "grid"
+    }
+  ]
+}

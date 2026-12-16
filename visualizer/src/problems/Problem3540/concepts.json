@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest time by which a traveller has visited every query house, moving between houses with forward and backward costs.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run a shortest-time search over states of house and visited set, taking the cheaper move at each step.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each query house must be visited, and the search stops once all are done.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 8 houses, and forward and backward have length n.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each travel cost is an integer from 1 to 9.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each query is a house from 0 to n minus 1, with 1 to 6 queries.",
+      "visual": "graph"
+    }
+  ]
+}

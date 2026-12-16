@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest sum score that the array reaches at one split point.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the prefix sums up to each split point and keep the best one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A split point is only compared with the best score so far.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer with magnitude at most 100.",
+      "visual": "sequence"
+    }
+  ]
+}

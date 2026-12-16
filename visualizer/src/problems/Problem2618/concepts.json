@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an object is an instance of a class by walking its prototype chain.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Move one step up the chain at a time, and return true once the target class is found.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Primitives are never instances of a class in this check.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with chain, target and primitive.",
+      "visual": "sequence"
+    },
+    {
+      "text": "chain is a list of at most 8 class names, nearest first.",
+      "visual": "sequence"
+    },
+    {
+      "text": "primitive is true or false.",
+      "visual": "sequence"
+    }
+  ]
+}

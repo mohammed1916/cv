@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the mountains that no other mountain's slope hides.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn each peak into a ground interval and check it against the others.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There is a list of 1 to 8 [x, y] peaks.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each x is from 0 to 40 and each y from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

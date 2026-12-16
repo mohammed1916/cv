@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the days that are not in any meeting.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Merge overlapping meetings into busy blocks, then subtract the busy days from the total.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Two meetings that touch on the same day join one block.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "days is an integer from 1 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "meetings has 1 to 8 [start, end] pairs with 1 <= start <= end <= days.",
+      "visual": "sequence"
+    }
+  ]
+}

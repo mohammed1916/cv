@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange the values into the smallest order using only swaps within a limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group values into connected blocks where swaps are allowed, then sort each block in place.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value can only move within its own block.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from 1 to 50, and limit is from 0 to 50.",
+      "visual": "sequence"
+    }
+  ]
+}

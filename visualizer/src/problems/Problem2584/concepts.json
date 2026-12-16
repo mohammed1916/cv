@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the split point where the product on the left shares no prime with the product on the right.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track how far each prime reaches to the right, then choose the first safe cut.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two products are coprime only when no prime divides both.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to a capped length of values from 1 to a capped maximum.",
+      "visual": "sequence"
+    }
+  ]
+}

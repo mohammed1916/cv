@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the earliest second by which every index can be marked, given a schedule of change events.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search on the second, and for each candidate check whether a deadline schedule works.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If even the last second cannot mark everything, the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 4 values, each an integer from 0 to 3.",
+      "visual": "sequence"
+    },
+    {
+      "text": "changeIndices has 1 to 8 entries, each a 1-based index into nums.",
+      "visual": "sequence"
+    }
+  ]
+}

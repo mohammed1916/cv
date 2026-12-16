@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the reorderings of an array that build the same binary search tree.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Split on the first value, count the left and right orders, and combine them.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The original order is left out of the count.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums lists 1 to the maximum allowed values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "Values must be distinct.",
+      "visual": "sequence"
+    }
+  ]
+}

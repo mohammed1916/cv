@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest amount reachable after two days of currency conversions.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Find the best rate into each currency for one day, then apply it on the next day.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Currency codes are 1 to 3 uppercase letters.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each day has at most 5 pairs, with one positive rate per pair.",
+      "visual": null,
+      "note": "Rates are numbers, so no visual fits."
+    }
+  ]
+}

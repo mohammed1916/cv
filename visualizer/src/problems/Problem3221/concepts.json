@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum hopping score over an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep a convex hull of lines and query the best line at each value.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums is an array of 1 to 10 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Replace each node of a binary tree with the sum of its cousins' values.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Group nodes by depth, sum each level, and subtract each node's siblings.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Every value must belong to the tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "root must be a level-order array of 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Node values are integers from 1 to 100, or null.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest product of a path from the top-left to the bottom-right cell moving right or down.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep both the largest and smallest product reaching each cell, since a negative value flips the sign.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Every row must have the same number of cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cell values are integers from -4 to 4.",
+      "visual": "grid"
+    }
+  ]
+}

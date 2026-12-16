@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the prefix position with the most useful split for a list of integers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep the numbers with running totals and compare each split point.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a nums list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 10 integers for the visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a whole number from -9 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The total of nums must be nonnegative.",
+      "visual": "sequence"
+    }
+  ]
+}

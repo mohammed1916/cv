@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the customers who are loyal: enough purchases in a recent window.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Count each customer's purchases inside the window ending at the chosen day, and keep those at the minimum.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "The window ends on the chosen day and includes it.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "asOf is 1 to 60, window is 1 to asOf, and minOrders is 1 to 5.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a list of record and total-score calls, returning null for each record and the running sum for each total query.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the recorded pairs in order, and sum the stored values for each total-score query.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The first call must be record.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "operations and arguments have the same length, from 1 to 12 calls.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each call needs two integers in its argument pair.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The object must have exactly the keys operations and arguments.",
+      "visual": "sequence"
+    }
+  ]
+}

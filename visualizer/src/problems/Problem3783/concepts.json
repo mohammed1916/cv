@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the absolute difference between a number and its digit-reversed value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the reversed value one digit at a time, then take the difference.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Leading zeros in the reversed value drop away.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 100000.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

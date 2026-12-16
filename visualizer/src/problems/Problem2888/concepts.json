@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Stack two tables with the same columns into one table, first table rows then second.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Keep every row of the first table in order, then append every row of the second.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each table is an array of objects with exactly the columns student_id, name and age, up to a row cap.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

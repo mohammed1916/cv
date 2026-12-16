@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a valid adjacent pair of digits whose counts match their digit values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each adjacent pair of digits and return the first one that qualifies.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "s must be a string of 2 to 40 digits.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with exactly one key, s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s may contain only the digits 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s must be a string of 2 to 40 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

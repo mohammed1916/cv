@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Capitalize the words in each text row, following the rules for hyphens and spaces.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Lowercase each row, then capitalize the first letter after each space or hyphen.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Digits and hyphens split words the same way spaces do.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "content has at most 12 rows with unique content_id values.",
+      "visual": "grid"
+    },
+    {
+      "text": "content_text is 1 to 40 letters, digits, spaces or hyphens.",
+      "visual": "sequence"
+    }
+  ]
+}

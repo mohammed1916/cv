@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest bit changes that turn one integer into another, where each change clears one set bit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Compare the bits of n and k from the top, and count the changes needed, or report that k needs a bit n lacks.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n and k are integers from 0 to 255 in this view.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the least penalty route through the grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Settle the cheapest unsettled state and expand it.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The bottom-right cell is the goal and ends the search.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m and n make a grid of 2 to 16 cells, and penalty matches its size.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each penalty is an integer from 0 to the value cap.",
+      "visual": "grid"
+    }
+  ]
+}

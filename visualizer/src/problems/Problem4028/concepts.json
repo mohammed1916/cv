@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each rotation, price every mirrored letter pair by the shorter walk around the alphabet, and keep the cheapest total.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Rotate the string one step at a time, and for each rotation total the cost of matching mirrored pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The cheapest of the walks around the alphabet is used for each pair.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

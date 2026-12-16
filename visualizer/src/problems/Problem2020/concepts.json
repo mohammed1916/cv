@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the accounts that never subscribed to a stream in 2021 by checking the two tables.",
+    "visual": "grid",
+    "note": "Table rows are shown as a grid."
+  },
+  "next": {
+    "text": "Filter the subscriptions to 2021, then list accounts with no matching stream.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each table needs 1 to 12 rows in this visual.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with Subscriptions and Streams tables.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each table row must contain the required columns.",
+      "visual": "grid"
+    }
+  ]
+}

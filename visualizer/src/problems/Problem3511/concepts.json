@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make every window of length three or more have a positive sum, with the fewest replacements.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan windows left to right, and when one is not positive, replace its right end with a large value.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A replaced position already covers every window that ends there.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The array has 1 to 10 integers, each from -9 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

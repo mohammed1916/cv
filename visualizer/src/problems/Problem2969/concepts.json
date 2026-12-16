@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum cost to buy every fruit, where buying fruit i covers the next i fruits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute cost from the end: each purchase adds its price to the cheapest later choice.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "prices has 1 to 20 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each price is an integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

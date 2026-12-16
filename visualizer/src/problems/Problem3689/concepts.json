@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick values from an array to maximise a total value across k selections.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Find the largest and smallest values, then build the total from the best choices each round.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers from -100 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to 10.",
+      "visual": "bars"
+    }
+  ]
+}

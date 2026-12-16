@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Tally the values in each queried range and accept it when exactly k distinct values each appear an even number of times.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count each value in the range, then check how many distinct values have even counts.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 14 integers from 0 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is an integer from 1 to 10, and start is a valid [l, r] range inside nums.",
+      "visual": "grid"
+    }
+  ]
+}

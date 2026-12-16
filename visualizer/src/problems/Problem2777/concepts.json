@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the dates from start to end, stepping by a fixed number of days.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start at the first date and add the step in days until the end is passed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The end date appears only when the steps land on it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Dates use the form YYYY-MM-DD and the step is 1 to 31 days.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The range is kept within about a year.",
+      "visual": "sequence"
+    }
+  ]
+}

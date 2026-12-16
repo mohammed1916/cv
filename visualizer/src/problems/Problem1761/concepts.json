@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest degree among all connected trios of nodes, where degree counts edges leaving the trio.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Check each triple of nodes that are all joined to one another and add up their outside connections.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If the graph has no connected trio, the answer is -1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 3 to 10.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges holds at most 25 pairs of nodes from 1 to n.",
+      "visual": "graph"
+    },
+    {
+      "text": "An edge cannot join a node to itself, and each pair of nodes appears at most once.",
+      "visual": "graph"
+    }
+  ]
+}

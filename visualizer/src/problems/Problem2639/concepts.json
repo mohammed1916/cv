@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the widest entry in each column of a grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Measure each cell's length and keep the largest for each column.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid is a rectangle of whole numbers, with 1 to 100 rows and columns.",
+      "visual": "grid"
+    }
+  ]
+}

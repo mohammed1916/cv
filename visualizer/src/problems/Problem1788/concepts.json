@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove flowers so the kept garden has the largest total beauty, keeping its endpoints valid.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark two flowers with the same beauty as endpoints and keep the best span between them.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "flowers has 2 to 12 beauty values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each beauty value is an integer from -20 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "At least two flowers must share a beauty value to act as endpoints.",
+      "visual": "sequence"
+    }
+  ]
+}

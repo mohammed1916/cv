@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide the winner of Nim from the heap sizes.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "XOR all heap sizes; a nonzero total means the first player can force a win.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "An empty total of zero means the second player wins.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 6 heaps, each an integer from 0 to 15.",
+      "visual": "bars"
+    }
+  ]
+}

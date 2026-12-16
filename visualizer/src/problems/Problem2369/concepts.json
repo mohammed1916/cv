@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an array can be split into consecutive pieces that each have two or three equal or consecutive values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each prefix, mark whether it can be split, using the pieces that end just before it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The empty prefix counts as valid, so a piece can start at the beginning.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 10 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each integer is from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value that any subsequence of the list can form with XOR.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build a basis from the values, then take the largest element of the span.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that is already in the span adds nothing to the basis.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 integers from 0 to 10^9.",
+      "visual": "sequence"
+    }
+  ]
+}

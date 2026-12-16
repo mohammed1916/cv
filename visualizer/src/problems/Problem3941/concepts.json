@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the password is valid.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each character against the allowed set and the length limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A character outside letters, digits and the four symbols is rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The password has 1 to 60 letters, digits, or the symbols ! @ # $.",
+      "visual": "sequence"
+    }
+  ]
+}

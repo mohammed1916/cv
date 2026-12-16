@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Minimize the array sum by choosing which operations apply to each element, with the fewest uses.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each element's possible results are listed, and the best combination is kept.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k is an integer from 1 to 15.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums, k, op1 and op2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 15.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 1 to 6 integers from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

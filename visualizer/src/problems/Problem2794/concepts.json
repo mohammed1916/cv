@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build an object from parallel key and value lists, where the first occurrence of each key wins.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the keys in order and assign a value only when the key is not already present.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A repeated key keeps the value from its first position.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with keys and values arrays of the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "keys has 1 to 12 entries, each a string, integer or boolean.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest difference between two digits in a substring.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Search substrings where one digit has an odd count and another an even, nonzero count.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A substring whose counts fail the rule is skipped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s has 3 to 16 digits from 0 to 4, and k is from 1 to the length of s.",
+      "visual": "sequence"
+    }
+  ]
+}

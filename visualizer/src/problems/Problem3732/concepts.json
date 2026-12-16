@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best product after replacing exactly one value in an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each replacement value and keep the largest product of the array.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a nums list.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 3 to 8 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

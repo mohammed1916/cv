@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether the message contains any banned word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put the banned words in a set and check each message word against it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Matching is on whole words, not on parts of a word.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "message and banned_words each have 1 to 8 lowercase words of up to 12 letters.",
+      "visual": "sequence"
+    }
+  ]
+}

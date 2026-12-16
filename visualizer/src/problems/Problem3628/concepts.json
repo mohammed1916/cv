@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most LCT subsequences possible after inserting one letter into a string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the base L, C and T subsequences, then test where the inserted letter helps.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is a string of 1 to 30 uppercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

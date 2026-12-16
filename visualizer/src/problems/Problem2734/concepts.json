@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest string reachable by changing one contiguous run of letters to the previous letter each.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the first letter that is not a, then extend the run to the end of the non-a letters and shift each letter back once.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If every letter is a, the last letter becomes z.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a string of 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest increment and duplicate operations that bring the sum up to k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each number of duplicates and count the increments needed for the lowest total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A duplicate repeats a value, so it can add a lot to the sum in one step.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is an integer from 1 to 200.",
+      "visual": "sequence"
+    }
+  ]
+}

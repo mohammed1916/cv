@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the XOR of every pairing of one value from each list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use the parity of each list's length to see which values appear an odd number of times, then XOR those.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A list with an even length cancels out, so its values contribute nothing.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 each have 1 to 6 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

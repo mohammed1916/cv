@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn an infix expression into a binary tree whose leaves are numbers.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Scan tokens: numbers become leaves, operators wait on a stack until precedence allows a join.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Parentheses open a barrier that the matching bracket closes.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The expression has 1 to 21 characters from digits, + - * / and parentheses, with no spaces.",
+      "visual": "sequence"
+    }
+  ]
+}

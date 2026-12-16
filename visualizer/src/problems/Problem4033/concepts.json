@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer whether a range has exactly k distinct values, each appearing an even number of times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each value's parity and the distinct values inside each query range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears an odd number of times fails the query.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to the length cap of values, each from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries holds 1 to the query cap of [l, r] pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

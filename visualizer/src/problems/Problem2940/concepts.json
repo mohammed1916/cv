@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query pair of buildings, find the first building to the right that is taller than both.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "From the later building, scan right for the first building taller than the higher of the two heights.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If the two buildings are the same, the answer is that building's index.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "heights holds 1 to 10 buildings, each an integer from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries holds 1 to 6 pairs of valid building indices.",
+      "visual": "sequence"
+    }
+  ]
+}

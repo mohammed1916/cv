@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subsequence whose sum equals the target.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the best length for every reachable sum, updating the table with each value.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums must be 1–12 integers from 1 to 30 (the search is shown in full).",
+      "visual": "grid"
+    },
+    {
+      "text": "target must be an integer from 1 to 30.",
+      "visual": "grid"
+    }
+  ]
+}

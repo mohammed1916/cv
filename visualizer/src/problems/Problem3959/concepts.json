@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check a number against a digit-square rule.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the squares with the digit sums.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is between 1 and 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

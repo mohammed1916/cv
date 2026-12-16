@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the binary palindromes from 1 up to n.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count palindromes by bit length, adding all lengths below n’s and the ones that fit under n.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The number 0 counts as the palindrome \"0\".",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 0 to 10^15.",
+      "visual": "sequence"
+    }
+  ]
+}

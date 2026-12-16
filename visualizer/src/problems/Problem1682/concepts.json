@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the longest palindromic subsequence that uses only letters that never repeat between its layers.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Solve each window of the string with one outer letter blocked, then try each matching outer pair as the next layer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no valid palindrome exists, the answer is 0.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each extra layer doubles the length, so the layer count is tracked as well.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is one string of 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Surrounding quotes, if any, are removed before the check.",
+      "visual": null,
+      "note": "a text rule"
+    }
+  ]
+}

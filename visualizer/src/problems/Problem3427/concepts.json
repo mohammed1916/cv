@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each index, add the values reached back by that index's own value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use prefix sums to read each window in one step, then add the window sums.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A window is clipped at the start of the array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

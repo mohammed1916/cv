@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the maximum star sum in a graph, where a star is a centre plus some neighbours.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "For every centre, add its largest neighbour values up to the limit.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "vals is an array of 1 to 10 integers.",
+      "visual": "graph"
+    },
+    {
+      "text": "Values are integers from -100 to 100.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges is a list of at most 20 pairs.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is a pair of node numbers.",
+      "visual": "graph"
+    }
+  ]
+}

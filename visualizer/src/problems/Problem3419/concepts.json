@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest maximum edge weight that still connects the graph within the threshold.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Binary search over sorted weights and test whether the graph stays connected.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with n, edges and threshold.",
+      "visual": "graph"
+    },
+    {
+      "text": "n must be an integer from 2 to 8 for this visualization.",
+      "visual": "graph"
+    },
+    {
+      "text": "threshold must be an integer from 1 to n - 1.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges must contain 1 to 16 [from, to, weight] entries.",
+      "visual": "graph"
+    }
+  ]
+}

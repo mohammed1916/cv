@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the arrays of length n where each element divides the next and values stay within the cap.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count divisor chains, then choose where repeated values are placed.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Each element divides the next one, so the chain only grows by multiples.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 12, and max_value from 1 to 40.",
+      "visual": "grid"
+    }
+  ]
+}

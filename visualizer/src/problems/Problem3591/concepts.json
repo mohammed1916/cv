@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether any value in an array occurs a prime number of times.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value, then test each count for primality.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A count of one is not prime.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

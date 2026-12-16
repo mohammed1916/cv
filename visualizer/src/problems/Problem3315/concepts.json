@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each prime, find the smallest value x where x OR (x + 1) equals it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the prime's bits from the top, clearing the lowest run of ones.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 primes from 2 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

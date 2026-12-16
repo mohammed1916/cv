@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest k for which the array fits the operation limit.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search k, counting the operations each candidate needs against its limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A candidate k is valid when its operation count is within the limit k times k.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers, each from 1 to 60.",
+      "visual": "sequence"
+    }
+  ]
+}

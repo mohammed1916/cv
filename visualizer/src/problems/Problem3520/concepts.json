@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest threshold for which the number of value pairs within a gap limit reaches a target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try thresholds in order and count the pairs that stay within the gap at each one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 8 integers from -9 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 28.",
+      "visual": "sequence"
+    }
+  ]
+}

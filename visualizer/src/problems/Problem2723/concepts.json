@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Race two async results and report which settles first.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start both timers and let the first one to finish decide the outcome.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Equal delays give a tie, decided by the order of the race.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "a and b are integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "aMs and bMs are integers from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

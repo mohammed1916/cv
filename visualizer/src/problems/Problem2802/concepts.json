@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th number whose digits are only 4 and 7, in increasing order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Write k + 1 in binary, then map each bit after the leading 1 to 4 or 7.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Numbers are listed from smallest to largest, so each step is a count.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "k is a positive whole number, capped for the visualization.",
+      "visual": "sequence"
+    }
+  ]
+}

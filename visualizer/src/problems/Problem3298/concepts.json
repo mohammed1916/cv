@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count substrings of word1 that contain every letter of word2 at least as often as word2 does.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a window across word1, extend it until it covers word2, then count the ends that work.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "word1 has 1 to 16 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "word2 has 1 to 5 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

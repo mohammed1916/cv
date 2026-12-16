@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Design a memory allocator that gives the leftmost free block of a size and frees blocks by ID.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan memory left to right for the first free run long enough, mark it with the ID, and clear blocks on free.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 16.",
+      "visual": "sequence"
+    },
+    {
+      "text": "ops has 1 to 20 operations.",
+      "visual": "sequence"
+    },
+    {
+      "text": "allocate is [\"allocate\", size, id] with positive integers, and free is [\"free\", id].",
+      "visual": null,
+      "note": "A command format; no listed visual shows it."
+    }
+  ]
+}

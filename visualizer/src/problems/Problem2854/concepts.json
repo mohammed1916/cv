@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the steps total for each user and date, keeping the rows that match the required rule.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the steps rows by user and date, then combine them with the other table on that pair.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A user and date pair appears only once in the steps table.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each table has 1 to 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "steps_count is a whole number and steps_date is a YYYY-MM-DD date.",
+      "visual": "grid"
+    }
+  ]
+}

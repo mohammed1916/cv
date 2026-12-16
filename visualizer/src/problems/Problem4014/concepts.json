@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the lowest total price after applying each discount percentage to one price.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start with every price at full value, then apply each discount to the item it best fits.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each discount is used at most once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "prices and discounts each have 1 to 8 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each price is an integer from 1 to 100000, and each discount is an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

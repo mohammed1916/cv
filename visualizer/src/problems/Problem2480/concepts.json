@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair metal and nonmetal elements by the bonding rule in the table.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare each element's type and electron count with the others and list the bonded pairs.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Metalloids are not paired under this rule.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "elements has at most 14 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each symbol is a chemical symbol and each type is Metal, Nonmetal or Metalloid.",
+      "visual": null,
+      "note": "Field values; shown in the text."
+    },
+    {
+      "text": "electrons is an integer from 0 to 8.",
+      "visual": "bars"
+    }
+  ]
+}

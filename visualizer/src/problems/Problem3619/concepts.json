@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the islands in a grid of digit values, where each island's total is the sum of its cells.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Flood-fill each island from its first cell, adding each cell value to the total.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Every cell is an integer from 0 to 9.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row has 1 to 8 cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every cell is an integer from 0 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid is a table of 1 to 8 rows.",
+      "visual": "grid"
+    }
+  ]
+}

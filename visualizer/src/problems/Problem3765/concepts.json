@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether every prefix and every suffix of a number's digits is prime.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each digit prefix and each digit suffix for primality.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A single digit must itself be prime to pass.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is an integer from 1 to 10^9.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a square matrix has the shape of an X.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Test each cell: diagonal cells must be non-zero, and every other cell must be zero.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The matrix is square, with 3 to 6 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is a whole number from 0 to 9.",
+      "visual": "grid"
+    }
+  ]
+}

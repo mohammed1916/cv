@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count subarrays where a target value is the strict majority, by tracking a running balance.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the balance of matches and mismatches, and count the prefixes that give a majority.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each nums entry is an integer from 0 to 3.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with nums: an array of 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each nums entry is an integer from 0 to 3.",
+      "visual": "sequence"
+    },
+    {
+      "text": "target is an integer from 0 to 3.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum the values that beat the neighbours k steps away on each side.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each index, check the values k steps away on each side that exist, and add the good ones.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A value near the edge only checks the neighbours that exist.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 30 integers from 1 to 1000, and k is from 1 to half the length.",
+      "visual": "bars"
+    }
+  ]
+}

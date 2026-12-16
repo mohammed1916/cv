@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest deletions that make three strings equal by removing letters from the end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Find the longest shared prefix of the three strings, then delete everything after it in each string.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A shared prefix must start with the same letter in all three strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The shortest string is fully shared when every position agrees.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each of the three strings has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

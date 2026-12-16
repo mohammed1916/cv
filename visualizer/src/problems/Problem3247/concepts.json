@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subsequences that satisfy the rule, modulo 1000000007.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track how many subsequences reach each running value, adding one element at a time.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Counts are reduced modulo 1,000,000,007.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 16 integers, each from 0 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

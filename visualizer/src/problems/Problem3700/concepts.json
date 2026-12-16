@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count zigzag arrays of length n whose values stay between l and r.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the counts ending on an up step and on a down step for each value.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 3 to 12.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "l and r are whole numbers with 1 at most l, below r, and r at most 12.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

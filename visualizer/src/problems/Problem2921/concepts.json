@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose items to maximise profit from paired prices and profits.",
+    "visual": "sequence",
+    "note": "Wording comes from the frame labels only; check before use."
+  },
+  "next": {
+    "text": "Run a dynamic programme over the items, keeping the best profit for each budget.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "prices and profits each have 1 to 12 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "prices and profits must have the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -30 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

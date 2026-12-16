@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest append steps that turn nums1 into nums2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Pair values from both arrays in sorted order, paying the gap for each pair.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 holds 1 to 8 integers, and nums2 is one value longer.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are whole numbers from -100 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

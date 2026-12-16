@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest string that contains a, b and c as substrings by trying every order of the three.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each order is merged with overlaps, and the shortest valid result is kept.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each part is a string of 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with exactly the keys a, b and c.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each part is 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

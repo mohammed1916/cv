@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split the numbers into two groups that each sum to at least k, modulo a prime.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Track how many subsets reach each sum, then count the splits where both sides clear k.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "If the total is below twice k, no split works.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 10 numbers, each from 1 to 10.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to 12.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

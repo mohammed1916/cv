@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Process a list of events one by one and return the final value.",
+    "visual": "sequence",
+    "note": "Wording comes from the frame labels only; check before use."
+  },
+  "next": {
+    "text": "Process each event and update the running state.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

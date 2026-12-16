@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Insert the gcd of each neighbouring pair between them in a linked list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Take the gcd of a node and the node after it, then splice it in between.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each inserted value sits between the two nodes that produced it.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "head has 1 to 12 values, each an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

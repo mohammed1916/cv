@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the positions with at least k smaller values on both sides.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count smaller values before and after each position, then test both counts against k.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values, each from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 0 to 12.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

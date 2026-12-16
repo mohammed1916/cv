@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most queries that can be removed while the array still reaches all zeros.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each query can lower a range of values by one, so keep the ranges that are needed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each query range must stay inside the array.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 6 integers from 0 to 4.",
+      "visual": "bars"
+    },
+    {
+      "text": "queries has 1 to 7 [l, r] pairs with 0 at most l at most r below n.",
+      "visual": "sequence"
+    }
+  ]
+}

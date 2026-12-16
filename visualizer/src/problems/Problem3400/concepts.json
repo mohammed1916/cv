@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of matching positions after applying any right rotation to one array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each right rotation of nums2 and count the matches against nums1.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 have equal length, from 1 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are digits from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

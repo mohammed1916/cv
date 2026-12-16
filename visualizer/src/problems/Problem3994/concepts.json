@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sort values into three bands using adjacent swaps, leaving the order inside each band free.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each value, count the earlier values that must pass it, and add that to the swap total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The answer is the swap total modulo 1000000007.",
+      "visual": null,
+      "note": "Modular arithmetic, no picture."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "a and b are integers with 1 <= a < b <= 20.",
+      "visual": "sequence"
+    }
+  ]
+}

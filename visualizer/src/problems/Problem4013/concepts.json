@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose even and odd ratio falls in a range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track a running score of even and odd values and count matching prefixes.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with nums, a and b.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 12 numbers for the visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each number must be an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "a and b must be integers from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

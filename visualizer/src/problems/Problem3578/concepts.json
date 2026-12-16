@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the partitions of the array into parts with a bounded gap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add up the partitions that end with each valid part.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Longer parts to the left are also invalid once one is too wide.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 0 to 20, and the object has exactly the keys nums and k.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the user emails that follow a naming pattern and use one fixed domain.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Test each email’s name part and domain against the pattern, keeping the matches.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "users has at most 12 rows, each with an integer user_id and a text email.",
+      "visual": "grid"
+    }
+  ]
+}

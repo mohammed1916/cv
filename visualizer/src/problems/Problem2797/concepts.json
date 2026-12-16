@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill the placeholder slots of a bound argument list with the call arguments.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Replace each placeholder, in order, with the next call argument.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "bound and call each hold at most 6 values.",
+      "visual": "sequence"
+    }
+  ]
+}

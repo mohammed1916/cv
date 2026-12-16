@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Total each membership group's spending for each week of a month, showing empty weeks as zero.",
+    "visual": null,
+    "note": "Two linked tables; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Join purchases to memberships, bucket each purchase into its week, and sum per group.",
+    "visual": null,
+    "note": "Two linked tables; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with Users and Purchases tables.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "Users has 1 to 10 rows and Purchases has 1 to 12 rows.",
+      "visual": null,
+      "note": "A table of rows; no listed visual shows a table."
+    },
+    {
+      "text": "membership is Standard, Premium or VIP, and each purchase user must exist in Users.",
+      "visual": null,
+      "note": "A category and key check; no listed visual shows it."
+    }
+  ]
+}

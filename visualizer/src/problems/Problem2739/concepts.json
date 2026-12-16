@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the distance a truck travels using fuel from a main tank and an auxiliary tank.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each 5 litres used from the main tank can draw 1 litre from the auxiliary tank.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "mainTank is an integer from 1 to 100.",
+      "visual": "bars"
+    },
+    {
+      "text": "additionalTank is an integer from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the possible root nodes that make at least k guesses correct in a tree.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Re-root the tree and count the guesses that match each parent-child edge.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "edges lists 1 to 9 pairs for a tree.",
+      "visual": "graph"
+    },
+    {
+      "text": "The edges must form a tree: no cycles.",
+      "visual": "graph"
+    },
+    {
+      "text": "guesses lists 1 to 8 pairs [u, v].",
+      "visual": "graph"
+    },
+    {
+      "text": "Each guess appears at most once.",
+      "visual": "graph"
+    }
+  ]
+}

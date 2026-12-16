@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum number of colour changes on a tree path.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Walk the tree from node 0 and check each edge.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "An edge that repeats a node breaks the tree shape.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "edges is a list of pairs [u, v] with node labels from 0 to n minus 1.",
+      "visual": "graph"
+    },
+    {
+      "text": "The edges must connect all nodes into one tree, with at most the visualization cap of nodes.",
+      "visual": "graph"
+    }
+  ]
+}

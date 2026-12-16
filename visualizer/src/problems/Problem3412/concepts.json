@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pair each letter with its mirror letter across the alphabet and total the scores of the matched pairs.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the string left to right, pairing each letter with the nearest waiting mirror letter and scoring the distance.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A letter with no waiting mirror is saved for later.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the widest fence from the heights.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Test candidate heights and count the planks each one gives.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "heights is a list of 1 to 8 originals.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each height is an integer from 1 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

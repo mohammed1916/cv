@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to split n candies among three children with a per-child limit.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Pick the first child share and count the splits of the rest between the other two.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with n and limit.",
+      "visual": "bars"
+    },
+    {
+      "text": "n is an integer from 0 to 30.",
+      "visual": "bars"
+    },
+    {
+      "text": "limit is an integer from 0 to 30.",
+      "visual": "bars"
+    }
+  ]
+}

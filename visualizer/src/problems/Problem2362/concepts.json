@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the invoice table with line prices and report the invoice with the largest total.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "next": {
+    "text": "Join purchases to unit prices, sum line prices per invoice, and pick the top invoice.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [],
+  "inputRules": []
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the increase steps that make nums1 equal to nums2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn each difference into a count of k-sized steps.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A difference that is not a multiple of k cannot be fixed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums2 have equal length, from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 30, and k is an integer from 1 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

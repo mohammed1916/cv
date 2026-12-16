@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the team that beats every other team, if one exists.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count each team's losses; a team with no losses is the champion.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A team does not play itself, so the diagonal is always zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is square, with 2 to 10 teams.",
+      "visual": "grid"
+    },
+    {
+      "text": "Entries are 0 or 1 and the diagonal is 0.",
+      "visual": "grid"
+    }
+  ]
+}

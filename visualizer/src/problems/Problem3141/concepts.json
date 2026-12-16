@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each number, find the partner in the array that is farthest from it in Hamming distance, the count of differing bits.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Read each number as a fixed-length bit string, then find the partner whose bits differ in the most places.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Hamming distance counts positions where two equal-length bit strings differ.",
+      "visual": "grid"
+    },
+    {
+      "text": "A number can be paired with itself, which gives a distance of zero.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "m is an integer from 1 to the bit-length cap.",
+      "visual": "bars"
+    },
+    {
+      "text": "nums has 1 to the list cap of numbers, each from 0 to two to the m minus one.",
+      "visual": "sequence"
+    }
+  ]
+}

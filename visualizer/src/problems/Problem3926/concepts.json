@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join text chunks, split them into words at separators, and count how often each query appears as a whole word.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read the joined text character by character, ending a word at any separator, and count each query.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with chunks and queries lists.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "There are 1 to 4 chunks of lowercase letters, spaces and hyphens, at most 24 characters joined.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is a valid word with single hyphens between letters.",
+      "visual": "sequence"
+    }
+  ]
+}

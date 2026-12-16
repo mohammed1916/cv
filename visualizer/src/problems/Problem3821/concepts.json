@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the nth smallest integer that has exactly k one bits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Convert n to a zero-based rank, then pick each bit position from the top so the rank fits.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 6.",
+      "visual": "sequence"
+    }
+  ]
+}

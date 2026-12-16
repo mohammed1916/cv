@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count minutes where at least two overlapping employee shifts meet the stated rules.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep through the minutes and track how many shifts for each employee are active.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "EmployeeShifts has 1 to 12 rows with an integer employee_id.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each shift has whole-minute start_time before end_time.",
+      "visual": "sequence"
+    }
+  ]
+}

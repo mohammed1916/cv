@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest training hours needed to beat every opponent, given your energy and experience.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Beat opponents in a chosen order, training energy first whenever it falls short, and track the hours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Experience gained from each win raises the next experience check.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "initial_energy is an integer from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "initial_experience is an integer from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "energy has 1 to 8 opponents, and experience matches its length.",
+      "visual": "bars"
+    },
+    {
+      "text": "Opponent values are integers from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

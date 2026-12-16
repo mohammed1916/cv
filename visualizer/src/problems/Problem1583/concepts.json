@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the friends who are unhappy with the partner they were given.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "For each friend, check whether someone they prefer more also prefers them to their own partner.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is an even integer of at least 2 and at most the visualization limit of 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "preferences has n rows, and each row is a permutation of the other friends.",
+      "visual": "grid"
+    },
+    {
+      "text": "pairs has n / 2 entries, and each friend appears in exactly one pair.",
+      "visual": "graph"
+    }
+  ]
+}

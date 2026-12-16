@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the tallest tower stack that fits the height limits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Give each tower the largest unused height it can take.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "No unused height at least 1 means the answer is -1.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "limits has 1 to 8 integers from 1 to 15.",
+      "visual": "sequence"
+    }
+  ]
+}

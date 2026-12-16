@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add the minimum plus the maximum over every subarray of length up to k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Grow each subarray by one element, and add its minimum and maximum to the total.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from -50 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": "bars"
+    }
+  ]
+}

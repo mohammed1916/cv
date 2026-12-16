@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reduce an array to one value by applying a reducer from left to right with an initial value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Start from the initial value and combine it with each element in turn.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty array returns the initial value.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has at most 8 whole numbers from -9 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "init is a whole number from -99 to 99.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "fn is sum or squareSum.",
+      "visual": null,
+      "note": "A name choice; shown in the text."
+    }
+  ]
+}

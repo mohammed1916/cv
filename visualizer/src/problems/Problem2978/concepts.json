@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the coordinate pairs that have a mirror pair across the diagonal, including points on the diagonal.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Place each point on a grid of coordinates and check whether its swapped point also exists.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A point on the diagonal is its own mirror.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row has whole-number X and Y coordinates.",
+      "visual": "grid"
+    }
+  ]
+}

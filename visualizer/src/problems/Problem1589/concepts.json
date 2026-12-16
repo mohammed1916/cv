@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick an order of the numbers that gives the largest total of subarray products over the requests.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how many requests cover each position, then pair the largest values with the most covered positions.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A request covers every position from its start to its end.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is an array of 1 to 10 integers from 0 to 99.",
+      "visual": "bars"
+    },
+    {
+      "text": "requests has 1 to 8 [start, end] pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each request needs 0 at most start at most end, below nums length.",
+      "visual": "sequence"
+    }
+  ]
+}

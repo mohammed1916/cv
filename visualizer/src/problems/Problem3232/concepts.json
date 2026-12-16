@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether Alice wins a digit game where she picks one category and Bob takes the other.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Total the single-digit and double-digit numbers separately, then compare the two totals.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Alice takes the larger category, so a tie means she loses.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 10 integers from 1 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

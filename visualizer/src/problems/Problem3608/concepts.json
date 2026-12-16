@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest time at which keeping only the slower edges still leaves at least k components.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Try candidate times, keep the edges slower than each one, and count the components with union-find.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "An edge is kept only when its time is above the candidate.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 2 to 12 and edges holds at most 20 [u, v, time] triples.",
+      "visual": "graph"
+    },
+    {
+      "text": "Edge times are integers from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

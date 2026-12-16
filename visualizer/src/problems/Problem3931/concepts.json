@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether every pair of neighbouring digits differs by at most two.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each adjacent pair and stop at the first failure.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is 2 to 100 decimal digits.",
+      "visual": "sequence"
+    }
+  ]
+}

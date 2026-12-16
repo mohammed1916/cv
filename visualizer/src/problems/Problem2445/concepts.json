@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the nodes whose value is one after the toggles are applied.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Toggle the queried node, then pass each node's parity down to its children.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Toggling a node flips every node in its subtree.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 31 and queries lists at most 10 node numbers.",
+      "visual": "tree"
+    }
+  ]
+}

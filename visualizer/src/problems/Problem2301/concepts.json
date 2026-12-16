@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a short string can be matched inside a longer string, allowing some letters to be replaced.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Place sub at each start index and test each letter against the string, using the allowed replacements.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "sub has 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "mappings is a list of at most 10 pairs of single lowercase letters.",
+      "visual": "graph"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove exactly k balanced parentheses by walking the string with a stack.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Push each opening symbol and pop when a closing symbol matches, until k pairs are removed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "s has 1 to 30 parentheses.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with s and k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 5.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s has 1 to 30 parentheses.",
+      "visual": "sequence"
+    }
+  ]
+}

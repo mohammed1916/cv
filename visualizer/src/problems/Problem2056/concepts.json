@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the valid move combinations for up to three chess pieces that never share a square.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Give each piece a destination that clashes with no earlier piece, and count the complete combinations.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "pieces and positions each hold 1 to 3 entries, one position per piece.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each piece is a rook, queen or bishop.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each position is a [row, column] pair from 1 to 8.",
+      "visual": "grid"
+    },
+    {
+      "text": "Pieces must start on different squares.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest index span that covers three equal values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group indices by value, then compare each run of three indices and keep the smallest span.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears fewer than three times is ignored.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 16 integers, each from 1 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

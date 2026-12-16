@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Match a pattern against a board of digits, checking that the literal digits line up with the board.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Slide the pattern over the board and report each position where it matches.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Literal digits in the pattern must match the board exactly.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with board and pattern.",
+      "visual": "grid"
+    },
+    {
+      "text": "board is a rectangle of 1 to 6 rows and columns with digits 0 to 9.",
+      "visual": "grid"
+    },
+    {
+      "text": "pattern is a rectangle of digits or lowercase letters.",
+      "visual": "grid"
+    }
+  ]
+}

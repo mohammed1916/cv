@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count distinct subarrays of a sorted array whose sums are divisible by k.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Group equal values into runs; count partial first and last runs along with full middle runs.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Two subarrays with the same values count once.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a sorted list of 1 to 12 values, and k is from 1 to 10^9.",
+      "visual": "bars"
+    }
+  ]
+}

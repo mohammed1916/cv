@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Choose the highest-quality tower within a Manhattan radius of a centre, breaking ties by coordinate.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Measure each tower’s Manhattan distance to the centre and keep the best one inside the radius.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "towers has 1 to 12 [x, y, q] rows with values from 0 to 30.",
+      "visual": "grid"
+    },
+    {
+      "text": "center is a [cx, cy] pair with values from 0 to 30.",
+      "visual": "grid"
+    }
+  ]
+}

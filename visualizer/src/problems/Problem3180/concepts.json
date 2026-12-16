@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick reward values in an order that gives the largest total, where each reward can only be taken when it is less than the running total.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the set of reachable totals, and add each value to totals it can extend.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A reward larger than the current total cannot be taken yet.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values has 1 to 8 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each reward value is an integer from 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

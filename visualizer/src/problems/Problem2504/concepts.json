@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build a display name for each person by adding the first letter of their profession in brackets after the name.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read each row and join its name with the bracketed initial, then list rows by person id in descending order.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Rows are listed from the highest person id down.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with a Person list of at most 14 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each person_id is a unique whole number.",
+      "visual": "grid"
+    },
+    {
+      "text": "name and profession are letters only.",
+      "visual": "grid"
+    }
+  ]
+}

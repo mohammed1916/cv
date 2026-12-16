@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the substrings with at most k zeros by sliding a window across the binary string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend the right edge, and move the left edge when the zero count goes over k.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "k must be from 0 up to the length of s.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a binary string s and an integer k.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be from 0 up to the length of s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s may only contain the characters 0 and 1.",
+      "visual": "sequence"
+    }
+  ]
+}

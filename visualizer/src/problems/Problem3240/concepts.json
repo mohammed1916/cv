@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest cell flips that make a 0-1 grid symmetric under the row and column mirror rules.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare each cell with its mirror cells and count the mismatches that need one flip.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A cell that already matches its mirrors needs no flip.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is a non-empty array of rows, each with the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "The grid is at most the visual size limit on each side.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every cell must be 0 or 1.",
+      "visual": "grid"
+    }
+  ]
+}

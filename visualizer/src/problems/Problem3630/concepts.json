@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best total across three arrays with xor and and values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the three running values as each array is processed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Values are integers from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

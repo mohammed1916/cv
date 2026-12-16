@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether Alice wins a word-chain game where each played word must be larger than the one before.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "From the last word played, check each legal word for the mover, and see whether the other player is left without a move.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A player with no legal word loses.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "alice has 1 to 6 lowercase words of length 1 to 5.",
+      "visual": "sequence"
+    },
+    {
+      "text": "bob has up to 6 lowercase words of length 1 to 5.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Words in each list are distinct.",
+      "visual": "sequence"
+    }
+  ]
+}

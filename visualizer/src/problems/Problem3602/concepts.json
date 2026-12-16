@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join the hexadecimal form of n squared and the base-36 form of n cubed.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "next": {
+    "text": "Compute n squared and n cubed, then write each in its base.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "boundaries": [
+    {
+      "text": "Both conversions use only log n digits.",
+      "visual": null,
+      "note": "Digit strings; no view for them yet."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

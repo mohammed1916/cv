@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the x-sum of each window of size k, where only the x most frequent values count.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each value in the window, keep the top x, and add them up.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "k must be from 1 up to the length of nums.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each entry of nums is an integer from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use an object with an integer array nums and integers k and x.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k must be from 1 up to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

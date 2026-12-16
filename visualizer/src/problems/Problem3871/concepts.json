@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the commas needed to write every number up to n, one group of numbers at a time.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each group of numbers adds one comma per number, and the totals are summed.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "n is an integer from 1 to 1000000000000000.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n.",
+      "visual": "bars"
+    },
+    {
+      "text": "n is an integer from 1 to 1000000000000000.",
+      "visual": "bars"
+    }
+  ]
+}

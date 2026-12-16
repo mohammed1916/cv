@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer queries that XOR a range of values or reverse part of an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Apply each assignment or range update in order, then answer each range query on the current array.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers from 0 to 15.",
+      "visual": "sequence"
+    },
+    {
+      "text": "queries has 1 to 8 entries, each an assignment or range query.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Range queries need 0 <= left <= right < length.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Walk two parallel lanes of miles, collecting coins while choosing when to switch lanes, for the maximum total.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the best total on each lane at each mile, and let either lane switch at a mile into the other.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "lanes holds exactly two arrays of the same length, from 1 to 8 miles.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each mile value is an integer from -9 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

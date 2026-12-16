@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rotate only the non-negative values among their own positions, while negative values stay in place.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect the non-negative values and their positions, rotate the values, then write them back.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With no non-negative values, nothing moves.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values from -9 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is from 0 to 20.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

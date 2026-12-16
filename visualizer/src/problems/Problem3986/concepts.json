@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find how many seconds pass between two clock times on the same day.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn each HH:MM:SS reading into seconds past midnight and subtract the start from the end.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An end time earlier than the start is not allowed on the same day.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Times use the 24-hour HH:MM:SS format.",
+      "visual": "sequence"
+    }
+  ]
+}

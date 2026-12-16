@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the minimum absolute difference inside each sliding square submatrix.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Slide a k by k window across the grid and sort its distinct values to find the smallest gap.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A window with one distinct value has difference zero.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is rectangular, with 2 to 6 rows and columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Grid values are integers from 1 to 50.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is from 1 to the smaller grid side.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

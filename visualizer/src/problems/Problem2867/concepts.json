@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of nodes whose path has exactly one prime label.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Walk outward from each node and count the prime labels on the path.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "The input is a tree on n nodes with n minus one edges.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n and edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "n must be an integer from 1 to 10.",
+      "visual": "graph"
+    },
+    {
+      "text": "A tree on n nodes needs n - 1 edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge joins two labels from 1 to n.",
+      "visual": "graph"
+    },
+    {
+      "text": "The edges must form a tree without cycles.",
+      "visual": "graph"
+    }
+  ]
+}

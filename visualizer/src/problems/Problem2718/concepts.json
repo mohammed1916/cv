@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the total of the matrix after a list of row and column writes.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Process queries from last to first so that only the newest write to each row or column counts.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A row or column written earlier is skipped once it is overwritten.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n and m are from 1 to 6, with 1 to 10 queries of three integers each.",
+      "visual": "grid"
+    }
+  ]
+}

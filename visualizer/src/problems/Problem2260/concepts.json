@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the closest pair of equal cards by remembering the last index of each card value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each card, compare its index with the last seen index for that value and keep the smallest span.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A card with no earlier match has no pair to measure.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Card values are integers from 0 to 99.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 20 cards.",
+      "visual": "sequence"
+    }
+  ]
+}

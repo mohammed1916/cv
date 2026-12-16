@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track the layer with the most set cells while cells are set and unset.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Keep a heap of layer counts, then check the top entry against the true count of its layer.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Old heap entries are dropped when their count no longer matches.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to the cap, and calls holds setCell, unsetCell or largestMatrix operations.",
+      "visual": "sequence"
+    }
+  ]
+}

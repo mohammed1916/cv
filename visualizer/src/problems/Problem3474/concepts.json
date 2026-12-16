@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the smallest string that matches a pattern of T and F letters, starting from a of the right length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Adjust each letter that breaks the pattern, and keep the smallest result.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "str2 has 1 to 4 lowercase letters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with str1 and str2.",
+      "visual": "sequence"
+    },
+    {
+      "text": "str1 has 1 to 8 letters, each T or F.",
+      "visual": "sequence"
+    },
+    {
+      "text": "str2 has 1 to 4 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

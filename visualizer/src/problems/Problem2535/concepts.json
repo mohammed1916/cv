@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Subtract the digit sum of all numbers from their element sum.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add the numbers, add each digit of each number, then take the difference.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Digits are added one at a time, so 15 contributes 1 and 5.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 2000 integers, each from 1 to 2000.",
+      "visual": "bars"
+    }
+  ]
+}

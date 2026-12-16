@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the first value whose frequency is unique among all frequencies.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value, count how many values share each frequency, then pick the first with a unique one.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A frequency shared by two values is not unique.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 entries from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

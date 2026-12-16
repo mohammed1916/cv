@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest difference between two values that are at least x positions apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Insert values into a sorted set as the scan moves and query the nearest neighbour.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use {\"nums\": [...], \"x\": n}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 2 to 8 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Numbers are integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "x is an integer from 0 to the number of entries minus one.",
+      "visual": "sequence"
+    }
+  ]
+}

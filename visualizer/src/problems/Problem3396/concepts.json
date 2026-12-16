@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations that remove the first three elements until the rest of the array has no repeats.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan from the right, growing a set of distinct values, and stop at the first repeat.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "An empty remainder counts as distinct.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

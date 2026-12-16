@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest xor value that reaches the bottom-right cell.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the xor values that reach each cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Every row must be a non-empty array.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row must have the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each value must be an integer from 0 to 1023.",
+      "visual": "grid"
+    }
+  ]
+}

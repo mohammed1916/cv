@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count stable binary arrays with given counts of zeros and ones, where no run exceeds a limit.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill two tables for runs ending in zero and one, adding runs of at most the limit from the other table.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "zero, one and limit are integers from 1 to the visualization cap.",
+      "visual": "bars"
+    }
+  ]
+}

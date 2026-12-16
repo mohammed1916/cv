@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join a list of words in order so the final string is as short as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the best length for each first and last letter, and try joining the next word on either side.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A join drops one letter when the two touching letters match.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "words is an array of 1 to 8 strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each word is 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

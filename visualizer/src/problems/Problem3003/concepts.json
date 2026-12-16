@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most partitions possible after one change to the string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split each partition at its longest prefix with at most k distinct letters, and try each change.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is a whole number from 1 to 26.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

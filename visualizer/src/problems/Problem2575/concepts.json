@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the divisibility array of a digit string for a divisor.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Carry the remainder forward digit by digit and record whether each prefix divides evenly.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a digit string word and an integer m.",
+      "visual": "sequence"
+    },
+    {
+      "text": "word must be 1 to 30 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m must be an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

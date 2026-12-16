@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each cell, combine the row and column tallies of ones and zeros into one difference.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count ones and zeros in every row and column, then combine the four tallies for each cell.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "grid is rectangular, at most 6 by 6, with only 0 and 1 values.",
+      "visual": "grid"
+    }
+  ]
+}

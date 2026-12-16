@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange the bits of t so that the XOR with s is as large as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Give each bit of s the matching bit of t that makes a 1 in the XOR when one is left.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A bit of t can be used only once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are binary strings of the same length from 1 to 16.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each hall, merge events whose days overlap into one event with the earliest start and latest end.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort each hall's events by start day and join any event that starts before the current one ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Events that only touch at one day may or may not overlap, as the statement defines.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "HallEvents has at most 14 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row needs whole days with start_day at most end_day.",
+      "visual": "sequence"
+    }
+  ]
+}

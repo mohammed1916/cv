@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count permutations of 1 to n where each position and its value divide one another.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Try each value at each position and backtrack when a value fails the divisibility test.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is one integer from 1 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

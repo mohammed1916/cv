@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest wait before leaving that still gets you to the safehouse before the fire.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Use breadth-first search to find the minute each cell catches fire.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Binary search tests whether a given wait still lets you escape.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is a rectangle of 2 to 6 rows and 2 to 6 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells are 0 for grass, 1 for fire or 2 for a wall, and the start and safehouse are grass.",
+      "visual": "grid"
+    }
+  ]
+}

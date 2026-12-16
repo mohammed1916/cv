@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Add a callPolyfill method that runs a function with a chosen context and listed arguments.",
+    "visual": null,
+    "note": "Function behaviour; no shared view fits."
+  },
+  "next": {
+    "text": "Run the function with the given object as its context and the remaining values as arguments.",
+    "visual": null,
+    "note": "Function behaviour; no shared view fits."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "fn must be one of the sample functions, and args has 1 to 6 entries with an object first.",
+      "visual": null,
+      "note": "Function behaviour; no shared view fits."
+    }
+  ]
+}

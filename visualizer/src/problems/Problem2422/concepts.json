@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest merge operations that turn the array into a palindrome.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put one pointer at each end, and while the ends differ, merge the smaller end group into its neighbour.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "When the two end groups match, both pointers step inward at no cost.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The walk stops when the pointers meet, because the middle is then a palindrome.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an array of positive integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are positive integers up to 100 in this visualization.",
+      "visual": "bars"
+    }
+  ]
+}

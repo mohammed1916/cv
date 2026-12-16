@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest team of intervals that all overlap one centre interval.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each centre, count the intervals that share at least one point with it.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "intervals lists 1 to 12 [start, end] pairs from 0 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

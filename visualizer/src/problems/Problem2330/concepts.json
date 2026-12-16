@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a string can become a palindrome with at most two letter changes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk inward from both ends and count the mismatched pairs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A middle letter in an odd-length string never needs a change.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter 1 to the visualization's maximum number of lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

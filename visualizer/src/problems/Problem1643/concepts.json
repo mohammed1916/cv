@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the k-th path of a grid walk when moves are sorted with one direction first.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Pick each move by counting how many complete paths start with it, then subtract that count from k.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Each step removes paths, so the counts add up to the whole set of destinations.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "destination is [rows, columns] with integers from 1 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

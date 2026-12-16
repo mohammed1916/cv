@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the users whose first and last call on the same day were with the same person.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Turn each call into two directed rows, then rank each user's calls by time within each day.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A user with only one call that day has the same first and last call, so it counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with a Calls array of 1 to 12 rows.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each call row needs caller_id, recipient_id and call_time.",
+      "visual": "sequence"
+    }
+  ]
+}

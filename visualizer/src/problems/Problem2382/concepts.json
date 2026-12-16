@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest subarray sum after each removal in the removal order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Put removed values back in reverse order and merge them with present neighbours.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Merging neighbours joins their sums into one segment.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 8 integers, each from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "remove_queries is a permutation of the indexes 0 to n minus 1.",
+      "visual": "sequence"
+    }
+  ]
+}

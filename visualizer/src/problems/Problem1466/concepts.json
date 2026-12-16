@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the roads to reverse so every city can reach city 0.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Walk the roads outward from city 0 and count each road that points away from it.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A road that already points toward city 0 costs nothing.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use n cities, an integer from 2 to 12.",
+      "visual": "graph"
+    },
+    {
+      "text": "There are exactly n - 1 roads, each joining two different cities.",
+      "visual": "graph"
+    },
+    {
+      "text": "Every city must connect to city 0 when roads ignore direction.",
+      "visual": "graph"
+    }
+  ]
+}

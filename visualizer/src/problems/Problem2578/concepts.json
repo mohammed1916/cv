@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split the digits of a number into two numbers so that their sum is as small as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the digits and deal them alternately to the two numbers, smallest first.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Leading zeros are not allowed in either number.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "num is a digit string of 2 to 8 digits with no leading zero.",
+      "visual": "sequence"
+    }
+  ]
+}

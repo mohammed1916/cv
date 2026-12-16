@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest string that can be built from copies of AA, BB and AB pieces without a triple repeat.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Track the best length for each count of remaining pieces and the last piece used.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Input must be valid JSON, for example {\"x\": 2, \"y\": 5, \"z\": 1}.",
+      "visual": "grid"
+    }
+  ]
+}

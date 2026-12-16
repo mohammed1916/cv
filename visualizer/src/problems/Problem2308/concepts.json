@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Order users so that genders alternate as evenly as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each gender group, then fill alternating slots in order.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Genders has 1 to 30 rows with an integer user_id and a text gender.",
+      "visual": "grid"
+    }
+  ]
+}

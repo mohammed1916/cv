@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rank students by their total score.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Add up each student's three assignments and order the totals.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Ties are kept in input order.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Scores holds the required student rows with three assignment columns.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ]
+}

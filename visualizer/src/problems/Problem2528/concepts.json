@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place extra power stations so that the weakest city's power is as large as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Binary search on the target power, and for each candidate check greedily where new stations must go.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each city's power is the stations within range r of it, so neighbouring cities share stations.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "stations has 1 to 6 entries, each an integer from 0 to 5.",
+      "visual": "bars"
+    },
+    {
+      "text": "r is an integer from 0 to 2.",
+      "visual": "bars"
+    },
+    {
+      "text": "k is an integer from 0 to 4.",
+      "visual": "bars"
+    }
+  ]
+}

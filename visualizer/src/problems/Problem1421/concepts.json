@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Attach each query's NPV, using 0 when no matching row exists.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Look up each query row by its id and year pair in the NPV table.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A query with no NPV row gets 0 instead of being dropped.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is an object with NPV and Queries lists of at most 12 rows each.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every NPV row needs id, year and npv as integers.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every query row needs id and year as integers.",
+      "visual": "grid"
+    }
+  ]
+}

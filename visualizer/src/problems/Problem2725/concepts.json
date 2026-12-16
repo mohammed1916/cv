@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Stop a repeating interval once the cancel time is reached.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Run each tick at the period, and end the loop when time reaches the cancel point.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "periodMs is a whole number from 1 to 200.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    },
+    {
+      "text": "cancelMs is a whole number from 0 to 1000.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

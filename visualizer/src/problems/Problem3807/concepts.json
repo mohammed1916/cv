@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest repair threshold so that a short enough path exists after repairing cheap edges.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Try candidate thresholds in order, repair edges at or below each, and check the shortest path.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "If even repairing every edge is not enough, the answer is -1.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 10 nodes.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is [u, v, cost] with different endpoints below n.",
+      "visual": "graph"
+    },
+    {
+      "text": "Repair costs are integers from 0 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

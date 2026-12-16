@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest x at most n whose binary AND over [x, n] is zero.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Clear bits of n from the top until the AND becomes zero.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

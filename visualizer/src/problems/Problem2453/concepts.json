@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Pick a seed so that the most targets can be reached by adding a fixed space.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Group the targets by their remainder after dividing by the space, then pick the group with the most targets.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Ties go to the smallest seed.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 20 integers.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each num is an integer from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "space is an integer from 1 to 10.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

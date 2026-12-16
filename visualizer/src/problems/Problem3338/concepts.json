@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the second highest salary in each department, using the statement's rules.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group employees by department, find their distinct salaries, and keep the second highest.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A department with only one distinct salary has no second highest.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Employees has at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "emp_id is a unique integer, name and dept are text, and salary is a non-negative integer.",
+      "visual": "grid"
+    }
+  ]
+}

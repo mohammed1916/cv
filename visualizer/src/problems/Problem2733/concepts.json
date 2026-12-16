@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest and largest values of an array to report the spread used by the search.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan the array once and keep the lowest and highest values seen so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with an array nums, for example {\"nums\":[3,2,1,4]}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must have 1 to 100 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums values must be integers from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums values must be distinct.",
+      "visual": "sequence"
+    }
+  ]
+}

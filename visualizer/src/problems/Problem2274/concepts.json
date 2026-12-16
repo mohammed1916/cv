@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest run of consecutive floors that have no special floor.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the special floors, add marks just outside the range, and take the widest gap.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two neighbouring special floors give a gap of zero.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The floor range has at most 61 floors and bottom is at least 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "special has at most 12 floors, each inside the range.",
+      "visual": "sequence"
+    }
+  ]
+}

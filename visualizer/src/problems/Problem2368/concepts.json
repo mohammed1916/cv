@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the nodes reachable from node 0 without entering restricted nodes.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk outward from the root and skip any branch that enters a restricted node.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The edges form a tree on n nodes.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n, edges and restricted.",
+      "visual": "tree"
+    },
+    {
+      "text": "Use between 2 and 12 nodes.",
+      "visual": "tree"
+    },
+    {
+      "text": "A tree on n nodes has n - 1 edges.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each edge joins two different nodes from 0 to n-1.",
+      "visual": "tree"
+    },
+    {
+      "text": "The edges must form a tree with no cycles.",
+      "visual": "tree"
+    }
+  ]
+}

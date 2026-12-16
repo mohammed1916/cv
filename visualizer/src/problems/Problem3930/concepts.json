@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Insert values one at a time, and after each insert raise p to the power of the k-th largest value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the values sorted and read the k-th largest, then apply the power modulo a prime.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The exponent k must fit the current number of elements.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums holds up to 8 digits from 0 to 9.",
+      "visual": "bars"
+    },
+    {
+      "text": "p is an integer from 0 to 9.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "Each query is a value from 0 to 9 and a k within the current size.",
+      "visual": "sequence"
+    }
+  ]
+}

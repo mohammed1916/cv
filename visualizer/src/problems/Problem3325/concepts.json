@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the substrings where each letter appears at most k times.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend from each start, and once a letter reaches k, every later end counts.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Once a letter reaches k, every later end from this start counts.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

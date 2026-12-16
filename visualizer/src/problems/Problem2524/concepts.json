@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best frequency score over every window of length k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide the window; update each value's power term as values enter and leave, and keep the largest score.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The window must have length exactly k.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 whole numbers from 1 to 20, and k is from 1 to the length.",
+      "visual": "sequence"
+    }
+  ]
+}

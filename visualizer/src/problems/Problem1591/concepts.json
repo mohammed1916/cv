@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest brush strokes needed to paint a colour grid.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Choose a rectangle to paint first, then solve the smaller areas inside it.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The target is a non-empty rectangular grid.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each cell is a colour from 1 to 60, with a limited number of distinct colours.",
+      "visual": "grid"
+    }
+  ]
+}

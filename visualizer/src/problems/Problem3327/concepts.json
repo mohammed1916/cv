@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check which DFS strings on a tree read the same forwards and backwards.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree in DFS order, building each string and testing it.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "parent lists one parent per node, with the root at node 0 and parent -1.",
+      "visual": "tree"
+    },
+    {
+      "text": "s has one lowercase letter per node.",
+      "visual": "tree"
+    }
+  ]
+}

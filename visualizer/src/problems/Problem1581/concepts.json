@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count, for each customer, the visits that never produced a transaction.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Mark the visits with at least one transaction, then count the unmarked visits by customer.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A visit with two transactions is still one marked visit.",
+      "visual": "grid"
+    },
+    {
+      "text": "A customer with no silent visits is left out of the result.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "visits and transactions each have at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each visit row has a visit_id and a customer_id.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each transaction row has a transaction_id and a visit_id.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill each cell with the number of distinct values on its two diagonals.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Compare the distinct values on the two diagonals through this cell.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A diagonal value that repeats is counted once.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is at most 6 by 6, rectangular, with integers from 1 to 50.",
+      "visual": "grid"
+    }
+  ]
+}

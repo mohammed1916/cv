@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most profit from assigning tasks to workers by skill.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Match each skill to its most profitable tasks, then test giving one extra worker to each task.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A worker can take only one task.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are 1 to 6 workers and 1 to 6 tasks, with skills from 1 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

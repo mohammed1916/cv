@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest substring that contains no forbidden string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Slide a left edge forward whenever the current window contains a forbidden string.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with exactly the keys \"word\" and \"forbidden\".",
+      "visual": "sequence"
+    },
+    {
+      "text": "word is 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use 1 to 6 forbidden strings.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each forbidden string is 1 to 4 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

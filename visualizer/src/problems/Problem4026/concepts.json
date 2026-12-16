@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether each worker can be assigned to a station in order, using the letters of two strings.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each worker, record the earliest and latest station positions that match, then check that the ranges line up.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no complete assignment exists, the input is rejected.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "workers is 1 to 8 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "stations is 1 to 16 lowercase letters and at least as long as workers.",
+      "visual": "sequence"
+    }
+  ]
+}

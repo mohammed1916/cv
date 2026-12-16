@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest bishop moves from a source square to a target square.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Spread outward from the source one diagonal slide at a time; the first wave to touch the target gives the answer.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A bishop cannot stop on a square it cannot reach by diagonal slides.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "source and target are [row, column] pairs on the board, and they must differ.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply replacement operations to an array, changing each old value to its new value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Map each value to its index, then overwrite that slot and move its table entry.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 distinct integers from 1 to 100.",
+      "visual": "sequence"
+    },
+    {
+      "text": "operations has 1 to 10 [old, new] pairs.",
+      "visual": "sequence"
+    }
+  ]
+}

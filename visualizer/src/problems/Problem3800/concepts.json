@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to turn the binary string s into t.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the mismatched positions and pair them when a swap or cross is cheaper than flipping.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each mismatch is fixed by exactly one of the three actions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are binary strings of the same length, from 1 to 40.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each cost is an integer from 1 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

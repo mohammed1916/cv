@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the integer points covered by at least one circle.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Scan every integer point in the box around the circles and test it against each circle.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A point exactly on a circle's edge counts as covered.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each circle is [x, y, r] with centre coordinates from -6 to 6 and radius from 1 to 4.",
+      "visual": "grid"
+    }
+  ]
+}

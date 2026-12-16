@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the valid numbers that use only the digits 1 and 2.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track the last-digit positions and keep the valid prefixes.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s has 1 to 20 characters, each 1 or 2.",
+      "visual": "sequence"
+    }
+  ]
+}

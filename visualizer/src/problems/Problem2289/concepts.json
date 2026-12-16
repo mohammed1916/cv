@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the rounds needed until no element is removed, where each round drops values smaller than their predecessor.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Use a stack of indices, pop earlier indices that are small enough, and record each step count.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

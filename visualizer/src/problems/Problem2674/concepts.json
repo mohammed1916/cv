@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split a circular list into two circular lists of nearly equal length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the nodes, then walk half the length and close each half into its own ring.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "With an odd count, the first half is one node longer.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "values holds 1 to 12 numbers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

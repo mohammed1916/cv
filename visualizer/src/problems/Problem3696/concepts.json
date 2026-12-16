@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the words that can be chained together using a shared letter pattern.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Link each word to the words that share its ending and follow the chain.",
+    "visual": "graph"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a list of 1 to 12 words.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each word is 1 to 8 lowercase letters.",
+      "visual": "graph"
+    }
+  ]
+}

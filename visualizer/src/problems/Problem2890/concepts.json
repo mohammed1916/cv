@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Reshape a wide sales table with one column per quarter into one row per product and quarter.",
+    "visual": null,
+    "note": "A table reshape; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Read each row of the wide table and write one long row for each quarter.",
+    "visual": null,
+    "note": "A table reshape; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "report is a list of 0 to the visualization cap of rows.",
+      "visual": null,
+      "note": "A table of rows; no listed visual shows a table."
+    },
+    {
+      "text": "Each row has exactly the product and quarter columns.",
+      "visual": null,
+      "note": "A row shape check; no listed visual shows it."
+    },
+    {
+      "text": "Quarter values are integers.",
+      "visual": "bars"
+    }
+  ]
+}

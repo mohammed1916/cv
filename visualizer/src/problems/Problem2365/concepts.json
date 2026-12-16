@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the day on which the last task finishes when repeats need a gap.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Process tasks in order; when a task comes too soon, jump the calendar forward to meet the gap.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A task type seen long ago needs no wait.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tasks has 1 to 24 integers from 1 to 20, and space is from 1 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

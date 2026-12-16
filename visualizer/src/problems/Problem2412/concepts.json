@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the least starting money that lets every transaction be paid in some order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each transaction as the last one and keep the largest money needed.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Cashback returns money after each payment and can cover later costs.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "transactions has 1 to 8 pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each transaction is [cost, cashback] with cost 1 to 20 and cashback 0 to 20.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest robbery capability that still allows enough non-adjacent houses to be robbed.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Binary search the capability; for each guess, walk the houses and skip the neighbour after each robbed one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Two adjacent houses can never both be robbed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 house values from 1 to 20, and k is within half the houses.",
+      "visual": "sequence"
+    }
+  ]
+}

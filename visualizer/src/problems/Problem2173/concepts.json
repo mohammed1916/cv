@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest streak of consecutive wins for each player by ordering matches by day.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk each player's matches in day order and reset the streak on any non-win.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A player plays at most one match per day.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Provide at most 20 matches.",
+      "visual": "sequence"
+    },
+    {
+      "text": "player_id and match_day are integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "result is Win, Draw or Lose.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the bitwise OR of the even numbers in the list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Keep the even values, then OR them one bit at a time.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 1 to 12 integers from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

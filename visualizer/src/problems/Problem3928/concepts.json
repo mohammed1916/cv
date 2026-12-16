@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest way to shop across towns connected by roads, where each road cost is scaled by a multiplier.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Compare each shop's price with the cost of reaching it by road, and keep the cheapest combination.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "Each pair of shops has at most one road.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "prices has 2 to 8 integers from 1 to 1000000000.",
+      "visual": "graph"
+    },
+    {
+      "text": "roads has at most 20 [a, b, cost, multiplier] entries with valid, different shop ids.",
+      "visual": "graph"
+    },
+    {
+      "text": "Road cost is 1 to 1000, and the multiplier is 1 to 100.",
+      "visual": "graph"
+    }
+  ]
+}

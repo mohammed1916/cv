@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the repeated and missing values in a grid of 1 to n squared.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Count how often each value appears in the grid, then find the one that repeats and the one missing.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A value that appears twice is the repeated one.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid is a square grid of integers, the same size as 1 to n squared.",
+      "visual": "grid"
+    }
+  ]
+}

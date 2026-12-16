@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct brands for each order's items, by mapping each item to its brand and tracking the set.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Index items to their brands, then count the distinct brands for each order.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each item needs a positive integer item id.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each item needs a positive integer item_id.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each item_brand is 1 to 10 letters.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each order needs a positive integer order_id.",
+      "visual": "bars"
+    }
+  ]
+}

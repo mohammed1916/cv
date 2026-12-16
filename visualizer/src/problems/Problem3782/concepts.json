@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the last integer left when the list of 1 to n is repeatedly thinned.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Delete from the left and the right on alternate passes, keeping the even positions.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each pass keeps every other value, so the list halves.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 200 in this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

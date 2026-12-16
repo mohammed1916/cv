@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the pair with the highest strength, where strength is the product divided by the square of its gcd.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Try every pair and score it; keep the highest.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A pair's score is a whole number.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 8 integers from 1 to 100000.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest subset that forms a power chain x, x squared, x to the fourth, and back down to x.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count how many values of each base form the chain, and keep the largest count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A chain needs each power present in the subset.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers in range.",
+      "visual": "sequence"
+    }
+  ]
+}

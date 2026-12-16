@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Simulate robots moving left or right until collisions remove some, then return the survivors' healths.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort by position and resolve collisions with a stack.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "positions, healths and directions must have the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Positions are distinct integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Healths are integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Directions use L and R only.",
+      "visual": "sequence"
+    }
+  ]
+}

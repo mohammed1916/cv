@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the distinct prime factors across the product of an array.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Collect the prime factors of every element into one set and report its size.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an array of 1 to 10 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 2 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

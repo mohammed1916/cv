@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a digit string reduces to a valid final pair.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Repeatedly combine adjacent digits and check the last two.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 3 to 30 digits.",
+      "visual": "sequence"
+    }
+  ]
+}

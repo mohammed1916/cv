@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Shrink a string by deleting repeated letters, keeping one of each distinct letter.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track which letters have been seen and return the count of distinct ones.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Only lowercase letters are allowed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with exactly the key s.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s is 1 to 20 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

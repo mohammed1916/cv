@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most profit from three indices whose prices strictly increase.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each middle index, record the best profit on each side and combine them.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "prices and profits each have 1 to 8 values, in the same length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is a whole number from -30 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

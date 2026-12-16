@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Make every root-to-leaf path in a complete binary tree have the same total, with the fewest increments.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Compare the two children, raise the cheaper side, then lift the node by its costlier child.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "The cheaper child is raised by the difference, so both children match.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an odd integer from 3 to 15, and cost has n integers from 1 to 9.",
+      "visual": "tree"
+    }
+  ]
+}

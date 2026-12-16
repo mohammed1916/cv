@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest seconds needed to walk a tree from vertex 0 and collect every apple.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk each subtree; a branch that holds an apple costs two seconds for the round trip.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A branch with no apple below it is skipped, so it costs nothing.",
+      "visual": "tree"
+    },
+    {
+      "text": "Vertex 0 is the start, so its own apple costs no travel.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 12.",
+      "visual": "tree"
+    },
+    {
+      "text": "There are exactly n minus 1 edges, so the input is a tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each edge joins two vertices from 0 to n minus 1 and creates no cycle.",
+      "visual": "graph"
+    },
+    {
+      "text": "has_apple has one true or false value for each vertex.",
+      "visual": "sequence"
+    }
+  ]
+}

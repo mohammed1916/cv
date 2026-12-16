@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compare the winner counts of two university tables and report which university wins.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Total the winners for each university and compare the totals.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Ties need the rule in the statement; the visual shows the totals side by side.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with a NewYork table and a California table.",
+      "visual": null,
+      "note": "Structure check only."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Mark which courses can reach which others by letting each course act as a stepping stone in turn.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "After all stepping stones are tried, answer each query by reading one cell of the reach table.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A course never lists itself as a prerequisite.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "There are between 2 and 8 courses.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each prerequisite and query is a pair of different course numbers.",
+      "visual": "grid"
+    },
+    {
+      "text": "Prerequisite pairs must be distinct, and the list holds at most 12 pairs.",
+      "visual": "grid"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove duplicate customer rows so only the first row for each email remains.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk the rows in order and keep a row only when its email has not been seen before.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Names may differ; the email alone decides a duplicate.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with a customers array of at most the teaching limit.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "customer_id is an integer, name is text and email is non-empty text.",
+      "visual": "grid"
+    }
+  ]
+}

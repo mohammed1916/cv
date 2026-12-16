@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many different pair sums can be made from the list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the values, then walk two pointers from the ends and record each pair sum in a set.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Repeated pair sums are counted only once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has an even number of values from 2 to 30.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 0 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

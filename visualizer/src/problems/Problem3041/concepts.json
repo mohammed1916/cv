@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest number of elements that become consecutive after one change per element.",
+    "visual": "sequence",
+    "note": "Wording comes from the frame labels only; check before use."
+  },
+  "next": {
+    "text": "Sort the values and compare each with the one before it.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": []
+}

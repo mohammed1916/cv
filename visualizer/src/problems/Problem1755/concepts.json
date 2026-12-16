@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find a subset of the numbers whose sum is closest to a goal value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Split the numbers into two halves and combine the sums each half can make.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with the keys nums and goal.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums needs 1 to 8 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums values are integers from -20 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "goal is an integer from -40 to 40.",
+      "visual": "sequence"
+    }
+  ]
+}

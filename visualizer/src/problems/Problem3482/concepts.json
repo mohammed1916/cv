@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute each employee's level, team size and budget from the manager table.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Climb each employee's manager chain to find the level, and count everyone below to find team size.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Exactly one employee has no manager, at the top.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "employees has 1 to 12 rows.",
+      "visual": "tree"
+    },
+    {
+      "text": "employee_id values are unique and every manager exists.",
+      "visual": "tree"
+    },
+    {
+      "text": "Exactly one employee has a null manager, and salaries are non-negative integers.",
+      "visual": "tree"
+    }
+  ]
+}

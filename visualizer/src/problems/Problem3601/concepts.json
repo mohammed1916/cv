@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the drivers whose fuel efficiency rose after a split date, with the gain rounded to two decimals.",
+    "visual": "grid",
+    "note": "Rule is the author's own reading of the table task; flagged as a draft."
+  },
+  "next": {
+    "text": "Split each driver's trips into before and after the date, then compare total distance per fuel in each period.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Trips on the split date count as late trips.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input has drivers, trips and an ISO split date.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each trip needs positive distance_km and fuel_used.",
+      "visual": "grid"
+    }
+  ]
+}

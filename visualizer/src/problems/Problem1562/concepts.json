@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the last step at which a run of exactly m ones still exists while the bits are switched on in a given order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "After each switch, read the run on each side of the new bit and merge them into one run.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If no run of length m ever appears, the answer is -1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Runs of the wrong length are tracked but do not count as an answer.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "arr has between 1 and 50 entries.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each arr value is an integer from 1 to n, and all values differ.",
+      "visual": "sequence"
+    },
+    {
+      "text": "m is an integer from 1 to n.",
+      "visual": "bars"
+    }
+  ]
+}

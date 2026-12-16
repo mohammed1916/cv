@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the permutations that have exactly the required inversions in each prefix.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each new position adds 0 up to i inversions to the table.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A count that breaks a requirement is dropped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 7, and requirements has 1 to 5 [end, count] pairs.",
+      "visual": "sequence"
+    },
+    {
+      "text": "count is between 0 and the most inversions a prefix can have.",
+      "visual": "sequence"
+    }
+  ]
+}

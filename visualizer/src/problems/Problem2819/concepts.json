@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Answer each query with the best total of prices sorted for the top chocolates.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each query, sort the per-chocolate values and sum the chosen ones.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A query with m equal to 0 has an empty choice.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "prices has 1 to 10 integers from 1 to 20.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is [k, m] with k from 1 to 20 and m from 0 to the number of prices.",
+      "visual": "sequence"
+    }
+  ]
+}

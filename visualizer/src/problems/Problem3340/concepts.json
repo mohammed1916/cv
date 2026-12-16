@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a digit string is balanced: even-position digits sum to the same as odd-position digits.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Add the digits at even and odd positions in turn, then compare the two totals.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "num is a string of 2 to 100 digits from 0 to 9.",
+      "visual": "sequence"
+    }
+  ]
+}

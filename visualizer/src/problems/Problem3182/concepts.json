@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the students who earned an A in every required course of their major.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each student's grades against the required courses for their major.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A student with a missing required grade does not qualify.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with Students, Courses and Enrollments tables.",
+      "visual": null,
+      "note": "Structure check only."
+    },
+    {
+      "text": "Student and course ids are integers, and grades are A, B, C, D or F.",
+      "visual": "grid"
+    }
+  ]
+}

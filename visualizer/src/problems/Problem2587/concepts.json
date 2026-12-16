@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange an array so the most positive prefix sums appear.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the numbers from largest to smallest and track the running prefix sum.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with a nums key.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums needs 1 to 12 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from -10 to 10.",
+      "visual": "sequence"
+    }
+  ]
+}

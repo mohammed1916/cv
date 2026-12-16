@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Report the per-user totals from the sales and product tables.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "next": {
+    "text": "Join each sale to its product price and multiply by the quantity.",
+    "visual": null,
+    "note": "No listed visual fits this step."
+  },
+  "boundaries": [
+    {
+      "text": "Sales rows without a matching product do not contribute.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Sales and Product are tables with the required columns.",
+      "visual": null,
+      "note": "Table input; no table view exists yet."
+    }
+  ]
+}

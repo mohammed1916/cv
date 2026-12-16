@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Keep at most k copies of each value from a sorted array, in order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the array, count how many copies of each value are kept so far, and keep a value only while under the limit.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A value that already has k copies is dropped.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums is a sorted array of 1 to 10 integers from 1 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": "sequence"
+    }
+  ]
+}

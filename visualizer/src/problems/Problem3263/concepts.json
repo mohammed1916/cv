@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Convert a linked list into an array in forward order.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk from the head and append each value to the result.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use a JSON array of up to 10 integers (the list in forward order).",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -99 to 99.",
+      "visual": "sequence"
+    }
+  ]
+}

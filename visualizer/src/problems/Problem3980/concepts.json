@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Turn binary string s1 into s2 with the fewest operations, where one operation sets a 0 to 1 or clears two adjacent 1s.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the strings position by position and choose the cheapest way to fix each difference.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The two strings must have the same length.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s1 and s2 are binary strings of equal length.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Length is from 1 to the visualization limit.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

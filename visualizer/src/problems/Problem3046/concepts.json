@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether an array can be split into two halves that each hold distinct values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each value, then check that no value appears more than twice.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds an even count of integers, from 2 to 12.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Values are integers from 1 to 6.",
+      "visual": "bars"
+    }
+  ]
+}

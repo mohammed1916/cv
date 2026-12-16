@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Run a list of add and jump instructions, moving through the values until the process leaves the list.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each instruction moves the position and changes the score, until the position falls outside the list.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Index outside the list stops the process.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each instruction is add or jump.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from -10 to 10.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use an object with instructions and values.",
+      "visual": "sequence"
+    }
+  ]
+}

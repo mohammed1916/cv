@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subarrays whose pattern of sign changes matches a given pattern of -1, 0 and 1.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Convert the array into a sign sequence, build a fall-back table for the pattern, and scan for matches.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each match is counted once at its end position.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 12 values, each an integer from -5 to 5.",
+      "visual": "sequence"
+    },
+    {
+      "text": "pattern has 1 to n minus 1 entries, each -1, 0 or 1.",
+      "visual": "sequence"
+    }
+  ]
+}

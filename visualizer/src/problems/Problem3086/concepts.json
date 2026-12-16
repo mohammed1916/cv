@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves for Alice to collect k ones from a binary array, using a limited number of changes.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each start position and count how many ones are collected by walking and by spending changes.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Changes can turn a zero into a one, but only up to the limit.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 2 to 16 values, each 0 or 1.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to the length of nums.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    },
+    {
+      "text": "maxChanges is from 0 to the length of nums, and changes plus ones must reach k.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join binary segments, each a block of ones then zeros, in an order that makes the binary number as large as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build each segment’s run of ones and zeros, then append them in the chosen order.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The result is reported modulo 1000000007.",
+      "visual": null,
+      "note": "Modular arithmetic, no picture."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums1 and nums0 have equal length, from 1 to 8.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each count is from 0 to 8, and each segment has at least one bit.",
+      "visual": "sequence"
+    }
+  ]
+}

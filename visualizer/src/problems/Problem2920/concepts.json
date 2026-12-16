@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Collect coins from a tree where halving repeats down the subtree, maximising the points.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "At each node, compare taking the full coins minus k with taking half and halving the subtree below.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "Halving a node also halves the coins of every node below it.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 2 to 15, and edges describes the tree.",
+      "visual": "tree"
+    },
+    {
+      "text": "coins holds n integers from 0 to 10000, and k is from 0 to 10000.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each prefix length, count the values that appear in both permutations so far.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Walk both arrays together, marking each value as seen, and add one to the count when a value has appeared in both prefixes.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A value counts once it has appeared in both prefixes.",
+      "visual": "grid"
+    },
+    {
+      "text": "The count never falls, so the answer is a running total.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "A and B are permutations of 1 to n, with n from 1 to 20.",
+      "visual": "grid"
+    }
+  ]
+}

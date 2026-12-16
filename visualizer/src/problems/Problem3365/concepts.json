@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a string can be split into k blocks and matched to a target.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the letter counts of the blocks with the target.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

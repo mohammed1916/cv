@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest streak of consecutive days for each user from the transaction records.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group transactions by user and walk each user's days, counting consecutive runs.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Dates must be in the YYYY-MM-DD form.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Provide a transactions array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each transaction needs a date in YYYY-MM-DD form.",
+      "visual": "sequence"
+    }
+  ]
+}

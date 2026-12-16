@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the local maximums in a matrix.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Test each nonzero cell against its neighbours.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use {",
+      "visual": "grid"
+    },
+    {
+      "text": "Every row must have the same length, 1 to 7 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Values are integers from 0 to 6.",
+      "visual": "grid"
+    }
+  ]
+}

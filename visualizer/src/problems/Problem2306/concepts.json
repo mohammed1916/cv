@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ordered pairs of startup ideas whose swapped first letters make two new names.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group the names by first letter, then count the suffixes that appear under only one letter.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A swapped name that is already an idea does not count.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 2 to 30 names.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each name is 2 to 8 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Names must be distinct.",
+      "visual": "sequence"
+    }
+  ]
+}

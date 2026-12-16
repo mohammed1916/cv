@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest valid subsequence in which each neighbouring pair sum has the same remainder mod k.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Extend chains from each pair whose sum remainder matches, and keep the longest chain.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to the visualization cap of values, each from 1 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

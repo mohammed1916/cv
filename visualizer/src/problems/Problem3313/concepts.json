@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the best node to mark in the tree, given its edge count.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk the tree from node 0 and compare each node's depth.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A tree has exactly n minus 1 edges and connects every node.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 12, and edges has n minus 1 pairs.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each edge joins two different nodes from 0 to n minus 1.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Each value can be doubled or halved at a cost; find the cheapest subset that reaches the target sum.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "For each value, list the sums it can give at each cost, then combine them into a table of cheapest costs.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Sum zero costs nothing.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 100 values from 1 to 500.",
+      "visual": "bars"
+    },
+    {
+      "text": "sum is an integer from 1 to 5000.",
+      "visual": null,
+      "note": "A single number; shown in the text."
+    }
+  ]
+}

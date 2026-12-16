@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the values of lonely nodes, the nodes that are the only child of their parent.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Visit each node and check whether its parent has exactly one child.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A parent with two children has no lonely child.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "tree is a level-order array of 1 to 15 entries and the root is not null.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from 0 to 9.",
+      "visual": "tree"
+    }
+  ]
+}

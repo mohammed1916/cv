@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Select the invalid tweets from the table by checking each tweet against the length rule.",
+    "visual": "grid",
+    "note": "Tweets are table rows in a grid."
+  },
+  "next": {
+    "text": "Filter rows whose content length is over the limit and list their ids.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "content is text of at most 300 characters.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a Tweets table.",
+      "visual": "grid"
+    },
+    {
+      "text": "content is text of at most 300 characters.",
+      "visual": "grid"
+    },
+    {
+      "text": "tweet_id is an integer.",
+      "visual": "grid"
+    }
+  ]
+}

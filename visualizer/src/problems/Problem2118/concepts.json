@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Join polynomial terms into one equation string ending in equals zero.",
+    "visual": null,
+    "note": "String building; no shared view fits."
+  },
+  "next": {
+    "text": "Order the terms, format each sign, factor and exponent, then join them.",
+    "visual": null,
+    "note": "String building; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "Powers are distinct in this variant.",
+      "visual": null,
+      "note": "String building; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "1 to 12 term rows, each power a nonnegative integer and each factor an integer.",
+      "visual": null,
+      "note": "String building; no shared view fits."
+    }
+  ]
+}

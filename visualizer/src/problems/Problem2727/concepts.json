@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a value is empty.",
+    "visual": null,
+    "note": "Container checks have no structure to draw, so no visual fits."
+  },
+  "next": {
+    "text": "Count the own keys or elements, treating an empty container as zero.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [
+    {
+      "text": "The view keeps its inputs small so the trace stays readable; the algorithm itself has no such limit.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ],
+  "inputRules": []
+}

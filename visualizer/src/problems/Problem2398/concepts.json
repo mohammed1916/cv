@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the most consecutive robots that can run within the budget.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Use a sliding window with a deque to track the largest charge time.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 robots, each with a charge time and running cost.",
+      "visual": "sequence"
+    },
+    {
+      "text": "budget is a whole number from 1 to 1000.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

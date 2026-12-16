@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the shortest length whose repeated pieces can be rearranged into the string, by checking divisors of the length.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check each candidate length from shortest to longest, and return the first one where the letter counts match.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The string length is between 2 and 16 characters.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON string of 2 to 16 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use lowercase letters a to z only.",
+      "visual": "sequence"
+    }
+  ]
+}

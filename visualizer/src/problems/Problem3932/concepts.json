@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the integers x whose k-th power lies inside a given range.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk through candidate integers, raise each to the k-th power, and count those that land in the range.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every integer is a first power, so k = 1 counts all integers in range.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "l, r and k are integers with 0 <= l <= r <= 200.",
+      "visual": "sequence"
+    },
+    {
+      "text": "k is an integer from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

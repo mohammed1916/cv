@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest subarray whose product equals its LCM times its GCD.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try each start and extend the window while the equality holds.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums holds 2 to 30 values, each from 1 to 12.",
+      "visual": "sequence"
+    }
+  ]
+}

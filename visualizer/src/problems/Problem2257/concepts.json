@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the cells that no guard or wall blocks from view.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "From each guard, walk outward in four directions until a guard, wall or edge stops it.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The grid is 1 to 6 rows and 1 to 6 columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "Every guard and wall sits on a different cell inside the grid.",
+      "visual": "grid"
+    }
+  ]
+}

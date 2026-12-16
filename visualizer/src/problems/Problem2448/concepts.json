@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest cost units needed to make every number in the array equal to one target.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the values with their costs, then find the value where the total cost weight reaches half, and use it as the target.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The median by cost weight, not by count, gives the lowest total.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each number pays its cost for every step it moves to reach the target.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums and cost each hold the same number of entries.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each nums value is an integer from 1 to 50.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each cost is an integer from 1 to 100.",
+      "visual": "bars"
+    }
+  ]
+}

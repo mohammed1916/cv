@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the problems whose like percentage is under 60.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Divide likes by total votes for each problem with votes, then keep the ones below 60.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A problem with no votes is not listed.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Problems has 1 to 12 rows, each with problem_id, likes and dislikes.",
+      "visual": "sequence"
+    }
+  ]
+}

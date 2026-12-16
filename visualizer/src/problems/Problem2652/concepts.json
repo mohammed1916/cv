@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Sum all numbers from 1 to n that are divisible by 3, 5 or 7.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk through 1 to n and add each number that 3, 5 or 7 divides.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "A number divisible by more than one of them is counted once.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is an integer from 1 to 1000.",
+      "visual": "sequence"
+    }
+  ]
+}

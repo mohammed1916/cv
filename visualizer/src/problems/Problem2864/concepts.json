@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Rearrange a binary string to form the largest odd number possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the ones and zeros, keep one 1 at the end, and place the rest in front, largest first.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a string key s.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "s is 1 to 20 binary digits with at least one 1.",
+      "visual": "sequence"
+    }
+  ]
+}

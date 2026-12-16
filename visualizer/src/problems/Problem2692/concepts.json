@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Show how a change attempt on a nested object is refused after wrapping.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Wrap each child before its parent, then route the change through the wrapper.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A refused change throws an error and leaves the object unchanged.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "obj is a JSON object or array; path is 1 to 4 keys or indices.",
+      "visual": "tree"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a binary tree has odd values on even levels and even values on odd levels, in strict order.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Walk level by level from the root and test each level’s values.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The level-order array has 1 to 15 entries with a non-null root.",
+      "visual": "tree"
+    },
+    {
+      "text": "Values are integers from 1 to 1000, or null for a missing child.",
+      "visual": "tree"
+    }
+  ]
+}

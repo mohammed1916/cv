@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the customers with at least three orders placed in the golden hour window.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "next": {
+    "text": "Keep orders from 18:00 up to 20:00, count them per customer, and keep those with at least three.",
+    "visual": null,
+    "note": "Table-based; no shared view fits."
+  },
+  "boundaries": [
+    {
+      "text": "The window includes its start hour.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each order row is [order_id, customer_id, hour_of_day] with positive integer ids.",
+      "visual": null,
+      "note": "Table-based; no shared view fits."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Split n into k divisors whose gap between largest and smallest is as small as possible.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Search non-decreasing divisor lists whose product is n, keeping the one with the smallest max-min gap.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The divisors must multiply back to n exactly.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "n is from 4 to 1000 and k is from 2 to 5, with more divisors of n than k.",
+      "visual": "bars"
+    }
+  ]
+}

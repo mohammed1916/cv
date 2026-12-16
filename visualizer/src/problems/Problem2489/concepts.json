@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count substrings of a binary string whose ones and zeros keep a fixed ratio.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Walk the string with a running key, and count earlier positions that share the same key.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is a binary string of 1 to 40 characters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "num1 and num2 are integers from 1 to 9.",
+      "visual": "bars"
+    }
+  ]
+}

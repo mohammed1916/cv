@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Break a total into two positive parts, paying the product of the parts, until every part is one, minimising the cost.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Price one split of each total and keep the cheapest cost for each.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A total of one is already a single one and costs nothing.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is one integer n within the range the code accepts.",
+      "visual": "tree"
+    }
+  ]
+}

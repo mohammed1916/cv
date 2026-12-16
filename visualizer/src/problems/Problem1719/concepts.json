@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many different trees could have produced the given list of related pairs.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Group the values, find those related to every other value in their group, and stack them as a chain.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "If no value is related to all the others, no tree fits and the count is zero.",
+      "visual": "graph"
+    },
+    {
+      "text": "Two values that sit at the same depth can swap order, so the count can be more than one.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "pairs is a list of 1 to 20 [x, y] pairs.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each pair has integers from 1 to 500 with x less than y.",
+      "visual": "graph"
+    },
+    {
+      "text": "No pair repeats, and at most 8 distinct values appear.",
+      "visual": "graph"
+    }
+  ]
+}

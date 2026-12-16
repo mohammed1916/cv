@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Wrap an object in a proxy so that reads by name return a function.",
+    "visual": null,
+    "note": "Object proxy behaviour is not a data structure, so no visual fits."
+  },
+  "next": {
+    "text": "The proxy intercepts the property read and hands back a function that remembers the name.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "methods needs 1 to 8 names.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "Each method name is a string.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    },
+    {
+      "text": "A method name has at most 1000 characters.",
+      "visual": null,
+      "note": "No drawable state for this point; the explanation stands on its own."
+    }
+  ]
+}

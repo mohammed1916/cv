@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest value of a triplet i < j < k, using prefix and suffix maxima.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each middle position, multiply the left and right maxima and keep the best total.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The triplet must have three distinct positions in order.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with an array key nums.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums entries are integers from 1 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 3 to 12 entries.",
+      "visual": "sequence"
+    }
+  ]
+}

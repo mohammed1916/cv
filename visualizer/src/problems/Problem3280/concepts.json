@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Convert a date given as year, month and day into its binary parts.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Convert the year, then the month without a leading zero, then the day, and join them with dashes.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The date is text in yyyy-mm-dd form.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The year is from 1900 to 2100, the month from 1 to 12, and the day must exist in that month.",
+      "visual": "sequence"
+    }
+  ]
+}

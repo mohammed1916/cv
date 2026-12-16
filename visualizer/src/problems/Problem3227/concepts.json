@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide who wins a vowel game on a string, given the number of vowels picked.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Check whether the string contains a vowel and set the winner from that answer.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object such as {\"s\":\"leetcoder\"}.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s has 1 to 12 letters in this visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "s holds only lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

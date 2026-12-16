@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether two strings can be made equal by swapping characters two positions apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare the characters at even positions and the characters at odd positions separately, and check that each group matches as a multiset.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Swaps only move characters within the same parity, so the two groups are independent.",
+      "visual": "grid"
+    },
+    {
+      "text": "A string with a different count of any letter can never match.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is a JSON object with s1 and s2.",
+      "visual": null,
+      "note": "a format rule"
+    },
+    {
+      "text": "Both strings have the same length, and each is a short string of lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

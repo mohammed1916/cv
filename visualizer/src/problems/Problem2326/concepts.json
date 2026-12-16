@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Fill an m by n matrix in spiral order with the values of a linked list, and fill the rest with -1.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Write the next list value along the spiral, then move each boundary inward by one ring.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "m and n are integers from 1 to 6.",
+      "visual": "grid"
+    },
+    {
+      "text": "head has 1 to 20 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "head values are integers from 0 to 99.",
+      "visual": "bars"
+    }
+  ]
+}

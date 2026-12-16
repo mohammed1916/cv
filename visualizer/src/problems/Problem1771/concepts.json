@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the longest palindrome made by joining a subsequence of each word.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Fill a table over the two words, matching the ends and moving inward.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Each word has 1 to 6 lowercase letters.",
+      "visual": "sequence"
+    }
+  ]
+}

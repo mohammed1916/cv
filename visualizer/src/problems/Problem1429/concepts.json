@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Track how often each number was added and report the first value seen exactly once.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Each query walks the order of first sightings and stops at the first count of one.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "If every added value repeats, the answer is -1.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input is an object with ops, 1 to 20 operations.",
+      "visual": null,
+      "note": "Structure check, not a picture of the data."
+    },
+    {
+      "text": "An add operation carries one integer value from 1 to 20.",
+      "visual": "bars"
+    },
+    {
+      "text": "A first operation has no extra value.",
+      "visual": "sequence"
+    }
+  ]
+}

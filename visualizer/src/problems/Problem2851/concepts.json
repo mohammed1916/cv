@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the ways to turn string s into string t in exactly k operations, where each operation rotates a substring.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Track how many strings are at t and how many are not after each operation, and update both counts with fixed rules.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "The two strings must have equal length and only lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The result is a count, so it is taken modulo a fixed number.",
+      "visual": null,
+      "note": "a modulus rule"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s and t are equal-length strings of 2 to 6 lowercase letters.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The input is an object with s, t and k.",
+      "visual": null,
+      "note": "a format rule"
+    }
+  ]
+}

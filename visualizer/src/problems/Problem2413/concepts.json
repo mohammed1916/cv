@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest positive number that is a multiple of both 2 and n.",
+    "visual": null,
+    "note": "A single number has no matching visual."
+  },
+  "next": {
+    "text": "If n is even, the answer is n; otherwise double it.",
+    "visual": null,
+    "note": "A single number has no matching visual."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "n is a whole number from 1 to 150.",
+      "visual": null,
+      "note": "A single number has no matching visual."
+    }
+  ]
+}

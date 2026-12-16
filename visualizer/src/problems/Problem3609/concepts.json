@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest moves from a start point to a target point.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Run the walk backward from the target; each step has at most two earlier positions.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "A coordinate can only grow, so the walk never needs to pass the target.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The input is [sx, sy, tx, ty] with sx at most tx and sy at most ty, within the cap.",
+      "visual": "graph"
+    }
+  ]
+}

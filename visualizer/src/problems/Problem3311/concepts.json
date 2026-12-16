@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Build the smallest tree that connects the given edges in a row or a corner pattern.",
+    "visual": "graph"
+  },
+  "next": {
+    "text": "Find a corner node with two neighbours and walk the edges from there.",
+    "visual": "graph"
+  },
+  "boundaries": [
+    {
+      "text": "The tree has between two and sixteen nodes.",
+      "visual": "graph"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with n and edges.",
+      "visual": "graph"
+    },
+    {
+      "text": "n is an integer from 2 to 16 for the visualization.",
+      "visual": "graph"
+    },
+    {
+      "text": "edges is a list of 1 to 40 pairs.",
+      "visual": "graph"
+    },
+    {
+      "text": "Each edge is a pair of node ids from 0 to n minus 1.",
+      "visual": "graph"
+    }
+  ]
+}

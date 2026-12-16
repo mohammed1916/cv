@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the members older than 60 from detail strings by reading the age digits at a fixed position.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Read each detail string, pull out the age, and count the ones above the threshold.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each detail string has a fixed layout with an age in known positions.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Input must be a JSON object with a details array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "details must be an array of strings.",
+      "visual": "sequence"
+    }
+  ]
+}

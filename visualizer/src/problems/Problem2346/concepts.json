@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find each student's percentage rank within their department.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Group students by department, then turn each mark’s place in its group into a percentage.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Students rows have student_id, department_id and mark.",
+      "visual": "grid"
+    }
+  ]
+}

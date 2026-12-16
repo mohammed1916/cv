@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Read the cyclic array at each query time by reducing the time to a position in one full cycle.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "For each query, take the remainder of its time, then look up that position in the array.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The cycle length is the array length times two.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 10 integers from 1 to 99.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each query is a time from 0 to 60 and an index from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "The visual accepts at most 8 queries.",
+      "visual": "sequence"
+    }
+  ]
+}

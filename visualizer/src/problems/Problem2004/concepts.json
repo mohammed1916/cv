@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Hire as many seniors, then juniors, as the budget allows.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Take candidates from the cheapest up while the running total fits the budget.",
+    "visual": "bars"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "There are 1 to 12 candidate rows.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    },
+    {
+      "text": "Each candidate is marked Senior or Junior.",
+      "visual": null,
+      "note": "A table has no matching visual, so the rule is shown as text."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cells from which water can flow to both the Pacific and Atlantic oceans.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Flood uphill from each ocean's border, moving to equal or higher neighbours, and keep the cells both floods reach.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Border cells start each flood, so they belong to that ocean.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Enter a non-empty rectangular matrix of numbers.",
+      "visual": "grid"
+    }
+  ]
+}

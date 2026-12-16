@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Return the number of rows and columns of a table as a pair.",
+    "visual": null,
+    "note": "A table; no listed visual shows a table."
+  },
+  "next": {
+    "text": "Count the rows, then count the columns, and return both as a pair.",
+    "visual": null,
+    "note": "A table; no listed visual shows a table."
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input has a columns list and a data list of rows.",
+      "visual": null,
+      "note": "A table shape; no listed visual shows a table."
+    },
+    {
+      "text": "Each data row has one value per column.",
+      "visual": null,
+      "note": "A table check; no listed visual shows it."
+    }
+  ]
+}

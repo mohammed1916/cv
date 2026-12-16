@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count index triples whose sum is divisible by exactly one of the three values.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan each triple of indices, test the sum against each value, and count the triples that match exactly one.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 3 to 10 integers.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value is an integer from 1 to 30.",
+      "visual": "bars"
+    }
+  ]
+}

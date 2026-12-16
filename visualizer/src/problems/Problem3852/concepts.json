@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the smallest pair of values whose frequencies differ.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count each value, then compare the smallest pairs of values with different counts.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "nums has between one and thirty entries.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use a JSON object with a \"nums\" array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums must have 1 to 30 entries for this visualization.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each value must be an integer from 1 to 100.",
+      "visual": "sequence"
+    }
+  ]
+}

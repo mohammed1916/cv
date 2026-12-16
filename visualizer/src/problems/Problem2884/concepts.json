@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Double every salary in a table while leaving the other columns and rows unchanged.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Read each row and write back its salary doubled.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "employees is a list of rows, each with a non-empty name and a safe integer salary.",
+      "visual": "grid"
+    }
+  ]
+}

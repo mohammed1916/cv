@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count how many blocks of the array leave each remainder when divided by k.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Cut a prefix and a suffix to leave one block, then count the blocks by their product remainder.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each remainder below k is counted separately.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values up to 10^9, and k is from 1 to 5.",
+      "visual": "bars"
+    }
+  ]
+}

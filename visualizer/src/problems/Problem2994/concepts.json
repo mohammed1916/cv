@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the users who bought on Friday from the purchases table, summing by user.",
+    "visual": "grid",
+    "note": "Purchases are shown as table rows in a grid."
+  },
+  "next": {
+    "text": "Filter the rows to Fridays and total the spend per user.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Purchases needs 1 to 12 rows in this visual.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use an object with a Purchases array.",
+      "visual": "grid"
+    },
+    {
+      "text": "Purchases rows need user_id, purchase_date and amount_spend.",
+      "visual": "grid"
+    }
+  ]
+}

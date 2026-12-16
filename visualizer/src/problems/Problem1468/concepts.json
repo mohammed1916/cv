@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Apply each company's tax rate to every employee salary and report the after-tax pay.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Find each company's highest salary, pick its tax rate, then reduce every employee in that company.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A company with one employee uses that employee's salary as its maximum.",
+      "visual": "bars"
+    },
+    {
+      "text": "Pay is rounded to a whole number after the tax is taken.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Salaries has at most 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "company_id and employee_id are integers, and employee_name is text.",
+      "visual": "grid"
+    },
+    {
+      "text": "salary is a non-negative integer.",
+      "visual": "bars"
+    }
+  ]
+}

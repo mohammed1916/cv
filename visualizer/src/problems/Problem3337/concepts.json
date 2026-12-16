@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the length of the string after t rounds of the letter rule.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Square the rule table each time t has another bit, and apply the bits that are set.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A set bit of t means one jump of that many rounds.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "s is 1 to 12 lowercase letters, t is from 0 to 1000.",
+      "visual": "sequence"
+    },
+    {
+      "text": "nums has 26 integers from 1 to 25, one for each letter.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the rows whose window of heights is the tallest.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Order the rows by id and compute the window values over them.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Ids must be sequential with no gaps or repeats.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Heights has 1 to 24 rows, each with an integer id and a non-negative height.",
+      "visual": "bars"
+    },
+    {
+      "text": "Ids run in order, with no gaps and no repeats.",
+      "visual": "bars"
+    }
+  ]
+}

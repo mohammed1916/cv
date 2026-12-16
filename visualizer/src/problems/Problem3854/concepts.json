@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest operations and the smallest spread that make the numbers alternate in parity.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Count the wrong-parity elements for each pattern and find its spread.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "The fewest operations win before the spread is compared.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 integers from -1000000000 to 1000000000.",
+      "visual": "sequence"
+    }
+  ]
+}

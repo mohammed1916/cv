@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether the array holds each value from 1 to its maximum exactly once, with the maximum appearing twice.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Count each value, then compare the length with the expected length and each count.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A length mismatch fails at once.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 30 values.",
+      "visual": "bars"
+    },
+    {
+      "text": "Each value is an integer from 1 to 30.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the non-decreasing sequences of values whose digit sums match the given list, using a table over positions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each position keeps a count of valid choices for the values so far.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Each digit sum must be an integer from 0 to 50.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each digit sum must be an integer from 0 to 50.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use a JSON object with a digit_sum array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "digit_sum must have 1 to 6 entries for this visual.",
+      "visual": "sequence"
+    }
+  ]
+}

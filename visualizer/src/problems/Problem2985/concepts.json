@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Compute the average item count per order, weighted by how often each order size occurs, and round it.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Multiply each size by its occurrence count, add the weighted items and the order counts, then divide and round.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Each row counts only when its occurrence count is at least one.",
+      "visual": "bars"
+    },
+    {
+      "text": "The result is rounded to a whole number.",
+      "visual": null,
+      "note": "a rounding rule"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The rows are a list of 1 to 12 rows.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each row has a whole-number item count and an occurrence count of at least one.",
+      "visual": "bars"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each query value, find the fewest steps needed to move every number to that value.",
+    "visual": "bars"
+  },
+  "next": {
+    "text": "Sort the numbers, split them at the query value, and add the raise cost and lower cost.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "A value equal to the query costs nothing.",
+      "visual": "bars"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 1 to 8 numbers and 1 to 5 queries.",
+      "visual": "bars"
+    },
+    {
+      "text": "Values are integers from 1 to 20.",
+      "visual": "bars"
+    }
+  ]
+}

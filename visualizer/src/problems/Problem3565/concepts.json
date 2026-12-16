@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the fewest swaps that put the numbers 1 to k into order inside a grid.",
+    "visual": "grid",
+    "note": "Phrasing follows the solver's frames; verify against the official statement."
+  },
+  "next": {
+    "text": "Search over arrangements of the grid, keeping the states already seen.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Every number from 1 to k must appear exactly once.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "grid has 1 to the visual cap of rows, all with the same number of columns.",
+      "visual": "grid"
+    },
+    {
+      "text": "k is between 1 and the number of cells.",
+      "visual": "grid"
+    },
+    {
+      "text": "Grid values are integers from 0 to k, with each number from 1 to k appearing exactly once.",
+      "visual": "grid"
+    }
+  ]
+}

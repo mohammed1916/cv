@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Decide whether a value can be transformed into a target without passing through primes.",
+    "visual": null,
+    "note": "Wording comes from the frame labels only; check before use."
+  },
+  "next": {
+    "text": "Check the primes at the start and end first, then search the rest.",
+    "visual": null,
+    "note": "No drawable state for this point; the explanation stands on its own."
+  },
+  "boundaries": [],
+  "inputRules": []
+}

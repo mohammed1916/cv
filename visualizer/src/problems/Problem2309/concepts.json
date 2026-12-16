@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the greatest letter that appears in both lowercase and uppercase in a string.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort each letter into a lowercase or uppercase set, then scan the alphabet from the top.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 1 to 30 English letters.",
+      "visual": "sequence"
+    }
+  ]
+}

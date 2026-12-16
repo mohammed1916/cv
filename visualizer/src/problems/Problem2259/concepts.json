@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Remove one chosen digit from a number so the result is as large as possible.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Try removing each occurrence of the digit and keep the largest candidate.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "number must be a string of 2 to 30 digits.",
+      "visual": "sequence"
+    },
+    {
+      "text": "number must be digits with no leading zero.",
+      "visual": "sequence"
+    },
+    {
+      "text": "digit must be a single character from 0 to 9.",
+      "visual": "sequence"
+    },
+    {
+      "text": "digit must occur in number.",
+      "visual": "sequence"
+    }
+  ]
+}

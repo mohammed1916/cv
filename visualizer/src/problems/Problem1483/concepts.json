@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Precompute jump tables so any ancestor can be reached by combining powers of two steps.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "For each query, follow the set bits of k to jump up the tree in a few lookups.",
+    "visual": "tree"
+  },
+  "boundaries": [
+    {
+      "text": "A jump past the root is not possible, so the answer is reported as missing.",
+      "visual": "tree"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each parent entry must be a node number from 0 to n minus 1.",
+      "visual": "tree"
+    },
+    {
+      "text": "Each query is a node and a step count k with 1 at most k at most n.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subsets whose products have no repeated prime factor.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Each number is a set of primes; run a DP over which primes are already used.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "The number 1 can be added freely because it adds no prime.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to a capped length of values from 1 to 30.",
+      "visual": "sequence"
+    }
+  ]
+}

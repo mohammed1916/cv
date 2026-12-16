@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Place the fewest bulbs along a road so every position is lit, with each bulb lighting its position and reach beyond it.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Mark the positions the given bulbs light, then add a bulb one step right of the leftmost dark position.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is an object with a lights list, one value per position.",
+      "visual": null,
+      "note": "A field check; no listed visual shows it."
+    },
+    {
+      "text": "lights has 1 to 8 entries, each an integer from 0 to n.",
+      "visual": "sequence"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the leftmost column that holds a 1 in a row-sorted binary matrix.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Start at the top-right corner: move left past each 1, and down past each 0.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "A 0 rules out this row from the current column leftward.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "The matrix has 1 to 8 rows and 1 to 8 columns, and every row has the same length.",
+      "visual": "grid"
+    },
+    {
+      "text": "Cells hold only 0 or 1, and each row is sorted in nondecreasing order.",
+      "visual": "grid"
+    }
+  ]
+}

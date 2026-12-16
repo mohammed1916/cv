@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the cheapest cycle through a permutation of the numbers, using a bit mask of visited positions.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compute the cheapest completion from each partial path with a bit mask.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Greedy reconstruction disagrees with the table",
+      "visual": "sequence"
+    }
+  ]
+}

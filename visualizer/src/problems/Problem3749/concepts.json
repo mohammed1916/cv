@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Evaluate a nested expression made from add, sub, mul and div calls with integer arguments.",
+    "visual": "tree"
+  },
+  "next": {
+    "text": "Evaluate the innermost call first, then use its result in the call around it.",
+    "visual": "tree"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "The input is a text expression of at most 80 characters.",
+      "visual": "tree"
+    },
+    {
+      "text": "Only add, sub, mul, div, digits, minus signs, commas and parentheses are allowed.",
+      "visual": "tree"
+    }
+  ]
+}

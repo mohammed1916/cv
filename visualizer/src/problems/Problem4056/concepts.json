@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the pairs of intervals that share at least one point, by checking each pair's endpoints.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Compare each pair of intervals and count those that overlap.",
+    "visual": "bars"
+  },
+  "boundaries": [
+    {
+      "text": "Use 2 to 12 intervals for the visual.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Use 2 to 12 intervals for the visual.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Use an object with an intervals array.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each intervals entry must be [start, end].",
+      "visual": "sequence"
+    }
+  ]
+}

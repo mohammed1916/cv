@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Start a timer for each duration and report the order in which the timers finish.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sort the timers by their fire time, breaking ties by start order, then record each timer as it fires.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Every sleep starts at time zero, so the fire time is the duration itself.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Two timers with the same duration fire in the order they were started.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "durations has 1 to 8 values.",
+      "visual": "sequence"
+    },
+    {
+      "text": "Each duration is a whole number from 0 to 1000.",
+      "visual": "bars"
+    }
+  ]
+}

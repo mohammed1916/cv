@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subsequences whose middle element is the unique mode.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Fix each middle position and count the outer pairs that keep that value the only mode.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": []
+}

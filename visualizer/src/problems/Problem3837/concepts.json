@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count pairs of equal values that are at least k places apart.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Sweep from the right with a running tally of values at least k plus one places ahead.",
+    "visual": "sequence"
+  },
+  "boundaries": [
+    {
+      "text": "Values closer than k places apart are not counted.",
+      "visual": "sequence"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 14 integers from -50 to 50, and k is from 0 to 13.",
+      "visual": "sequence"
+    }
+  ]
+}

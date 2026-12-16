@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "For each position, add the distances to every position holding the same value.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Group positions by value, then add the distances with running sums.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "nums has 1 to 12 values from 0 to 5.",
+      "visual": "sequence"
+    }
+  ]
+}

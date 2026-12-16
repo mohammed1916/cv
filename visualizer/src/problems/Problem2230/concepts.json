@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "List the users who have at least one qualifying purchase in the time window.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Scan purchases in order and mark each user at most once.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "purchases has 1 to 12 rows of [user, time, amount].",
+      "visual": "sequence"
+    },
+    {
+      "text": "start, end and minAmount are whole numbers, and start is not after end.",
+      "visual": null,
+      "note": "Three limits have no matching visual."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Check whether a path from the top-left to the bottom-right has equal zeros and ones, by tracking balance in each cell.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Each cell records the balance values that can reach it, and the final cell decides the answer.",
+    "visual": "grid"
+  },
+  "boundaries": [
+    {
+      "text": "Cells hold only 0 or 1.",
+      "visual": "grid"
+    }
+  ],
+  "inputRules": [
+    {
+      "text": "Each row has 1 to 6 cells in this visual.",
+      "visual": "grid"
+    },
+    {
+      "text": "grid has 1 to 6 rows in this visual.",
+      "visual": "grid"
+    }
+  ]
+}

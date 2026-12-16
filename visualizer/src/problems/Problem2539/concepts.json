@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Count the subsequence pairs of a string that compare equal.",
+    "visual": "sequence"
+  },
+  "next": {
+    "text": "Build the answer by counting matching letter positions from both ends.",
+    "visual": "sequence"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "s is 1 to 20 lowercase letters in this visualization.",
+      "visual": "sequence"
+    }
+  ]
+}

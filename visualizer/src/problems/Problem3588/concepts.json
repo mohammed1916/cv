@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "text": "Find the largest triangle area formed by three points with a side on an axis.",
+    "visual": "grid"
+  },
+  "next": {
+    "text": "Check each pair of points that lines up on an axis and pick the third point farthest away.",
+    "visual": "grid"
+  },
+  "boundaries": [],
+  "inputRules": [
+    {
+      "text": "Use an object with coords, for example {\"coords\":[[1,1],[1,2],[3,2],[3,3]]}.",
+      "visual": "grid"
+    },
+    {
+      "text": "coords must have 1 to 8 points.",
+      "visual": "grid"
+    },
+    {
+      "text": "Each point is [x, y] with integers from 1 to 20.",
+      "visual": "grid"
+    },
+    {
+      "text": "Points must be unique.",
+      "visual": "grid"
+    }
+  ]
+}
