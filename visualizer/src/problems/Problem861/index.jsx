@@ -4,8 +4,8 @@ import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedW
 import { definitions } from '../families/collectionStories/definitionGroups/base.js';
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import { parseInput, buildTrace, phases, code, python } from './algorithm';
+import { buildTrace, phases, code, python } from './algorithm';
 
-const definition = { ...definitions[861], examples: authoredExamples0, parse: parseInput, build: buildTrace, phases, code, python, pythonStages: undefined };
+const definition = { ...definitions[861], examples: authoredExamples0, build: buildTrace, phases, code, python, pythonStages: undefined };
 function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
 export default withProblemStory(Visualizer, storyGuide);
