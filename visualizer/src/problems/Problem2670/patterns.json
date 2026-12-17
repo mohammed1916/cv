@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2670",
+  "patterns": [
+    {
+      "name": "Prefix and suffix distinct counts",
+      "text": "For each index, compare the number of distinct values in the prefix with the number in the remaining suffix.",
+      "subpatterns": [
+        {
+          "name": "Suffix array from the right",
+          "text": "Precompute distinct counts of every suffix by scanning backwards with a set."
+        }
+      ]
+    },
+    {
+      "name": "Hash set membership",
+      "text": "A set records which values have already been seen so each new value is counted once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild sets per index",
+      "text": "Building two new sets for every index is quadratic."
+    },
+    {
+      "name": "Precompute suffix counts",
+      "text": "Scan once from the right to store suffix distinct counts, then scan from the left combining them."
+    }
+  ]
+}

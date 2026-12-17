@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2241",
+  "patterns": [
+    {
+      "name": "Greedy withdrawal",
+      "text": "Take largest notes first; roll back if fails."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count notes",
+      "text": "Array of 5."
+    },
+    {
+      "name": "Tentative greedy",
+      "text": "Commit only on success."
+    }
+  ]
+}

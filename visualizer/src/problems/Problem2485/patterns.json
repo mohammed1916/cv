@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2485",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "Compare the sum up to x against the sum from x to n."
+    },
+    {
+      "name": "Closed form",
+      "text": "Total sum must be a perfect square, giving x directly."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every x",
+      "text": "Summing both sides for each candidate is quadratic."
+    },
+    {
+      "name": "Running sums",
+      "text": "Prefix totals make each check constant."
+    },
+    {
+      "name": "Square root",
+      "text": "Recognising x squared equals the total finds it in constant time."
+    }
+  ]
+}

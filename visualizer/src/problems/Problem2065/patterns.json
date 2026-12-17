@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2065",
+  "patterns": [
+    {
+      "name": "Backtracking DFS",
+      "text": "Explore round trips from node 0 within the time budget.",
+      "subpatterns": [
+        {
+          "name": "Visit counts",
+          "text": "Count first visits only for value."
+        }
+      ]
+    },
+    {
+      "name": "Small degree pruning",
+      "text": "Edge times bound depth so DFS is fast."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All walks",
+      "text": "Unbounded walks need a time limit."
+    },
+    {
+      "name": "DFS with budget",
+      "text": "Prune when time runs out."
+    },
+    {
+      "name": "Track visited counts",
+      "text": "Add value only on first visit and update when back at 0."
+    }
+  ]
+}

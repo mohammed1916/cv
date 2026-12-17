@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2104",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Find how many subarrays have each element as max or min.",
+      "subpatterns": [
+        {
+          "name": "Max minus min",
+          "text": "Sum of maximums minus sum of minimums."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subarrays",
+      "text": "Quadratic with running min and max."
+    },
+    {
+      "name": "Contribution",
+      "text": "Linear with stacks."
+    }
+  ]
+}

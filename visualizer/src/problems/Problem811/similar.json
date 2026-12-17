@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "811",
+  "similar": [
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "similar_to",
+      "pattern": "hash aggregation"
+    },
+    {
+      "number": 609,
+      "title": "Find Duplicate File in System",
+      "relation": "similar_to",
+      "pattern": "parse and aggregate"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "369",
+  "patterns": [
+    {
+      "name": "Last non-nine",
+      "text": "Find the last digit that is not nine, increment it, and zero everything after.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sentinel head",
+      "text": "A dummy zero node absorbs an overflow carry.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Reverse and add",
+      "text": "Reversing the list twice handles carries but is clumsy."
+    },
+    {
+      "name": "Find last non-nine",
+      "text": "Only that node increments and all later nines become zero."
+    },
+    {
+      "name": "Sentinel head",
+      "text": "A dummy zero node handles an all-nines number."
+    }
+  ]
+}

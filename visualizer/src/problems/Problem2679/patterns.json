@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2679",
+  "patterns": [
+    {
+      "name": "Sort each row",
+      "text": "Sorting every row aligns the k-th largest values of all rows into the same column.",
+      "subpatterns": [
+        {
+          "name": "Column maxima",
+          "text": "After sorting, each round's removed maximum is the largest value in one column."
+        }
+      ]
+    },
+    {
+      "name": "Simulation by rounds",
+      "text": "Repeatedly removing each row's maximum and adding the largest removed value is simulated column by column.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Literal simulation",
+      "text": "Repeatedly searching each row for its maximum costs quadratic work per row."
+    },
+    {
+      "name": "Sort rows first",
+      "text": "Sorting lets each round pick the next column in constant time per row."
+    },
+    {
+      "name": "Sum column maxima",
+      "text": "Adding the maximum of each sorted column yields the answer in one pass."
+    }
+  ]
+}

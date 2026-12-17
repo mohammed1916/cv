@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "97",
+  "patterns": [
+    {
+      "name": "Two-dimensional prefix table",
+      "text": "Let each cell ask whether the first i characters of one source and the first j of the other can form the first i plus j characters of the target. Each cell reads its up and left neighbours.",
+      "subpatterns": [
+        {
+          "name": "Take from either string",
+          "text": "The next character comes from the first or second string."
+        }
+      ]
+    },
+    {
+      "name": "Consume from either source",
+      "text": "The next target character must come from the first source or the second. A cell is reachable if either of those moves leads to a reachable neighbour.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Branching on each choice repeats work."
+    },
+    {
+      "name": "Memoised pairs",
+      "text": "Caching index pairs makes it quadratic."
+    },
+    {
+      "name": "Rolling row",
+      "text": "A one-row table reduces space."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2126",
+  "patterns": [
+    {
+      "name": "Sort and greedy",
+      "text": "Absorb the smallest asteroids first so the planet grows as early as possible."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Any order",
+      "text": "Some orders fail that sorted order would pass."
+    },
+    {
+      "name": "Ascending order",
+      "text": "If the smallest remaining cannot be absorbed, nothing can."
+    }
+  ]
+}

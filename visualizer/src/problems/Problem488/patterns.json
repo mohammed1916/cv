@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "488",
+  "patterns": [
+    {
+      "name": "BFS over states",
+      "text": "Explore board and hand states by number of balls inserted.",
+      "subpatterns": []
+    },
+    {
+      "name": "Collapse and prune",
+      "text": "Remove chains repeatedly and skip insertions that cannot help.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every insertion",
+      "text": "Huge search."
+    },
+    {
+      "name": "BFS over states",
+      "text": "Board and hand as state."
+    },
+    {
+      "name": "Collapse and prune",
+      "text": "Remove groups and useless moves."
+    }
+  ]
+}

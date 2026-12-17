@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "number": "2185",
+  "patterns": [
+    {
+      "name": "Prefix test",
+      "text": "startswith per word."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-word check",
+      "text": "O(total length) is enough."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1403",
+  "patterns": [
+    {
+      "name": "Take largest first",
+      "text": "Sort descending and pick until the chosen sum exceeds the rest."
+    },
+    {
+      "name": "Total minus taken",
+      "text": "Track remaining sum to test the stop condition."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Searching subsets is exponential."
+    },
+    {
+      "name": "Take largest first",
+      "text": "Greedy largest picks reach more than half fastest."
+    }
+  ]
+}

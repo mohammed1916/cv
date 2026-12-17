@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2461",
+  "patterns": [
+    {
+      "name": "Fixed sliding window",
+      "text": "Maintain a window of length k with a running sum.",
+      "subpatterns": [
+        {
+          "name": "Running sum update",
+          "text": "Add the incoming value and subtract the outgoing one."
+        }
+      ]
+    },
+    {
+      "name": "Frequency map for distinctness",
+      "text": "Count values in the window and accept it only when the number of keys equals k."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every window freshly",
+      "text": "Rebuilding the sum and set per window is O(nk)."
+    },
+    {
+      "name": "Slide with running sum",
+      "text": "Updating the sum incrementally removes the factor k for sums."
+    },
+    {
+      "name": "Slide the counts too",
+      "text": "Incremental counts make the distinctness test constant time."
+    }
+  ]
+}

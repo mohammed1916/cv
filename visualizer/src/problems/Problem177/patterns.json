@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "177",
+  "patterns": [
+    {
+      "name": "Parameterised offset",
+      "text": "Use LIMIT with OFFSET n-1 on distinct values.",
+      "subpatterns": [
+        {
+          "name": "Nth distinct",
+          "text": "Offset N minus one."
+        }
+      ]
+    },
+    {
+      "name": "Dense ranking",
+      "text": "Alternatively rank with DENSE_RANK and filter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hardcoded offset",
+      "text": "Not parameterised."
+    },
+    {
+      "name": "Variable offset",
+      "text": "Use a declared value."
+    },
+    {
+      "name": "Dense ranking",
+      "text": "Rank-based selection."
+    }
+  ]
+}

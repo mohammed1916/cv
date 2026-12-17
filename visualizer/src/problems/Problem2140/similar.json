@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2140",
+  "similar": [
+    {
+      "number": 198,
+      "title": "House Robber",
+      "relation": "variation_of",
+      "pattern": "take or skip with a forced gap"
+    },
+    {
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "relation": "similar_to",
+      "pattern": "choose then jump ahead DP"
+    }
+  ]
+}

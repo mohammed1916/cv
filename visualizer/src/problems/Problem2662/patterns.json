@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2662",
+  "patterns": [
+    {
+      "name": "Compressed graph nodes",
+      "text": "Only the start, target and special road endpoints matter, because any other path piece is a straight Manhattan move.",
+      "subpatterns": [
+        {
+          "name": "Implicit Manhattan edges",
+          "text": "Between any two key points the direct cost is their Manhattan distance."
+        }
+      ]
+    },
+    {
+      "name": "Dijkstra shortest path",
+      "text": "A priority queue expands the cheapest known point and relaxes direct moves and special roads from it.",
+      "subpatterns": [
+        {
+          "name": "Useless special roads",
+          "text": "A special road costing more than walking can be ignored safely."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Grid search",
+      "text": "Searching every coordinate is impossible because the plane is enormous."
+    },
+    {
+      "name": "Key point graph",
+      "text": "Reduce to the few relevant points with Manhattan edges plus special road edges."
+    },
+    {
+      "name": "Dijkstra over key points",
+      "text": "Run Dijkstra on this dense small graph to get the minimum cost to the target."
+    }
+  ]
+}

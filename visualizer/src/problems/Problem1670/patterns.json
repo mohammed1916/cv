@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1670",
+  "patterns": [
+    {
+      "name": "Two balanced deques",
+      "text": "Front half and back half kept within size one.",
+      "subpatterns": [
+        {
+          "name": "Rebalance after each op",
+          "text": "Move one element across."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Single list",
+      "text": "Middle ops O(n)."
+    },
+    {
+      "name": "Two deques",
+      "text": "All ops O(1) with rebalancing."
+    }
+  ]
+}

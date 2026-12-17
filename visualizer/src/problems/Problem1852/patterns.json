@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1852",
+  "patterns": [
+    {
+      "name": "Fixed-size sliding window",
+      "text": "Move a window of constant width one step at a time, adding one element and removing one.",
+      "subpatterns": [
+        {
+          "name": "Frequency map with distinct counter",
+          "text": "Increment distinct on a count going 0 to 1 and decrement on 1 to 0."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each window",
+      "text": "Build a fresh set for every window, costing window size per step."
+    },
+    {
+      "name": "Slide with counts",
+      "text": "Update one entering and one leaving value so each step is constant time."
+    }
+  ]
+}

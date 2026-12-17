@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1122",
+  "similar": [
+    {
+      "number": 791,
+      "title": "Custom Sort String",
+      "relation": "variation_of",
+      "pattern": "custom ordering"
+    },
+    {
+      "number": 1051,
+      "title": "Height Checker",
+      "relation": "similar_to",
+      "pattern": "counting sort"
+    }
+  ]
+}

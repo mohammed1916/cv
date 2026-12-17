@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1665",
+  "similar": [
+    {
+      "number": 630,
+      "title": "Course Schedule III",
+      "relation": "similar_to",
+      "pattern": "greedy ordering of tasks"
+    },
+    {
+      "number": 1029,
+      "title": "Two City Scheduling",
+      "relation": "similar_to",
+      "pattern": "sort by difference"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1814",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "hash map pairs"
+    },
+    {
+      "number": 2364,
+      "title": "Count Number of Bad Pairs",
+      "relation": "variation_of",
+      "pattern": "transform then count"
+    }
+  ]
+}

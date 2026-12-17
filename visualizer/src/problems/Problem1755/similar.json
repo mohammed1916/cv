@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1755",
+  "similar": [
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "similar_to",
+      "pattern": "subset sums"
+    },
+    {
+      "number": 2035,
+      "title": "Partition Array Into Two Arrays to Minimize Sum Difference",
+      "relation": "similar_to",
+      "pattern": "meet in the middle"
+    }
+  ]
+}

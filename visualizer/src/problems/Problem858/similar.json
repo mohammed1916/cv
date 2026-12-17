@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "858",
+  "similar": [
+    {
+      "number": 365,
+      "title": "Water and Jug Problem",
+      "relation": "similar_to",
+      "pattern": "gcd reasoning"
+    },
+    {
+      "number": 1037,
+      "title": "Valid Boomerang",
+      "relation": "similar_to",
+      "pattern": "geometry with integers"
+    }
+  ]
+}

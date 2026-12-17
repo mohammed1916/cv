@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1327",
+  "patterns": [
+    {
+      "name": "Date filter",
+      "text": "Keep only the orders placed inside the requested month before aggregating.",
+      "subpatterns": []
+    },
+    {
+      "name": "Group having",
+      "text": "Sum units per product and keep products whose total meets the threshold with a HAVING clause.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Date filter",
+      "text": "Restrict the month."
+    },
+    {
+      "name": "Having",
+      "text": "Keep large totals."
+    }
+  ]
+}

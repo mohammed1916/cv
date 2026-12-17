@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2009",
+  "similar": [
+    {
+      "number": 1838,
+      "title": "Frequency of the Most Frequent Element",
+      "relation": "similar_to",
+      "pattern": "sliding window"
+    },
+    {
+      "number": 424,
+      "title": "Longest Repeating Character Replacement",
+      "relation": "similar_to",
+      "pattern": "sliding window"
+    }
+  ]
+}

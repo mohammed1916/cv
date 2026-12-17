@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1545",
+  "patterns": [
+    {
+      "name": "Recursive mirroring",
+      "text": "Map right half to left half inverted.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build string",
+      "text": "Exponential size."
+    },
+    {
+      "name": "Recurse",
+      "text": "Reduce k each level."
+    }
+  ]
+}

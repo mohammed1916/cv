@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1861",
+  "patterns": [
+    {
+      "name": "Gravity per row",
+      "text": "In each row, slide stones right until an obstacle, using a write pointer.",
+      "subpatterns": [
+        {
+          "name": "Write pointer reset at obstacles",
+          "text": "Obstacles restart the landing position."
+        }
+      ]
+    },
+    {
+      "name": "Matrix rotation",
+      "text": "Rotate clockwise by mapping (i, j) to (j, m-1-i).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Move stones one cell at a time",
+      "text": "Repeated passes until stable cost many sweeps."
+    },
+    {
+      "name": "Write pointer per row",
+      "text": "Each row settles in one right-to-left pass, then rotate."
+    }
+  ]
+}

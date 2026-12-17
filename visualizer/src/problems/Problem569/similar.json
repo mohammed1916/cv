@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "569",
+  "similar": [
+    {
+      "number": 571,
+      "title": "Find Median Given Frequency of Numbers",
+      "relation": "similar_to",
+      "pattern": "median in SQL"
+    },
+    {
+      "number": 579,
+      "title": "Find Cumulative Salary of an Employee",
+      "relation": "similar_to",
+      "pattern": "window functions per employee"
+    }
+  ]
+}

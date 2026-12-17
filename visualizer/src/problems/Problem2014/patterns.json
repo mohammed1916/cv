@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2014",
+  "patterns": [
+    {
+      "name": "Candidate enumeration",
+      "text": "Only frequent letters can appear.",
+      "subpatterns": []
+    },
+    {
+      "name": "BFS by length",
+      "text": "Extend valid candidates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "Exponential."
+    },
+    {
+      "name": "BFS over candidates",
+      "text": "Prune by frequency."
+    }
+  ]
+}

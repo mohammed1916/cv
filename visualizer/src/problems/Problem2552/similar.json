@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2552",
+  "similar": [
+    {
+      "number": 2179,
+      "title": "Count Good Triplets in an Array",
+      "relation": "similar_to",
+      "pattern": "counting ordered index tuples with prefix counts"
+    }
+  ]
+}

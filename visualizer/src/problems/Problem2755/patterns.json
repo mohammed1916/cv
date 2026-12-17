@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2755",
+  "patterns": [
+    {
+      "name": "Recursive structural merge",
+      "text": "Merge two values by recursing into matching keys when both sides are containers of the same kind, otherwise taking the second value.",
+      "subpatterns": [
+        {
+          "name": "Object versus array check",
+          "text": "Arrays merge by index and plain objects merge by key, while a kind mismatch lets the second value win."
+        }
+      ]
+    },
+    {
+      "name": "Type classification of values",
+      "text": "Classify each value as primitive, array or plain object before deciding how to combine it, because null and arrays are also typeof object.",
+      "subpatterns": [
+        {
+          "name": "Null guard",
+          "text": "Treat null as a primitive so it simply overrides."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Shallow spread",
+      "text": "Object spread replaces nested objects wholesale instead of combining them."
+    },
+    {
+      "name": "Recurse on shared keys",
+      "text": "Recursing when both sides are objects merges nested levels correctly."
+    },
+    {
+      "name": "Handle arrays and mismatches",
+      "text": "Distinguishing arrays, objects and primitives makes the merge rules consistent at every depth."
+    }
+  ]
+}

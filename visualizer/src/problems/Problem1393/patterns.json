@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1393",
+  "patterns": [
+    {
+      "name": "Signed sum",
+      "text": "Treat buys as negative and sells as positive and sum per stock."
+    },
+    {
+      "name": "CASE expression",
+      "text": "Choose the sign inside the aggregate."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate sums",
+      "text": "Summing buys and sells separately then subtracting works."
+    },
+    {
+      "name": "Signed sum",
+      "text": "A CASE inside one aggregate does it in a single pass."
+    }
+  ]
+}

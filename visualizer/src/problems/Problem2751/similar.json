@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2751",
+  "similar": [
+    {
+      "number": 735,
+      "title": "Asteroid Collision",
+      "relation": "variation_of",
+      "pattern": "stack of right-movers resolving head-on collisions"
+    }
+  ]
+}

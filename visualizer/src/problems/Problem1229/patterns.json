@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1229",
+  "patterns": [
+    {
+      "name": "Sort and two pointers",
+      "text": "Sort both slot lists and advance the one ending first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Overlap length",
+      "text": "Overlap is min end minus max start; accept when it covers the duration.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Order both slot lists."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Find the first overlap long enough."
+    }
+  ]
+}

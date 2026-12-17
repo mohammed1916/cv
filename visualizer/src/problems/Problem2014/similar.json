@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2014",
+  "similar": [
+    {
+      "number": 1062,
+      "title": "Longest Repeating Substring",
+      "relation": "similar_to",
+      "pattern": "repeated pattern"
+    },
+    {
+      "number": 392,
+      "title": "Is Subsequence",
+      "relation": "similar_to",
+      "pattern": "subsequence check"
+    }
+  ]
+}

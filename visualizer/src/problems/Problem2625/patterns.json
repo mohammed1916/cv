@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2625",
+  "patterns": [
+    {
+      "name": "Recursive flattening",
+      "text": "Recurse into subarrays up to a depth.",
+      "subpatterns": []
+    },
+    {
+      "name": "Explicit stack",
+      "text": "Use a stack to avoid deep recursion.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Simple depth-limited recursion works."
+    },
+    {
+      "name": "Iterative stack",
+      "text": "Avoids call-stack limits."
+    }
+  ]
+}

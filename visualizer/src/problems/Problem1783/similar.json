@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1783",
+  "similar": [
+    {
+      "number": 1795,
+      "title": "Rearrange Products Table",
+      "relation": "variation_of",
+      "pattern": "unpivot columns"
+    },
+    {
+      "number": 1179,
+      "title": "Reformat Department Table",
+      "relation": "similar_to",
+      "pattern": "reshaping"
+    }
+  ]
+}

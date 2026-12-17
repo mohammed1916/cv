@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "156",
+  "patterns": [
+    {
+      "name": "Left-spine rewiring",
+      "text": "Walk down the left spine and rotate each node so parent and sibling become children.",
+      "subpatterns": [
+        {
+          "name": "Rewire the left spine",
+          "text": "Left child becomes the new parent."
+        }
+      ]
+    },
+    {
+      "name": "Iterative pointer carry",
+      "text": "Carry the previous node and its right sibling while relinking.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Recurse down the left spine."
+    },
+    {
+      "name": "Rewire on return",
+      "text": "Set links while unwinding."
+    },
+    {
+      "name": "Iterative carry",
+      "text": "Carry previous nodes downward."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "232",
+  "similar": [
+    {
+      "number": 225,
+      "title": "Implement Stack using Queues",
+      "relation": "similar_to",
+      "pattern": "structure emulation"
+    },
+    {
+      "number": 155,
+      "title": "Min Stack",
+      "relation": "similar_to",
+      "pattern": "stack design"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1314",
+  "patterns": [
+    {
+      "name": "2D prefix sums",
+      "text": "Answer each block sum in O(1).",
+      "subpatterns": []
+    },
+    {
+      "name": "Clamp bounds",
+      "text": "Clip the block to the grid edges.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Prefix sums",
+      "text": "Answer each block."
+    },
+    {
+      "name": "Clamp",
+      "text": "Clip to edges."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2041",
+  "patterns": [
+    {
+      "name": "Join and aggregate",
+      "text": "Sum interview scores per candidate.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join",
+      "text": "Link candidates and rounds."
+    },
+    {
+      "name": "Filter",
+      "text": "Keep experienced high scorers."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1938",
+  "patterns": [
+    {
+      "name": "Binary trie with counts",
+      "text": "Insert and remove along a DFS path.",
+      "subpatterns": []
+    },
+    {
+      "name": "Offline queries on tree",
+      "text": "Answer queries at nodes during DFS.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk path per query",
+      "text": "Slow."
+    },
+    {
+      "name": "DFS with trie",
+      "text": "Log per query."
+    }
+  ]
+}

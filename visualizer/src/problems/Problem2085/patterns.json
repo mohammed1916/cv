@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2085",
+  "patterns": [
+    {
+      "name": "Two frequency maps",
+      "text": "Count words in both and match counts of one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested search",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Hash maps",
+      "text": "Linear counts."
+    }
+  ]
+}

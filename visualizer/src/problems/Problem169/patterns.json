@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "169",
+  "patterns": [
+    {
+      "name": "Boyer-Moore voting",
+      "text": "Pair off different values; the survivor is the majority.",
+      "subpatterns": [
+        {
+          "name": "Vote cancellation",
+          "text": "Different values cancel each other."
+        }
+      ]
+    },
+    {
+      "name": "Counting map",
+      "text": "A hash count gives a simple linear alternative.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count all",
+      "text": "A map is linear space."
+    },
+    {
+      "name": "Sort",
+      "text": "The middle element after sorting."
+    },
+    {
+      "name": "Boyer-Moore",
+      "text": "Constant space voting."
+    }
+  ]
+}

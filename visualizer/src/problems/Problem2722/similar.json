@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2722",
+  "similar": [
+    {
+      "number": 2631,
+      "title": "Group By",
+      "relation": "similar_to",
+      "pattern": "keying array items into a map by a field"
+    }
+  ]
+}

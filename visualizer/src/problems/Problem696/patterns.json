@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "696",
+  "patterns": [
+    {
+      "name": "Run lengths",
+      "text": "Compress the string into lengths of equal-character runs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Adjacent minima",
+      "text": "Add the smaller of each pair of neighbouring runs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check substrings",
+      "text": "Slow."
+    },
+    {
+      "name": "Run lengths",
+      "text": "Groups."
+    },
+    {
+      "name": "Adjacent minima",
+      "text": "Count."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1258",
+  "similar": [
+    {
+      "number": 737,
+      "title": "Sentence Similarity II",
+      "relation": "similar_to",
+      "pattern": "union-find over synonyms"
+    },
+    {
+      "number": 721,
+      "title": "Accounts Merge",
+      "relation": "similar_to",
+      "pattern": "group equivalent strings"
+    }
+  ]
+}

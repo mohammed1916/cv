@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2595",
+  "patterns": [
+    {
+      "name": "Bit scanning",
+      "text": "Shift through the bits and examine each one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity of index",
+      "text": "Count set bits into even or odd buckets by index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String conversion",
+      "text": "Converting to binary text works but is wasteful."
+    },
+    {
+      "name": "Bit masks",
+      "text": "Masking with alternating patterns and popcount gives O(1)."
+    }
+  ]
+}

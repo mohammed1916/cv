@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1957",
+  "patterns": [
+    {
+      "name": "Run-length scan",
+      "text": "Track the current run and drop characters past the second.",
+      "subpatterns": [
+        {
+          "name": "Look-back two",
+          "text": "Compare with the last two characters already kept."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated deletion passes",
+      "text": "Remove triples until none remain, quadratic."
+    },
+    {
+      "name": "Single pass builder",
+      "text": "Append unless the last two kept equal the current character."
+    }
+  ]
+}

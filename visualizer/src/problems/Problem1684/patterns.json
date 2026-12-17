@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1684",
+  "patterns": [
+    {
+      "name": "Allowed set",
+      "text": "Store allowed chars, check each word.",
+      "subpatterns": [
+        {
+          "name": "Bitmask set",
+          "text": "26-bit mask for speed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested scan",
+      "text": "Check each char in allowed string."
+    },
+    {
+      "name": "Set lookup",
+      "text": "O(1) per char."
+    }
+  ]
+}

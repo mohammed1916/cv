@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1115",
+  "patterns": [
+    {
+      "name": "Ping-pong semaphores",
+      "text": "Two semaphores alternate permission between threads.",
+      "subpatterns": []
+    },
+    {
+      "name": "Loop under guard",
+      "text": "Each iteration waits for its turn then hands off.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Ping-pong",
+      "text": "Two semaphores alternate the threads."
+    },
+    {
+      "name": "Loop under guard",
+      "text": "Each iteration waits for its turn then releases the other."
+    }
+  ]
+}

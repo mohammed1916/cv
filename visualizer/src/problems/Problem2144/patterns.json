@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2144",
+  "patterns": [
+    {
+      "name": "Sort and greedy",
+      "text": "Buy the two priciest left and get the third free, repeating."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort descending",
+      "text": "Expensive items should be paired early."
+    },
+    {
+      "name": "Skip every third",
+      "text": "Sum all except each third item."
+    }
+  ]
+}

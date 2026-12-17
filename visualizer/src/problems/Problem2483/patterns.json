@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2483",
+  "patterns": [
+    {
+      "name": "Prefix and suffix counts",
+      "text": "Penalty at hour j is open-hour N's before plus Y's after."
+    },
+    {
+      "name": "Running balance",
+      "text": "Track a single running score and remember the earliest best index."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute penalty per hour",
+      "text": "Counting both sides for each split is quadratic."
+    },
+    {
+      "name": "Two arrays",
+      "text": "Prefix and suffix counts make it linear."
+    },
+    {
+      "name": "Single balance",
+      "text": "One running counter gives linear time with constant memory."
+    }
+  ]
+}

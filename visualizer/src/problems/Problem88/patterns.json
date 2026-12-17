@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "88",
+  "patterns": [
+    {
+      "name": "Fill from the back",
+      "text": "Write the largest remaining value into the last free slot so no unread value is overwritten. The writer starts at the end of the target and moves left.",
+      "subpatterns": [
+        {
+          "name": "Largest at the back",
+          "text": "Write the larger tail into the last free slot."
+        }
+      ]
+    },
+    {
+      "name": "Two pointer merge",
+      "text": "Compare the tails of the two sorted inputs and move the pointer of the larger one. Once one input is exhausted, the rest of the other is already in place.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Append and sort",
+      "text": "Sorting ignores the order."
+    },
+    {
+      "name": "Front merge with copy",
+      "text": "Forward merging needs extra space."
+    },
+    {
+      "name": "Back merge in place",
+      "text": "Filling from the end needs none."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "number": "1929",
+  "patterns": [
+    {
+      "name": "Concatenation",
+      "text": "Copy the array twice.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two copies",
+      "text": "Linear."
+    }
+  ]
+}

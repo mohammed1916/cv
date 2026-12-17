@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2517",
+  "similar": [
+    {
+      "number": 1552,
+      "title": "Magnetic Force Between Two Balls",
+      "relation": "variation_of",
+      "pattern": "binary search on minimum gap"
+    }
+  ]
+}

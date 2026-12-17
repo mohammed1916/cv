@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2695",
+  "patterns": [
+    {
+      "name": "valueOf override",
+      "text": "Defining valueOf makes arithmetic between wrappers sum their array contents.",
+      "subpatterns": [
+        {
+          "name": "Implicit numeric conversion",
+          "text": "The + operator calls valueOf on each operand."
+        }
+      ]
+    },
+    {
+      "name": "toString override",
+      "text": "Defining toString gives the bracketed comma-separated representation when converted to a string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Explicit methods",
+      "text": "Requiring callers to invoke sum helpers ignores operator overloading."
+    },
+    {
+      "name": "Coercion hooks",
+      "text": "Overriding valueOf and toString makes + and String() behave as specified."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2159",
+  "similar": [
+    {
+      "number": 2153,
+      "title": "The Number of Passengers in Each Bus II",
+      "relation": "similar_to",
+      "pattern": "SQL ranking and joining"
+    }
+  ]
+}

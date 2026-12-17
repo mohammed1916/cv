@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "615",
+  "patterns": [
+    {
+      "name": "Two-level averages",
+      "text": "Compute monthly company and department averages separately and join them.",
+      "subpatterns": []
+    },
+    {
+      "name": "Comparison label",
+      "text": "Use CASE to output higher, lower or same.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Department averages",
+      "text": "Group."
+    },
+    {
+      "name": "Company average",
+      "text": "Compare."
+    },
+    {
+      "name": "Label",
+      "text": "Result."
+    }
+  ]
+}

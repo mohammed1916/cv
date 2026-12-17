@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "692",
+  "patterns": [
+    {
+      "name": "Counting map",
+      "text": "Count each word.",
+      "subpatterns": []
+    },
+    {
+      "name": "Heap with tiebreak",
+      "text": "Keep k best by frequency then alphabetical order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Counts."
+    },
+    {
+      "name": "Heap",
+      "text": "Tiebreak."
+    }
+  ]
+}

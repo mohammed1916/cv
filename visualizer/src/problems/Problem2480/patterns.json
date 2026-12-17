@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2480",
+  "patterns": [
+    {
+      "name": "Cross join",
+      "text": "Pair every metal with every nonmetal."
+    },
+    {
+      "name": "Filtering by type",
+      "text": "Split elements by their type column before pairing."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate the types",
+      "text": "Selecting metals and nonmetals forms the two sides."
+    },
+    {
+      "name": "Join all pairs",
+      "text": "A cross join yields every bond."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1435",
+  "patterns": [
+    {
+      "name": "Binning with CASE",
+      "text": "Place each session into its duration bucket."
+    },
+    {
+      "name": "Union of buckets",
+      "text": "Union fixed bucket rows so empty bins still appear with zero."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bin with CASE",
+      "text": "Assign each session a bucket."
+    },
+    {
+      "name": "Union fixed buckets",
+      "text": "Ensure empty buckets still show zero."
+    }
+  ]
+}

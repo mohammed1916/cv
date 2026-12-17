@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2767",
+  "patterns": [
+    {
+      "name": "Partition dynamic programming",
+      "text": "Let dp[i] be the minimum pieces for the prefix of length i, trying each valid last piece.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion",
+          "text": "Recursing from each start index with memoisation explores the same states top-down."
+        },
+        {
+          "name": "Bottom-up prefix table",
+          "text": "Filling dp from left to right avoids recursion."
+        }
+      ]
+    },
+    {
+      "name": "Precomputed valid pieces",
+      "text": "Precompute binary strings of powers of five within the length limit so each candidate piece is a set lookup.",
+      "subpatterns": [
+        {
+          "name": "No leading zeros",
+          "text": "Any piece starting with zero is rejected immediately."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all cuts",
+      "text": "Plain recursion explores exponentially many partitions."
+    },
+    {
+      "name": "Memoise by start index",
+      "text": "Each suffix is solved once, giving polynomial time."
+    },
+    {
+      "name": "Bottom-up table with power set",
+      "text": "A prefix table plus a set of powers of five makes each transition cheap."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1277",
+  "patterns": [
+    {
+      "name": "Min-of-three DP",
+      "text": "Largest square ending at a cell is 1 plus the min of top, left, top-left.",
+      "subpatterns": [
+        {
+          "name": "Square size table",
+          "text": "dp is the largest square ending at a cell."
+        }
+      ]
+    },
+    {
+      "name": "Sum of sizes",
+      "text": "That value also equals the number of squares ending there, so sum it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check squares",
+      "text": "Testing every square from every corner is slow."
+    },
+    {
+      "name": "Min-of-three DP",
+      "text": "Sum sizes."
+    }
+  ]
+}

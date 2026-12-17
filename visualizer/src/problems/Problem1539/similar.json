@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1539",
+  "similar": [
+    {
+      "number": 1060,
+      "title": "Missing Element in Sorted Array",
+      "relation": "variation_of",
+      "pattern": "missing count"
+    },
+    {
+      "number": 35,
+      "title": "Search Insert Position",
+      "relation": "similar_to",
+      "pattern": "binary search"
+    }
+  ]
+}

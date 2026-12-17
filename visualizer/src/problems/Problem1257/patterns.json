@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1257",
+  "patterns": [
+    {
+      "name": "Parent map",
+      "text": "Record each region's parent from the lists so the tree can be walked upward.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ancestor set",
+      "text": "Collect all ancestors of one region, then climb from the other until hitting the set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parent map",
+      "text": "Link regions upward."
+    },
+    {
+      "name": "Ancestor set",
+      "text": "Find the first common ancestor."
+    }
+  ]
+}

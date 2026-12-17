@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1667",
+  "similar": [
+    {
+      "number": 1517,
+      "title": "Find Users With Valid E-Mails",
+      "relation": "similar_to",
+      "pattern": "string functions in SQL"
+    },
+    {
+      "number": 1683,
+      "title": "Invalid Tweets",
+      "relation": "similar_to",
+      "pattern": "string length filter"
+    }
+  ]
+}

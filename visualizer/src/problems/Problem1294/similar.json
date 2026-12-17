@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1294",
+  "similar": [
+    {
+      "number": 1393,
+      "title": "Capital Gain/Loss",
+      "relation": "similar_to",
+      "pattern": "grouped aggregation"
+    },
+    {
+      "number": 1179,
+      "title": "Reformat Department Table",
+      "relation": "similar_to",
+      "pattern": "CASE classification"
+    }
+  ]
+}

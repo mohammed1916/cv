@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2729",
+  "patterns": [
+    {
+      "name": "Digit frequency check",
+      "text": "Count each digit of the concatenated string and require that digits one through nine appear exactly once and zero never appears.",
+      "subpatterns": [
+        {
+          "name": "Ten-slot counter",
+          "text": "A fixed array of size ten replaces a hash map for digit counts."
+        }
+      ]
+    },
+    {
+      "name": "Concatenate multiples",
+      "text": "Joining n, twice n and thrice n into one string turns the arithmetic condition into a plain string test.",
+      "subpatterns": [
+        {
+          "name": "Length filter",
+          "text": "The joined string must contain exactly nine characters, which rejects many inputs immediately."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the string",
+      "text": "Concatenating the three multiples gives a single sequence to inspect."
+    },
+    {
+      "name": "Compare with a sorted pattern",
+      "text": "Sorting the characters and comparing with one-to-nine works but hides why zeros fail."
+    },
+    {
+      "name": "Count digits directly",
+      "text": "A frequency array checks every digit once and rejects zeros or repeats in linear time."
+    }
+  ]
+}

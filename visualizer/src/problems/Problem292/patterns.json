@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "292",
+  "patterns": [
+    {
+      "name": "Losing positions",
+      "text": "Multiples of four are losses for the player to move.",
+      "subpatterns": [
+        {
+          "name": "Multiples of four lose",
+          "text": "Those positions always lose."
+        }
+      ]
+    },
+    {
+      "name": "Pattern from small cases",
+      "text": "Tabulate win/lose for small n to spot periodicity.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Game tree",
+      "text": "Exponential."
+    },
+    {
+      "name": "Small cases",
+      "text": "Find the pattern."
+    },
+    {
+      "name": "Modulo rule",
+      "text": "Constant time."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "412",
+  "patterns": [
+    {
+      "name": "Divisibility checks",
+      "text": "Test divisibility by fifteen first, then by three and five separately, so the combined label is never shadowed by a single one.",
+      "subpatterns": [
+        {
+          "name": "String concatenation",
+          "text": "Build the label by appending each matching word, which avoids a separate combined case."
+        }
+      ]
+    },
+    {
+      "name": "Simple iteration",
+      "text": "Scan from one to n once and append either a label or the number as a string, producing output in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate checks",
+      "text": "Testing three and five independently misses the case where both apply."
+    },
+    {
+      "name": "Combined check first",
+      "text": "Checking the combined divisor first gives the correct label for multiples of both."
+    },
+    {
+      "name": "Build output",
+      "text": "Appending labels or numbers during one loop yields the ordered result."
+    }
+  ]
+}

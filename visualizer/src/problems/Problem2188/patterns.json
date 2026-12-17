@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2188",
+  "patterns": [
+    {
+      "name": "Precompute lap streaks",
+      "text": "Min time to do k laps without changing tires."
+    },
+    {
+      "name": "1D DP",
+      "text": "Best time for i laps = min over last streak plus change time."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track tires per lap",
+      "text": "Too many states."
+    },
+    {
+      "name": "Cap streak length",
+      "text": "Times grow exponentially so streaks are short."
+    },
+    {
+      "name": "DP over laps",
+      "text": "Combine streaks with change cost."
+    }
+  ]
+}

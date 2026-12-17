@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "730",
+  "patterns": [
+    {
+      "name": "Interval DP",
+      "text": "Count distinct palindromes inside s[i..j] by the outer character choice.",
+      "subpatterns": [
+        {
+          "name": "Range by outer letter",
+          "text": "Split counts by which letter bounds the subsequence."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate correction",
+      "text": "Use inner occurrences of the same letter to subtract double counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Listing them all is exponential."
+    },
+    {
+      "name": "Interval DP",
+      "text": "Count over ranges using matching end characters."
+    },
+    {
+      "name": "Fix duplicates",
+      "text": "Subtract inner counts when the same letter appears inside."
+    }
+  ]
+}

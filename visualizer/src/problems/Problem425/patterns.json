@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "425",
+  "patterns": [
+    {
+      "name": "Prefix-guided backtracking",
+      "text": "When building a square row by row, the next word is forced to start with the characters already placed in that column, which prunes the search heavily.",
+      "subpatterns": [
+        {
+          "name": "Column prefix extraction",
+          "text": "Read the k-th letter of each placed row to form the required prefix for row k."
+        }
+      ]
+    },
+    {
+      "name": "Prefix map or trie",
+      "text": "Indexing all words by every prefix lets the backtracking fetch only compatible candidates instead of scanning the whole word list.",
+      "subpatterns": [
+        {
+          "name": "Hash map of prefixes",
+          "text": "Map each prefix string to the list of words that begin with it."
+        },
+        {
+          "name": "Trie with word lists",
+          "text": "Store candidate indices at trie nodes so lookups follow the prefix characters."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all word sequences",
+      "text": "Place any word in every row and validate the square at the end, which is exponential."
+    },
+    {
+      "name": "Validate while placing",
+      "text": "Reject a partial square as soon as a column prefix fails, cutting dead branches early."
+    },
+    {
+      "name": "Look up by prefix",
+      "text": "Fetch candidates from a prefix index so each step only tries words that already fit."
+    }
+  ]
+}

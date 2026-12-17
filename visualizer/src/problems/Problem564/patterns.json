@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "564",
+  "patterns": [
+    {
+      "name": "Mirror the prefix",
+      "text": "Build candidates by mirroring the first half onto the second half, and also mirror the first half plus one and minus one to catch nearby palindromes.",
+      "subpatterns": [
+        {
+          "name": "Odd and even lengths",
+          "text": "Include the middle digit in the prefix for odd lengths so it is not duplicated."
+        }
+      ]
+    },
+    {
+      "name": "Edge candidates",
+      "text": "Add the all-nines number one digit shorter and the one-zeros-one number one digit longer, since the closest palindrome may change length.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pick nearest",
+      "text": "Exclude the input itself, compare absolute differences, and break ties toward the smaller number.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check nearby numbers",
+      "text": "Stepping outward from the input and testing each value can take enormous steps."
+    },
+    {
+      "name": "Mirror the first half",
+      "text": "Mirroring the prefix gives a strong candidate in constant work."
+    },
+    {
+      "name": "Adjust prefix by one",
+      "text": "Adding mirrored prefix plus and minus one covers palindromes just above and below."
+    },
+    {
+      "name": "Add length-change candidates",
+      "text": "Including the all-nines and one-zeros-one forms handles boundaries like powers of ten."
+    }
+  ]
+}

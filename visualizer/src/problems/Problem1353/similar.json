@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1353",
+  "similar": [
+    {
+      "number": 1751,
+      "title": "Maximum Number of Events That Can Be Attended II",
+      "relation": "variation_of",
+      "pattern": "weighted event selection"
+    },
+    {
+      "number": 630,
+      "title": "Course Schedule III",
+      "relation": "similar_to",
+      "pattern": "heap-driven greedy scheduling"
+    }
+  ]
+}

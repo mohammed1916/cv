@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "517",
+  "patterns": [
+    {
+      "name": "Target average",
+      "text": "If the dress total is not divisible by the machine count it is impossible; otherwise every machine must end at the average.",
+      "subpatterns": [
+        {
+          "name": "Excess per machine",
+          "text": "Each machine's surplus or deficit relative to the average drives all later bounds."
+        }
+      ]
+    },
+    {
+      "name": "Prefix flow bound",
+      "text": "Track the running prefix of excesses: its absolute value is the net dresses crossing that boundary, and a single machine's positive excess limits how fast it can give away.",
+      "subpatterns": [
+        {
+          "name": "Answer as maximum",
+          "text": "The result is the largest of all prefix flows and all individual positive excesses."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate moves",
+      "text": "Simulating each move step by step is slow and hard to make optimal."
+    },
+    {
+      "name": "Check divisibility",
+      "text": "Comparing the total with the count rules out impossible cases immediately."
+    },
+    {
+      "name": "Bound by flows",
+      "text": "Taking the maximum of prefix flows and single-machine excess gives the minimum moves in linear time."
+    }
+  ]
+}

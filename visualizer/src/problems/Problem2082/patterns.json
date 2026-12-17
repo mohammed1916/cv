@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2082",
+  "patterns": [
+    {
+      "name": "Distinct counting",
+      "text": "COUNT DISTINCT customers with a large bill."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter rows",
+      "text": "Keep bills above the limit."
+    },
+    {
+      "name": "Count distinct",
+      "text": "Avoid double counting a customer."
+    }
+  ]
+}

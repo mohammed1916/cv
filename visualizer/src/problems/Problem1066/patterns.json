@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1066",
+  "patterns": [
+    {
+      "name": "Bitmask DP",
+      "text": "State is the set of bikes used; worker index equals popcount.",
+      "subpatterns": [
+        {
+          "name": "Assigned-bike mask",
+          "text": "A bitmask records which bikes have been used by earlier workers."
+        }
+      ]
+    },
+    {
+      "name": "Assignment minimization",
+      "text": "Try each free bike for the next worker and keep the minimum total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtracking",
+      "text": "Trying all assignments explodes factorially."
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "The cost depends only on the next worker and the used mask, so memoise on the mask."
+    }
+  ]
+}

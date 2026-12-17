@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "number": "1568",
+  "patterns": [
+    {
+      "name": "Answer is at most two",
+      "text": "Any island can be cut by removing the two neighbours of a corner cell, so the answer is always 0, 1 or 2.",
+      "subpatterns": [
+        {
+          "name": "Corner argument",
+          "text": "A corner land cell has at most two land neighbours."
+        }
+      ]
+    },
+    {
+      "name": "Component counting",
+      "text": "If the grid already has zero or several islands the answer is zero.",
+      "subpatterns": [
+        {
+          "name": "Flood fill",
+          "text": "DFS or BFS counts islands."
+        }
+      ]
+    },
+    {
+      "name": "Single-cell removal test",
+      "text": "Try removing each land cell and recount, or find an articulation point, to decide whether one day suffices.",
+      "subpatterns": [
+        {
+          "name": "Articulation point",
+          "text": "Tarjan's low-link finds a cut vertex in linear time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search removal sets",
+      "text": "Trying arbitrary sets of cells is exponential."
+    },
+    {
+      "name": "Bound the answer by two",
+      "text": "The corner argument limits checks to zero or one removal."
+    },
+    {
+      "name": "Brute-force single removals",
+      "text": "Recounting after each removal is O((mn)^2), fine for small grids."
+    },
+    {
+      "name": "Articulation points",
+      "text": "Tarjan's algorithm decides the one-day case in linear time."
+    }
+  ]
+}

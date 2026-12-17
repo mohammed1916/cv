@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2589",
+  "patterns": [
+    {
+      "name": "Sort by end time",
+      "text": "Handling tasks by earliest end lets reused seconds serve later tasks.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fill from the right",
+      "text": "Missing time is placed at the latest free seconds of each interval to maximise sharing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search schedules",
+      "text": "Assigning seconds by brute force is exponential."
+    },
+    {
+      "name": "Greedy by end",
+      "text": "Sorting by end and counting already-on seconds in range reduces the problem."
+    },
+    {
+      "name": "Latest-first fill",
+      "text": "Turning on the latest unused seconds gives the minimum total time."
+    }
+  ]
+}

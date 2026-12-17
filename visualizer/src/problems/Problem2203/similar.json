@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2203",
+  "similar": [
+    {
+      "number": 1631,
+      "title": "Path With Minimum Effort",
+      "relation": "similar_to",
+      "pattern": "Dijkstra variant"
+    },
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "single-source shortest paths"
+    }
+  ]
+}

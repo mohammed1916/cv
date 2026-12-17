@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1039",
+  "patterns": [
+    {
+      "name": "Interval DP on vertices",
+      "text": "dp[i][j] is the best triangulation of polygon i..j.",
+      "subpatterns": [
+        {
+          "name": "Vertex interval table",
+          "text": "Best cost for every polygon edge range."
+        }
+      ]
+    },
+    {
+      "name": "Third vertex split",
+      "text": "Choose k between i and j forming triangle i,k,j.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try triangles",
+      "text": "Brute."
+    },
+    {
+      "name": "Interval DP",
+      "text": "Split vertices."
+    }
+  ]
+}

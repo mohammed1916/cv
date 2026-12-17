@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1614",
+  "patterns": [
+    {
+      "name": "Running depth counter",
+      "text": "Incrementing on an opening bracket and decrementing on a closing one tracks the current nesting depth.",
+      "subpatterns": [
+        {
+          "name": "Track maximum",
+          "text": "Update the best depth right after each increment."
+        }
+      ]
+    },
+    {
+      "name": "Ignore other characters",
+      "text": "Digits and operators do not affect depth, so they are skipped during the scan.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Explicit stack",
+      "text": "Pushing and popping brackets works and the stack size is the depth."
+    },
+    {
+      "name": "Integer counter",
+      "text": "Only the size matters, so a single counter replaces the stack."
+    }
+  ]
+}

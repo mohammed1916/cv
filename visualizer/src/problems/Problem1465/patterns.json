@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1465",
+  "patterns": [
+    {
+      "name": "Independent dimensions",
+      "text": "The best piece uses the largest horizontal gap times the largest vertical gap.",
+      "subpatterns": [
+        {
+          "name": "Sorted gaps with borders",
+          "text": "Sort cuts and include both edges."
+        }
+      ]
+    },
+    {
+      "name": "Modular product",
+      "text": "Multiply after taking the modulus with 64-bit arithmetic.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate pieces",
+      "text": "Every piece is too many to list."
+    },
+    {
+      "name": "Separate axes",
+      "text": "Max area factors into max height gap times max width gap."
+    },
+    {
+      "name": "Sort and scan",
+      "text": "Compute each max gap after sorting."
+    }
+  ]
+}

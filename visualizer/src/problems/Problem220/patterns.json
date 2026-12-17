@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "220",
+  "patterns": [
+    {
+      "name": "Bucketing",
+      "text": "Buckets of width t+1 put close values in the same or adjacent bucket.",
+      "subpatterns": [
+        {
+          "name": "Bucket width",
+          "text": "Buckets sized to the value gap."
+        }
+      ]
+    },
+    {
+      "name": "Ordered window",
+      "text": "Keep a sorted set of the last k values and query the nearest neighbour.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise checks",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Ordered window",
+      "text": "Log-time lookups."
+    },
+    {
+      "name": "Bucketing",
+      "text": "Constant time per element."
+    }
+  ]
+}

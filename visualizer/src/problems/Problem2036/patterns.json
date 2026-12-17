@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2036",
+  "patterns": [
+    {
+      "name": "Two state Kadane",
+      "text": "Track best ending with plus or minus.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two state DP",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1293",
+  "similar": [
+    {
+      "number": 1263,
+      "title": "Minimum Moves to Move a Box to Their Target Location",
+      "relation": "similar_to",
+      "pattern": "state BFS"
+    },
+    {
+      "number": 864,
+      "title": "Shortest Path to Get All Keys",
+      "relation": "similar_to",
+      "pattern": "augmented BFS"
+    }
+  ]
+}

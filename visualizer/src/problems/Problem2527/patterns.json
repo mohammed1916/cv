@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2527",
+  "patterns": [
+    {
+      "name": "XOR symmetry",
+      "text": "Terms with swapped indices cancel, leaving only diagonal contributions."
+    },
+    {
+      "name": "Bit contribution",
+      "text": "Analysing each bit independently confirms the reduction."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Evaluating every triplet is cubic."
+    },
+    {
+      "name": "Cancel symmetric terms",
+      "text": "Symmetry reduces the answer to the XOR of all elements."
+    }
+  ]
+}

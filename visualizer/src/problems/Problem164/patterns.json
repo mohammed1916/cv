@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "164",
+  "patterns": [
+    {
+      "name": "Pigeonhole buckets",
+      "text": "Size buckets so the largest gap must cross between buckets, not inside one.",
+      "subpatterns": [
+        {
+          "name": "Bucket min and max",
+          "text": "Only per-bucket extremes matter."
+        }
+      ]
+    },
+    {
+      "name": "Track bucket min and max",
+      "text": "Only each bucket's extremes matter for neighbour gaps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Radix sort alternative",
+      "text": "Linear-time sort then scan adjacent differences.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Sorting is n log n."
+    },
+    {
+      "name": "Radix sort",
+      "text": "Linear sorting then scan."
+    },
+    {
+      "name": "Pigeonhole buckets",
+      "text": "Gaps lie between buckets."
+    }
+  ]
+}

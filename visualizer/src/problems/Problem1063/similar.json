@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1063",
+  "similar": [
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "similar_to",
+      "pattern": "monotonic stack spans"
+    },
+    {
+      "number": 496,
+      "title": "Next Greater Element I",
+      "relation": "similar_to",
+      "pattern": "next smaller via stack"
+    }
+  ]
+}

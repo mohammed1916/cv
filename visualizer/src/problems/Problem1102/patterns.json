@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1102",
+  "patterns": [
+    {
+      "name": "Max-heap Dijkstra",
+      "text": "Expand the cell with the best bottleneck so far.",
+      "subpatterns": [
+        {
+          "name": "Bottleneck path",
+          "text": "A path's score is its smallest cell, to be maximised."
+        }
+      ]
+    },
+    {
+      "name": "Union-find by descending value",
+      "text": "Add cells high to low until start and end connect.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Max-heap Dijkstra",
+      "text": "Expand the cell with the best bottleneck first."
+    },
+    {
+      "name": "Union-find by value",
+      "text": "Add cells in descending order until start and end join."
+    }
+  ]
+}

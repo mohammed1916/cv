@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1206",
+  "patterns": [
+    {
+      "name": "Layered linked lists",
+      "text": "Each level skips more nodes, allowing logarithmic search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Random promotion",
+      "text": "Raise a new node level by level with coin flips.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Layered lists",
+      "text": "Keep linked levels."
+    },
+    {
+      "name": "Random promotion",
+      "text": "Promote nodes by coin flips."
+    }
+  ]
+}

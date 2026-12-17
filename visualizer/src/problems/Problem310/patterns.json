@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "310",
+  "patterns": [
+    {
+      "name": "Leaf trimming",
+      "text": "Repeatedly remove all current leaves; the last one or two nodes are the centres.",
+      "subpatterns": [
+        {
+          "name": "Leaf trimming",
+          "text": "Remove leaves layer by layer."
+        }
+      ]
+    },
+    {
+      "name": "Tree centre",
+      "text": "Minimum-height roots lie at the middle of the longest path.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS per root",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Leaf trimming",
+      "text": "Linear."
+    },
+    {
+      "name": "Centre",
+      "text": "One or two roots."
+    }
+  ]
+}

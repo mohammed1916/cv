@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2380",
+  "similar": [
+    {
+      "number": 2390,
+      "title": "Removing Stars From a String",
+      "relation": "similar_to",
+      "pattern": "simulating string rewrites efficiently"
+    },
+    {
+      "number": 1529,
+      "title": "Minimum Suffix Flips",
+      "relation": "similar_to",
+      "pattern": "deriving step counts from scan state"
+    }
+  ]
+}

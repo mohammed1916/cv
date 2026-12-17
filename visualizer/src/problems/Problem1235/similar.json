@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1235",
+  "similar": [
+    {
+      "number": 1751,
+      "title": "Maximum Number of Events That Can Be Attended II",
+      "relation": "similar_to",
+      "pattern": "weighted interval scheduling"
+    },
+    {
+      "number": 2008,
+      "title": "Maximum Earnings From Taxi",
+      "relation": "variation_of",
+      "pattern": "weighted intervals DP"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "233",
+  "patterns": [
+    {
+      "name": "Per-position counting",
+      "text": "Count ones contributed at each decimal place using high, current and low parts.",
+      "subpatterns": [
+        {
+          "name": "Count per place",
+          "text": "Count ones at each digit position."
+        }
+      ]
+    },
+    {
+      "name": "Digit DP",
+      "text": "Walk digits with a tight flag to count occurrences.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count each number",
+      "text": "Linear in n."
+    },
+    {
+      "name": "Per-position counting",
+      "text": "Logarithmic."
+    },
+    {
+      "name": "Digit DP",
+      "text": "General digit method."
+    }
+  ]
+}

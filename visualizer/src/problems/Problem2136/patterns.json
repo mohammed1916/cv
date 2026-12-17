@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2136",
+  "patterns": [
+    {
+      "name": "Exchange argument greedy",
+      "text": "Planting is sequential but growing overlaps, so plant longest growth first."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Sort by grow time",
+      "text": "Swapping any out-of-order pair cannot help, so this order is optimal."
+    }
+  ]
+}

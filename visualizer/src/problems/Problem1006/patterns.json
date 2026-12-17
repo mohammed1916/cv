@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1006",
+  "patterns": [
+    {
+      "name": "Stack with precedence",
+      "text": "Apply multiply and divide immediately; push additions and negated subtractions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Periodic closed form",
+      "text": "The result follows a short pattern by n modulo 4.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Evaluate",
+      "text": "Use stack."
+    },
+    {
+      "name": "Closed form",
+      "text": "Use pattern."
+    }
+  ]
+}

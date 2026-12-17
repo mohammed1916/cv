@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2125",
+  "patterns": [
+    {
+      "name": "Running product",
+      "text": "Beams between two consecutive non-empty rows equal the product of their device counts.",
+      "subpatterns": [
+        {
+          "name": "Skip empty rows",
+          "text": "Rows with no devices do not break the pairing."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count every pair of devices",
+      "text": "Checking device pairs is slow and needs blocking checks."
+    },
+    {
+      "name": "Row counts",
+      "text": "Multiply each non-empty row count by the previous non-empty one."
+    }
+  ]
+}

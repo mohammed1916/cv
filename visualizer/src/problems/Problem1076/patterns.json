@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1076",
+  "patterns": [
+    {
+      "name": "Group count",
+      "text": "Count employees per project.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ties for max",
+      "text": "Compare each group count with the maximum count to keep all ties.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per project",
+      "text": "Group by project and count employees."
+    },
+    {
+      "name": "Keep ties",
+      "text": "Return every project whose count equals the maximum."
+    }
+  ]
+}

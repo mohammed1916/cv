@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2636",
+  "patterns": [
+    {
+      "name": "Concurrency limit",
+      "text": "Run at most n promises at once.",
+      "subpatterns": []
+    },
+    {
+      "name": "Worker loop",
+      "text": "Each worker pulls the next task when done.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All at once",
+      "text": "Ignores the limit."
+    },
+    {
+      "name": "Worker pool",
+      "text": "n workers process tasks sequentially."
+    }
+  ]
+}

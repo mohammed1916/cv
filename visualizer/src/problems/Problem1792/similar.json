@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1792",
+  "similar": [
+    {
+      "number": 1046,
+      "title": "Last Stone Weight",
+      "relation": "similar_to",
+      "pattern": "repeated max with heap"
+    },
+    {
+      "number": 2208,
+      "title": "Minimum Operations to Halve Array Sum",
+      "relation": "similar_to",
+      "pattern": "greedy heap"
+    }
+  ]
+}

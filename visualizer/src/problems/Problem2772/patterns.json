@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2772",
+  "patterns": [
+    {
+      "name": "Greedy from the left",
+      "text": "The leftmost nonzero value can only be cleared by operations starting at its index, so the needed amount is forced.",
+      "subpatterns": [
+        {
+          "name": "Window bound",
+          "text": "If an operation would run past the end, the answer is false."
+        }
+      ]
+    },
+    {
+      "name": "Difference array for range decrements",
+      "text": "Track the active decrement with a running sum and a difference array instead of updating every cell.",
+      "subpatterns": [
+        {
+          "name": "Expire after k",
+          "text": "Undo the contribution k positions later."
+        },
+        {
+          "name": "Negative check",
+          "text": "A current value below zero means it was over-decremented."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each subtraction",
+      "text": "Decrementing k cells per operation is too slow."
+    },
+    {
+      "name": "Forced greedy",
+      "text": "Processing left to right fixes how much each start must subtract."
+    },
+    {
+      "name": "Lazy range effect",
+      "text": "A difference array applies range decrements in linear total time."
+    }
+  ]
+}

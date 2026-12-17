@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2759",
+  "similar": [
+    {
+      "number": 2633,
+      "title": "Convert Object to JSON String",
+      "relation": "variation_of",
+      "pattern": "the inverse direction: serialise instead of parse"
+    }
+  ]
+}

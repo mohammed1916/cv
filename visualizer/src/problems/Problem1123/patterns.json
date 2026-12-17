@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1123",
+  "patterns": [
+    {
+      "name": "Return depth and node",
+      "text": "Each call returns subtree depth with its candidate LCA.",
+      "subpatterns": [
+        {
+          "name": "Depth-node pair",
+          "text": "Return both subtree depth and the candidate ancestor."
+        }
+      ]
+    },
+    {
+      "name": "Equal depths merge",
+      "text": "When both sides are equally deep, the current node is the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find deepest leaves",
+      "text": "Compute depths then find their LCA separately."
+    },
+    {
+      "name": "Single pass",
+      "text": "Merge children: equal depths make this node the answer."
+    }
+  ]
+}

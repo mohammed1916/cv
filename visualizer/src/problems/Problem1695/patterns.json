@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1695",
+  "patterns": [
+    {
+      "name": "Sliding window with set",
+      "text": "Shrink until unique.",
+      "subpatterns": [
+        {
+          "name": "Running sum",
+          "text": "Track window sum alongside."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Window + set",
+      "text": "O(n)."
+    }
+  ]
+}

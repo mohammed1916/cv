@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2075",
+  "similar": [
+    {
+      "number": 6,
+      "title": "Zigzag Conversion",
+      "relation": "similar_to",
+      "pattern": "read a matrix in a pattern"
+    },
+    {
+      "number": 498,
+      "title": "Diagonal Traverse",
+      "relation": "similar_to",
+      "pattern": "diagonal reading"
+    }
+  ]
+}

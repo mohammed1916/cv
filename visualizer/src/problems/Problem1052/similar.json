@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1052",
+  "similar": [
+    {
+      "number": 1004,
+      "title": "Max Consecutive Ones III",
+      "relation": "similar_to",
+      "pattern": "fixed-budget window gain"
+    },
+    {
+      "number": 643,
+      "title": "Maximum Average Subarray I",
+      "relation": "similar_to",
+      "pattern": "fixed-length sliding window sum"
+    }
+  ]
+}

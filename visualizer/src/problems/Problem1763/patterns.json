@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1763",
+  "patterns": [
+    {
+      "name": "Divide and conquer",
+      "text": "A character whose other case is missing can never be in the answer, so split around it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Brute force substrings",
+      "text": "Small inputs allow checking all substrings.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Quadratic times alphabet."
+    },
+    {
+      "name": "Split on bad characters",
+      "text": "Recurse into the pieces only."
+    }
+  ]
+}

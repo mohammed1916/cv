@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2068",
+  "patterns": [
+    {
+      "name": "Frequency difference",
+      "text": "Add for one string, subtract for the other, check each letter's gap."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count separately",
+      "text": "Two maps."
+    },
+    {
+      "name": "One difference array",
+      "text": "Single array of 26 differences."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "478",
+  "patterns": [
+    {
+      "name": "Rejection sampling",
+      "text": "Sample the bounding square and retry points outside the circle.",
+      "subpatterns": []
+    },
+    {
+      "name": "Square-root radius",
+      "text": "Taking sqrt of a uniform value makes polar samples uniform by area.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Uniform radius",
+      "text": "Clusters in the centre."
+    },
+    {
+      "name": "Rejection sampling",
+      "text": "Pick in the square and reject outside."
+    },
+    {
+      "name": "Square-root radius",
+      "text": "Corrects the area density."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2766",
+  "patterns": [
+    {
+      "name": "Set of occupied positions",
+      "text": "Track only which positions are occupied, since the count of marbles per position does not matter for the answer.",
+      "subpatterns": [
+        {
+          "name": "Remove then add",
+          "text": "Delete the source before adding the destination, so moving to the same spot keeps it."
+        }
+      ]
+    },
+    {
+      "name": "Sorted output",
+      "text": "Return the final occupied positions in increasing order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track every marble",
+      "text": "Moving each marble individually is slow when many share a position."
+    },
+    {
+      "name": "Hash set of positions",
+      "text": "Moving a whole position at once is constant time."
+    },
+    {
+      "name": "Sort at the end",
+      "text": "Sorting the final set gives the required order."
+    }
+  ]
+}

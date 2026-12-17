@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "222",
+  "patterns": [
+    {
+      "name": "Height comparison",
+      "text": "Equal left and right spine heights mean a perfect subtree of 2^h-1 nodes.",
+      "subpatterns": [
+        {
+          "name": "Compare heights",
+          "text": "Equal left and right heights mean a perfect subtree."
+        }
+      ]
+    },
+    {
+      "name": "Recursive split",
+      "text": "Otherwise count recursively; only one side is not perfect.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count all nodes",
+      "text": "Linear."
+    },
+    {
+      "name": "Height comparison",
+      "text": "Skip perfect parts."
+    },
+    {
+      "name": "Recursive split",
+      "text": "Log squared time."
+    }
+  ]
+}

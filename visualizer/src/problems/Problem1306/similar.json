@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1306",
+  "similar": [
+    {
+      "number": 55,
+      "title": "Jump Game",
+      "relation": "similar_to",
+      "pattern": "reachability"
+    },
+    {
+      "number": 1345,
+      "title": "Jump Game IV",
+      "relation": "similar_to",
+      "pattern": "BFS jumps"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2217",
+  "patterns": [
+    {
+      "name": "Half construction",
+      "text": "Build the first half number and mirror it."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all",
+      "text": "Too many."
+    },
+    {
+      "name": "Index the half",
+      "text": "k-th palindrome = base + k - 1."
+    }
+  ]
+}

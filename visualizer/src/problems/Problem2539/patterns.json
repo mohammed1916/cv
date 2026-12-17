@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2539",
+  "patterns": [
+    {
+      "name": "Frequency counts",
+      "text": "Count each letter's occurrences."
+    },
+    {
+      "name": "Combinatorics",
+      "text": "For each shared frequency, multiply binomial choices per letter."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Listing subsequences is exponential."
+    },
+    {
+      "name": "Binomials",
+      "text": "Summing over frequencies with combinatorics is polynomial."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "565",
+  "similar": [
+    {
+      "number": 287,
+      "title": "Find the Duplicate Number",
+      "relation": "similar_to",
+      "pattern": "index-as-pointer cycles"
+    },
+    {
+      "number": 41,
+      "title": "First Missing Positive",
+      "relation": "similar_to",
+      "pattern": "permutation cycles"
+    },
+    {
+      "number": 457,
+      "title": "Circular Array Loop",
+      "relation": "similar_to",
+      "pattern": "cycle detection in arrays"
+    }
+  ]
+}

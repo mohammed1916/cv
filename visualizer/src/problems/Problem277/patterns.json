@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "277",
+  "patterns": [
+    {
+      "name": "Candidate elimination",
+      "text": "Each knows query rules out one person, leaving one candidate in n-1 calls.",
+      "subpatterns": [
+        {
+          "name": "Eliminate candidates",
+          "text": "Each query rules out one person."
+        }
+      ]
+    },
+    {
+      "name": "Verification pass",
+      "text": "Confirm the candidate against everyone.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check everyone",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Candidate elimination",
+      "text": "Linear."
+    },
+    {
+      "name": "Verification",
+      "text": "Confirm the candidate."
+    }
+  ]
+}

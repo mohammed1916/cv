@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "754",
+  "similar": [
+    {
+      "number": 70,
+      "title": "Climbing Stairs",
+      "relation": "similar_to",
+      "pattern": "step counting arithmetic"
+    },
+    {
+      "number": 991,
+      "title": "Broken Calculator",
+      "relation": "similar_to",
+      "pattern": "greedy arithmetic reasoning"
+    }
+  ]
+}

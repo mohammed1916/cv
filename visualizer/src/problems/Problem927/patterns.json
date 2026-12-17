@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "927",
+  "patterns": [
+    {
+      "name": "Count ones",
+      "text": "Each part must hold a third of the ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Align tails",
+      "text": "The last part fixes trailing zeros; match the patterns starting from each part's first one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Split points."
+    },
+    {
+      "name": "Count ones",
+      "text": "Align."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "672",
+  "patterns": [
+    {
+      "name": "Pattern collapse",
+      "text": "Only the first few bulbs determine the full state, so reduce n to at most 3.",
+      "subpatterns": []
+    },
+    {
+      "name": "Operation parity",
+      "text": "Each button only matters by odd or even usage, so few distinct outcomes exist.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Exponential."
+    },
+    {
+      "name": "Pattern collapse",
+      "text": "Few lights."
+    },
+    {
+      "name": "Parity",
+      "text": "Operations."
+    }
+  ]
+}

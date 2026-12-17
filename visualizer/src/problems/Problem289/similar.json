@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "289",
+  "similar": [
+    {
+      "number": 73,
+      "title": "Set Matrix Zeroes",
+      "relation": "similar_to",
+      "pattern": "in-place markers"
+    },
+    {
+      "number": 48,
+      "title": "Rotate Image",
+      "relation": "similar_to",
+      "pattern": "in-place matrix"
+    }
+  ]
+}

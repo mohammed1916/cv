@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "507",
+  "patterns": [
+    {
+      "name": "Divisor pairs to sqrt",
+      "text": "Enumerate divisors only up to the square root and add both the divisor and its paired quotient, which finds all proper divisors quickly.",
+      "subpatterns": [
+        {
+          "name": "Start sum at one",
+          "text": "Begin with one as a divisor and loop from two, so the number itself is never added."
+        }
+      ]
+    },
+    {
+      "name": "Avoid double count",
+      "text": "When a divisor equals its partner at a perfect square, add it only once, and treat one as not perfect since its proper divisor sum is zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every smaller number",
+      "text": "Summing all divisors below n works but takes linear time."
+    },
+    {
+      "name": "Stop at the square root",
+      "text": "Pairing each small divisor with its quotient cuts the work to square-root time."
+    },
+    {
+      "name": "Handle edge cases",
+      "text": "Excluding the number itself, square roots counted twice, and the input one makes the sum exact."
+    }
+  ]
+}

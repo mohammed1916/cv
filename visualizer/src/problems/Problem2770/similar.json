@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2770",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "quadratic DP over earlier positions with a pair condition"
+    },
+    {
+      "number": 45,
+      "title": "Jump Game II",
+      "relation": "similar_to",
+      "pattern": "jumping forward between indices to reach the end"
+    }
+  ]
+}

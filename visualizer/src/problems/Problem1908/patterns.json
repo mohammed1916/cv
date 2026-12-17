@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1908",
+  "patterns": [
+    {
+      "name": "XOR rule",
+      "text": "The mover wins iff the XOR of pile sizes is nonzero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Memoised game search",
+      "text": "Small inputs also allow brute force over states.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search states",
+      "text": "Exponential but fine for tiny piles."
+    },
+    {
+      "name": "Sprague-Grundy",
+      "text": "XOR decides immediately."
+    }
+  ]
+}

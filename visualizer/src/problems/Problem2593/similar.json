@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2593",
+  "similar": [
+    {
+      "number": 2071,
+      "title": "Maximum Number of Tasks You Can Assign",
+      "relation": "similar_to",
+      "pattern": "greedy with sorted order"
+    }
+  ]
+}

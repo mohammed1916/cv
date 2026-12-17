@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2171",
+  "patterns": [
+    {
+      "name": "Sorting",
+      "text": "After sorting, keep all bags >= a chosen level."
+    },
+    {
+      "name": "Prefix formula",
+      "text": "Removed = total - v[i]*(n-i)."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each level with recount",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Sorted closed form",
+      "text": "O(n log n) with total sum."
+    }
+  ]
+}

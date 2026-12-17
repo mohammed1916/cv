@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1774",
+  "patterns": [
+    {
+      "name": "Backtracking",
+      "text": "Each topping used zero, one or two times on top of a base.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounded subset DP",
+      "text": "Track reachable costs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all choices",
+      "text": "3^m per base is fine for small m."
+    },
+    {
+      "name": "Prune above best",
+      "text": "Stop once cost exceeds target by more than best gap."
+    }
+  ]
+}

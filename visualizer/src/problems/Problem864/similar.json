@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "864",
+  "similar": [
+    {
+      "number": 847,
+      "title": "Shortest Path Visiting All Nodes",
+      "relation": "similar_to",
+      "pattern": "BFS with bitmask state"
+    },
+    {
+      "number": 1293,
+      "title": "Shortest Path in a Grid with Obstacles Elimination",
+      "relation": "similar_to",
+      "pattern": "BFS with extra state"
+    },
+    {
+      "number": 752,
+      "title": "Open the Lock",
+      "relation": "similar_to",
+      "pattern": "BFS over states"
+    }
+  ]
+}

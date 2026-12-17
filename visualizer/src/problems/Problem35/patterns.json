@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "35",
+  "patterns": [
+    {
+      "name": "Lower bound",
+      "text": "Shrink the range until it is a single position, which is the first index whose value is not less than the target.",
+      "subpatterns": [
+        {
+          "name": "Shrink to the boundary",
+          "text": "Keep the half where the predicate first turns true."
+        }
+      ]
+    },
+    {
+      "name": "Monotone predicate search",
+      "text": "Any sorted question of the form first index where a condition holds can use the same halving loop, with the condition replacing the comparison.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Walking until a value is not smaller is linear."
+    },
+    {
+      "name": "Exact search",
+      "text": "Plain binary search misses the slot when the value is absent."
+    },
+    {
+      "name": "Lower bound",
+      "text": "Searching the first position not below the target also gives the insert spot."
+    }
+  ]
+}

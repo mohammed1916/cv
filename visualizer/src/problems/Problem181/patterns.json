@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "181",
+  "patterns": [
+    {
+      "name": "Self-join",
+      "text": "Join employees to themselves to place each person beside their manager.",
+      "subpatterns": [
+        {
+          "name": "Join to manager row",
+          "text": "Match employee to manager."
+        }
+      ]
+    },
+    {
+      "name": "Row comparison filter",
+      "text": "Filter where the employee's value exceeds the manager's.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subquery per row",
+      "text": "Correlated lookups."
+    },
+    {
+      "name": "Self-join",
+      "text": "Join on manager id."
+    },
+    {
+      "name": "Filter",
+      "text": "Compare salaries."
+    }
+  ]
+}

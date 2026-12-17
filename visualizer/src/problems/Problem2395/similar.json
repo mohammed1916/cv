@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2395",
+  "similar": [
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "variation_of",
+      "pattern": "duplicate detection with a set"
+    },
+    {
+      "number": 219,
+      "title": "Contains Duplicate II",
+      "relation": "similar_to",
+      "pattern": "set of seen values"
+    }
+  ]
+}

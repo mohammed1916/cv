@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1555",
+  "patterns": [
+    {
+      "name": "Signed transaction union",
+      "text": "Each transfer debits one user and credits another, so the table is expanded into two signed rows before summing.",
+      "subpatterns": [
+        {
+          "name": "UNION ALL of payer and payee",
+          "text": "Keeping duplicates ensures every transfer amount is counted once per side."
+        }
+      ]
+    },
+    {
+      "name": "Left join keeps idle users",
+      "text": "Users with no transactions still need a balance, so the aggregate is left joined to the users table.",
+      "subpatterns": [
+        {
+          "name": "COALESCE to zero",
+          "text": "A missing sum is replaced by zero before adding to the starting credit."
+        }
+      ]
+    },
+    {
+      "name": "Conditional label",
+      "text": "A CASE expression marks whether the final balance is negative.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two separate subqueries",
+      "text": "Summing outgoing and incoming separately works but duplicates join logic."
+    },
+    {
+      "name": "Unify with signed rows",
+      "text": "A single UNION ALL with negated payer amounts makes one grouped sum."
+    },
+    {
+      "name": "Left join and classify",
+      "text": "Joining back to users with COALESCE and CASE covers idle users and the breach flag."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "936",
+  "patterns": [
+    {
+      "name": "Reverse process",
+      "text": "Undo stamps that fully match on the current target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Wildcard marks",
+      "text": "Undone cells become wildcards that match anything.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Forward",
+      "text": "Stamping."
+    },
+    {
+      "name": "Reverse",
+      "text": "Undo stamps."
+    }
+  ]
+}

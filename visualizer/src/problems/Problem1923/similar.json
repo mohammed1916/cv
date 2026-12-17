@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1923",
+  "similar": [
+    {
+      "number": 718,
+      "title": "Maximum Length of Repeated Subarray",
+      "relation": "similar_to",
+      "pattern": "common contiguous run"
+    },
+    {
+      "number": 1044,
+      "title": "Longest Duplicate Substring",
+      "relation": "similar_to",
+      "pattern": "binary search plus rolling hash"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "213",
+  "similar": [
+    {
+      "number": 198,
+      "title": "House Robber",
+      "relation": "variation_of",
+      "pattern": "linear robbing"
+    },
+    {
+      "number": 337,
+      "title": "House Robber III",
+      "relation": "variation_of",
+      "pattern": "tree robbing"
+    }
+  ]
+}

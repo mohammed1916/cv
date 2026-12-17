@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1810",
+  "similar": [
+    {
+      "number": 1778,
+      "title": "Shortest Path in a Hidden Grid",
+      "relation": "variation_of",
+      "pattern": "hidden grid"
+    },
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "Dijkstra"
+    }
+  ]
+}

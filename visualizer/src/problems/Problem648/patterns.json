@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "648",
+  "patterns": [
+    {
+      "name": "Trie shortest root",
+      "text": "Walk the trie and stop at the first word end.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix set",
+      "text": "Alternatively test prefixes in increasing length against a set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each root",
+      "text": "Slow."
+    },
+    {
+      "name": "Prefix set",
+      "text": "Lengths."
+    },
+    {
+      "name": "Trie",
+      "text": "Shortest root."
+    }
+  ]
+}

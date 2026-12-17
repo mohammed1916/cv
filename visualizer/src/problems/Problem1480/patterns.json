@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1480",
+  "patterns": [
+    {
+      "name": "Prefix sum",
+      "text": "Each output is the previous output plus the current element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Re-sum each prefix",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Carry total",
+      "text": "One running total."
+    }
+  ]
+}

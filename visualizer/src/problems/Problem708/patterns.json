@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "708",
+  "patterns": [
+    {
+      "name": "Circular scan",
+      "text": "Walk the ring once looking for a gap where the value fits between neighbors.",
+      "subpatterns": []
+    },
+    {
+      "name": "Wrap point",
+      "text": "At the max-to-min boundary, insert if the value is a new extreme.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect and sort",
+      "text": "Rebuilding the list loses the in-place goal."
+    },
+    {
+      "name": "Scan for a gap",
+      "text": "Walk the circle looking for neighbours that bracket the value."
+    },
+    {
+      "name": "Handle the wrap point",
+      "text": "At the max-to-min drop, extremes are inserted there, and uniform lists accept anywhere."
+    }
+  ]
+}

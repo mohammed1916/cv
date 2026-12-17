@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "988",
+  "patterns": [
+    {
+      "name": "Path accumulation DFS",
+      "text": "Build the string as you descend and evaluate at leaves.",
+      "subpatterns": []
+    },
+    {
+      "name": "Compare reversed path",
+      "text": "Read leaf-to-root and keep the lexicographically smallest.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All paths",
+      "text": "Collect strings."
+    },
+    {
+      "name": "Compare",
+      "text": "Choose smallest."
+    }
+  ]
+}

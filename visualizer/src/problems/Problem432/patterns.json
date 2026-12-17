@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "432",
+  "patterns": [
+    {
+      "name": "Count buckets in a list",
+      "text": "A doubly linked list of buckets sorted by count, each holding the keys with that count, gives the minimum and maximum keys at its two ends.",
+      "subpatterns": [
+        {
+          "name": "Create or drop buckets",
+          "text": "Insert a new bucket next to the current one when needed and remove buckets that become empty."
+        }
+      ]
+    },
+    {
+      "name": "Key to bucket map",
+      "text": "A hash map from each key to its bucket lets an increment or decrement move the key to the neighbouring bucket in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Map of counts",
+      "text": "Store counts in a hash map and scan for min and max, which is linear per query."
+    },
+    {
+      "name": "Ordered structure",
+      "text": "Use a sorted structure of counts for logarithmic updates and queries."
+    },
+    {
+      "name": "Bucket linked list",
+      "text": "Move keys between adjacent count buckets so every operation is constant time."
+    }
+  ]
+}

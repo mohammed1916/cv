@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1545",
+  "similar": [
+    {
+      "number": 779,
+      "title": "K-th Symbol in Grammar",
+      "relation": "similar_to",
+      "pattern": "recursive string"
+    },
+    {
+      "number": 1680,
+      "title": "Concatenation of Consecutive Binary Numbers",
+      "relation": "similar_to",
+      "pattern": "binary strings"
+    }
+  ]
+}

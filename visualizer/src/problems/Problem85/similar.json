@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "85",
+  "similar": [
+    { "number": 84, "title": "Largest Rectangle in Histogram", "relation": "variation_of", "pattern": "the per-row histogram subproblem this grid problem reduces to" },
+    { "number": 221, "title": "Maximal Square", "relation": "similar_to", "pattern": "largest all-ones block found with a dynamic table over the grid" },
+    { "number": 42, "title": "Trapping Rain Water", "relation": "similar_to", "pattern": "height-profile reasoning over a row of bars" }
+  ]
+}

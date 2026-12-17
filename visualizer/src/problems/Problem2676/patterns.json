@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2676",
+  "patterns": [
+    {
+      "name": "Closure-held timer state",
+      "text": "The returned wrapper keeps a timer handle and pending arguments inside a closure so every call can consult shared state.",
+      "subpatterns": [
+        {
+          "name": "Pending-args slot",
+          "text": "Only the most recent arguments seen during the cooldown are stored and later replayed."
+        }
+      ]
+    },
+    {
+      "name": "Leading plus trailing execution",
+      "text": "The first call runs immediately and the latest blocked call runs once the cooldown window ends.",
+      "subpatterns": [
+        {
+          "name": "Chained cooldowns",
+          "text": "Running the trailing call starts a fresh cooldown so bursts stay throttled."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Run every call",
+      "text": "Forwarding every invocation ignores the rate limit entirely and is the baseline being fixed."
+    },
+    {
+      "name": "Drop calls in cooldown",
+      "text": "Ignoring calls during the window enforces the rate but loses the latest arguments."
+    },
+    {
+      "name": "Remember latest arguments",
+      "text": "Storing the newest blocked arguments and firing them when the timer expires gives the required trailing behaviour."
+    }
+  ]
+}

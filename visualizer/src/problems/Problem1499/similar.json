@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1499",
+  "similar": [
+    {
+      "number": 239,
+      "title": "Sliding Window Maximum",
+      "relation": "similar_to",
+      "pattern": "monotonic deque"
+    },
+    {
+      "number": 1425,
+      "title": "Constrained Subsequence Sum",
+      "relation": "similar_to",
+      "pattern": "deque DP"
+    }
+  ]
+}

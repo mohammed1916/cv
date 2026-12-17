@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1869",
+  "patterns": [
+    {
+      "name": "Run length scan",
+      "text": "Track the current run length and best per character in one pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two scans",
+      "text": "Compute the longest run of ones and of zeros separately."
+    },
+    {
+      "name": "Single pass",
+      "text": "Update both bests as runs end."
+    }
+  ]
+}

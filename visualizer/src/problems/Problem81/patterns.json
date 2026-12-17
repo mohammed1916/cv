@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "81",
+  "patterns": [
+    {
+      "name": "Identify the sorted half",
+      "text": "At each midpoint, compare with an end value to find which side is still sorted. Then check whether the target lies inside that sorted side.",
+      "subpatterns": [
+        {
+          "name": "Shrink on ties",
+          "text": "When ends equal mid, drop both ends."
+        }
+      ]
+    },
+    {
+      "name": "Shrink duplicate edges",
+      "text": "When the ends and midpoint are equal, the sorted side cannot be identified, so move both ends inward by one. This is the only step that can cost linear time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Scanning is always correct."
+    },
+    {
+      "name": "Rotated search",
+      "text": "Identify the sorted half each step."
+    },
+    {
+      "name": "Handle duplicates",
+      "text": "Trimming equal edges fixes ambiguous cases."
+    }
+  ]
+}

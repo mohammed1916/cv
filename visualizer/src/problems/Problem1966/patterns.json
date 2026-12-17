@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1966",
+  "patterns": [
+    {
+      "name": "Prefix max and suffix min",
+      "text": "An element is safe if it beats everything left and is below everything right.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate search per value",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two sweeps",
+      "text": "Prefix max and suffix min in linear time."
+    }
+  ]
+}

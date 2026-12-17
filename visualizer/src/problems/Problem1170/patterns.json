@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1170",
+  "patterns": [
+    {
+      "name": "Frequency of smallest letter",
+      "text": "Compute f for each string by counting its minimum character.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sort and binary search",
+      "text": "Sort word scores and count how many exceed each query score.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Score words",
+      "text": "Compute the frequency of the smallest letter."
+    },
+    {
+      "name": "Sort and search",
+      "text": "Binary search counts of larger scores."
+    }
+  ]
+}

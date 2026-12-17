@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1599",
+  "patterns": [
+    {
+      "name": "Step-by-step simulation",
+      "text": "Model each rotation: add new arrivals, board up to four people and update profit from boarding minus running cost.",
+      "subpatterns": [
+        {
+          "name": "Waiting count carry-over",
+          "text": "Unboarded customers stay waiting for the next rotation."
+        }
+      ]
+    },
+    {
+      "name": "Track the best prefix",
+      "text": "Record the rotation count with the highest profit, keeping the earliest one on ties, and return minus one if profit never becomes positive.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Guess a stopping time",
+      "text": "Without simulating, the profit at each rotation is unknown."
+    },
+    {
+      "name": "Simulate all rotations",
+      "text": "Processing arrivals and the remaining queue gives profit after every rotation."
+    },
+    {
+      "name": "Keep earliest maximum",
+      "text": "Recording the first rotation reaching the strict maximum answers the question."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2070",
+  "patterns": [
+    {
+      "name": "Sort and prefix max",
+      "text": "Sort items by price and keep running best beauty."
+    },
+    {
+      "name": "Binary search",
+      "text": "For each query find the last affordable item.",
+      "subpatterns": [
+        {
+          "name": "Offline alternative",
+          "text": "Sort queries too and sweep."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan items per query",
+      "text": "Too slow."
+    },
+    {
+      "name": "Prefix max array",
+      "text": "Beauty answer becomes a lookup."
+    },
+    {
+      "name": "Binary search per query",
+      "text": "Logarithmic per query."
+    }
+  ]
+}

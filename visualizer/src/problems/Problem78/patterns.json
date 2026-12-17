@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "78",
+  "patterns": [
+    {
+      "name": "Include or skip decision tree",
+      "text": "For each element decide whether to take it or leave it, which makes a binary tree of depth n. Every root-to-leaf path is one subset.",
+      "subpatterns": [
+        {
+          "name": "Include or exclude",
+          "text": "Each element doubles the set of choices."
+        }
+      ]
+    },
+    {
+      "name": "Bitmask enumeration",
+      "text": "Each integer from 0 to 2^n minus 1 encodes one subset, where bit i says whether element i is included. This gives the same answer without recursion.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Iterative doubling",
+      "text": "Add each element to all existing subsets."
+    },
+    {
+      "name": "Backtracking tree",
+      "text": "Recurse on include and skip."
+    },
+    {
+      "name": "Bitmasks",
+      "text": "Each mask names one subset directly."
+    }
+  ]
+}

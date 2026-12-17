@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1552",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Feasibility is monotone in the minimum gap, so the largest feasible gap is found by binary searching that value.",
+      "subpatterns": [
+        {
+          "name": "Upper-bound search",
+          "text": "Keep the last distance that passes and search higher after each success."
+        }
+      ]
+    },
+    {
+      "name": "Greedy placement check",
+      "text": "For a fixed gap, placing each ball at the earliest allowed position maximises how many balls fit.",
+      "subpatterns": [
+        {
+          "name": "Sorted scan",
+          "text": "Positions are sorted first so one left-to-right pass decides feasibility."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every gap",
+      "text": "Testing each candidate distance with a greedy scan is correct but too slow for large coordinates."
+    },
+    {
+      "name": "Notice monotonicity",
+      "text": "If a gap works then every smaller gap also works, which permits binary search."
+    },
+    {
+      "name": "Binary search plus greedy",
+      "text": "Searching the gap in log(range) steps with a linear check gives O(n log range)."
+    }
+  ]
+}

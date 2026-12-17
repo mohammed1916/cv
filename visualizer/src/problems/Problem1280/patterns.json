@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1280",
+  "patterns": [
+    {
+      "name": "Cross join",
+      "text": "Combine every student with every subject to list zero counts too.",
+      "subpatterns": []
+    },
+    {
+      "name": "Left join count",
+      "text": "Left join attendance and count matches per pair.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cross join",
+      "text": "Pair students and subjects."
+    },
+    {
+      "name": "Left join count",
+      "text": "Count exams."
+    }
+  ]
+}

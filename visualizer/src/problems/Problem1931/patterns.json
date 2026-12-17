@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1931",
+  "patterns": [
+    {
+      "name": "Column state DP",
+      "text": "Enumerate valid columns then compatible transitions.",
+      "subpatterns": [
+        {
+          "name": "Precompute adjacency",
+          "text": "Pairs of compatible columns."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "Exponential."
+    },
+    {
+      "name": "Profile DP",
+      "text": "States times transitions per column."
+    }
+  ]
+}

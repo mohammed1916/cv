@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1380",
+  "similar": [
+    {
+      "number": 1253,
+      "title": "Reconstruct a 2-Row Binary Matrix",
+      "relation": "similar_to",
+      "pattern": "row and column aggregates"
+    }
+  ]
+}

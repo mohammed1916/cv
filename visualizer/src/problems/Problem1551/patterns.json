@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1551",
+  "patterns": [
+    {
+      "name": "Target the median",
+      "text": "When unit moves pair one increment with one decrement, every element must meet at the mean, which here equals the median of an arithmetic sequence.",
+      "subpatterns": [
+        {
+          "name": "Symmetric pairing",
+          "text": "Element i pairs with element n-1-i and each pair needs exactly the distance to the centre."
+        }
+      ]
+    },
+    {
+      "name": "Closed-form arithmetic series",
+      "text": "The per-pair distances form an arithmetic progression, so their sum collapses to a formula of n.",
+      "subpatterns": [
+        {
+          "name": "Odd and even split",
+          "text": "Both parities reduce to floor(n*n/4) once the series is summed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate moves",
+      "text": "Repeatedly moving one unit from the largest to the smallest is correct but takes quadratic time."
+    },
+    {
+      "name": "Sum distances to the middle",
+      "text": "Adding the gap of each lower-half element to the centre value gives linear time."
+    },
+    {
+      "name": "Closed formula",
+      "text": "Summing the arithmetic series analytically yields an O(1) answer."
+    }
+  ]
+}

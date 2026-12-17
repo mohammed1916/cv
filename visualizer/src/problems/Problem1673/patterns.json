@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1673",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Pop larger tops while enough elements remain.",
+      "subpatterns": [
+        {
+          "name": "Remaining-count guard",
+          "text": "Only pop if the subsequence can still reach length k."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Choose each position by scanning",
+      "text": "O(nk)."
+    },
+    {
+      "name": "Increasing stack",
+      "text": "Single pass O(n)."
+    }
+  ]
+}

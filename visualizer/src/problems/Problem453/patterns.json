@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "453",
+  "patterns": [
+    {
+      "name": "Reframe the operation",
+      "text": "Raising all but one is equivalent to lowering one element, which simplifies counting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum against minimum",
+      "text": "Total moves equal the sum of each value's distance above the smallest.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate increments",
+      "text": "Slow."
+    },
+    {
+      "name": "Reframe",
+      "text": "Adding to n-1 is like subtracting from one."
+    },
+    {
+      "name": "Sum against minimum",
+      "text": "Answer is total minus n times min."
+    }
+  ]
+}

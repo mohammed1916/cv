@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2371",
+  "similar": [
+    {
+      "number": 1632,
+      "title": "Rank Transform of a Matrix",
+      "relation": "variation_of",
+      "pattern": "assign ranks respecting row and column order"
+    },
+    {
+      "number": 1331,
+      "title": "Rank Transform of an Array",
+      "relation": "similar_to",
+      "pattern": "rank by sorted order"
+    }
+  ]
+}

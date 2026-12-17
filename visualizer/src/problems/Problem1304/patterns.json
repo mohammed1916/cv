@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1304",
+  "patterns": [
+    {
+      "name": "Symmetric pairs",
+      "text": "Add pairs +i and -i.",
+      "subpatterns": []
+    },
+    {
+      "name": "Odd fix",
+      "text": "Add a zero when n is odd.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairs",
+      "text": "Add i and -i."
+    },
+    {
+      "name": "Odd fix",
+      "text": "Add zero."
+    }
+  ]
+}

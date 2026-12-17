@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1216",
+  "patterns": [
+    {
+      "name": "Longest palindromic subsequence",
+      "text": "Deletions needed equal length minus the LPS length.",
+      "subpatterns": [
+        {
+          "name": "Palindromic subsequence",
+          "text": "Deletions needed equal length minus the longest palindromic subsequence."
+        }
+      ]
+    },
+    {
+      "name": "Interval DP",
+      "text": "Fill dp over substrings by matching end characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Try deleting either end."
+    },
+    {
+      "name": "Interval DP",
+      "text": "Compute the longest palindromic subsequence and compare with k."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "792",
+  "similar": [
+    {
+      "number": 392,
+      "title": "Is Subsequence",
+      "relation": "variation_of",
+      "pattern": "single subsequence check"
+    },
+    {
+      "number": 524,
+      "title": "Longest Word in Dictionary through Deleting",
+      "relation": "similar_to",
+      "pattern": "many subsequence checks"
+    }
+  ]
+}

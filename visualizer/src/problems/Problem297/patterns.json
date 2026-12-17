@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "297",
+  "patterns": [
+    {
+      "name": "Preorder with null markers",
+      "text": "Record nulls so the shape is unambiguous.",
+      "subpatterns": [
+        {
+          "name": "Null markers",
+          "text": "Write a marker for missing children."
+        }
+      ]
+    },
+    {
+      "name": "Recursive rebuild",
+      "text": "Consume tokens in the same order they were written.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Level order",
+      "text": "Works too."
+    },
+    {
+      "name": "Preorder",
+      "text": "With nulls."
+    },
+    {
+      "name": "Recursive rebuild",
+      "text": "Consume tokens."
+    }
+  ]
+}

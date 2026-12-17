@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1333",
+  "similar": [
+    {
+      "number": 1366,
+      "title": "Rank Teams by Votes",
+      "relation": "similar_to",
+      "pattern": "custom sort"
+    },
+    {
+      "number": 1311,
+      "title": "Get Watched Videos by Your Friends",
+      "relation": "similar_to",
+      "pattern": "filter and sort"
+    }
+  ]
+}

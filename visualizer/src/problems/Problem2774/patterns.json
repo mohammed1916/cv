@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2774",
+  "patterns": [
+    {
+      "name": "Binary search for the last occurrence",
+      "text": "Search the sorted array for the rightmost index holding the target, moving right on equality.",
+      "subpatterns": [
+        {
+          "name": "Upper bound minus one",
+          "text": "Find the first index greater than the target and step back one."
+        },
+        {
+          "name": "Missing target",
+          "text": "Return -1 when the found index does not hold the target."
+        }
+      ]
+    },
+    {
+      "name": "Prototype method",
+      "text": "Attach the search to the array prototype so this is the array being searched.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Scanning from the end is simple but linear."
+    },
+    {
+      "name": "Binary search",
+      "text": "Halving the range finds the boundary in logarithmic time."
+    },
+    {
+      "name": "Rightmost boundary",
+      "text": "Continuing right on equal values returns the last index rather than any index."
+    }
+  ]
+}

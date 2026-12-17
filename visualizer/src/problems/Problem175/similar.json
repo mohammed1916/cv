@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "175",
+  "similar": [
+    {
+      "number": 183,
+      "title": "Customers Who Never Order",
+      "relation": "similar_to",
+      "pattern": "join across tables"
+    },
+    {
+      "number": 181,
+      "title": "Employees Earning More Than Their Managers",
+      "relation": "similar_to",
+      "pattern": "join"
+    }
+  ]
+}

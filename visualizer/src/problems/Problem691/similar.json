@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "691",
+  "similar": [
+    {
+      "number": 383,
+      "title": "Ransom Note",
+      "relation": "similar_to",
+      "pattern": "letter counts"
+    },
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "minimum pieces to build target"
+    },
+    {
+      "number": 1125,
+      "title": "Smallest Sufficient Team",
+      "relation": "similar_to",
+      "pattern": "set cover with bitmask DP"
+    }
+  ]
+}

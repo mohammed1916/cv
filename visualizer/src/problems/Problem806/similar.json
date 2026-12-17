@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "806",
+  "similar": [
+    {
+      "number": 68,
+      "title": "Text Justification",
+      "relation": "similar_to",
+      "pattern": "line breaking"
+    },
+    {
+      "number": 418,
+      "title": "Sentence Screen Fitting",
+      "relation": "similar_to",
+      "pattern": "line filling"
+    }
+  ]
+}

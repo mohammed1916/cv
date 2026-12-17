@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "275",
+  "patterns": [
+    {
+      "name": "Binary search on predicate",
+      "text": "Find the first index where value is at least the count of papers to its right.",
+      "subpatterns": [
+        {
+          "name": "Predicate search",
+          "text": "Search the first position meeting the citation rule."
+        }
+      ]
+    },
+    {
+      "name": "Monotone condition",
+      "text": "The predicate flips once, enabling log-time search.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Linear."
+    },
+    {
+      "name": "Binary search",
+      "text": "Logarithmic."
+    },
+    {
+      "name": "Monotone predicate",
+      "text": "Clear boundary."
+    }
+  ]
+}

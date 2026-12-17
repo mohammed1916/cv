@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2551",
+  "patterns": [
+    {
+      "name": "Boundary contribution",
+      "text": "Each cut between neighbours adds the sum of that adjacent pair, so the score depends only on which cuts are chosen.",
+      "subpatterns": [
+        {
+          "name": "Adjacent pair sums",
+          "text": "Turn the array into a list of pair sums, one per possible cut."
+        }
+      ]
+    },
+    {
+      "name": "Sorting for extremes",
+      "text": "Sorting the pair sums lets the largest and smallest k-1 choices be taken directly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate partitions",
+      "text": "Trying every way to split into k bags is exponential and only works for tiny inputs."
+    },
+    {
+      "name": "Notice cut contributions",
+      "text": "Endpoints of the whole array cancel in max minus min, so only the chosen cut pair sums matter."
+    },
+    {
+      "name": "Sort pair sums",
+      "text": "Taking the top k-1 and bottom k-1 pair sums gives the answer in O(n log n)."
+    }
+  ]
+}

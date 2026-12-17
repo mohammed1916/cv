@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2738",
+  "patterns": [
+    {
+      "name": "Conditional aggregation",
+      "text": "Count rows whose text contains a given word by summing case expressions that test pattern matches.",
+      "subpatterns": [
+        {
+          "name": "Word boundary matching",
+          "text": "Spaces around the word in the pattern avoid counting it inside longer words."
+        }
+      ]
+    },
+    {
+      "name": "Result shaping",
+      "text": "Each word becomes one output row, typically by unioning separate aggregate queries with a label column.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "One query per word",
+      "text": "Running separate counts is correct but returns separate result sets."
+    },
+    {
+      "name": "Union labelled rows",
+      "text": "Combining the counts with UNION ALL produces one table with a word column and a count column."
+    }
+  ]
+}

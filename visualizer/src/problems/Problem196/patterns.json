@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "196",
+  "patterns": [
+    {
+      "name": "Self-join delete",
+      "text": "Delete rows that have a matching row with a smaller id.",
+      "subpatterns": [
+        {
+          "name": "Keep smallest id",
+          "text": "Delete rows that have a smaller-id twin."
+        }
+      ]
+    },
+    {
+      "name": "Keep minimum per group",
+      "text": "Keep the smallest id per value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Manual review",
+      "text": "Not scalable."
+    },
+    {
+      "name": "Self-join delete",
+      "text": "Remove larger ids."
+    },
+    {
+      "name": "Group minimum",
+      "text": "Keep the minimum per email."
+    }
+  ]
+}

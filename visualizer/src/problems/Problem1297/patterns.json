@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1297",
+  "patterns": [
+    {
+      "name": "Min size suffices",
+      "text": "Only windows of the minimum size matter since longer ones contain them.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sliding window counts",
+      "text": "Track distinct letters in the window and tally valid substrings.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Min size",
+      "text": "Use the minimum length."
+    },
+    {
+      "name": "Window",
+      "text": "Count valid substrings."
+    }
+  ]
+}

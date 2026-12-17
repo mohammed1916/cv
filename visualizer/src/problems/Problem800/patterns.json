@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "800",
+  "patterns": [
+    {
+      "name": "Per-component rounding",
+      "text": "Each pair is closest to a multiple of 17 (0x11).",
+      "subpatterns": []
+    },
+    {
+      "name": "Hex formatting",
+      "text": "Convert values back to two-digit hex.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all shorthand",
+      "text": "Checking 4096 colours is fine but blunt."
+    },
+    {
+      "name": "Per-component rounding",
+      "text": "Round each component to the nearest repeated digit."
+    }
+  ]
+}

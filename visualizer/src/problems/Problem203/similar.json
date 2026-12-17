@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "203",
+  "similar": [
+    {
+      "number": 237,
+      "title": "Delete Node in a Linked List",
+      "relation": "similar_to",
+      "pattern": "node removal"
+    },
+    {
+      "number": 83,
+      "title": "Remove Duplicates from Sorted List",
+      "relation": "similar_to",
+      "pattern": "filtered relinking"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "677",
+  "patterns": [
+    {
+      "name": "Trie with prefix sums",
+      "text": "Each node stores the sum of values below it; update with the delta on overwrite.",
+      "subpatterns": []
+    },
+    {
+      "name": "Delta updates",
+      "text": "Remember old values so reinserting a key adjusts totals correctly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all keys",
+      "text": "Slow."
+    },
+    {
+      "name": "Trie sums",
+      "text": "Prefix."
+    },
+    {
+      "name": "Delta updates",
+      "text": "Replace."
+    }
+  ]
+}

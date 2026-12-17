@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1386",
+  "patterns": [
+    {
+      "name": "Bitmask per row",
+      "text": "Store reserved seats for rows that have any; untouched rows give two groups."
+    },
+    {
+      "name": "Fixed block checks",
+      "text": "Test the three candidate four-seat blocks directly."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every row",
+      "text": "Iterating all rows fails when rows are very many."
+    },
+    {
+      "name": "Only rows with reservations",
+      "text": "Untouched rows always fit two groups."
+    },
+    {
+      "name": "Bitmask block checks",
+      "text": "Testing three fixed blocks per reserved row is constant work."
+    }
+  ]
+}

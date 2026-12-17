@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1711",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "complement counting"
+    },
+    {
+      "number": 1679,
+      "title": "Max Number of K-Sum Pairs",
+      "relation": "similar_to",
+      "pattern": "pair counting"
+    }
+  ]
+}

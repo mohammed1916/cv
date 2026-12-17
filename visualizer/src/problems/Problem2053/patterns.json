@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2053",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Count every string with a hash map first."
+    },
+    {
+      "name": "Ordered scan",
+      "text": "Walk the array again and pick the k-th string whose count is one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count by nested loops",
+      "text": "Comparing each string with all others is quadratic."
+    },
+    {
+      "name": "Hash map counts",
+      "text": "One pass counts, a second pass finds the k-th distinct."
+    }
+  ]
+}

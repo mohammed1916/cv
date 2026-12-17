@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1492",
+  "patterns": [
+    {
+      "name": "Divisor pairs up to sqrt",
+      "text": "Each small divisor pairs with n/d.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan to n",
+      "text": "Linear."
+    },
+    {
+      "name": "Scan to sqrt",
+      "text": "Count small divisors then mirrored ones."
+    }
+  ]
+}

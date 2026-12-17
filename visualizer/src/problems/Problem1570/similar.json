@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1570",
+  "similar": [
+    {
+      "number": 311,
+      "title": "Sparse Matrix Multiplication",
+      "relation": "similar_to",
+      "pattern": "skip zero entries in products"
+    }
+  ]
+}

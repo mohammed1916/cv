@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "893",
+  "patterns": [
+    {
+      "name": "Parity buckets",
+      "text": "Sort even and odd indexed letters separately to form a key.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash set of keys",
+      "text": "Count distinct keys.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group strings",
+      "text": "Use parity."
+    },
+    {
+      "name": "Hash",
+      "text": "Store keys."
+    }
+  ]
+}

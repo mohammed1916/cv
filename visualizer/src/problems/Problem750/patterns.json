@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "750",
+  "patterns": [
+    {
+      "name": "Row pair counting",
+      "text": "For each row pair, count columns that are 1 in both.",
+      "subpatterns": []
+    },
+    {
+      "name": "Choose two",
+      "text": "Each pair of shared columns forms a rectangle, giving c*(c-1)/2.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every rectangle",
+      "text": "Four nested choices are too slow."
+    },
+    {
+      "name": "Row pairs",
+      "text": "For each pair of rows count shared one-columns."
+    },
+    {
+      "name": "Choose two",
+      "text": "Each pair of shared columns forms a rectangle."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1644",
+  "patterns": [
+    {
+      "name": "Post-order LCA search",
+      "text": "Children report whether they contain p or q, and the first node seeing both is the ancestor.",
+      "subpatterns": []
+    },
+    {
+      "name": "Existence verification",
+      "text": "Unlike the classic version, a full traversal counts found targets so a missing node yields null.",
+      "subpatterns": [
+        {
+          "name": "Do not short-circuit",
+          "text": "The search continues below a matched node so the other target is not missed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Classic early-return LCA",
+      "text": "Returning at a match assumes both nodes exist and can give a wrong answer."
+    },
+    {
+      "name": "Count found targets",
+      "text": "Traversing fully and returning the ancestor only when both were found handles missing nodes."
+    }
+  ]
+}

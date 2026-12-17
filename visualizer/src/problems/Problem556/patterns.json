@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "556",
+  "patterns": [
+    {
+      "name": "Next permutation",
+      "text": "Find the rightmost position where a digit is smaller than its successor, swap it with the smallest larger digit to its right, and reverse the suffix to get the next larger arrangement.",
+      "subpatterns": [
+        {
+          "name": "No dip means no answer",
+          "text": "If digits never increase from the right, the number is already the largest arrangement and no answer exists."
+        }
+      ]
+    },
+    {
+      "name": "Overflow check",
+      "text": "After building the candidate, reject it if it exceeds the 32-bit signed limit, because a valid permutation can still be too large.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all permutations",
+      "text": "Sorting every digit arrangement and picking the next one is factorial in the digit count."
+    },
+    {
+      "name": "Next permutation",
+      "text": "Applying the dip-swap-reverse step finds the successor in linear time over digits."
+    },
+    {
+      "name": "Overflow check",
+      "text": "Comparing against the 32-bit limit handles the case where the successor does not fit."
+    }
+  ]
+}

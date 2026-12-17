@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "685",
+  "patterns": [
+    {
+      "name": "Two-parent detection",
+      "text": "Find a node with two parents and keep both candidate edges.",
+      "subpatterns": []
+    },
+    {
+      "name": "Union-find with skip",
+      "text": "Run union-find skipping one candidate to decide which edge to drop.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Undirected approach",
+      "text": "Fails."
+    },
+    {
+      "name": "Two parents",
+      "text": "Detect."
+    },
+    {
+      "name": "Union-find skip",
+      "text": "Test."
+    }
+  ]
+}

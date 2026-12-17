@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2224",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "greedy denominations"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "595",
+  "patterns": [
+    {
+      "name": "Where with OR",
+      "text": "Select rows whose area or population meets its threshold, since a country is big if either condition holds.",
+      "subpatterns": [
+        {
+          "name": "Inclusive thresholds",
+          "text": "Using greater-or-equal matches the boundary values the definition includes."
+        }
+      ]
+    },
+    {
+      "name": "Union alternative",
+      "text": "Two separate queries on each condition combined with UNION can use separate indexes, and UNION removes countries that satisfy both.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "OR filter",
+      "text": "A single WHERE with OR returns every qualifying country directly."
+    },
+    {
+      "name": "Check boundaries",
+      "text": "Using inclusive comparisons ensures countries exactly at a threshold are kept."
+    },
+    {
+      "name": "Union of indexed queries",
+      "text": "Splitting into two indexed queries merged with UNION can scale better on large tables."
+    }
+  ]
+}

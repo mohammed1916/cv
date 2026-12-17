@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "766",
+  "patterns": [
+    {
+      "name": "Neighbor compare",
+      "text": "Every cell must equal its upper-left neighbor.",
+      "subpatterns": []
+    },
+    {
+      "name": "Row streaming",
+      "text": "Only the previous row is needed when rows arrive one at a time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check diagonals",
+      "text": "Walk every diagonal."
+    },
+    {
+      "name": "Neighbour compare",
+      "text": "Each cell must equal its up-left neighbour."
+    }
+  ]
+}

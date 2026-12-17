@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "465",
+  "patterns": [
+    {
+      "name": "Net balances",
+      "text": "Reduce transactions to each person's net amount and drop zeros.",
+      "subpatterns": []
+    },
+    {
+      "name": "Backtracking settlement",
+      "text": "Settle the first nonzero balance against opposite-sign balances, recursing on the rest.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate transactions",
+      "text": "Hard to bound."
+    },
+    {
+      "name": "Net balances",
+      "text": "Only net amounts matter."
+    },
+    {
+      "name": "Backtracking settlement",
+      "text": "Settle each debt against opposites."
+    }
+  ]
+}

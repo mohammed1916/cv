@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2375",
+  "similar": [
+    {
+      "number": 942,
+      "title": "DI String Match",
+      "relation": "variation_of",
+      "pattern": "permutation from an I/D pattern"
+    },
+    {
+      "number": 484,
+      "title": "Find Permutation",
+      "relation": "variation_of",
+      "pattern": "smallest permutation for an I/D signature"
+    }
+  ]
+}

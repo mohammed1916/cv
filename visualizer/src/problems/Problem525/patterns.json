@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "525",
+  "patterns": [
+    {
+      "name": "Map 0 to -1",
+      "text": "Replacing zeros with -1 turns equal counts into a zero-sum subarray.",
+      "subpatterns": []
+    },
+    {
+      "name": "Earliest prefix index",
+      "text": "Record the first index of each running sum; a repeat gives a balanced span.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Map 0 to -1",
+      "text": "Sum zero."
+    },
+    {
+      "name": "Earliest index",
+      "text": "Longest span."
+    }
+  ]
+}

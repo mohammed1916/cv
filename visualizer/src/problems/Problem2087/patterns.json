@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2087",
+  "patterns": [
+    {
+      "name": "Greedy observation",
+      "text": "Every row and column between start and home is crossed exactly once."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Dijkstra",
+      "text": "Works but overkill."
+    },
+    {
+      "name": "Sum ranges",
+      "text": "Add costs along the direct rows and columns."
+    }
+  ]
+}

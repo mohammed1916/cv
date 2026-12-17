@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "697",
+  "similar": [
+    {
+      "number": 209,
+      "title": "Minimum Size Subarray Sum",
+      "relation": "similar_to",
+      "pattern": "shortest subarray meeting condition"
+    },
+    {
+      "number": 169,
+      "title": "Majority Element",
+      "relation": "similar_to",
+      "pattern": "most frequent element"
+    }
+  ]
+}

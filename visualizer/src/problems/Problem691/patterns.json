@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "691",
+  "patterns": [
+    {
+      "name": "Bitmask state",
+      "text": "Represent which target letters are covered and search over states.",
+      "subpatterns": []
+    },
+    {
+      "name": "Memo with pruning",
+      "text": "Only try stickers containing the first uncovered letter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try stickers",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bitmask state",
+      "text": "Letters."
+    },
+    {
+      "name": "Memo pruning",
+      "text": "Fast."
+    }
+  ]
+}

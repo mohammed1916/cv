@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1979",
+  "similar": [
+    {
+      "number": 1071,
+      "title": "Greatest Common Divisor of Strings",
+      "relation": "similar_to",
+      "pattern": "gcd"
+    },
+    {
+      "number": 914,
+      "title": "X of a Kind in a Deck of Cards",
+      "relation": "similar_to",
+      "pattern": "gcd of counts"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1199",
+  "patterns": [
+    {
+      "name": "Reverse Huffman",
+      "text": "Pair the two smallest blocks with a min-heap; the merged cost is split plus the larger.",
+      "subpatterns": [
+        {
+          "name": "Reverse merging",
+          "text": "Combine blocks as in Huffman with split cost."
+        }
+      ]
+    },
+    {
+      "name": "Binary search alternative",
+      "text": "Check whether a time budget suffices with a greedy simulation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Heap merge",
+      "text": "Merge the two smallest with split cost added."
+    },
+    {
+      "name": "Binary search",
+      "text": "Alternatively test time limits."
+    }
+  ]
+}

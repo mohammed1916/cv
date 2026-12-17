@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "35",
+  "similar": [
+    { "number": 34, "title": "Find First and Last Position of Element in Sorted Array", "relation": "similar_to", "pattern": "lower-bound search over a sorted array" },
+    { "number": 704, "title": "Binary Search", "relation": "variation_of", "pattern": "the basic halving loop that this problem generalises to insertion points" },
+    { "number": 278, "title": "First Bad Version", "relation": "similar_to", "pattern": "finding the first index where a monotone condition becomes true" }
+  ]
+}

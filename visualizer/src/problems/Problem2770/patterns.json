@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2770",
+  "patterns": [
+    {
+      "name": "DP over reachable indices",
+      "text": "Let dp[j] be the most jumps to reach j, taking the best dp[i] + 1 over earlier allowed i.",
+      "subpatterns": [
+        {
+          "name": "Unreachable sentinel",
+          "text": "Mark unreachable indices with -1 so they are never extended."
+        }
+      ]
+    },
+    {
+      "name": "Pair condition check",
+      "text": "A jump is allowed only when the value difference lies within the target in absolute value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all jump paths",
+      "text": "Exploring every path is exponential."
+    },
+    {
+      "name": "Memoise per index",
+      "text": "Storing the best count per index removes repeated work."
+    },
+    {
+      "name": "Bottom-up quadratic table",
+      "text": "Filling dp forward checks each pair once and handles unreachable cells."
+    }
+  ]
+}

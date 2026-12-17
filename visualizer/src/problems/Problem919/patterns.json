@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "919",
+  "patterns": [
+    {
+      "name": "Queue of open parents",
+      "text": "Keep nodes missing a child in BFS order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Array indexing",
+      "text": "Alternatively store nodes in an array so the parent of i is (i-1)/2.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild",
+      "text": "Insert slowly."
+    },
+    {
+      "name": "Queue",
+      "text": "Track parents."
+    }
+  ]
+}

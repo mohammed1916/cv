@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1452",
+  "patterns": [
+    {
+      "name": "Subset testing",
+      "text": "Check whether one person's set is contained in another's.",
+      "subpatterns": [
+        {
+          "name": "Hash set containment",
+          "text": "Convert lists to sets so containment is fast."
+        }
+      ]
+    },
+    {
+      "name": "Bitmask encoding",
+      "text": "Map each company to an id so sets become bitmasks.",
+      "subpatterns": [
+        {
+          "name": "Mask AND check",
+          "text": "A is a subset of B when A AND B equals A."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise list scan",
+      "text": "Compare every pair of lists directly; slow because each check scans lists."
+    },
+    {
+      "name": "Sets per person",
+      "text": "Sets make each subset check proportional to the smaller set."
+    },
+    {
+      "name": "Bitmask subsets",
+      "text": "Integer masks make each check a single AND."
+    }
+  ]
+}

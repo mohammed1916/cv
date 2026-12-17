@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "592",
+  "patterns": [
+    {
+      "name": "Parse signed fractions",
+      "text": "Walk the expression reading an optional sign, a numerator, the slash and a denominator for each term, since every term has that fixed shape.",
+      "subpatterns": []
+    },
+    {
+      "name": "GCD reduction",
+      "text": "Add each term to a running fraction using cross multiplication and divide by the greatest common divisor so numbers stay small and the result is irreducible.",
+      "subpatterns": [
+        {
+          "name": "Common denominator shortcut",
+          "text": "Because denominators are small, using a fixed common multiple also works before final reduction."
+        },
+        {
+          "name": "Sign normalisation",
+          "text": "Keeping the denominator positive ensures a zero or negative result prints correctly."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse fractions",
+      "text": "Extracting each signed numerator and denominator turns text into numbers."
+    },
+    {
+      "name": "Accumulate sum",
+      "text": "Cross multiplying into a running fraction adds the terms exactly."
+    },
+    {
+      "name": "Reduce by GCD",
+      "text": "Dividing by the gcd after each step keeps the result small and in lowest form."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "950",
+  "patterns": [
+    {
+      "name": "Reverse simulation",
+      "text": "Build deck backward.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index queue",
+      "text": "Simulate positions with a queue and place sorted values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Reverse."
+    },
+    {
+      "name": "Queue",
+      "text": "Index."
+    }
+  ]
+}

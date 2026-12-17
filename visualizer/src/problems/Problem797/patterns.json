@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "797",
+  "patterns": [
+    {
+      "name": "DFS with path",
+      "text": "Extend the path along edges and record when the target is hit.",
+      "subpatterns": []
+    },
+    {
+      "name": "DAG no visited set",
+      "text": "Acyclicity means no visited bookkeeping is needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search with visited",
+      "text": "Visited marks are unneeded in a DAG."
+    },
+    {
+      "name": "DFS with path",
+      "text": "Record the path and copy it at the target."
+    }
+  ]
+}

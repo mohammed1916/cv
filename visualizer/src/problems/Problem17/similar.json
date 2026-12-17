@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "17",
+  "similar": [
+    { "number": 39, "title": "Combination Sum", "relation": "similar_to", "pattern": "backtracking that branches on each choice and undoes it" },
+    { "number": 46, "title": "Permutations", "relation": "similar_to", "pattern": "building all arrangements with a recursive choose-and-undo tree" },
+    { "number": 78, "title": "Subsets", "relation": "similar_to", "pattern": "include-or-skip branching over a set of options" }
+  ]
+}

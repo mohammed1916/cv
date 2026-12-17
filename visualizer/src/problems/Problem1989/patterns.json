@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1989",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Match taggers and catchable people greedily.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Linear."
+    }
+  ]
+}

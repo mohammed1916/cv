@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1431",
+  "patterns": [
+    {
+      "name": "Max then compare",
+      "text": "Find the current maximum and test each kid with extras."
+    },
+    {
+      "name": "Single pass",
+      "text": "Two linear scans suffice. One finds the maximum and the other tests each child against it."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find the maximum",
+      "text": "One scan finds the largest count."
+    },
+    {
+      "name": "Compare each",
+      "text": "A second scan tests each kid with the extra candies."
+    }
+  ]
+}

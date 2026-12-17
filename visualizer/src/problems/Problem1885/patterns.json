@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1885",
+  "patterns": [
+    {
+      "name": "Transform to differences",
+      "text": "Let d[i] = a[i] - b[i]; count pairs with d[i] + d[j] > 0.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sort and two pointers",
+      "text": "After sorting, count pairs from both ends.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sorted difference array",
+      "text": "Two pointers count valid pairs in linear time after sorting."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "872",
+  "patterns": [
+    {
+      "name": "Leaf sequence DFS",
+      "text": "Collect leaves left to right with a depth-first traversal.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sequence compare",
+      "text": "Compare the two leaf lists element by element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect leaves",
+      "text": "Use DFS."
+    },
+    {
+      "name": "Compare",
+      "text": "Check sequences."
+    }
+  ]
+}

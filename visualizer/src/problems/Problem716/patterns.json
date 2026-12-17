@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "716",
+  "patterns": [
+    {
+      "name": "Lazy deletion",
+      "text": "Mark removed items and skip them when they surface in the other structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dual structure",
+      "text": "Combine a stack order with a max-ordered heap or tree.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for max",
+      "text": "A plain stack needs a full scan to pop the max."
+    },
+    {
+      "name": "Two structures",
+      "text": "Pair a stack with a heap keyed by value and id."
+    },
+    {
+      "name": "Lazy deletion",
+      "text": "Skip entries already removed from the other structure."
+    }
+  ]
+}

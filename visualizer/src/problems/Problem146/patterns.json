@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "146",
+  "patterns": [
+    {
+      "name": "Hash map + doubly linked list",
+      "text": "Map keys to list nodes so reads and moves to front are O(1).",
+      "subpatterns": [
+        {
+          "name": "Move to front",
+          "text": "Accessed nodes move to the list head."
+        }
+      ]
+    },
+    {
+      "name": "Sentinel nodes",
+      "text": "Head and tail dummies simplify insertions and evictions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List scan",
+      "text": "Searching a list is linear."
+    },
+    {
+      "name": "Ordered map",
+      "text": "Built-in ordered dictionaries help."
+    },
+    {
+      "name": "Map plus linked list",
+      "text": "Constant time get and put."
+    }
+  ]
+}

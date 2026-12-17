@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2054",
+  "similar": [
+    {
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "relation": "similar_to",
+      "pattern": "sort intervals, look up best compatible"
+    },
+    {
+      "number": 1751,
+      "title": "Maximum Number of Events That Can Be Attended II",
+      "relation": "variation_of",
+      "pattern": "choose non-overlapping events with value"
+    }
+  ]
+}

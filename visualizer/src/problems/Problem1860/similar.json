@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1860",
+  "similar": [
+    {
+      "number": 2073,
+      "title": "Time Needed to Buy Tickets",
+      "relation": "similar_to",
+      "pattern": "step-by-step simulation"
+    },
+    {
+      "number": 1894,
+      "title": "Find the Student that Will Replace the Chalk",
+      "relation": "similar_to",
+      "pattern": "repeatedly subtract growing or cyclic amounts"
+    }
+  ]
+}

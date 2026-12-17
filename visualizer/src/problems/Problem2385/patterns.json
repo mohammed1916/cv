@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2385",
+  "patterns": [
+    {
+      "name": "Tree to graph",
+      "text": "Record parent pointers so infection can spread upward as well as down."
+    },
+    {
+      "name": "BFS by levels",
+      "text": "Spread from the start node level by level; the number of levels minus one is the answer.",
+      "subpatterns": [
+        {
+          "name": "Single DFS alternative",
+          "text": "One DFS can return depths and distances to compute the farthest node directly."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Downward depth only",
+      "text": "Measuring depth below the start ignores spread through the parent."
+    },
+    {
+      "name": "Add parent links",
+      "text": "A graph view lets BFS reach every node."
+    },
+    {
+      "name": "Count BFS layers",
+      "text": "The farthest layer from the start gives the time in linear work."
+    }
+  ]
+}

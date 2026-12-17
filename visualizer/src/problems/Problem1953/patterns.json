@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1953",
+  "patterns": [
+    {
+      "name": "Greedy counting",
+      "text": "Only the largest project versus the sum of the rest decides the answer.",
+      "subpatterns": [
+        {
+          "name": "Dominant element bound",
+          "text": "If the max exceeds the rest plus one, the extra weeks are lost."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate with a heap",
+      "text": "Always pick the two largest, which is slow for large counts."
+    },
+    {
+      "name": "Compare max to rest",
+      "text": "If the rest can separate the largest, all weeks are usable."
+    },
+    {
+      "name": "Closed formula",
+      "text": "Otherwise the answer is twice the rest plus one."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1732",
+  "patterns": [
+    {
+      "name": "Running prefix with max",
+      "text": "Accumulate gains and track peak."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build altitude array",
+      "text": "Prefix sums."
+    },
+    {
+      "name": "Inline max",
+      "text": "O(1) space."
+    }
+  ]
+}

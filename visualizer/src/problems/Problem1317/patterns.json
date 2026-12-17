@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1317",
+  "patterns": [
+    {
+      "name": "Try splits",
+      "text": "Iterate a and check both a and n-a lack zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit check",
+      "text": "Test via string or division.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try splits",
+      "text": "Iterate a."
+    },
+    {
+      "name": "Check digits",
+      "text": "Reject zeros."
+    }
+  ]
+}

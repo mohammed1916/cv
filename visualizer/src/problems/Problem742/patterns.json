@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "742",
+  "patterns": [
+    {
+      "name": "Tree to graph",
+      "text": "Record parent links so you can move upward as well as down.",
+      "subpatterns": []
+    },
+    {
+      "name": "BFS from target",
+      "text": "The first leaf reached by breadth-first search is the closest.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search downward",
+      "text": "A target's closest leaf may be above it."
+    },
+    {
+      "name": "Tree as graph",
+      "text": "Add parent links to move in all directions."
+    },
+    {
+      "name": "BFS from target",
+      "text": "The first leaf reached is closest."
+    }
+  ]
+}

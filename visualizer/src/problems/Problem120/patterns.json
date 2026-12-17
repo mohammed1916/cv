@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "120",
+  "patterns": [
+    {
+      "name": "Bottom-up DP",
+      "text": "Start from the last row and fold minimum choices upward.",
+      "subpatterns": [
+        {
+          "name": "Min of two below",
+          "text": "Each cell adds the smaller of its two children."
+        }
+      ]
+    },
+    {
+      "name": "1D rolling array",
+      "text": "Reuse one array sized to the bottom row.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All paths",
+      "text": "Enumeration is exponential."
+    },
+    {
+      "name": "Top-down memo",
+      "text": "Caching cells is quadratic."
+    },
+    {
+      "name": "Bottom-up row",
+      "text": "Rolling up from the base needs one row."
+    }
+  ]
+}

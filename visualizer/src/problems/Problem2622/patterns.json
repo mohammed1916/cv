@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2622",
+  "patterns": [
+    {
+      "name": "Map with expiry",
+      "text": "Store value and timer per key.",
+      "subpatterns": []
+    },
+    {
+      "name": "Timer cleanup",
+      "text": "Clear old timeouts on overwrite.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store timestamps",
+      "text": "Check expiry on access."
+    },
+    {
+      "name": "Timeouts",
+      "text": "Remove expired keys automatically."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2129",
+  "patterns": [
+    {
+      "name": "Per word transformation",
+      "text": "Lower-case every word, then capitalise only words longer than two letters."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split words",
+      "text": "Process each word independently."
+    },
+    {
+      "name": "Rejoin",
+      "text": "Put words back with single spaces."
+    }
+  ]
+}

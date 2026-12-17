@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1939",
+  "similar": [
+    {
+      "number": 1934,
+      "title": "Confirmation Rate",
+      "relation": "similar_to",
+      "pattern": "confirmations analysis"
+    },
+    {
+      "number": 603,
+      "title": "Consecutive Available Seats",
+      "relation": "similar_to",
+      "pattern": "self join by adjacency"
+    }
+  ]
+}

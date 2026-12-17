@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2578",
+  "similar": [
+    {
+      "number": 2160,
+      "title": "Minimum Sum of Four Digit Number After Splitting Digits",
+      "relation": "variation_of",
+      "pattern": "distribute sorted digits"
+    }
+  ]
+}

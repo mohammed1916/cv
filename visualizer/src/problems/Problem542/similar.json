@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "542",
+  "similar": [
+    {
+      "number": 994,
+      "title": "Rotting Oranges",
+      "relation": "similar_to",
+      "pattern": "multi-source BFS"
+    },
+    {
+      "number": 286,
+      "title": "Walls and Gates",
+      "relation": "variation_of",
+      "pattern": "distance to nearest source"
+    },
+    {
+      "number": 1162,
+      "title": "As Far from Land as Possible",
+      "relation": "similar_to",
+      "pattern": "multi-source BFS"
+    }
+  ]
+}

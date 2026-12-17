@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "544",
+  "patterns": [
+    {
+      "name": "Pair ends each round",
+      "text": "Pair the first with the last, second with second-to-last, and halve the list.",
+      "subpatterns": []
+    },
+    {
+      "name": "String building",
+      "text": "Wrap each pair in parentheses so the nesting records the rounds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive pairing",
+      "text": "Simple."
+    },
+    {
+      "name": "Pair ends each round",
+      "text": "Halve."
+    },
+    {
+      "name": "String building",
+      "text": "Parentheses."
+    }
+  ]
+}

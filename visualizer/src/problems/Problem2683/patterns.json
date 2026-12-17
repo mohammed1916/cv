@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2683",
+  "patterns": [
+    {
+      "name": "XOR chain reconstruction",
+      "text": "Choosing the first original bit determines every later bit through the derived XORs.",
+      "subpatterns": [
+        {
+          "name": "Cyclic closure",
+          "text": "The last derived value must also be consistent with wrapping back to the first bit."
+        }
+      ]
+    },
+    {
+      "name": "Parity invariant",
+      "text": "XOR of all derived values cancels every original bit twice, so a valid original exists exactly when that total is zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try both starting bits",
+      "text": "Reconstructing from 0 and from 1 and checking wrap-around is correct and linear."
+    },
+    {
+      "name": "Use the XOR total",
+      "text": "Noticing every original bit appears twice reduces the check to a single XOR fold."
+    }
+  ]
+}

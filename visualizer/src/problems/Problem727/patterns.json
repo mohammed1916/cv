@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "727",
+  "patterns": [
+    {
+      "name": "Forward then backward",
+      "text": "Match the pattern forward to find an end, then backtrack to tighten the start.",
+      "subpatterns": []
+    },
+    {
+      "name": "DP on start index",
+      "text": "Alternatively track, per pattern position, the latest start that matches so far.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every start",
+      "text": "Test each window start by matching the second string."
+    },
+    {
+      "name": "Forward then backward",
+      "text": "Find a match end then walk back to the latest start."
+    },
+    {
+      "name": "Next-position table",
+      "text": "Precompute jumps to speed repeated matching."
+    }
+  ]
+}

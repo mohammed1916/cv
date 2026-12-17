@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2004",
+  "patterns": [
+    {
+      "name": "Running sum",
+      "text": "Cumulative salary with window functions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Running totals",
+      "text": "Accumulate salaries by experience, cheapest first."
+    },
+    {
+      "name": "Senior first",
+      "text": "Hire seniors within budget, then juniors with the rest."
+    }
+  ]
+}

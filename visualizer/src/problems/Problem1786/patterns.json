@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1786",
+  "patterns": [
+    {
+      "name": "Dijkstra",
+      "text": "Distances from the last node.",
+      "subpatterns": []
+    },
+    {
+      "name": "DP on DAG",
+      "text": "Count paths moving to strictly smaller distance.",
+      "subpatterns": [
+        {
+          "name": "Process by distance order",
+          "text": "Sorted order is a topological order."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count all paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Distances first",
+      "text": "Defines restricted moves."
+    },
+    {
+      "name": "DP in distance order",
+      "text": "Each node counted once."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "646",
+  "patterns": [
+    {
+      "name": "Sort by end",
+      "text": "Greedily take the pair ending earliest.",
+      "subpatterns": []
+    },
+    {
+      "name": "Interval scheduling",
+      "text": "Maximum non-overlapping set via earliest finish.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort by end",
+      "text": "Greedy."
+    }
+  ]
+}

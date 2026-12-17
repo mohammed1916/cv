@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "526",
+  "patterns": [
+    {
+      "name": "Position-by-position backtracking",
+      "text": "Place a number at each position only if it satisfies the divisibility rule, then recurse.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Memoise on the set of used numbers since the position equals the count used.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Position-by-position backtracking",
+      "text": "Prune."
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Count per mask."
+    }
+  ]
+}

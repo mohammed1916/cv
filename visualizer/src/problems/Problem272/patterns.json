@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "272",
+  "patterns": [
+    {
+      "name": "Inorder sliding window",
+      "text": "Traverse in sorted order with a deque of size k, evicting the farther end.",
+      "subpatterns": [
+        {
+          "name": "Window of k",
+          "text": "Keep k closest in sorted order."
+        }
+      ]
+    },
+    {
+      "name": "Two stacks",
+      "text": "Predecessor and successor stacks merge outward from the target.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort by distance",
+      "text": "n log n."
+    },
+    {
+      "name": "Inorder window",
+      "text": "Linear."
+    },
+    {
+      "name": "Two stacks",
+      "text": "Expand from the target."
+    }
+  ]
+}

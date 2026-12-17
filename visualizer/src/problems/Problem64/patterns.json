@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "64",
+  "patterns": [
+    {
+      "name": "Cost plus cheaper predecessor",
+      "text": "Each cell stores its own cost plus the smaller of the values from the cell above or to the left.",
+      "subpatterns": [
+        {
+          "name": "Min of two predecessors",
+          "text": "Each cell adds its cost to the cheaper of top or left."
+        }
+      ]
+    },
+    {
+      "name": "In-place grid DP",
+      "text": "The grid itself can hold the running minimums, which removes the need for a second table.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Explore all paths",
+      "text": "Enumerating paths is exponential."
+    },
+    {
+      "name": "Memoised recursion",
+      "text": "Caching each cell cost is quadratic."
+    },
+    {
+      "name": "In-place table",
+      "text": "Overwriting the grid needs no extra memory."
+    }
+  ]
+}

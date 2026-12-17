@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2505",
+  "patterns": [
+    {
+      "name": "Prefix sums as witnesses",
+      "text": "Every prefix sum of the array is itself a valid subsequence sum."
+    },
+    {
+      "name": "Bitwise OR accumulation",
+      "text": "OR together all single values and all prefix sums to capture every reachable bit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Listing all subsequence sums is exponential."
+    },
+    {
+      "name": "Combine values and prefixes",
+      "text": "Showing that any achievable bit also appears in a value or prefix sum gives a linear pass."
+    }
+  ]
+}

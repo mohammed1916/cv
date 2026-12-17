@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "643",
+  "similar": [
+    {
+      "number": 644,
+      "title": "Maximum Average Subarray II",
+      "relation": "variation_of",
+      "pattern": "maximum average subarray"
+    },
+    {
+      "number": 209,
+      "title": "Minimum Size Subarray Sum",
+      "relation": "similar_to",
+      "pattern": "fixed/sliding window"
+    }
+  ]
+}

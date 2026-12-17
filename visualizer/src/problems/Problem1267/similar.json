@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1267",
+  "similar": [
+    {
+      "number": 200,
+      "title": "Number of Islands",
+      "relation": "similar_to",
+      "pattern": "grid connectivity"
+    },
+    {
+      "number": 531,
+      "title": "Lonely Pixel I",
+      "relation": "similar_to",
+      "pattern": "row and column counts"
+    }
+  ]
+}

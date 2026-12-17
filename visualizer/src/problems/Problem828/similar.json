@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "828",
+  "similar": [
+    {
+      "number": 2262,
+      "title": "Total Appeal of A String",
+      "relation": "similar_to",
+      "pattern": "contribution counting"
+    },
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "similar_to",
+      "pattern": "contribution technique"
+    }
+  ]
+}

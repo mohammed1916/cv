@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2653",
+  "patterns": [
+    {
+      "name": "Fixed-size sliding window",
+      "text": "A window of length k moves one step at a time, adding the new element and removing the oldest.",
+      "subpatterns": [
+        {
+          "name": "Add then remove",
+          "text": "Each shift costs only one insertion and one deletion in the window structure."
+        }
+      ]
+    },
+    {
+      "name": "Counting array order statistic",
+      "text": "Because values lie in a tiny range, a frequency array over values lets us find the x-th smallest by scanning counts.",
+      "subpatterns": [
+        {
+          "name": "Negative-only scan",
+          "text": "Only the negative buckets need scanning, and zero is reported when fewer than x negatives exist."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort every window",
+      "text": "Sorting each window works but costs k log k per position."
+    },
+    {
+      "name": "Frequency buckets",
+      "text": "Maintain counts over the small value range so updates are constant time."
+    },
+    {
+      "name": "Scan negatives for x-th",
+      "text": "Walk the negative buckets accumulating counts until x is reached, giving a bounded cost per window."
+    }
+  ]
+}

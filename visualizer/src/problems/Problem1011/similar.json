@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1011",
+  "similar": [
+    {
+      "number": 875,
+      "title": "Koko Eating Bananas",
+      "relation": "similar_to",
+      "pattern": "binary search on answer"
+    },
+    {
+      "number": 410,
+      "title": "Split Array Largest Sum",
+      "relation": "variation_of",
+      "pattern": "minimize maximum load"
+    }
+  ]
+}

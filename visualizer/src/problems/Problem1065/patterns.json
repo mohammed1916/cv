@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1065",
+  "patterns": [
+    {
+      "name": "Trie walk from each start",
+      "text": "Insert all words in a trie and walk forward from every start index.",
+      "subpatterns": [
+        {
+          "name": "Word trie",
+          "text": "Storing the words in a trie lets one walk from a start position find all matching ends."
+        }
+      ]
+    },
+    {
+      "name": "Sorted pair output",
+      "text": "Emitting starts ascending and ends ascending yields sorted pairs naturally.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each word",
+      "text": "Search every word at every position with string comparison."
+    },
+    {
+      "name": "Trie walk",
+      "text": "From each start, walk the trie and emit a pair whenever a word ends."
+    }
+  ]
+}

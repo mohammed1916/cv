@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "850",
+  "similar": [
+    {
+      "number": 223,
+      "title": "Rectangle Area",
+      "relation": "similar_to",
+      "pattern": "rectangle geometry"
+    },
+    {
+      "number": 836,
+      "title": "Rectangle Overlap",
+      "relation": "similar_to",
+      "pattern": "overlap checks"
+    }
+  ]
+}

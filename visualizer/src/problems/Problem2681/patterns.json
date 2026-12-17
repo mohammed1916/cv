@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2681",
+  "patterns": [
+    {
+      "name": "Sort and treat as max",
+      "text": "After sorting, each element is the maximum of subsets drawn only from earlier elements, so its contribution can be computed in isolation.",
+      "subpatterns": [
+        {
+          "name": "Square of the max",
+          "text": "The current element contributes its square times the sum of possible minimums."
+        }
+      ]
+    },
+    {
+      "name": "Running weighted sum of minimums",
+      "text": "Keep a running total where each earlier element is weighted by a power of two for the free choices between it and the current maximum.",
+      "subpatterns": [
+        {
+          "name": "Doubling recurrence",
+          "text": "The running sum is doubled and the previous element added each step."
+        },
+        {
+          "name": "Modular arithmetic",
+          "text": "All products and sums are reduced modulo the prime to avoid overflow."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all subsets",
+      "text": "Exponential enumeration is hopeless for large arrays."
+    },
+    {
+      "name": "Fix max and min pairs",
+      "text": "Counting subsets for each sorted pair is quadratic."
+    },
+    {
+      "name": "Prefix weighted sum",
+      "text": "A doubling running sum collapses the pair loop into linear time after sorting."
+    }
+  ]
+}

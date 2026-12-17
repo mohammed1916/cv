@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1110",
+  "patterns": [
+    {
+      "name": "Post-order detach",
+      "text": "Process children first, return null for deleted nodes.",
+      "subpatterns": [
+        {
+          "name": "Detach and collect",
+          "text": "Deleting a node turns its surviving children into new roots."
+        }
+      ]
+    },
+    {
+      "name": "Collect new roots",
+      "text": "Surviving children of deleted nodes become forest roots.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Post-order delete",
+      "text": "Process children first so deleted nodes return null."
+    },
+    {
+      "name": "Collect roots",
+      "text": "Add children of deleted nodes, and the root if kept, to the forest."
+    }
+  ]
+}

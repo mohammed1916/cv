@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "490",
+  "patterns": [
+    {
+      "name": "Roll until wall",
+      "text": "Each move slides in a direction until blocked, producing a stopping cell.",
+      "subpatterns": []
+    },
+    {
+      "name": "BFS/DFS over stops",
+      "text": "Search over stopping positions with a visited set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cell-by-cell search",
+      "text": "Wrong model."
+    },
+    {
+      "name": "Roll until wall",
+      "text": "Stops are nodes."
+    },
+    {
+      "name": "Search over stops",
+      "text": "BFS or DFS."
+    }
+  ]
+}

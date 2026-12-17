@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "377",
+  "patterns": [
+    {
+      "name": "Ordered counting DP",
+      "text": "Loop totals outside and candidates inside so different orders count separately.",
+      "subpatterns": [
+        {
+          "name": "Target-outer loop",
+          "text": "Looping totals outside numbers counts every ordering separately."
+        }
+      ]
+    },
+    {
+      "name": "Unbounded reuse",
+      "text": "Each number may be used any number of times, so ways at t sum ways at t minus each number.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive counting",
+      "text": "Plain recursion recounts the same remainders."
+    },
+    {
+      "name": "Memoise remainder",
+      "text": "Cache the number of ways for each remaining total."
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "Fill counts from 0 up to the target."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "number": "1934",
+  "patterns": [
+    {
+      "name": "Left join and conditional average",
+      "text": "Average a boolean per user, defaulting to zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join and average",
+      "text": "One query."
+    }
+  ]
+}

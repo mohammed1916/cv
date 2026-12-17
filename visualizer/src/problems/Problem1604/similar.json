@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1604",
+  "similar": [
+    {
+      "number": 1152,
+      "title": "Analyze User Website Visit Pattern",
+      "relation": "similar_to",
+      "pattern": "group events by user then scan times"
+    },
+    {
+      "number": 2933,
+      "title": "High-Access Employees",
+      "relation": "similar_to",
+      "pattern": "sliding one-hour window on sorted times"
+    }
+  ]
+}

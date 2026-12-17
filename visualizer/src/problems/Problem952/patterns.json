@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "952",
+  "patterns": [
+    {
+      "name": "Union-find on factors",
+      "text": "Join each number with its prime factors so numbers sharing a factor land in one set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Trial-division factorization",
+      "text": "Extract prime factors up to the square root to limit unions per value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every pair",
+      "text": "Checking shared factors for all pairs is quadratic."
+    },
+    {
+      "name": "Union through factors",
+      "text": "Join each number with its prime factors."
+    },
+    {
+      "name": "Largest group",
+      "text": "Count members per root."
+    }
+  ]
+}

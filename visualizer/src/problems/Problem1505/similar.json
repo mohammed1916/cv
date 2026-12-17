@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1505",
+  "similar": [
+    {
+      "number": 402,
+      "title": "Remove K Digits",
+      "relation": "similar_to",
+      "pattern": "greedy smallest number"
+    },
+    {
+      "number": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "relation": "similar_to",
+      "pattern": "Fenwick tree"
+    }
+  ]
+}

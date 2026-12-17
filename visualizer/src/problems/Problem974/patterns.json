@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "974",
+  "patterns": [
+    {
+      "name": "Prefix remainder counts",
+      "text": "Equal prefix-sum remainders bound a divisible subarray.",
+      "subpatterns": []
+    },
+    {
+      "name": "Normalize negatives",
+      "text": "Shift remainders into 0..k-1 before counting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix remainders",
+      "text": "Count equal remainders."
+    },
+    {
+      "name": "Normalise",
+      "text": "Fix negatives."
+    }
+  ]
+}

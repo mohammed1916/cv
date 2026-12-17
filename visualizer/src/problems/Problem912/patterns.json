@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "912",
+  "patterns": [
+    {
+      "name": "Merge sort",
+      "text": "Split in halves, sort each and merge for guaranteed n log n.",
+      "subpatterns": []
+    },
+    {
+      "name": "Heap sort",
+      "text": "Build a heap and repeatedly extract to sort in place.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simple sort",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Merge sort",
+      "text": "Divide and conquer."
+    },
+    {
+      "name": "Heap sort",
+      "text": "In place."
+    }
+  ]
+}

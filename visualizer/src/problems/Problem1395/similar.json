@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1395",
+  "similar": [
+    {
+      "number": 334,
+      "title": "Increasing Triplet Subsequence",
+      "relation": "similar_to",
+      "pattern": "triplet ordering"
+    }
+  ]
+}

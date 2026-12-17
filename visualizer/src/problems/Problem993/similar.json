@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "993",
+  "similar": [
+    {
+      "number": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "relation": "similar_to",
+      "pattern": "level BFS"
+    },
+    {
+      "number": 236,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "parent relations"
+    }
+  ]
+}

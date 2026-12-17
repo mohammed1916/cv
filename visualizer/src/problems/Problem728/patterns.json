@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "728",
+  "patterns": [
+    {
+      "name": "Digit extraction",
+      "text": "Peel digits with mod and integer division.",
+      "subpatterns": []
+    },
+    {
+      "name": "Range filter",
+      "text": "Test every number in the range independently.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each number",
+      "text": "Test every number in the range."
+    },
+    {
+      "name": "Digit test",
+      "text": "Extract digits, rejecting zeros or non-divisors."
+    }
+  ]
+}

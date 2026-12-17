@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "342",
+  "patterns": [
+    {
+      "name": "Single set bit",
+      "text": "A power of four is a power of two, so n AND (n-1) is zero.",
+      "subpatterns": [
+        {
+          "name": "Single bit",
+          "text": "One bit in an even position."
+        }
+      ]
+    },
+    {
+      "name": "Even position mask",
+      "text": "The set bit must sit on an even position, checked with a fixed mask.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Loop",
+      "text": "Logarithmic."
+    },
+    {
+      "name": "Single bit",
+      "text": "Power of two."
+    },
+    {
+      "name": "Mask",
+      "text": "Even positions."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2663",
+  "similar": [
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "similar_to",
+      "pattern": "rightmost increment then smallest valid suffix"
+    }
+  ]
+}

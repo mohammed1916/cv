@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "58",
+  "similar": [
+    { "number": 151, "title": "Reverse Words in a String", "relation": "similar_to", "pattern": "splitting a string into words while ignoring extra spaces" },
+    { "number": 557, "title": "Reverse Words in a String III", "relation": "similar_to", "pattern": "scanning word boundaries in a string" },
+    { "number": 14, "title": "Longest Common Prefix", "relation": "similar_to", "pattern": "scanning characters from a chosen end of the string" }
+  ]
+}

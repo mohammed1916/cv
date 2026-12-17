@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1879",
+  "similar": [
+    {
+      "number": 1947,
+      "title": "Maximum Compatibility Score Sum",
+      "relation": "variation_of",
+      "pattern": "assignment via bitmask DP"
+    },
+    {
+      "number": 1066,
+      "title": "Campus Bikes II",
+      "relation": "similar_to",
+      "pattern": "bitmask DP over used items"
+    }
+  ]
+}

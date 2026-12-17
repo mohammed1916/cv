@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2562",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Pointers at both ends pair the first and last elements until they meet.",
+      "subpatterns": []
+    },
+    {
+      "name": "Number concatenation",
+      "text": "Joining two numbers means shifting the first by the digit count of the second.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove from array",
+      "text": "Physically deleting ends each round costs extra copying."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Moving inward indices processes each pair once in O(n)."
+    }
+  ]
+}

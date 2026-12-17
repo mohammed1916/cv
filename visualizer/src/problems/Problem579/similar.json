@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "579",
+  "similar": [
+    {
+      "number": 569,
+      "title": "Median Employee Salary",
+      "relation": "similar_to",
+      "pattern": "window functions"
+    },
+    {
+      "number": 1321,
+      "title": "Restaurant Growth",
+      "relation": "similar_to",
+      "pattern": "rolling window sum"
+    }
+  ]
+}

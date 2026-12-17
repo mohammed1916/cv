@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2585",
+  "patterns": [
+    {
+      "name": "Bounded knapsack",
+      "text": "Each question type can be used up to its count, counting combinations reaching the target.",
+      "subpatterns": []
+    },
+    {
+      "name": "1D DP iteration",
+      "text": "Iterating target downward per type avoids reuse errors.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Trying all counts per type recursively is exponential."
+    },
+    {
+      "name": "Memoised (type, remaining)",
+      "text": "Caching states removes repeated work."
+    },
+    {
+      "name": "Tabulated DP",
+      "text": "A rolling array counts ways in O(target * total count)."
+    }
+  ]
+}

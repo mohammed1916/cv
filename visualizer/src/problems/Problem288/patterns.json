@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "288",
+  "patterns": [
+    {
+      "name": "Canonical key",
+      "text": "Map each word to first letter, middle length and last letter.",
+      "subpatterns": [
+        {
+          "name": "Owner word",
+          "text": "Track which word owns each abbreviation."
+        }
+      ]
+    },
+    {
+      "name": "Owner tracking",
+      "text": "Store which word owns each key, or mark keys shared by distinct words.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all words",
+      "text": "Slow."
+    },
+    {
+      "name": "Canonical key",
+      "text": "Map abbreviation."
+    },
+    {
+      "name": "Owner tracking",
+      "text": "Handle repeats."
+    }
+  ]
+}

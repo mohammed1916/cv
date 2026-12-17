@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "237",
+  "patterns": [
+    {
+      "name": "Copy next into current",
+      "text": "Overwrite the node with its successor's value and bypass the successor.",
+      "subpatterns": [
+        {
+          "name": "Copy next",
+          "text": "Overwrite with the next node's value."
+        }
+      ]
+    },
+    {
+      "name": "Local relinking",
+      "text": "Without head access, only the forward neighbourhood can be modified.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Need head",
+      "text": "Normal deletion needs the predecessor."
+    },
+    {
+      "name": "Copy next",
+      "text": "Take the next value."
+    },
+    {
+      "name": "Relink",
+      "text": "Skip the next node."
+    }
+  ]
+}

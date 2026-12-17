@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2774",
+  "similar": [
+    {
+      "number": 34,
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "relation": "similar_to",
+      "pattern": "binary search for the last matching index"
+    },
+    {
+      "number": 2619,
+      "title": "Array Prototype Last",
+      "relation": "similar_to",
+      "pattern": "extend the Array prototype with a method"
+    }
+  ]
+}

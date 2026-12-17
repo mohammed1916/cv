@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "626",
+  "patterns": [
+    {
+      "name": "Parity-based id swap",
+      "text": "Map odd ids up and even ids down, leaving a trailing odd row.",
+      "subpatterns": []
+    },
+    {
+      "name": "CASE expression",
+      "text": "Compute the new id with CASE on parity and row count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self join",
+      "text": "Pairs."
+    },
+    {
+      "name": "Parity swap",
+      "text": "CASE."
+    }
+  ]
+}

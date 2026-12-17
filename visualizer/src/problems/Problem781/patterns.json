@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "781",
+  "patterns": [
+    {
+      "name": "Group by answer",
+      "text": "Rabbits giving answer x form groups of size x+1.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ceil grouping",
+      "text": "Total is ceil(count/(x+1))*(x+1) per answer value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per rabbit",
+      "text": "Treating each answer alone overcounts."
+    },
+    {
+      "name": "Group by answer",
+      "text": "Rabbits with the same answer can share a colour group."
+    },
+    {
+      "name": "Ceil grouping",
+      "text": "Each group holds answer plus one rabbits."
+    }
+  ]
+}

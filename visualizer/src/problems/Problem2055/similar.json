@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2055",
+  "similar": [
+    {
+      "number": 42,
+      "title": "Trapping Rain Water",
+      "relation": "similar_to",
+      "pattern": "nearest boundary on each side"
+    },
+    {
+      "number": 303,
+      "title": "Range Sum Query - Immutable",
+      "relation": "similar_to",
+      "pattern": "prefix sums for range queries"
+    }
+  ]
+}

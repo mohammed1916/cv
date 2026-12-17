@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "337",
+  "similar": [
+    {
+      "number": 198,
+      "title": "House Robber",
+      "relation": "variation_of",
+      "pattern": "linear version"
+    },
+    {
+      "number": 213,
+      "title": "House Robber II",
+      "relation": "variation_of",
+      "pattern": "circular version"
+    },
+    {
+      "number": 968,
+      "title": "Binary Tree Cameras",
+      "relation": "similar_to",
+      "pattern": "tree DP with states"
+    }
+  ]
+}
+

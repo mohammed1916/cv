@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1129",
+  "patterns": [
+    {
+      "name": "State BFS",
+      "text": "Nodes are (vertex, last edge colour).",
+      "subpatterns": [
+        {
+          "name": "Colour-tagged states",
+          "text": "A state pairs a node with the colour of the last edge."
+        }
+      ]
+    },
+    {
+      "name": "Alternate edges",
+      "text": "Only follow edges of the other colour.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Ignoring colours can produce invalid paths."
+    },
+    {
+      "name": "State BFS",
+      "text": "Search over node-colour states, following only edges of the other colour."
+    }
+  ]
+}

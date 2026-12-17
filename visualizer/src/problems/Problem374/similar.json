@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "374",
+  "similar": [
+    {
+      "number": 278,
+      "title": "First Bad Version",
+      "relation": "variation_of",
+      "pattern": "binary search with oracle"
+    },
+    {
+      "number": 375,
+      "title": "Guess Number Higher or Lower II",
+      "relation": "similar_to",
+      "pattern": "same game, cost version"
+    }
+  ]
+}

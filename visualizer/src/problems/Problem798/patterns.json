@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "798",
+  "patterns": [
+    {
+      "name": "Difference array over k",
+      "text": "Each value scores for a contiguous range of rotations; add intervals.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sum best",
+      "text": "Sweep prefix sums to find the best rotation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Score each rotation",
+      "text": "Scoring every k is quadratic."
+    },
+    {
+      "name": "Difference array",
+      "text": "Each value contributes to a range of k."
+    },
+    {
+      "name": "Prefix best",
+      "text": "Sum differences to find the best k."
+    }
+  ]
+}

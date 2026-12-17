@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1100",
+  "patterns": [
+    {
+      "name": "Fixed window counts",
+      "text": "Maintain character counts for a window of length k.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct tracker",
+      "text": "Count windows where the distinct count equals k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every window",
+      "text": "Test each length-k substring for repeats separately."
+    },
+    {
+      "name": "Slide counts",
+      "text": "Update counts as the window moves and track how many letters repeat."
+    }
+  ]
+}

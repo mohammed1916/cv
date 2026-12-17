@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2712",
+  "patterns": [
+    {
+      "name": "Boundary-driven greedy",
+      "text": "Wherever adjacent characters differ, one side of that boundary must be flipped, and the cheaper side is chosen independently.",
+      "subpatterns": [
+        {
+          "name": "Cost of left flip",
+          "text": "Inverting the prefix up to position i costs i+1."
+        },
+        {
+          "name": "Cost of right flip",
+          "text": "Inverting the suffix from i costs n-i."
+        }
+      ]
+    },
+    {
+      "name": "Independence of boundaries",
+      "text": "Flipping a prefix or suffix toggles a whole side, so each mismatch boundary is resolved without disturbing others' equal pairs.",
+      "subpatterns": [
+        {
+          "name": "Sum of minima",
+          "text": "The answer is the sum over mismatches of the smaller of the two costs."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try both target characters with DP",
+      "text": "Tracking costs to make everything 0 or 1 works but is heavier than needed."
+    },
+    {
+      "name": "Focus on mismatched neighbours",
+      "text": "Only positions where s[i] differs from s[i-1] require an operation."
+    },
+    {
+      "name": "Pick the cheaper side per boundary",
+      "text": "Adding min(i, n-i) for each mismatch gives a linear answer."
+    }
+  ]
+}

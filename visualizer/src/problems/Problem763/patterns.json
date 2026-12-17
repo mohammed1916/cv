@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "763",
+  "patterns": [
+    {
+      "name": "Last occurrence",
+      "text": "Record each character's last index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Extend then cut",
+      "text": "Extend the current part to the farthest last index seen; cut when the scan reaches it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try cuts",
+      "text": "Testing every partition is slow."
+    },
+    {
+      "name": "Last occurrence",
+      "text": "Record where each letter last appears."
+    },
+    {
+      "name": "Extend then cut",
+      "text": "Grow the part to cover last occurrences and cut when reached."
+    }
+  ]
+}

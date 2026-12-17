@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "545",
+  "patterns": [
+    {
+      "name": "Three parts",
+      "text": "Collect the left boundary top-down, all leaves left to right, then the right boundary bottom-up.",
+      "subpatterns": []
+    },
+    {
+      "name": "Exclude duplicates",
+      "text": "Skip leaves when walking boundaries so each node appears once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Traverse all",
+      "text": "Messy."
+    },
+    {
+      "name": "Three parts",
+      "text": "Left, leaves, right."
+    },
+    {
+      "name": "Exclude duplicates",
+      "text": "Avoid overlaps."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1687",
+  "similar": [
+    {
+      "number": 1696,
+      "title": "Jump Game VI",
+      "relation": "similar_to",
+      "pattern": "monotonic deque DP"
+    },
+    {
+      "number": 1335,
+      "title": "Minimum Difficulty of a Job Schedule",
+      "relation": "similar_to",
+      "pattern": "partition DP"
+    }
+  ]
+}

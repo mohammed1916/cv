@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1879",
+  "patterns": [
+    {
+      "name": "Bitmask DP",
+      "text": "State is the set of second-array items already used; position is its popcount.",
+      "subpatterns": [
+        {
+          "name": "Popcount as index",
+          "text": "No separate position dimension is needed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Memoise by mask",
+      "text": "Subsets repeat across orders, so store best per mask."
+    },
+    {
+      "name": "Bottom-up masks",
+      "text": "Iterate masks in increasing order for a tight loop."
+    }
+  ]
+}

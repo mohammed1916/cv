@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2213",
+  "patterns": [
+    {
+      "name": "Segment tree",
+      "text": "Merge prefix run, suffix run and best run.",
+      "subpatterns": [
+        {
+          "name": "Point update",
+          "text": "Recompute along the path."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan after update",
+      "text": "O(nq)."
+    },
+    {
+      "name": "Segment tree",
+      "text": "log n per update."
+    }
+  ]
+}

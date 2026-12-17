@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "197",
+  "patterns": [
+    {
+      "name": "Date-offset self-join",
+      "text": "Join each row with the row one day earlier.",
+      "subpatterns": [
+        {
+          "name": "Previous date join",
+          "text": "Join on yesterday's date."
+        }
+      ]
+    },
+    {
+      "name": "Date arithmetic",
+      "text": "Use date functions rather than id order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Id join",
+      "text": "Ids may not be consecutive."
+    },
+    {
+      "name": "Date offset",
+      "text": "Use date difference."
+    },
+    {
+      "name": "Date arithmetic",
+      "text": "Database date functions."
+    }
+  ]
+}

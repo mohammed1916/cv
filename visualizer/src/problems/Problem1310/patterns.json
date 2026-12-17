@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1310",
+  "patterns": [
+    {
+      "name": "Prefix XOR",
+      "text": "Store running XORs so a range XOR is the XOR of two prefix values, since equal prefixes cancel.",
+      "subpatterns": []
+    },
+    {
+      "name": "O(1) queries",
+      "text": "Answer each query in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Prefix XOR",
+      "text": "Precompute."
+    },
+    {
+      "name": "Answer",
+      "text": "XOR two prefixes."
+    }
+  ]
+}

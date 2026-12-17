@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1516",
+  "similar": [
+    {
+      "number": 1506,
+      "title": "Find Root of N-Ary Tree",
+      "relation": "similar_to",
+      "pattern": "N-ary tree"
+    },
+    {
+      "number": 114,
+      "title": "Flatten Binary Tree to Linked List",
+      "relation": "similar_to",
+      "pattern": "tree pointer edits"
+    }
+  ]
+}

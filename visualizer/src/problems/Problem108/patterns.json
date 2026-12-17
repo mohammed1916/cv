@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "108",
+  "patterns": [
+    {
+      "name": "Middle as root",
+      "text": "Choosing the middle element keeps both halves equal in size.",
+      "subpatterns": [
+        {
+          "name": "Middle element root",
+          "text": "Choosing the middle keeps heights balanced."
+        }
+      ]
+    },
+    {
+      "name": "Divide and conquer",
+      "text": "Recurse on the left and right halves to build subtrees.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Insert sequentially",
+      "text": "Inserting in order makes a chain."
+    },
+    {
+      "name": "Middle root",
+      "text": "Picking the middle balances the tree."
+    },
+    {
+      "name": "Index ranges",
+      "text": "Recursing on bounds avoids copying."
+    }
+  ]
+}

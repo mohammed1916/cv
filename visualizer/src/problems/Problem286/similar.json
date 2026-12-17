@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "286",
+  "similar": [
+    {
+      "number": 994,
+      "title": "Rotting Oranges",
+      "relation": "similar_to",
+      "pattern": "multi-source BFS"
+    },
+    {
+      "number": 542,
+      "title": "01 Matrix",
+      "relation": "similar_to",
+      "pattern": "distance grid"
+    },
+    {
+      "number": 200,
+      "title": "Number of Islands",
+      "relation": "similar_to",
+      "pattern": "grid traversal"
+    }
+  ]
+}

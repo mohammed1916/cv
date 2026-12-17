@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "111",
+  "patterns": [
+    {
+      "name": "BFS first leaf",
+      "text": "Breadth-first search stops at the first leaf reached.",
+      "subpatterns": [
+        {
+          "name": "First leaf wins",
+          "text": "BFS stops at the first leaf found."
+        }
+      ]
+    },
+    {
+      "name": "Leaf-aware recursion",
+      "text": "A missing child must not count as depth zero; only real leaves end a path.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Naive min recursion",
+      "text": "Treating missing children as zero is wrong."
+    },
+    {
+      "name": "Leaf-aware recursion",
+      "text": "Skip absent children correctly."
+    },
+    {
+      "name": "BFS early stop",
+      "text": "Level order finds the shallowest leaf first."
+    }
+  ]
+}

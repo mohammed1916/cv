@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2627",
+  "patterns": [
+    {
+      "name": "Timer reset",
+      "text": "Clear the previous timeout on each call.",
+      "subpatterns": []
+    },
+    {
+      "name": "Closure state",
+      "text": "Keep the timer id in a closure.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Call immediately",
+      "text": "Calls every time."
+    },
+    {
+      "name": "Debounce",
+      "text": "Delay and cancel previous calls."
+    }
+  ]
+}

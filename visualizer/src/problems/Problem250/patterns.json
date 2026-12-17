@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "250",
+  "patterns": [
+    {
+      "name": "Postorder check",
+      "text": "A subtree is univalue when both children are and match the root value.",
+      "subpatterns": [
+        {
+          "name": "Report upward",
+          "text": "Each subtree reports whether it is uniform."
+        }
+      ]
+    },
+    {
+      "name": "Count on return",
+      "text": "Increment a counter each time a subtree qualifies.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each node",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Postorder check",
+      "text": "Combine child results."
+    },
+    {
+      "name": "Count on return",
+      "text": "Single pass."
+    }
+  ]
+}

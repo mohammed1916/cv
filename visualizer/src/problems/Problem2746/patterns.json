@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2746",
+  "patterns": [
+    {
+      "name": "DP on boundary characters",
+      "text": "Only the first and last character of the current string matter, so state is index plus those two letters.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion",
+          "text": "Each of the 26 by 26 boundary states per index is computed once."
+        }
+      ]
+    },
+    {
+      "name": "Join with overlap",
+      "text": "Joining saves one character when the touching ends match, and both join directions are tried.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build all strings",
+      "text": "Trying both directions explicitly doubles strings each step."
+    },
+    {
+      "name": "Track only boundaries",
+      "text": "Keeping first and last letters makes state small."
+    },
+    {
+      "name": "Memoised DP",
+      "text": "Caching index and boundary letters gives linear time times a constant."
+    }
+  ]
+}

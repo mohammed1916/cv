@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "101",
+  "patterns": [
+    {
+      "name": "Mirror recursion",
+      "text": "Compare left subtree of one side against right subtree of the other in lockstep.",
+      "subpatterns": [
+        {
+          "name": "Outer and inner pairs",
+          "text": "Compare left-left with right-right and left-right with right-left."
+        }
+      ]
+    },
+    {
+      "name": "Pair queue BFS",
+      "text": "Push node pairs into a queue and check each pair matches.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Mirror copy",
+      "text": "Building a mirrored copy wastes space."
+    },
+    {
+      "name": "Mirror recursion",
+      "text": "Compare two subtrees as reflections."
+    },
+    {
+      "name": "Pair queue",
+      "text": "Iterative pairs achieve the same check."
+    }
+  ]
+}

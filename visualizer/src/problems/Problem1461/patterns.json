@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1461",
+  "patterns": [
+    {
+      "name": "Rolling window codes",
+      "text": "Read each length-k substring as a binary number updated in O(1).",
+      "subpatterns": [
+        {
+          "name": "Bitmask roll",
+          "text": "Shift left, add the new bit, mask to k bits."
+        }
+      ]
+    },
+    {
+      "name": "Distinct counting",
+      "text": "All 2^k codes must appear.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all codes",
+      "text": "Checking each of 2^k codes by search is slow."
+    },
+    {
+      "name": "Set of substrings",
+      "text": "Collect windows in a set and compare its size to 2^k."
+    },
+    {
+      "name": "Rolling integer",
+      "text": "Avoid substring copies by updating an integer code."
+    }
+  ]
+}

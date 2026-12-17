@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "908",
+  "patterns": [
+    {
+      "name": "Max minus min",
+      "text": "Only the extremes matter.",
+      "subpatterns": []
+    },
+    {
+      "name": "Clamp gap",
+      "text": "Each side can move k, so the result is the gap minus 2k floored at zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute",
+      "text": "Max minus min."
+    },
+    {
+      "name": "Clamp",
+      "text": "Adjust gap."
+    }
+  ]
+}

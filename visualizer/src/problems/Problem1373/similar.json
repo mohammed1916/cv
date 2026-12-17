@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1373",
+  "similar": [
+    {
+      "number": 98,
+      "title": "Validate Binary Search Tree",
+      "relation": "similar_to",
+      "pattern": "BST validation"
+    },
+    {
+      "number": 333,
+      "title": "Largest BST Subtree",
+      "relation": "similar_to",
+      "pattern": "bottom-up BST info"
+    }
+  ]
+}

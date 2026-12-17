@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2670",
+  "similar": [
+    {
+      "number": 238,
+      "title": "Product of Array Except Self",
+      "relation": "similar_to",
+      "pattern": "combine prefix and suffix summaries per index"
+    }
+  ]
+}

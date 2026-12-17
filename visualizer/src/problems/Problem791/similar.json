@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "791",
+  "similar": [
+    {
+      "number": 1122,
+      "title": "Relative Sort Array",
+      "relation": "variation_of",
+      "pattern": "custom order sort"
+    },
+    {
+      "number": 451,
+      "title": "Sort Characters By Frequency",
+      "relation": "similar_to",
+      "pattern": "counting sort"
+    }
+  ]
+}

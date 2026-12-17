@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1245",
+  "patterns": [
+    {
+      "name": "Double BFS",
+      "text": "BFS from any node to the farthest, then again from there; the second distance is the diameter.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two longest branches",
+      "text": "DFS returning depth and combining the two deepest child paths.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Double BFS",
+      "text": "Find a farthest node twice."
+    },
+    {
+      "name": "Branches",
+      "text": "Use two longest child depths."
+    }
+  ]
+}

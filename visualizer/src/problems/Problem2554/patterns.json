@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2554",
+  "patterns": [
+    {
+      "name": "Greedy smallest first",
+      "text": "Picking the smallest allowed integers first maximises how many fit under the sum limit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash set exclusion",
+      "text": "A set of banned values gives constant-time checks while scanning.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Searching subsets of 1..n is exponential."
+    },
+    {
+      "name": "Greedy scan",
+      "text": "Since smaller numbers cost less, scanning upward and taking every unbanned value until the budget breaks is optimal."
+    }
+  ]
+}

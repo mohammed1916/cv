@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2094",
+  "patterns": [
+    {
+      "name": "Digit counting",
+      "text": "Enumerate all even three digit numbers and check digit counts."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permute digits",
+      "text": "Many duplicates."
+    },
+    {
+      "name": "Iterate 100..998 even",
+      "text": "Check with counts."
+    }
+  ]
+}

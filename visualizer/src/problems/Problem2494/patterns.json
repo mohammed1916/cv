@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2494",
+  "patterns": [
+    {
+      "name": "Sort by start",
+      "text": "Order events per hall by start time."
+    },
+    {
+      "name": "Merge running interval",
+      "text": "SQL window functions or grouping extend overlapping events.",
+      "subpatterns": [
+        {
+          "name": "Running max end",
+          "text": "Track the largest end so far to detect new groups."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort per hall",
+      "text": "Ordering by hall and start sets up merges."
+    },
+    {
+      "name": "Group by gaps",
+      "text": "Starting a new group when a start exceeds the running max end merges all overlaps."
+    }
+  ]
+}

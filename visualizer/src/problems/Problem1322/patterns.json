@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1322",
+  "patterns": [
+    {
+      "name": "Conditional ratio",
+      "text": "Compute each ad's click-through rate as clicks divided by clicks plus views.",
+      "subpatterns": []
+    },
+    {
+      "name": "Zero handling",
+      "text": "Use 0 when denominator is 0; round.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Ratio",
+      "text": "Clicks over clicks plus views."
+    },
+    {
+      "name": "Zero",
+      "text": "Default to zero and round."
+    }
+  ]
+}

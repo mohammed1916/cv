@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1282",
+  "similar": [
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "similar_to",
+      "pattern": "hash grouping"
+    },
+    {
+      "number": 1296,
+      "title": "Divide Array in Sets of K Consecutive Numbers",
+      "relation": "similar_to",
+      "pattern": "group formation"
+    }
+  ]
+}

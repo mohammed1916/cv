@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "269",
+  "patterns": [
+    {
+      "name": "Edges from adjacent words",
+      "text": "The first differing character of neighbouring words gives an ordering edge.",
+      "subpatterns": [
+        {
+          "name": "Adjacent word edges",
+          "text": "Compare neighbours to get letter orders."
+        }
+      ]
+    },
+    {
+      "name": "Topological sort",
+      "text": "Kahn's algorithm orders letters; leftovers mean a cycle.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix check",
+      "text": "A longer word before its own prefix is invalid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Edge building",
+      "text": "First difference only."
+    },
+    {
+      "name": "Topological sort",
+      "text": "Plus prefix check."
+    }
+  ]
+}

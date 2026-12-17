@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1150",
+  "patterns": [
+    {
+      "name": "Lower bound",
+      "text": "Binary search the first occurrence.",
+      "subpatterns": []
+    },
+    {
+      "name": "Offset check",
+      "text": "Check whether the value persists at index first+n/2.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear count",
+      "text": "Count occurrences directly."
+    },
+    {
+      "name": "Binary search",
+      "text": "Find the first index and check the element half the length later."
+    }
+  ]
+}

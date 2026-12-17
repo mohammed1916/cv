@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "23",
+  "patterns": [
+    {
+      "name": "Min-heap over list heads",
+      "text": "Keep one head per list in a min-heap, pop the smallest, and push that list's next node. Each step costs logarithmic time in the number of lists.",
+      "subpatterns": [
+        {
+          "name": "Heap of current heads",
+          "text": "The heap always gives the smallest remaining head."
+        }
+      ]
+    },
+    {
+      "name": "Divide and conquer merging",
+      "text": "Merging lists in pairs in rounds gives the same total work with a balanced tree of merges.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect and sort",
+      "text": "Gathering all values and sorting loses the sorted structure."
+    },
+    {
+      "name": "Merge one by one",
+      "text": "Folding lists into one result repeats work on early nodes."
+    },
+    {
+      "name": "Heap or pairwise halving",
+      "text": "A heap or divide-and-conquer merge reaches n log k time."
+    }
+  ]
+}

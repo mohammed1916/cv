@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1839",
+  "patterns": [
+    {
+      "name": "Run scan",
+      "text": "Track vowel order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All substrings",
+      "text": "Slow."
+    },
+    {
+      "name": "Scan",
+      "text": "Linear."
+    }
+  ]
+}

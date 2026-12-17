@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2521",
+  "similar": [
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "prime factor work"
+    }
+  ]
+}

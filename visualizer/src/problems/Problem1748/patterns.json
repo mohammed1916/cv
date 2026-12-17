@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1748",
+  "patterns": [
+    {
+      "name": "Counting",
+      "text": "Sum values with frequency one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count",
+      "text": "Hash map."
+    },
+    {
+      "name": "Sum uniques",
+      "text": "Second pass."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "705",
+  "patterns": [
+    {
+      "name": "Bucket hashing",
+      "text": "Map each key to a bucket index with a hash and store keys in per-bucket lists.",
+      "subpatterns": []
+    },
+    {
+      "name": "Separate chaining",
+      "text": "Collisions are handled by scanning a short list inside the bucket.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Boolean array",
+      "text": "A huge direct-address table works but wastes memory."
+    },
+    {
+      "name": "Hash into buckets",
+      "text": "Map keys to a small number of buckets to save space."
+    },
+    {
+      "name": "Chain collisions",
+      "text": "Store a list per bucket so colliding keys coexist."
+    }
+  ]
+}

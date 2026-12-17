@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1342",
+  "patterns": [
+    {
+      "name": "Simulate",
+      "text": "Halve the number when even and subtract one when odd, counting steps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bit formula",
+      "text": "The step count equals bit length plus number of set bits minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Halve or subtract."
+    },
+    {
+      "name": "Bit formula",
+      "text": "Count bits."
+    }
+  ]
+}

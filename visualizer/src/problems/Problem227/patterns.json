@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "227",
+  "patterns": [
+    {
+      "name": "Deferred addition",
+      "text": "Push signed terms; apply * and / immediately to the stack top.",
+      "subpatterns": [
+        {
+          "name": "Defer additions",
+          "text": "Keep the last term for multiplication or division."
+        }
+      ]
+    },
+    {
+      "name": "Last-term tracking",
+      "text": "Keep the last term to reach O(1) space.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two passes",
+      "text": "Handle operators by precedence."
+    },
+    {
+      "name": "Stack of terms",
+      "text": "Push terms."
+    },
+    {
+      "name": "Last-term tracking",
+      "text": "Constant space."
+    }
+  ]
+}

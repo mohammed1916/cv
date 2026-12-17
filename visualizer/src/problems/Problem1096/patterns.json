@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1096",
+  "patterns": [
+    {
+      "name": "Grammar recursion",
+      "text": "Union for commas, product for concatenation.",
+      "subpatterns": [
+        {
+          "name": "Union and product",
+          "text": "Commas take unions and adjacency takes products of word sets."
+        }
+      ]
+    },
+    {
+      "name": "Set results",
+      "text": "Use sets to dedupe and sort the final words.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse grammar",
+      "text": "Recursively evaluate nested brace expressions."
+    },
+    {
+      "name": "Set results",
+      "text": "Combine word sets, then sort the deduplicated result."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "253",
+  "patterns": [
+    {
+      "name": "Min-heap of end times",
+      "text": "Keep active meetings by end time; reuse the earliest freed room.",
+      "subpatterns": [
+        {
+          "name": "Earliest end",
+          "text": "Reuse a room if its earliest end is free."
+        }
+      ]
+    },
+    {
+      "name": "Sweep line",
+      "text": "Turn intervals into +1/-1 events and track the running peak.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per minute",
+      "text": "Too slow."
+    },
+    {
+      "name": "Min-heap",
+      "text": "Track ends."
+    },
+    {
+      "name": "Sweep line",
+      "text": "Sorted starts and ends."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2572",
+  "patterns": [
+    {
+      "name": "Prime factor bitmask",
+      "text": "Numbers up to 30 involve only ten primes, so each square-free value maps to a mask.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subset DP over masks",
+      "text": "dp[mask] counts subsets whose product uses exactly the primes in mask.",
+      "subpatterns": [
+        {
+          "name": "Disjoint combination",
+          "text": "Add a number only if its mask does not overlap the current one."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Checking every subset is exponential in n."
+    },
+    {
+      "name": "Mask each number",
+      "text": "Square-free values become prime masks; values with a squared factor are discarded."
+    },
+    {
+      "name": "DP over masks",
+      "text": "Iterating elements through 1024 masks counts subsets in O(n * 1024)."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1059",
+  "patterns": [
+    {
+      "name": "Three-colour DFS",
+      "text": "Mark nodes unvisited, in progress or done so a back edge reveals a cycle.",
+      "subpatterns": [
+        {
+          "name": "Colour states",
+          "text": "Unvisited, in progress and done states detect cycles reachable from the source."
+        }
+      ]
+    },
+    {
+      "name": "Leaf check",
+      "text": "Any dead-end node reached must be the destination.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain DFS",
+      "text": "Following edges finds dead ends but loops forever on cycles."
+    },
+    {
+      "name": "Three colours",
+      "text": "Marking nodes in progress detects any reachable cycle and verifies every leaf is the destination."
+    }
+  ]
+}

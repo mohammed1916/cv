@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1840",
+  "patterns": [
+    {
+      "name": "Two-pass constraint propagation",
+      "text": "Tighten limits from both directions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "One pass",
+      "text": "Misses."
+    },
+    {
+      "name": "Both passes",
+      "text": "Tight."
+    }
+  ]
+}

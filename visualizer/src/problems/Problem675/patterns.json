@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "675",
+  "patterns": [
+    {
+      "name": "Sort targets",
+      "text": "Visit trees in increasing height order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Repeated BFS",
+      "text": "Sum BFS distances between consecutive targets; fail if any is unreachable.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search each pair",
+      "text": "Slow."
+    },
+    {
+      "name": "Sort targets",
+      "text": "Order."
+    },
+    {
+      "name": "BFS repeat",
+      "text": "Distances."
+    }
+  ]
+}

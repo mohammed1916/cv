@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1640",
+  "patterns": [
+    {
+      "name": "Index lookup by first element",
+      "text": "Since values are distinct, a map from each piece's first value to the piece finds the only candidate in constant time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sequential matching",
+      "text": "Walk the array, fetch the piece starting at the current value, and verify it matches element by element.",
+      "subpatterns": [
+        {
+          "name": "Fail on missing start",
+          "text": "If no piece begins with the current value the answer is immediately false."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try pieces in every order",
+      "text": "Permuting pieces is factorial."
+    },
+    {
+      "name": "Map first values",
+      "text": "Distinct values make each step deterministic, giving a linear check."
+    }
+  ]
+}

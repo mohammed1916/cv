@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1236",
+  "patterns": [
+    {
+      "name": "Graph traversal",
+      "text": "BFS or DFS from the start URL with a visited set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Host filter",
+      "text": "Only follow links that share the starting hostname.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Traverse",
+      "text": "BFS over links."
+    },
+    {
+      "name": "Host filter",
+      "text": "Keep same-host URLs."
+    }
+  ]
+}

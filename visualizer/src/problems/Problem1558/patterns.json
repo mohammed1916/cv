@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1558",
+  "patterns": [
+    {
+      "name": "Bit decomposition",
+      "text": "Every set bit needs one increment and the shared doublings equal the highest bit position, so the answer is total set bits plus the max bit length minus one.",
+      "subpatterns": [
+        {
+          "name": "Popcount sum",
+          "text": "Increments are independent per element and add up."
+        }
+      ]
+    },
+    {
+      "name": "Shared global operation",
+      "text": "Doubling applies to all elements at once, so only the largest number of doublings any element needs is counted.",
+      "subpatterns": [
+        {
+          "name": "Reverse simulation",
+          "text": "Halving all even values and decrementing odd ones replays the process backwards."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Forward search",
+      "text": "Exploring operation sequences from zeros is hopeless for large values."
+    },
+    {
+      "name": "Reverse simulation",
+      "text": "Undoing operations from the target shows each element's needs clearly."
+    },
+    {
+      "name": "Count bits directly",
+      "text": "Popcount plus the maximum bit length gives the answer in linear time."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2661",
+  "similar": [
+    {
+      "number": 348,
+      "title": "Design Tic-Tac-Toe",
+      "relation": "similar_to",
+      "pattern": "per-row and per-column counters to detect a full line"
+    }
+  ]
+}

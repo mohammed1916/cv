@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1865",
+  "patterns": [
+    {
+      "name": "Hash map of counts",
+      "text": "Keep counts of the second array to answer complement queries.",
+      "subpatterns": [
+        {
+          "name": "Asymmetric sizes",
+          "text": "Iterate the small array and look up in the big one."
+        }
+      ]
+    },
+    {
+      "name": "Point update on counts",
+      "text": "An add operation decrements the old value count and increments the new one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan pairs per query",
+      "text": "Quadratic per count query."
+    },
+    {
+      "name": "Counts on the large side",
+      "text": "Loop the small array and look up complements in O(1)."
+    }
+  ]
+}

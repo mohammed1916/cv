@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1628",
+  "patterns": [
+    {
+      "name": "Stack-based tree construction",
+      "text": "Postfix tokens are read left to right, pushing leaves and popping two subtrees whenever an operator arrives.",
+      "subpatterns": [
+        {
+          "name": "Right child popped first",
+          "text": "The first pop is the right operand, which matters for subtraction and division."
+        }
+      ]
+    },
+    {
+      "name": "Polymorphic node evaluation",
+      "text": "Each node type knows how to evaluate itself, so the tree computes values recursively without a central switch.",
+      "subpatterns": [
+        {
+          "name": "Operator factory",
+          "text": "A factory maps operator symbols to node classes so new operators can be added without editing the evaluator."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Evaluate postfix with a value stack",
+      "text": "A plain stack computes the answer but leaves no reusable tree structure."
+    },
+    {
+      "name": "Push nodes instead of numbers",
+      "text": "Storing subtrees on the stack builds the expression tree in one pass."
+    },
+    {
+      "name": "Delegate evaluation to node classes",
+      "text": "Polymorphic evaluate methods make the design extensible to new operators."
+    }
+  ]
+}

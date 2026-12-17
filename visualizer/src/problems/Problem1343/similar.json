@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1343",
+  "similar": [
+    {
+      "number": 643,
+      "title": "Maximum Average Subarray I",
+      "relation": "variation_of",
+      "pattern": "fixed window"
+    },
+    {
+      "number": 1456,
+      "title": "Maximum Number of Vowels in a Substring of Given Length",
+      "relation": "similar_to",
+      "pattern": "fixed window"
+    }
+  ]
+}

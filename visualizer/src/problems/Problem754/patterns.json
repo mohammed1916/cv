@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "754",
+  "patterns": [
+    {
+      "name": "Parity argument",
+      "text": "Overshoot until the excess is even, since flipping one step changes sum by an even amount.",
+      "subpatterns": []
+    },
+    {
+      "name": "Triangular sums",
+      "text": "Track cumulative 1+2+...+k to find the first reachable total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search moves",
+      "text": "BFS over positions grows quickly."
+    },
+    {
+      "name": "Triangular sums",
+      "text": "Step until the sum reaches the target."
+    },
+    {
+      "name": "Parity fix",
+      "text": "Continue until the overshoot is even so flipping a step fixes it."
+    }
+  ]
+}

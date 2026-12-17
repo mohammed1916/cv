@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "276",
+  "similar": [
+    {
+      "number": 256,
+      "title": "Paint House",
+      "relation": "similar_to",
+      "pattern": "coloring DP"
+    },
+    {
+      "number": 70,
+      "title": "Climbing Stairs",
+      "relation": "similar_to",
+      "pattern": "Fibonacci-like"
+    },
+    {
+      "number": 198,
+      "title": "House Robber",
+      "relation": "similar_to",
+      "pattern": "linear DP"
+    }
+  ]
+}

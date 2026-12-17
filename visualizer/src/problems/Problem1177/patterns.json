@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1177",
+  "patterns": [
+    {
+      "name": "Prefix parity mask",
+      "text": "Store a 26-bit mask of letter parities for each prefix.",
+      "subpatterns": [
+        {
+          "name": "Parity mask",
+          "text": "A bitmask records which letters have odd counts."
+        }
+      ]
+    },
+    {
+      "name": "Odd letters budget",
+      "text": "XOR two masks; a range works if half the odd letters fits within the allowed edits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per query",
+      "text": "Recount each substring."
+    },
+    {
+      "name": "Prefix masks",
+      "text": "XOR masks give odd letters; allow half of them to change."
+    }
+  ]
+}

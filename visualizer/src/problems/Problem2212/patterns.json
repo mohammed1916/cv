@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2212",
+  "patterns": [
+    {
+      "name": "Subset enumeration",
+      "text": "Each section is won with arrows+1 or skipped."
+    },
+    {
+      "name": "Knapsack",
+      "text": "Arrow budget as capacity."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bitmask 2^12",
+      "text": "Small enough."
+    },
+    {
+      "name": "Dump leftovers",
+      "text": "Put remaining arrows anywhere."
+    }
+  ]
+}

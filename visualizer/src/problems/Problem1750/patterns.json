@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1750",
+  "patterns": [
+    {
+      "name": "Two pointers inward",
+      "text": "Strip matching runs from both ends."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate removals",
+      "text": "Copies strings."
+    },
+    {
+      "name": "Pointers",
+      "text": "O(n)."
+    }
+  ]
+}

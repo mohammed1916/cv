@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2754",
+  "similar": [
+    {
+      "number": 2693,
+      "title": "Call Function with Custom Context",
+      "relation": "similar_to",
+      "pattern": "invoke a function with a chosen this value without built-in helpers"
+    }
+  ]
+}

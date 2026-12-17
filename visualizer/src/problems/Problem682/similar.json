@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "682",
+  "similar": [
+    {
+      "number": 150,
+      "title": "Evaluate Reverse Polish Notation",
+      "relation": "similar_to",
+      "pattern": "stack-based evaluation"
+    },
+    {
+      "number": 155,
+      "title": "Min Stack",
+      "relation": "similar_to",
+      "pattern": "stack operations"
+    },
+    {
+      "number": 1047,
+      "title": "Remove All Adjacent Duplicates In String",
+      "relation": "similar_to",
+      "pattern": "stack undo"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1326",
+  "similar": [
+    {
+      "number": 45,
+      "title": "Jump Game II",
+      "relation": "variation_of",
+      "pattern": "greedy reach"
+    },
+    {
+      "number": 1024,
+      "title": "Video Stitching",
+      "relation": "similar_to",
+      "pattern": "interval cover"
+    }
+  ]
+}

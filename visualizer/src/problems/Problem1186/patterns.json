@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1186",
+  "patterns": [
+    {
+      "name": "Two-state Kadane",
+      "text": "Track the best sum ending here with no deletion and with one deletion.",
+      "subpatterns": [
+        {
+          "name": "Delete state",
+          "text": "Track the best sum with and without a deletion."
+        }
+      ]
+    },
+    {
+      "name": "Delete transition",
+      "text": "Deleting the current element means taking the previous no-deletion value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each deletion",
+      "text": "Running Kadane per deletion is quadratic."
+    },
+    {
+      "name": "Two-state Kadane",
+      "text": "Update both states in one pass."
+    }
+  ]
+}

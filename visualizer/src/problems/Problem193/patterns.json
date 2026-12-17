@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "193",
+  "patterns": [
+    {
+      "name": "Anchored regex",
+      "text": "Match the whole line with an anchored pattern.",
+      "subpatterns": [
+        {
+          "name": "Anchor patterns",
+          "text": "Patterns must match the whole line."
+        }
+      ]
+    },
+    {
+      "name": "Alternation of formats",
+      "text": "Use alternation to accept each allowed layout.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Unanchored grep",
+      "text": "Matches partial lines."
+    },
+    {
+      "name": "Anchored regex",
+      "text": "Use start and end markers."
+    },
+    {
+      "name": "Alternation",
+      "text": "Support both formats."
+    }
+  ]
+}

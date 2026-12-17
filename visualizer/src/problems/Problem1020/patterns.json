@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1020",
+  "patterns": [
+    {
+      "name": "Border flood",
+      "text": "Erase land reachable from the boundary.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count remaining",
+      "text": "Remaining land cells cannot walk off the grid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search",
+      "text": "Count enclaves."
+    },
+    {
+      "name": "Flood border",
+      "text": "Remove reachable."
+    }
+  ]
+}

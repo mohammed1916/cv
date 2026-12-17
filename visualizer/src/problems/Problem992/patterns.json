@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "992",
+  "patterns": [
+    {
+      "name": "Exactly equals difference",
+      "text": "Count windows with at most K distinct minus at most K-1.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sliding window frequency map",
+      "text": "Shrink the left end whenever distinct count exceeds the limit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All subarrays."
+    },
+    {
+      "name": "At most",
+      "text": "Subtract counts."
+    }
+  ]
+}

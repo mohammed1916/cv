@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1700",
+  "similar": [
+    {
+      "number": 950,
+      "title": "Reveal Cards In Increasing Order",
+      "relation": "similar_to",
+      "pattern": "queue simulation"
+    },
+    {
+      "number": 933,
+      "title": "Number of Recent Calls",
+      "relation": "similar_to",
+      "pattern": "queue"
+    }
+  ]
+}

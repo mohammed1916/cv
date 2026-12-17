@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "407",
+  "patterns": [
+    {
+      "name": "Boundary min-heap",
+      "text": "Expand inward from the lowest border cell, since it bounds the water level.",
+      "subpatterns": [
+        {
+          "name": "Pop lowest wall",
+          "text": "Always expand from the lowest boundary cell."
+        }
+      ]
+    },
+    {
+      "name": "Level carried forward",
+      "text": "Water at a cell is the max seen boundary height minus its height.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "1D trapping idea",
+      "text": "Left and right maxima do not extend to a grid."
+    },
+    {
+      "name": "Boundary min-heap",
+      "text": "The lowest border bounds the water level."
+    },
+    {
+      "name": "Carry the level",
+      "text": "Neighbours get water up to the current level."
+    }
+  ]
+}

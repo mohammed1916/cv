@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "409",
+  "patterns": [
+    {
+      "name": "Frequency parity",
+      "text": "Every character contributes its count rounded down to even, and one odd count can additionally supply a single centre character.",
+      "subpatterns": [
+        {
+          "name": "Add one for any odd",
+          "text": "If any count was odd, add one to the total for the middle position."
+        }
+      ]
+    },
+    {
+      "name": "Counting map",
+      "text": "Tally character frequencies first, keeping upper and lower case distinct, since the palindrome only depends on counts and not order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build palindrome",
+      "text": "Actually constructing a palindrome is unnecessary because only its length is required."
+    },
+    {
+      "name": "Counting map",
+      "text": "Counting each letter captures everything that matters about the input."
+    },
+    {
+      "name": "Frequency parity",
+      "text": "Summing even parts of counts plus one possible centre gives the maximum length."
+    }
+  ]
+}

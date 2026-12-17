@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2726",
+  "similar": [
+    {
+      "number": 2695,
+      "title": "Array Wrapper",
+      "relation": "similar_to",
+      "pattern": "class whose methods give an object custom behaviour"
+    }
+  ]
+}

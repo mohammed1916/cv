@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2468",
+  "patterns": [
+    {
+      "name": "Enumerate part count",
+      "text": "Try total part counts in increasing order until the text fits.",
+      "subpatterns": [
+        {
+          "name": "Digit-width bands",
+          "text": "Suffix length depends on the digit counts of part index and total."
+        }
+      ]
+    },
+    {
+      "name": "Greedy chunking",
+      "text": "Once the count is fixed, fill each part with as many characters as allowed."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Guess and build",
+      "text": "Building messages for many counts blindly wastes time."
+    },
+    {
+      "name": "Check capacity by formula",
+      "text": "Computing total capacity for a part count verifies it quickly."
+    },
+    {
+      "name": "Build the parts",
+      "text": "With the smallest valid count fixed, slicing gives the output."
+    }
+  ]
+}

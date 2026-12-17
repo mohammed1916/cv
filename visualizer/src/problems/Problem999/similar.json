@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "999",
+  "similar": [
+    {
+      "number": 51,
+      "title": "N-Queens",
+      "relation": "similar_to",
+      "pattern": "chess attack lines"
+    },
+    {
+      "number": 1222,
+      "title": "Queens That Can Attack the King",
+      "relation": "similar_to",
+      "pattern": "scan in directions"
+    }
+  ]
+}

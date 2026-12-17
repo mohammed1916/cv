@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "378",
+  "patterns": [
+    {
+      "name": "Binary search on value",
+      "text": "Guess a value and count entries at most it with a staircase walk.",
+      "subpatterns": []
+    },
+    {
+      "name": "Heap merge",
+      "text": "Treat rows as sorted lists and pop k times from a min-heap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flatten and sort",
+      "text": "Sorting all values ignores the matrix order."
+    },
+    {
+      "name": "Heap merge",
+      "text": "Merge rows with a heap and pop k times."
+    },
+    {
+      "name": "Binary search on value",
+      "text": "Count entries not above a guess with a staircase walk."
+    }
+  ]
+}

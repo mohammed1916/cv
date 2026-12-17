@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1256",
+  "patterns": [
+    {
+      "name": "Shift by one",
+      "text": "Encoding n equals the binary form of n+1 with its leading 1 removed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bijective base",
+      "text": "Think of counting strings in length order, shorter ones first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pattern",
+      "text": "Observe the codes."
+    },
+    {
+      "name": "Bijective base",
+      "text": "Binary of n+1 without the leading bit."
+    }
+  ]
+}

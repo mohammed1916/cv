@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2731",
+  "patterns": [
+    {
+      "name": "Collisions as pass-through",
+      "text": "Swapping directions on collision only exchanges identities, so the set of final positions equals robots moving straight through each other.",
+      "subpatterns": [
+        {
+          "name": "Ignore labels",
+          "text": "Only the multiset of positions matters for pairwise distances."
+        }
+      ]
+    },
+    {
+      "name": "Sum of pairwise distances",
+      "text": "After sorting final positions, each element contributes its value times its index minus the prefix sum before it.",
+      "subpatterns": [
+        {
+          "name": "Prefix contribution",
+          "text": "Accumulating a running sum gives each pair's distance without a double loop."
+        },
+        {
+          "name": "Modulo accumulation",
+          "text": "The total is reduced modulo the given prime while summing."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate collisions",
+      "text": "Stepping time and flipping robots is far too slow for large d."
+    },
+    {
+      "name": "Pass-through insight",
+      "text": "Treating robots as ghosts gives each final position as start plus or minus d."
+    },
+    {
+      "name": "Sort and prefix sum",
+      "text": "Sorting finals and summing contributions turns quadratic pairs into n log n."
+    }
+  ]
+}

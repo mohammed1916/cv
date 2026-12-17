@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1364",
+  "patterns": [
+    {
+      "name": "Left join counts",
+      "text": "Join contacts and customers and count matches per invoice owner."
+    },
+    {
+      "name": "Conditional count",
+      "text": "Count only contacts whose email appears in the customers table."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join customers to contacts",
+      "text": "A left join keeps customers with no contacts."
+    },
+    {
+      "name": "Count all and trusted",
+      "text": "Conditional counts separate trusted contacts from the rest."
+    },
+    {
+      "name": "Attach invoice data",
+      "text": "Join invoices to produce the final rows."
+    }
+  ]
+}

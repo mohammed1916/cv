@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1567",
+  "similar": [
+    {
+      "number": 152,
+      "title": "Maximum Product Subarray",
+      "relation": "similar_to",
+      "pattern": "tracking positive and negative states while scanning"
+    }
+  ]
+}

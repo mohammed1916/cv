@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "117",
+  "patterns": [
+    {
+      "name": "Dummy head per level",
+      "text": "Use a dummy node and tail to chain the next level while scanning the current.",
+      "subpatterns": [
+        {
+          "name": "Dummy per level",
+          "text": "A dummy head collects the next level."
+        }
+      ]
+    },
+    {
+      "name": "Constant-space BFS",
+      "text": "Existing next links replace the queue.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Level BFS",
+      "text": "A queue works but uses space."
+    },
+    {
+      "name": "Walk current level",
+      "text": "Traversal via next pointers is possible."
+    },
+    {
+      "name": "Dummy-linked level",
+      "text": "A tail pointer links children in constant space."
+    }
+  ]
+}

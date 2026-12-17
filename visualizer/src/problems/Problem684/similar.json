@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "684",
+  "similar": [
+    {
+      "number": 685,
+      "title": "Redundant Connection II",
+      "relation": "variation_of",
+      "pattern": "redundant edge in directed graph"
+    },
+    {
+      "number": 547,
+      "title": "Number of Provinces",
+      "relation": "similar_to",
+      "pattern": "union-find components"
+    },
+    {
+      "number": 261,
+      "title": "Graph Valid Tree",
+      "relation": "similar_to",
+      "pattern": "tree validation"
+    }
+  ]
+}

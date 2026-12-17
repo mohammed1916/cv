@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1358",
+  "patterns": [
+    {
+      "name": "Sliding window count",
+      "text": "Once a window holds all required letters, every extension to the right is also valid.",
+      "subpatterns": [
+        {
+          "name": "Shrink while valid",
+          "text": "Once the window has all three letters, every longer extension also qualifies."
+        }
+      ]
+    },
+    {
+      "name": "Last-seen indices",
+      "text": "Track the latest position of each letter; the minimum gives how many starts work."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Testing every substring is quadratic or worse."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Moving the left edge while valid counts all valid extensions at once."
+    },
+    {
+      "name": "Last-seen indices",
+      "text": "The minimum of the last positions gives the count ending at each index directly."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1182",
+  "similar": [
+    {
+      "number": 821,
+      "title": "Shortest Distance to a Character",
+      "relation": "variation_of",
+      "pattern": "nearest occurrence scan"
+    },
+    {
+      "number": 1170,
+      "title": "Compare Strings by Frequency of the Smallest Character",
+      "relation": "similar_to",
+      "pattern": "precompute then answer queries"
+    }
+  ]
+}

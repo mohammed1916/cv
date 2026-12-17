@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "587",
+  "patterns": [
+    {
+      "name": "Monotone chain hull",
+      "text": "Sort points and build lower and upper hulls with a stack.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cross product orientation",
+      "text": "Pop while the turn is clockwise, keeping collinear boundary points.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Gift wrapping",
+      "text": "Slow."
+    },
+    {
+      "name": "Cross product",
+      "text": "Orientation."
+    },
+    {
+      "name": "Monotone chain",
+      "text": "Hull."
+    }
+  ]
+}

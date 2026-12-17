@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1999",
+  "similar": [
+    {
+      "number": 1291,
+      "title": "Sequential Digits",
+      "relation": "similar_to",
+      "pattern": "generating numbers digit by digit"
+    },
+    {
+      "number": 1012,
+      "title": "Numbers With Repeated Digits",
+      "relation": "similar_to",
+      "pattern": "digit-constrained numbers"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1378",
+  "patterns": [
+    {
+      "name": "Left join",
+      "text": "Keep every employee and attach the unique id when present."
+    },
+    {
+      "name": "Null for missing",
+      "text": "Unmatched rows naturally produce NULL."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Left join",
+      "text": "Keep all employees and attach identifiers where they exist."
+    },
+    {
+      "name": "Accept nulls",
+      "text": "Missing identifiers appear as NULL without extra logic."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1113",
+  "similar": [
+    {
+      "number": 1132,
+      "title": "Reported Posts II",
+      "relation": "variation_of",
+      "pattern": "same table, ratios"
+    },
+    {
+      "number": 1141,
+      "title": "User Activity for the Past 30 Days I",
+      "relation": "similar_to",
+      "pattern": "date filter counts"
+    }
+  ]
+}

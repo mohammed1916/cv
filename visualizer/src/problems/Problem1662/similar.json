@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1662",
+  "similar": [
+    {
+      "number": 28,
+      "title": "Find the Index of the First Occurrence in a String",
+      "relation": "similar_to",
+      "pattern": "string compare"
+    },
+    {
+      "number": 1768,
+      "title": "Merge Strings Alternately",
+      "relation": "similar_to",
+      "pattern": "two pointers over strings"
+    }
+  ]
+}

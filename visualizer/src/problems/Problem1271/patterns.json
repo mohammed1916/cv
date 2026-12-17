@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1271",
+  "patterns": [
+    {
+      "name": "Base conversion",
+      "text": "Convert to hexadecimal and map digits to letters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Validation",
+      "text": "Reject if any digit outside the allowed letter set appears.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert",
+      "text": "Hexadecimal."
+    },
+    {
+      "name": "Validate",
+      "text": "Replace digits and check letters."
+    }
+  ]
+}

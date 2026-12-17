@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1771",
+  "patterns": [
+    {
+      "name": "Interval DP",
+      "text": "Run longest palindromic subsequence on the concatenation.",
+      "subpatterns": [
+        {
+          "name": "Cross-boundary constraint",
+          "text": "Count only when the outer pair spans both words."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "LPS on concatenation",
+      "text": "May use only one word."
+    },
+    {
+      "name": "Require a crossing pair",
+      "text": "Record answers only for pairs across the boundary."
+    }
+  ]
+}

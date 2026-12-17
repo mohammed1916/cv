@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1374",
+  "patterns": [
+    {
+      "name": "Parity construction",
+      "text": "Use one letter n times if n is odd, otherwise n-1 copies plus another letter."
+    },
+    {
+      "name": "Constructive answer",
+      "text": "Any valid output is accepted, so pick the simplest."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Think in parity",
+      "text": "Each letter must appear an odd number of times."
+    },
+    {
+      "name": "One or two letters",
+      "text": "Use one letter when n is odd, otherwise split into n-1 and one."
+    }
+  ]
+}

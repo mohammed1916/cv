@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "459",
+  "similar": [
+    {
+      "number": 28,
+      "title": "Find the Index of the First Occurrence in a String",
+      "relation": "similar_to",
+      "pattern": "prefix function / KMP"
+    },
+    {
+      "number": 686,
+      "title": "Repeated String Match",
+      "relation": "similar_to",
+      "pattern": "string repetition check"
+    },
+    {
+      "number": 1392,
+      "title": "Longest Happy Prefix",
+      "relation": "similar_to",
+      "pattern": "prefix-suffix border"
+    }
+  ]
+}

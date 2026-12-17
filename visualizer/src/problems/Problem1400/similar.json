@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1400",
+  "similar": [
+    {
+      "number": 409,
+      "title": "Longest Palindrome",
+      "relation": "similar_to",
+      "pattern": "odd character counts"
+    }
+  ]
+}

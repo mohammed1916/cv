@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "232",
+  "patterns": [
+    {
+      "name": "Input and output stacks",
+      "text": "Push onto one stack; pop from the other, refilling only when empty.",
+      "subpatterns": [
+        {
+          "name": "Lazy transfer",
+          "text": "Move elements to the output stack only when empty."
+        }
+      ]
+    },
+    {
+      "name": "Amortised O(1)",
+      "text": "Each element moves between stacks at most once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Transfer every op",
+      "text": "Too slow."
+    },
+    {
+      "name": "Two stacks",
+      "text": "Input and output."
+    },
+    {
+      "name": "Amortised",
+      "text": "Each element moves once."
+    }
+  ]
+}

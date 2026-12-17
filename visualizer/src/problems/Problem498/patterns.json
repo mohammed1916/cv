@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "498",
+  "patterns": [
+    {
+      "name": "Group by row+col",
+      "text": "Every cell on one anti-diagonal has the same row plus column sum, so the sums from zero to rows+cols-2 enumerate the diagonals in output order.",
+      "subpatterns": [
+        {
+          "name": "Bounded start cell",
+          "text": "For each sum, clamp the starting row so the walk stays inside the matrix instead of probing invalid cells."
+        }
+      ]
+    },
+    {
+      "name": "Alternate direction",
+      "text": "The output zigzags, so even-sum diagonals are read upward and odd-sum diagonals downward, which is the same as reversing every other diagonal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect diagonals in buckets",
+      "text": "Bucket each cell by its index sum, which groups diagonals but needs extra memory."
+    },
+    {
+      "name": "Reverse alternate buckets",
+      "text": "Reversing every other bucket produces the required zigzag order."
+    },
+    {
+      "name": "Walk directly with bounds",
+      "text": "Computing each diagonal's endpoints and stepping in the right direction emits cells with no extra buckets."
+    }
+  ]
+}

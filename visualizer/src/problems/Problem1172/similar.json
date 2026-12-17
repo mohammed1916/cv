@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1172",
+  "similar": [
+    {
+      "number": 155,
+      "title": "Min Stack",
+      "relation": "similar_to",
+      "pattern": "stack design"
+    },
+    {
+      "number": 895,
+      "title": "Maximum Frequency Stack",
+      "relation": "similar_to",
+      "pattern": "stack of stacks"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "684",
+  "patterns": [
+    {
+      "name": "Union-find cycle detection",
+      "text": "Union edge endpoints; the first edge joining already connected nodes is redundant.",
+      "subpatterns": []
+    },
+    {
+      "name": "Path compression",
+      "text": "Compress paths and union by rank to keep operations nearly constant.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS per edge",
+      "text": "Slow."
+    },
+    {
+      "name": "Union-find",
+      "text": "Cycle."
+    },
+    {
+      "name": "Path compression",
+      "text": "Fast."
+    }
+  ]
+}

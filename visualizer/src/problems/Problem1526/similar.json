@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1526",
+  "similar": [
+    {
+      "number": 3229,
+      "title": "Minimum Operations to Make Array Equal to Target",
+      "relation": "variation_of",
+      "pattern": "increment differences"
+    },
+    {
+      "number": 1578,
+      "title": "Minimum Time to Make Rope Colorful",
+      "relation": "similar_to",
+      "pattern": "greedy scan"
+    }
+  ]
+}

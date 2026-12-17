@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1961",
+  "patterns": [
+    {
+      "name": "Pointer matching",
+      "text": "Walk through the string while consuming whole words.",
+      "subpatterns": [
+        {
+          "name": "Stop on exact end",
+          "text": "Succeed only if the string ends at a word boundary."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the concatenation",
+      "text": "Joins words, may use extra memory."
+    },
+    {
+      "name": "Match word by word",
+      "text": "Advance a pointer and stop at a boundary."
+    }
+  ]
+}

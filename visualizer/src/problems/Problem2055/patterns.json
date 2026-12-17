@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2055",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "Count plates up to each index so any span is a subtraction."
+    },
+    {
+      "name": "Nearest candle arrays",
+      "text": "Precompute the next candle to the right and previous candle to the left.",
+      "subpatterns": [
+        {
+          "name": "Clamp query",
+          "text": "Shrink the query to its inner candles before counting."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan each query",
+      "text": "Walking each range is too slow for many queries."
+    },
+    {
+      "name": "Prefix plate counts",
+      "text": "Counting plates becomes O(1) once boundaries are known."
+    },
+    {
+      "name": "Nearest candle lookup",
+      "text": "Precomputed neighbours give the boundaries in O(1)."
+    }
+  ]
+}

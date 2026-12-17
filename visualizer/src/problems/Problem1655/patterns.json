@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1655",
+  "patterns": [
+    {
+      "name": "Bitmask DP",
+      "text": "State is which customers are already served.",
+      "subpatterns": [
+        {
+          "name": "Submask enumeration",
+          "text": "Try each submask for the next count bucket."
+        }
+      ]
+    },
+    {
+      "name": "Frequency compression",
+      "text": "Only counts of each value matter, not the values."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtracking",
+      "text": "Assign customers to value counts by search."
+    },
+    {
+      "name": "Precompute subset sums",
+      "text": "Sum of demand for every mask."
+    },
+    {
+      "name": "DP over counts and masks",
+      "text": "dp[i][mask] tells if first i counts can serve mask."
+    }
+  ]
+}

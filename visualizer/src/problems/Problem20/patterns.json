@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "20",
+  "patterns": [
+    {
+      "name": "Stack of open symbols",
+      "text": "Push each opening symbol and, on a closing symbol, check that it matches the most recent unmatched opener. Any mismatch or leftover opener means invalid.",
+      "subpatterns": [
+        {
+          "name": "Push openers, match closers",
+          "text": "Each closer must match the most recent unmatched opener."
+        }
+      ]
+    },
+    {
+      "name": "Closer-to-opener lookup",
+      "text": "A map from each closing symbol to its opener makes the match test a single comparison.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated pair removal",
+      "text": "Deleting adjacent pairs until stable is quadratic."
+    },
+    {
+      "name": "Counters",
+      "text": "Counting each type misses wrong nesting."
+    },
+    {
+      "name": "Stack",
+      "text": "A stack checks order and type in one pass."
+    }
+  ]
+}

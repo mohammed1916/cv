@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "174",
+  "patterns": [
+    {
+      "name": "Backward DP",
+      "text": "Solve from the goal back so the required health is known before each cell.",
+      "subpatterns": [
+        {
+          "name": "Minimum health needed",
+          "text": "Backward cell needs at least one."
+        }
+      ]
+    },
+    {
+      "name": "Clamp at one",
+      "text": "Health needed never drops below one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Forward DP",
+      "text": "Cannot track needed health."
+    },
+    {
+      "name": "Backward DP",
+      "text": "Fill from the princess."
+    },
+    {
+      "name": "Clamp at one",
+      "text": "Health never drops below one."
+    }
+  ]
+}

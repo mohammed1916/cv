@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "306",
+  "patterns": [
+    {
+      "name": "Choose first two numbers",
+      "text": "Once the first two pieces are fixed the whole sequence is determined, so just try all splits.",
+      "subpatterns": [
+        {
+          "name": "First two numbers",
+          "text": "They fix the whole sequence."
+        }
+      ]
+    },
+    {
+      "name": "Leading zero pruning",
+      "text": "Reject multi-digit pieces starting with zero to keep the search valid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute splits",
+      "text": "Many."
+    },
+    {
+      "name": "Choose first two",
+      "text": "Then check."
+    },
+    {
+      "name": "Leading zeros",
+      "text": "Prune invalid."
+    }
+  ]
+}

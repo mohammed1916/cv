@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1768",
+  "similar": [
+    {
+      "number": 88,
+      "title": "Merge Sorted Array",
+      "relation": "similar_to",
+      "pattern": "two-pointer merge"
+    },
+    {
+      "number": 1754,
+      "title": "Largest Merge Of Two Strings",
+      "relation": "similar_to",
+      "pattern": "merging strings"
+    }
+  ]
+}

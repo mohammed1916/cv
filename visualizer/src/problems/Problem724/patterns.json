@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "724",
+  "patterns": [
+    {
+      "name": "Prefix sum",
+      "text": "Keep a running left sum and derive the right sum from the total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Balance check",
+      "text": "Stop at the first index where left and right totals match.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute sums",
+      "text": "Summing both sides for each index is quadratic."
+    },
+    {
+      "name": "Prefix totals",
+      "text": "Keep a left sum and derive the right sum from the total."
+    }
+  ]
+}

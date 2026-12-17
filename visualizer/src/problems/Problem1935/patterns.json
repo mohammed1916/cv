@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "number": "1935",
+  "patterns": [
+    {
+      "name": "Broken letter set",
+      "text": "Count words without broken letters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan words",
+      "text": "Linear."
+    }
+  ]
+}

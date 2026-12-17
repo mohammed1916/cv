@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2396",
+  "similar": [
+    {
+      "number": 9,
+      "title": "Palindrome Number",
+      "relation": "similar_to",
+      "pattern": "palindrome test of digits"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "91",
+  "patterns": [
+    {
+      "name": "One- and two-step transitions",
+      "text": "Each position can end a single-digit code or a two-digit code if it is valid. The count at a position sums the counts from the positions those codes start at.",
+      "subpatterns": [
+        {
+          "name": "Valid two-digit window",
+          "text": "A two-digit code counts only between ten and twenty-six."
+        }
+      ]
+    },
+    {
+      "name": "Rolling state",
+      "text": "Only the last two counts are needed, so the table can be replaced by two variables. Zero-valued choices such as a leading zero contribute nothing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Branching on one or two digits repeats work."
+    },
+    {
+      "name": "Memo or table",
+      "text": "Storing each suffix count is linear."
+    },
+    {
+      "name": "Two variables",
+      "text": "Only the last two counts are needed."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "255",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Pop smaller values when going right; the last popped value becomes a lower bound.",
+      "subpatterns": [
+        {
+          "name": "Popped lower bound",
+          "text": "A popped value sets a floor for later values."
+        }
+      ]
+    },
+    {
+      "name": "Lower bound check",
+      "text": "Any later value below the current lower bound breaks the BST property.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build tree",
+      "text": "Extra space."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Track the bound."
+    },
+    {
+      "name": "Constant space",
+      "text": "Reuse the array as stack."
+    }
+  ]
+}

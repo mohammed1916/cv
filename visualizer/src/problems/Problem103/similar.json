@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "103",
+  "similar": [
+    {
+      "number": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "relation": "variation_of",
+      "pattern": "plain level order"
+    },
+    {
+      "number": 107,
+      "title": "Binary Tree Level Order Traversal II",
+      "relation": "similar_to",
+      "pattern": "level grouping"
+    }
+  ]
+}

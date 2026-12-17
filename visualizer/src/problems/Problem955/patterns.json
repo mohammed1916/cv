@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "955",
+  "patterns": [
+    {
+      "name": "Greedy column keep",
+      "text": "Keep a column unless it breaks order among rows not yet strictly separated.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track resolved pairs",
+      "text": "Mark adjacent row pairs already strictly ordered so later columns ignore them.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try column subsets",
+      "text": "Exponential choices."
+    },
+    {
+      "name": "Greedy keep",
+      "text": "Keep a column unless it breaks an unresolved pair."
+    },
+    {
+      "name": "Track resolved pairs",
+      "text": "Rows already ordered no longer constrain later columns."
+    }
+  ]
+}

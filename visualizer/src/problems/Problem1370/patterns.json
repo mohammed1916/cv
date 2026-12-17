@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1370",
+  "patterns": [
+    {
+      "name": "Character counts",
+      "text": "Tally letters and repeatedly sweep up then down over the alphabet."
+    },
+    {
+      "name": "Simulation",
+      "text": "Append each available letter once per pass until counts are exhausted."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated sorting",
+      "text": "Rebuilding sorted remaining letters each pass is slow."
+    },
+    {
+      "name": "Letter counts",
+      "text": "Counts over a fixed alphabet let each pass sweep in order."
+    },
+    {
+      "name": "Alternate sweeps",
+      "text": "Up then down passes until all counts reach zero."
+    }
+  ]
+}

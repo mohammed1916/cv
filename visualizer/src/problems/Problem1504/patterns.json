@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1504",
+  "patterns": [
+    {
+      "name": "Histogram per row",
+      "text": "Heights of ones above each cell.",
+      "subpatterns": [
+        {
+          "name": "Monotonic stack counts",
+          "text": "Count rectangles ending at each cell."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All rectangles",
+      "text": "Too slow."
+    },
+    {
+      "name": "Heights and min scan",
+      "text": "O(m n^2)."
+    },
+    {
+      "name": "Stack",
+      "text": "O(mn)."
+    }
+  ]
+}

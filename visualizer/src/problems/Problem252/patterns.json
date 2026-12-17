@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "252",
+  "patterns": [
+    {
+      "name": "Sort by start",
+      "text": "Ordering intervals makes any overlap appear between neighbours.",
+      "subpatterns": [
+        {
+          "name": "Sort by start",
+          "text": "Overlaps become adjacent."
+        }
+      ]
+    },
+    {
+      "name": "Adjacent check",
+      "text": "Compare each start with the previous end to detect a conflict.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise check",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort by start",
+      "text": "n log n."
+    },
+    {
+      "name": "Adjacent check",
+      "text": "Compare neighbours."
+    }
+  ]
+}

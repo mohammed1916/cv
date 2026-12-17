@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "40",
+  "patterns": [
+    {
+      "name": "Sort then skip duplicates at one level",
+      "text": "After sorting, skip a candidate that equals the previous one when it is not the first choice at the same depth, which removes duplicate combinations.",
+      "subpatterns": [
+        {
+          "name": "Skip equal siblings",
+          "text": "At one depth, skip a value equal to the previous sibling."
+        }
+      ]
+    },
+    {
+      "name": "Single use per candidate",
+      "text": "Recursing with index plus one, rather than the same index, ensures each element is used at most once in a combination.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate and dedupe",
+      "text": "Collecting results in a set wastes work."
+    },
+    {
+      "name": "Single-use recursion",
+      "text": "Advancing past each used index prevents reuse."
+    },
+    {
+      "name": "Sort and skip duplicates",
+      "text": "Sorting lets equal siblings be skipped for unique results."
+    }
+  ]
+}

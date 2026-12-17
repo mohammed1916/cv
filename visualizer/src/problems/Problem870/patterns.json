@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "870",
+  "patterns": [
+    {
+      "name": "Sort both sides",
+      "text": "Process opponents from strongest to weakest with our values sorted.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tian Ji greedy",
+      "text": "Beat an opponent with the smallest winning card, else sacrifice the weakest card.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Try all."
+    },
+    {
+      "name": "Sort",
+      "text": "Order arrays."
+    },
+    {
+      "name": "Greedy",
+      "text": "Match optimally."
+    }
+  ]
+}

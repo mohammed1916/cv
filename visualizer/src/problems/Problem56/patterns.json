@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "56",
+  "patterns": [
+    {
+      "name": "Sort then sweep",
+      "text": "Sort intervals by start so any overlap with the current block can only come from the next interval.",
+      "subpatterns": [
+        {
+          "name": "Merge on overlap",
+          "text": "Extend the last block's end when the next start falls inside it."
+        }
+      ]
+    },
+    {
+      "name": "Extend the current block",
+      "text": "While the next start is within the current end, extend the end to the maximum of the two; otherwise close the block and open a new one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise merging",
+      "text": "Repeatedly merging any overlapping pair is slow."
+    },
+    {
+      "name": "Sort by start",
+      "text": "Sorting makes overlaps adjacent."
+    },
+    {
+      "name": "Single sweep",
+      "text": "One pass after sorting builds all merged blocks."
+    }
+  ]
+}

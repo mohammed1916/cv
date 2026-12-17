@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "311",
+  "patterns": [
+    {
+      "name": "Skip zeros",
+      "text": "Only multiply nonzero entries, iterating over the nonzero cells of the left matrix.",
+      "subpatterns": [
+        {
+          "name": "Skip zeros",
+          "text": "Ignore zero entries."
+        }
+      ]
+    },
+    {
+      "name": "Sparse representation",
+      "text": "Store each row as a list of nonzero column-value pairs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Naive",
+      "text": "Cubic."
+    },
+    {
+      "name": "Skip zeros",
+      "text": "Faster."
+    },
+    {
+      "name": "Sparse lists",
+      "text": "Store nonzeros."
+    }
+  ]
+}

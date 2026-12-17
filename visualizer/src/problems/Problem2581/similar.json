@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2581",
+  "similar": [
+    {
+      "number": 834,
+      "title": "Sum of Distances in Tree",
+      "relation": "similar_to",
+      "pattern": "rerooting tree DP"
+    }
+  ]
+}

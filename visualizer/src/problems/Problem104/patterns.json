@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "104",
+  "patterns": [
+    {
+      "name": "Postorder height",
+      "text": "Depth of a node is one plus the larger child depth.",
+      "subpatterns": [
+        {
+          "name": "Max of children plus one",
+          "text": "Height is one more than the deeper child."
+        }
+      ]
+    },
+    {
+      "name": "BFS level count",
+      "text": "Count how many levels a breadth-first sweep processes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute paths",
+      "text": "Listing all paths is wasteful."
+    },
+    {
+      "name": "Recursive height",
+      "text": "Postorder returns depths."
+    },
+    {
+      "name": "Level counting",
+      "text": "BFS counts levels iteratively."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "32",
+  "similar": [
+    { "number": 20, "title": "Valid Parentheses", "relation": "similar_to", "pattern": "matching open and close brackets with a stack" },
+    { "number": 921, "title": "Minimum Add to Make Parentheses Valid", "relation": "similar_to", "pattern": "counting unmatched brackets in one pass" },
+    { "number": 678, "title": "Valid Parenthesis String", "relation": "variation_of", "pattern": "bracket balance tracking with a range of possible open counts" }
+  ]
+}

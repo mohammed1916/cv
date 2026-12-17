@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "167",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "variation_of",
+      "pattern": "pair with target sum"
+    },
+    {
+      "number": 15,
+      "title": "3Sum",
+      "relation": "similar_to",
+      "pattern": "sorted two pointers"
+    },
+    {
+      "number": 170,
+      "title": "Two Sum III - Data structure Design",
+      "relation": "similar_to",
+      "pattern": "pair sum queries"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1526",
+  "patterns": [
+    {
+      "name": "Positive differences",
+      "text": "Each rise requires new operations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Slow."
+    },
+    {
+      "name": "Sum rises",
+      "text": "Add max(0, t[i]-t[i-1])."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "154",
+  "patterns": [
+    {
+      "name": "Binary search with ties",
+      "text": "When mid equals the right end, drop the right end by one since it cannot be the only minimum.",
+      "subpatterns": [
+        {
+          "name": "Shrink on equal",
+          "text": "Drop the right end when values tie."
+        }
+      ]
+    },
+    {
+      "name": "Worst-case degradation",
+      "text": "Many equal values force linear steps; reason about why that is unavoidable.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Always correct."
+    },
+    {
+      "name": "Rotated search",
+      "text": "Works without duplicates."
+    },
+    {
+      "name": "Tie handling",
+      "text": "Shrinking on ties covers duplicates."
+    }
+  ]
+}

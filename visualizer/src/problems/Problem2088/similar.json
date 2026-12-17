@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2088",
+  "similar": [
+    {
+      "number": 221,
+      "title": "Maximal Square",
+      "relation": "similar_to",
+      "pattern": "grid DP from neighbours"
+    },
+    {
+      "number": 1277,
+      "title": "Count Square Submatrices with All Ones",
+      "relation": "variation_of",
+      "pattern": "count shapes via DP"
+    }
+  ]
+}

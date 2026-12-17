@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1242",
+  "patterns": [
+    {
+      "name": "Concurrent BFS",
+      "text": "Submit each new URL to a worker pool and collect results.",
+      "subpatterns": []
+    },
+    {
+      "name": "Thread-safe visited set",
+      "text": "Guard the visited set so each URL is fetched once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS",
+      "text": "Crawl links."
+    },
+    {
+      "name": "Concurrent",
+      "text": "Use a thread-safe visited set."
+    }
+  ]
+}

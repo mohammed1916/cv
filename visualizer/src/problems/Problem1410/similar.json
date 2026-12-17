@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1410",
+  "similar": [
+    {
+      "number": 722,
+      "title": "Remove Comments",
+      "relation": "similar_to",
+      "pattern": "string parsing"
+    }
+  ]
+}

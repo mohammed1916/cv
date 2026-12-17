@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "496",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Scan the larger array while keeping a decreasing stack of values still waiting for something bigger; each new value pops and resolves every smaller value on top, so each element is pushed and popped once.",
+      "subpatterns": [
+        {
+          "name": "Pop-resolve loop",
+          "text": "While the incoming value beats the stack top, record it as that top's answer and pop, repeating until the stack is decreasing again."
+        },
+        {
+          "name": "Leftover means none",
+          "text": "Values still on the stack after the scan never met a larger value to their right, so their answer is minus one."
+        }
+      ]
+    },
+    {
+      "name": "Answer lookup map",
+      "text": "Store each resolved value's next greater element in a hash map so every query from the smaller array is answered in constant time without rescanning.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan right for each query",
+      "text": "For every query value, locate it and walk rightward until a larger value appears, which costs quadratic time."
+    },
+    {
+      "name": "Precompute with a stack",
+      "text": "One pass with a decreasing stack finds the next greater value for every element at once."
+    },
+    {
+      "name": "Answer through a map",
+      "text": "A value-to-answer map turns each query into a single lookup, giving linear total time."
+    }
+  ]
+}

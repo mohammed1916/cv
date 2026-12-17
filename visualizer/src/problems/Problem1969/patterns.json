@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1969",
+  "patterns": [
+    {
+      "name": "Greedy pairing",
+      "text": "Pair values to x and 1 to minimise the product.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fast modular power",
+      "text": "Compute the huge power by squaring.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate swaps",
+      "text": "Impossible at this size."
+    },
+    {
+      "name": "Pairing insight",
+      "text": "Result is max times (max-1)^(half)."
+    },
+    {
+      "name": "Modular exponentiation",
+      "text": "Compute the power fast."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2744",
+  "similar": [
+    {
+      "number": 1128,
+      "title": "Number of Equivalent Domino Pairs",
+      "relation": "similar_to",
+      "pattern": "pair counting by a canonical key"
+    }
+  ]
+}

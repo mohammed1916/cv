@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "12",
+  "patterns": [
+    {
+      "name": "Greedy largest-first table",
+      "text": "Walk a descending table of value and symbol pairs and emit each symbol as many times as the value fits, which is correct because the symbol values form a canonical set.",
+      "subpatterns": [
+        {
+          "name": "Value-symbol table walk",
+          "text": "Repeatedly take the largest value that still fits."
+        }
+      ]
+    },
+    {
+      "name": "Subtractive pairs",
+      "text": "Special two-character forms such as a smaller value before a larger one can be included in the table as their own entries.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Digit by digit rules",
+      "text": "Handling each decimal digit with special cases is error-prone."
+    },
+    {
+      "name": "Greedy table",
+      "text": "A descending table of values does the conversion in one loop."
+    },
+    {
+      "name": "Include subtractive pairs",
+      "text": "Adding entries like four and nine removes all special cases."
+    }
+  ]
+}

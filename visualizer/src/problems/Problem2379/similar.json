@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2379",
+  "similar": [
+    {
+      "number": 1456,
+      "title": "Maximum Number of Vowels in a Substring of Given Length",
+      "relation": "variation_of",
+      "pattern": "fixed-size sliding count"
+    },
+    {
+      "number": 643,
+      "title": "Maximum Average Subarray I",
+      "relation": "similar_to",
+      "pattern": "fixed-size window sum"
+    }
+  ]
+}

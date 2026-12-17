@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "312",
+  "patterns": [
+    {
+      "name": "Interval DP",
+      "text": "Solve every subrange from short to long, combining smaller ranges.",
+      "subpatterns": [
+        {
+          "name": "Last balloon",
+          "text": "Choose the last balloon in a range."
+        }
+      ]
+    },
+    {
+      "name": "Last element chosen",
+      "text": "Pick which balloon bursts last in a range so its neighbours are the fixed boundaries.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Factorial."
+    },
+    {
+      "name": "Interval DP",
+      "text": "Cubic."
+    },
+    {
+      "name": "Last chosen",
+      "text": "Independent halves."
+    }
+  ]
+}

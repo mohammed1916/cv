@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1356",
+  "patterns": [
+    {
+      "name": "Composite sort key",
+      "text": "Sort by bit count first, then by value to break ties.",
+      "subpatterns": [
+        {
+          "name": "Lowest-bit clearing",
+          "text": "Repeatedly removing the lowest set bit counts ones in their number of steps."
+        }
+      ]
+    },
+    {
+      "name": "Popcount",
+      "text": "Count set bits by clearing the lowest set bit repeatedly."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count bits per comparison",
+      "text": "Recounting inside the comparator repeats work."
+    },
+    {
+      "name": "Precompute keys",
+      "text": "Compute each bit count once and sort by the pair of key and value."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1003",
+  "patterns": [
+    {
+      "name": "Stack reduction",
+      "text": "Push characters and pop a completed abc triple when it forms on top.",
+      "subpatterns": []
+    },
+    {
+      "name": "Empty means valid",
+      "text": "The string is valid iff the stack empties.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild",
+      "text": "Insert pieces."
+    },
+    {
+      "name": "Stack",
+      "text": "Remove patterns."
+    }
+  ]
+}

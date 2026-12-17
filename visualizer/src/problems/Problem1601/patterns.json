@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "1601",
+  "patterns": [
+    {
+      "name": "Subset enumeration",
+      "text": "With few requests, every subset of them can be tried, keeping the largest one that balances all buildings.",
+      "subpatterns": [
+        {
+          "name": "Bitmask loop",
+          "text": "Each integer mask from 0 to 2^m-1 encodes which requests are accepted."
+        },
+        {
+          "name": "Backtracking include/exclude",
+          "text": "Recursively decide take or skip per request while updating net balances."
+        }
+      ]
+    },
+    {
+      "name": "Net flow balance check",
+      "text": "A chosen set is valid exactly when every building's incoming count equals its outgoing count.",
+      "subpatterns": [
+        {
+          "name": "Delta array",
+          "text": "Add one for arrivals and subtract one for departures, then test all zeros."
+        }
+      ]
+    },
+    {
+      "name": "Pruning by size",
+      "text": "Visiting masks in decreasing popcount order or skipping masks no larger than the best avoids useless checks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Checking every subset is correct because the request count is tiny, though each check costs a full scan."
+    },
+    {
+      "name": "Incremental balances",
+      "text": "Backtracking updates one delta per decision instead of recomputing balances from scratch."
+    },
+    {
+      "name": "Prune smaller sets",
+      "text": "Skipping subsets that cannot beat the current best size cuts the search further."
+    }
+  ]
+}

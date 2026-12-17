@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1636",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "A hash map counts how often each value appears before any ordering is applied.",
+      "subpatterns": []
+    },
+    {
+      "name": "Custom comparator sort",
+      "text": "Values sort by ascending frequency and, on equal frequency, by descending value.",
+      "subpatterns": [
+        {
+          "name": "Composite sort key",
+          "text": "Using frequency and negated value as one key expresses both rules."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count occurrences",
+      "text": "Frequencies alone do not settle the order of ties."
+    },
+    {
+      "name": "Sort with a composite key",
+      "text": "Adding the descending-value tie-break gives the required order."
+    }
+  ]
+}

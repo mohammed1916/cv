@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1107",
+  "patterns": [
+    {
+      "name": "First login per user",
+      "text": "Find each user's earliest login.",
+      "subpatterns": []
+    },
+    {
+      "name": "Window and group",
+      "text": "Filter recent dates and count by date.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "First login",
+      "text": "Find each user's earliest login."
+    },
+    {
+      "name": "Window and count",
+      "text": "Filter recent first logins and count per date."
+    }
+  ]
+}

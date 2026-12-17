@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2002",
+  "patterns": [
+    {
+      "name": "Bitmask enumeration",
+      "text": "Enumerate subsets that are palindromes.",
+      "subpatterns": [
+        {
+          "name": "Disjoint masks",
+          "text": "Pair masks with no overlap."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs of subsets",
+      "text": "4^n."
+    },
+    {
+      "name": "Palindromic masks then pairs",
+      "text": "Prune to palindromes."
+    },
+    {
+      "name": "Complement LPS",
+      "text": "For each mask take LPS of the rest."
+    }
+  ]
+}

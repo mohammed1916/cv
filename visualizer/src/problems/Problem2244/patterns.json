@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2244",
+  "patterns": [
+    {
+      "name": "Counting greedy",
+      "text": "Each count c needs ceil(c/3) rounds unless c=1."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP per count",
+      "text": "Works."
+    },
+    {
+      "name": "Formula",
+      "text": "O(1) per count."
+    }
+  ]
+}

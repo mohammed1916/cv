@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2451",
+  "similar": [
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "similar_to",
+      "pattern": "bucket strings by a derived signature"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1892",
+  "patterns": [
+    {
+      "name": "Symmetric friendship",
+      "text": "Union both directions of each friendship.",
+      "subpatterns": []
+    },
+    {
+      "name": "Join and anti-join",
+      "text": "Join friend likes, exclude own likes, count per page.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested subqueries",
+      "text": "Repeated scans per user."
+    },
+    {
+      "name": "Union then aggregate",
+      "text": "One join and group computes counts."
+    }
+  ]
+}

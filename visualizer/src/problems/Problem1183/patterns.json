@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1183",
+  "patterns": [
+    {
+      "name": "Equivalence classes",
+      "text": "Every cell maps to a position in one side-by-side tile; all copies of that position share a choice.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy by frequency",
+      "text": "Pick the tile positions that repeat most often until the allowed ones are used.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Classes",
+      "text": "Positions modulo side form classes."
+    },
+    {
+      "name": "Greedy",
+      "text": "Fill largest classes up to the ones limit."
+    }
+  ]
+}

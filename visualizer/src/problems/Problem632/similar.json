@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "632",
+  "similar": [
+    {
+      "number": 23,
+      "title": "Merge K Sorted Lists",
+      "relation": "similar_to",
+      "pattern": "k-way heap merge"
+    },
+    {
+      "number": 76,
+      "title": "Minimum Window Substring",
+      "relation": "similar_to",
+      "pattern": "minimum window covering all"
+    }
+  ]
+}

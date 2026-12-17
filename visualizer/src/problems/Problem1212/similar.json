@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1212",
+  "similar": [
+    {
+      "number": 1194,
+      "title": "Tournament Winners",
+      "relation": "similar_to",
+      "pattern": "match scores"
+    },
+    {
+      "number": 1179,
+      "title": "Reformat Department Table",
+      "relation": "similar_to",
+      "pattern": "conditional aggregation"
+    }
+  ]
+}

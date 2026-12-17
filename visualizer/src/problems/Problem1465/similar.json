@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1465",
+  "similar": [
+    {
+      "number": 2975,
+      "title": "Maximum Square Area by Removing Fences From a Field",
+      "relation": "similar_to",
+      "pattern": "gaps between cuts"
+    },
+    {
+      "number": 164,
+      "title": "Maximum Gap",
+      "relation": "similar_to",
+      "pattern": "largest gap after sorting"
+    }
+  ]
+}

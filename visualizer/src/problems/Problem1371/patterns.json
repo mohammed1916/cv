@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1371",
+  "patterns": [
+    {
+      "name": "Parity bitmask",
+      "text": "Encode odd/even counts of each vowel as bits of a prefix mask.",
+      "subpatterns": [
+        {
+          "name": "Five-bit mask",
+          "text": "One bit per vowel records whether its count so far is odd."
+        }
+      ]
+    },
+    {
+      "name": "First occurrence map",
+      "text": "Equal masks at two positions mean the substring between them is even."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Counting vowels for all substrings is quadratic."
+    },
+    {
+      "name": "Parity mask",
+      "text": "Equal masks at two prefixes mean the substring between is all even."
+    },
+    {
+      "name": "First occurrence map",
+      "text": "Storing the earliest index per mask gives the longest span."
+    }
+  ]
+}

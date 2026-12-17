@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1054",
+  "patterns": [
+    {
+      "name": "Fill even then odd slots",
+      "text": "Place the most frequent value at even indices first, then continue with the rest.",
+      "subpatterns": [
+        {
+          "name": "Most frequent first",
+          "text": "Placing the commonest value on alternating slots prevents adjacent repeats."
+        }
+      ]
+    },
+    {
+      "name": "Max-heap greedy",
+      "text": "Repeatedly take the most frequent value that differs from the previous one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated heap pops",
+      "text": "Always taking the most frequent value different from the last works but needs a heap."
+    },
+    {
+      "name": "Slot filling",
+      "text": "Writing values by descending frequency into even then odd indices achieves the same in linear time."
+    }
+  ]
+}

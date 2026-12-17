@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1760",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Guess a maximum bag size and test feasibility.",
+      "subpatterns": [
+        {
+          "name": "Monotone feasibility",
+          "text": "Larger limits need fewer splits."
+        }
+      ]
+    },
+    {
+      "name": "Greedy counting",
+      "text": "Each bag needs ceil(x/limit)-1 splits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every limit",
+      "text": "Linear in the value range per check."
+    },
+    {
+      "name": "Binary search the limit",
+      "text": "Feasibility is monotone, so search it."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1771",
+  "similar": [
+    {
+      "number": 516,
+      "title": "Longest Palindromic Subsequence",
+      "relation": "variation_of",
+      "pattern": "palindromic subsequence DP"
+    },
+    {
+      "number": 1312,
+      "title": "Minimum Insertion Steps to Make a String Palindrome",
+      "relation": "similar_to",
+      "pattern": "palindrome DP"
+    }
+  ]
+}

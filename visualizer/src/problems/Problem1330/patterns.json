@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1330",
+  "patterns": [
+    {
+      "name": "Boundary effect",
+      "text": "Only ends of reversal change the value.",
+      "subpatterns": [
+        {
+          "name": "Endpoint effect",
+          "text": "Only the two boundary pairs change."
+        }
+      ]
+    },
+    {
+      "name": "Min-max trick",
+      "text": "Use max of mins and min of maxes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try reversals",
+      "text": "Evaluating every possible reversal is quadratic or worse."
+    },
+    {
+      "name": "Boundary formula",
+      "text": "Use max of mins and min of maxes."
+    }
+  ]
+}

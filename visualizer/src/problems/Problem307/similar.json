@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "307",
+  "similar": [
+    {
+      "number": 303,
+      "title": "Range Sum Query - Immutable",
+      "relation": "variation_of",
+      "pattern": "static range sums"
+    },
+    {
+      "number": 308,
+      "title": "Range Sum Query 2D - Mutable",
+      "relation": "variation_of",
+      "pattern": "2D updatable sums"
+    },
+    {
+      "number": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "relation": "similar_to",
+      "pattern": "Fenwick tree counting"
+    }
+  ]
+}
+

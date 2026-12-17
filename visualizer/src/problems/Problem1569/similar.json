@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1569",
+  "similar": [
+    {
+      "number": 96,
+      "title": "Unique Binary Search Trees",
+      "relation": "similar_to",
+      "pattern": "counting BST shapes recursively"
+    },
+    {
+      "number": 1916,
+      "title": "Count Ways to Build Rooms in an Ant Colony",
+      "relation": "similar_to",
+      "pattern": "interleaving subtree orders with combinations"
+    }
+  ]
+}

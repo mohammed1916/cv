@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2383",
+  "similar": [
+    {
+      "number": 2126,
+      "title": "Destroying Asteroids",
+      "relation": "similar_to",
+      "pattern": "greedy accumulation with deficit checks"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "125",
+  "patterns": [
+    {
+      "name": "Two pointers inward",
+      "text": "Compare characters from both ends moving toward the center.",
+      "subpatterns": [
+        {
+          "name": "Skip non-alphanumeric",
+          "text": "Move pointers past ignored characters."
+        }
+      ]
+    },
+    {
+      "name": "Skip and normalize",
+      "text": "Skip non-alphanumerics and compare case-insensitively.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Clean and reverse",
+      "text": "A cleaned copy uses space."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Compare from both ends."
+    },
+    {
+      "name": "In-place skipping",
+      "text": "Normalise while comparing without copies."
+    }
+  ]
+}

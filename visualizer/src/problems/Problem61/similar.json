@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "61",
+  "similar": [
+    { "number": 189, "title": "Rotate Array", "relation": "variation_of", "pattern": "rotation by k positions, with the same modular shift idea" },
+    { "number": 19, "title": "Remove Nth Node From End of List", "relation": "similar_to", "pattern": "a fast and slow pointer offset to find positions from the end" },
+    { "number": 143, "title": "Reorder List", "relation": "similar_to", "pattern": "relinking list nodes using pointer traversal" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2567",
+  "patterns": [
+    {
+      "name": "Sort and trim extremes",
+      "text": "Changing two elements effectively removes them, so only the extremes matter.",
+      "subpatterns": []
+    },
+    {
+      "name": "Case enumeration",
+      "text": "Only three cases exist: drop two smallest, two largest, or one of each.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all pairs",
+      "text": "Changing each pair of elements is quadratic."
+    },
+    {
+      "name": "Sort and check three cases",
+      "text": "After sorting, comparing three ranges gives the answer in O(n log n)."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1011",
+  "patterns": [
+    {
+      "name": "Binary search on capacity",
+      "text": "Search between the heaviest item and total weight.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy day count",
+      "text": "Fill each day until the next item overflows.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try capacities",
+      "text": "Brute."
+    },
+    {
+      "name": "Binary search",
+      "text": "Search answer."
+    },
+    {
+      "name": "Greedy",
+      "text": "Count days."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1120",
+  "patterns": [
+    {
+      "name": "Post-order aggregates",
+      "text": "Return sum and count from each subtree.",
+      "subpatterns": [
+        {
+          "name": "Subtree aggregates",
+          "text": "Each node returns its subtree sum and size."
+        }
+      ]
+    },
+    {
+      "name": "Track best average",
+      "text": "Compare averages at every node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per node",
+      "text": "Summing each subtree separately is quadratic."
+    },
+    {
+      "name": "Post-order",
+      "text": "Return sum and count upward and compare averages once per node."
+    }
+  ]
+}

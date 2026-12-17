@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "number": "1897",
+  "patterns": [
+    {
+      "name": "Global character counts",
+      "text": "Each character count must be divisible by the number of strings.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count and check",
+      "text": "One pass for counts, one check per letter."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "816",
+  "similar": [
+    {
+      "number": 93,
+      "title": "Restore IP Addresses",
+      "relation": "similar_to",
+      "pattern": "string splitting validation"
+    },
+    {
+      "number": 842,
+      "title": "Split Array into Fibonacci Sequence",
+      "relation": "similar_to",
+      "pattern": "split enumeration"
+    }
+  ]
+}

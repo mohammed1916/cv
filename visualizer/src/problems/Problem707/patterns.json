@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "707",
+  "patterns": [
+    {
+      "name": "Sentinel node",
+      "text": "A dummy head removes special cases for inserting or deleting at the front.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index walk",
+      "text": "Reach position i by stepping from the head while tracking the size.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Array-backed list",
+      "text": "An array makes middle inserts costly."
+    },
+    {
+      "name": "Node chain",
+      "text": "Linked nodes allow constant-time splicing once the position is reached."
+    },
+    {
+      "name": "Sentinel head",
+      "text": "A dummy node removes special cases for index zero."
+    }
+  ]
+}

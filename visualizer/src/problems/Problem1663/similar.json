@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1663",
+  "similar": [
+    {
+      "number": 1405,
+      "title": "Longest Happy String",
+      "relation": "similar_to",
+      "pattern": "greedy string build"
+    },
+    {
+      "number": 738,
+      "title": "Monotone Increasing Digits",
+      "relation": "similar_to",
+      "pattern": "greedy from the end"
+    }
+  ]
+}

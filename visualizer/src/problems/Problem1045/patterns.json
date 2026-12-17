@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1045",
+  "patterns": [
+    {
+      "name": "Relational division",
+      "text": "Count distinct products per customer and compare with total products.",
+      "subpatterns": []
+    },
+    {
+      "name": "HAVING filter",
+      "text": "Filter groups after aggregation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check",
+      "text": "Products."
+    },
+    {
+      "name": "Group",
+      "text": "HAVING filter."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "489",
+  "patterns": [
+    {
+      "name": "DFS with backtracking",
+      "text": "Explore relative to a starting cell and physically step back after each branch.",
+      "subpatterns": []
+    },
+    {
+      "name": "Relative coordinates",
+      "text": "Track visited cells using coordinates relative to the unknown start.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Random walk",
+      "text": "Incomplete."
+    },
+    {
+      "name": "Relative coordinates",
+      "text": "Track visited cells."
+    },
+    {
+      "name": "DFS with backtracking",
+      "text": "Return to previous cell."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "613",
+  "similar": [
+    {
+      "number": 612,
+      "title": "Shortest Distance in a Plane",
+      "relation": "variation_of",
+      "pattern": "minimum pairwise distance"
+    },
+    {
+      "number": 530,
+      "title": "Minimum Absolute Difference in BST",
+      "relation": "similar_to",
+      "pattern": "adjacent difference after sorting"
+    }
+  ]
+}

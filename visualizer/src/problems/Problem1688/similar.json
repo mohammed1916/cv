@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1688",
+  "similar": [
+    {
+      "number": 292,
+      "title": "Nim Game",
+      "relation": "similar_to",
+      "pattern": "math observation"
+    },
+    {
+      "number": 1025,
+      "title": "Divisor Game",
+      "relation": "similar_to",
+      "pattern": "simple game math"
+    }
+  ]
+}

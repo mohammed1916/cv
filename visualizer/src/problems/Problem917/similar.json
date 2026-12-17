@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "917",
+  "similar": [
+    {
+      "number": 344,
+      "title": "Reverse String",
+      "relation": "similar_to",
+      "pattern": "two-pointer reversal"
+    },
+    {
+      "number": 345,
+      "title": "Reverse Vowels of a String",
+      "relation": "variation_of",
+      "pattern": "reverse selected characters"
+    }
+  ]
+}

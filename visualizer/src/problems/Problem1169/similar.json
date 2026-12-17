@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1169",
+  "similar": [
+    {
+      "number": 1152,
+      "title": "Analyze User Website Visit Pattern",
+      "relation": "similar_to",
+      "pattern": "grouping records by user"
+    },
+    {
+      "number": 937,
+      "title": "Reorder Data in Log Files",
+      "relation": "similar_to",
+      "pattern": "parse and classify records"
+    }
+  ]
+}

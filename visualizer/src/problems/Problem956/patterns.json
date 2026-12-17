@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "956",
+  "patterns": [
+    {
+      "name": "Difference-indexed DP",
+      "text": "Store, for each height difference, the best taller-side height reachable.",
+      "subpatterns": [
+        {
+          "name": "Difference-keyed map",
+          "text": "Best height for each side difference."
+        }
+      ]
+    },
+    {
+      "name": "Three-way choice",
+      "text": "Each rod goes to the left, the right, or is skipped.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all assignments",
+      "text": "Each rod has three choices, so brute force is exponential."
+    },
+    {
+      "name": "Difference DP",
+      "text": "Store the best taller height for each height difference."
+    },
+    {
+      "name": "Three-way transitions",
+      "text": "Skip the rod, add it to one side, or the other."
+    }
+  ]
+}

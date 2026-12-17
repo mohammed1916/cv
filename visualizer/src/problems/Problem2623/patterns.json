@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2623",
+  "patterns": [
+    {
+      "name": "Memoisation",
+      "text": "Cache results by arguments to avoid repeat calls.",
+      "subpatterns": []
+    },
+    {
+      "name": "Key building",
+      "text": "Join primitive arguments into a string key.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Call every time",
+      "text": "Repeated calls recompute."
+    },
+    {
+      "name": "Cache",
+      "text": "A Map returns stored results."
+    }
+  ]
+}

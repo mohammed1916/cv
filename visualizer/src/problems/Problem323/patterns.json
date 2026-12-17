@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "323",
+  "patterns": [
+    {
+      "name": "Union-find",
+      "text": "Start with n components and decrement on each successful union.",
+      "subpatterns": [
+        {
+          "name": "Union-find",
+          "text": "Merge edges into components."
+        }
+      ]
+    },
+    {
+      "name": "DFS sweep",
+      "text": "Start a traversal from each unvisited node and count the starts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS per node",
+      "text": "Works."
+    },
+    {
+      "name": "DFS sweep",
+      "text": "Linear."
+    },
+    {
+      "name": "Union-find",
+      "text": "Alternative."
+    }
+  ]
+}

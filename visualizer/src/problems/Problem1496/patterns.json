@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1496",
+  "patterns": [
+    {
+      "name": "Visited set",
+      "text": "Store each coordinate; a repeat means crossing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Move step by step."
+    },
+    {
+      "name": "Hash coordinates",
+      "text": "Detect revisit in O(1)."
+    }
+  ]
+}

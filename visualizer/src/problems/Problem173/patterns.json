@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "173",
+  "patterns": [
+    {
+      "name": "Controlled inorder stack",
+      "text": "Push the left chain and expand lazily on each next call.",
+      "subpatterns": [
+        {
+          "name": "Push left spine",
+          "text": "Push the left path before each next."
+        }
+      ]
+    },
+    {
+      "name": "Amortised constant time",
+      "text": "Each node is pushed and popped once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Full inorder list",
+      "text": "Stores every node."
+    },
+    {
+      "name": "Controlled stack",
+      "text": "Lazily push."
+    },
+    {
+      "name": "Amortised constant",
+      "text": "Each node is pushed once."
+    }
+  ]
+}

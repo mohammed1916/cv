@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "596",
+  "patterns": [
+    {
+      "name": "Group by having",
+      "text": "Group by class and keep those with enough students.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct counting",
+      "text": "Count distinct students if duplicates may exist.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count students",
+      "text": "Group."
+    },
+    {
+      "name": "Distinct",
+      "text": "Avoid duplicates."
+    },
+    {
+      "name": "Having",
+      "text": "Filter."
+    }
+  ]
+}

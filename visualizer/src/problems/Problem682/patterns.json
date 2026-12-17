@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "682",
+  "patterns": [
+    {
+      "name": "Stack of scores",
+      "text": "Push values and pop to cancel or combine recent entries.",
+      "subpatterns": []
+    },
+    {
+      "name": "Final sum",
+      "text": "Total the stack contents at the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Array."
+    },
+    {
+      "name": "Stack",
+      "text": "Scores."
+    },
+    {
+      "name": "Sum",
+      "text": "Final."
+    }
+  ]
+}

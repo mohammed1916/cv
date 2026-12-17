@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2376",
+  "similar": [
+    {
+      "number": 1012,
+      "title": "Numbers With Repeated Digits",
+      "relation": "variation_of",
+      "pattern": "digit DP over distinct digits"
+    },
+    {
+      "number": 357,
+      "title": "Count Numbers with Unique Digits",
+      "relation": "similar_to",
+      "pattern": "counting numbers with distinct digits"
+    }
+  ]
+}

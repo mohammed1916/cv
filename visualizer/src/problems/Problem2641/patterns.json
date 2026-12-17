@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2641",
+  "patterns": [
+    {
+      "name": "Level sums",
+      "text": "Compute sum per depth.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sibling subtraction",
+      "text": "Subtract sibling sum from level sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search cousins",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two BFS passes",
+      "text": "Level sum and sibling sum give O(n)."
+    }
+  ]
+}

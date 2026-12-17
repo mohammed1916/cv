@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1416",
+  "patterns": [
+    {
+      "name": "Suffix DP",
+      "text": "Ways from index i sums ways after each valid number starting at i.",
+      "subpatterns": [
+        {
+          "name": "Memoised start index",
+          "text": "Ways from each index are computed once."
+        }
+      ]
+    },
+    {
+      "name": "Bounded length",
+      "text": "Stop extending once the number exceeds k."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Splitting at every position recomputes suffixes."
+    },
+    {
+      "name": "Suffix DP",
+      "text": "Store ways from each index."
+    },
+    {
+      "name": "Bounded length",
+      "text": "Stop extending once the number exceeds k."
+    }
+  ]
+}

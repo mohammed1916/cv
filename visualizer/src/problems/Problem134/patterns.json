@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "134",
+  "patterns": [
+    {
+      "name": "Reset start on deficit",
+      "text": "If the tank goes negative, no station up to here can be the start.",
+      "subpatterns": [
+        {
+          "name": "Reset on deficit",
+          "text": "If the tank goes negative, the next station becomes the start."
+        }
+      ]
+    },
+    {
+      "name": "Total feasibility",
+      "text": "A solution exists iff total gas is at least total cost.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each start",
+      "text": "Simulating from each is quadratic."
+    },
+    {
+      "name": "Total check",
+      "text": "Overall surplus decides feasibility."
+    },
+    {
+      "name": "Single pass reset",
+      "text": "One sweep finds the start."
+    }
+  ]
+}

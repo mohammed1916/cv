@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1904",
+  "patterns": [
+    {
+      "name": "Normalise to minutes",
+      "text": "Convert times, add a day if logout is earlier.",
+      "subpatterns": []
+    },
+    {
+      "name": "Round to quarter boundaries",
+      "text": "Round login up and logout down to multiples of 15.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count step by step",
+      "text": "Walk every quarter."
+    },
+    {
+      "name": "Rounding arithmetic",
+      "text": "Closed form in O(1)."
+    }
+  ]
+}

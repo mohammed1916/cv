@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1301",
+  "patterns": [
+    {
+      "name": "Pair DP",
+      "text": "Keep best score and number of ways reaching it per cell.",
+      "subpatterns": [
+        {
+          "name": "Score-count pair",
+          "text": "Each cell stores best score and path count."
+        }
+      ]
+    },
+    {
+      "name": "Tie merging",
+      "text": "Add ways when neighboring options tie on score.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pair DP",
+      "text": "Move from the end."
+    },
+    {
+      "name": "Tie merge",
+      "text": "Add counts on equal scores."
+    }
+  ]
+}

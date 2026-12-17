@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "578",
+  "similar": [
+    {
+      "number": 597,
+      "title": "Friend Requests I: Overall Acceptance Rate",
+      "relation": "similar_to",
+      "pattern": "rate computation in SQL"
+    },
+    {
+      "number": 1934,
+      "title": "Confirmation Rate",
+      "relation": "similar_to",
+      "pattern": "rate via conditional aggregation"
+    },
+    {
+      "number": 1211,
+      "title": "Queries Quality and Percentage",
+      "relation": "similar_to",
+      "pattern": "ratio aggregation per group"
+    }
+  ]
+}

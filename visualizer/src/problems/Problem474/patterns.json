@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "474",
+  "patterns": [
+    {
+      "name": "Two-dimensional knapsack",
+      "text": "Each string costs zeros and ones; maximize items under two capacities.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reverse iteration",
+      "text": "Iterate capacities downward so each item is used at most once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "2D knapsack",
+      "text": "Capacities of zeros and ones."
+    },
+    {
+      "name": "Reverse iteration",
+      "text": "Each string used once."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "532",
+  "patterns": [
+    {
+      "name": "Frequency map",
+      "text": "Count values; for k > 0 count keys whose value + k exists, for k = 0 count keys appearing twice or more.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sort and two pointers",
+      "text": "Alternatively sort and slide two pointers while skipping duplicates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort and two pointers",
+      "text": "Linear after sort."
+    },
+    {
+      "name": "Frequency map",
+      "text": "Handle k=0."
+    }
+  ]
+}

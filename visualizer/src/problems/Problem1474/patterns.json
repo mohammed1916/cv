@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1474",
+  "patterns": [
+    {
+      "name": "Pointer walking",
+      "text": "Advance m nodes, then unlink the next n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy to array",
+      "text": "Uses extra space."
+    },
+    {
+      "name": "In-place skips",
+      "text": "Relink pointers while walking."
+    }
+  ]
+}

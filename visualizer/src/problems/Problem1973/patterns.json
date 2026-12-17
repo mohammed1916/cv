@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1973",
+  "patterns": [
+    {
+      "name": "Post-order sum",
+      "text": "Return subtree sums from children.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute sums per node",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single post-order",
+      "text": "Each node compares its value with child sums."
+    }
+  ]
+}

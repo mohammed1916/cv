@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2457",
+  "patterns": [
+    {
+      "name": "Greedy digit rounding",
+      "text": "Round the number up at the lowest non-zero digit to cut its digit sum the most per added amount.",
+      "subpatterns": [
+        {
+          "name": "Carry propagation",
+          "text": "Rounding up zeroes a digit and carries one into the next position."
+        }
+      ]
+    },
+    {
+      "name": "Digit sum",
+      "text": "Recompute the digit sum after each rounding until it fits the limit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Add one at a time",
+      "text": "Incrementing until the digit sum is small is far too slow for large numbers."
+    },
+    {
+      "name": "Round up the lowest digit",
+      "text": "Jumping to the next multiple of ten, hundred and so on removes digits in big steps."
+    },
+    {
+      "name": "Repeat until within limit",
+      "text": "Iterating the rounding place by place reaches the minimal addition in a few steps."
+    }
+  ]
+}

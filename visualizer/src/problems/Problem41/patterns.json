@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "41",
+  "patterns": [
+    {
+      "name": "Index as hash",
+      "text": "Place each value in the slot that matches its number when it is in range, so the first empty slot reveals the answer in constant extra space.",
+      "subpatterns": [
+        {
+          "name": "Place value at its slot",
+          "text": "Swap each value in range into the index matching it."
+        }
+      ]
+    },
+    {
+      "name": "Ignore out-of-range values",
+      "text": "Values below one or above the array length cannot affect the answer, so they can be treated as noise during placement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort first",
+      "text": "Sorting then scanning costs n log n."
+    },
+    {
+      "name": "Hash set",
+      "text": "A set gives linear time but extra space."
+    },
+    {
+      "name": "Index as hash",
+      "text": "In-place placement or sign marking gives linear time with constant space."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "86",
+  "patterns": [
+    {
+      "name": "Two dummy-headed chains",
+      "text": "Route each node into a 'before' chain or an 'after' chain based on its value, using two sentinel heads. Join the chains at the end and cut the tail of the second.",
+      "subpatterns": [
+        {
+          "name": "Two chains",
+          "text": "Build one chain for small values and one for the rest."
+        }
+      ]
+    },
+    {
+      "name": "Single pass partition",
+      "text": "Nodes keep their relative order, and the work is one pass with constant extra space. Only next pointers change.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy into arrays",
+      "text": "Arrays use extra space."
+    },
+    {
+      "name": "Two dummy heads",
+      "text": "Separate chains keep relative order."
+    },
+    {
+      "name": "Join chains",
+      "text": "Linking the small chain to the large one finishes."
+    }
+  ]
+}

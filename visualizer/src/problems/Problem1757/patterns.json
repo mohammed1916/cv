@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1757",
+  "patterns": [
+    {
+      "name": "SQL filtering",
+      "text": "Select rows satisfying two flag conditions together.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Select all rows",
+      "text": "Returns too much."
+    },
+    {
+      "name": "Add AND filter",
+      "text": "Keeps only rows meeting both flags."
+    }
+  ]
+}

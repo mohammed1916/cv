@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "114",
+  "similar": [
+    {
+      "number": 430,
+      "title": "Flatten a Multilevel Doubly Linked List",
+      "relation": "similar_to",
+      "pattern": "flatten nested structure"
+    },
+    {
+      "number": 144,
+      "title": "Binary Tree Preorder Traversal",
+      "relation": "similar_to",
+      "pattern": "preorder order"
+    }
+  ]
+}

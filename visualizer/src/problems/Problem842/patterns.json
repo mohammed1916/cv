@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "842",
+  "patterns": [
+    {
+      "name": "Backtrack splits",
+      "text": "Choose first two numbers, then each next is forced.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pruning",
+      "text": "Reject leading zeros and overflow.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try splits",
+      "text": "Backtrack choices."
+    },
+    {
+      "name": "Prune",
+      "text": "Stop invalid sums early."
+    }
+  ]
+}

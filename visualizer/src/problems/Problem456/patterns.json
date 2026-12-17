@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "456",
+  "patterns": [
+    {
+      "name": "Reverse scan with stack",
+      "text": "Walk from the right keeping a decreasing stack of candidate middle values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track best third value",
+      "text": "Popped values become the largest valid third element, checked against each new first element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Reverse scan with stack",
+      "text": "Maintain candidates for the 2."
+    },
+    {
+      "name": "Track best third",
+      "text": "Pop to find the largest valid middle value."
+    }
+  ]
+}

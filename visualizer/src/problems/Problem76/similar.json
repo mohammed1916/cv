@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "number": "76",
+  "similar": [
+    { "number": 3, "title": "Longest Substring Without Repeating Characters", "relation": "similar_to", "pattern": "sliding window that grows and shrinks over a string with a count table" },
+    { "number": 438, "title": "Find All Anagrams in a String", "relation": "similar_to", "pattern": "fixed-size window compared against a character frequency target" },
+    { "number": 567, "title": "Permutation in String", "relation": "similar_to", "pattern": "window matched against character counts of a pattern string" },
+    { "number": 209, "title": "Minimum Size Subarray Sum", "relation": "variation_of", "pattern": "shortest window that satisfies a threshold, shrunk while still valid" }
+  ]
+}

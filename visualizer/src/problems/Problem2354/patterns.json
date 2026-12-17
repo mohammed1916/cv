@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2354",
+  "patterns": [
+    {
+      "name": "Bit-count identity",
+      "text": "popcount(a OR b) + popcount(a AND b) equals popcount(a) + popcount(b), so only individual bit counts matter.",
+      "subpatterns": [
+        {
+          "name": "Deduplicate values",
+          "text": "Each distinct number counts once, so duplicates are removed first."
+        }
+      ]
+    },
+    {
+      "name": "Bucket counting",
+      "text": "Group numbers by their bit count and count pairs of buckets whose counts sum to at least k.",
+      "subpatterns": [
+        {
+          "name": "Suffix sums",
+          "text": "A suffix sum over bucket counts answers 'how many have at least t bits' instantly."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test all pairs",
+      "text": "Computing OR and AND for every ordered pair is quadratic in the number of values."
+    },
+    {
+      "name": "Use the popcount identity",
+      "text": "The pair condition depends only on two bit counts, so values collapse into about 30 buckets."
+    },
+    {
+      "name": "Count bucket pairs",
+      "text": "Multiplying bucket sizes over qualifying count pairs gives the total in near-constant extra work."
+    }
+  ]
+}

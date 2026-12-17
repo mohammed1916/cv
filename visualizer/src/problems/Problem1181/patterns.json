@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1181",
+  "patterns": [
+    {
+      "name": "Index by first and last word",
+      "text": "Map phrases by their first word so ending words find matches quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dedupe and sort",
+      "text": "Collect merged phrases in a set and return them sorted.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Index by words",
+      "text": "Map first words to phrases."
+    },
+    {
+      "name": "Join and dedupe",
+      "text": "Combine matching phrases and sort."
+    }
+  ]
+}

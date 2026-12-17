@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1766",
+  "patterns": [
+    {
+      "name": "DFS with ancestor stacks",
+      "text": "Keep, for each value, the stack of ancestors holding it.",
+      "subpatterns": [
+        {
+          "name": "Value-indexed stacks",
+          "text": "Values are small, so check every coprime value."
+        }
+      ]
+    },
+    {
+      "name": "Precomputed coprime lists",
+      "text": "List coprime values per value once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk up every ancestor",
+      "text": "Linear per node."
+    },
+    {
+      "name": "Stacks per value",
+      "text": "Only check at most 50 values per node."
+    }
+  ]
+}

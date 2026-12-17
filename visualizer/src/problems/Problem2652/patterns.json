@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2652",
+  "patterns": [
+    {
+      "name": "Divisibility filtering",
+      "text": "Each number up to n is kept when it is divisible by at least one of the chosen divisors.",
+      "subpatterns": [
+        {
+          "name": "Short-circuit OR test",
+          "text": "Stop checking divisors as soon as one divides the number."
+        }
+      ]
+    },
+    {
+      "name": "Inclusion-exclusion counting",
+      "text": "Sums of multiples of each divisor overlap, so pairwise sums are subtracted and the triple sum is added back.",
+      "subpatterns": [
+        {
+          "name": "Arithmetic series of multiples",
+          "text": "The multiples of d up to n sum to d times m times (m+1) over two with m equal to n divided by d."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan and test",
+      "text": "Loop over every number up to n and add it when a divisor matches, which is linear time."
+    },
+    {
+      "name": "Sum per divisor",
+      "text": "Using a closed-form series per divisor is fast but double counts shared multiples."
+    },
+    {
+      "name": "Inclusion-exclusion",
+      "text": "Correct the overlap with least common multiples to get a constant-time answer."
+    }
+  ]
+}

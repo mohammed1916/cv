@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1471",
+  "similar": [
+    {
+      "number": 658,
+      "title": "Find K Closest Elements",
+      "relation": "similar_to",
+      "pattern": "distance from a centre"
+    },
+    {
+      "number": 1985,
+      "title": "Find the Kth Largest Integer in the Array",
+      "relation": "similar_to",
+      "pattern": "top-k selection"
+    }
+  ]
+}

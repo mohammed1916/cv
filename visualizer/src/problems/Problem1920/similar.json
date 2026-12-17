@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1920",
+  "similar": [
+    {
+      "number": 1929,
+      "title": "Concatenation of Array",
+      "relation": "similar_to",
+      "pattern": "simple array building"
+    },
+    {
+      "number": 442,
+      "title": "Find All Duplicates in an Array",
+      "relation": "similar_to",
+      "pattern": "encoding in place"
+    }
+  ]
+}

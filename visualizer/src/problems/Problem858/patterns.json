@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "858",
+  "patterns": [
+    {
+      "name": "Unfold reflections",
+      "text": "Imagine mirrored copies of the room so the ray travels straight.",
+      "subpatterns": []
+    },
+    {
+      "name": "LCM parity",
+      "text": "Use the least common multiple and the parity of the multiples to identify the receptor.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Trace reflections."
+    },
+    {
+      "name": "Unfold",
+      "text": "Use LCM parity."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1291",
+  "patterns": [
+    {
+      "name": "Sliding window over digits",
+      "text": "Take substrings of '123456789' of each length.",
+      "subpatterns": []
+    },
+    {
+      "name": "Range filter",
+      "text": "Keep generated numbers that lie in the range, already in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Slide digits",
+      "text": "Take substrings of 123456789."
+    },
+    {
+      "name": "Filter",
+      "text": "Keep values in range."
+    }
+  ]
+}

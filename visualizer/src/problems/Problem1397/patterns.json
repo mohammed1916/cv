@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "1397",
+  "patterns": [
+    {
+      "name": "Digit DP with bounds",
+      "text": "Track tight lower and upper flags while building characters.",
+      "subpatterns": [
+        {
+          "name": "Bound flags",
+          "text": "Track whether the prefix still equals the lower or upper bound."
+        },
+        {
+          "name": "Automaton state",
+          "text": "Track how much of the forbidden word currently matches."
+        }
+      ]
+    },
+    {
+      "name": "KMP automaton state",
+      "text": "Carry matched length of the forbidden string to reject it."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate strings",
+      "text": "Listing all strings between bounds is impossible."
+    },
+    {
+      "name": "Digit DP with bounds",
+      "text": "Count strings position by position with tightness flags."
+    },
+    {
+      "name": "Add KMP state",
+      "text": "Carry the match length to exclude strings containing the forbidden word."
+    }
+  ]
+}

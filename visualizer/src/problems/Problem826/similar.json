@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "826",
+  "similar": [
+    {
+      "number": 455,
+      "title": "Assign Cookies",
+      "relation": "similar_to",
+      "pattern": "sorted greedy matching"
+    },
+    {
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "relation": "similar_to",
+      "pattern": "jobs and profit"
+    }
+  ]
+}

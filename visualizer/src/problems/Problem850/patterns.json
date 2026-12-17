@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "850",
+  "patterns": [
+    {
+      "name": "Coordinate compression",
+      "text": "Compress x and y to grid cells and sum covered cells.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sweep line",
+      "text": "Sweep x with active y intervals and covered length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Grid cells",
+      "text": "Too large."
+    },
+    {
+      "name": "Compress",
+      "text": "Map coordinates."
+    },
+    {
+      "name": "Sweep",
+      "text": "Accumulate area."
+    }
+  ]
+}

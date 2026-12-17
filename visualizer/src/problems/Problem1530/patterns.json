@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1530",
+  "patterns": [
+    {
+      "name": "Post-order depth lists",
+      "text": "Return counts of leaves at each depth.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Leaf pairs by LCA",
+      "text": "Slow."
+    },
+    {
+      "name": "Depth arrays",
+      "text": "Pair left and right at each node."
+    }
+  ]
+}

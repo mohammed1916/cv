@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "902",
+  "patterns": [
+    {
+      "name": "Count shorter lengths",
+      "text": "All numbers with fewer digits are counted by powers of the digit set size.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit DP on prefix",
+      "text": "Walk the target digits, counting smaller choices and continuing only on exact matches.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count all",
+      "text": "Too slow."
+    },
+    {
+      "name": "Shorter",
+      "text": "Count lengths."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Prefix counting."
+    }
+  ]
+}

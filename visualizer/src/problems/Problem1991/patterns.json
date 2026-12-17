@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1991",
+  "patterns": [
+    {
+      "name": "Prefix sum",
+      "text": "Left sum vs total minus left minus current.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute sums",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single prefix",
+      "text": "Linear."
+    }
+  ]
+}

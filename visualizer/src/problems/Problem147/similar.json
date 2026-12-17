@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "147",
+  "similar": [
+    {
+      "number": 148,
+      "title": "Sort List",
+      "relation": "variation_of",
+      "pattern": "O(n log n) list sort"
+    },
+    {
+      "number": 21,
+      "title": "Merge Two Sorted Lists",
+      "relation": "similar_to",
+      "pattern": "sorted list splicing"
+    }
+  ]
+}

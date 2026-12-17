@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1907",
+  "similar": [
+    {
+      "number": 1435,
+      "title": "Create a Session Bar Chart",
+      "relation": "similar_to",
+      "pattern": "categories including empty ones"
+    },
+    {
+      "number": 1294,
+      "title": "Weather Type in Each Country",
+      "relation": "similar_to",
+      "pattern": "bucketing with conditions"
+    }
+  ]
+}

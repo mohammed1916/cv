@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1978",
+  "patterns": [
+    {
+      "name": "Anti-join",
+      "text": "Find manager ids not present in employees.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subquery not in",
+      "text": "Simple filter."
+    },
+    {
+      "name": "Left join null",
+      "text": "Equivalent anti-join."
+    }
+  ]
+}

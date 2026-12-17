@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1753",
+  "patterns": [
+    {
+      "name": "Greedy",
+      "text": "Always pair the two largest piles.",
+      "subpatterns": []
+    },
+    {
+      "name": "Math bound",
+      "text": "The answer is limited by half the total and by the sum of the two smaller piles.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate with a heap",
+      "text": "Repeatedly take from the two largest piles."
+    },
+    {
+      "name": "Closed form",
+      "text": "Use min of total/2 and the two smaller piles' sum."
+    }
+  ]
+}

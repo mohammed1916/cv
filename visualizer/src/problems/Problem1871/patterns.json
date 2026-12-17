@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1871",
+  "patterns": [
+    {
+      "name": "Reachability with a sliding window",
+      "text": "Position i is reachable if some reachable index lies in [i-max, i-min].",
+      "subpatterns": [
+        {
+          "name": "Prefix count of reachable",
+          "text": "A running count over the window answers in O(1)."
+        }
+      ]
+    },
+    {
+      "name": "BFS with a far pointer",
+      "text": "Each index pushes its window but a pointer skips indices already scanned.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every jump",
+      "text": "For each index test all jumps; quadratic."
+    },
+    {
+      "name": "Window count",
+      "text": "Maintain how many reachable indices are in range as i advances."
+    }
+  ]
+}

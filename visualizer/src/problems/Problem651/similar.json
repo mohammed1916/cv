@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "651",
+  "similar": [
+    {
+      "number": 650,
+      "title": "2 Keys Keyboard",
+      "relation": "variation_of",
+      "pattern": "press-sequence DP with copy and paste"
+    },
+    {
+      "number": 991,
+      "title": "Broken Calculator",
+      "relation": "similar_to",
+      "pattern": "reach target with doubling moves"
+    },
+    {
+      "number": 343,
+      "title": "Integer Break",
+      "relation": "similar_to",
+      "pattern": "split budget to maximise product"
+    }
+  ]
+}

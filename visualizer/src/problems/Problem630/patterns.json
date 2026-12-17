@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "630",
+  "patterns": [
+    {
+      "name": "Sort by deadline",
+      "text": "Process courses in increasing last-day order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Swap out longest",
+      "text": "Use a max-heap; if over time, drop the longest taken course.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try orders",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sort by deadline",
+      "text": "Order."
+    },
+    {
+      "name": "Swap out longest",
+      "text": "Heap."
+    }
+  ]
+}

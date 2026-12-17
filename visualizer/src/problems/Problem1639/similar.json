@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1639",
+  "similar": [
+    {
+      "number": 115,
+      "title": "Distinct Subsequences",
+      "relation": "similar_to",
+      "pattern": "count ways to form a target subsequence"
+    }
+  ]
+}

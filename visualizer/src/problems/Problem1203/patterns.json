@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1203",
+  "patterns": [
+    {
+      "name": "Two-level topological sort",
+      "text": "Sort groups by group dependencies and items by item dependencies.",
+      "subpatterns": [
+        {
+          "name": "Two-level order",
+          "text": "Sort groups, then items inside groups."
+        }
+      ]
+    },
+    {
+      "name": "Assign singleton groups",
+      "text": "Give ungrouped items their own fresh group id.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Assign groups",
+      "text": "Give singleton groups to ungrouped items."
+    },
+    {
+      "name": "Topological sorts",
+      "text": "Order groups and items separately and combine."
+    }
+  ]
+}

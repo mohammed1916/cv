@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1125",
+  "patterns": [
+    {
+      "name": "Skill bitmask",
+      "text": "Encode each person's skills as a mask.",
+      "subpatterns": [
+        {
+          "name": "Skill coverage mask",
+          "text": "Required skills form a bitmask to fill."
+        }
+      ]
+    },
+    {
+      "name": "DP over coverage",
+      "text": "dp[mask] stores the smallest team reaching that coverage.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try teams",
+      "text": "Enumerating subsets of people is too slow."
+    },
+    {
+      "name": "DP over masks",
+      "text": "Store the smallest team for each covered skill mask."
+    }
+  ]
+}

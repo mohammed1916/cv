@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2511",
+  "patterns": [
+    {
+      "name": "Run scanning",
+      "text": "Count empty cells between consecutive non-empty positions."
+    },
+    {
+      "name": "Opposite endpoints",
+      "text": "A run counts only when it lies between one of your forts and an enemy fort."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand from each fort",
+      "text": "Walking outward from every fort is quadratic in the worst case."
+    },
+    {
+      "name": "One pass",
+      "text": "Remembering the last non-empty index evaluates each run once."
+    }
+  ]
+}

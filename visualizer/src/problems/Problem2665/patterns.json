@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2665",
+  "patterns": [
+    {
+      "name": "Closure state",
+      "text": "The returned object's methods share one variable captured from the outer function call.",
+      "subpatterns": [
+        {
+          "name": "Remember initial value",
+          "text": "Keep the original start so reset can restore it."
+        }
+      ]
+    },
+    {
+      "name": "Object of methods",
+      "text": "Returning several functions together exposes increment, decrement and reset on the same hidden value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Single counter function",
+      "text": "A closure with one method covers only incrementing."
+    },
+    {
+      "name": "Methods sharing state",
+      "text": "Return an object whose methods all read and modify the same captured value, plus the stored initial value for reset."
+    }
+  ]
+}

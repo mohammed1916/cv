@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "769",
+  "patterns": [
+    {
+      "name": "Prefix max equals index",
+      "text": "For a permutation, a chunk ends wherever the running max equals the position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy cuts",
+      "text": "Cut as early as possible to maximize the number of chunks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort and compare",
+      "text": "Sorting chunks repeatedly is wasteful."
+    },
+    {
+      "name": "Prefix max",
+      "text": "A cut is valid when the running max equals the index."
+    }
+  ]
+}

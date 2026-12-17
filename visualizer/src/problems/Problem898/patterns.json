@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "898",
+  "patterns": [
+    {
+      "name": "Ending-here set",
+      "text": "Keep the set of OR values of subarrays ending at the current index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounded growth",
+      "text": "OR only adds bits, so each set holds at most about thirty values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subarrays",
+      "text": "Brute OR."
+    },
+    {
+      "name": "Set",
+      "text": "Track results."
+    }
+  ]
+}

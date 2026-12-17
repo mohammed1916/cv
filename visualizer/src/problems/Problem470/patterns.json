@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "470",
+  "patterns": [
+    {
+      "name": "Rejection sampling",
+      "text": "Combine two calls into a uniform larger range and reject outcomes past a multiple of ten.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reuse leftovers",
+      "text": "Leftover rejected values can seed another uniform range to reduce calls.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scale rand7",
+      "text": "Biased."
+    },
+    {
+      "name": "Rejection sampling",
+      "text": "Use 49 outcomes and reject the top."
+    },
+    {
+      "name": "Reuse leftovers",
+      "text": "Recycle rejected values."
+    }
+  ]
+}

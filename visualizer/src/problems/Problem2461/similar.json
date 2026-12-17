@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2461",
+  "similar": [
+    {
+      "number": 643,
+      "title": "Maximum Average Subarray I",
+      "relation": "similar_to",
+      "pattern": "fixed-size sliding window sum"
+    },
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "window with distinct elements"
+    }
+  ]
+}

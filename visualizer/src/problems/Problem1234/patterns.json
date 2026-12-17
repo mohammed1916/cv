@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1234",
+  "patterns": [
+    {
+      "name": "Excess outside window",
+      "text": "The window to replace must contain all surplus; check counts outside it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Shrinking window",
+      "text": "Move left while outside counts stay within a quarter each.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Excess counts",
+      "text": "Find letters over quota."
+    },
+    {
+      "name": "Window",
+      "text": "Shrink a window covering the excess."
+    }
+  ]
+}

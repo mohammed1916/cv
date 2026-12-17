@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1441",
+  "similar": [
+    {
+      "number": 946,
+      "title": "Validate Stack Sequences",
+      "relation": "similar_to",
+      "pattern": "stack operation simulation"
+    }
+  ]
+}

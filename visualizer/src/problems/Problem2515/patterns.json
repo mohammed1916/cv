@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2515",
+  "patterns": [
+    {
+      "name": "Circular distance",
+      "text": "The distance between two indices on a ring is the smaller of the forward and backward gaps."
+    },
+    {
+      "name": "Scan matches",
+      "text": "Evaluate every index holding the target and keep the smallest distance."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk both directions",
+      "text": "Stepping outward from the start works but is fiddly to code."
+    },
+    {
+      "name": "Index arithmetic",
+      "text": "Computing the ring distance per match is direct and linear."
+    }
+  ]
+}

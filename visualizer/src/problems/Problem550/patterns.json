@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "550",
+  "patterns": [
+    {
+      "name": "First-date subquery",
+      "text": "Compute each player's earliest login date first, because the question only concerns whether they returned on the day right after that date.",
+      "subpatterns": [
+        {
+          "name": "Window minimum variant",
+          "text": "A MIN over a per-player window can attach the first date to every row without a separate grouped subquery."
+        }
+      ]
+    },
+    {
+      "name": "Ratio with rounding",
+      "text": "Divide the number of players who logged in the next day by the count of distinct players, and round to two decimals to produce the fraction.",
+      "subpatterns": [
+        {
+          "name": "Avoid integer division",
+          "text": "Multiply by a decimal constant or cast before dividing so the ratio is not truncated to zero."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find first logins",
+      "text": "Grouping by player with MIN on the date identifies the day each player started."
+    },
+    {
+      "name": "Join on the next day",
+      "text": "Joining activity rows where the date equals that first date plus one reveals who returned."
+    },
+    {
+      "name": "Compute the rounded ratio",
+      "text": "Dividing returning players by all distinct players with decimal rounding gives the final fraction."
+    }
+  ]
+}

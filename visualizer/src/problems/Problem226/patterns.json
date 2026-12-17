@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "226",
+  "patterns": [
+    {
+      "name": "Recursive swap",
+      "text": "Swap children then invert each subtree.",
+      "subpatterns": [
+        {
+          "name": "Swap children",
+          "text": "Exchange left and right at every node."
+        }
+      ]
+    },
+    {
+      "name": "BFS swap",
+      "text": "Swap children of each node level by level.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy mirror",
+      "text": "Extra tree."
+    },
+    {
+      "name": "Recursive swap",
+      "text": "Simple."
+    },
+    {
+      "name": "BFS swap",
+      "text": "Iterative."
+    }
+  ]
+}

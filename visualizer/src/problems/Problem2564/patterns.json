@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2564",
+  "patterns": [
+    {
+      "name": "XOR inversion",
+      "text": "first XOR value = second means the needed substring value is first XOR second.",
+      "subpatterns": []
+    },
+    {
+      "name": "Precompute short substrings",
+      "text": "Values fit in about 30 bits, so every substring of length up to 30 can be indexed by value.",
+      "subpatterns": [
+        {
+          "name": "Leftmost shortest",
+          "text": "Store only the first and shortest occurrence for each value."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search per query",
+      "text": "Scanning the string for each target is too slow."
+    },
+    {
+      "name": "Invert XOR",
+      "text": "Each query reduces to finding a specific binary number in the string."
+    },
+    {
+      "name": "Hash all short values",
+      "text": "Recording every substring value of length up to 30 answers queries in O(1)."
+    }
+  ]
+}

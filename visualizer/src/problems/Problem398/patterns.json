@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "398",
+  "patterns": [
+    {
+      "name": "Reservoir over matches",
+      "text": "Scan once and keep the j-th match with probability one over j.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index lists",
+      "text": "Or precompute positions for each value and pick uniformly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Index lists",
+      "text": "Preprocessing all positions uses lots of memory."
+    },
+    {
+      "name": "Reservoir over matches",
+      "text": "Sample among matching indexes in one pass."
+    }
+  ]
+}

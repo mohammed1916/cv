@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1261",
+  "similar": [
+    {
+      "number": 297,
+      "title": "Serialize and Deserialize Binary Tree",
+      "relation": "similar_to",
+      "pattern": "rebuild tree values"
+    },
+    {
+      "number": 1104,
+      "title": "Path In Zigzag Labelled Binary Tree",
+      "relation": "similar_to",
+      "pattern": "heap-style labels"
+    }
+  ]
+}

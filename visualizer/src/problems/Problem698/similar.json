@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "698",
+  "similar": [
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "variation_of",
+      "pattern": "two equal-sum partitions"
+    },
+    {
+      "number": 473,
+      "title": "Matchsticks to Square",
+      "relation": "variation_of",
+      "pattern": "four equal sides"
+    },
+    {
+      "number": 1723,
+      "title": "Find Minimum Time to Finish All Jobs",
+      "relation": "similar_to",
+      "pattern": "assign jobs to k workers"
+    }
+  ]
+}

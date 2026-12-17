@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2513",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Find the smallest maximum value that lets both arrays be filled."
+    },
+    {
+      "name": "Inclusion-exclusion counts",
+      "text": "Count numbers usable by each array and by either, using the least common multiple of the divisors."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Greedy assignment",
+      "text": "Assigning numbers one by one is hard to reason about and slow."
+    },
+    {
+      "name": "Feasibility by counts",
+      "text": "Three count conditions decide whether a cap works, so the cap can be binary searched."
+    }
+  ]
+}

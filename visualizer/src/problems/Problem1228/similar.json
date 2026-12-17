@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1228",
+  "similar": [
+    {
+      "number": 268,
+      "title": "Missing Number",
+      "relation": "variation_of",
+      "pattern": "find missing value"
+    },
+    {
+      "number": 1502,
+      "title": "Can Make Arithmetic Progression From Sequence",
+      "relation": "similar_to",
+      "pattern": "arithmetic progression"
+    }
+  ]
+}

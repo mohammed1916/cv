@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "519",
+  "patterns": [
+    {
+      "name": "Virtual swap with hash map",
+      "text": "Sample from the remaining range and remap the chosen slot to the last available index, a lazy Fisher-Yates that stores only changed slots.",
+      "subpatterns": [
+        {
+          "name": "Shrink the range",
+          "text": "Each flip reduces the available count so later picks never repeat a flipped cell."
+        }
+      ]
+    },
+    {
+      "name": "Flatten 2D to 1D",
+      "text": "Number cells as row times columns plus column so a single integer range represents the matrix, and decode the pick back into a row and column.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Retry random cells",
+      "text": "Picking random cells until an unflipped one appears slows down as the matrix fills."
+    },
+    {
+      "name": "Full shuffle array",
+      "text": "Storing every cell index in an array is uniform but uses memory for the whole matrix."
+    },
+    {
+      "name": "Lazy swap map",
+      "text": "Recording only remapped slots in a hash map gives uniform picks with memory proportional to flips."
+    }
+  ]
+}

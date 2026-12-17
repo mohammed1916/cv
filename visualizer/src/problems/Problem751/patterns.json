@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "751",
+  "patterns": [
+    {
+      "name": "Lowest set bit block",
+      "text": "The largest aligned block starting at an address is bounded by its lowest set bit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy covering",
+      "text": "Repeatedly take the biggest block that fits in the remaining range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "One address each",
+      "text": "Listing every address as /32 is wasteful."
+    },
+    {
+      "name": "Lowest set bit",
+      "text": "The trailing zeros of the start bound the largest aligned block."
+    },
+    {
+      "name": "Greedy covering",
+      "text": "Take the largest block that fits and continue."
+    }
+  ]
+}

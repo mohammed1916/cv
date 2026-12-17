@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2519",
+  "similar": [
+    {
+      "number": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "relation": "similar_to",
+      "pattern": "Fenwick-based counting"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "603",
+  "patterns": [
+    {
+      "name": "Self join on adjacency",
+      "text": "Join a row to its id plus or minus one to check a neighbour.",
+      "subpatterns": []
+    },
+    {
+      "name": "Window lag/lead",
+      "text": "Compare each row with its neighbours using LAG and LEAD.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self join",
+      "text": "Neighbours."
+    },
+    {
+      "name": "Window lag/lead",
+      "text": "Adjacent."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2559",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "A running count of qualifying strings answers any range in O(1).",
+      "subpatterns": []
+    },
+    {
+      "name": "Predicate marking",
+      "text": "Each word is first mapped to 1 or 0 by checking its first and last characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per query",
+      "text": "Scanning each range directly costs O(nq)."
+    },
+    {
+      "name": "Prefix count array",
+      "text": "Precomputing cumulative counts makes each query a subtraction."
+    }
+  ]
+}

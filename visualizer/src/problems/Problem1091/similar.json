@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1091",
+  "similar": [
+    {
+      "number": 1293,
+      "title": "Shortest Path in a Grid with Obstacles Elimination",
+      "relation": "similar_to",
+      "pattern": "grid BFS"
+    },
+    {
+      "number": 994,
+      "title": "Rotting Oranges",
+      "relation": "similar_to",
+      "pattern": "multi-direction grid BFS"
+    }
+  ]
+}

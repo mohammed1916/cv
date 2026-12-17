@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1055",
+  "patterns": [
+    {
+      "name": "Greedy pass reuse",
+      "text": "Match as much of the target as possible per pass over the source, counting passes.",
+      "subpatterns": [
+        {
+          "name": "Next-occurrence jumps",
+          "text": "A table of next positions lets each target letter advance the source pointer in O(1)."
+        }
+      ]
+    },
+    {
+      "name": "Next-occurrence table",
+      "text": "Precompute next index of each letter to jump instead of scanning.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Greedy two pointers",
+      "text": "Scan the source repeatedly, matching as many target letters as possible per pass."
+    },
+    {
+      "name": "Next table",
+      "text": "Precompute for each source index and letter the next occurrence to skip scanning."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "447",
+  "patterns": [
+    {
+      "name": "Distance counting per pivot",
+      "text": "Group other points by squared distance from each pivot.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered pairs",
+      "text": "A group of size m adds m*(m-1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Distance counts per pivot",
+      "text": "Group points by distance from each pivot."
+    },
+    {
+      "name": "Ordered pairs",
+      "text": "Add c*(c-1) per group."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1191",
+  "patterns": [
+    {
+      "name": "Kadane on two copies",
+      "text": "Run Kadane over the array repeated twice to catch boundary-crossing sums.",
+      "subpatterns": [
+        {
+          "name": "Middle copies",
+          "text": "Full copies only help when the total sum is positive."
+        }
+      ]
+    },
+    {
+      "name": "Middle copies",
+      "text": "If the total is positive, add total times (k minus 2) in the middle.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build all copies",
+      "text": "Concatenation is too large."
+    },
+    {
+      "name": "Two copies",
+      "text": "Kadane on two copies plus (k-2) totals if positive."
+    }
+  ]
+}

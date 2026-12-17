@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "700",
+  "patterns": [
+    {
+      "name": "BST descent",
+      "text": "Compare with node value and go left or right.",
+      "subpatterns": []
+    },
+    {
+      "name": "Iterative search",
+      "text": "A loop replaces recursion with constant extra space.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive search",
+      "text": "Simple."
+    },
+    {
+      "name": "Iterative descent",
+      "text": "Constant space."
+    }
+  ]
+}

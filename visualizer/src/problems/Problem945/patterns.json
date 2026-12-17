@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "945",
+  "patterns": [
+    {
+      "name": "Sort and raise",
+      "text": "Sort and bump each value above the previous.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cost accumulation",
+      "text": "Add increments.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Increase values."
+    },
+    {
+      "name": "Accumulate",
+      "text": "Cost."
+    }
+  ]
+}

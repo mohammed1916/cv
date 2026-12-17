@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "343",
+  "patterns": [
+    {
+      "name": "Split DP",
+      "text": "Best product for n is the max over splits of j times max(n-j, best(n-j)).",
+      "subpatterns": [
+        {
+          "name": "Prefer threes",
+          "text": "Splitting into threes maximises product."
+        }
+      ]
+    },
+    {
+      "name": "Prefer threes",
+      "text": "Mathematically, using as many threes as possible maximises the product.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential."
+    },
+    {
+      "name": "Split DP",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Threes",
+      "text": "Constant."
+    }
+  ]
+}

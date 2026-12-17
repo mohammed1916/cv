@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1193",
+  "similar": [
+    {
+      "number": 1205,
+      "title": "Monthly Transactions II",
+      "relation": "variation_of",
+      "pattern": "monthly transaction report"
+    },
+    {
+      "number": 1179,
+      "title": "Reformat Department Table",
+      "relation": "similar_to",
+      "pattern": "monthly grouping"
+    }
+  ]
+}

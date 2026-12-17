@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "378",
+  "similar": [
+    {
+      "number": 373,
+      "title": "Find K Pairs with Smallest Sums",
+      "relation": "similar_to",
+      "pattern": "heap frontier"
+    },
+    {
+      "number": 668,
+      "title": "Kth Smallest Number in Multiplication Table",
+      "relation": "variation_of",
+      "pattern": "binary search on value"
+    },
+    {
+      "number": 240,
+      "title": "Search a 2D Matrix II",
+      "relation": "similar_to",
+      "pattern": "staircase walk"
+    }
+  ]
+}

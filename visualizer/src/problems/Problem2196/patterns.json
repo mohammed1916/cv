@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2196",
+  "patterns": [
+    {
+      "name": "Node map",
+      "text": "Create nodes on demand by value."
+    },
+    {
+      "name": "Root detection",
+      "text": "Root is the only value never seen as a child."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build links",
+      "text": "Hash map of nodes."
+    },
+    {
+      "name": "Find root",
+      "text": "Set difference of parents and children."
+    }
+  ]
+}

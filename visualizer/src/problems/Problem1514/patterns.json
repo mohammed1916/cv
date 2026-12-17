@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1514",
+  "patterns": [
+    {
+      "name": "Dijkstra for max product",
+      "text": "Use max-heap on probability.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS",
+      "text": "Ignores weights."
+    },
+    {
+      "name": "Max-heap Dijkstra",
+      "text": "Multiplying probabilities is monotone."
+    }
+  ]
+}

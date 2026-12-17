@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2154",
+  "patterns": [
+    {
+      "name": "Hash set lookup",
+      "text": "Membership checks in O(1) drive the doubling loop."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan array each time",
+      "text": "Repeated linear search costs O(n) per doubling."
+    },
+    {
+      "name": "Build a set once",
+      "text": "Constant-time lookups make the loop cheap."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1914",
+  "patterns": [
+    {
+      "name": "Layer extraction",
+      "text": "Read each ring into a list.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rotate by k mod length",
+      "text": "Shift each ring and write back.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rotate step by step",
+      "text": "k steps are too many."
+    },
+    {
+      "name": "Modulo per ring",
+      "text": "One shift per layer."
+    }
+  ]
+}

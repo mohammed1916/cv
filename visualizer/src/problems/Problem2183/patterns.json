@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2183",
+  "patterns": [
+    {
+      "name": "GCD bucketing",
+      "text": "Reduce each number to gcd(x,k)."
+    },
+    {
+      "name": "Divisor pairing",
+      "text": "Pair buckets whose product is divisible by k."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "GCD counts",
+      "text": "At most divisor-count buckets."
+    },
+    {
+      "name": "Bucket pairs",
+      "text": "Count pairs among buckets."
+    }
+  ]
+}

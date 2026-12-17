@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1805",
+  "patterns": [
+    {
+      "name": "Tokenise and normalise",
+      "text": "Strip leading zeros, store in a set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse as numbers",
+      "text": "Overflows."
+    },
+    {
+      "name": "Strings",
+      "text": "Safe."
+    }
+  ]
+}

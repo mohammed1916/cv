@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "523",
+  "patterns": [
+    {
+      "name": "Prefix remainder",
+      "text": "Two equal prefix remainders mod k mean the subarray between them sums to a multiple of k.",
+      "subpatterns": []
+    },
+    {
+      "name": "First occurrence map",
+      "text": "Store the earliest index of each remainder to enforce a minimum subarray length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix remainder",
+      "text": "Equal remainders mean divisible."
+    },
+    {
+      "name": "First occurrence",
+      "text": "Ensure length two."
+    }
+  ]
+}

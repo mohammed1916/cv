@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "66",
+  "similar": [
+    { "number": 67, "title": "Add Binary", "relation": "similar_to", "pattern": "adding from the least significant digit with a carry" },
+    { "number": 2, "title": "Add Two Numbers", "relation": "similar_to", "pattern": "carrying overflow across digit positions" },
+    { "number": 43, "title": "Multiply Strings", "relation": "similar_to", "pattern": "digit-by-digit arithmetic on decimal strings" }
+  ]
+}

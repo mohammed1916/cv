@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "75",
+  "patterns": [
+    {
+      "name": "Three-region partition",
+      "text": "Keep boundaries for the low and high regions, and swap elements into them while a middle pointer scans the unknown region.",
+      "subpatterns": [
+        {
+          "name": "Three regions",
+          "text": "Low, middle and high pointers split the array."
+        }
+      ]
+    },
+    {
+      "name": "Single pass in place",
+      "text": "The one-pass Dutch national flag approach needs constant extra space and only one scan of the array.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Library sort",
+      "text": "Sorting works but ignores only three values."
+    },
+    {
+      "name": "Counting pass",
+      "text": "Count then overwrite in two passes."
+    },
+    {
+      "name": "Dutch flag",
+      "text": "One pass swaps into three regions."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "818",
+  "patterns": [
+    {
+      "name": "BFS on (position, speed)",
+      "text": "Explore accelerate and reverse with pruning.",
+      "subpatterns": []
+    },
+    {
+      "name": "DP on distance",
+      "text": "dp over target using overshoot and undershoot cases.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Brute moves explode."
+    },
+    {
+      "name": "BFS on state",
+      "text": "Search position and speed."
+    },
+    {
+      "name": "Distance DP",
+      "text": "Optimise by overshoot cases."
+    }
+  ]
+}

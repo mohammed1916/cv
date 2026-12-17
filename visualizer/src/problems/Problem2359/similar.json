@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2359",
+  "similar": [
+    {
+      "number": 2360,
+      "title": "Longest Cycle in a Graph",
+      "relation": "similar_to",
+      "pattern": "walking a functional graph"
+    },
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "single-source distances"
+    }
+  ]
+}

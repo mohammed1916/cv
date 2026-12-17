@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2040",
+  "patterns": [
+    {
+      "name": "Binary search on value",
+      "text": "Count products at most mid.",
+      "subpatterns": [
+        {
+          "name": "Sign cases",
+          "text": "Handle negatives with separate counting."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All products",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Binary search count",
+      "text": "Log range times n log m."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1071",
+  "patterns": [
+    {
+      "name": "Concatenation test",
+      "text": "A common divisor exists only if a+b equals b+a.",
+      "subpatterns": [
+        {
+          "name": "Length gcd",
+          "text": "The candidate divisor has length gcd of the two lengths."
+        }
+      ]
+    },
+    {
+      "name": "Length gcd",
+      "text": "The answer is the prefix of length gcd(len a, len b).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try prefixes",
+      "text": "Test every common prefix as a divisor of both strings."
+    },
+    {
+      "name": "Concatenation shortcut",
+      "text": "If a+b equals b+a, the prefix of gcd length is the answer; otherwise there is none."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "15",
+  "similar": [
+    { "number": 1, "title": "Two Sum", "relation": "similar_to", "pattern": "finding values that complete a target sum" },
+    { "number": 16, "title": "3Sum Closest", "relation": "variation_of", "pattern": "the same sorted two-pointer triple search, minimising distance instead" },
+    { "number": 18, "title": "4Sum", "relation": "similar_to", "pattern": "fix extra elements and reduce to a two-sum on the rest" }
+  ]
+}

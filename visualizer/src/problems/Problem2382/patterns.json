@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2382",
+  "patterns": [
+    {
+      "name": "Reverse processing",
+      "text": "Add elements back in reverse removal order so segments only grow."
+    },
+    {
+      "name": "Union-find with sums",
+      "text": "Merge new elements with active neighbours, keeping each set's total and a running maximum.",
+      "subpatterns": [
+        {
+          "name": "Running maximum",
+          "text": "The maximum never decreases in reverse time, so one variable records it."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute after each removal",
+      "text": "Rescanning segments each time is quadratic."
+    },
+    {
+      "name": "Reverse the timeline",
+      "text": "Insertions merge segments, which is easier than splitting."
+    },
+    {
+      "name": "Union-find sums",
+      "text": "Each merge updates sums in near-constant time, and answers are recorded in reverse."
+    }
+  ]
+}

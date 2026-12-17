@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "494",
+  "patterns": [
+    {
+      "name": "Reduce to subset sum",
+      "text": "Signs split numbers into two groups; count subsets reaching a derived target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting knapsack",
+      "text": "Accumulate ways per sum, iterating sums downward.",
+      "subpatterns": [
+        {
+          "name": "Offset sum",
+          "text": "Positive part equals (total+target)/2."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all signs",
+      "text": "Exponential."
+    },
+    {
+      "name": "Reduce to subset sum",
+      "text": "Pick the positive set."
+    },
+    {
+      "name": "Counting knapsack",
+      "text": "Count ways per sum."
+    }
+  ]
+}

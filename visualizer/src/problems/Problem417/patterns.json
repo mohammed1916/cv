@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "417",
+  "patterns": [
+    {
+      "name": "Reverse flow from borders",
+      "text": "Search uphill from each ocean's edge cells, moving to neighbours that are at least as high, since water could flow back down along that path.",
+      "subpatterns": [
+        {
+          "name": "Multi-source BFS",
+          "text": "Seed one queue with all edge cells of an ocean and expand them together."
+        },
+        {
+          "name": "DFS variant",
+          "text": "A recursive or stack-based depth-first search marks the same reachable set."
+        }
+      ]
+    },
+    {
+      "name": "Intersect reachability",
+      "text": "Mark cells reached from each ocean in separate grids, and report cells marked in both.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flow from each cell",
+      "text": "Searching downhill from every cell separately is slow on large grids."
+    },
+    {
+      "name": "Reverse flow from borders",
+      "text": "Climbing uphill from each ocean once visits every cell at most twice."
+    },
+    {
+      "name": "Intersect reachability",
+      "text": "Combining the two reachability grids gives the answer directly."
+    }
+  ]
+}

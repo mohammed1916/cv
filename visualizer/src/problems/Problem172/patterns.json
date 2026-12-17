@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "172",
+  "patterns": [
+    {
+      "name": "Count factors of five",
+      "text": "Trailing zeros come from pairs of 2 and 5; fives are the scarcer factor.",
+      "subpatterns": [
+        {
+          "name": "Divide by five repeatedly",
+          "text": "Count multiples of five, twenty-five and beyond."
+        }
+      ]
+    },
+    {
+      "name": "Repeated division",
+      "text": "Sum n/5, n/25, n/125 and so on.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute factorial",
+      "text": "Overflows quickly."
+    },
+    {
+      "name": "Count per number",
+      "text": "Count factors of five per term."
+    },
+    {
+      "name": "Repeated division",
+      "text": "Sum n over powers of five."
+    }
+  ]
+}

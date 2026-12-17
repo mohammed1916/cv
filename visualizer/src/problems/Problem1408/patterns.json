@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1408",
+  "patterns": [
+    {
+      "name": "Pairwise substring test",
+      "text": "Check each word against all others for containment."
+    },
+    {
+      "name": "Sort by length",
+      "text": "Only longer words can contain a word."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise test",
+      "text": "Check each word inside every other word."
+    },
+    {
+      "name": "Length pruning",
+      "text": "Only longer words can contain a word."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1308",
+  "patterns": [
+    {
+      "name": "Running window sum",
+      "text": "SUM OVER (PARTITION BY gender ORDER BY day).",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered output",
+      "text": "Sort by group then day.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Window sum",
+      "text": "Running totals."
+    },
+    {
+      "name": "Order",
+      "text": "Sort by gender and day."
+    }
+  ]
+}

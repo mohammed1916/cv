@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2661",
+  "patterns": [
+    {
+      "name": "Value to cell index",
+      "text": "Storing the grid position of each value lets every painting step locate its cell in constant time.",
+      "subpatterns": [
+        {
+          "name": "Inverse mapping",
+          "text": "Build a map from value to row and column once before processing the order."
+        }
+      ]
+    },
+    {
+      "name": "Row and column counters",
+      "text": "Counting painted cells per row and column detects the moment any line becomes complete.",
+      "subpatterns": [
+        {
+          "name": "Early stop",
+          "text": "Return the current index as soon as a row reaches width or a column reaches height."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan the grid after each paint",
+      "text": "Rechecking all rows and columns per step is far too slow."
+    },
+    {
+      "name": "Locate by position map",
+      "text": "Find the painted cell instantly but still check only its own row and column."
+    },
+    {
+      "name": "Incremental counters",
+      "text": "Increment counters for that row and column and stop when one fills."
+    }
+  ]
+}

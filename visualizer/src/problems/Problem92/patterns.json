@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "92",
+  "patterns": [
+    {
+      "name": "Reverse a window in place",
+      "text": "Move to the node before the segment, then repeatedly pull the next node to the front of the segment. The segment reverses without allocating new nodes.",
+      "subpatterns": [
+        {
+          "name": "Head insertion",
+          "text": "Move each next node to the front of the window."
+        }
+      ]
+    },
+    {
+      "name": "Anchor pointers around the segment",
+      "text": "Keep a pointer to the node before the segment and to the segment's first node. Reconnect both ends once the reversal is complete.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy values",
+      "text": "Reversing values in an array uses space."
+    },
+    {
+      "name": "Locate anchors",
+      "text": "Find nodes before and after the window."
+    },
+    {
+      "name": "One pass reversal",
+      "text": "Reverse the window in place and reconnect."
+    }
+  ]
+}

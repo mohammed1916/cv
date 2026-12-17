@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "87",
+  "similar": [
+    { "number": 97, "title": "Interleaving String", "relation": "similar_to", "pattern": "string decomposition checked with memoised recursion or a table" },
+    { "number": 139, "title": "Word Break", "relation": "similar_to", "pattern": "substring splits memoised by position" },
+    { "number": 1143, "title": "Longest Common Subsequence", "relation": "similar_to", "pattern": "two-string dynamic programming over matching prefixes" }
+  ]
+}

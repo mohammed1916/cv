@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1067",
+  "patterns": [
+    {
+      "name": "Range via prefix",
+      "text": "Answer for [lo,hi] equals count(hi) minus count(lo-1).",
+      "subpatterns": [
+        {
+          "name": "Digit position contribution",
+          "text": "Count how often the digit appears in each decimal position separately."
+        }
+      ]
+    },
+    {
+      "name": "Per-position counting",
+      "text": "For each place value, count occurrences from higher, current and lower parts, with a zero-digit correction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count by iteration",
+      "text": "Scanning every number in range is too slow for large bounds."
+    },
+    {
+      "name": "Prefix difference",
+      "text": "Answer is count up to high minus count up to low - 1."
+    },
+    {
+      "name": "Per-position formula",
+      "text": "Use the higher, current and lower parts of the number to count each position in O(1)."
+    }
+  ]
+}

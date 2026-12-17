@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "886",
+  "patterns": [
+    {
+      "name": "Two-coloring",
+      "text": "BFS or DFS assigns alternating groups and fails on a same-color edge.",
+      "subpatterns": []
+    },
+    {
+      "name": "Union find",
+      "text": "Union each node's dislikes together and check no node shares a set with them.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Colour",
+      "text": "Two-colour graph."
+    },
+    {
+      "name": "Union-find",
+      "text": "Check conflicts."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2596",
+  "patterns": [
+    {
+      "name": "Position lookup",
+      "text": "Store the cell for each move number to follow the tour in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Move validation",
+      "text": "Each consecutive pair must differ by a knight jump.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search for next move",
+      "text": "Scanning the grid for each step is O(n^4)."
+    },
+    {
+      "name": "Index by step",
+      "text": "Precomputing positions checks the tour in O(n^2)."
+    }
+  ]
+}

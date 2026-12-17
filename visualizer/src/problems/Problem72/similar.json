@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "72",
+  "similar": [
+    { "number": 583, "title": "Delete Operation for Two Strings", "relation": "variation_of", "pattern": "the same two-string table restricted to deletions" },
+    { "number": 1143, "title": "Longest Common Subsequence", "relation": "similar_to", "pattern": "a character-by-character table over two prefixes" },
+    { "number": 712, "title": "Minimum ASCII Delete Sum for Two Strings", "relation": "similar_to", "pattern": "minimum cost alignment of two strings by deletion" }
+  ]
+}

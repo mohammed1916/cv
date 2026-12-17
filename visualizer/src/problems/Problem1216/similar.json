@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1216",
+  "similar": [
+    {
+      "number": 680,
+      "title": "Valid Palindrome II",
+      "relation": "variation_of",
+      "pattern": "palindrome with deletions"
+    },
+    {
+      "number": 516,
+      "title": "Longest Palindromic Subsequence",
+      "relation": "similar_to",
+      "pattern": "interval DP"
+    }
+  ]
+}

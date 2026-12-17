@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1442",
+  "similar": [
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "prefix with count map"
+    },
+    {
+      "number": 1371,
+      "title": "Find the Longest Substring Containing Vowels in Even Counts",
+      "relation": "similar_to",
+      "pattern": "XOR/parity prefixes"
+    }
+  ]
+}

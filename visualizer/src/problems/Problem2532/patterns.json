@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2532",
+  "patterns": [
+    {
+      "name": "Priority queues",
+      "text": "Waiting workers are ordered by efficiency, busy ones by finish time."
+    },
+    {
+      "name": "Event simulation",
+      "text": "Advance time to the next event instead of stepping each unit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Step time",
+      "text": "Simulating every minute is far too slow."
+    },
+    {
+      "name": "Event-driven heaps",
+      "text": "Jumping between events with heaps handles all boxes efficiently."
+    }
+  ]
+}

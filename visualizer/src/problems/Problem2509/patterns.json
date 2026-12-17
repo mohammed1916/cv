@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2509",
+  "patterns": [
+    {
+      "name": "Heap-index tree",
+      "text": "In a complete binary tree labelled from one, the parent of x is x divided by two."
+    },
+    {
+      "name": "Climb to the LCA",
+      "text": "Repeatedly move the larger label up, counting steps until both meet."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the tree",
+      "text": "Materialising the tree is impossible for very deep trees."
+    },
+    {
+      "name": "Arithmetic climbing",
+      "text": "Halving labels finds the path length, and the cycle adds one for the new edge."
+    }
+  ]
+}

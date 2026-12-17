@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "9",
+  "similar": [
+    { "number": 7, "title": "Reverse Integer", "relation": "similar_to", "pattern": "digit extraction and rebuilding a number from its digits" },
+    { "number": 234, "title": "Palindrome Linked List", "relation": "variation_of", "pattern": "the same palindrome test on a different data structure" },
+    { "number": 5, "title": "Longest Palindromic Substring", "relation": "similar_to", "pattern": "checking the mirror property from both ends" }
+  ]
+}

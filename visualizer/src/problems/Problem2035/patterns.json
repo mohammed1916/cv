@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2035",
+  "patterns": [
+    {
+      "name": "Meet in the middle",
+      "text": "Enumerate sums per half grouped by size.",
+      "subpatterns": [
+        {
+          "name": "Binary search",
+          "text": "Match complementary sums."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Split halves",
+      "text": "Square root of work."
+    }
+  ]
+}

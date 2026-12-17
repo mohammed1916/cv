@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "382",
+  "similar": [
+    {
+      "number": 398,
+      "title": "Random Pick Index",
+      "relation": "similar_to",
+      "pattern": "reservoir sampling"
+    },
+    {
+      "number": 384,
+      "title": "Shuffle an Array",
+      "relation": "similar_to",
+      "pattern": "uniform randomness"
+    }
+  ]
+}

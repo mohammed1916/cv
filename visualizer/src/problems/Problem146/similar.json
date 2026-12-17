@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "146",
+  "similar": [
+    {
+      "number": 460,
+      "title": "LFU Cache",
+      "relation": "variation_of",
+      "pattern": "evict by frequency"
+    },
+    {
+      "number": 588,
+      "title": "Design In-Memory File System",
+      "relation": "similar_to",
+      "pattern": "design with hash maps"
+    }
+  ]
+}

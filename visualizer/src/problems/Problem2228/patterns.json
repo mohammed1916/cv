@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2228",
+  "patterns": [
+    {
+      "name": "Self-join or window",
+      "text": "Compare consecutive purchases with LAG."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Order purchases",
+      "text": "Per user by date."
+    },
+    {
+      "name": "Gap check",
+      "text": "Days <= 7."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1558",
+  "similar": [
+    {
+      "number": 991,
+      "title": "Broken Calculator",
+      "relation": "similar_to",
+      "pattern": "work backwards from the target"
+    },
+    {
+      "number": 2139,
+      "title": "Minimum Moves to Reach Target Score",
+      "relation": "similar_to",
+      "pattern": "reverse halving and decrementing"
+    }
+  ]
+}

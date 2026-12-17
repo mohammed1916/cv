@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "155",
+  "patterns": [
+    {
+      "name": "Auxiliary minimum stack",
+      "text": "Store the running minimum alongside each pushed value so pops restore it.",
+      "subpatterns": [
+        {
+          "name": "Pair with current min",
+          "text": "Each push records the minimum so far."
+        }
+      ]
+    },
+    {
+      "name": "Constant-time augmentation",
+      "text": "Precompute the answer per state so queries never scan.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for min",
+      "text": "Searching each time is linear."
+    },
+    {
+      "name": "Two stacks",
+      "text": "A second stack holds minimums."
+    },
+    {
+      "name": "Paired entries",
+      "text": "Store value and minimum together."
+    }
+  ]
+}

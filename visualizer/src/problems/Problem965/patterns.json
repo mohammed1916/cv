@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "965",
+  "patterns": [
+    {
+      "name": "DFS value check",
+      "text": "Every node must equal the root value; stop at the first mismatch.",
+      "subpatterns": []
+    },
+    {
+      "name": "Iterative BFS",
+      "text": "A queue walk works equally well and avoids deep recursion.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS",
+      "text": "Compare every node with the root."
+    },
+    {
+      "name": "BFS",
+      "text": "Iterative check."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1326",
+  "patterns": [
+    {
+      "name": "Max reach per start",
+      "text": "Turn each tap into an interval and keep, for every left end, the furthest point it can reach.",
+      "subpatterns": [
+        {
+          "name": "Reach array",
+          "text": "Each position stores the furthest coverage starting there."
+        }
+      ]
+    },
+    {
+      "name": "Greedy cover",
+      "text": "Walk across the garden, always opening the tap that extends coverage furthest within reach.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Intervals",
+      "text": "Convert taps."
+    },
+    {
+      "name": "Greedy cover",
+      "text": "Extend with the fewest taps."
+    }
+  ]
+}

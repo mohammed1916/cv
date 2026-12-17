@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1801",
+  "patterns": [
+    {
+      "name": "Two heaps",
+      "text": "Max-heap for buys, min-heap for sells; match while prices cross.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan lists",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Heaps",
+      "text": "Log per match."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "938",
+  "patterns": [
+    {
+      "name": "Pruned DFS",
+      "text": "Skip subtrees outside the range.",
+      "subpatterns": []
+    },
+    {
+      "name": "Accumulate in range",
+      "text": "Add values within range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS",
+      "text": "Traverse."
+    },
+    {
+      "name": "Prune",
+      "text": "Skip ranges."
+    }
+  ]
+}

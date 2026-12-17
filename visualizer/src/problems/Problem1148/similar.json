@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1148",
+  "similar": [
+    {
+      "number": 1149,
+      "title": "Article Views II",
+      "relation": "variation_of",
+      "pattern": "same table"
+    },
+    {
+      "number": 1113,
+      "title": "Reported Posts",
+      "relation": "similar_to",
+      "pattern": "filtered distinct listing"
+    }
+  ]
+}

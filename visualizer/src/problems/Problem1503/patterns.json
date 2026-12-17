@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1503",
+  "patterns": [
+    {
+      "name": "Collisions as pass-through",
+      "text": "Swapping ants is equivalent to passing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate collisions",
+      "text": "Tedious."
+    },
+    {
+      "name": "Ignore collisions",
+      "text": "Answer is the farthest walk to an edge."
+    }
+  ]
+}

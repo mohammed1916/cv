@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1920",
+  "patterns": [
+    {
+      "name": "Index mapping",
+      "text": "Write nums[nums[i]] into a new array.",
+      "subpatterns": [
+        {
+          "name": "In-place encoding",
+          "text": "Store two values per cell using n as base."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "New array",
+      "text": "Linear extra memory."
+    },
+    {
+      "name": "Encoding",
+      "text": "Constant memory."
+    }
+  ]
+}

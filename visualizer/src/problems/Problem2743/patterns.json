@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2743",
+  "patterns": [
+    {
+      "name": "Sliding window",
+      "text": "Advance the right edge and move the left edge past any repeated character so the window stays repeat-free.",
+      "subpatterns": [
+        {
+          "name": "Last-seen index",
+          "text": "Storing the last position of each character lets the left edge jump directly."
+        }
+      ]
+    },
+    {
+      "name": "Count per right end",
+      "text": "Every substring ending at the right edge and starting inside the window is valid, so add the window length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Testing each substring is quadratic or worse."
+    },
+    {
+      "name": "Longest window idea",
+      "text": "The unique-character window from the classic problem marks valid starts."
+    },
+    {
+      "name": "Sum window lengths",
+      "text": "Adding window length per step counts every valid substring in linear time."
+    }
+  ]
+}

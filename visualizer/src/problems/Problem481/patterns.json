@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "481",
+  "patterns": [
+    {
+      "name": "Self-generating sequence",
+      "text": "Use a read pointer that dictates how many copies the write end appends.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two pointers on one buffer",
+      "text": "Generation and reading advance along the same array.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate naively",
+      "text": "Track counts."
+    },
+    {
+      "name": "Self-generating sequence",
+      "text": "Reads its own groups."
+    },
+    {
+      "name": "Two pointers",
+      "text": "One reads, one writes."
+    }
+  ]
+}

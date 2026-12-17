@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2377",
+  "patterns": [
+    {
+      "name": "Multi-key ordering",
+      "text": "Sort by gold, then silver, then bronze in descending order, and by country name ascending."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort by gold only",
+      "text": "Ties on gold need further keys to be broken correctly."
+    },
+    {
+      "name": "Full key list",
+      "text": "Adding silver, bronze and name gives a strict total order."
+    }
+  ]
+}

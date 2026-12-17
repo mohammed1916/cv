@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2763",
+  "similar": [
+    {
+      "number": 2262,
+      "title": "Total Appeal of A String",
+      "relation": "similar_to",
+      "pattern": "sum a statistic over all subarrays by incremental extension"
+    },
+    {
+      "number": 828,
+      "title": "Count Unique Characters of All Substrings of a Given String",
+      "relation": "similar_to",
+      "pattern": "sum over all substrings of a set-based measure"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1572",
+  "similar": [
+    {
+      "number": 498,
+      "title": "Diagonal Traverse",
+      "relation": "similar_to",
+      "pattern": "indexing matrix diagonals"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1944",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Pop shorter people seen, count them plus one blocker.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Look right",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Stack",
+      "text": "Linear."
+    }
+  ]
+}

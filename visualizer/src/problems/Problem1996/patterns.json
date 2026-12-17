@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1996",
+  "patterns": [
+    {
+      "name": "Sort with tie-break",
+      "text": "Sort attack descending and defence ascending inside ties.",
+      "subpatterns": [
+        {
+          "name": "Running max",
+          "text": "Track the best defence seen so far."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sorted sweep",
+      "text": "Ties sorted so equal attacks never count."
+    }
+  ]
+}

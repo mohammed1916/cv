@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1382",
+  "similar": [
+    {
+      "number": 108,
+      "title": "Convert Sorted Array to Binary Search Tree",
+      "relation": "variation_of",
+      "pattern": "build balanced BST from sorted values"
+    },
+    {
+      "number": 94,
+      "title": "Binary Tree Inorder Traversal",
+      "relation": "similar_to",
+      "pattern": "inorder yields sorted order"
+    }
+  ]
+}

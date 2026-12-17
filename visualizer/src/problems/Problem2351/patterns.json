@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2351",
+  "patterns": [
+    {
+      "name": "Hash set scan",
+      "text": "Walk the string once and remember which letters have already appeared. The first letter that is found in the set is the answer.",
+      "subpatterns": [
+        {
+          "name": "Early exit",
+          "text": "Stop as soon as a repeat is detected because later letters cannot finish earlier."
+        }
+      ]
+    },
+    {
+      "name": "Fixed alphabet array",
+      "text": "Because only lowercase letters occur, a 26-slot boolean array replaces a general hash set."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every pair",
+      "text": "Checking each letter against all earlier ones works but costs quadratic time."
+    },
+    {
+      "name": "Remember seen letters",
+      "text": "A set answers 'seen before?' in constant time, giving a single linear pass."
+    },
+    {
+      "name": "Bitmask of letters",
+      "text": "A 26-bit integer stores the same information with no extra structure."
+    }
+  ]
+}

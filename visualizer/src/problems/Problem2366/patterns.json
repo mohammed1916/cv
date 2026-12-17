@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2366",
+  "patterns": [
+    {
+      "name": "Greedy from the right",
+      "text": "Process from the end, keeping the largest allowed value for the current element.",
+      "subpatterns": [
+        {
+          "name": "Even split",
+          "text": "Split a too-large value into ceil(value / limit) parts so the smallest part is as large as possible."
+        }
+      ]
+    },
+    {
+      "name": "Ceiling arithmetic",
+      "text": "The new limit is value // parts, and operations add parts - 1."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split from the left",
+      "text": "Left-to-right choices cannot know the limits that later elements impose."
+    },
+    {
+      "name": "Scan from the right",
+      "text": "The last element sets a limit that every earlier element must respect."
+    },
+    {
+      "name": "Split as evenly as possible",
+      "text": "Using the minimum number of parts while maximising the smallest part keeps the new limit high."
+    }
+  ]
+}

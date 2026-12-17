@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1518",
+  "similar": [
+    {
+      "number": 1103,
+      "title": "Distribute Candies to People",
+      "relation": "similar_to",
+      "pattern": "simulation"
+    }
+  ]
+}

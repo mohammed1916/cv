@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2037",
+  "patterns": [
+    {
+      "name": "Sorted matching",
+      "text": "Pair sorted seats with sorted students.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try assignments",
+      "text": "Factorial."
+    },
+    {
+      "name": "Sort both",
+      "text": "O(n log n)."
+    }
+  ]
+}

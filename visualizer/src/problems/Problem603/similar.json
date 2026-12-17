@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "603",
+  "similar": [
+    {
+      "number": 601,
+      "title": "Human Traffic of Stadium",
+      "relation": "similar_to",
+      "pattern": "consecutive rows"
+    },
+    {
+      "number": 180,
+      "title": "Consecutive Numbers",
+      "relation": "similar_to",
+      "pattern": "neighbour comparison in SQL"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1217",
+  "patterns": [
+    {
+      "name": "Parity classes",
+      "text": "Two-step moves are free so only parity matters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Smaller group pays",
+      "text": "Move the smaller parity group at cost one each.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parity",
+      "text": "Moving by two is free."
+    },
+    {
+      "name": "Smaller group",
+      "text": "Move the smaller parity group."
+    }
+  ]
+}

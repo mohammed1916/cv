@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2559",
+  "similar": [
+    {
+      "number": 303,
+      "title": "Range Sum Query - Immutable",
+      "relation": "similar_to",
+      "pattern": "prefix sums answer range counts"
+    }
+  ]
+}

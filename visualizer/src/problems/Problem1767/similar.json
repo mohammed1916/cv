@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1767",
+  "similar": [
+    {
+      "number": 1613,
+      "title": "Find the Missing IDs",
+      "relation": "variation_of",
+      "pattern": "generate a series then subtract"
+    },
+    {
+      "number": 1270,
+      "title": "All People Report to the Manager",
+      "relation": "similar_to",
+      "pattern": "recursive SQL"
+    }
+  ]
+}

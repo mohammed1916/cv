@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1874",
+  "patterns": [
+    {
+      "name": "Rearrangement inequality",
+      "text": "Pair the largest of one array with the smallest of the other.",
+      "subpatterns": [
+        {
+          "name": "Counting sort for small values",
+          "text": "Bounded values allow linear-time pairing."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Sort opposite directions",
+      "text": "Sorting proves optimal pairing by exchange argument."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1263",
+  "patterns": [
+    {
+      "name": "Composite state",
+      "text": "State is box position plus player position; only box pushes cost a move.",
+      "subpatterns": [
+        {
+          "name": "Box-player state",
+          "text": "State includes box and player positions."
+        }
+      ]
+    },
+    {
+      "name": "0-1 BFS / nested reachability",
+      "text": "Check the player can reach the push-side cell before each push, using a deque or inner BFS.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Moves alone ignore pushes."
+    },
+    {
+      "name": "Composite BFS",
+      "text": "0-1 BFS with player reachability checks."
+    }
+  ]
+}

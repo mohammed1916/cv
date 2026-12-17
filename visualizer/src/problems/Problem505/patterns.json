@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "505",
+  "patterns": [
+    {
+      "name": "Roll until blocked",
+      "text": "Each move continues in one direction until a wall, producing a weighted edge whose length equals the number of cells rolled.",
+      "subpatterns": [
+        {
+          "name": "Back up one step",
+          "text": "The roll loop overshoots into the wall, so step back once to get the true stop cell."
+        }
+      ]
+    },
+    {
+      "name": "Dijkstra on cells",
+      "text": "Run Dijkstra over stop cells with rolled distance as weight, because unequal edge lengths make plain breadth-first search wrong.",
+      "subpatterns": [
+        {
+          "name": "Lazy deletion",
+          "text": "Skip heap entries whose distance is larger than the best recorded for that cell."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS by move count",
+      "text": "Counting moves ignores roll lengths and can return a route that is not shortest."
+    },
+    {
+      "name": "Relax with a queue",
+      "text": "Re-queueing cells whenever their distance improves gives correct answers but may revisit many times."
+    },
+    {
+      "name": "Dijkstra with a heap",
+      "text": "A priority queue settles each stop cell once at its shortest distance."
+    }
+  ]
+}

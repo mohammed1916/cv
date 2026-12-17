@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "678",
+  "patterns": [
+    {
+      "name": "Open-count range",
+      "text": "Track the minimum and maximum possible open counts as wildcards may be either side.",
+      "subpatterns": []
+    },
+    {
+      "name": "Early failure",
+      "text": "Fail if the max drops below zero; clamp the min at zero; succeed if min is zero at the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try stars",
+      "text": "Exponential."
+    },
+    {
+      "name": "Open range",
+      "text": "Min max."
+    },
+    {
+      "name": "Early fail",
+      "text": "Negative."
+    }
+  ]
+}

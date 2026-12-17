@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "832",
+  "similar": [
+    {
+      "number": 48,
+      "title": "Rotate Image",
+      "relation": "similar_to",
+      "pattern": "matrix transforms"
+    },
+    {
+      "number": 344,
+      "title": "Reverse String",
+      "relation": "similar_to",
+      "pattern": "two-pointer reversal"
+    }
+  ]
+}

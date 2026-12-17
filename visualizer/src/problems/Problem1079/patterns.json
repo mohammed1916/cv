@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1079",
+  "patterns": [
+    {
+      "name": "Count-based backtracking",
+      "text": "Pick each letter with remaining count to avoid duplicate sequences.",
+      "subpatterns": [
+        {
+          "name": "Remaining-count tree",
+          "text": "Branch on which letter to use next, guided by remaining counts."
+        }
+      ]
+    },
+    {
+      "name": "Count every node",
+      "text": "Each non-empty recursion step is a distinct sequence to tally.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all strings",
+      "text": "Building every permutation with duplicates overcounts."
+    },
+    {
+      "name": "Count backtracking",
+      "text": "Using a count per letter gives each distinct sequence once, counting every node."
+    }
+  ]
+}

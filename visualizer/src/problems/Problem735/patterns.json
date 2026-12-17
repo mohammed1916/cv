@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "735",
+  "patterns": [
+    {
+      "name": "Collision stack",
+      "text": "Keep surviving asteroids on a stack and resolve left-movers against right-movers on top.",
+      "subpatterns": []
+    },
+    {
+      "name": "Size comparison",
+      "text": "Pop smaller right-movers, cancel equals, and stop when the incoming one is destroyed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate collisions",
+      "text": "Repeatedly resolve collisions in the array."
+    },
+    {
+      "name": "Collision stack",
+      "text": "Push right-movers and let each left-mover fight the stack top."
+    },
+    {
+      "name": "Compare sizes",
+      "text": "Pop smaller, stop on larger, remove both when equal."
+    }
+  ]
+}

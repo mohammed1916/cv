@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "653",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "variation_of",
+      "pattern": "pair sum lookup with a set"
+    },
+    {
+      "number": 167,
+      "title": "Two Sum II - Input Array Is Sorted",
+      "relation": "variation_of",
+      "pattern": "two pointers on sorted values"
+    },
+    {
+      "number": 1214,
+      "title": "Two Sum BSTs",
+      "relation": "similar_to",
+      "pattern": "pair sum across two BSTs"
+    }
+  ]
+}

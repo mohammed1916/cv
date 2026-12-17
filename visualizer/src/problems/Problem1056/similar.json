@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1056",
+  "similar": [
+    {
+      "number": 1088,
+      "title": "Confusing Number II",
+      "relation": "variation_of",
+      "pattern": "counting rotated-digit numbers"
+    },
+    {
+      "number": 246,
+      "title": "Strobogrammatic Number",
+      "relation": "similar_to",
+      "pattern": "digit rotation mapping"
+    }
+  ]
+}

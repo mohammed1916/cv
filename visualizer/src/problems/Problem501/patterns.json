@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "501",
+  "patterns": [
+    {
+      "name": "Sorted inorder stream",
+      "text": "An inorder walk of a binary search tree visits values in nondecreasing order, so all copies of one value arrive consecutively.",
+      "subpatterns": [
+        {
+          "name": "Previous-value tracking",
+          "text": "Remember the last value visited so each node knows whether it continues the current run."
+        }
+      ]
+    },
+    {
+      "name": "Run-length counting",
+      "text": "Count the length of each run of equal values, replacing the mode list when a longer run appears and appending on a tie with the best length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hash map of counts",
+      "text": "Counting every value in a map works for any tree but uses extra memory."
+    },
+    {
+      "name": "Exploit inorder order",
+      "text": "Because equal values are adjacent inorder, a running count replaces the map."
+    },
+    {
+      "name": "Single pass mode list",
+      "text": "Updating the best length and mode list as runs end finishes in one traversal without extra counts."
+    }
+  ]
+}

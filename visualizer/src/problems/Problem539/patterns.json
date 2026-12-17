@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "539",
+  "patterns": [
+    {
+      "name": "Convert to minutes",
+      "text": "Turn each time into minutes past midnight.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sort with wraparound",
+      "text": "After sorting compare neighbours and also the last to the first plus a full day; buckets work since the range is small.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Convert to minutes",
+      "text": "Simple ints."
+    },
+    {
+      "name": "Sort with wrap",
+      "text": "Check ends."
+    }
+  ]
+}

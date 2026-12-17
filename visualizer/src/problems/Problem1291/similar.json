@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1291",
+  "similar": [
+    {
+      "number": 967,
+      "title": "Numbers With Same Consecutive Differences",
+      "relation": "similar_to",
+      "pattern": "digit construction"
+    },
+    {
+      "number": 1215,
+      "title": "Stepping Numbers",
+      "relation": "similar_to",
+      "pattern": "generate numbers digit by digit within a range"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1927",
+  "similar": [
+    {
+      "number": 1908,
+      "title": "Game of Nim",
+      "relation": "similar_to",
+      "pattern": "game theory reasoning"
+    },
+    {
+      "number": 877,
+      "title": "Stone Game",
+      "relation": "similar_to",
+      "pattern": "two-player strategy"
+    }
+  ]
+}

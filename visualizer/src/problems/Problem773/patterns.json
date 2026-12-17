@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "773",
+  "patterns": [
+    {
+      "name": "Board encoding",
+      "text": "Serialize the board to a string for visited checks.",
+      "subpatterns": []
+    },
+    {
+      "name": "BFS by blank moves",
+      "text": "Neighbors are boards where the blank swaps with an adjacent tile.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try moves",
+      "text": "Blind search can loop."
+    },
+    {
+      "name": "Encode boards",
+      "text": "Turn the board into a string state."
+    },
+    {
+      "name": "BFS on blank",
+      "text": "Move the zero to neighbours level by level."
+    }
+  ]
+}

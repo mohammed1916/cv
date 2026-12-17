@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2606",
+  "patterns": [
+    {
+      "name": "Character value mapping",
+      "text": "Map each character to its custom value or alphabet position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Kadane's algorithm",
+      "text": "Track the best sum ending at each position, resetting at zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Enumerating substrings is quadratic."
+    },
+    {
+      "name": "Kadane",
+      "text": "A single pass finds the maximum cost in O(n)."
+    }
+  ]
+}

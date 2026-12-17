@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "number": "51",
+  "similar": [
+    { "number": 52, "title": "N-Queens II", "relation": "variation_of", "pattern": "same board search, but only the count of placements is needed" },
+    { "number": 46, "title": "Permutations", "relation": "similar_to", "pattern": "choose-then-undo backtracking over a growing partial solution" },
+    { "number": 78, "title": "Subsets", "relation": "similar_to", "pattern": "exploring a decision tree and recording complete branches" },
+    { "number": 37, "title": "Sudoku Solver", "relation": "similar_to", "pattern": "constraint-pruned backtracking that undoes failed placements" }
+  ]
+}

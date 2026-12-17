@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2155",
+  "patterns": [
+    {
+      "name": "Prefix counting",
+      "text": "Track zeros on the left and ones on the right as the split moves."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount every split",
+      "text": "O(n^2) recounting."
+    },
+    {
+      "name": "Running counts",
+      "text": "Update both sides by one element per move for O(n)."
+    }
+  ]
+}

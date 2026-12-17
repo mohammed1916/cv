@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "657",
+  "similar": [
+    {
+      "number": 1041,
+      "title": "Robot Bounded In Circle",
+      "relation": "similar_to",
+      "pattern": "simulate moves on a grid"
+    },
+    {
+      "number": 874,
+      "title": "Walking Robot Simulation",
+      "relation": "similar_to",
+      "pattern": "robot command simulation"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "270",
+  "patterns": [
+    {
+      "name": "Guided descent",
+      "text": "Move left or right by comparing to the target, recording the best value seen.",
+      "subpatterns": [
+        {
+          "name": "Guided descent",
+          "text": "Move toward the target value."
+        }
+      ]
+    },
+    {
+      "name": "Tie handling",
+      "text": "Break equal distances consistently, such as by smaller value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Full traversal",
+      "text": "Linear."
+    },
+    {
+      "name": "BST descent",
+      "text": "Logarithmic."
+    },
+    {
+      "name": "Tie handling",
+      "text": "Prefer the smaller."
+    }
+  ]
+}

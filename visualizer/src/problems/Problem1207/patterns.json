@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1207",
+  "patterns": [
+    {
+      "name": "Count then dedupe",
+      "text": "Count each value, then check the counts have no repeats via a set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash map tally",
+      "text": "A single pass with a dictionary gives each value's occurrence count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count values",
+      "text": "Tally occurrences."
+    },
+    {
+      "name": "Check uniqueness",
+      "text": "Compare counts with a set."
+    }
+  ]
+}

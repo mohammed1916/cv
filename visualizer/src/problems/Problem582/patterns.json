@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "582",
+  "patterns": [
+    {
+      "name": "Build child adjacency",
+      "text": "Turn the parallel process and parent arrays into a map from each parent to its list of children, because killing spreads downward through the tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "BFS/DFS collection",
+      "text": "Start a queue or stack at the process to kill and gather every descendant reached, since each one is killed along with its ancestor.",
+      "subpatterns": [
+        {
+          "name": "Queue BFS",
+          "text": "A queue visits children level by level and avoids deep recursion."
+        },
+        {
+          "name": "Recursive DFS",
+          "text": "Recursion collects descendants naturally when depth is modest."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search children",
+      "text": "Rescanning the parent array for each killed process costs quadratic time."
+    },
+    {
+      "name": "Build adjacency",
+      "text": "Precomputing a parent-to-children map makes each child lookup direct."
+    },
+    {
+      "name": "Traverse from target",
+      "text": "A single BFS or DFS from the target collects all killed processes in linear time."
+    }
+  ]
+}

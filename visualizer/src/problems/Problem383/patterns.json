@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "383",
+  "patterns": [
+    {
+      "name": "Frequency array",
+      "text": "Count available letters, then consume them; any negative count means failure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Early exit",
+      "text": "Stop as soon as a required letter runs out.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search each letter",
+      "text": "Finding and removing letters one by one is quadratic."
+    },
+    {
+      "name": "Frequency array",
+      "text": "Count magazine letters then subtract the note's needs."
+    },
+    {
+      "name": "Early exit",
+      "text": "Stop as soon as a count goes negative."
+    }
+  ]
+}

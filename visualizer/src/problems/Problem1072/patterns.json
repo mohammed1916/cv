@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1072",
+  "patterns": [
+    {
+      "name": "Normalize by first bit",
+      "text": "Flip each row so it starts with 0; rows that are equal or complementary share a key.",
+      "subpatterns": [
+        {
+          "name": "Flip-invariant key",
+          "text": "Rows that are equal or complementary can be equalised by the same column flips."
+        }
+      ]
+    },
+    {
+      "name": "Hash count",
+      "text": "The largest key frequency is the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try flip sets",
+      "text": "Testing column flip combinations is exponential."
+    },
+    {
+      "name": "Normalise rows",
+      "text": "XOR each row with its first bit so complementary rows share a key, then count the largest group."
+    }
+  ]
+}

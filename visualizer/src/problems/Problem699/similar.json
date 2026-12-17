@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "699",
+  "similar": [
+    {
+      "number": 218,
+      "title": "The Skyline Problem",
+      "relation": "similar_to",
+      "pattern": "height profile updates"
+    },
+    {
+      "number": 307,
+      "title": "Range Sum Query - Mutable",
+      "relation": "similar_to",
+      "pattern": "range query updates"
+    },
+    {
+      "number": 715,
+      "title": "Range Module",
+      "relation": "similar_to",
+      "pattern": "interval tracking"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1685",
+  "similar": [
+    {
+      "number": 2121,
+      "title": "Intervals Between Identical Elements",
+      "relation": "similar_to",
+      "pattern": "distance sums with prefix"
+    },
+    {
+      "number": 238,
+      "title": "Product of Array Except Self",
+      "relation": "similar_to",
+      "pattern": "left/right accumulations"
+    }
+  ]
+}

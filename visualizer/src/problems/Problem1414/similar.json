@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1414",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "minimum count to reach a sum"
+    }
+  ]
+}

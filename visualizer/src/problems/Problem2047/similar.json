@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2047",
+  "similar": [
+    {
+      "number": 2042,
+      "title": "Check if Numbers Are Ascending in a Sentence",
+      "relation": "similar_to",
+      "pattern": "token parsing"
+    },
+    {
+      "number": 65,
+      "title": "Valid Number",
+      "relation": "similar_to",
+      "pattern": "string validation"
+    }
+  ]
+}

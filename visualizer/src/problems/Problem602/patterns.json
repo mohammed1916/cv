@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "602",
+  "patterns": [
+    {
+      "name": "UNION ALL both sides",
+      "text": "Treat each undirected edge as two directed rows before counting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Top by count",
+      "text": "Order the grouped counts descending and take the first row.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count requests",
+      "text": "One side."
+    },
+    {
+      "name": "Union all",
+      "text": "Both sides."
+    },
+    {
+      "name": "Top count",
+      "text": "Order."
+    }
+  ]
+}

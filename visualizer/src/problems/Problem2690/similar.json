@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2690",
+  "similar": [
+    {
+      "number": 2694,
+      "title": "Event Emitter",
+      "relation": "similar_to",
+      "pattern": "dynamic method dispatch on JavaScript objects"
+    }
+  ]
+}

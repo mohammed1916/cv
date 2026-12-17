@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "497",
+  "patterns": [
+    {
+      "name": "Weighted pick by area",
+      "text": "Each rectangle must be chosen with probability proportional to how many integer points it contains, otherwise points in small rectangles would be overrepresented.",
+      "subpatterns": [
+        {
+          "name": "Inclusive point count",
+          "text": "A rectangle holds (x2-x1+1)*(y2-y1+1) lattice points, including its border, and that count is its weight."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums and binary search",
+      "text": "Build cumulative point counts, draw one random integer below the total, and binary search for the rectangle whose range contains it.",
+      "subpatterns": [
+        {
+          "name": "Offset to coordinates",
+          "text": "The remainder inside the chosen rectangle is decoded into a column and row offset from its lower-left corner."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pick a rectangle uniformly",
+      "text": "Choosing rectangles uniformly is simple but biases toward points in smaller rectangles."
+    },
+    {
+      "name": "Weight by point count",
+      "text": "Using lattice point counts as weights makes every individual point equally likely."
+    },
+    {
+      "name": "Prefix sums with binary search",
+      "text": "Cumulative weights let each pick locate its rectangle in logarithmic time."
+    }
+  ]
+}

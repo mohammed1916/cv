@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1738",
+  "patterns": [
+    {
+      "name": "2D prefix XOR",
+      "text": "value = up ^ left ^ upleft ^ cell."
+    },
+    {
+      "name": "K-th selection",
+      "text": "Sort or heap."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each coordinate",
+      "text": "O(m^2n^2)."
+    },
+    {
+      "name": "Prefix XOR + select",
+      "text": "O(mn log)."
+    }
+  ]
+}

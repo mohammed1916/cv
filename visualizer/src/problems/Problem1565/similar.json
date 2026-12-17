@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1565",
+  "similar": [
+    {
+      "number": 1193,
+      "title": "Monthly Transactions I",
+      "relation": "similar_to",
+      "pattern": "group rows by formatted month"
+    }
+  ]
+}

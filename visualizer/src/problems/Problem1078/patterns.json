@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1078",
+  "patterns": [
+    {
+      "name": "Token window",
+      "text": "Split into words and slide a window of three.",
+      "subpatterns": [
+        {
+          "name": "Three-word window",
+          "text": "Slide a window over consecutive word triples."
+        }
+      ]
+    },
+    {
+      "name": "Match then collect",
+      "text": "When the first two match the pattern, emit the third.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Tokenise",
+      "text": "Split the text into words."
+    },
+    {
+      "name": "Match pairs",
+      "text": "When the first two words match the pattern, collect the third."
+    }
+  ]
+}

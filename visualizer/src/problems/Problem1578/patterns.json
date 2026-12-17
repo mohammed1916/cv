@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1578",
+  "patterns": [
+    {
+      "name": "Run grouping",
+      "text": "Split the string into maximal blocks of the same colour, because only balloons within one block conflict with each other.",
+      "subpatterns": [
+        {
+          "name": "Keep the most expensive",
+          "text": "Inside each block remove all balloons except the one with the largest removal time."
+        }
+      ]
+    },
+    {
+      "name": "Greedy with running maximum",
+      "text": "Track the block's total cost and maximum in one pass, adding total minus maximum when the block ends.",
+      "subpatterns": [
+        {
+          "name": "Pairwise min trick",
+          "text": "Equivalently, at each adjacent equal pair pay the smaller time and carry the larger one forward."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Consider all deletion sets",
+      "text": "Exploring which balloons to delete is exponential and misses the block structure."
+    },
+    {
+      "name": "Isolate equal runs",
+      "text": "Recognising that different blocks are independent reduces the problem to one decision per run."
+    },
+    {
+      "name": "Keep max per run in one pass",
+      "text": "Paying run sum minus run maximum, computed on the fly, gives the optimal linear-time answer."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "160",
+  "similar": [
+    {
+      "number": 141,
+      "title": "Linked List Cycle",
+      "relation": "similar_to",
+      "pattern": "two-pointer list walk"
+    },
+    {
+      "number": 599,
+      "title": "Minimum Index Sum of Two Lists",
+      "relation": "similar_to",
+      "pattern": "common element search"
+    }
+  ]
+}

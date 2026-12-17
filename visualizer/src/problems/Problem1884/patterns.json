@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1884",
+  "patterns": [
+    {
+      "name": "Minimax DP",
+      "text": "Pick the first drop floor minimising the worst outcome.",
+      "subpatterns": []
+    },
+    {
+      "name": "Triangular number bound",
+      "text": "With m drops two eggs cover m(m+1)/2 floors.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear drops",
+      "text": "One egg lets you only scan, costing n."
+    },
+    {
+      "name": "DP over first drop",
+      "text": "Worst-case recurrence gives the optimum."
+    },
+    {
+      "name": "Closed form",
+      "text": "Smallest m with m(m+1)/2 >= n."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "948",
+  "similar": [
+    {
+      "number": 881,
+      "title": "Boats to Save People",
+      "relation": "similar_to",
+      "pattern": "two pointers greedy"
+    }
+  ]
+}

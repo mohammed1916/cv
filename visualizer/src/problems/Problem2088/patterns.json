@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2088",
+  "patterns": [
+    {
+      "name": "Grid DP",
+      "text": "Height of the pyramid at a cell depends on cells below.",
+      "subpatterns": [
+        {
+          "name": "Two directions",
+          "text": "Repeat on the flipped grid for inverse pyramids."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each apex",
+      "text": "Cubic or worse."
+    },
+    {
+      "name": "DP heights",
+      "text": "Min of three below plus one."
+    },
+    {
+      "name": "Flip for inverse",
+      "text": "Reuse the same DP."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1488",
+  "similar": [
+    {
+      "number": 731,
+      "title": "My Calendar II",
+      "relation": "similar_to",
+      "pattern": "ordered intervals"
+    },
+    {
+      "number": 630,
+      "title": "Course Schedule III",
+      "relation": "similar_to",
+      "pattern": "greedy with ordered structure"
+    }
+  ]
+}

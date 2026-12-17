@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "67",
+  "patterns": [
+    {
+      "name": "Aligned two-pointer addition",
+      "text": "Move two pointers from the ends of both strings, adding whichever digits exist and the carry, until both are exhausted.",
+      "subpatterns": [
+        {
+          "name": "Bitwise sum and carry",
+          "text": "Each position adds two bits and a carry."
+        }
+      ]
+    },
+    {
+      "name": "Build then reverse",
+      "text": "Append result digits in reverse order and reverse once at the end, which avoids repeated string prepending.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert to integers",
+      "text": "Big inputs overflow."
+    },
+    {
+      "name": "Pad and add",
+      "text": "Padding to equal length simplifies the loop."
+    },
+    {
+      "name": "Two pointers from the end",
+      "text": "Walk both ends with carry, then reverse."
+    }
+  ]
+}

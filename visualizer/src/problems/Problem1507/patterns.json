@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1507",
+  "patterns": [
+    {
+      "name": "String parsing",
+      "text": "Strip suffix and map month names.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split parts",
+      "text": "Day, month, year."
+    },
+    {
+      "name": "Format",
+      "text": "Zero-pad and join."
+    }
+  ]
+}

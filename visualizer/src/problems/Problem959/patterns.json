@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "959",
+  "patterns": [
+    {
+      "name": "Cell subdivision",
+      "text": "Split each cell into triangles or a 3x3 pixel grid so slashes become walls.",
+      "subpatterns": []
+    },
+    {
+      "name": "Union-find regions",
+      "text": "Merge adjacent pieces not separated by a slash and count roots.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Draw the grid",
+      "text": "Raster cells into a larger image."
+    },
+    {
+      "name": "Split cells",
+      "text": "Divide each cell into four triangles."
+    },
+    {
+      "name": "Union regions",
+      "text": "Connect triangles and count roots."
+    }
+  ]
+}

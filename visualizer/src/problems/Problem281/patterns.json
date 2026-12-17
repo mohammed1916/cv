@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "281",
+  "patterns": [
+    {
+      "name": "Queue of iterators",
+      "text": "Pop an iterator, read one value, and push it back if it has more.",
+      "subpatterns": [
+        {
+          "name": "Queue of iterators",
+          "text": "Rotate between active iterators."
+        }
+      ]
+    },
+    {
+      "name": "Round robin",
+      "text": "Alternating fairly generalizes to k lists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Merge upfront",
+      "text": "Extra memory."
+    },
+    {
+      "name": "Alternate flag",
+      "text": "Two lists."
+    },
+    {
+      "name": "Queue",
+      "text": "Generalises to k."
+    }
+  ]
+}

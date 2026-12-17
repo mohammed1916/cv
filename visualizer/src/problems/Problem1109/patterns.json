@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1109",
+  "patterns": [
+    {
+      "name": "Difference array",
+      "text": "Add at range start and subtract after range end.",
+      "subpatterns": [
+        {
+          "name": "Range increments",
+          "text": "Each booking adds seats to a contiguous range of flights."
+        }
+      ]
+    },
+    {
+      "name": "Prefix restore",
+      "text": "A running sum yields final per-index totals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Add per flight",
+      "text": "Updating every flight per booking is quadratic."
+    },
+    {
+      "name": "Difference array",
+      "text": "Mark start and end, then prefix sums restore totals."
+    }
+  ]
+}

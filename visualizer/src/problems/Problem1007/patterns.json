@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1007",
+  "patterns": [
+    {
+      "name": "Two candidates",
+      "text": "Only the first top or bottom value can fill a full row.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count rotations",
+      "text": "For a candidate, count misses in each row and pick the smaller.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try values",
+      "text": "Brute."
+    },
+    {
+      "name": "Two candidates",
+      "text": "Check top and bottom."
+    }
+  ]
+}

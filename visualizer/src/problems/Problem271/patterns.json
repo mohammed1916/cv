@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "271",
+  "patterns": [
+    {
+      "name": "Length prefix",
+      "text": "Write each string's length and a delimiter before it, so content can hold any character.",
+      "subpatterns": [
+        {
+          "name": "Length prefix",
+          "text": "Prefix each string with its length."
+        }
+      ]
+    },
+    {
+      "name": "Cursor parsing",
+      "text": "Read the length, then slice exactly that many characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Delimiter",
+      "text": "Breaks on special characters."
+    },
+    {
+      "name": "Escaping",
+      "text": "Messy."
+    },
+    {
+      "name": "Length prefix",
+      "text": "Robust."
+    }
+  ]
+}

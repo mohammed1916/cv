@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "698",
+  "patterns": [
+    {
+      "name": "Bucket backtracking",
+      "text": "Place large items first into buckets that stay under the target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Symmetry pruning",
+      "text": "Skip trying another empty bucket after one empty bucket failed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Assign each",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bucket backtracking",
+      "text": "Fill."
+    },
+    {
+      "name": "Symmetry pruning",
+      "text": "Skip."
+    }
+  ]
+}

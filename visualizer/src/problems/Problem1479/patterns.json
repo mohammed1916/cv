@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1479",
+  "patterns": [
+    {
+      "name": "Pivot by conditional sum",
+      "text": "SUM(CASE weekday) per category.",
+      "subpatterns": [
+        {
+          "name": "Left join categories",
+          "text": "Include categories with no orders."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join orders and items",
+      "text": "Attach category."
+    },
+    {
+      "name": "Pivot weekdays",
+      "text": "Conditional sums produce one column per day."
+    }
+  ]
+}

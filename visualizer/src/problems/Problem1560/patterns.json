@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1560",
+  "patterns": [
+    {
+      "name": "Only endpoints matter",
+      "text": "Every complete lap visits all sectors equally, so only the arc from the first start to the final end breaks ties.",
+      "subpatterns": [
+        {
+          "name": "Wrap-around arc",
+          "text": "When the end is before the start the arc wraps past sector n."
+        }
+      ]
+    },
+    {
+      "name": "Circular range output",
+      "text": "The answer is the sectors from start to end in order, emitted in ascending order when the arc wraps.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every round",
+      "text": "Counting visits sector by sector is correct but does needless work."
+    },
+    {
+      "name": "Cancel full laps",
+      "text": "Recognising that full laps add equally leaves only the start-to-end arc."
+    },
+    {
+      "name": "Handle the wrap",
+      "text": "Splitting a wrapped arc into two ascending ranges gives the sorted answer."
+    }
+  ]
+}

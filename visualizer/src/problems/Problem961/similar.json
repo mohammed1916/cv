@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "961",
+  "similar": [
+    {
+      "number": 287,
+      "title": "Find the Duplicate Number",
+      "relation": "similar_to",
+      "pattern": "detect repeated value"
+    },
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "similar_to",
+      "pattern": "hash-set seen check"
+    }
+  ]
+}

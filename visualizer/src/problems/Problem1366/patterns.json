@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1366",
+  "patterns": [
+    {
+      "name": "Rank count vectors",
+      "text": "Tally how often each team gets each position and compare these vectors."
+    },
+    {
+      "name": "Custom comparator",
+      "text": "Break full ties alphabetically. When two teams have identical counts at every position, order them by their letter."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per position",
+      "text": "Tally each team's votes at every rank."
+    },
+    {
+      "name": "Compare vectors",
+      "text": "Sort teams by their count vectors from first rank down."
+    },
+    {
+      "name": "Break ties by letter",
+      "text": "Fall back to alphabetical order when all counts match."
+    }
+  ]
+}

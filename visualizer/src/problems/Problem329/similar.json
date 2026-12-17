@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "number": "329",
+  "similar": [
+    {
+      "number": 2328,
+      "title": "Number of Increasing Paths in a Grid",
+      "relation": "variation_of",
+      "pattern": "count increasing paths"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "increasing sequences"
+    }
+  ]
+}
+

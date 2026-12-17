@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2696",
+  "patterns": [
+    {
+      "name": "Stack cancellation",
+      "text": "Push characters and pop when the top plus the current character forms a removable pair.",
+      "subpatterns": [
+        {
+          "name": "Cascading removals",
+          "text": "Removing a pair exposes earlier characters that may form new pairs, which the stack handles naturally."
+        }
+      ]
+    },
+    {
+      "name": "Repeated replacement",
+      "text": "Repeatedly deleting target substrings until none remain also works but rescans the string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Loop string replace",
+      "text": "Replacing substrings until stable is quadratic in the worst case."
+    },
+    {
+      "name": "Single-pass stack",
+      "text": "Checking the stack top for each character resolves all cascades in linear time."
+    }
+  ]
+}

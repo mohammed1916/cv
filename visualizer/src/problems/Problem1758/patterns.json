@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1758",
+  "patterns": [
+    {
+      "name": "Compare with targets",
+      "text": "Only two alternating strings exist; count mismatches against one and derive the other.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build both targets",
+      "text": "Count mismatches twice."
+    },
+    {
+      "name": "One count",
+      "text": "Mismatches with the other target are n minus the first."
+    }
+  ]
+}

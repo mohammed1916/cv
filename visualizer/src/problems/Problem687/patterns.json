@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "687",
+  "patterns": [
+    {
+      "name": "Arm length return",
+      "text": "Each call returns the longest same-value arm going down.",
+      "subpatterns": []
+    },
+    {
+      "name": "Combine at node",
+      "text": "Join left and right arms at the node to update the global best.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all paths",
+      "text": "Slow."
+    },
+    {
+      "name": "Arm length",
+      "text": "Return."
+    },
+    {
+      "name": "Combine at node",
+      "text": "Best."
+    }
+  ]
+}

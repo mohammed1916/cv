@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1013",
+  "patterns": [
+    {
+      "name": "Target third",
+      "text": "Total must divide by three; scan prefix sums for one-third parts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy cut count",
+      "text": "Cut whenever running sum reaches target; need at least three parts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try cuts",
+      "text": "Brute."
+    },
+    {
+      "name": "Target",
+      "text": "Use thirds."
+    }
+  ]
+}

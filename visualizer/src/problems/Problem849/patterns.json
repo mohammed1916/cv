@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "849",
+  "patterns": [
+    {
+      "name": "Gap scan",
+      "text": "Max of edge gaps and half of interior gaps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two passes",
+      "text": "Alternatively compute nearest person left and right.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try seats",
+      "text": "Compute each distance."
+    },
+    {
+      "name": "Gap scan",
+      "text": "Use gaps between people."
+    }
+  ]
+}

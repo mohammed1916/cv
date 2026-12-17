@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1351",
+  "patterns": [
+    {
+      "name": "Staircase scan",
+      "text": "Start at a corner where one move shrinks and the other grows values, so each step discards a row or column.",
+      "subpatterns": [
+        {
+          "name": "Corner start",
+          "text": "Begin at the bottom-left so moving up or right each discards a full line."
+        }
+      ]
+    },
+    {
+      "name": "Binary search per row",
+      "text": "Each sorted row can be searched independently for its first negative."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan every cell",
+      "text": "Checking each value works but ignores the sorted order."
+    },
+    {
+      "name": "Search each row",
+      "text": "Binary search per row uses row order but not column order."
+    },
+    {
+      "name": "Staircase walk",
+      "text": "One corner walk uses both orders to finish in rows plus columns steps."
+    }
+  ]
+}

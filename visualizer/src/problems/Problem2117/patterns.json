@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2117",
+  "patterns": [
+    {
+      "name": "Factor counting",
+      "text": "Remove 2s and 5s to count trailing zeros."
+    },
+    {
+      "name": "Prefix and suffix tracking",
+      "text": "Keep the leading digits with floats and the trailing digits modulo."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Big integer product",
+      "text": "Too slow."
+    },
+    {
+      "name": "Strip zeros",
+      "text": "Count pairs of 2 and 5."
+    },
+    {
+      "name": "Split head and tail",
+      "text": "Approximate head, exact tail."
+    }
+  ]
+}

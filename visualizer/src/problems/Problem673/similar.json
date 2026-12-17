@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "673",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "variation_of",
+      "pattern": "longest increasing subsequence"
+    },
+    {
+      "number": 674,
+      "title": "Longest Continuous Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "increasing run length"
+    },
+    {
+      "number": 354,
+      "title": "Russian Doll Envelopes",
+      "relation": "similar_to",
+      "pattern": "nested increasing chains"
+    }
+  ]
+}

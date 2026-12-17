@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1074",
+  "patterns": [
+    {
+      "name": "Row-pair compression",
+      "text": "Fix top and bottom rows and collapse columns to 1D sums.",
+      "subpatterns": [
+        {
+          "name": "Row-range compression",
+          "text": "Fixing a top and bottom row turns columns into a 1D array."
+        }
+      ]
+    },
+    {
+      "name": "Prefix hash count",
+      "text": "Count earlier prefixes equal to current minus target.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "Enumerating all submatrices is far too slow."
+    },
+    {
+      "name": "Compress rows",
+      "text": "For each row pair, sum columns into one array."
+    },
+    {
+      "name": "Prefix hash count",
+      "text": "Count subarrays with target sum using a prefix-sum map in linear time."
+    }
+  ]
+}

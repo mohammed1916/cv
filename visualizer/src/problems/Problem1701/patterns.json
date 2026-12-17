@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1701",
+  "patterns": [
+    {
+      "name": "Timeline simulation",
+      "text": "Chef starts at max(arrival, free time)."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Track current time."
+    },
+    {
+      "name": "Average",
+      "text": "Sum waits, divide."
+    }
+  ]
+}

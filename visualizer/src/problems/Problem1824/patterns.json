@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1824",
+  "patterns": [
+    {
+      "name": "Lane DP",
+      "text": "Min jumps per lane.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS",
+      "text": "Works."
+    },
+    {
+      "name": "DP",
+      "text": "Linear."
+    }
+  ]
+}

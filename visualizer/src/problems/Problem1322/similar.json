@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1322",
+  "similar": [
+    {
+      "number": 1211,
+      "title": "Queries Quality and Percentage",
+      "relation": "similar_to",
+      "pattern": "ratio"
+    },
+    {
+      "number": 1173,
+      "title": "Immediate Food Delivery I",
+      "relation": "similar_to",
+      "pattern": "percentage"
+    }
+  ]
+}

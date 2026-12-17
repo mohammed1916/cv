@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1144",
+  "patterns": [
+    {
+      "name": "Two parity cases",
+      "text": "Try making even indices the valleys, then odd ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Local lowering",
+      "text": "Each valley must be below both neighbours; cost is the excess plus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two cases",
+      "text": "Try making even indices or odd indices the valleys."
+    },
+    {
+      "name": "Local lowering",
+      "text": "Reduce each valley below both neighbours and take the cheaper case."
+    }
+  ]
+}

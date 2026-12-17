@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1668",
+  "similar": [
+    {
+      "number": 28,
+      "title": "Find the Index of the First Occurrence in a String",
+      "relation": "similar_to",
+      "pattern": "substring search"
+    },
+    {
+      "number": 459,
+      "title": "Repeated Substring Pattern",
+      "relation": "similar_to",
+      "pattern": "repetition of a block"
+    }
+  ]
+}

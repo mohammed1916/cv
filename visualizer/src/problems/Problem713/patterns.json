@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "713",
+  "patterns": [
+    {
+      "name": "Sliding window",
+      "text": "Grow the right end and shrink the left while the product is too large.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count by right end",
+      "text": "Each valid window contributes its length as new subarrays ending at the right index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Checking every product is quadratic."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Positive values let the window shrink from the left once the product is too big."
+    },
+    {
+      "name": "Count per right end",
+      "text": "Each right end adds window-length new subarrays."
+    }
+  ]
+}

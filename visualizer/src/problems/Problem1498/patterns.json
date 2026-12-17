@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1498",
+  "patterns": [
+    {
+      "name": "Sort and two pointers",
+      "text": "For the min element, max can range up to the right pointer.",
+      "subpatterns": [
+        {
+          "name": "Power-of-two count",
+          "text": "All subsets of the middle count."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sort",
+      "text": "Only min and max matter."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Add 2^(r-l) per valid left."
+    }
+  ]
+}

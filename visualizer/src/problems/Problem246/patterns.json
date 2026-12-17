@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "246",
+  "patterns": [
+    {
+      "name": "Rotation map",
+      "text": "Map digits to their 180-degree counterparts.",
+      "subpatterns": [
+        {
+          "name": "Rotation pairs",
+          "text": "Each digit must map to its mirror."
+        }
+      ]
+    },
+    {
+      "name": "Two-pointer check",
+      "text": "Compare ends inward through the rotation map.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rotate whole string",
+      "text": "Build and compare."
+    },
+    {
+      "name": "Rotation map",
+      "text": "Pairwise check."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Compare ends inward."
+    }
+  ]
+}

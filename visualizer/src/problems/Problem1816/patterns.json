@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1816",
+  "patterns": [
+    {
+      "name": "Count spaces",
+      "text": "Stop at the k-th space.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split",
+      "text": "Extra space."
+    },
+    {
+      "name": "Scan",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "1",
+  "similar": [
+    { "number": 167, "title": "Two Sum II - Input Array Is Sorted", "relation": "variation_of", "pattern": "same pair search, but with sorted input enabling two pointers" },
+    { "number": 15, "title": "3Sum", "relation": "similar_to", "pattern": "extends the complement lookup to three values" },
+    { "number": 170, "title": "Two Sum III - Data structure design", "relation": "similar_to", "pattern": "complement lookup maintained over a stream of values" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1481",
+  "patterns": [
+    {
+      "name": "Greedy by frequency",
+      "text": "Remove the rarest values first.",
+      "subpatterns": [
+        {
+          "name": "Sort counts ascending",
+          "text": "Spend k on smallest counts."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count values",
+      "text": "Build a frequency map."
+    },
+    {
+      "name": "Remove rarest",
+      "text": "Each fully removed value lowers the unique count."
+    }
+  ]
+}

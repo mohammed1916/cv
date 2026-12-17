@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "448",
+  "patterns": [
+    {
+      "name": "Sign marking",
+      "text": "Mark presence by negating the slot of each value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Scan unmarked",
+      "text": "Positive slots reveal missing numbers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hash set",
+      "text": "Extra memory."
+    },
+    {
+      "name": "Sign marking",
+      "text": "Mark visited values in place."
+    },
+    {
+      "name": "Scan unmarked",
+      "text": "Positive slots are missing values."
+    }
+  ]
+}

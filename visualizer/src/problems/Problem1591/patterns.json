@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "1591",
+  "patterns": [
+    {
+      "name": "Bounding rectangles",
+      "text": "Each colour must have been printed as the rectangle spanning all its occurrences, so compute that bounding box per colour.",
+      "subpatterns": [
+        {
+          "name": "Covered cells imply order",
+          "text": "Any other colour inside a box must have been printed later than the box's colour."
+        }
+      ]
+    },
+    {
+      "name": "Dependency graph cycle detection",
+      "text": "Build edges from each colour to colours printed after it and check for a cycle; an acyclic graph means the grid is printable.",
+      "subpatterns": [
+        {
+          "name": "Kahn's algorithm",
+          "text": "Repeatedly remove colours with no remaining prerequisites and verify all are removed."
+        },
+        {
+          "name": "Peeling simulation",
+          "text": "Alternatively, repeatedly erase any rectangle whose cells are its own colour or already erased."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Guess print orders",
+      "text": "Trying all colour orders is factorial in the number of colours."
+    },
+    {
+      "name": "Derive each colour's rectangle",
+      "text": "Bounding boxes fix what every print must cover."
+    },
+    {
+      "name": "Turn overlaps into ordering constraints",
+      "text": "Colours inside another's box must come later, forming a directed graph."
+    },
+    {
+      "name": "Check for a cycle",
+      "text": "A topological sort succeeding proves a valid order exists."
+    }
+  ]
+}

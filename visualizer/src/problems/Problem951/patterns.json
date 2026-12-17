@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "951",
+  "patterns": [
+    {
+      "name": "Recursive structural match",
+      "text": "Two nodes match when values agree and children match either straight or swapped.",
+      "subpatterns": []
+    },
+    {
+      "name": "Canonical form",
+      "text": "Order children by value so equivalent trees serialize identically.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive compare",
+      "text": "Try both child pairings at every node."
+    },
+    {
+      "name": "Canonical form",
+      "text": "Order children consistently, then compare structurally."
+    }
+  ]
+}

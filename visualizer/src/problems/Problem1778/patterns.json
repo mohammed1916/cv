@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1778",
+  "patterns": [
+    {
+      "name": "DFS exploration",
+      "text": "Map the hidden grid by moving and backtracking.",
+      "subpatterns": []
+    },
+    {
+      "name": "BFS shortest path",
+      "text": "Run BFS on the discovered map.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS through the robot",
+      "text": "Impossible without teleporting."
+    },
+    {
+      "name": "Explore first then BFS",
+      "text": "Separates discovery from search."
+    }
+  ]
+}

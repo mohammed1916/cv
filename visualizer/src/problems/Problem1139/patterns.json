@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1139",
+  "patterns": [
+    {
+      "name": "Run-length tables",
+      "text": "Store consecutive ones leftward and upward at each cell.",
+      "subpatterns": [
+        {
+          "name": "Run lengths",
+          "text": "Count consecutive ones leftward and upward at each cell."
+        }
+      ]
+    },
+    {
+      "name": "Check borders",
+      "text": "For each size, verify the other two sides via tables.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check squares directly",
+      "text": "Scanning borders cell by cell is slow."
+    },
+    {
+      "name": "Run tables",
+      "text": "Use run lengths to test the four borders in O(1)."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1513",
+  "patterns": [
+    {
+      "name": "Run-length contribution",
+      "text": "Each run of ones contributes L(L+1)/2.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All substrings",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Run lengths",
+      "text": "Accumulate per run."
+    }
+  ]
+}

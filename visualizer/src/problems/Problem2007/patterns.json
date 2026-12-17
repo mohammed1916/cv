@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2007",
+  "patterns": [
+    {
+      "name": "Sorted greedy",
+      "text": "Smallest value must pair with its double.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all pairings",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sorted count map",
+      "text": "Linear after sort."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "626",
+  "similar": [
+    {
+      "number": 627,
+      "title": "Swap Sex of Employees",
+      "relation": "similar_to",
+      "pattern": "SQL row transformation"
+    }
+  ]
+}

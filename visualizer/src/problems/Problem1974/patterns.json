@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1974",
+  "patterns": [
+    {
+      "name": "Circular distance",
+      "text": "Move cost is min of clockwise and counter-clockwise.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate rotations",
+      "text": "Slow."
+    },
+    {
+      "name": "Min distance formula",
+      "text": "Add min(d, 26-d)+1 per char."
+    }
+  ]
+}

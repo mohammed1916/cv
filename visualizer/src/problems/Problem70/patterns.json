@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "70",
+  "patterns": [
+    {
+      "name": "Two-term recurrence",
+      "text": "The ways to reach a step equal the ways to reach the two steps below it, so only the last two values need storing.",
+      "subpatterns": [
+        {
+          "name": "Previous two steps",
+          "text": "Ways to a step equal ways to the two steps below."
+        }
+      ]
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Replace the full table with two variables that shift forward each iteration, using constant space.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Branching recursion is exponential."
+    },
+    {
+      "name": "Memo or table",
+      "text": "Storing each step makes it linear."
+    },
+    {
+      "name": "Two variables",
+      "text": "Only the last two values are needed."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2067",
+  "similar": [
+    {
+      "number": 1297,
+      "title": "Maximum Number of Occurrences of a Substring",
+      "relation": "similar_to",
+      "pattern": "fixed window counting"
+    },
+    {
+      "number": 438,
+      "title": "Find All Anagrams in a String",
+      "relation": "similar_to",
+      "pattern": "fixed size sliding window counts"
+    }
+  ]
+}

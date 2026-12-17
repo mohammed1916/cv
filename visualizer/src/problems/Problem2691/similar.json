@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2691",
+  "similar": [
+    {
+      "number": 2692,
+      "title": "Make Object Immutable",
+      "relation": "similar_to",
+      "pattern": "Proxy-based immutability"
+    },
+    {
+      "number": 2700,
+      "title": "Differences Between Two Objects",
+      "relation": "similar_to",
+      "pattern": "recursive nested object traversal"
+    }
+  ]
+}

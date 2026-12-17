@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "853",
+  "patterns": [
+    {
+      "name": "Sort by position",
+      "text": "Order cars from the target backwards so each car only interacts with the fleet ahead.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arrival time stack",
+      "text": "Keep arrival times; a car that would arrive sooner merges into the fleet in front.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Move cars."
+    },
+    {
+      "name": "Sort",
+      "text": "Order by position."
+    },
+    {
+      "name": "Stack",
+      "text": "Merge fleets by time."
+    }
+  ]
+}

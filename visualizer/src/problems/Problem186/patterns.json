@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "186",
+  "patterns": [
+    {
+      "name": "In-place double reversal",
+      "text": "Reverse the whole array, then each word.",
+      "subpatterns": [
+        {
+          "name": "Reverse all then words",
+          "text": "Two reversals restore word order."
+        }
+      ]
+    },
+    {
+      "name": "Two-pointer swap",
+      "text": "Swap characters from both ends of a range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Extra array",
+      "text": "Copying uses space."
+    },
+    {
+      "name": "Full reversal",
+      "text": "Reverse everything."
+    },
+    {
+      "name": "Word reversal",
+      "text": "Reverse each word in place."
+    }
+  ]
+}

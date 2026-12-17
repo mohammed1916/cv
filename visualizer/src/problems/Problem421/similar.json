@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "421",
+  "similar": [
+    {
+      "number": 1707,
+      "title": "Maximum XOR With an Element From Array",
+      "relation": "variation_of",
+      "pattern": "query version"
+    },
+    {
+      "number": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "relation": "similar_to",
+      "pattern": "trie"
+    }
+  ]
+}

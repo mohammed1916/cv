@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1899",
+  "patterns": [
+    {
+      "name": "Filter safe triplets",
+      "text": "Discard triplets with any coordinate exceeding the target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Coverage per coordinate",
+      "text": "Check each target coordinate is matched by some safe triplet.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try merge orders",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy filter",
+      "text": "Merging safe triplets never hurts."
+    }
+  ]
+}

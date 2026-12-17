@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1131",
+  "similar": [
+    {
+      "number": 1330,
+      "title": "Reverse Subarray To Maximize Array Value",
+      "relation": "similar_to",
+      "pattern": "absolute value expansion"
+    },
+    {
+      "number": 1014,
+      "title": "Best Sightseeing Pair",
+      "relation": "similar_to",
+      "pattern": "separable pair maximization"
+    }
+  ]
+}

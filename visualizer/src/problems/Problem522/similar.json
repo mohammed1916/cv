@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "522",
+  "similar": [
+    {
+      "number": 521,
+      "title": "Longest Uncommon Subsequence I",
+      "relation": "variation_of",
+      "pattern": "uncommon subsequence"
+    },
+    {
+      "number": 392,
+      "title": "Is Subsequence",
+      "relation": "similar_to",
+      "pattern": "two-pointer subsequence check"
+    },
+    {
+      "number": 524,
+      "title": "Longest Word in Dictionary through Deleting",
+      "relation": "similar_to",
+      "pattern": "subsequence test against candidates"
+    }
+  ]
+}

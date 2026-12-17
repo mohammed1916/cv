@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "80",
+  "patterns": [
+    {
+      "name": "Write pointer with a look-back check",
+      "text": "Keep a write position and accept a value only if it differs from the element two slots before the write position. This allows at most two copies of each value.",
+      "subpatterns": [
+        {
+          "name": "Compare two back",
+          "text": "Write only if the value differs from the one two places behind the write pointer."
+        }
+      ]
+    },
+    {
+      "name": "Stable in-place compaction",
+      "text": "Reading and writing share one array, with the reader always at or ahead of the writer. The first write-position elements form the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count runs",
+      "text": "Counting each run then writing works."
+    },
+    {
+      "name": "Extra array",
+      "text": "Copying allowed values uses space."
+    },
+    {
+      "name": "Look-back write",
+      "text": "One pass in place keeps at most two copies."
+    }
+  ]
+}

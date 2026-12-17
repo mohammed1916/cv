@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1265",
+  "patterns": [
+    {
+      "name": "Recursion stack",
+      "text": "Recurse to the end then print on return to get reverse order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sqrt blocks",
+      "text": "Save every k-th node to trade memory for repeated scans.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Print after recursing."
+    },
+    {
+      "name": "Sqrt blocks",
+      "text": "Reduce stack depth."
+    }
+  ]
+}

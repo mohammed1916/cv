@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2660",
+  "patterns": [
+    {
+      "name": "Score simulation with lookback",
+      "text": "Each throw's value is doubled when either of the two previous throws by that player was a ten.",
+      "subpatterns": [
+        {
+          "name": "Two-step window check",
+          "text": "Only positions i-1 and i-2 must be inspected for a strike."
+        }
+      ]
+    },
+    {
+      "name": "Comparison with tie result",
+      "text": "After summing both players, the outcome is the larger score or a draw when they are equal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direct scoring",
+      "text": "Sum each player's throws while checking the previous two values for a ten."
+    },
+    {
+      "name": "Shared helper",
+      "text": "Factor the scoring into one function applied to both players, then compare totals with a tie case."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1566",
+  "patterns": [
+    {
+      "name": "Shift comparison",
+      "text": "A block of length m repeats when each element equals the one m positions later, so periodicity is checked by comparing arr[i] and arr[i+m].",
+      "subpatterns": [
+        {
+          "name": "Streak counter",
+          "text": "Count consecutive matches and succeed when the streak reaches m*(k-1)."
+        }
+      ]
+    },
+    {
+      "name": "Brute-force window check",
+      "text": "For each start, comparing k blocks directly is simple and fits small inputs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare blocks per start",
+      "text": "Checking each start against k copies costs O(n m k) but is correct."
+    },
+    {
+      "name": "Single pass with period streak",
+      "text": "Counting consecutive matches at distance m detects the pattern in linear time."
+    }
+  ]
+}

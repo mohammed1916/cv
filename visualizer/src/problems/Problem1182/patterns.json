@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1182",
+  "patterns": [
+    {
+      "name": "Left and right sweeps",
+      "text": "Precompute the nearest index of each color from both directions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search alternative",
+      "text": "Store index lists per color and search near the query.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search per query",
+      "text": "Scan outward per query."
+    },
+    {
+      "name": "Precomputed sweeps",
+      "text": "Left and right passes give nearest colours."
+    }
+  ]
+}

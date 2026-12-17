@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1402",
+  "patterns": [
+    {
+      "name": "Sort descending greedy",
+      "text": "Add dishes from most satisfying while the running suffix sum stays positive."
+    },
+    {
+      "name": "Suffix sum gain",
+      "text": "Each added dish raises every earlier coefficient by one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Selecting and ordering dishes by search is exponential."
+    },
+    {
+      "name": "Sort descending",
+      "text": "Best dishes should be cooked last."
+    },
+    {
+      "name": "Suffix sum gain",
+      "text": "Keep adding while the running suffix sum stays positive."
+    }
+  ]
+}

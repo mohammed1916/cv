@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2100",
+  "patterns": [
+    {
+      "name": "Prefix run lengths",
+      "text": "Count non-increasing days ending at i and non-decreasing starting at i."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each day",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two run arrays",
+      "text": "Linear check."
+    }
+  ]
+}

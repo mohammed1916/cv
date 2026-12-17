@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "346",
+  "patterns": [
+    {
+      "name": "Running window sum",
+      "text": "Add the incoming value and subtract the one leaving the window.",
+      "subpatterns": [
+        {
+          "name": "Running sum",
+          "text": "Add new and subtract expired."
+        }
+      ]
+    },
+    {
+      "name": "Queue buffer",
+      "text": "A queue holds exactly the current window values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute",
+      "text": "Linear."
+    },
+    {
+      "name": "Queue buffer",
+      "text": "Window."
+    },
+    {
+      "name": "Running sum",
+      "text": "Constant."
+    }
+  ]
+}

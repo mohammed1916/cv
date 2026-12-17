@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2463",
+  "patterns": [
+    {
+      "name": "Sort both sides",
+      "text": "Sorted robots and factories let an optimal assignment be non-crossing."
+    },
+    {
+      "name": "Dynamic programming",
+      "text": "State is the next robot and next factory; choose how many consecutive robots this factory takes.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion",
+          "text": "Cache cost for each robot-factory pair."
+        },
+        {
+          "name": "Capacity loop",
+          "text": "Try assigning 0 up to limit robots to the current factory."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all matchings",
+      "text": "Enumerating assignments is exponential."
+    },
+    {
+      "name": "Sort and use non-crossing order",
+      "text": "Ordering means each factory serves a contiguous robot block."
+    },
+    {
+      "name": "DP over robot and factory",
+      "text": "Memoising state with a capacity loop gives polynomial time."
+    }
+  ]
+}

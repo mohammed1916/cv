@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "29",
+  "patterns": [
+    {
+      "name": "Doubling subtraction",
+      "text": "Subtract the largest shifted copy of the divisor that still fits, so each step removes a power-of-two multiple of the quotient.",
+      "subpatterns": [
+        {
+          "name": "Double the divisor",
+          "text": "Repeatedly doubling the divisor finds the biggest chunk to subtract."
+        }
+      ]
+    },
+    {
+      "name": "Bit-level arithmetic with sign care",
+      "text": "Work with absolute values in a wider range, track the sign separately, and handle the single overflow boundary explicitly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated subtraction",
+      "text": "Subtracting one divisor at a time is too slow."
+    },
+    {
+      "name": "Doubling chunks",
+      "text": "Subtracting doubled multiples makes it logarithmic."
+    },
+    {
+      "name": "Sign and limit handling",
+      "text": "Working in negatives or with sign flags avoids overflow at the edge."
+    }
+  ]
+}

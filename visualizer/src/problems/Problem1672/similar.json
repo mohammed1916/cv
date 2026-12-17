@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1672",
+  "similar": [
+    {
+      "number": 1295,
+      "title": "Find Numbers with Even Number of Digits",
+      "relation": "similar_to",
+      "pattern": "simple array scan"
+    },
+    {
+      "number": 1732,
+      "title": "Find the Highest Altitude",
+      "relation": "similar_to",
+      "pattern": "running max"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1943",
+  "patterns": [
+    {
+      "name": "Boundary sweep",
+      "text": "Accumulate color sums at boundaries.",
+      "subpatterns": [
+        {
+          "name": "Keep all boundaries",
+          "text": "Split segments even if sums equal."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per point",
+      "text": "Slow."
+    },
+    {
+      "name": "Sorted boundary map",
+      "text": "n log n."
+    }
+  ]
+}

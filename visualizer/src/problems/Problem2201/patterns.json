@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2201",
+  "patterns": [
+    {
+      "name": "Grid hashing",
+      "text": "Store dug cells in a set."
+    },
+    {
+      "name": "Rectangle check",
+      "text": "Check every cell of each artifact."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Mark grid",
+      "text": "Boolean grid of dug cells."
+    },
+    {
+      "name": "Verify artifacts",
+      "text": "Count fully uncovered ones."
+    }
+  ]
+}

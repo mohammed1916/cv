@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2570",
+  "patterns": [
+    {
+      "name": "Two-pointer merge",
+      "text": "Both inputs are sorted by id, so a merge walk combines matching ids in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash aggregation",
+      "text": "Alternatively, a map from id to summed value followed by sorting keys works.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Map then sort",
+      "text": "Summing into a dictionary is simple and O(n log n)."
+    },
+    {
+      "name": "Linear merge",
+      "text": "Exploiting sorted inputs merges in O(n + m)."
+    }
+  ]
+}

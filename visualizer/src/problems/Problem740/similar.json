@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "740",
+  "similar": [
+    {
+      "number": 198,
+      "title": "House Robber",
+      "relation": "variation_of",
+      "pattern": "skip-adjacent DP"
+    },
+    {
+      "number": 213,
+      "title": "House Robber II",
+      "relation": "similar_to",
+      "pattern": "take-or-skip DP"
+    }
+  ]
+}

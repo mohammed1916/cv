@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1870",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Feasibility is monotonic in speed, so search the smallest feasible speed.",
+      "subpatterns": [
+        {
+          "name": "Ceiling arithmetic",
+          "text": "Every leg but the last is rounded up to a whole hour."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try speeds upward",
+      "text": "Linear scan over speeds is too slow."
+    },
+    {
+      "name": "Monotonic predicate",
+      "text": "Binary search the speed using a time-check function."
+    }
+  ]
+}

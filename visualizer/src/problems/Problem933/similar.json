@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "933",
+  "similar": [
+    {
+      "number": 239,
+      "title": "Sliding Window Maximum",
+      "relation": "similar_to",
+      "pattern": "queue window"
+    }
+  ]
+}

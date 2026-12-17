@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "97",
+  "similar": [
+    { "number": 87, "title": "Scramble String", "relation": "similar_to", "pattern": "checking whether a string is built from pieces of two sources" },
+    { "number": 139, "title": "Word Break", "relation": "similar_to", "pattern": "segment-by-segment feasibility tracked in a table" },
+    { "number": 1143, "title": "Longest Common Subsequence", "relation": "similar_to", "pattern": "two-string table indexed by prefix lengths" }
+  ]
+}

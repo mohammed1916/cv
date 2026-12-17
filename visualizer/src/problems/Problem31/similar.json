@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "31",
+  "similar": [
+    { "number": 46, "title": "Permutations", "relation": "similar_to", "pattern": "enumerating arrangements in lexicographic order" },
+    { "number": 60, "title": "Permutation Sequence", "relation": "similar_to", "pattern": "ordering arrangements by counting factorial blocks" },
+    { "number": 556, "title": "Next Greater Element III", "relation": "variation_of", "pattern": "the same pivot, swap and reverse step on the digits of a number" }
+  ]
+}

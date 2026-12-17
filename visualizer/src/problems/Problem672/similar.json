@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "672",
+  "similar": [
+    {
+      "number": 319,
+      "title": "Bulb Switcher",
+      "relation": "variation_of",
+      "pattern": "toggle switches count"
+    },
+    {
+      "number": 1375,
+      "title": "Number of Times Binary String Is Prefix-Aligned",
+      "relation": "similar_to",
+      "pattern": "bulb state reasoning"
+    }
+  ]
+}

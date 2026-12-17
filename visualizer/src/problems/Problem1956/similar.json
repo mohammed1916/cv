@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1956",
+  "similar": [
+    {
+      "number": 1924,
+      "title": "Erect the Fence II",
+      "relation": "similar_to",
+      "pattern": "geometric enclosure"
+    },
+    {
+      "number": 1453,
+      "title": "Maximum Number of Darts Inside of a Circular Dartboard",
+      "relation": "similar_to",
+      "pattern": "geometric search for covering points"
+    }
+  ]
+}

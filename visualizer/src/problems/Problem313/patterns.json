@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "313",
+  "patterns": [
+    {
+      "name": "Multi-pointer merge",
+      "text": "Keep one pointer per prime into the result list and take the minimum candidate each step.",
+      "subpatterns": [
+        {
+          "name": "Multi pointers",
+          "text": "One pointer per prime."
+        }
+      ]
+    },
+    {
+      "name": "Deduplicate by advancing",
+      "text": "Advance every pointer that produced the chosen value to avoid repeats.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each number",
+      "text": "Slow."
+    },
+    {
+      "name": "Heap",
+      "text": "Works."
+    },
+    {
+      "name": "Multi-pointer",
+      "text": "Linear in k."
+    }
+  ]
+}

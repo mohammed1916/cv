@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2710",
+  "similar": [
+    {
+      "number": 58,
+      "title": "Length of Last Word",
+      "relation": "similar_to",
+      "pattern": "scanning backward from the end of a string"
+    }
+  ]
+}

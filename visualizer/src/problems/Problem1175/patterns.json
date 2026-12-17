@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1175",
+  "patterns": [
+    {
+      "name": "Prime count",
+      "text": "Count primes up to n with a sieve.",
+      "subpatterns": []
+    },
+    {
+      "name": "Factorial product",
+      "text": "Primes permute among prime positions and the rest among others; multiply the two factorials mod a prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sieve",
+      "text": "Count primes up to n."
+    },
+    {
+      "name": "Factorial product",
+      "text": "Multiply arrangements of primes and non-primes modulo a prime."
+    }
+  ]
+}

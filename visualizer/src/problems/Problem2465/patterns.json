@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2465",
+  "patterns": [
+    {
+      "name": "Sort and two pointers",
+      "text": "After sorting, pair the smallest with the largest moving inward."
+    },
+    {
+      "name": "Set of results",
+      "text": "Store each pair sum in a set and report its size.",
+      "subpatterns": [
+        {
+          "name": "Sum instead of average",
+          "text": "Comparing sums avoids floating point."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated min and max search",
+      "text": "Finding extremes each round costs quadratic time."
+    },
+    {
+      "name": "Sort once",
+      "text": "Sorting makes every pair available by pointers in linear time."
+    },
+    {
+      "name": "Hash distinct sums",
+      "text": "Using integer sums in a set counts distinct averages safely."
+    }
+  ]
+}

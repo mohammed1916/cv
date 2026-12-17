@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "110",
+  "patterns": [
+    {
+      "name": "Height with sentinel",
+      "text": "Return -1 from a subtree as soon as imbalance is found to short-circuit.",
+      "subpatterns": [
+        {
+          "name": "Minus one sentinel",
+          "text": "A special height value signals imbalance early."
+        }
+      ]
+    },
+    {
+      "name": "Postorder check",
+      "text": "Compare child heights after both are computed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Height per node",
+      "text": "Recomputing heights is quadratic."
+    },
+    {
+      "name": "Postorder heights",
+      "text": "Return heights once from below."
+    },
+    {
+      "name": "Early sentinel",
+      "text": "Propagate failure upward immediately."
+    }
+  ]
+}

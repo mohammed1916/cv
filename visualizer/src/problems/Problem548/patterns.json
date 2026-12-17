@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "548",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "Precompute running totals so any segment sum is a constant-time subtraction, which makes testing many cut positions affordable.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fix the middle cut",
+      "text": "Fix the middle cut, record every equal-half sum achievable on the left in a set, then scan the right side for a matching equal-half sum.",
+      "subpatterns": [
+        {
+          "name": "Hash set meet in the middle",
+          "text": "Storing left candidates in a set turns the right-side check into a lookup instead of a nested loop."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all three cuts",
+      "text": "Enumerating every triple of cut positions and summing each part is far too slow for long arrays."
+    },
+    {
+      "name": "Prefix sums for segments",
+      "text": "Prefix sums remove the inner summation so each triple costs constant time, though there are still cubic triples."
+    },
+    {
+      "name": "Fix the middle cut",
+      "text": "Fixing the middle cut and splitting both sides independently with a set drops the work to quadratic time."
+    }
+  ]
+}

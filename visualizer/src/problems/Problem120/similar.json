@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "120",
+  "similar": [
+    {
+      "number": 64,
+      "title": "Minimum Path Sum",
+      "relation": "similar_to",
+      "pattern": "grid min-path DP"
+    },
+    {
+      "number": 931,
+      "title": "Minimum Falling Path Sum",
+      "relation": "similar_to",
+      "pattern": "row-by-row min DP"
+    }
+  ]
+}

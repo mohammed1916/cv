@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1583",
+  "patterns": [
+    {
+      "name": "Preference rank lookup",
+      "text": "Convert each preference list into a rank table so that comparing how much a person likes two others is a constant-time lookup.",
+      "subpatterns": [
+        {
+          "name": "Rank matrix",
+          "text": "Store for every person the index of each friend in their list."
+        }
+      ]
+    },
+    {
+      "name": "Pair mapping and simulation",
+      "text": "Record each person's partner, then for every person check friends they prefer over their partner for mutual preference.",
+      "subpatterns": [
+        {
+          "name": "Early stop per person",
+          "text": "Stop scanning once one qualifying friend is found because a person is counted once."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated list scans",
+      "text": "Searching preference lists for positions inside nested loops adds an extra linear factor."
+    },
+    {
+      "name": "Precompute ranks",
+      "text": "A rank matrix makes every preference comparison constant time."
+    },
+    {
+      "name": "Check preferred friends only",
+      "text": "Looping only over friends ranked above the partner and stopping on the first hit yields a quadratic solution."
+    }
+  ]
+}

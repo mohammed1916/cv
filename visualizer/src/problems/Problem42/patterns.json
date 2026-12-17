@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "42",
+  "patterns": [
+    {
+      "name": "Two pointers with running maxima",
+      "text": "Move the pointer on the lower side inward, because the best wall on that side is already known and the water level there is fixed.",
+      "subpatterns": [
+        {
+          "name": "Water bounded by smaller max",
+          "text": "Water above a bar is the smaller of its side maxima minus its height."
+        }
+      ]
+    },
+    {
+      "name": "Precomputed left and right maxima",
+      "text": "The water above a bar is the smaller of its left and right maxima minus its own height, which can be computed in two prefix passes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-bar scan",
+      "text": "Searching both sides for each bar is quadratic."
+    },
+    {
+      "name": "Prefix and suffix maxima",
+      "text": "Precomputed maxima give linear time with extra arrays."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Moving the side with the smaller maximum needs only constant space."
+    }
+  ]
+}

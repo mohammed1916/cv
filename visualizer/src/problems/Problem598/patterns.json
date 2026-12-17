@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "598",
+  "patterns": [
+    {
+      "name": "Intersection of prefixes",
+      "text": "Every operation covers a top-left rectangle, so the max count area is the min rows times min cols.",
+      "subpatterns": []
+    },
+    {
+      "name": "Skip simulation",
+      "text": "Avoid building the matrix by reasoning about overlap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate grid",
+      "text": "Too big."
+    },
+    {
+      "name": "Intersection",
+      "text": "Min dims."
+    }
+  ]
+}

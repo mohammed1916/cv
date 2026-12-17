@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1776",
+  "similar": [
+    {
+      "number": 853,
+      "title": "Car Fleet",
+      "relation": "variation_of",
+      "pattern": "cars merging"
+    },
+    {
+      "number": 84,
+      "title": "Largest Rectangle in Histogram",
+      "relation": "similar_to",
+      "pattern": "monotonic stack"
+    }
+  ]
+}

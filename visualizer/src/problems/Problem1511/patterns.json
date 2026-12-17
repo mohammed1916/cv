@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1511",
+  "patterns": [
+    {
+      "name": "Monthly conditional sums",
+      "text": "Spend per month with HAVING.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join and filter",
+      "text": "Price times quantity."
+    },
+    {
+      "name": "Both months",
+      "text": "Require both totals >= 100."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "718",
+  "patterns": [
+    {
+      "name": "Suffix match DP",
+      "text": "dp[i][j] is the length of the common run ending at i and j, reset on mismatch.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track the maximum",
+      "text": "The answer is the largest cell value seen.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Checking every pair of start points is cubic."
+    },
+    {
+      "name": "Common-suffix DP",
+      "text": "Extend the match length from the previous diagonal cell."
+    },
+    {
+      "name": "Track the max",
+      "text": "Record the largest cell value while filling the table."
+    }
+  ]
+}

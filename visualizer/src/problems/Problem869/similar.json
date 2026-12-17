@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "869",
+  "similar": [
+    {
+      "number": 242,
+      "title": "Valid Anagram",
+      "relation": "similar_to",
+      "pattern": "compare digit signatures"
+    },
+    {
+      "number": 231,
+      "title": "Power of Two",
+      "relation": "similar_to",
+      "pattern": "enumerate powers of two"
+    }
+  ]
+}

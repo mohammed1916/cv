@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1413",
+  "patterns": [
+    {
+      "name": "Minimum prefix",
+      "text": "Track the lowest running sum. The start value must lift that lowest point to at least one."
+    },
+    {
+      "name": "Offset",
+      "text": "Start value is one minus that minimum, at least 1."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try start values",
+      "text": "Increasing the start until valid is slow."
+    },
+    {
+      "name": "Minimum prefix",
+      "text": "One pass finds the lowest running sum to offset."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2526",
+  "patterns": [
+    {
+      "name": "Streak counter",
+      "text": "Track how many recent values in a row equal the target."
+    },
+    {
+      "name": "Stream design",
+      "text": "Each add updates the counter and answers in constant time."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store all values",
+      "text": "Keeping the full stream and rechecking k values wastes memory and time."
+    },
+    {
+      "name": "Single counter",
+      "text": "A counter that resets on mismatch is enough."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1560",
+  "similar": [
+    {
+      "number": 1450,
+      "title": "Number of Students Doing Homework at a Given Time",
+      "relation": "similar_to",
+      "pattern": "counting coverage of positions by ranges"
+    }
+  ]
+}

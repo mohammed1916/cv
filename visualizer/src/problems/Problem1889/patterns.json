@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1889",
+  "patterns": [
+    {
+      "name": "Sort and binary search",
+      "text": "For each supplier's sorted boxes, find the package range each box covers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Waste per box is box size times count minus package sum in range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Assign per package",
+      "text": "Search each package; package times boxes."
+    },
+    {
+      "name": "Jump by boxes",
+      "text": "Iterate boxes and binary search boundaries; total work tied to box count."
+    }
+  ]
+}

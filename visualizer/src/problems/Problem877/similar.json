@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "877",
+  "similar": [
+    {
+      "number": 486,
+      "title": "Predict the Winner",
+      "relation": "variation_of",
+      "pattern": "interval game DP"
+    },
+    {
+      "number": 1140,
+      "title": "Stone Game II",
+      "relation": "similar_to",
+      "pattern": "game DP"
+    },
+    {
+      "number": 1690,
+      "title": "Stone Game VII",
+      "relation": "similar_to",
+      "pattern": "interval game DP"
+    }
+  ]
+}

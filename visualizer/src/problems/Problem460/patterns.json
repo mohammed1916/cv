@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "460",
+  "patterns": [
+    {
+      "name": "Frequency buckets",
+      "text": "Group keys by use count in ordered lists to find the least-used quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track minimum frequency",
+      "text": "Maintain the current minimum count so eviction targets the right bucket.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for least frequent",
+      "text": "Linear eviction."
+    },
+    {
+      "name": "Frequency buckets",
+      "text": "Group keys by count."
+    },
+    {
+      "name": "Track min frequency",
+      "text": "Evict from that bucket in O(1)."
+    }
+  ]
+}

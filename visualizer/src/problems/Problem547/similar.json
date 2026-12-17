@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "547",
+  "similar": [
+    {
+      "number": 200,
+      "title": "Number of Islands",
+      "relation": "similar_to",
+      "pattern": "connected components"
+    },
+    {
+      "number": 323,
+      "title": "Number of Connected Components in an Undirected Graph",
+      "relation": "variation_of",
+      "pattern": "component counting"
+    },
+    {
+      "number": 684,
+      "title": "Redundant Connection",
+      "relation": "similar_to",
+      "pattern": "union-find"
+    }
+  ]
+}

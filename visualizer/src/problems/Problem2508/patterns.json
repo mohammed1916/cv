@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2508",
+  "patterns": [
+    {
+      "name": "Odd-degree vertices",
+      "text": "With at most two new edges, only zero, two, or four odd-degree nodes can be repaired."
+    },
+    {
+      "name": "Case analysis",
+      "text": "Pair odd nodes directly when not already adjacent, or route both through a third node.",
+      "subpatterns": [
+        {
+          "name": "Edge lookup set",
+          "text": "Store existing edges in a set for constant-time adjacency checks."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try edge additions",
+      "text": "Testing every pair of new edges is far too slow."
+    },
+    {
+      "name": "Count odd degrees",
+      "text": "Restricting attention to odd nodes leaves a handful of cases."
+    },
+    {
+      "name": "Check each case",
+      "text": "Verifying the two or three possible pairings with a set decides the answer."
+    }
+  ]
+}

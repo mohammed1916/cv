@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1775",
+  "similar": [
+    {
+      "number": 1798,
+      "title": "Maximum Number of Consecutive Values You Can Make",
+      "relation": "similar_to",
+      "pattern": "greedy on coin values"
+    },
+    {
+      "number": 2499,
+      "title": "Minimum Total Cost to Make Arrays Unequal",
+      "relation": "similar_to",
+      "pattern": "greedy fixing arrays"
+    }
+  ]
+}

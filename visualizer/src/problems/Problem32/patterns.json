@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "32",
+  "patterns": [
+    {
+      "name": "Stack of unmatched indices",
+      "text": "Push the index of each open bracket and pop on a close bracket; the gap between the remaining stack top and the current index is a valid run.",
+      "subpatterns": [
+        {
+          "name": "Base index on the stack",
+          "text": "Keep the last unmatched position as the baseline for measuring lengths."
+        }
+      ]
+    },
+    {
+      "name": "Two-pass counting",
+      "text": "Scanning left to right and right to left with two counters finds the longest balanced run without storing any positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Validating all substrings is cubic."
+    },
+    {
+      "name": "DP on ending index",
+      "text": "Lengths ending at each closer build on earlier ones."
+    },
+    {
+      "name": "Stack or two-way counting",
+      "text": "A stack of indices or two counter passes finds the answer in linear time."
+    }
+  ]
+}

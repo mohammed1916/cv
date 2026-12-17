@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "491",
+  "patterns": [
+    {
+      "name": "Backtracking by index",
+      "text": "Extend the current sequence with later elements that keep it non-decreasing.",
+      "subpatterns": []
+    },
+    {
+      "name": "Per-level dedup set",
+      "text": "Skip values already used at the same depth to avoid duplicate results.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subsets",
+      "text": "Exponential with duplicates."
+    },
+    {
+      "name": "Backtracking by index",
+      "text": "Extend non-decreasing."
+    },
+    {
+      "name": "Per-level dedup",
+      "text": "Avoid repeats."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "number": "68",
+  "similar": [
+    { "number": 151, "title": "Reverse Words in a String", "relation": "similar_to", "pattern": "splitting text into words and rebuilding it with spacing" },
+    { "number": 58, "title": "Length of Last Word", "relation": "similar_to", "pattern": "word boundary scanning in a line of text" }
+  ]
+}

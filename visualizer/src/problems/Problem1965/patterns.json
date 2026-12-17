@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1965",
+  "patterns": [
+    {
+      "name": "Symmetric difference",
+      "text": "Find ids present in only one table.",
+      "subpatterns": [
+        {
+          "name": "Union then count",
+          "text": "Union ids and keep those seen once."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two anti-joins",
+      "text": "Left join each side and union."
+    },
+    {
+      "name": "Group by count",
+      "text": "Union all ids and keep count one."
+    }
+  ]
+}

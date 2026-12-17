@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "287",
+  "patterns": [
+    {
+      "name": "Floyd cycle detection",
+      "text": "Treat value as next index; the cycle entry is the duplicate.",
+      "subpatterns": [
+        {
+          "name": "Index as pointer",
+          "text": "Values form a linked list with a cycle."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on count",
+      "text": "Count values at most mid to decide which half holds the duplicate.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Modifies input."
+    },
+    {
+      "name": "Count search",
+      "text": "n log n."
+    },
+    {
+      "name": "Floyd",
+      "text": "Linear constant space."
+    }
+  ]
+}

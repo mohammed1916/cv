@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1615",
+  "patterns": [
+    {
+      "name": "Degree counting",
+      "text": "Each node's degree counts its roads, and a pair's rank is the sum of the two degrees.",
+      "subpatterns": [
+        {
+          "name": "Shared edge correction",
+          "text": "Subtract one when the two cities are directly connected, since that road was counted twice."
+        }
+      ]
+    },
+    {
+      "name": "Pair enumeration",
+      "text": "With small n, checking every pair of cities with an adjacency matrix lookup is enough.",
+      "subpatterns": [
+        {
+          "name": "Top-degree candidates",
+          "text": "Only the highest and second-highest degree groups can produce the answer, enabling a faster variant."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per pair",
+      "text": "Recounting roads for each pair is slow."
+    },
+    {
+      "name": "Precompute degrees",
+      "text": "Degrees plus an adjacency set make each pair O(1)."
+    },
+    {
+      "name": "Restrict to top degrees",
+      "text": "Limiting pairs to the top degree groups lowers the work on large graphs."
+    }
+  ]
+}

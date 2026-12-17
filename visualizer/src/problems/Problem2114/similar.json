@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2114",
+  "similar": [
+    {
+      "number": 434,
+      "title": "Number of Segments in a String",
+      "relation": "similar_to",
+      "pattern": "word counting"
+    },
+    {
+      "number": 58,
+      "title": "Length of Last Word",
+      "relation": "similar_to",
+      "pattern": "string scanning"
+    }
+  ]
+}

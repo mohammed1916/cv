@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "840",
+  "patterns": [
+    {
+      "name": "Window check",
+      "text": "Check every 3x3 window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fixed properties",
+      "text": "Center must be 5 and values 1..9 distinct.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check windows",
+      "text": "Test every 3x3."
+    },
+    {
+      "name": "Fixed properties",
+      "text": "Use magic square rules."
+    }
+  ]
+}

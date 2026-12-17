@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2203",
+  "patterns": [
+    {
+      "name": "Three Dijkstras",
+      "text": "From src1, from src2, and to dest on the reversed graph.",
+      "subpatterns": [
+        {
+          "name": "Meeting node",
+          "text": "Minimise sum over the junction node."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate paths",
+      "text": "Overcounts shared edges."
+    },
+    {
+      "name": "Junction node",
+      "text": "Paths merge at one node."
+    },
+    {
+      "name": "Three runs",
+      "text": "Combine distances."
+    }
+  ]
+}

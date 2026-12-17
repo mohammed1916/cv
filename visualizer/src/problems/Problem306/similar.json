@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "number": "306",
+  "similar": [
+    {
+      "number": 842,
+      "title": "Split Array into Fibonacci Sequence",
+      "relation": "variation_of",
+      "pattern": "Fibonacci-like split"
+    },
+    {
+      "number": 93,
+      "title": "Restore IP Addresses",
+      "relation": "similar_to",
+      "pattern": "string partition backtracking"
+    }
+  ]
+}
+

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1727",
+  "patterns": [
+    {
+      "name": "Column heights",
+      "text": "Consecutive ones per column."
+    },
+    {
+      "name": "Sort row heights",
+      "text": "Rearranged columns let you sort descending."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Infeasible."
+    },
+    {
+      "name": "Heights + sort",
+      "text": "O(mn log n)."
+    }
+  ]
+}

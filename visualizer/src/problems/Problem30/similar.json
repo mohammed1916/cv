@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "30",
+  "similar": [
+    { "number": 76, "title": "Minimum Window Substring", "relation": "similar_to", "pattern": "a sliding window with counts of required pieces" },
+    { "number": 438, "title": "Find All Anagrams in a String", "relation": "similar_to", "pattern": "fixed-size window that compares a count signature" },
+    { "number": 3, "title": "Longest Substring Without Repeating Characters", "relation": "similar_to", "pattern": "a window that expands and shrinks while tracking validity" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "3732",
+  "similar": [
+    { "number": 628, "title": "Maximum Product of Three Numbers", "relation": "variation_of", "pattern": "sort, then compare the two smallest with the largest" },
+    { "number": 1464, "title": "Maximum Product of Two Elements in an Array", "relation": "similar_to", "pattern": "two largest values, with negative pairs handled by the two smallest" },
+    { "number": 152, "title": "Maximum Product Subarray", "relation": "similar_to", "pattern": "track the largest and smallest product, since a negative flips the sign" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2143",
+  "patterns": [
+    {
+      "name": "Dynamic programming",
+      "text": "For each right end, count ways keyed by the running balance difference.",
+      "subpatterns": [
+        {
+          "name": "Balance map",
+          "text": "Carry counts for each balance, starting new ranges at each index."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate ranges and picks",
+      "text": "Exponential picks per range."
+    },
+    {
+      "name": "Balance DP",
+      "text": "Extend balances index by index and add zero balances to the answer."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "781",
+  "similar": [
+    {
+      "number": 2244,
+      "title": "Minimum Rounds to Complete All Tasks",
+      "relation": "similar_to",
+      "pattern": "grouping counts by ceil"
+    },
+    {
+      "number": 914,
+      "title": "X of a Kind in a Deck of Cards",
+      "relation": "similar_to",
+      "pattern": "group by count"
+    }
+  ]
+}

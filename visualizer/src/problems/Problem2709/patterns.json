@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2709",
+  "patterns": [
+    {
+      "name": "Union-find connectivity",
+      "text": "Indices that share a factor are merged into a component, and traversal is possible exactly when one component remains.",
+      "subpatterns": [
+        {
+          "name": "Path compression",
+          "text": "Compressing paths keeps find operations nearly constant."
+        }
+      ]
+    },
+    {
+      "name": "Prime factor hubs",
+      "text": "Instead of comparing all pairs, each number is linked to a node for each of its prime factors, so numbers sharing a prime connect through that hub.",
+      "subpatterns": [
+        {
+          "name": "Smallest prime factor sieve",
+          "text": "A sieve of smallest prime factors factorises every value quickly."
+        },
+        {
+          "name": "Value one is isolated",
+          "text": "A value of 1 has no prime factor and cannot connect, so any 1 in a multi-element array breaks connectivity."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise gcd edges",
+      "text": "Checking gcd for all pairs builds the graph but is quadratic."
+    },
+    {
+      "name": "Factor each number",
+      "text": "Prime factors reveal every possible shared divisor without pairwise checks."
+    },
+    {
+      "name": "Union through prime nodes",
+      "text": "Merging each index with its primes gives a near-linear connectivity test."
+    }
+  ]
+}

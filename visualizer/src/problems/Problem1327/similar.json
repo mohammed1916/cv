@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1327",
+  "similar": [
+    {
+      "number": 1280,
+      "title": "Students and Examinations",
+      "relation": "similar_to",
+      "pattern": "join aggregate"
+    },
+    {
+      "number": 1251,
+      "title": "Average Selling Price",
+      "relation": "similar_to",
+      "pattern": "date filter"
+    }
+  ]
+}

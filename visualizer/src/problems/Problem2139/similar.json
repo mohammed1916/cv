@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2139",
+  "similar": [
+    {
+      "number": 991,
+      "title": "Broken Calculator",
+      "relation": "similar_to",
+      "pattern": "work backwards from the target"
+    },
+    {
+      "number": 397,
+      "title": "Integer Replacement",
+      "relation": "similar_to",
+      "pattern": "halve or step by one"
+    }
+  ]
+}

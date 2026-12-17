@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1885",
+  "similar": [
+    {
+      "number": 2563,
+      "title": "Count the Number of Fair Pairs",
+      "relation": "similar_to",
+      "pattern": "sorted pair counting"
+    },
+    {
+      "number": 167,
+      "title": "Two Sum II - Input Array Is Sorted",
+      "relation": "similar_to",
+      "pattern": "two pointers on sorted values"
+    }
+  ]
+}

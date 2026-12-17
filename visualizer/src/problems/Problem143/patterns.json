@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "143",
+  "patterns": [
+    {
+      "name": "Find middle",
+      "text": "Use slow/fast pointers to split the list.",
+      "subpatterns": [
+        {
+          "name": "Split at middle",
+          "text": "Fast and slow pointers find the middle."
+        }
+      ]
+    },
+    {
+      "name": "Reverse and weave",
+      "text": "Reverse the second half and alternate nodes from both halves.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Array copy",
+      "text": "Storing nodes uses space."
+    },
+    {
+      "name": "Find middle",
+      "text": "Split the list."
+    },
+    {
+      "name": "Reverse and weave",
+      "text": "Reverse the second half and interleave."
+    }
+  ]
+}

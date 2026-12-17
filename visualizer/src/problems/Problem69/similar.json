@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "69",
+  "similar": [
+    { "number": 367, "title": "Valid Perfect Square", "relation": "variation_of", "pattern": "the same midpoint test on squares, asking only whether a square matches" },
+    { "number": 35, "title": "Search Insert Position", "relation": "similar_to", "pattern": "binary search over a monotone predicate" },
+    { "number": 374, "title": "Guess Number Higher or Lower", "relation": "similar_to", "pattern": "halving a range using a comparison result" }
+  ]
+}

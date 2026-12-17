@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "205",
+  "patterns": [
+    {
+      "name": "Two-way map",
+      "text": "Keep forward and backward maps to enforce a one-to-one pairing.",
+      "subpatterns": [
+        {
+          "name": "Forward and back maps",
+          "text": "Both directions must be consistent."
+        }
+      ]
+    },
+    {
+      "name": "First-seen index",
+      "text": "Compare the first-occurrence index of each paired character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "One map",
+      "text": "Misses many-to-one."
+    },
+    {
+      "name": "Two maps",
+      "text": "Check both ways."
+    },
+    {
+      "name": "First-seen index",
+      "text": "Compare first positions."
+    }
+  ]
+}

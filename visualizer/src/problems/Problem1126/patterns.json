@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1126",
+  "patterns": [
+    {
+      "name": "Per-event average",
+      "text": "Compute average occurrences per event type.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count above average",
+      "text": "Keep businesses exceeding average on more than one event.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Event average",
+      "text": "Compute average occurrences per event type."
+    },
+    {
+      "name": "Count above",
+      "text": "Keep businesses above average in more than one type."
+    }
+  ]
+}

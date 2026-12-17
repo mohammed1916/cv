@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "number": "518",
+  "patterns": [
+    {
+      "name": "Unbounded knapsack counting",
+      "text": "dp[amount] counts ways to form that amount, and each coin adds dp[amount - coin] because a coin may be reused any number of times.",
+      "subpatterns": [
+        {
+          "name": "One-dimensional table",
+          "text": "Updating amounts in increasing order inside each coin lets the same coin repeat."
+        },
+        {
+          "name": "Base way",
+          "text": "dp[0] equals one because the empty selection forms amount zero."
+        }
+      ]
+    },
+    {
+      "name": "Coin-outer loop order",
+      "text": "Looping coins outside the amounts counts combinations rather than ordered sequences, since each coin set is built in a fixed coin order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive choice tree",
+      "text": "Recursing on take or skip per coin explores exponential branches."
+    },
+    {
+      "name": "Memoise coin and amount",
+      "text": "Caching by coin index and remaining amount solves each state once."
+    },
+    {
+      "name": "Two-dimensional table",
+      "text": "Filling by coin and amount gives the count bottom-up."
+    },
+    {
+      "name": "One-dimensional rolling",
+      "text": "Coin-outer loops over a single array keep the count with linear memory."
+    }
+  ]
+}

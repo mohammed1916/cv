@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1756",
+  "patterns": [
+    {
+      "name": "Design",
+      "text": "Fetching the k-th element moves it to the back.",
+      "subpatterns": []
+    },
+    {
+      "name": "Square-root decomposition",
+      "text": "Buckets of about sqrt(n) keep lookup and removal cheap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain list",
+      "text": "Each fetch costs linear time."
+    },
+    {
+      "name": "Bucketed list",
+      "text": "Locate and remove in about sqrt(n) per fetch."
+    }
+  ]
+}

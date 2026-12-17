@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "126",
+  "patterns": [
+    {
+      "name": "Layered BFS with parents",
+      "text": "BFS by level, recording every parent that reaches a word at its shortest distance.",
+      "subpatterns": [
+        {
+          "name": "Parents by layer",
+          "text": "Record all predecessors of each word within one BFS layer."
+        }
+      ]
+    },
+    {
+      "name": "Backtrack paths",
+      "text": "Rebuild all shortest sequences from the end word via parent links.",
+      "subpatterns": []
+    },
+    {
+      "name": "Wildcard buckets",
+      "text": "Group words by patterns with one letter masked to find neighbours fast.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS all paths",
+      "text": "Unbounded search is hopeless."
+    },
+    {
+      "name": "BFS distances",
+      "text": "Layers reveal shortest lengths."
+    },
+    {
+      "name": "Parents and backtracking",
+      "text": "Rebuild only shortest paths from recorded parents."
+    }
+  ]
+}

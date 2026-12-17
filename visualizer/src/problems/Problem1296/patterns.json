@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1296",
+  "patterns": [
+    {
+      "name": "Greedy from smallest",
+      "text": "The smallest remaining number must start a group.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count map",
+      "text": "Decrement counts for each run of k consecutive values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count map",
+      "text": "Tally values."
+    },
+    {
+      "name": "Greedy",
+      "text": "Start sequences at the smallest."
+    }
+  ]
+}

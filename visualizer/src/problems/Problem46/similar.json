@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "46",
+  "similar": [
+    { "number": 47, "title": "Permutations II", "relation": "variation_of", "pattern": "the same choose-unused and undo backtracking with repeated values" },
+    { "number": 31, "title": "Next Permutation", "relation": "similar_to", "pattern": "reasoning about the ordering of permutations" },
+    { "number": 78, "title": "Subsets", "relation": "similar_to", "pattern": "building a family of results by recursing and undoing choices" }
+  ]
+}

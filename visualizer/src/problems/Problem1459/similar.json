@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1459",
+  "similar": [
+    {
+      "number": 223,
+      "title": "Rectangle Area",
+      "relation": "similar_to",
+      "pattern": "area from two corners"
+    },
+    {
+      "number": 1294,
+      "title": "Weather Type in Each Country",
+      "relation": "similar_to",
+      "pattern": "SQL computed columns"
+    }
+  ]
+}

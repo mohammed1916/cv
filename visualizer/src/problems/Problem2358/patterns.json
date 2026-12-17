@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2358",
+  "patterns": [
+    {
+      "name": "Greedy grouping",
+      "text": "After sorting, groups of sizes 1, 2, 3 ... satisfy both strict increase conditions automatically."
+    },
+    {
+      "name": "Triangular numbers",
+      "text": "The answer is the largest k with k(k+1)/2 at most n, so the actual grades do not matter.",
+      "subpatterns": [
+        {
+          "name": "Binary search or formula",
+          "text": "k can be found by binary search or the quadratic formula."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search arrangements",
+      "text": "Trying different partitions of grades is exponential."
+    },
+    {
+      "name": "Sort and grow groups by one",
+      "text": "Smallest-first groups of increasing size satisfy sum and count rules together."
+    },
+    {
+      "name": "Solve for k directly",
+      "text": "Only the count n matters, so a triangular-number bound gives the answer in constant time."
+    }
+  ]
+}

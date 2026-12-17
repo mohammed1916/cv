@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1064",
+  "patterns": [
+    {
+      "name": "Monotone difference",
+      "text": "With distinct sorted values, nums[i]-i never decreases, enabling binary search.",
+      "subpatterns": [
+        {
+          "name": "Value minus index",
+          "text": "Because values are distinct sorted integers, nums[i] - i never decreases."
+        }
+      ]
+    },
+    {
+      "name": "Leftmost match",
+      "text": "Keep searching left after a hit to return the smallest index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Checking every index works in O(n)."
+    },
+    {
+      "name": "Binary search leftmost",
+      "text": "Monotone value-minus-index allows binary search for the first zero."
+    }
+  ]
+}

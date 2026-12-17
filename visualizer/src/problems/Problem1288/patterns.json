@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1288",
+  "patterns": [
+    {
+      "name": "Sort start asc, end desc",
+      "text": "This order makes covering intervals come first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track max end",
+      "text": "An interval is covered if its end does not exceed the largest end seen.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort intervals",
+      "text": "Start ascending, end descending."
+    },
+    {
+      "name": "Max end",
+      "text": "Skip covered intervals."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1983",
+  "patterns": [
+    {
+      "name": "Prefix difference",
+      "text": "Equal sums mean equal prefix difference.",
+      "subpatterns": [
+        {
+          "name": "First occurrence",
+          "text": "Store earliest index per difference."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Hash of differences",
+      "text": "Linear."
+    }
+  ]
+}

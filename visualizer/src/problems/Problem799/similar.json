@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "799",
+  "similar": [
+    {
+      "number": 118,
+      "title": "Pascal's Triangle",
+      "relation": "similar_to",
+      "pattern": "row propagation"
+    },
+    {
+      "number": 120,
+      "title": "Triangle",
+      "relation": "similar_to",
+      "pattern": "triangle DP"
+    }
+  ]
+}

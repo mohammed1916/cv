@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "977",
+  "patterns": [
+    {
+      "name": "Two pointers from ends",
+      "text": "Largest squares sit at the ends; fill the result from the back.",
+      "subpatterns": []
+    },
+    {
+      "name": "Merge view",
+      "text": "Negative and non-negative halves are two sorted lists to merge.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Square then sort",
+      "text": "Extra sort."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Fill from ends."
+    }
+  ]
+}

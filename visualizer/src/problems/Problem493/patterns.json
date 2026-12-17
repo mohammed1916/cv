@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "493",
+  "patterns": [
+    {
+      "name": "Merge sort counting",
+      "text": "Count qualifying cross pairs between sorted halves before merging.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary indexed tree",
+      "text": "Insert values in order and query counts above a threshold using compressed ranks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Merge sort counting",
+      "text": "Count across halves."
+    },
+    {
+      "name": "Fenwick tree",
+      "text": "Count by value."
+    }
+  ]
+}

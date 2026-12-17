@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2386",
+  "similar": [
+    {
+      "number": 373,
+      "title": "Find K Pairs with Smallest Sums",
+      "relation": "similar_to",
+      "pattern": "heap expansion of candidate sums"
+    },
+    {
+      "number": 1439,
+      "title": "Find the Kth Smallest Sum of a Matrix With Sorted Rows",
+      "relation": "similar_to",
+      "pattern": "kth smallest generated sum"
+    }
+  ]
+}

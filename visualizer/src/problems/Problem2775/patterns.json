@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2775",
+  "patterns": [
+    {
+      "name": "Recursive value transform",
+      "text": "Walk nested objects and arrays and rebuild each value, replacing undefined with null.",
+      "subpatterns": [
+        {
+          "name": "Arrays and objects alike",
+          "text": "Iterate over keys of both containers with the same recursive call."
+        }
+      ]
+    },
+    {
+      "name": "Type check per value",
+      "text": "Decide at each node whether it is undefined, a container to recurse into, or a primitive to keep.",
+      "subpatterns": [
+        {
+          "name": "Null is kept",
+          "text": "null is already the target value and must not be treated as an object."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Replace top level only",
+      "text": "A shallow loop misses undefined values deep inside the structure."
+    },
+    {
+      "name": "Recurse into containers",
+      "text": "Recursion visits every nested value once."
+    },
+    {
+      "name": "Fresh output",
+      "text": "Building a new value avoids mutating the caller's object."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "634",
+  "patterns": [
+    {
+      "name": "Derangement recurrence",
+      "text": "D(n) = (n-1)(D(n-1)+D(n-2)).",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Reduce each step modulo the given prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Recurrence",
+      "text": "Derangements."
+    },
+    {
+      "name": "Modulo",
+      "text": "Large."
+    }
+  ]
+}

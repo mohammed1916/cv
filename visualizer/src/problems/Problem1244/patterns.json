@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1244",
+  "patterns": [
+    {
+      "name": "Score map",
+      "text": "Store each player's score in a hash map.",
+      "subpatterns": []
+    },
+    {
+      "name": "Top-K via heap or sort",
+      "text": "Select the K largest scores with a min-heap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Score map",
+      "text": "Store scores."
+    },
+    {
+      "name": "Top K",
+      "text": "Sort or heap."
+    }
+  ]
+}

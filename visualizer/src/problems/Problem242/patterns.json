@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "242",
+  "patterns": [
+    {
+      "name": "Frequency count",
+      "text": "Add counts for one string and subtract for the other; all zero means anagram.",
+      "subpatterns": [
+        {
+          "name": "Count letters",
+          "text": "Equal letter counts mean anagram."
+        }
+      ]
+    },
+    {
+      "name": "Sort and compare",
+      "text": "Sorted characters are equal for anagrams.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort compare",
+      "text": "n log n."
+    },
+    {
+      "name": "Frequency count",
+      "text": "Linear."
+    },
+    {
+      "name": "Fixed array",
+      "text": "Counts over the alphabet."
+    }
+  ]
+}

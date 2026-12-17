@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1764",
+  "patterns": [
+    {
+      "name": "Greedy matching",
+      "text": "Match each group at the earliest possible position, then continue after it.",
+      "subpatterns": [
+        {
+          "name": "KMP matching",
+          "text": "Speeds each group search."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all placements",
+      "text": "Backtracking is unnecessary."
+    },
+    {
+      "name": "Earliest greedy match",
+      "text": "Earliest placement never hurts later groups."
+    }
+  ]
+}

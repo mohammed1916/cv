@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "772",
+  "patterns": [
+    {
+      "name": "Recursion on parentheses",
+      "text": "Evaluate a parenthesized part by a recursive call returning value and position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pending term stack",
+      "text": "Apply * and / immediately to the last term; sum terms at the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Ignore parentheses",
+      "text": "Basic precedence alone fails with groups."
+    },
+    {
+      "name": "Pending term",
+      "text": "Hold the last term for multiplication and division."
+    },
+    {
+      "name": "Recurse into groups",
+      "text": "Evaluate each parenthesised group as its own expression."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1040",
+  "patterns": [
+    {
+      "name": "Max via gaps",
+      "text": "Maximum moves fill all gaps except the smaller end gap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Min via window",
+      "text": "Slide a window of length n to find most stones already inside, with a special case.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute",
+      "text": "Sort stones."
+    },
+    {
+      "name": "Gaps",
+      "text": "Max moves."
+    },
+    {
+      "name": "Window",
+      "text": "Min moves."
+    }
+  ]
+}

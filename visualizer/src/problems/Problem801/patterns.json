@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "801",
+  "patterns": [
+    {
+      "name": "Swap or keep states",
+      "text": "Track minimum swaps when index i is kept versus swapped.",
+      "subpatterns": []
+    },
+    {
+      "name": "Transition conditions",
+      "text": "Allowed transitions depend on order relations of neighbor pairs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try swaps",
+      "text": "Exploring all swap choices is exponential."
+    },
+    {
+      "name": "Swap or keep",
+      "text": "Track the best cost for each choice at each index."
+    },
+    {
+      "name": "Transition conditions",
+      "text": "Allow transitions only when order holds."
+    }
+  ]
+}

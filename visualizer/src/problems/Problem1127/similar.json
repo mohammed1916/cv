@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1127",
+  "similar": [
+    {
+      "number": 1097,
+      "title": "Game Play Analysis V",
+      "relation": "similar_to",
+      "pattern": "cohort aggregation"
+    },
+    {
+      "number": 1083,
+      "title": "Sales Analysis II",
+      "relation": "similar_to",
+      "pattern": "conditional aggregation"
+    }
+  ]
+}

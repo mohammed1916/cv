@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1453",
+  "patterns": [
+    {
+      "name": "Geometric candidate enumeration",
+      "text": "An optimal circle can be shifted until two points lie on its boundary.",
+      "subpatterns": [
+        {
+          "name": "Circle through two points",
+          "text": "Each close pair yields at most two candidate centres."
+        }
+      ]
+    },
+    {
+      "name": "Counting with tolerance",
+      "text": "Count points within radius using a small epsilon.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each point as centre",
+      "text": "Easy but misses circles not centred on a point."
+    },
+    {
+      "name": "Two-point boundary centres",
+      "text": "Every best circle can be moved to touch two points, giving finitely many centres."
+    },
+    {
+      "name": "Count per centre",
+      "text": "Check all points against each candidate and keep the maximum."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "211",
+  "patterns": [
+    {
+      "name": "Trie storage",
+      "text": "Store words in a prefix tree for shared-prefix lookups.",
+      "subpatterns": [
+        {
+          "name": "Branch on dot",
+          "text": "A dot tries every child."
+        }
+      ]
+    },
+    {
+      "name": "Wildcard branching",
+      "text": "On a dot, recurse into every child at that level.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Word list scan",
+      "text": "Slow per query."
+    },
+    {
+      "name": "Trie storage",
+      "text": "Fast exact search."
+    },
+    {
+      "name": "Wildcard branching",
+      "text": "DFS for dots."
+    }
+  ]
+}

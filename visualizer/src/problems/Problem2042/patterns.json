@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2042",
+  "patterns": [
+    {
+      "name": "Token parsing",
+      "text": "Split and compare numeric tokens.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect numbers",
+      "text": "Pull numeric tokens."
+    },
+    {
+      "name": "Compare neighbours",
+      "text": "Check strictly increasing order."
+    }
+  ]
+}

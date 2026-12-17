@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "170",
+  "patterns": [
+    {
+      "name": "Hash complement lookup",
+      "text": "For each stored value check whether target minus it is present.",
+      "subpatterns": [
+        {
+          "name": "Count duplicates",
+          "text": "A value can pair with itself if added twice."
+        }
+      ]
+    },
+    {
+      "name": "Counts for duplicates",
+      "text": "Store frequencies so a value can pair with itself only if seen twice.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List search",
+      "text": "Pairwise checks per query."
+    },
+    {
+      "name": "Sorted list",
+      "text": "Two pointers per query."
+    },
+    {
+      "name": "Count map",
+      "text": "Complement lookups per query."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2586",
+  "patterns": [
+    {
+      "name": "Character predicate",
+      "text": "Check whether a word begins and ends with a vowel.",
+      "subpatterns": []
+    },
+    {
+      "name": "Range scan",
+      "text": "Only the given index range is examined, once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan the range",
+      "text": "A single loop with a vowel set is already linear."
+    },
+    {
+      "name": "Reuse for queries",
+      "text": "For many ranges, prefix counts would answer each in O(1)."
+    }
+  ]
+}

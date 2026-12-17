@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1093",
+  "similar": [
+    {
+      "number": 295,
+      "title": "Find Median from Data Stream",
+      "relation": "similar_to",
+      "pattern": "median from counts"
+    },
+    {
+      "number": 1051,
+      "title": "Height Checker",
+      "relation": "similar_to",
+      "pattern": "counting array"
+    }
+  ]
+}

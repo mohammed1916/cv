@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1900",
+  "patterns": [
+    {
+      "name": "Memoised search over states",
+      "text": "State is player count and the two positions.",
+      "subpatterns": [
+        {
+          "name": "Symmetry reduction",
+          "text": "Mirror positions to reduce states."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate all outcomes",
+      "text": "Exponential."
+    },
+    {
+      "name": "Memoise states",
+      "text": "Small state space makes search fast."
+    }
+  ]
+}

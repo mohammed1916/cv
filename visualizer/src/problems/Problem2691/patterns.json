@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2691",
+  "patterns": [
+    {
+      "name": "Structural sharing",
+      "text": "Produce a new object that copies only the paths touched by the mutator and reuses untouched subtrees.",
+      "subpatterns": [
+        {
+          "name": "Copy-on-write paths",
+          "text": "A node is cloned the first time a mutation reaches it."
+        },
+        {
+          "name": "Lazy proxies",
+          "text": "Nested proxies are created only when a property is accessed."
+        }
+      ]
+    },
+    {
+      "name": "Recording mutations through a Proxy",
+      "text": "A draft proxy captures assignments made by the mutator without changing the original.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Deep clone then mutate",
+      "text": "Cloning the entire object each time is simple but wastes memory and time."
+    },
+    {
+      "name": "Proxy draft",
+      "text": "Recording writes on a draft keeps the original intact."
+    },
+    {
+      "name": "Clone only touched paths",
+      "text": "Sharing untouched subtrees makes updates proportional to the changed paths."
+    }
+  ]
+}

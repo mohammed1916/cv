@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1493",
+  "patterns": [
+    {
+      "name": "Sliding window with budget",
+      "text": "Allow at most one zero in the window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try deleting each",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Window",
+      "text": "Shrink when two zeros; answer is length minus one."
+    }
+  ]
+}

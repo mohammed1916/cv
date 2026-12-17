@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2045",
+  "patterns": [
+    {
+      "name": "BFS second shortest",
+      "text": "Track two distances per node.",
+      "subpatterns": []
+    },
+    {
+      "name": "Signal timing",
+      "text": "Convert steps to time with waits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Dijkstra",
+      "text": "Too heavy."
+    },
+    {
+      "name": "BFS two distances",
+      "text": "Linear."
+    }
+  ]
+}

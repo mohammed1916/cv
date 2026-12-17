@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2734",
+  "similar": [
+    {
+      "number": 1323,
+      "title": "Maximum 69 Number",
+      "relation": "similar_to",
+      "pattern": "greedy change at the earliest useful position"
+    }
+  ]
+}

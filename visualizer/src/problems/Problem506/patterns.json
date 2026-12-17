@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "506",
+  "patterns": [
+    {
+      "name": "Sort indices by score",
+      "text": "Sort athlete positions by score in descending order so each position's rank is its place in that sorted order.",
+      "subpatterns": [
+        {
+          "name": "Keep original index",
+          "text": "Sorting index-score pairs preserves where each rank must be written back."
+        }
+      ]
+    },
+    {
+      "name": "Label mapping",
+      "text": "The first three places get medal labels and every later place becomes its rank number written as a string, stored at the athlete's original index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count higher scores",
+      "text": "For each athlete, counting how many scores are larger gives the rank in quadratic time."
+    },
+    {
+      "name": "Sort once",
+      "text": "Sorting indices by score assigns all ranks in n log n time."
+    },
+    {
+      "name": "Write labels back",
+      "text": "Placing medals or numbers at original indices produces the output in input order."
+    }
+  ]
+}

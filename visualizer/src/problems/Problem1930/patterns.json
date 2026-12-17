@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1930",
+  "patterns": [
+    {
+      "name": "First and last occurrence",
+      "text": "Each outer letter fixes a range; count distinct middles.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Range per letter",
+      "text": "26 ranges with sets."
+    }
+  ]
+}

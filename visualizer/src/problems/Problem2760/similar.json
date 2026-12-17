@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2760",
+  "similar": [
+    {
+      "number": 2765,
+      "title": "Longest Alternating Subarray",
+      "relation": "similar_to",
+      "pattern": "extend a run while adjacent elements alternate"
+    },
+    {
+      "number": 674,
+      "title": "Longest Continuous Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "single pass tracking the current valid run"
+    }
+  ]
+}

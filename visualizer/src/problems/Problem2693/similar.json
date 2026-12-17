@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2693",
+  "similar": [
+    {
+      "number": 2690,
+      "title": "Infinite Method Object",
+      "relation": "similar_to",
+      "pattern": "JavaScript function and property mechanics"
+    }
+  ]
+}

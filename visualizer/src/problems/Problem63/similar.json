@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "63",
+  "similar": [
+    { "number": 62, "title": "Unique Paths", "relation": "variation_of", "pattern": "the same path count without obstacles" },
+    { "number": 64, "title": "Minimum Path Sum", "relation": "similar_to", "pattern": "grid DP where blocked or costly cells change the transition" },
+    { "number": 70, "title": "Climbing Stairs", "relation": "similar_to", "pattern": "counting routes from smaller reachable states" }
+  ]
+}

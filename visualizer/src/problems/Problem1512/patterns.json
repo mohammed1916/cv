@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1512",
+  "patterns": [
+    {
+      "name": "Count while scanning",
+      "text": "Each element pairs with previous equal values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Double loop",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Frequency map",
+      "text": "Add count seen so far."
+    }
+  ]
+}

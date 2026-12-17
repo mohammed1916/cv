@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2732",
+  "patterns": [
+    {
+      "name": "Row bitmask encoding",
+      "text": "Each row of at most five columns becomes a small integer, so rows with the same mask are interchangeable.",
+      "subpatterns": [
+        {
+          "name": "Keep one index per mask",
+          "text": "Only 32 distinct masks exist, so storing the first row index for each is enough."
+        }
+      ]
+    },
+    {
+      "name": "Small-subset sufficiency",
+      "text": "An all-zero row alone or two rows whose masks share no bit always form a good subset, and larger subsets never succeed when these fail.",
+      "subpatterns": [
+        {
+          "name": "Disjoint pair test",
+          "text": "Two masks are compatible exactly when their bitwise AND is zero."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Enumerating subsets of rows is exponential in the row count."
+    },
+    {
+      "name": "Prove two rows suffice",
+      "text": "Arguing that any valid subset implies a zero row or a disjoint pair shrinks the search."
+    },
+    {
+      "name": "Mask pair scan",
+      "text": "Checking all pairs among at most 32 masks gives a constant-size search after one pass."
+    }
+  ]
+}

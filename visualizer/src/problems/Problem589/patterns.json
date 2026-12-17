@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "589",
+  "patterns": [
+    {
+      "name": "Recursive preorder",
+      "text": "Record the node value first and then recurse into each child from left to right, which is exactly preorder generalised to many children.",
+      "subpatterns": []
+    },
+    {
+      "name": "Iterative stack",
+      "text": "Use an explicit stack and push children in reverse order so the leftmost child is popped next, avoiding recursion depth limits on tall trees.",
+      "subpatterns": [
+        {
+          "name": "Reverse push order",
+          "text": "Pushing children right to left preserves the left-to-right visiting order."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive preorder",
+      "text": "Visiting the node then each child recursively is the direct correct definition."
+    },
+    {
+      "name": "Explicit stack",
+      "text": "Replacing the call stack with a manual stack removes recursion depth risks."
+    },
+    {
+      "name": "Reverse child push",
+      "text": "Pushing children in reverse keeps the output order identical to the recursive version."
+    }
+  ]
+}

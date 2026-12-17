@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "814",
+  "patterns": [
+    {
+      "name": "Postorder pruning",
+      "text": "Prune children first, then remove the node if it is a zero leaf.",
+      "subpatterns": []
+    },
+    {
+      "name": "Return new subtree",
+      "text": "Recursion returns null to detach.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Delete subtrees",
+      "text": "Remove all-zero subtrees."
+    },
+    {
+      "name": "Postorder",
+      "text": "Prune children before deciding the parent."
+    }
+  ]
+}

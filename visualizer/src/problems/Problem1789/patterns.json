@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1789",
+  "patterns": [
+    {
+      "name": "Conditional selection",
+      "text": "Take the flagged row, or the only row when an employee has one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flag only",
+      "text": "Misses single-department employees."
+    },
+    {
+      "name": "Union with count=1",
+      "text": "Covers both cases."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2095",
+  "similar": [
+    {
+      "number": 876,
+      "title": "Middle of the Linked List",
+      "relation": "variation_of",
+      "pattern": "slow and fast pointers"
+    },
+    {
+      "number": 19,
+      "title": "Remove Nth Node From End of List",
+      "relation": "similar_to",
+      "pattern": "remove a node in one pass"
+    }
+  ]
+}

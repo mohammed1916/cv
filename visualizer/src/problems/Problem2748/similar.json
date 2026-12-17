@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2748",
+  "similar": [
+    {
+      "number": 2183,
+      "title": "Count Array Pairs Divisible by K",
+      "relation": "similar_to",
+      "pattern": "pair counting through gcd"
+    }
+  ]
+}

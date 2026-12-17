@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2651",
+  "patterns": [
+    {
+      "name": "Modular clock arithmetic",
+      "text": "Adding hours on a 24-hour clock is ordinary addition followed by taking the remainder modulo 24.",
+      "subpatterns": [
+        {
+          "name": "Wrap past midnight",
+          "text": "Any sum of 24 or more wraps back to the start of the next day."
+        }
+      ]
+    },
+    {
+      "name": "Boundary value checking",
+      "text": "The result must stay in the range 0 to 23, so the case where the sum lands exactly on 24 must map to zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Branch on overflow",
+      "text": "Subtract 24 when the sum reaches it, which works but needs a careful comparison."
+    },
+    {
+      "name": "Single modulo",
+      "text": "Replace the branch with one remainder operation that handles every case uniformly."
+    }
+  ]
+}

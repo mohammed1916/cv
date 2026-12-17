@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1356",
+  "similar": [
+    {
+      "number": 191,
+      "title": "Number of 1 Bits",
+      "relation": "similar_to",
+      "pattern": "popcount"
+    },
+    {
+      "number": 1636,
+      "title": "Sort Array by Increasing Frequency",
+      "relation": "similar_to",
+      "pattern": "sorting with a composite key"
+    }
+  ]
+}

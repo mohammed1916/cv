@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1632",
+  "patterns": [
+    {
+      "name": "Process values in increasing order",
+      "text": "Cells are handled from smallest value up so every rank depends only on already-ranked smaller cells.",
+      "subpatterns": [
+        {
+          "name": "Group equal values",
+          "text": "All cells sharing one value are handled together because equal cells in a line share a rank."
+        }
+      ]
+    },
+    {
+      "name": "Union-find over rows and columns",
+      "text": "Equal-valued cells in the same row or column are merged so a whole group receives one rank.",
+      "subpatterns": [
+        {
+          "name": "Row and column nodes",
+          "text": "Treating each row and column as a node unites groups through shared lines."
+        }
+      ]
+    },
+    {
+      "name": "Running row and column maxima",
+      "text": "The rank of a group is one more than the largest rank already seen in any of its rows or columns.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rank each cell naively",
+      "text": "Comparing every cell against its row and column ignores the equality chains."
+    },
+    {
+      "name": "Sort and use line maxima",
+      "text": "Processing in value order with row and column max ranks handles strict inequalities."
+    },
+    {
+      "name": "Union equal values",
+      "text": "Merging equal cells connected through lines makes them share the maximum required rank."
+    }
+  ]
+}

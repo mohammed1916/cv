@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "578",
+  "patterns": [
+    {
+      "name": "Conditional aggregation",
+      "text": "Group the log by question and sum CASE expressions to count answer actions and show actions separately, giving both rate ingredients in one pass.",
+      "subpatterns": [
+        {
+          "name": "Ratio expression",
+          "text": "Dividing answer count by show count per group directly produces the rate to sort on."
+        }
+      ]
+    },
+    {
+      "name": "Order by ratio",
+      "text": "Sort questions by the computed answer rate descending and break ties by the smaller question id before taking the first row, so the result is deterministic.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per question",
+      "text": "Grouping by question id isolates each question's log rows."
+    },
+    {
+      "name": "Separate action counts",
+      "text": "Conditional sums split the rows into answers and shows within each group."
+    },
+    {
+      "name": "Rate, tie-break and limit",
+      "text": "Ordering by rate then id and keeping one row returns the single best question."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2667",
+  "patterns": [
+    {
+      "name": "Higher-order function",
+      "text": "A function returns another function, which is the basic building block of closures.",
+      "subpatterns": [
+        {
+          "name": "Ignore incoming arguments",
+          "text": "The inner function accepts any arguments but does not use them."
+        }
+      ]
+    },
+    {
+      "name": "Constant return",
+      "text": "The inner function always produces the same string no matter how it is called.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Return a value",
+      "text": "Returning the string directly does not satisfy the need for a callable result."
+    },
+    {
+      "name": "Return a function",
+      "text": "Return an inner function that produces the constant string on every call."
+    }
+  ]
+}

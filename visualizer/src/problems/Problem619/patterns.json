@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "619",
+  "patterns": [
+    {
+      "name": "Filter singles",
+      "text": "Group by number and keep those with count one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Max with null fallback",
+      "text": "Taking MAX of an empty set naturally yields NULL.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter singles",
+      "text": "Count once."
+    },
+    {
+      "name": "Max",
+      "text": "Fallback null."
+    }
+  ]
+}

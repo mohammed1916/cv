@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2063",
+  "similar": [
+    {
+      "number": 828,
+      "title": "Count Unique Characters of All Substrings of a Given String",
+      "relation": "similar_to",
+      "pattern": "contribution of each character"
+    },
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "similar_to",
+      "pattern": "per-element contribution counting"
+    }
+  ]
+}

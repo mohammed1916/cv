@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1310",
+  "similar": [
+    {
+      "number": 303,
+      "title": "Range Sum Query - Immutable",
+      "relation": "variation_of",
+      "pattern": "prefix query"
+    },
+    {
+      "number": 1442,
+      "title": "Count Triplets That Can Form Two Arrays of Equal XOR",
+      "relation": "similar_to",
+      "pattern": "prefix XOR"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1776",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Process from the right, keeping cars that could still be hit.",
+      "subpatterns": [
+        {
+          "name": "Pop unreachable cars",
+          "text": "Remove faster cars or those that merge earlier."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise collision times",
+      "text": "Ignores earlier merges."
+    },
+    {
+      "name": "Stack from right",
+      "text": "Keeps only valid collision targets."
+    }
+  ]
+}

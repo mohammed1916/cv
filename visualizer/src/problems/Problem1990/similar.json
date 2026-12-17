@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1990",
+  "similar": [
+    {
+      "number": 1280,
+      "title": "Students and Examinations",
+      "relation": "similar_to",
+      "pattern": "cross join"
+    },
+    {
+      "number": 1988,
+      "title": "Find Cutoff Score for Each School",
+      "relation": "similar_to",
+      "pattern": "SQL"
+    }
+  ]
+}

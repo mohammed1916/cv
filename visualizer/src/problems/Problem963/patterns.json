@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "963",
+  "patterns": [
+    {
+      "name": "Diagonal pairing",
+      "text": "Group point pairs by midpoint and length; two such pairs form a rectangle.",
+      "subpatterns": []
+    },
+    {
+      "name": "Vector cross area",
+      "text": "Compute area from side lengths of two perpendicular vectors.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Four-point search",
+      "text": "Too many combinations."
+    },
+    {
+      "name": "Diagonal pairs",
+      "text": "Group pairs by midpoint and length."
+    },
+    {
+      "name": "Cross area",
+      "text": "Compute rectangle area from vectors."
+    }
+  ]
+}

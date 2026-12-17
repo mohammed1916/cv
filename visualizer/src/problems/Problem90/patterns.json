@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "90",
+  "patterns": [
+    {
+      "name": "Sort, then skip repeats per level",
+      "text": "Sort the input so equal values sit together. At each recursion level, skip a value that equals the previous candidate at that same level, which removes duplicate subsets.",
+      "subpatterns": [
+        {
+          "name": "Skip repeat siblings",
+          "text": "At one depth, skip a value equal to the previous sibling."
+        }
+      ]
+    },
+    {
+      "name": "Include-skip tree with pruning",
+      "text": "The decision tree from plain subsets still applies. Duplicate handling only prunes branches that would repeat an existing subset.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate and dedupe",
+      "text": "A set of results hides waste."
+    },
+    {
+      "name": "Sort and skip",
+      "text": "Sorting lets duplicates be skipped."
+    },
+    {
+      "name": "Iterative extension",
+      "text": "Extend only new subsets after a repeated value."
+    }
+  ]
+}

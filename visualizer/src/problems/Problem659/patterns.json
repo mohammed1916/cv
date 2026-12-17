@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "659",
+  "patterns": [
+    {
+      "name": "Greedy extend first",
+      "text": "Prefer appending a number to an existing run ending just before it over starting a new run.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count and need maps",
+      "text": "Track remaining counts and how many runs are waiting for each next value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try groups",
+      "text": "Exponential."
+    },
+    {
+      "name": "Count maps",
+      "text": "Need."
+    },
+    {
+      "name": "Greedy extend",
+      "text": "First."
+    }
+  ]
+}

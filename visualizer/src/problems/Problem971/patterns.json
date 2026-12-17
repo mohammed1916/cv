@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "971",
+  "patterns": [
+    {
+      "name": "Preorder pointer match",
+      "text": "Walk the tree in preorder alongside an index into the target sequence.",
+      "subpatterns": []
+    },
+    {
+      "name": "Flip on mismatch",
+      "text": "If the left child disagrees with the next value, swap order and record the node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try flips",
+      "text": "Exponential."
+    },
+    {
+      "name": "Preorder pointer",
+      "text": "Match nodes in order."
+    },
+    {
+      "name": "Flip on mismatch",
+      "text": "Swap children when needed."
+    }
+  ]
+}

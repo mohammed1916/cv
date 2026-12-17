@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "896",
+  "patterns": [
+    {
+      "name": "Two flags",
+      "text": "Track whether it ever increases and ever decreases.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single scan",
+      "text": "Compare adjacent pairs once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check",
+      "text": "Compare order."
+    },
+    {
+      "name": "Flags",
+      "text": "Track both."
+    }
+  ]
+}

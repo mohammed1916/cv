@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1024",
+  "patterns": [
+    {
+      "name": "Greedy furthest reach",
+      "text": "Among clips starting within coverage, extend to the furthest end.",
+      "subpatterns": []
+    },
+    {
+      "name": "Interval DP",
+      "text": "Alternatively compute the minimum clips covering each time prefix.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try clips",
+      "text": "Brute."
+    },
+    {
+      "name": "Greedy",
+      "text": "Furthest reach."
+    }
+  ]
+}

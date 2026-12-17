@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1928",
+  "patterns": [
+    {
+      "name": "State-expanded shortest path",
+      "text": "State is node and time used.",
+      "subpatterns": [
+        {
+          "name": "DP over time",
+          "text": "dp[t][v] minimum cost."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain Dijkstra on cost",
+      "text": "Ignores time."
+    },
+    {
+      "name": "Time-indexed DP",
+      "text": "Correct with time budget."
+    }
+  ]
+}

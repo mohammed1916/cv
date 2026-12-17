@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2765",
+  "patterns": [
+    {
+      "name": "Run extension scan",
+      "text": "Keep the length of the current alternating run and extend it while the expected difference matches.",
+      "subpatterns": [
+        {
+          "name": "Expected sign flips",
+          "text": "The required difference alternates between +1 and -1 at each step."
+        }
+      ]
+    },
+    {
+      "name": "Restart at a fresh pair",
+      "text": "When a run breaks, the breaking pair may itself start a new run, so restart rather than resetting to zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Testing each subarray individually is quadratic."
+    },
+    {
+      "name": "Extend from each start",
+      "text": "Growing runs from each index is simpler but repeats work."
+    },
+    {
+      "name": "Linear scan with restart",
+      "text": "Restarting at the break point keeps a single pass correct."
+    }
+  ]
+}

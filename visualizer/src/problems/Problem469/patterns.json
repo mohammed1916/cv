@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "469",
+  "patterns": [
+    {
+      "name": "Cross product sign",
+      "text": "The sign of the cross product tells the turn direction at each vertex.",
+      "subpatterns": []
+    },
+    {
+      "name": "Consistent orientation",
+      "text": "The polygon is convex when all nonzero turns share one sign.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Angle checks",
+      "text": "Floating error."
+    },
+    {
+      "name": "Cross product sign",
+      "text": "Orientation of each turn."
+    },
+    {
+      "name": "Consistent orientation",
+      "text": "All signs must agree."
+    }
+  ]
+}

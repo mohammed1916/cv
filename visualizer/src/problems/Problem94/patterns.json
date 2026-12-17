@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "94",
+  "patterns": [
+    {
+      "name": "Explicit stack for recursion",
+      "text": "Push left children until none remain, then pop a node, record it, and move to its right child. This replays the recursive call order with a loop.",
+      "subpatterns": [
+        {
+          "name": "Push lefts, pop, go right",
+          "text": "Push down the left spine, then pop and turn right."
+        }
+      ]
+    },
+    {
+      "name": "Left-visit-right order",
+      "text": "The inorder sequence visits the left subtree, then the node, then the right subtree. For a binary search tree this yields the values in sorted order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Recursive inorder is simple."
+    },
+    {
+      "name": "Explicit stack",
+      "text": "An iterative stack avoids call depth."
+    },
+    {
+      "name": "Morris traversal",
+      "text": "Temporary threads give constant space."
+    }
+  ]
+}

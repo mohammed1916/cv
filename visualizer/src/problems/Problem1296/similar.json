@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1296",
+  "similar": [
+    {
+      "number": 846,
+      "title": "Hand of Straights",
+      "relation": "variation_of",
+      "pattern": "consecutive groups"
+    },
+    {
+      "number": 659,
+      "title": "Split Array into Consecutive Subsequences",
+      "relation": "similar_to",
+      "pattern": "greedy runs"
+    }
+  ]
+}

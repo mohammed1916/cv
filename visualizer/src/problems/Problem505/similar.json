@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "505",
+  "similar": [
+    {
+      "number": 490,
+      "title": "The Maze",
+      "relation": "variation_of",
+      "pattern": "rolling-ball maze"
+    },
+    {
+      "number": 499,
+      "title": "The Maze III",
+      "relation": "variation_of",
+      "pattern": "rolling-ball maze with Dijkstra"
+    },
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "Dijkstra shortest path"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1656",
+  "similar": [
+    {
+      "number": 146,
+      "title": "LRU Cache",
+      "relation": "similar_to",
+      "pattern": "stream-like design"
+    },
+    {
+      "number": 1670,
+      "title": "Design Front Middle Back Queue",
+      "relation": "similar_to",
+      "pattern": "design with pointer"
+    }
+  ]
+}

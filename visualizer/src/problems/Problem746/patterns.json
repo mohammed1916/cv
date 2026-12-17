@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "746",
+  "patterns": [
+    {
+      "name": "Linear DP",
+      "text": "Cost to reach step i is its cost plus the cheaper of the two previous steps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Only two previous values are needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exploring both step sizes recomputes subproblems."
+    },
+    {
+      "name": "Linear DP",
+      "text": "Cost to reach a step is its cost plus the cheaper of the two before."
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Keep just the last two values."
+    }
+  ]
+}

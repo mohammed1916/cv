@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2693",
+  "patterns": [
+    {
+      "name": "Binding this via a temporary property",
+      "text": "Attach the function to the context object under a unique key, call it, and remove the key.",
+      "subpatterns": [
+        {
+          "name": "Symbol keys",
+          "text": "Using a Symbol avoids clobbering existing properties."
+        }
+      ]
+    },
+    {
+      "name": "Prototype extension",
+      "text": "The method is added to Function.prototype so every function gains it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Use built-in call",
+      "text": "Delegating to Function.prototype.call is the forbidden shortcut."
+    },
+    {
+      "name": "Temporary property call",
+      "text": "Invoking as a method of the context sets this natively."
+    },
+    {
+      "name": "Symbol-keyed cleanup",
+      "text": "Using a Symbol and deleting it afterward avoids side effects."
+    }
+  ]
+}

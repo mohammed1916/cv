@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "683",
+  "similar": [
+    {
+      "number": 220,
+      "title": "Contains Duplicate III",
+      "relation": "similar_to",
+      "pattern": "bucketed nearby values"
+    },
+    {
+      "number": 239,
+      "title": "Sliding Window Maximum",
+      "relation": "similar_to",
+      "pattern": "sliding window over positions"
+    }
+  ]
+}

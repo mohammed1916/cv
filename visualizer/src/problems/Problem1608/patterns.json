@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1608",
+  "patterns": [
+    {
+      "name": "Candidate threshold scan",
+      "text": "Only x between 0 and n can work, so each candidate is tested against how many values are at least x.",
+      "subpatterns": [
+        {
+          "name": "Counting buckets",
+          "text": "Bucket values capped at n, then suffix-sum to get counts for each x."
+        }
+      ]
+    },
+    {
+      "name": "Sort and compare",
+      "text": "After sorting descending, x works when the x-th element is at least x and the next is below x.",
+      "subpatterns": [
+        {
+          "name": "Binary search on x",
+          "text": "Monotone counts allow searching x with bisection over sorted data."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per candidate",
+      "text": "Counting from scratch for every x is quadratic but simple."
+    },
+    {
+      "name": "Sort once",
+      "text": "Sorting lets each candidate be checked by index in constant time."
+    },
+    {
+      "name": "Bucket suffix sums",
+      "text": "Capped counting removes the sort and gives a linear solution."
+    }
+  ]
+}

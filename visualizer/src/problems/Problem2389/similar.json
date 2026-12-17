@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2389",
+  "similar": [
+    {
+      "number": 1300,
+      "title": "Sum of Mutated Array Closest to Target",
+      "relation": "similar_to",
+      "pattern": "sorting and prefix sums with search"
+    },
+    {
+      "number": 2300,
+      "title": "Successful Pairs of Spells and Potions",
+      "relation": "similar_to",
+      "pattern": "binary search per query on sorted data"
+    }
+  ]
+}

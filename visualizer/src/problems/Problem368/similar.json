@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "368",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "variation_of",
+      "pattern": "chain DP with parent"
+    },
+    {
+      "number": 1048,
+      "title": "Longest String Chain",
+      "relation": "similar_to",
+      "pattern": "chain DP after sort"
+    }
+  ]
+}

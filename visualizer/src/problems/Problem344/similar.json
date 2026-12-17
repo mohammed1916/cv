@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "344",
+  "similar": [
+    {
+      "number": 345,
+      "title": "Reverse Vowels of a String",
+      "relation": "variation_of",
+      "pattern": "selective reversal"
+    },
+    {
+      "number": 541,
+      "title": "Reverse String II",
+      "relation": "variation_of",
+      "pattern": "chunked reversal"
+    },
+    {
+      "number": 125,
+      "title": "Valid Palindrome",
+      "relation": "similar_to",
+      "pattern": "two pointers"
+    }
+  ]
+}
+

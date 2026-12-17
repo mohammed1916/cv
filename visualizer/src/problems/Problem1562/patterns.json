@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1562",
+  "patterns": [
+    {
+      "name": "Run lengths at boundaries",
+      "text": "Storing each group's length only at its two endpoints lets a newly set bit merge neighbours in constant time.",
+      "subpatterns": [
+        {
+          "name": "Endpoint update",
+          "text": "Write the merged length at the new left end and new right end."
+        }
+      ]
+    },
+    {
+      "name": "Count groups of size m",
+      "text": "A counter of how many groups currently have length m tells after each step whether such a group exists.",
+      "subpatterns": [
+        {
+          "name": "Decrement on merge",
+          "text": "Merged neighbour groups of size m are subtracted before the new group is counted."
+        }
+      ]
+    },
+    {
+      "name": "Reverse-time alternative",
+      "text": "Processing removals backwards from the full string finds the last step where a size-m group exists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan after each step",
+      "text": "Recounting groups after every update costs quadratic time."
+    },
+    {
+      "name": "Union-find with sizes",
+      "text": "Merging sets tracks group sizes in near-constant time per step."
+    },
+    {
+      "name": "Endpoint length array",
+      "text": "Keeping lengths only at run ends gives a simpler O(n) solution."
+    }
+  ]
+}

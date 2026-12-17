@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "11",
+  "patterns": [
+    {
+      "name": "Converging two pointers",
+      "text": "Start at both ends and always move the pointer at the shorter side inward, because the shorter side limits the area and cannot be improved by keeping it.",
+      "subpatterns": [
+        {
+          "name": "Move the shorter side",
+          "text": "Only moving the shorter wall can possibly find a taller container."
+        }
+      ]
+    },
+    {
+      "name": "Greedy elimination",
+      "text": "Discarding the side that cannot lead to a better answer lets a single pass find the optimum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every pair",
+      "text": "Trying all pairs is quadratic."
+    },
+    {
+      "name": "Two ends inward",
+      "text": "Starting with the widest pair and narrowing keeps one candidate per step."
+    },
+    {
+      "name": "Discard the short wall",
+      "text": "Proving the shorter wall cannot do better justifies linear time."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1061",
+  "patterns": [
+    {
+      "name": "Union-find with min root",
+      "text": "Always attach the larger letter under the smaller so each root is its group minimum.",
+      "subpatterns": [
+        {
+          "name": "Smallest representative",
+          "text": "Unite letters so each root is the smallest letter in its class."
+        }
+      ]
+    },
+    {
+      "name": "Map through representative",
+      "text": "Replace each character of the base string by its group root.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Equivalence classes",
+      "text": "Union-find groups letters that the pairs make equivalent."
+    },
+    {
+      "name": "Minimum root",
+      "text": "Always attach the larger root under the smaller, then map each base letter to its root."
+    }
+  ]
+}

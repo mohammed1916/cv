@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1996",
+  "similar": [
+    {
+      "number": 354,
+      "title": "Russian Doll Envelopes",
+      "relation": "similar_to",
+      "pattern": "two-key sorting"
+    },
+    {
+      "number": 1840,
+      "title": "Maximum Building Height",
+      "relation": "similar_to",
+      "pattern": "sorted constraint sweep"
+    }
+  ]
+}

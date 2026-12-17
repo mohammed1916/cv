@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1842",
+  "similar": [
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "variation_of",
+      "pattern": "next permutation"
+    },
+    {
+      "number": 564,
+      "title": "Find the Closest Palindrome",
+      "relation": "similar_to",
+      "pattern": "palindrome"
+    }
+  ]
+}

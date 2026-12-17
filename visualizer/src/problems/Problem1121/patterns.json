@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1121",
+  "patterns": [
+    {
+      "name": "Max frequency bound",
+      "text": "The most frequent value needs that many separate sequences.",
+      "subpatterns": [
+        {
+          "name": "Frequency bound",
+          "text": "The most frequent value needs that many separate sequences."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility check",
+      "text": "Possible iff maxFreq times k fits in the length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Greedy construction",
+      "text": "Building sequences explicitly is unnecessary."
+    },
+    {
+      "name": "Count check",
+      "text": "Answer is whether max frequency times k fits in n."
+    }
+  ]
+}

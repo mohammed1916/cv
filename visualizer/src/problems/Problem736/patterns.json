@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "736",
+  "patterns": [
+    {
+      "name": "Recursive descent",
+      "text": "Evaluate a parenthesised form by its keyword and recurse into sub-expressions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Scoped environment",
+      "text": "Push a new variable scope for each let and discard it on return.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Tokenise",
+      "text": "Split the expression into tokens and parentheses."
+    },
+    {
+      "name": "Recursive evaluation",
+      "text": "Evaluate add, mult and let forms recursively."
+    },
+    {
+      "name": "Scoped bindings",
+      "text": "Push a fresh scope for each let so inner names shadow outer ones."
+    }
+  ]
+}

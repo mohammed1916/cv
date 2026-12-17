@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1218",
+  "patterns": [
+    {
+      "name": "Hash DP",
+      "text": "Length ending at value v is one plus the length ending at v minus the difference.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass order",
+      "text": "Scanning left to right guarantees the predecessor value was seen earlier in the sequence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairs",
+      "text": "Checking every earlier element is quadratic."
+    },
+    {
+      "name": "Hash DP",
+      "text": "Extend from value minus difference in one pass."
+    }
+  ]
+}

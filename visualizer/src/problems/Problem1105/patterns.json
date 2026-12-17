@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1105",
+  "patterns": [
+    {
+      "name": "Prefix DP",
+      "text": "dp[i] is best height for first i books.",
+      "subpatterns": [
+        {
+          "name": "Last-shelf choice",
+          "text": "The final shelf holds a contiguous suffix of the placed books."
+        }
+      ]
+    },
+    {
+      "name": "Try last shelf",
+      "text": "Extend the last shelf backward while width fits, tracking its tallest book.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all splits",
+      "text": "Recursion over every shelf break is exponential."
+    },
+    {
+      "name": "Prefix DP",
+      "text": "dp of first i books tries every last shelf and adds its tallest book."
+    }
+  ]
+}

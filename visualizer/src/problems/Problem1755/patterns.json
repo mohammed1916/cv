@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1755",
+  "patterns": [
+    {
+      "name": "Meet in the middle",
+      "text": "Split the array, enumerate subset sums of each half, then combine.",
+      "subpatterns": [
+        {
+          "name": "Sorted half plus binary search",
+          "text": "For each left sum find the closest complement on the right."
+        }
+      ]
+    },
+    {
+      "name": "Two pointers",
+      "text": "Sorted halves can also be scanned from opposite ends.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all subsets",
+      "text": "2^n is too large."
+    },
+    {
+      "name": "Split into halves",
+      "text": "Each half has only 2^(n/2) sums."
+    },
+    {
+      "name": "Combine with binary search",
+      "text": "Finds the closest total without pairing every sum."
+    }
+  ]
+}

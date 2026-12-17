@@ -437,3 +437,10 @@
 .template-stage__pattern-tiles { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
 .template-stage__pattern-tile { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border, #cbd5e1); font-size: 13px; background: var(--surface2, #f1f5f9); }
 .template-stage__pattern-tile[data-status="changed"] { background: rgba(234, 179, 8, .18); border-color: #ca8a04; font-weight: 700; }
+
+.template-stage__pattern-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.template-stage__pattern-sub { padding: 3px 8px; border-radius: 999px; border: 1px dashed var(--border, #cbd5e1); font-size: 11px; opacity: .85; }
+.template-stage__mastery { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 8px 10px; }
+.template-stage__mastery-step { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--primary, #6366f1); font-size: 13px; }
+.template-stage__mastery-step + .template-stage__mastery-step::before { content: "→"; margin-inline-end: 6px; opacity: .6; }
+.template-stage__mastery-level { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--primary, #6366f1); color: #fff; font-size: 11px; font-weight: 700; }

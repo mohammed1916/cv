@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "362",
+  "patterns": [
+    {
+      "name": "Sliding queue",
+      "text": "Drop timestamps older than the window from the front before answering.",
+      "subpatterns": []
+    },
+    {
+      "name": "Circular buckets",
+      "text": "Use fixed buckets indexed by time modulo the window and reset stale ones.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Keep every hit",
+      "text": "A list of all timestamps grows forever."
+    },
+    {
+      "name": "Sliding queue",
+      "text": "Drop hits older than the window before counting."
+    },
+    {
+      "name": "Circular buckets",
+      "text": "Fixed buckets keyed by time mod window bound memory."
+    }
+  ]
+}

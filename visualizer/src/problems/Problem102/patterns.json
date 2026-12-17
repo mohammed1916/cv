@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "102",
+  "patterns": [
+    {
+      "name": "Level-size BFS",
+      "text": "Record queue length at the start of a level and pop exactly that many nodes.",
+      "subpatterns": [
+        {
+          "name": "Snapshot level size",
+          "text": "Read the queue length before processing a level."
+        }
+      ]
+    },
+    {
+      "name": "DFS with depth",
+      "text": "Recurse carrying depth and append into the list at that index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS with depth",
+      "text": "Appending by depth works."
+    },
+    {
+      "name": "Queue BFS",
+      "text": "A queue visits nodes in level order."
+    },
+    {
+      "name": "Level sizing",
+      "text": "Fixed-size batches separate levels cleanly."
+    }
+  ]
+}

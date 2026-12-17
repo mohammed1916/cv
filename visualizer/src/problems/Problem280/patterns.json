@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "280",
+  "patterns": [
+    {
+      "name": "Local swap",
+      "text": "Swap a neighbour whenever the alternating condition fails at an index.",
+      "subpatterns": [
+        {
+          "name": "Local swap",
+          "text": "Swap when a pair breaks the wiggle rule."
+        }
+      ]
+    },
+    {
+      "name": "Single pass",
+      "text": "Fixing one pair never breaks the previous one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort and swap",
+      "text": "n log n."
+    },
+    {
+      "name": "Local swap",
+      "text": "Linear."
+    },
+    {
+      "name": "Single pass",
+      "text": "In place."
+    }
+  ]
+}

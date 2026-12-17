@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1387",
+  "similar": [
+    {
+      "number": 1356,
+      "title": "Sort Integers by The Number of 1 Bits",
+      "relation": "similar_to",
+      "pattern": "sort by computed key"
+    }
+  ]
+}

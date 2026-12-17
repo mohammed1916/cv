@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "137",
+  "patterns": [
+    {
+      "name": "Bit counting mod 3",
+      "text": "Count each bit position across all numbers and take the remainder by three.",
+      "subpatterns": [
+        {
+          "name": "Per-bit counts",
+          "text": "Count set bits per position modulo three."
+        }
+      ]
+    },
+    {
+      "name": "Two-mask state machine",
+      "text": "Track bits seen once and twice with ones/twos masks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Counting map",
+      "text": "A map uses linear space."
+    },
+    {
+      "name": "Bit counting",
+      "text": "Thirty-two counters find the value."
+    },
+    {
+      "name": "Two masks",
+      "text": "A two-mask state machine is constant time per value."
+    }
+  ]
+}

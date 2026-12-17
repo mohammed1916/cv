@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1646",
+  "similar": [
+    {
+      "number": 509,
+      "title": "Fibonacci Number",
+      "relation": "similar_to",
+      "pattern": "fill an array from a simple recurrence"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2353",
+  "patterns": [
+    {
+      "name": "Heap per category",
+      "text": "Keep a max-heap of (rating, name) for each cuisine so the best food is always at the top.",
+      "subpatterns": [
+        {
+          "name": "Lazy deletion",
+          "text": "Push new ratings and discard heap tops whose stored rating no longer matches the current one."
+        }
+      ]
+    },
+    {
+      "name": "Lookup maps",
+      "text": "Maps from food to cuisine and to current rating make updates and staleness checks constant time.",
+      "subpatterns": [
+        {
+          "name": "Ordered set alternative",
+          "text": "A sorted set per cuisine supports direct removal instead of lazy cleanup."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan the cuisine list",
+      "text": "Searching all foods of a cuisine on each query is linear per query."
+    },
+    {
+      "name": "Keep one heap per cuisine",
+      "text": "The top answer becomes cheap, but changed ratings leave old entries in the heap."
+    },
+    {
+      "name": "Validate on pop",
+      "text": "Comparing a heap entry with the current rating map removes stale entries lazily in amortised logarithmic time."
+    }
+  ]
+}

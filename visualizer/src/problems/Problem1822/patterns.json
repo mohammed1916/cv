@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1822",
+  "patterns": [
+    {
+      "name": "Sign counting",
+      "text": "Track zeros and negatives.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Multiply",
+      "text": "Overflow."
+    },
+    {
+      "name": "Sign",
+      "text": "Safe."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2712",
+  "similar": [
+    {
+      "number": 926,
+      "title": "Flip String to Monotone Increasing",
+      "relation": "similar_to",
+      "pattern": "boundary decisions between adjacent characters"
+    },
+    {
+      "number": 1653,
+      "title": "Minimum Deletions to Make String Balanced",
+      "relation": "similar_to",
+      "pattern": "choosing a cost at each split point"
+    }
+  ]
+}

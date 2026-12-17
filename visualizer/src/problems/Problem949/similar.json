@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "949",
+  "similar": [
+    {
+      "number": 539,
+      "title": "Minimum Time Difference",
+      "relation": "similar_to",
+      "pattern": "time parsing"
+    }
+  ]
+}

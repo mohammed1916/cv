@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "755",
+  "patterns": [
+    {
+      "name": "Directional scan",
+      "text": "For each drop, scan left then right for a lower resting spot before settling in place.",
+      "subpatterns": []
+    },
+    {
+      "name": "Simulation",
+      "text": "Process units one at a time with simple tie-breaking rules.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Drop water directly",
+      "text": "Placing water without checking neighbours is wrong."
+    },
+    {
+      "name": "Scan left then right",
+      "text": "Find the lowest reachable spot on each side."
+    },
+    {
+      "name": "Simulate each drop",
+      "text": "Repeat for every unit of water."
+    }
+  ]
+}

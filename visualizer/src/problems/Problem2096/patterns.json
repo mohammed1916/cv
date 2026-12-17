@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2096",
+  "patterns": [
+    {
+      "name": "Root paths",
+      "text": "Record directions from the root to each node."
+    },
+    {
+      "name": "Common prefix trim",
+      "text": "Drop the shared prefix; replace the rest of the start path with U."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Graph BFS",
+      "text": "Works with parent links."
+    },
+    {
+      "name": "Path strings",
+      "text": "Prefix trimming gives the answer."
+    }
+  ]
+}

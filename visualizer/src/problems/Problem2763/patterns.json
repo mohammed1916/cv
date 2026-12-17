@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2763",
+  "patterns": [
+    {
+      "name": "Incremental extension per start",
+      "text": "Fix a left end and extend right one element at a time, updating the imbalance from the new value's neighbours.",
+      "subpatterns": [
+        {
+          "name": "Neighbour check",
+          "text": "Adding x raises the count by one unless x-1 or x+1 is already present, each of which lowers it."
+        },
+        {
+          "name": "Duplicates",
+          "text": "A value already in the set does not change the imbalance."
+        }
+      ]
+    },
+    {
+      "name": "Presence set over a small domain",
+      "text": "Use a boolean array indexed by value, since values are bounded, to test neighbours in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort every subarray",
+      "text": "Sorting each subarray costs too much time."
+    },
+    {
+      "name": "Extend with a presence set",
+      "text": "Updating the imbalance incrementally gives quadratic total time."
+    },
+    {
+      "name": "Contribution counting",
+      "text": "Counting, for each element, the subarrays where it starts a gap gives a faster alternative."
+    }
+  ]
+}

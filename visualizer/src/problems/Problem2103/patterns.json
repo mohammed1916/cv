@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2103",
+  "patterns": [
+    {
+      "name": "Bitmask per rod",
+      "text": "Record colors per rod as bits."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sets per rod",
+      "text": "Simple."
+    },
+    {
+      "name": "Bitmask",
+      "text": "Compare with full mask."
+    }
+  ]
+}

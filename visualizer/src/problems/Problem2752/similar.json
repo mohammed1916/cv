@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2752",
+  "similar": [
+    {
+      "number": 1285,
+      "title": "Find the Start and End Number of Continuous Ranges",
+      "relation": "similar_to",
+      "pattern": "group consecutive values with a row-number difference"
+    },
+    {
+      "number": 180,
+      "title": "Consecutive Numbers",
+      "relation": "similar_to",
+      "pattern": "detect runs of consecutive rows"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2078",
+  "patterns": [
+    {
+      "name": "Endpoint greedy",
+      "text": "The best pair uses the first or the last house."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Check endpoints",
+      "text": "Compare everything with house 0 and house n-1."
+    }
+  ]
+}

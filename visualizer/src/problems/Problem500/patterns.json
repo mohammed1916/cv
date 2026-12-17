@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "500",
+  "patterns": [
+    {
+      "name": "Row lookup table",
+      "text": "Precompute a map from every letter to its keyboard row so each character's row is found in constant time, ignoring letter case.",
+      "subpatterns": [
+        {
+          "name": "Lowercase first",
+          "text": "Normalise each character to lowercase so capitals map to the same row as their lowercase form."
+        }
+      ]
+    },
+    {
+      "name": "Uniform membership",
+      "text": "A word is accepted only when every letter shares the row of its first letter, and the check stops at the first mismatch.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test each row set",
+      "text": "Checking whether a word fits inside each of three row sets works but repeats scans."
+    },
+    {
+      "name": "Letter-to-row map",
+      "text": "Mapping letters to row numbers lets one pass compare every letter to the first."
+    }
+  ]
+}

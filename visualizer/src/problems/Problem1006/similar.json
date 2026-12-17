@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1006",
+  "similar": [
+    {
+      "number": 227,
+      "title": "Basic Calculator II",
+      "relation": "similar_to",
+      "pattern": "precedence with stack"
+    },
+    {
+      "number": 150,
+      "title": "Evaluate Reverse Polish Notation",
+      "relation": "similar_to",
+      "pattern": "stack evaluation"
+    }
+  ]
+}

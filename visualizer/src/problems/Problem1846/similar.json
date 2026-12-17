@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1846",
+  "similar": [
+    {
+      "number": 1840,
+      "title": "Maximum Building Height",
+      "relation": "similar_to",
+      "pattern": "limits"
+    },
+    {
+      "number": 1827,
+      "title": "Minimum Operations to Make the Array Increasing",
+      "relation": "similar_to",
+      "pattern": "greedy"
+    }
+  ]
+}

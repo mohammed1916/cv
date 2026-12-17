@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2664",
+  "patterns": [
+    {
+      "name": "Backtracking search",
+      "text": "Place the next move number on a reachable unvisited cell, recurse, and undo the placement if it leads to a dead end.",
+      "subpatterns": [
+        {
+          "name": "Eight knight offsets",
+          "text": "Each step tries the eight L-shaped moves that stay on the board."
+        }
+      ]
+    },
+    {
+      "name": "Move ordering heuristic",
+      "text": "Trying cells with the fewest onward moves first, known as Warnsdorff's rule, finds a tour quickly in practice.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain backtracking",
+      "text": "Try moves in fixed order and undo on failure, which can be very slow on larger boards."
+    },
+    {
+      "name": "Order by onward degree",
+      "text": "Prefer the most constrained cell first so dead ends are discovered early and the search rarely backtracks."
+    }
+  ]
+}

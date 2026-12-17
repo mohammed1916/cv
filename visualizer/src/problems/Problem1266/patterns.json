@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1266",
+  "patterns": [
+    {
+      "name": "Chebyshev distance",
+      "text": "With diagonal moves the time between points is max(|dx|,|dy|).",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum consecutive legs",
+      "text": "Visit points in order, adding each leg's distance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Chebyshev",
+      "text": "Diagonal moves cover both axes."
+    },
+    {
+      "name": "Sum legs",
+      "text": "Add max differences."
+    }
+  ]
+}

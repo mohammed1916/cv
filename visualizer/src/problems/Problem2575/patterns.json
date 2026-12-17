@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2575",
+  "patterns": [
+    {
+      "name": "Rolling remainder",
+      "text": "The remainder of a prefix is updated by multiplying by ten and adding the next digit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Keeping only remainders avoids huge numbers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse prefixes",
+      "text": "Converting each prefix to a number overflows."
+    },
+    {
+      "name": "Rolling modulo",
+      "text": "Updating the remainder digit by digit is O(n) and safe."
+    }
+  ]
+}

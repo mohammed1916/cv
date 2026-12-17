@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1554",
+  "similar": [
+    {
+      "number": 1638,
+      "title": "Count Substrings That Differ by One Character",
+      "relation": "similar_to",
+      "pattern": "comparing strings that differ in exactly one position"
+    }
+  ]
+}

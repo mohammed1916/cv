@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1085",
+  "patterns": [
+    {
+      "name": "Find minimum",
+      "text": "One pass to find the smallest value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit sum parity",
+      "text": "Sum digits by repeated mod 10 and check parity.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find minimum",
+      "text": "One pass locates the smallest value."
+    },
+    {
+      "name": "Digit parity",
+      "text": "Sum its digits and return based on whether the sum is even."
+    }
+  ]
+}

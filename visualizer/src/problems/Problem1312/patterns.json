@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1312",
+  "patterns": [
+    {
+      "name": "Interval DP",
+      "text": "Cost of making s[i..j] a palindrome.",
+      "subpatterns": [
+        {
+          "name": "Palindrome gap",
+          "text": "Insertions equal length minus the longest palindromic subsequence."
+        }
+      ]
+    },
+    {
+      "name": "Length minus LPS",
+      "text": "Insertions equal length minus the longest palindromic subsequence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Interval DP",
+      "text": "Fill costs by range."
+    },
+    {
+      "name": "LPS shortcut",
+      "text": "Subtract the LPS."
+    }
+  ]
+}

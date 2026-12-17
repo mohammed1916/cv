@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2557",
+  "patterns": [
+    {
+      "name": "Greedy smallest first",
+      "text": "Smaller values cost less, so the optimal choice is a prefix of the allowed numbers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search on count",
+      "text": "Arithmetic-series sums over gaps between banned values allow finding how far the budget reaches.",
+      "subpatterns": [
+        {
+          "name": "Gap sums",
+          "text": "Between consecutive banned numbers, the sum of a run is computed by formula."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan every integer",
+      "text": "Walking 1..n one by one fails when n is very large."
+    },
+    {
+      "name": "Sort banned values",
+      "text": "Sorted banned numbers split the range into contiguous free gaps."
+    },
+    {
+      "name": "Formula plus binary search",
+      "text": "Each gap is consumed in O(1) or binary searched for a partial take, giving O(b log n)."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "348",
+  "patterns": [
+    {
+      "name": "Line counters",
+      "text": "Keep a signed counter per row, column, and both diagonals.",
+      "subpatterns": [
+        {
+          "name": "Line counters",
+          "text": "Track counts per line."
+        }
+      ]
+    },
+    {
+      "name": "Constant-time win check",
+      "text": "A move wins when any touched counter's magnitude reaches n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan board",
+      "text": "Linear per move."
+    },
+    {
+      "name": "Counters",
+      "text": "Constant."
+    },
+    {
+      "name": "Diagonals",
+      "text": "Special counters."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1389",
+  "patterns": [
+    {
+      "name": "Insert at index",
+      "text": "Simulate inserting each value at the given position."
+    },
+    {
+      "name": "Shift cost",
+      "text": "Insertion is linear per step, fine for small input."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Insert at index",
+      "text": "Simulating each insertion directly builds the array."
+    },
+    {
+      "name": "Accept shift cost",
+      "text": "Linear insertion is fine for small inputs."
+    }
+  ]
+}

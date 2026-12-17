@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "825",
+  "patterns": [
+    {
+      "name": "Count by age",
+      "text": "Ages are bounded; count pairs over age buckets.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Range counts give valid partners quickly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare pairs",
+      "text": "Check every person pair."
+    },
+    {
+      "name": "Count by age",
+      "text": "Group equal ages."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Count valid age ranges."
+    }
+  ]
+}

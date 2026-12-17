@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1454",
+  "patterns": [
+    {
+      "name": "Gaps and islands",
+      "text": "Consecutive distinct dates share the same date minus row number.",
+      "subpatterns": [
+        {
+          "name": "Row number offset",
+          "text": "Subtract a per-user rank from the date to group streaks."
+        }
+      ]
+    },
+    {
+      "name": "Self join on date ranges",
+      "text": "Join logins within a window of days.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Deduplicate logins",
+      "text": "Keep one row per user per day so streaks count days."
+    },
+    {
+      "name": "Group streaks",
+      "text": "Date minus row number labels each consecutive run."
+    },
+    {
+      "name": "Filter run length",
+      "text": "Keep users with a run of at least five days."
+    }
+  ]
+}

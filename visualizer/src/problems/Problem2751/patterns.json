@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "2751",
+  "patterns": [
+    {
+      "name": "Sort by position, keep original order",
+      "text": "Process robots by increasing position so only neighbours on the line can meet, but report survivors in their input order.",
+      "subpatterns": [
+        {
+          "name": "Index sort",
+          "text": "Sort an index array by position instead of moving the robot records themselves."
+        }
+      ]
+    },
+    {
+      "name": "Stack collision simulation",
+      "text": "Keep right-moving robots on a stack and let each left-moving robot fight the stack top until one side is gone.",
+      "subpatterns": [
+        {
+          "name": "Repeated fights",
+          "text": "A single left-mover may defeat several stacked right-movers, losing one health per win."
+        },
+        {
+          "name": "Equal health",
+          "text": "When both healths are equal, both robots are removed and the loop stops."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise time simulation",
+      "text": "Simulating every time step is too slow because positions can be far apart."
+    },
+    {
+      "name": "Sort by position",
+      "text": "Sorting reveals that only adjacent opposite-facing robots ever collide."
+    },
+    {
+      "name": "Stack of right-movers",
+      "text": "A stack resolves all collisions in one pass, with each robot pushed and popped at most once."
+    },
+    {
+      "name": "Restore input order",
+      "text": "Surviving healths are collected by original index so the output order matches the input."
+    }
+  ]
+}

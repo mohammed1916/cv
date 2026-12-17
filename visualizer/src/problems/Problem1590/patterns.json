@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "1590",
+  "patterns": [
+    {
+      "name": "Prefix sum remainders",
+      "text": "Removing a subarray leaves the sum divisible exactly when the subarray's sum has the same remainder as the total modulo p.",
+      "subpatterns": [
+        {
+          "name": "Target remainder",
+          "text": "Compute need equal to total mod p and look for a subarray with that remainder."
+        }
+      ]
+    },
+    {
+      "name": "Hash map of latest index",
+      "text": "Store the latest index for each prefix remainder so each position finds the shortest qualifying subarray ending there.",
+      "subpatterns": [
+        {
+          "name": "Seed with index minus one",
+          "text": "Insert remainder zero at index -1 so prefixes from the start are handled."
+        },
+        {
+          "name": "Whole-array exclusion",
+          "text": "Removing the entire array is not allowed, so a length of n maps to minus one."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every subarray",
+      "text": "Checking each removable subarray's sum is quadratic or worse."
+    },
+    {
+      "name": "Reformulate with remainders",
+      "text": "Expressing the condition as matching prefix remainders reduces it to lookups."
+    },
+    {
+      "name": "Latest index map",
+      "text": "Keeping the most recent index per remainder yields the shortest removal in one pass."
+    }
+  ]
+}

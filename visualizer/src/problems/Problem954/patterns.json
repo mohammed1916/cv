@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "954",
+  "patterns": [
+    {
+      "name": "Sort by absolute value",
+      "text": "Processing smallest magnitude first fixes which partner each value must take.",
+      "subpatterns": []
+    },
+    {
+      "name": "Frequency map consumption",
+      "text": "Decrement counts of x and 2x as pairs form; any shortfall means failure.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pair greedily",
+      "text": "Unordered matching can strand values."
+    },
+    {
+      "name": "Sort by absolute value",
+      "text": "Process smallest magnitudes first."
+    },
+    {
+      "name": "Consume counts",
+      "text": "Match each value with its double from a frequency map."
+    }
+  ]
+}

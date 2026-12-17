@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1278",
+  "patterns": [
+    {
+      "name": "Change cost table",
+      "text": "Precompute edits needed to make each substring a palindrome.",
+      "subpatterns": [
+        {
+          "name": "Change cost",
+          "text": "Precompute edits to make each substring a palindrome."
+        }
+      ]
+    },
+    {
+      "name": "Partition DP",
+      "text": "dp[i][k] is best cost splitting the prefix into k parts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Costs",
+      "text": "Fill a cost table."
+    },
+    {
+      "name": "Partition DP",
+      "text": "Split into k parts."
+    }
+  ]
+}

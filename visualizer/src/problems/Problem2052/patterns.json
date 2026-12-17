@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2052",
+  "patterns": [
+    {
+      "name": "Dynamic programming",
+      "text": "Choose where each row ends; the best cost from a word onward depends only on that start.",
+      "subpatterns": [
+        {
+          "name": "Suffix DP",
+          "text": "dp[i] is the minimum cost to lay out words i..end."
+        },
+        {
+          "name": "Free last row",
+          "text": "A row that reaches the end costs nothing."
+        }
+      ]
+    },
+    {
+      "name": "Running width check",
+      "text": "Extend a row word by word until the width limit stops it."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every break",
+      "text": "Recursion over all row splits is exponential."
+    },
+    {
+      "name": "Memoise start index",
+      "text": "Each start word is solved once, giving quadratic time."
+    },
+    {
+      "name": "Bottom-up suffix table",
+      "text": "Fill dp from the end with early stop on width."
+    }
+  ]
+}

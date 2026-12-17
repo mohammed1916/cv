@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "241",
+  "similar": [
+    {
+      "number": 95,
+      "title": "Unique Binary Search Trees II",
+      "relation": "similar_to",
+      "pattern": "split recursion"
+    },
+    {
+      "number": 282,
+      "title": "Expression Add Operators",
+      "relation": "similar_to",
+      "pattern": "expression search"
+    }
+  ]
+}

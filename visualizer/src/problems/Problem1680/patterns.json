@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1680",
+  "patterns": [
+    {
+      "name": "Shift and add mod",
+      "text": "Shift by bit length of i and add i.",
+      "subpatterns": [
+        {
+          "name": "Bit length update",
+          "text": "Length grows when i is a power of two."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build string",
+      "text": "Huge number."
+    },
+    {
+      "name": "Rolling modulo",
+      "text": "Keep only result mod M."
+    }
+  ]
+}

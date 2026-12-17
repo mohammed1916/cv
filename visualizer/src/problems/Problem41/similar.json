@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "41",
+  "similar": [
+    { "number": 268, "title": "Missing Number", "relation": "similar_to", "pattern": "finding an absent value in a range using the array as its own marker set" },
+    { "number": 442, "title": "Find All Duplicates in an Array", "relation": "similar_to", "pattern": "marking seen values by flipping signs or moving them to their index" },
+    { "number": 287, "title": "Find the Duplicate Number", "relation": "similar_to", "pattern": "exploiting that values index back into the array" }
+  ]
+}

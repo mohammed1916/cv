@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "756",
+  "similar": [
+    {
+      "number": 139,
+      "title": "Word Break",
+      "relation": "similar_to",
+      "pattern": "memoized string building"
+    },
+    {
+      "number": 118,
+      "title": "Pascal's Triangle",
+      "relation": "similar_to",
+      "pattern": "row-by-row pyramid construction"
+    }
+  ]
+}

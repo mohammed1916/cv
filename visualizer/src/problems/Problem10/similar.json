@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "10",
+  "similar": [
+    { "number": 44, "title": "Wildcard Matching", "relation": "variation_of", "pattern": "pattern matching with DP over prefixes of text and pattern" },
+    { "number": 97, "title": "Interleaving String", "relation": "similar_to", "pattern": "two-prefix grid where each cell depends on its neighbours" },
+    { "number": 139, "title": "Word Break", "relation": "similar_to", "pattern": "prefix reachability table over a string" }
+  ]
+}

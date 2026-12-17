@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "319",
+  "patterns": [
+    {
+      "name": "Divisor parity",
+      "text": "A position is toggled once per divisor; only perfect squares have an odd count.",
+      "subpatterns": [
+        {
+          "name": "Perfect squares",
+          "text": "Only squares stay on."
+        }
+      ]
+    },
+    {
+      "name": "Count squares",
+      "text": "The answer is the integer square root of n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Divisor parity",
+      "text": "Odd divisors."
+    },
+    {
+      "name": "Square count",
+      "text": "Square root."
+    }
+  ]
+}

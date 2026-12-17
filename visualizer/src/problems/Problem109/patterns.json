@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "109",
+  "patterns": [
+    {
+      "name": "Fast/slow middle",
+      "text": "Find the list middle with two pointers to use as root.",
+      "subpatterns": [
+        {
+          "name": "Fast and slow middle",
+          "text": "A fast pointer finds the list middle."
+        }
+      ]
+    },
+    {
+      "name": "Inorder simulation",
+      "text": "Build the tree in inorder while advancing a list pointer, avoiding repeated scans.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy to array",
+      "text": "An array makes it like the sorted-array case."
+    },
+    {
+      "name": "Middle per call",
+      "text": "Finding middles recursively is n log n."
+    },
+    {
+      "name": "Inorder simulation",
+      "text": "Building by size while walking the list is linear."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "384",
+  "patterns": [
+    {
+      "name": "Fisher-Yates",
+      "text": "Swap each position with a random position at or after it for a uniform permutation.",
+      "subpatterns": [
+        {
+          "name": "Pick from the unshuffled suffix",
+          "text": "Swap each position with a random later or equal position."
+        }
+      ]
+    },
+    {
+      "name": "Keep original copy",
+      "text": "Store the initial array so reset is a copy.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Random sort keys",
+      "text": "Sorting by random keys is slower and can bias."
+    },
+    {
+      "name": "Fisher-Yates",
+      "text": "Each permutation becomes equally likely in linear time."
+    },
+    {
+      "name": "Keep original copy",
+      "text": "Reset simply restores the saved array."
+    }
+  ]
+}

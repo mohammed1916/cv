@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "810",
+  "similar": [
+    {
+      "number": 292,
+      "title": "Nim Game",
+      "relation": "similar_to",
+      "pattern": "game theory"
+    },
+    {
+      "number": 877,
+      "title": "Stone Game",
+      "relation": "similar_to",
+      "pattern": "first player parity win"
+    }
+  ]
+}

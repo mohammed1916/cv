@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2581",
+  "patterns": [
+    {
+      "name": "Rerooting DP",
+      "text": "Count correct guesses for one root, then shift the root along each edge in O(1).",
+      "subpatterns": [
+        {
+          "name": "Edge flip delta",
+          "text": "Moving root from u to v only changes guesses on edge u-v."
+        }
+      ]
+    },
+    {
+      "name": "Guess hash set",
+      "text": "A set of directed parent-child guesses gives constant-time checks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS per root",
+      "text": "Recounting from each root is O(n^2)."
+    },
+    {
+      "name": "Count once",
+      "text": "One DFS from node 0 gives the base number of correct guesses."
+    },
+    {
+      "name": "Reroot",
+      "text": "Adjusting the count across each edge evaluates all roots in O(n)."
+    }
+  ]
+}

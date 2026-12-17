@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1736",
+  "patterns": [
+    {
+      "name": "Greedy per position",
+      "text": "Fill each digit with the largest valid value given neighbours."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all times",
+      "text": "1440 options."
+    },
+    {
+      "name": "Greedy rules",
+      "text": "Constant time."
+    }
+  ]
+}

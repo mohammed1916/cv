@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "914",
+  "similar": [
+    {
+      "number": 1071,
+      "title": "Greatest Common Divisor of Strings",
+      "relation": "similar_to",
+      "pattern": "gcd reasoning"
+    }
+  ]
+}

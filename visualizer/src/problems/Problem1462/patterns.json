@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1462",
+  "patterns": [
+    {
+      "name": "Transitive closure",
+      "text": "Precompute reachability for every pair to answer queries fast.",
+      "subpatterns": [
+        {
+          "name": "Floyd-Warshall boolean",
+          "text": "reach[i][j] |= reach[i][k] and reach[k][j]."
+        },
+        {
+          "name": "Topological propagation",
+          "text": "Pass ancestor sets along a topological order."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS per query",
+      "text": "Repeats work across queries."
+    },
+    {
+      "name": "Closure table",
+      "text": "Compute reachability once, answer each query in O(1)."
+    }
+  ]
+}

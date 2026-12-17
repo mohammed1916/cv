@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2638",
+  "similar": [
+    {
+      "number": 2597,
+      "title": "The Number of Beautiful Subsets",
+      "relation": "variation_of",
+      "pattern": "k-difference independence"
+    }
+  ]
+}

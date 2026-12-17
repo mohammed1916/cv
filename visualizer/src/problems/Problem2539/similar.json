@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2539",
+  "similar": [
+    {
+      "number": 62,
+      "title": "Unique Paths",
+      "relation": "similar_to",
+      "pattern": "combinatorics"
+    }
+  ]
+}

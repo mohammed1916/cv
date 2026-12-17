@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1694",
+  "patterns": [
+    {
+      "name": "Clean then chunk",
+      "text": "Strip separators, then emit groups.",
+      "subpatterns": [
+        {
+          "name": "Tail rule",
+          "text": "Last four digits split as 2+2."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Clean string",
+      "text": "Keep digits."
+    },
+    {
+      "name": "Group with tail handling",
+      "text": "Blocks of 3, adjusting the end."
+    }
+  ]
+}

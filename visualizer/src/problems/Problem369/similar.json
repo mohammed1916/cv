@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "369",
+  "similar": [
+    {
+      "number": 66,
+      "title": "Plus One",
+      "relation": "variation_of",
+      "pattern": "array version"
+    },
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "linked-list carry"
+    }
+  ]
+}

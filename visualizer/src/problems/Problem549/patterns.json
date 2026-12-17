@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "549",
+  "patterns": [
+    {
+      "name": "Increasing and decreasing lengths",
+      "text": "Each node returns the longest chain going down from it that increases by one and the longest that decreases by one, since a valid path needs one of each direction.",
+      "subpatterns": [
+        {
+          "name": "Post-order pair return",
+          "text": "Return both lengths as a pair so the parent can extend whichever child chain continues its value."
+        }
+      ]
+    },
+    {
+      "name": "Combine at a node",
+      "text": "At each node, join the decreasing chain from one child with the increasing chain from another through the node to form a path that turns at it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every path",
+      "text": "Enumerating all node-to-node paths and testing consecutiveness is correct but quadratic or worse."
+    },
+    {
+      "name": "Single-direction chains",
+      "text": "Computing only increasing downward chains misses paths whose values go up through the parent."
+    },
+    {
+      "name": "Increasing and decreasing pair",
+      "text": "Returning both lengths from each node lets the node join them, yielding the best path in one linear traversal."
+    }
+  ]
+}

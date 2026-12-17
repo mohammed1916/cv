@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2512",
+  "similar": [
+    {
+      "number": 692,
+      "title": "Top K Frequent Words",
+      "relation": "similar_to",
+      "pattern": "score and rank with tie-breaks"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2499",
+  "patterns": [
+    {
+      "name": "Conflict counting",
+      "text": "Collect indices where both arrays match and the most frequent value there."
+    },
+    {
+      "name": "Greedy extra swaps",
+      "text": "If one value dominates, borrow extra safe indices in order.",
+      "subpatterns": [
+        {
+          "name": "Majority check",
+          "text": "The dominant value needs enough partners to be resolved."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Swap search",
+      "text": "Trying swaps directly is exponential."
+    },
+    {
+      "name": "Swap conflicts among themselves",
+      "text": "Pairing conflicting indices is free beyond their own cost."
+    },
+    {
+      "name": "Fix majority with extras",
+      "text": "Adding cheapest safe indices handles a dominant value."
+    }
+  ]
+}

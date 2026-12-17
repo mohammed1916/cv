@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1426",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "hash set lookup"
+    }
+  ]
+}

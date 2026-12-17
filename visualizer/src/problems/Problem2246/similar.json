@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2246",
+  "similar": [
+    {
+      "number": 124,
+      "title": "Binary Tree Maximum Path Sum",
+      "relation": "similar_to",
+      "pattern": "tree diameter via DFS"
+    },
+    {
+      "number": 543,
+      "title": "Diameter of Binary Tree",
+      "relation": "similar_to",
+      "pattern": "longest path"
+    }
+  ]
+}

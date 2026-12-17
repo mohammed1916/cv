@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "984",
+  "patterns": [
+    {
+      "name": "Greedy majority first",
+      "text": "Write the more frequent letter unless it would create three in a row.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counter balance",
+      "text": "Keep counts and switch letters when one runs ahead.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try strings",
+      "text": "Brute."
+    },
+    {
+      "name": "Greedy",
+      "text": "Prefer the majority."
+    },
+    {
+      "name": "Balance",
+      "text": "Avoid triples."
+    }
+  ]
+}

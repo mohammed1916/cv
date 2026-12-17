@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2019",
+  "patterns": [
+    {
+      "name": "Interval DP",
+      "text": "Possible results per interval.",
+      "subpatterns": [
+        {
+          "name": "Cap results",
+          "text": "Cap at 1000."
+        }
+      ]
+    },
+    {
+      "name": "Correct evaluation",
+      "text": "Stack based.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "Exponential."
+    },
+    {
+      "name": "Interval set DP",
+      "text": "Polynomial."
+    }
+  ]
+}

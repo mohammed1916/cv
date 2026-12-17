@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2123",
+  "patterns": [
+    {
+      "name": "Bipartite graph",
+      "text": "Colour cells like a chessboard; every adjacent pair of ones is an edge between colours."
+    },
+    {
+      "name": "Matching equals cover",
+      "text": "Minimum cells to remove is a minimum vertex cover, which equals maximum matching.",
+      "subpatterns": [
+        {
+          "name": "Augmenting paths",
+          "text": "Find matches with repeated DFS augmentations."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try removal sets",
+      "text": "Exponential subsets of ones."
+    },
+    {
+      "name": "Model as graph",
+      "text": "Conflicts become edges in a bipartite graph."
+    },
+    {
+      "name": "Maximum matching",
+      "text": "Konig's theorem turns the cover into a matching size."
+    }
+  ]
+}

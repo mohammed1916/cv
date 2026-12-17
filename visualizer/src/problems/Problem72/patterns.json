@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "72",
+  "patterns": [
+    {
+      "name": "Prefix table of operations",
+      "text": "Fill a table where each cell is the cheapest way to convert a prefix of one word into a prefix of the other, using match, insert, delete or replace.",
+      "subpatterns": [
+        {
+          "name": "Three neighbour choices",
+          "text": "Insert, delete or replace map to three neighbouring cells."
+        }
+      ]
+    },
+    {
+      "name": "Trace back the choices",
+      "text": "Walk back from the final cell along the choices that produced each value to recover the actual edit sequence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Trying all edits is exponential."
+    },
+    {
+      "name": "Memoised recursion",
+      "text": "Caching prefix pairs makes it quadratic."
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "A filled table or rolling row gives the distance."
+    }
+  ]
+}

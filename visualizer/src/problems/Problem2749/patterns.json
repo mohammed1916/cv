@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2749",
+  "patterns": [
+    {
+      "name": "Enumerate operation count",
+      "text": "For each k, the remaining value num1 minus k times num2 must be writable as a sum of exactly k powers of two.",
+      "subpatterns": [
+        {
+          "name": "Popcount bound",
+          "text": "A value needs at least its popcount and at most itself as the count of power-of-two terms."
+        }
+      ]
+    },
+    {
+      "name": "Bounded search",
+      "text": "Only small k need checking because the remainder must stay positive and k up to about sixty covers bit widths.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Breadth-first search on values",
+      "text": "Searching states is unbounded and too slow."
+    },
+    {
+      "name": "Fix the number of operations",
+      "text": "Fixing k converts the problem to representing one number."
+    },
+    {
+      "name": "Popcount check",
+      "text": "Testing popcount at most k at most value decides each k in constant time."
+    }
+  ]
+}

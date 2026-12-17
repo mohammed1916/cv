@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2003",
+  "patterns": [
+    {
+      "name": "Path from value 1",
+      "text": "Only ancestors of the node with value 1 have answers above 1.",
+      "subpatterns": [
+        {
+          "name": "Incremental DFS",
+          "text": "Walk up, marking new subtrees once."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-subtree set",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Ancestor path walk",
+      "text": "Linear total."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "25",
+  "patterns": [
+    {
+      "name": "Check group length, then reverse",
+      "text": "Count ahead k nodes; if a full group exists, reverse it in place and reconnect it to the previous group. A short final group is left unchanged.",
+      "subpatterns": [
+        {
+          "name": "Count ahead before reversing",
+          "text": "Verify k nodes exist so a short tail stays unchanged."
+        }
+      ]
+    },
+    {
+      "name": "Group-by-group relinking",
+      "text": "Each group is handled independently and joined to the last settled tail, so the work is linear in the list length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy into arrays",
+      "text": "Reversing chunks in an array uses linear space."
+    },
+    {
+      "name": "Reverse a whole list",
+      "text": "A full reversal shows the basic relinking step."
+    },
+    {
+      "name": "Group-wise reversal",
+      "text": "Check each group's length, reverse it and reconnect the ends."
+    }
+  ]
+}

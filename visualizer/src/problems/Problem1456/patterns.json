@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1456",
+  "patterns": [
+    {
+      "name": "Fixed-size sliding window",
+      "text": "Keep a running count as the window slides by one.",
+      "subpatterns": [
+        {
+          "name": "Add-in, drop-out update",
+          "text": "Adjust the count only for the entering and leaving characters."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count every window",
+      "text": "Recounting each window costs k per step."
+    },
+    {
+      "name": "Slide the window",
+      "text": "Update the count in constant time per move and track the maximum."
+    }
+  ]
+}

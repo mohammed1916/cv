@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1219",
+  "patterns": [
+    {
+      "name": "Backtracking DFS",
+      "text": "Collect gold from each cell, mark visited, and undo on return.",
+      "subpatterns": []
+    },
+    {
+      "name": "Try every start",
+      "text": "Launch from every nonzero cell and keep the best.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS",
+      "text": "Backtrack collecting gold."
+    },
+    {
+      "name": "Every start",
+      "text": "Try each gold cell."
+    }
+  ]
+}

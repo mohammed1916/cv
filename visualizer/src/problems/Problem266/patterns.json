@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "266",
+  "patterns": [
+    {
+      "name": "Odd count rule",
+      "text": "At most one character may have an odd count.",
+      "subpatterns": [
+        {
+          "name": "At most one odd",
+          "text": "A palindrome allows one odd count."
+        }
+      ]
+    },
+    {
+      "name": "Parity set",
+      "text": "Toggle characters in a set; its final size is the odd count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Count map",
+      "text": "Check parities."
+    },
+    {
+      "name": "Parity set",
+      "text": "Toggle membership."
+    }
+  ]
+}

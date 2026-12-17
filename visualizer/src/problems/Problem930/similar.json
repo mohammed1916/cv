@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "930",
+  "similar": [
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "variation_of",
+      "pattern": "prefix sum counting"
+    },
+    {
+      "number": 1248,
+      "title": "Count Number of Nice Subarrays",
+      "relation": "similar_to",
+      "pattern": "at most trick"
+    }
+  ]
+}

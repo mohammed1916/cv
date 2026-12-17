@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1390",
+  "patterns": [
+    {
+      "name": "Divisor pairs",
+      "text": "Enumerate divisors up to the square root, adding both members of a pair."
+    },
+    {
+      "name": "Early exit",
+      "text": "Stop once more than four divisors are found."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count all divisors",
+      "text": "Testing every number up to n is slow."
+    },
+    {
+      "name": "Divisor pairs",
+      "text": "Enumerating to the square root finds divisors in pairs."
+    },
+    {
+      "name": "Early exit",
+      "text": "Stop as soon as a fifth divisor appears."
+    }
+  ]
+}

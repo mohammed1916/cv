@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "884",
+  "patterns": [
+    {
+      "name": "Combined word count",
+      "text": "Count words across both sentences together.",
+      "subpatterns": []
+    },
+    {
+      "name": "Keep count one",
+      "text": "Words seen exactly once overall are the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split",
+      "text": "Count words."
+    },
+    {
+      "name": "Filter",
+      "text": "Keep unique."
+    }
+  ]
+}

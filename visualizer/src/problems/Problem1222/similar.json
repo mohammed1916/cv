@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1222",
+  "similar": [
+    {
+      "number": 51,
+      "title": "N-Queens",
+      "relation": "similar_to",
+      "pattern": "queen attack lines"
+    },
+    {
+      "number": 999,
+      "title": "Available Captures for Rook",
+      "relation": "similar_to",
+      "pattern": "scan from piece in directions"
+    }
+  ]
+}

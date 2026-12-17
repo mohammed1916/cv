@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "293",
+  "similar": [
+    {
+      "number": 294,
+      "title": "Flip Game II",
+      "relation": "variation_of",
+      "pattern": "game search"
+    },
+    {
+      "number": 1446,
+      "title": "Consecutive Characters",
+      "relation": "similar_to",
+      "pattern": "adjacent scan"
+    }
+  ]
+}

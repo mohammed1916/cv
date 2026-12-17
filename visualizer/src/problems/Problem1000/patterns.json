@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1000",
+  "patterns": [
+    {
+      "name": "Interval DP with piles",
+      "text": "dp over ranges tracks merging into a given number of piles.",
+      "subpatterns": [
+        {
+          "name": "Pile-count interval DP",
+          "text": "Track how many piles a range collapses into."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility check",
+      "text": "Merges are possible only if (n-1) is divisible by (k-1).",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums for cost",
+      "text": "Merge cost is a range sum taken from prefix sums.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute merges",
+      "text": "Try all orders."
+    },
+    {
+      "name": "Feasibility",
+      "text": "Check divisibility."
+    },
+    {
+      "name": "Interval DP",
+      "text": "Use prefix sums."
+    }
+  ]
+}

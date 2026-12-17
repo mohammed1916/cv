@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "428",
+  "patterns": [
+    {
+      "name": "Preorder with child counts",
+      "text": "Writing each node's value followed by how many children it has captures the full shape of an N-ary tree in a compact preorder stream.",
+      "subpatterns": [
+        {
+          "name": "Token stream",
+          "text": "Separate values and counts with delimiters so the decoder can read them back one by one."
+        }
+      ]
+    },
+    {
+      "name": "Recursive rebuild",
+      "text": "The decoder reads a value and a count, then recursively reads exactly that many subtrees, mirroring the encoder and handling an empty tree as an empty string.",
+      "subpatterns": [
+        {
+          "name": "Shared read cursor",
+          "text": "Advance a single index through the tokens so every recursive call consumes its own part."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store parent links",
+      "text": "Encode nodes with ids and parent ids, which works but is verbose."
+    },
+    {
+      "name": "Preorder with markers",
+      "text": "Use an end-of-children marker to delimit each node's subtree."
+    },
+    {
+      "name": "Preorder with counts",
+      "text": "Record child counts instead, making decoding a simple recursive read."
+    }
+  ]
+}

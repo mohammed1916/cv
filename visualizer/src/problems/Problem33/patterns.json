@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "33",
+  "patterns": [
+    {
+      "name": "Binary search with a sorted half",
+      "text": "At each midpoint, one side of the array is always sorted; check whether the target lies inside that sorted side and discard the other half.",
+      "subpatterns": [
+        {
+          "name": "Decide the sorted half",
+          "text": "One side of mid is always sorted; test whether the target lies there."
+        }
+      ]
+    },
+    {
+      "name": "Invariant-driven halving",
+      "text": "Keep the target inside the active range and shrink it by half each step, so the search runs in logarithmic time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Scanning ignores the sorted structure."
+    },
+    {
+      "name": "Find the rotation then search",
+      "text": "Two binary searches work but take extra steps."
+    },
+    {
+      "name": "Single modified search",
+      "text": "Choosing the sorted half each step finds the target in one search."
+    }
+  ]
+}

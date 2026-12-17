@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "629",
+  "patterns": [
+    {
+      "name": "Insertion DP",
+      "text": "Inserting the largest value at position j adds j inverse pairs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Window sums of the previous row make each transition O(1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Insertion DP",
+      "text": "New element."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Fast."
+    }
+  ]
+}

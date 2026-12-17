@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "747",
+  "patterns": [
+    {
+      "name": "Top two tracking",
+      "text": "Find the largest and second largest in one pass.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dominance check",
+      "text": "Compare the largest with twice the runner-up.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Sorting finds the top two but is unnecessary."
+    },
+    {
+      "name": "Track top two",
+      "text": "One pass keeps the largest and second largest."
+    },
+    {
+      "name": "Dominance check",
+      "text": "The largest must be at least double the second."
+    }
+  ]
+}

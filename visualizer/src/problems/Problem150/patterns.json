@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "150",
+  "patterns": [
+    {
+      "name": "Operand stack",
+      "text": "Push numbers; on an operator pop two, apply, push the result.",
+      "subpatterns": [
+        {
+          "name": "Pop two operands",
+          "text": "An operator applies to the top two stack items."
+        }
+      ]
+    },
+    {
+      "name": "Operand order",
+      "text": "The second pop is the left operand, which matters for minus and divide.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive parse",
+      "text": "Recursion from the end is awkward."
+    },
+    {
+      "name": "Stack",
+      "text": "Push numbers and apply operators."
+    },
+    {
+      "name": "Operand order",
+      "text": "Second popped is the left operand."
+    }
+  ]
+}

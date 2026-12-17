@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "279",
+  "patterns": [
+    {
+      "name": "Unbounded DP",
+      "text": "dp[i] is one plus the minimum over dp[i - s] for squares s.",
+      "subpatterns": [
+        {
+          "name": "Square steps",
+          "text": "Each step subtracts a square."
+        }
+      ]
+    },
+    {
+      "name": "BFS by layers",
+      "text": "Each layer subtracts one square; first reach of zero is optimal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential."
+    },
+    {
+      "name": "Unbounded DP",
+      "text": "n root n."
+    },
+    {
+      "name": "BFS layers",
+      "text": "Shortest steps."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1694",
+  "similar": [
+    {
+      "number": 482,
+      "title": "License Key Formatting",
+      "relation": "similar_to",
+      "pattern": "regroup characters"
+    },
+    {
+      "number": 1678,
+      "title": "Goal Parser Interpretation",
+      "relation": "similar_to",
+      "pattern": "string building"
+    }
+  ]
+}

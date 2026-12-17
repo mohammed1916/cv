@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2089",
+  "patterns": [
+    {
+      "name": "Counting",
+      "text": "Indexes are count of smaller through count of smaller plus equal minus one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort and scan",
+      "text": "n log n."
+    },
+    {
+      "name": "Count only",
+      "text": "Linear without sorting."
+    }
+  ]
+}

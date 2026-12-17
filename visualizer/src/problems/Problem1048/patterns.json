@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1048",
+  "patterns": [
+    {
+      "name": "Sort by length",
+      "text": "Process shorter words first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Delete-one lookup",
+      "text": "Each word extends the best predecessor found by removing one letter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Chains."
+    },
+    {
+      "name": "Sort",
+      "text": "Length."
+    },
+    {
+      "name": "DP",
+      "text": "Delete-one."
+    }
+  ]
+}

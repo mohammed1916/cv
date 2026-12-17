@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "454",
+  "patterns": [
+    {
+      "name": "Meet in the middle",
+      "text": "Split four lists into two pairs and combine pair sums.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash map of sums",
+      "text": "Count pair sums from one half and look up negated sums from the other.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Four nested loops",
+      "text": "Quartic."
+    },
+    {
+      "name": "Meet in the middle",
+      "text": "Pair sums of two arrays."
+    },
+    {
+      "name": "Hash sum counts",
+      "text": "Look up negated sums."
+    }
+  ]
+}

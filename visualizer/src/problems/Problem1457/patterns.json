@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1457",
+  "patterns": [
+    {
+      "name": "Root-to-leaf DFS",
+      "text": "Carry path state down and test it at leaves.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity bitmask",
+      "text": "Toggle a bit per digit; a palindrome permutation needs at most one odd bit.",
+      "subpatterns": [
+        {
+          "name": "Lowest set bit test",
+          "text": "mask AND (mask-1) equals zero means at most one bit set."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store whole paths",
+      "text": "Collecting each path and counting digits is wasteful."
+    },
+    {
+      "name": "Count array per path",
+      "text": "Pass digit counts down and backtrack."
+    },
+    {
+      "name": "Bitmask parity",
+      "text": "One integer of parities replaces the counts."
+    }
+  ]
+}

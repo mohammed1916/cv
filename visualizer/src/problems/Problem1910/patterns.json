@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1910",
+  "patterns": [
+    {
+      "name": "Stack with suffix match",
+      "text": "Push characters and pop when the top ends with the part.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated find and delete",
+      "text": "Restarts scans."
+    },
+    {
+      "name": "Stack",
+      "text": "Each character pushed and popped once (plus a part-length check)."
+    }
+  ]
+}

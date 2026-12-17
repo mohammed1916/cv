@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "851",
+  "patterns": [
+    {
+      "name": "Memoized DFS on DAG",
+      "text": "Each node caches the best answer among everything reachable from it so each edge is processed once.",
+      "subpatterns": []
+    },
+    {
+      "name": "Topological propagation",
+      "text": "Process nodes in dependency order and push the best candidate forward along edges.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS each",
+      "text": "Repeated searches."
+    },
+    {
+      "name": "Memoised DFS",
+      "text": "Store best answers."
+    }
+  ]
+}

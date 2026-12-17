@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "567",
+  "similar": [
+    {
+      "number": 438,
+      "title": "Find All Anagrams in String",
+      "relation": "variation_of",
+      "pattern": "anagram sliding window"
+    },
+    {
+      "number": 76,
+      "title": "Minimum Window Substring",
+      "relation": "similar_to",
+      "pattern": "window with counts"
+    },
+    {
+      "number": 242,
+      "title": "Valid Anagram",
+      "relation": "similar_to",
+      "pattern": "character frequency"
+    }
+  ]
+}

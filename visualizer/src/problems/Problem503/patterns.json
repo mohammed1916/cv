@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "503",
+  "patterns": [
+    {
+      "name": "Monotonic decreasing stack",
+      "text": "Keep indices whose next greater value is unknown on a stack; a larger value resolves every smaller one on top in one sweep.",
+      "subpatterns": [
+        {
+          "name": "Store indices not values",
+          "text": "Indices let duplicates and positions be answered correctly in the result array."
+        }
+      ]
+    },
+    {
+      "name": "Circular by doubling",
+      "text": "Iterate the indices twice using modulo so elements near the end can find a greater value that wraps to the front, pushing only during the first pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every circular neighbour",
+      "text": "For each index, walk forward with wraparound until a larger value appears, costing quadratic time."
+    },
+    {
+      "name": "Stack on one pass",
+      "text": "A decreasing stack solves the linear version but misses wraparound answers."
+    },
+    {
+      "name": "Two passes with modulo",
+      "text": "A second pass over the array resolves wraparound cases while keeping linear time."
+    }
+  ]
+}

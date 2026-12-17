@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1717",
+  "similar": [
+    {
+      "number": 1209,
+      "title": "Remove All Adjacent Duplicates in String II",
+      "relation": "similar_to",
+      "pattern": "stack removal"
+    },
+    {
+      "number": 1702,
+      "title": "Maximum Binary String After Change",
+      "relation": "similar_to",
+      "pattern": "greedy string operations"
+    }
+  ]
+}

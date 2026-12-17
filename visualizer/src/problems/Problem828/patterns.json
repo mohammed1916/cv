@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "828",
+  "patterns": [
+    {
+      "name": "Contribution counting",
+      "text": "Each character counts in substrings between its previous and next occurrence.",
+      "subpatterns": []
+    },
+    {
+      "name": "Last two positions",
+      "text": "Track previous occurrences per character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All substrings",
+      "text": "Count uniqueness in each."
+    },
+    {
+      "name": "Contribution",
+      "text": "Count substrings where a char is unique."
+    },
+    {
+      "name": "Last two positions",
+      "text": "Track previous occurrences."
+    }
+  ]
+}

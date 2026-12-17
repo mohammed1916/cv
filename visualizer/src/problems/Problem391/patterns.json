@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "391",
+  "patterns": [
+    {
+      "name": "Area check",
+      "text": "The sum of small areas must equal the bounding rectangle area.",
+      "subpatterns": []
+    },
+    {
+      "name": "Corner parity",
+      "text": "Every corner except the four outer ones must appear an even number of times.",
+      "subpatterns": [
+        {
+          "name": "Odd-count corners",
+          "text": "Exactly four corner points must appear an odd number of times."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Paint a grid",
+      "text": "Marking every unit cell is too slow for large coordinates."
+    },
+    {
+      "name": "Area check",
+      "text": "Total small area must equal the bounding rectangle's area."
+    },
+    {
+      "name": "Corner parity",
+      "text": "Interior corners cancel, ruling out overlaps and gaps."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1790",
+  "similar": [
+    {
+      "number": 859,
+      "title": "Buddy Strings",
+      "relation": "variation_of",
+      "pattern": "one swap equality"
+    },
+    {
+      "number": 1247,
+      "title": "Minimum Swaps to Make Strings Equal",
+      "relation": "similar_to",
+      "pattern": "swaps"
+    }
+  ]
+}

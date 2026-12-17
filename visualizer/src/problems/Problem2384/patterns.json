@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2384",
+  "patterns": [
+    {
+      "name": "Count digits",
+      "text": "Use pairs of each digit for the two halves and keep at most one leftover digit for the middle."
+    },
+    {
+      "name": "Greedy ordering",
+      "text": "Place larger digit pairs on the outside and choose the largest odd digit as the middle.",
+      "subpatterns": [
+        {
+          "name": "Leading zero rule",
+          "text": "If only zero pairs remain for the outside, skip them so the number has no leading zeros."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate palindromes",
+      "text": "Enumerating arrangements is exponential."
+    },
+    {
+      "name": "Pair counts greedily",
+      "text": "Using digits 9 down to 0 for the left half maximises value."
+    },
+    {
+      "name": "Handle zeros and the middle",
+      "text": "Dropping outer zeros and choosing the best centre digit gives a valid largest result."
+    }
+  ]
+}

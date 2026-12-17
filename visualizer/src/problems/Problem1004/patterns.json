@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1004",
+  "patterns": [
+    {
+      "name": "Sliding window budget",
+      "text": "Expand right; shrink left when zeros in window exceed k.",
+      "subpatterns": []
+    },
+    {
+      "name": "Non-shrinking window",
+      "text": "The window size can only grow, so final width is the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all",
+      "text": "Brute."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Keep zeros within budget."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "254",
+  "patterns": [
+    {
+      "name": "Backtracking with lower bound",
+      "text": "Only try factors at least the previous one to avoid duplicate orderings.",
+      "subpatterns": [
+        {
+          "name": "Non-decreasing factors",
+          "text": "Each factor at least the previous."
+        }
+      ]
+    },
+    {
+      "name": "Square-root bound",
+      "text": "Stop searching factors once factor squared exceeds the remainder.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All products",
+      "text": "Too slow."
+    },
+    {
+      "name": "Backtracking",
+      "text": "Build factor lists."
+    },
+    {
+      "name": "Square-root bound",
+      "text": "Stop at square root."
+    }
+  ]
+}

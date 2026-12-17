@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1459",
+  "patterns": [
+    {
+      "name": "Self join on pairs",
+      "text": "Join points with each other to form candidate rectangles.",
+      "subpatterns": [
+        {
+          "name": "Ordered pair filter",
+          "text": "Use id1 < id2 to avoid duplicates."
+        }
+      ]
+    },
+    {
+      "name": "Area expression",
+      "text": "Compute width times height and drop zero areas.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cross join all pairs",
+      "text": "Generates each pair twice and self pairs."
+    },
+    {
+      "name": "Filter pairs",
+      "text": "Keep id1 < id2 and non-zero area."
+    },
+    {
+      "name": "Sort output",
+      "text": "Order by area descending then ids."
+    }
+  ]
+}

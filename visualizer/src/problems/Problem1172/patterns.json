@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1172",
+  "patterns": [
+    {
+      "name": "List of stacks",
+      "text": "Keep stacks in order with a capacity limit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Heap of open slots",
+      "text": "A min-heap of non-full stack indices decides where pushes go, with lazy cleanup.",
+      "subpatterns": []
+    },
+    {
+      "name": "Trim empty tail",
+      "text": "Pop from the rightmost nonempty stack, dropping empty ones at the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List of stacks",
+      "text": "Store stacks in a list."
+    },
+    {
+      "name": "Heap of slots",
+      "text": "Track leftmost open stacks and trim empty tails."
+    }
+  ]
+}

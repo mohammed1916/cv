@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "82",
+  "patterns": [
+    {
+      "name": "Dummy head sentinel",
+      "text": "Place a sentinel node before the head so that removing nodes at the start needs no special case. The result is read from the sentinel's next pointer.",
+      "subpatterns": [
+        {
+          "name": "Skip the whole run",
+          "text": "When a value repeats, link past every copy."
+        }
+      ]
+    },
+    {
+      "name": "Detect a full run before relinking",
+      "text": "Look ahead to see whether the current value repeats. If it does, skip the entire run; otherwise keep the node and advance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count values",
+      "text": "Counting then rebuilding uses extra space."
+    },
+    {
+      "name": "Sentinel head",
+      "text": "A dummy node allows deleting the first node."
+    },
+    {
+      "name": "Run detection",
+      "text": "Detect a full run before relinking the predecessor."
+    }
+  ]
+}

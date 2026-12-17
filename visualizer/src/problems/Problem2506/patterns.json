@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2506",
+  "patterns": [
+    {
+      "name": "Bitmask signature",
+      "text": "Encode the set of letters in each word as a 26-bit mask so similar words share a key."
+    },
+    {
+      "name": "Pair counting",
+      "text": "Within each mask group, every earlier word forms a pair with the current one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Building and comparing letter sets for each pair is quadratic."
+    },
+    {
+      "name": "Count masks",
+      "text": "Accumulating counts per mask adds the existing count for each new word in one pass."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "993",
+  "patterns": [
+    {
+      "name": "Depth and parent record",
+      "text": "Find each target depth and parent; cousins share depth but not parent.",
+      "subpatterns": []
+    },
+    {
+      "name": "Level BFS check",
+      "text": "Within one level, both found but not as siblings.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search",
+      "text": "Find depths."
+    },
+    {
+      "name": "Parent check",
+      "text": "Ensure different parents."
+    }
+  ]
+}

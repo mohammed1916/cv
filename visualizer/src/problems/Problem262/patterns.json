@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "262",
+  "patterns": [
+    {
+      "name": "Filtered joins",
+      "text": "Join the users table twice and keep rows where both sides are unbanned.",
+      "subpatterns": [
+        {
+          "name": "Filter banned users",
+          "text": "Exclude trips with banned riders or drivers."
+        }
+      ]
+    },
+    {
+      "name": "Conditional average",
+      "text": "Average a 0/1 cancellation flag per day to get a rate.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Manual logic",
+      "text": "Complex."
+    },
+    {
+      "name": "Filtered joins",
+      "text": "Join with users."
+    },
+    {
+      "name": "Conditional average",
+      "text": "Average a cancel flag."
+    }
+  ]
+}

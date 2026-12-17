@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "431",
+  "patterns": [
+    {
+      "name": "Left-child right-sibling",
+      "text": "Encoding an N-ary node's first child as the binary left child and each later sibling as the right child of the previous one represents any tree in binary form.",
+      "subpatterns": [
+        {
+          "name": "Sibling chain",
+          "text": "Siblings form a right-leaning chain under the first child's binary node."
+        }
+      ]
+    },
+    {
+      "name": "Reversible mapping",
+      "text": "Decoding walks each left child and then follows its right chain to rebuild the original child list in order, with an empty tree mapping to null both ways.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Choose an encoding",
+      "text": "Recognise that a binary node has only two slots, so one must mean child and one sibling."
+    },
+    {
+      "name": "Encode recursively",
+      "text": "Convert each node's children into a left child plus right-chained siblings."
+    },
+    {
+      "name": "Decode symmetrically",
+      "text": "Walk the right chains back into child lists to recover the exact tree."
+    }
+  ]
+}

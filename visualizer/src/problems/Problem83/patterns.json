@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "83",
+  "patterns": [
+    {
+      "name": "Compare with the next node",
+      "text": "In a sorted list, equal values are always adjacent. Walk the list and splice out the next node whenever its value matches the current one.",
+      "subpatterns": [
+        {
+          "name": "Skip equal next",
+          "text": "Bypass the next node while it has the same value."
+        }
+      ]
+    },
+    {
+      "name": "Single pass pointer rewiring",
+      "text": "Only one pointer moves through the list, so the job takes linear time and constant extra space. Nodes are reused rather than copied.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Set of seen",
+      "text": "A set works but ignores sorting."
+    },
+    {
+      "name": "Compare neighbours",
+      "text": "Sorted order means duplicates are adjacent."
+    },
+    {
+      "name": "Single pass relink",
+      "text": "Relinking in place needs no memory."
+    }
+  ]
+}

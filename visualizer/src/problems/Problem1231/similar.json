@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1231",
+  "similar": [
+    {
+      "number": 410,
+      "title": "Split Array Largest Sum",
+      "relation": "variation_of",
+      "pattern": "binary search on partition"
+    },
+    {
+      "number": 1011,
+      "title": "Capacity To Ship Packages Within D Days",
+      "relation": "similar_to",
+      "pattern": "binary search feasibility"
+    }
+  ]
+}

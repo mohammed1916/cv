@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2453",
+  "patterns": [
+    {
+      "name": "Residue grouping",
+      "text": "Values that one seed can destroy all share the same remainder modulo space, so group by that remainder.",
+      "subpatterns": [
+        {
+          "name": "Count per residue",
+          "text": "Track how many values fall in each remainder class."
+        }
+      ]
+    },
+    {
+      "name": "Tie-breaking by minimum",
+      "text": "Among the largest groups, pick the smallest value as the seed.",
+      "subpatterns": [
+        {
+          "name": "Min value per residue",
+          "text": "Store the smallest member of every remainder class."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each seed",
+      "text": "Trying each value as a seed and counting hits is quadratic."
+    },
+    {
+      "name": "Bucket by remainder",
+      "text": "Realising reach depends only on the remainder lets one pass count every class."
+    },
+    {
+      "name": "Track minimum seed",
+      "text": "Keeping the smallest value per class resolves ties without a second scan."
+    }
+  ]
+}

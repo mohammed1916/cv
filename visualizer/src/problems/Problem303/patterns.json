@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "303",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "Store running totals so any range sum is a difference of two prefix entries.",
+      "subpatterns": [
+        {
+          "name": "Prefix array",
+          "text": "Range sum is a prefix difference."
+        }
+      ]
+    },
+    {
+      "name": "Precompute for queries",
+      "text": "Pay linear setup once so each later query is constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum per query",
+      "text": "Linear each."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Constant query."
+    },
+    {
+      "name": "Precompute",
+      "text": "One pass."
+    }
+  ]
+}

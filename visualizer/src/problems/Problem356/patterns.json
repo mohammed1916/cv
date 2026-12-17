@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "356",
+  "patterns": [
+    {
+      "name": "Axis from extremes",
+      "text": "The only possible mirror line is halfway between the minimum and maximum x.",
+      "subpatterns": []
+    },
+    {
+      "name": "Point set lookup",
+      "text": "Store points in a set and check each reflected partner exists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every candidate axis",
+      "text": "Testing many vertical lines for symmetry is slow."
+    },
+    {
+      "name": "Axis from extremes",
+      "text": "The only possible mirror line sits halfway between the minimum and maximum x."
+    },
+    {
+      "name": "Set lookup per point",
+      "text": "Confirm each point's reflection exists in a hash set."
+    }
+  ]
+}

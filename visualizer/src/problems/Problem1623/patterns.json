@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1623",
+  "patterns": [
+    {
+      "name": "Triple cross join",
+      "text": "Combining all three school tables yields every possible student triplet.",
+      "subpatterns": [
+        {
+          "name": "Distinctness filters",
+          "text": "Require different names and different ids across all three pairs."
+        }
+      ]
+    },
+    {
+      "name": "Column aliasing",
+      "text": "Each school's name is renamed to its member column in the output.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cross join everything",
+      "text": "Joining without filters produces all triplets including invalid ones."
+    },
+    {
+      "name": "Pairwise inequality",
+      "text": "Adding name and id inequality conditions keeps only valid teams."
+    }
+  ]
+}

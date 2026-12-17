@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "943",
+  "patterns": [
+    {
+      "name": "Overlap matrix",
+      "text": "Precompute overlap between each ordered pair.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Like TSP, track used set and last word.",
+      "subpatterns": [
+        {
+          "name": "Subset-last DP",
+          "text": "State is the set used and the last word."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All orders."
+    },
+    {
+      "name": "Overlap",
+      "text": "Matrix."
+    },
+    {
+      "name": "DP",
+      "text": "Bitmask."
+    }
+  ]
+}

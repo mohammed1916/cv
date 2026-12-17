@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "228",
+  "patterns": [
+    {
+      "name": "Run scanning",
+      "text": "Extend a run while values stay consecutive, then emit it.",
+      "subpatterns": [
+        {
+          "name": "Run detection",
+          "text": "Each run of consecutive values becomes one range."
+        }
+      ]
+    },
+    {
+      "name": "Range formatting",
+      "text": "Single values print alone; longer runs print as start->end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate values",
+      "text": "Simple scan."
+    },
+    {
+      "name": "Run scanning",
+      "text": "Track run starts."
+    },
+    {
+      "name": "Formatting",
+      "text": "Single values versus ranges."
+    }
+  ]
+}

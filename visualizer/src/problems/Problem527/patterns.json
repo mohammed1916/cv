@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "527",
+  "patterns": [
+    {
+      "name": "Group by abbreviation",
+      "text": "Start with the shortest abbreviation and repeatedly lengthen the prefix of words that collide.",
+      "subpatterns": []
+    },
+    {
+      "name": "Trie by group",
+      "text": "Words with the same length and last letter can share a trie to find the needed prefix length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Naive abbreviations",
+      "text": "Collide."
+    },
+    {
+      "name": "Group by abbreviation",
+      "text": "Resolve conflicts."
+    },
+    {
+      "name": "Trie by group",
+      "text": "Find prefixes."
+    }
+  ]
+}

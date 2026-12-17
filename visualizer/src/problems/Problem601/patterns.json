@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "601",
+  "patterns": [
+    {
+      "name": "Window functions",
+      "text": "Use ROW_NUMBER differences to group consecutive ids into runs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Group filter",
+      "text": "Keep only groups whose size meets the threshold with HAVING.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self joins",
+      "text": "Complex."
+    },
+    {
+      "name": "Window functions",
+      "text": "Group runs."
+    },
+    {
+      "name": "Group filter",
+      "text": "Size check."
+    }
+  ]
+}

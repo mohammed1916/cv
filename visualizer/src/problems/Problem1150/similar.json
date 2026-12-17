@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1150",
+  "similar": [
+    {
+      "number": 34,
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "relation": "variation_of",
+      "pattern": "bound search"
+    },
+    {
+      "number": 169,
+      "title": "Majority Element",
+      "relation": "similar_to",
+      "pattern": "majority definition"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1005",
+  "patterns": [
+    {
+      "name": "Flip smallest negatives",
+      "text": "Sort and negate negatives from most negative while k remains.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leftover parity",
+      "text": "If k remains odd, flip the smallest absolute value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try flips",
+      "text": "Brute."
+    },
+    {
+      "name": "Greedy",
+      "text": "Flip smallest."
+    },
+    {
+      "name": "Parity",
+      "text": "Handle leftovers."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "365",
+  "patterns": [
+    {
+      "name": "Bezout identity",
+      "text": "Reachable amounts are exactly multiples of the gcd of the two capacities, bounded by their sum.",
+      "subpatterns": [
+        {
+          "name": "GCD condition",
+          "text": "The target is reachable exactly when it is a multiple of the gcd and fits in the jugs."
+        }
+      ]
+    },
+    {
+      "name": "State BFS",
+      "text": "Alternatively search over jug fill pairs with the six pour moves.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all jug states",
+      "text": "A BFS over amounts works but explores many states."
+    },
+    {
+      "name": "Recognise linear combinations",
+      "text": "Pouring only produces multiples of the gcd."
+    },
+    {
+      "name": "Bezout check",
+      "text": "Decide in constant time with a gcd test."
+    }
+  ]
+}

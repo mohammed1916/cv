@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1215",
+  "patterns": [
+    {
+      "name": "BFS by digits",
+      "text": "Grow numbers by appending a digit one larger or smaller than the last.",
+      "subpatterns": []
+    },
+    {
+      "name": "Range pruning",
+      "text": "Stop extending once the value exceeds the upper bound.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check range",
+      "text": "Testing each number in the range is slow."
+    },
+    {
+      "name": "BFS digits",
+      "text": "Build stepping numbers digit by digit."
+    }
+  ]
+}

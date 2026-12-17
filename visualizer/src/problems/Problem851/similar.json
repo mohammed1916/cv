@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "851",
+  "similar": [
+    {
+      "number": 207,
+      "title": "Course Schedule",
+      "relation": "similar_to",
+      "pattern": "topological order over a DAG"
+    },
+    {
+      "number": 210,
+      "title": "Course Schedule II",
+      "relation": "similar_to",
+      "pattern": "produce topological order"
+    },
+    {
+      "number": 310,
+      "title": "Minimum Height Trees",
+      "relation": "similar_to",
+      "pattern": "peel graph layer by layer"
+    }
+  ]
+}

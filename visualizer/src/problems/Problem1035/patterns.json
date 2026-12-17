@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1035",
+  "patterns": [
+    {
+      "name": "LCS equivalence",
+      "text": "Non-crossing equal lines correspond to a common subsequence.",
+      "subpatterns": []
+    },
+    {
+      "name": "2D DP table",
+      "text": "Take match plus diagonal, else best of top or left.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Match",
+      "text": "Brute."
+    },
+    {
+      "name": "LCS",
+      "text": "DP table."
+    }
+  ]
+}

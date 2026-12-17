@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1728",
+  "patterns": [
+    {
+      "name": "Game DP",
+      "text": "Win/lose states by turn and positions.",
+      "subpatterns": [
+        {
+          "name": "Move limit",
+          "text": "Bound turns to break cycles."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Minimax",
+      "text": "Cycles break it."
+    },
+    {
+      "name": "Memoised with turn cap",
+      "text": "Terminating search."
+    },
+    {
+      "name": "Retrograde BFS",
+      "text": "Exact solution."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2060",
+  "patterns": [
+    {
+      "name": "Memoised DFS",
+      "text": "State is both positions plus the pending wildcard difference.",
+      "subpatterns": [
+        {
+          "name": "Difference counter",
+          "text": "Track how many letters one side is ahead."
+        }
+      ]
+    },
+    {
+      "name": "Digit expansion",
+      "text": "A digit run may split into several numbers in many ways."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand all decodings",
+      "text": "Enumerating every decoded string is huge."
+    },
+    {
+      "name": "Two-pointer recursion",
+      "text": "Match both strings together with a length difference."
+    },
+    {
+      "name": "Memoise state",
+      "text": "Cache (i, j, diff) to make it polynomial."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "209",
+  "similar": [
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "sliding window"
+    },
+    {
+      "number": 76,
+      "title": "Minimum Window Substring",
+      "relation": "similar_to",
+      "pattern": "shrinking window"
+    }
+  ]
+}

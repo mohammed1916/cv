@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2468",
+  "similar": [
+    {
+      "number": 68,
+      "title": "Text Justification",
+      "relation": "similar_to",
+      "pattern": "split text under length rules"
+    }
+  ]
+}

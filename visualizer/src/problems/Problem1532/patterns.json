@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1532",
+  "patterns": [
+    {
+      "name": "Window ranking",
+      "text": "ROW_NUMBER per customer by date.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rank",
+      "text": "Partition by customer."
+    },
+    {
+      "name": "Filter",
+      "text": "Keep top three."
+    }
+  ]
+}

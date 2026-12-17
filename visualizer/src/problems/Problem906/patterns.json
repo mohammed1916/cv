@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "906",
+  "patterns": [
+    {
+      "name": "Generate roots",
+      "text": "Enumerate palindromic roots and square them instead of scanning the range.",
+      "subpatterns": []
+    },
+    {
+      "name": "Double check",
+      "text": "Verify the square is also a palindrome and within bounds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check range",
+      "text": "Too large."
+    },
+    {
+      "name": "Generate roots",
+      "text": "Use palindromes."
+    },
+    {
+      "name": "Double check",
+      "text": "Square test."
+    }
+  ]
+}

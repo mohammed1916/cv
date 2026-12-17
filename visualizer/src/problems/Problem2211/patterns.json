@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2211",
+  "patterns": [
+    {
+      "name": "Trim and count",
+      "text": "Strip left-moving prefix and right-moving suffix; others collide."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate stack",
+      "text": "Works."
+    },
+    {
+      "name": "Counting insight",
+      "text": "Every moving car in the middle collides."
+    }
+  ]
+}

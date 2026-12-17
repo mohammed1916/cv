@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1428",
+  "similar": [
+    {
+      "number": 240,
+      "title": "Search a 2D Matrix II",
+      "relation": "similar_to",
+      "pattern": "staircase walk"
+    },
+    {
+      "number": 1351,
+      "title": "Count Negative Numbers in a Sorted Matrix",
+      "relation": "similar_to",
+      "pattern": "staircase walk"
+    }
+  ]
+}

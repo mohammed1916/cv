@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1505",
+  "patterns": [
+    {
+      "name": "Greedy digit selection",
+      "text": "Pick the smallest digit reachable within remaining swaps.",
+      "subpatterns": [
+        {
+          "name": "Fenwick shift tracking",
+          "text": "Count earlier-removed positions to get real cost."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate swaps",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Greedy pick",
+      "text": "Smallest reachable digit first."
+    },
+    {
+      "name": "Fenwick tree",
+      "text": "Fast cost updates."
+    }
+  ]
+}

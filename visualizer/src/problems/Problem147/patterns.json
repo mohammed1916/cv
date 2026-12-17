@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "147",
+  "patterns": [
+    {
+      "name": "Dummy-headed sorted list",
+      "text": "Insert each node into a growing sorted list after a dummy head.",
+      "subpatterns": [
+        {
+          "name": "Insert from dummy",
+          "text": "Find each insert spot from the sorted list's start."
+        }
+      ]
+    },
+    {
+      "name": "Tail shortcut",
+      "text": "Skip the scan when the node is not smaller than the current sorted tail.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Array sort",
+      "text": "Copying values breaks the list task."
+    },
+    {
+      "name": "Dummy-headed insertion",
+      "text": "Insert nodes one by one."
+    },
+    {
+      "name": "Tail shortcut",
+      "text": "Skip the scan when a node belongs at the end."
+    }
+  ]
+}

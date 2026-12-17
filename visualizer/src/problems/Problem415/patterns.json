@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "415",
+  "patterns": [
+    {
+      "name": "Right-to-left carry",
+      "text": "Add digits from the ends of both strings together with a carry, treating a missing digit as zero once the shorter string runs out.",
+      "subpatterns": [
+        {
+          "name": "Final carry digit",
+          "text": "After the loop, a leftover carry adds one more leading digit."
+        }
+      ]
+    },
+    {
+      "name": "Build reversed",
+      "text": "Append each result digit to a buffer and reverse it once at the end, avoiding costly insertions at the front.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert to integers",
+      "text": "Parsing the strings as integers overflows for long numbers."
+    },
+    {
+      "name": "Right-to-left carry",
+      "text": "Adding digit by digit with a carry handles any length exactly."
+    },
+    {
+      "name": "Build reversed",
+      "text": "Appending then reversing once keeps construction linear."
+    }
+  ]
+}

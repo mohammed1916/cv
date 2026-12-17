@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "449",
+  "patterns": [
+    {
+      "name": "Preorder without nulls",
+      "text": "BST order lets preorder alone define the tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounds-driven rebuild",
+      "text": "Consume values while they fit the current range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generic tree format",
+      "text": "Null markers waste space."
+    },
+    {
+      "name": "Preorder without nulls",
+      "text": "BST order defines the tree."
+    },
+    {
+      "name": "Bounds rebuild",
+      "text": "Use value bounds to split subtrees."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "957",
+  "similar": [
+    {
+      "number": 289,
+      "title": "Game of Life",
+      "relation": "similar_to",
+      "pattern": "cellular state evolution"
+    },
+    {
+      "number": 1914,
+      "title": "Cyclically Rotating a Grid",
+      "relation": "similar_to",
+      "pattern": "reduce steps by cycle length"
+    }
+  ]
+}

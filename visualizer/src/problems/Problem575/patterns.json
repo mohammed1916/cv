@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "575",
+  "patterns": [
+    {
+      "name": "Distinct count",
+      "text": "Insert every candy type into a set so its size tells how many different kinds exist, which is the most variety the sister could possibly get.",
+      "subpatterns": [
+        {
+          "name": "Early stop",
+          "text": "Once the distinct count reaches half the total, scanning further cannot raise the answer."
+        }
+      ]
+    },
+    {
+      "name": "Min with cap",
+      "text": "She may eat only half of the candies, so the answer is the smaller of the distinct kind count and half the total, covering both many-duplicate and all-distinct cases.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try selections",
+      "text": "Enumerating which half to eat is exponential and ignores the simple structure."
+    },
+    {
+      "name": "Distinct count",
+      "text": "Counting distinct kinds with a set shows the variety available."
+    },
+    {
+      "name": "Cap by half",
+      "text": "Taking the minimum with half the total respects the eating limit in linear time."
+    }
+  ]
+}

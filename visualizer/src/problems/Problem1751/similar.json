@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1751",
+  "similar": [
+    {
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "relation": "variation_of",
+      "pattern": "weighted interval selection"
+    },
+    {
+      "number": 1353,
+      "title": "Maximum Number of Events That Can Be Attended",
+      "relation": "similar_to",
+      "pattern": "event scheduling"
+    }
+  ]
+}

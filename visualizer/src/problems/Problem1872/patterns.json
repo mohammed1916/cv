@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1872",
+  "patterns": [
+    {
+      "name": "Game DP on score difference",
+      "text": "Store the best difference the mover can achieve.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums fix the value",
+          "text": "Taking a prefix yields the prefix sum, so states are indices."
+        }
+      ]
+    },
+    {
+      "name": "Suffix maximum",
+      "text": "dp[i] = max(dp[i+1], pre[i] - dp[i+1]) collapses the inner loop.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Minimax over all moves",
+      "text": "Exponential recursion."
+    },
+    {
+      "name": "Index DP",
+      "text": "States by start index with quadratic transitions."
+    },
+    {
+      "name": "Running maximum",
+      "text": "Reuse the best of the later states to reach linear time."
+    }
+  ]
+}

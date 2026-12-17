@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2357",
+  "patterns": [
+    {
+      "name": "Simulation insight",
+      "text": "Each operation removes exactly one distinct positive value from the array."
+    },
+    {
+      "name": "Distinct counting",
+      "text": "The answer is the number of distinct positive numbers, collected in a set."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate the subtractions",
+      "text": "Repeatedly subtracting the minimum positive value works but costs quadratic time."
+    },
+    {
+      "name": "Notice one value vanishes per step",
+      "text": "Every step zeroes all copies of the smallest positive value, and the others stay distinct."
+    },
+    {
+      "name": "Count distinct positives",
+      "text": "A set over the positive values gives the answer in one pass."
+    }
+  ]
+}

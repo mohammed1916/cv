@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1596",
+  "patterns": [
+    {
+      "name": "Grouped counting",
+      "text": "Count orders per customer and product to measure how often each pair occurs.",
+      "subpatterns": [
+        {
+          "name": "Composite group key",
+          "text": "Group by both customer and product to get pair frequencies."
+        }
+      ]
+    },
+    {
+      "name": "Window ranking with ties",
+      "text": "Rank products within each customer by frequency and keep rank one, so tied products all appear.",
+      "subpatterns": [
+        {
+          "name": "RANK over DENSE alternatives",
+          "text": "RANK or a comparison with the per-customer maximum keeps every tied top product."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pick a single max",
+      "text": "Using a LIMIT or MAX per customer alone loses tied products."
+    },
+    {
+      "name": "Count per pair",
+      "text": "Aggregating orders by customer and product exposes frequencies."
+    },
+    {
+      "name": "Rank within customer",
+      "text": "A window rank filtered to one returns all most frequent products, then join for product names."
+    }
+  ]
+}

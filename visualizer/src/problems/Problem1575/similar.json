@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1575",
+  "similar": [
+    {
+      "number": 576,
+      "title": "Out of Boundary Paths",
+      "relation": "similar_to",
+      "pattern": "count paths with a step budget"
+    },
+    {
+      "number": 1269,
+      "title": "Number of Ways to Stay in the Same Place After Some Steps",
+      "relation": "similar_to",
+      "pattern": "DP over position and remaining moves"
+    }
+  ]
+}

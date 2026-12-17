@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1097",
+  "patterns": [
+    {
+      "name": "First-login cohort",
+      "text": "Find each player's install date with MIN.",
+      "subpatterns": []
+    },
+    {
+      "name": "Left join next day",
+      "text": "Check activity on install+1 and compute the retention ratio per date.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "First-login cohort",
+      "text": "Find each player's install date."
+    },
+    {
+      "name": "Next-day join",
+      "text": "Left join next-day logins and compute retention per date."
+    }
+  ]
+}

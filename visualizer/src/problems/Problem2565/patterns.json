@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2565",
+  "patterns": [
+    {
+      "name": "Prefix and suffix matching",
+      "text": "Greedy matching from both ends records how much of t fits into each prefix and suffix of s.",
+      "subpatterns": []
+    },
+    {
+      "name": "Removed middle block",
+      "text": "The score is the length of the removed middle part of t, so we minimise that gap.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer combine",
+          "text": "Join a matched prefix of t with a matched suffix of t at a valid split."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all removals",
+      "text": "Enumerating removed segments and checking subsequence is cubic."
+    },
+    {
+      "name": "Greedy match arrays",
+      "text": "Precomputed prefix and suffix match positions avoid repeated checks."
+    },
+    {
+      "name": "Combine with pointers",
+      "text": "Sweeping a split point gives the minimum gap in linear time."
+    }
+  ]
+}

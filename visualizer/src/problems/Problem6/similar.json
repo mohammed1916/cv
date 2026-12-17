@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "6",
+  "similar": [
+    { "number": 38, "title": "Count and Say", "relation": "similar_to", "pattern": "building a new string row by row from the previous one" },
+    { "number": 68, "title": "Text Justification", "relation": "similar_to", "pattern": "distributing characters into lines with a width rule" },
+    { "number": 43, "title": "Multiply Strings", "relation": "similar_to", "pattern": "positional string arithmetic written into an index-based buffer" }
+  ]
+}

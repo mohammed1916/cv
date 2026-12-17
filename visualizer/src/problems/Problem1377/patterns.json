@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1377",
+  "patterns": [
+    {
+      "name": "Probability DFS",
+      "text": "Split probability evenly among unvisited children at each second."
+    },
+    {
+      "name": "Stay at leaf",
+      "text": "A frog that cannot move remains, so check time and leaf status at the target."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate all paths",
+      "text": "Following the frog over time branches on each choice."
+    },
+    {
+      "name": "Probability DFS",
+      "text": "Split probability evenly among unvisited neighbours as you go down."
+    },
+    {
+      "name": "Handle staying",
+      "text": "At a leaf or when time remains, the frog stays, so check the arrival time."
+    }
+  ]
+}

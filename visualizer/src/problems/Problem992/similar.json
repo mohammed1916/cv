@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "992",
+  "similar": [
+    {
+      "number": 340,
+      "title": "Longest Substring with At Most K Distinct Characters",
+      "relation": "similar_to",
+      "pattern": "distinct-count window"
+    },
+    {
+      "number": 904,
+      "title": "Fruit Into Baskets",
+      "relation": "similar_to",
+      "pattern": "at-most-k window"
+    }
+  ]
+}

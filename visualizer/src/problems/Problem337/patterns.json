@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "337",
+  "patterns": [
+    {
+      "name": "Tree DP pair",
+      "text": "Each node returns best totals with and without taking itself.",
+      "subpatterns": [
+        {
+          "name": "Rob or skip pair",
+          "text": "Each node returns two values."
+        }
+      ]
+    },
+    {
+      "name": "Post-order combine",
+      "text": "Taking a node forces children skipped; skipping lets each child choose its best.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential."
+    },
+    {
+      "name": "Memo",
+      "text": "Linear."
+    },
+    {
+      "name": "Pair DP",
+      "text": "Constant per node."
+    }
+  ]
+}

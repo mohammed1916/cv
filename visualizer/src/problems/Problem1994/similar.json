@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1994",
+  "similar": [
+    {
+      "number": 1125,
+      "title": "Smallest Sufficient Team",
+      "relation": "similar_to",
+      "pattern": "bitmask DP over a small set"
+    },
+    {
+      "number": 1349,
+      "title": "Maximum Students Taking Exam",
+      "relation": "similar_to",
+      "pattern": "bitmask DP"
+    }
+  ]
+}

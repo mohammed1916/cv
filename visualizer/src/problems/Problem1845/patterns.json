@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1845",
+  "patterns": [
+    {
+      "name": "Min-heap",
+      "text": "Smallest free seat.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan",
+      "text": "Linear."
+    },
+    {
+      "name": "Heap",
+      "text": "Log."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "130",
+  "patterns": [
+    {
+      "name": "Border-first flood fill",
+      "text": "Mark regions reachable from the border as safe; everything else gets captured.",
+      "subpatterns": [
+        {
+          "name": "Border-connected safe",
+          "text": "Cells linked to the border are never flipped."
+        }
+      ]
+    },
+    {
+      "name": "Three-state marking",
+      "text": "Use a temporary marker, then flip cells in one final pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each region",
+      "text": "Per-region border checks repeat work."
+    },
+    {
+      "name": "Border flood fill",
+      "text": "Mark safe cells from the edges."
+    },
+    {
+      "name": "Three-state pass",
+      "text": "Flip and restore in one final sweep."
+    }
+  ]
+}

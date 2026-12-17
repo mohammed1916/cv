@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1536",
+  "similar": [
+    {
+      "number": 1007,
+      "title": "Minimum Domino Rotations For Equal Row",
+      "relation": "similar_to",
+      "pattern": "grid ordering"
+    }
+  ]
+}

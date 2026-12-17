@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "447",
+  "similar": [
+    {
+      "number": 149,
+      "title": "Max Points on a Line",
+      "relation": "similar_to",
+      "pattern": "pairwise geometry hashing"
+    },
+    {
+      "number": 356,
+      "title": "Line Reflection",
+      "relation": "similar_to",
+      "pattern": "point sets"
+    }
+  ]
+}

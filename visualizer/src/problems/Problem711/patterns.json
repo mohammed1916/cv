@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "711",
+  "patterns": [
+    {
+      "name": "Flood fill",
+      "text": "Collect each island's cells with DFS or BFS.",
+      "subpatterns": []
+    },
+    {
+      "name": "Canonical shape",
+      "text": "Apply all 8 rotations/reflections, normalize, and keep the smallest form as the key.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flood fill shapes",
+      "text": "Find each island's cells with DFS."
+    },
+    {
+      "name": "Normalise translation",
+      "text": "Shift cells so the shape compares independent of position."
+    },
+    {
+      "name": "Canonical over symmetries",
+      "text": "Take the smallest form among the eight rotations and reflections."
+    }
+  ]
+}

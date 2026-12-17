@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "860",
+  "patterns": [
+    {
+      "name": "Greedy change",
+      "text": "Give change using the largest bill first since smaller bills are more flexible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count inventory",
+      "text": "Track counts of each bill instead of a full list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Track change."
+    },
+    {
+      "name": "Greedy",
+      "text": "Use larger bills first."
+    }
+  ]
+}

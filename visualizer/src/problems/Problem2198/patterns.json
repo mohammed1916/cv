@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2198",
+  "patterns": [
+    {
+      "name": "Value counting",
+      "text": "Count frequencies of values 1..100."
+    },
+    {
+      "name": "Triple enumeration over values",
+      "text": "Loop value triples and check exactly one divides."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Index triples",
+      "text": "O(n^3)."
+    },
+    {
+      "name": "Value triples",
+      "text": "Constant range with multiplicity counting."
+    }
+  ]
+}

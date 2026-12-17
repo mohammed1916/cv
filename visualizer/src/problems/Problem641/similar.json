@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "641",
+  "similar": [
+    {
+      "number": 622,
+      "title": "Design Circular Queue",
+      "relation": "variation_of",
+      "pattern": "circular buffer"
+    },
+    {
+      "number": 232,
+      "title": "Implement Queue using Stacks",
+      "relation": "similar_to",
+      "pattern": "queue design"
+    }
+  ]
+}

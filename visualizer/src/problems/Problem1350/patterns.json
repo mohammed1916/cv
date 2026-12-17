@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1350",
+  "patterns": [
+    {
+      "name": "Anti-join",
+      "text": "NOT EXISTS / LEFT JOIN IS NULL.",
+      "subpatterns": []
+    },
+    {
+      "name": "Filter invalid",
+      "text": "Keep students whose department id has no matching department row.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Anti-join",
+      "text": "Find missing departments."
+    },
+    {
+      "name": "Filter",
+      "text": "Return invalid students."
+    }
+  ]
+}

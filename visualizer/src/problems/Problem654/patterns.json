@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "654",
+  "patterns": [
+    {
+      "name": "Divide at maximum",
+      "text": "Pick the largest value as root and recurse on the left and right parts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotonic stack build",
+      "text": "Keep a decreasing stack; popped nodes become left children of the incoming node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive max",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Linear."
+    }
+  ]
+}

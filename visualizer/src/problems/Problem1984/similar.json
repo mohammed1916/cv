@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1984",
+  "similar": [
+    {
+      "number": 2144,
+      "title": "Minimum Cost of Buying Candies With Discount",
+      "relation": "similar_to",
+      "pattern": "sort then greedy"
+    },
+    {
+      "number": 1200,
+      "title": "Minimum Absolute Difference",
+      "relation": "similar_to",
+      "pattern": "sort adjacent difference"
+    }
+  ]
+}

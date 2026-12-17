@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2548",
+  "patterns": [
+    {
+      "name": "Sort by ratio",
+      "text": "Order items by price per unit weight."
+    },
+    {
+      "name": "Fractional fill",
+      "text": "Take whole items then a fraction of the next."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy by ratio",
+      "text": "Fractions make the greedy order optimal."
+    }
+  ]
+}

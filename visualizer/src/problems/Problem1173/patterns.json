@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1173",
+  "patterns": [
+    {
+      "name": "Conditional average",
+      "text": "Average a boolean comparison of order and preferred dates, times 100.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rounding",
+      "text": "Round the percentage to two decimals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Classify orders",
+      "text": "Mark immediate orders."
+    },
+    {
+      "name": "Percentage",
+      "text": "Round the share to two decimals."
+    }
+  ]
+}

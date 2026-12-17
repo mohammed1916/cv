@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "152",
+  "patterns": [
+    {
+      "name": "Track max and min",
+      "text": "Keep both the largest and smallest product ending here, since a negative factor swaps them.",
+      "subpatterns": [
+        {
+          "name": "Max and min together",
+          "text": "A negative factor swaps maximum and minimum."
+        }
+      ]
+    },
+    {
+      "name": "Kadane-style restart",
+      "text": "At each element choose between extending the run or starting fresh.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every subarray",
+      "text": "Quadratic products."
+    },
+    {
+      "name": "Track max only",
+      "text": "Fails on negatives."
+    },
+    {
+      "name": "Track both",
+      "text": "Carry max and min products."
+    }
+  ]
+}

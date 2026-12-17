@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "607",
+  "similar": [
+    {
+      "number": 183,
+      "title": "Customers Who Never Order",
+      "relation": "similar_to",
+      "pattern": "anti-join exclusion"
+    },
+    {
+      "number": 1084,
+      "title": "Sales Analysis III",
+      "relation": "similar_to",
+      "pattern": "exclude by related table"
+    }
+  ]
+}

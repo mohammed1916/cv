@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "396",
+  "similar": [
+    {
+      "number": 189,
+      "title": "Rotate Array",
+      "relation": "similar_to",
+      "pattern": "rotation"
+    },
+    {
+      "number": 1658,
+      "title": "Minimum Operations to Reduce X to Zero",
+      "relation": "similar_to",
+      "pattern": "array sum reasoning"
+    }
+  ]
+}

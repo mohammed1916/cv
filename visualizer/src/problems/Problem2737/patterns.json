@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2737",
+  "patterns": [
+    {
+      "name": "Dijkstra's algorithm",
+      "text": "A priority queue settles nodes in order of distance from the start using non-negative edge weights.",
+      "subpatterns": [
+        {
+          "name": "Lazy deletion",
+          "text": "Stale heap entries are skipped when their distance exceeds the recorded one."
+        }
+      ]
+    },
+    {
+      "name": "Minimum over a marked set",
+      "text": "After distances are known, the answer is the smallest distance among marked nodes, or the failure value if none are reachable.",
+      "subpatterns": [
+        {
+          "name": "Early stop",
+          "text": "The first marked node popped from the heap is already the answer."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bellman-Ford",
+      "text": "Relaxing all edges repeatedly works but is slow on dense inputs."
+    },
+    {
+      "name": "Dijkstra from the start",
+      "text": "A heap computes all distances in m log n time."
+    },
+    {
+      "name": "Stop at first marked",
+      "text": "Ending when a marked node is settled avoids exploring the rest of the graph."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "686",
+  "similar": [
+    {
+      "number": 28,
+      "title": "Find First Occurrence",
+      "relation": "variation_of",
+      "pattern": "substring search"
+    },
+    {
+      "number": 459,
+      "title": "Repeated Substring Pattern",
+      "relation": "similar_to",
+      "pattern": "repetition of a string"
+    },
+    {
+      "number": 796,
+      "title": "Rotate String",
+      "relation": "similar_to",
+      "pattern": "string doubling check"
+    }
+  ]
+}

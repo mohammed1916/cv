@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2125",
+  "similar": [
+    {
+      "number": 1732,
+      "title": "Find the Highest Altitude",
+      "relation": "similar_to",
+      "pattern": "single running pass over rows"
+    }
+  ]
+}

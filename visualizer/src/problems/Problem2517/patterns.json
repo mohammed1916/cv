@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2517",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Search for the largest minimum price gap that still allows k candies."
+    },
+    {
+      "name": "Greedy placement check",
+      "text": "After sorting, pick each price that is at least the gap past the previous pick."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all baskets",
+      "text": "Choosing k candies directly is combinatorial."
+    },
+    {
+      "name": "Sort and greedy check",
+      "text": "Feasibility is monotone in the gap, so a binary search over it is efficient."
+    }
+  ]
+}

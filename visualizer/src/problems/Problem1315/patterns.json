@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1315",
+  "patterns": [
+    {
+      "name": "Pass ancestors",
+      "text": "Carry parent and grandparent values through DFS.",
+      "subpatterns": []
+    },
+    {
+      "name": "Conditional accumulate",
+      "text": "Add a node when its grandparent is even.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pass ancestors",
+      "text": "Track parent and grandparent."
+    },
+    {
+      "name": "Accumulate",
+      "text": "Add when even."
+    }
+  ]
+}

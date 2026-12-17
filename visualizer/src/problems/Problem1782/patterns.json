@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1782",
+  "patterns": [
+    {
+      "name": "Sorting with two pointers",
+      "text": "Count pairs with degree sum above the query.",
+      "subpatterns": []
+    },
+    {
+      "name": "Overcount correction",
+      "text": "Subtract pairs whose shared edges push them falsely over.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Quadratic per query."
+    },
+    {
+      "name": "Sorted degrees",
+      "text": "Two pointers count candidates."
+    },
+    {
+      "name": "Fix shared edges",
+      "text": "Adjust using edge counts per pair."
+    }
+  ]
+}

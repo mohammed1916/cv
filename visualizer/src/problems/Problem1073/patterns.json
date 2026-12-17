@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1073",
+  "patterns": [
+    {
+      "name": "Negative-base carry",
+      "text": "In base -2 a carry of 2 becomes -1 to the next place, so carries can be negative.",
+      "subpatterns": [
+        {
+          "name": "Negative carry",
+          "text": "A carry in base -2 subtracts from the next position instead of adding."
+        }
+      ]
+    },
+    {
+      "name": "Strip leading zeros",
+      "text": "Trim high-order zeros after addition but keep a single zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert and back",
+      "text": "Converting to decimal fails for long inputs."
+    },
+    {
+      "name": "Digit addition",
+      "text": "Add from the low end with carry rules for base -2, then trim leading zeros."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1975",
+  "patterns": [
+    {
+      "name": "Sign parity",
+      "text": "Negatives can be moved and paired, only parity matters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate flips",
+      "text": "Unclear."
+    },
+    {
+      "name": "Parity insight",
+      "text": "If even negatives, sum abs; else subtract twice min abs."
+    }
+  ]
+}

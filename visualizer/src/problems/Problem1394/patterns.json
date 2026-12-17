@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1394",
+  "patterns": [
+    {
+      "name": "Frequency map",
+      "text": "Count each value and keep those equal to their count."
+    },
+    {
+      "name": "Max selection",
+      "text": "Return the largest such value or -1."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count frequencies",
+      "text": "A map gives each value's count."
+    },
+    {
+      "name": "Pick the largest match",
+      "text": "Keep values whose count equals themselves and return the maximum."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "827",
+  "patterns": [
+    {
+      "name": "Label island sizes",
+      "text": "Give each island an id and record its size.",
+      "subpatterns": []
+    },
+    {
+      "name": "Try each zero",
+      "text": "Sum distinct neighboring island sizes plus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flip each zero",
+      "text": "Recompute area each time."
+    },
+    {
+      "name": "Label islands",
+      "text": "Store island sizes by label."
+    },
+    {
+      "name": "Try each zero",
+      "text": "Sum distinct neighbour sizes."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1298",
+  "patterns": [
+    {
+      "name": "BFS with pending",
+      "text": "Queue boxes that are both owned and open; keep closed ones waiting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Unlock propagation",
+      "text": "Found keys may make waiting boxes processable.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS",
+      "text": "Open boxes."
+    },
+    {
+      "name": "Pending",
+      "text": "Unlock later boxes."
+    }
+  ]
+}

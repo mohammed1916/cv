@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "257",
+  "similar": [
+    {
+      "number": 112,
+      "title": "Path Sum",
+      "relation": "similar_to",
+      "pattern": "root-to-leaf"
+    },
+    {
+      "number": 113,
+      "title": "Path Sum II",
+      "relation": "similar_to",
+      "pattern": "collect paths"
+    },
+    {
+      "number": 129,
+      "title": "Sum Root to Leaf Numbers",
+      "relation": "similar_to",
+      "pattern": "path accumulation"
+    }
+  ]
+}

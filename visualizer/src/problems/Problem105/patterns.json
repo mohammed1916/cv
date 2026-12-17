@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "105",
+  "patterns": [
+    {
+      "name": "Root splits inorder",
+      "text": "The root from preorder divides inorder into left and right subtree ranges.",
+      "subpatterns": [
+        {
+          "name": "First preorder is root",
+          "text": "The first preorder value is the root."
+        }
+      ]
+    },
+    {
+      "name": "Index map",
+      "text": "Hash each inorder value to its position for constant-time splits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear search split",
+      "text": "Searching the inorder root each time is quadratic."
+    },
+    {
+      "name": "Index map",
+      "text": "A map finds splits in constant time."
+    },
+    {
+      "name": "Shared pointer",
+      "text": "Consuming preorder globally avoids slicing."
+    }
+  ]
+}

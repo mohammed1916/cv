@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1034",
+  "similar": [
+    {
+      "number": 733,
+      "title": "Flood Fill",
+      "relation": "variation_of",
+      "pattern": "region fill"
+    },
+    {
+      "number": 463,
+      "title": "Island Perimeter",
+      "relation": "similar_to",
+      "pattern": "border cells"
+    }
+  ]
+}

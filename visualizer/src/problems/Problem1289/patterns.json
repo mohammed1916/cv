@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1289",
+  "patterns": [
+    {
+      "name": "Row DP",
+      "text": "Each row's cost depends on the previous row's best values.",
+      "subpatterns": [
+        {
+          "name": "Two minima",
+          "text": "Each row only needs its best and second-best prior values."
+        }
+      ]
+    },
+    {
+      "name": "Two minima",
+      "text": "Keep smallest and second smallest of the previous row to avoid same column in O(1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Row DP",
+      "text": "Try all previous columns."
+    },
+    {
+      "name": "Two minima",
+      "text": "Use the best other column."
+    }
+  ]
+}

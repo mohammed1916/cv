@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "144",
+  "patterns": [
+    {
+      "name": "Explicit stack",
+      "text": "Pop a node, record it, push right then left.",
+      "subpatterns": [
+        {
+          "name": "Push right then left",
+          "text": "The left child is popped first."
+        }
+      ]
+    },
+    {
+      "name": "Morris traversal",
+      "text": "Temporarily thread predecessors for O(1) extra space.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Simple recursive preorder."
+    },
+    {
+      "name": "Explicit stack",
+      "text": "Iterative traversal."
+    },
+    {
+      "name": "Morris",
+      "text": "Constant-space threading."
+    }
+  ]
+}

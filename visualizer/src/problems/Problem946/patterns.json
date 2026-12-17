@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "946",
+  "patterns": [
+    {
+      "name": "Simulate stack",
+      "text": "Push and pop greedily when top matches.",
+      "subpatterns": []
+    },
+    {
+      "name": "Empty at end",
+      "text": "Valid if all popped.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Stack."
+    },
+    {
+      "name": "Check",
+      "text": "Empty."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "497",
+  "similar": [
+    {
+      "number": 528,
+      "title": "Random Pick with Weight",
+      "relation": "similar_to",
+      "pattern": "weighted random selection"
+    },
+    {
+      "number": 478,
+      "title": "Generate Random Point in a Circle",
+      "relation": "similar_to",
+      "pattern": "uniform random point"
+    }
+  ]
+}

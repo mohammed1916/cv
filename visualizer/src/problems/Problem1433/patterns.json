@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1433",
+  "patterns": [
+    {
+      "name": "Sort both",
+      "text": "Sort the strings; one breaks the other when it dominates at every position."
+    },
+    {
+      "name": "Check both directions",
+      "text": "Test either direction of domination."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Checking all orderings is factorial."
+    },
+    {
+      "name": "Sort both",
+      "text": "Sorted strings align the best matches."
+    },
+    {
+      "name": "Check both directions",
+      "text": "Either string may break the other."
+    }
+  ]
+}

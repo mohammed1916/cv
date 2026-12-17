@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "680",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Move inward while ends match.",
+      "subpatterns": []
+    },
+    {
+      "name": "One skip branch",
+      "text": "On mismatch, test both inner ranges for being a palindrome.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try removals",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Compare."
+    },
+    {
+      "name": "One skip",
+      "text": "Branch."
+    }
+  ]
+}

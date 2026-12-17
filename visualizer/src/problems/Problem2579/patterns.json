@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2579",
+  "patterns": [
+    {
+      "name": "Pattern growth",
+      "text": "Each minute adds a ring whose size grows by four.",
+      "subpatterns": []
+    },
+    {
+      "name": "Closed form",
+      "text": "Summing the arithmetic series gives 2n(n-1)+1.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate grid",
+      "text": "Marking cells on a grid is slow and memory heavy."
+    },
+    {
+      "name": "Formula",
+      "text": "Recognising the arithmetic sequence answers in O(1)."
+    }
+  ]
+}

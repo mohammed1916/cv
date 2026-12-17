@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "686",
+  "patterns": [
+    {
+      "name": "Minimal repeats",
+      "text": "Repeat until length covers b, then try one extra copy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Substring test",
+      "text": "Check containment after each candidate count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeat until long",
+      "text": "Simple."
+    },
+    {
+      "name": "Minimal repeats",
+      "text": "Bound."
+    },
+    {
+      "name": "Substring test",
+      "text": "Check."
+    }
+  ]
+}

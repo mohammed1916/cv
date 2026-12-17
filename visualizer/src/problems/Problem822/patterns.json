@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "822",
+  "patterns": [
+    {
+      "name": "Exclude same-face cards",
+      "text": "Numbers on both sides of one card can never be good.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum remaining",
+      "text": "Answer is the smallest number not excluded.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each number",
+      "text": "Check each candidate."
+    },
+    {
+      "name": "Exclude doubles",
+      "text": "Numbers on both faces are forbidden."
+    },
+    {
+      "name": "Minimum",
+      "text": "Pick the smallest allowed."
+    }
+  ]
+}

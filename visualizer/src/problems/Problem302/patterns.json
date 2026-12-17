@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "302",
+  "patterns": [
+    {
+      "name": "Binary search on projections",
+      "text": "A row or column contains black iff its projection is nonempty, which is monotone on each side of the seed.",
+      "subpatterns": [
+        {
+          "name": "Projections",
+          "text": "Black rows and columns are contiguous."
+        }
+      ]
+    },
+    {
+      "name": "Boundary search",
+      "text": "Find the first and last rows and columns that hold a black pixel to frame the rectangle.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Full scan",
+      "text": "Linear in area."
+    },
+    {
+      "name": "Binary search",
+      "text": "On rows and columns."
+    },
+    {
+      "name": "Boundary search",
+      "text": "Four searches."
+    }
+  ]
+}

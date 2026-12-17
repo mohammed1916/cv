@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1153",
+  "similar": [
+    {
+      "number": 205,
+      "title": "Isomorphic Strings",
+      "relation": "similar_to",
+      "pattern": "consistent character mapping"
+    },
+    {
+      "number": 290,
+      "title": "Word Pattern",
+      "relation": "similar_to",
+      "pattern": "one-to-one mapping check"
+    }
+  ]
+}

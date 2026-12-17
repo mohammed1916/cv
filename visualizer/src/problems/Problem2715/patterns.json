@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2715",
+  "patterns": [
+    {
+      "name": "Timer handle and cancellation",
+      "text": "setTimeout returns an id that can be passed to clearTimeout to stop the pending call before it fires.",
+      "subpatterns": [
+        {
+          "name": "Return cancel closure",
+          "text": "The returned function captures the timer id and clears it when invoked."
+        }
+      ]
+    },
+    {
+      "name": "Deferred call with forwarded arguments",
+      "text": "The scheduled callback calls fn with the original arguments, so the result matches a direct call made later.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Call immediately",
+      "text": "Running fn right away ignores the required delay."
+    },
+    {
+      "name": "Schedule with setTimeout",
+      "text": "Deferring the call meets the timing but cannot be stopped."
+    },
+    {
+      "name": "Expose a cancel function",
+      "text": "Returning a closure over the timer id allows the caller to stop it in time."
+    }
+  ]
+}

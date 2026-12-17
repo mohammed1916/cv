@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "963",
+  "similar": [
+    {
+      "number": 939,
+      "title": "Minimum Area Rectangle",
+      "relation": "variation_of",
+      "pattern": "rectangle from points"
+    },
+    {
+      "number": 149,
+      "title": "Max Points on a Line",
+      "relation": "similar_to",
+      "pattern": "point geometry hashing"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "119",
+  "patterns": [
+    {
+      "name": "In-place backward update",
+      "text": "Update a single row from right to left so old values are still available.",
+      "subpatterns": [
+        {
+          "name": "Update from the right",
+          "text": "Updating backward keeps old values available."
+        }
+      ]
+    },
+    {
+      "name": "Binomial formula",
+      "text": "Compute each entry from the previous with a multiply and divide.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Full triangle",
+      "text": "Storing every row uses extra space."
+    },
+    {
+      "name": "Single row backward",
+      "text": "One array updated in place."
+    },
+    {
+      "name": "Binomial formula",
+      "text": "Multiplicative coefficients give the row directly."
+    }
+  ]
+}

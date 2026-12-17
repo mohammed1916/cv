@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "175",
+  "patterns": [
+    {
+      "name": "Left outer join",
+      "text": "Keep every row from the main table even without a match.",
+      "subpatterns": [
+        {
+          "name": "Keep all people",
+          "text": "A left join keeps unmatched rows."
+        }
+      ]
+    },
+    {
+      "name": "Null for missing",
+      "text": "Unmatched columns appear as nulls.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Inner join",
+      "text": "Drops people without an address."
+    },
+    {
+      "name": "Left join",
+      "text": "Preserves all rows."
+    },
+    {
+      "name": "Null columns",
+      "text": "Missing data appears as null."
+    }
+  ]
+}

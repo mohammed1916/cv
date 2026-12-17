@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "293",
+  "patterns": [
+    {
+      "name": "Adjacent scan",
+      "text": "Look for each pair of adjacent plus signs.",
+      "subpatterns": [
+        {
+          "name": "Adjacent pair",
+          "text": "Flip each double plus."
+        }
+      ]
+    },
+    {
+      "name": "Generate states",
+      "text": "Produce a new string per flippable pair.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Scan pairs."
+    },
+    {
+      "name": "Adjacent scan",
+      "text": "Linear."
+    },
+    {
+      "name": "Generate states",
+      "text": "Collect results."
+    }
+  ]
+}

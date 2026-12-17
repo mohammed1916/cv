@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "16",
+  "patterns": [
+    {
+      "name": "Track the best distance",
+      "text": "Keep the best candidate by its distance to the target, updating it whenever a new sum is closer, rather than stopping at an exact match.",
+      "subpatterns": [
+        {
+          "name": "Distance-driven moves",
+          "text": "Move the pointer that brings the sum toward the target."
+        }
+      ]
+    },
+    {
+      "name": "Early exit on exact match",
+      "text": "If a sum equals the target, the distance is zero and the search can stop immediately.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every triple",
+      "text": "Cubic search tracks the closest sum slowly."
+    },
+    {
+      "name": "Fix one, sweep two",
+      "text": "Sorting and a pointer sweep make it quadratic."
+    },
+    {
+      "name": "Exit on exact hit",
+      "text": "Returning immediately on a zero gap saves work."
+    }
+  ]
+}

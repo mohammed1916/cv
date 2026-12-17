@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "646",
+  "similar": [
+    {
+      "number": 435,
+      "title": "Non-overlapping Intervals",
+      "relation": "similar_to",
+      "pattern": "interval scheduling greedy"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "chain length"
+    }
+  ]
+}

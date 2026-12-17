@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "748",
+  "similar": [
+    {
+      "number": 383,
+      "title": "Ransom Note",
+      "relation": "similar_to",
+      "pattern": "letter count coverage"
+    },
+    {
+      "number": 242,
+      "title": "Valid Anagram",
+      "relation": "similar_to",
+      "pattern": "frequency counting"
+    }
+  ]
+}

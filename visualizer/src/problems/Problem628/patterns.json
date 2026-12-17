@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "628",
+  "patterns": [
+    {
+      "name": "Track extremes",
+      "text": "Keep top three maxima and two minima.",
+      "subpatterns": []
+    },
+    {
+      "name": "Negative pair",
+      "text": "Two most negative times the largest may beat the top three.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Slow."
+    },
+    {
+      "name": "Track extremes",
+      "text": "Linear."
+    },
+    {
+      "name": "Negatives",
+      "text": "Two smallest."
+    }
+  ]
+}

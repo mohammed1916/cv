@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "534",
+  "patterns": [
+    {
+      "name": "Running total window",
+      "text": "SUM over a window partitioned by player and ordered by date gives a cumulative count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Self join fallback",
+      "text": "Join each row to earlier rows of the same player and sum them.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self join",
+      "text": "Sum earlier rows."
+    },
+    {
+      "name": "Running total window",
+      "text": "Window sum."
+    }
+  ]
+}

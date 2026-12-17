@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1864",
+  "patterns": [
+    {
+      "name": "Counting feasibility",
+      "text": "Zero and one counts must differ by at most one or the task is impossible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Mismatch against target",
+      "text": "Compare to each valid alternating pattern; swaps needed are half the mismatches.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all swaps",
+      "text": "Search over swap sequences is hopeless."
+    },
+    {
+      "name": "Fix the target",
+      "text": "Only two targets exist; count mismatches and halve them."
+    }
+  ]
+}

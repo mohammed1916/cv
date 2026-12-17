@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "584",
+  "patterns": [
+    {
+      "name": "Null-safe comparison",
+      "text": "Customers with no referee have a null referee id, so the filter must keep them explicitly with referee_id IS NULL alongside the not-equal test.",
+      "subpatterns": [
+        {
+          "name": "COALESCE alternative",
+          "text": "Replacing null with a sentinel value before comparing gives the same effect in one expression."
+        }
+      ]
+    },
+    {
+      "name": "Three-valued logic",
+      "text": "In SQL a comparison against null yields unknown rather than true, and WHERE discards unknown rows, which is why the naive filter silently loses customers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simple filter",
+      "text": "A plain not-equal test looks right but drops every customer with a null referee."
+    },
+    {
+      "name": "Understand unknown",
+      "text": "Recognising that null comparisons are unknown explains the missing rows."
+    },
+    {
+      "name": "Explicit null branch",
+      "text": "Adding an IS NULL condition returns all qualifying customers."
+    }
+  ]
+}

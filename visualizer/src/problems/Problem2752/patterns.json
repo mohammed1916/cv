@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2752",
+  "patterns": [
+    {
+      "name": "Gaps and islands",
+      "text": "Subtract a per-customer row number from each distinct transaction date so dates in one consecutive streak share the same key.",
+      "subpatterns": [
+        {
+          "name": "Distinct dates first",
+          "text": "Deduplicate dates per customer so two transactions on one day do not break the streak arithmetic."
+        }
+      ]
+    },
+    {
+      "name": "Group, count and keep the maximum",
+      "text": "Count rows per customer and streak key, then keep every customer whose streak length equals the global maximum.",
+      "subpatterns": [
+        {
+          "name": "Ties kept",
+          "text": "Using a maximum comparison instead of LIMIT keeps all tied customers."
+        },
+        {
+          "name": "Ordered output",
+          "text": "Sort the result by customer id."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self-join day by day",
+      "text": "Joining each date to the next day only finds pairs, not the full streak length."
+    },
+    {
+      "name": "Row-number difference",
+      "text": "Date minus row number turns each streak into one constant group key."
+    },
+    {
+      "name": "Max over streaks with ties",
+      "text": "Comparing each streak to the overall maximum returns all customers who reach it."
+    }
+  ]
+}

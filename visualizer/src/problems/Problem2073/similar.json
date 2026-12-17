@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2073",
+  "similar": [
+    {
+      "number": 1700,
+      "title": "Number of Students Unable to Eat Lunch",
+      "relation": "similar_to",
+      "pattern": "queue simulation"
+    },
+    {
+      "number": 950,
+      "title": "Reveal Cards In Increasing Order",
+      "relation": "similar_to",
+      "pattern": "queue process"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "57",
+  "patterns": [
+    {
+      "name": "Three-phase sweep",
+      "text": "Copy intervals that end before the new one, merge every interval that overlaps it, then copy the remaining intervals that start after it.",
+      "subpatterns": [
+        {
+          "name": "Before, overlapping, after",
+          "text": "Copy earlier intervals, merge overlaps, then copy the rest."
+        }
+      ]
+    },
+    {
+      "name": "Exploit sorted order",
+      "text": "Because the input is already sorted and disjoint, one linear pass is enough and no re-sorting is needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Append and re-merge",
+      "text": "Adding and sorting again ignores the sorted input."
+    },
+    {
+      "name": "Three-phase sweep",
+      "text": "Separate phases handle each region."
+    },
+    {
+      "name": "One linear pass",
+      "text": "The phases fit into a single scan."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1850",
+  "similar": [
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "variation_of",
+      "pattern": "permutation"
+    },
+    {
+      "number": 1842,
+      "title": "Next Palindrome Using Same Digits",
+      "relation": "similar_to",
+      "pattern": "permutation"
+    }
+  ]
+}

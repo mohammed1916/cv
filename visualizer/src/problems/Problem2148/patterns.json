@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2148",
+  "patterns": [
+    {
+      "name": "Min and max",
+      "text": "An element counts unless it equals the minimum or maximum."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Global extremes",
+      "text": "One pass to find them, one to count."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "239",
+  "patterns": [
+    {
+      "name": "Monotonic deque",
+      "text": "Keep indices with decreasing values; the front is the window maximum.",
+      "subpatterns": [
+        {
+          "name": "Decreasing deque",
+          "text": "Keep indices with falling values."
+        }
+      ]
+    },
+    {
+      "name": "Expire old indices",
+      "text": "Drop the front once it falls outside the window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan each window",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Heap",
+      "text": "n log n."
+    },
+    {
+      "name": "Monotonic deque",
+      "text": "Linear."
+    }
+  ]
+}

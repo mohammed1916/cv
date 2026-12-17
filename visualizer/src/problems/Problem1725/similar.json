@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1725",
+  "similar": [
+    {
+      "number": 1672,
+      "title": "Richest Customer Wealth",
+      "relation": "similar_to",
+      "pattern": "max over rows"
+    },
+    {
+      "number": 1732,
+      "title": "Find the Highest Altitude",
+      "relation": "similar_to",
+      "pattern": "running max"
+    }
+  ]
+}

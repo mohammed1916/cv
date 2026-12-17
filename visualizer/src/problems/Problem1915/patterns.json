@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1915",
+  "patterns": [
+    {
+      "name": "Parity bitmask prefix",
+      "text": "Prefix parity of ten letters is a mask.",
+      "subpatterns": [
+        {
+          "name": "Count equal or one-bit-off masks",
+          "text": "Matching masks or masks differing in one bit form good substrings."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Mask counts",
+      "text": "Linear times ten."
+    }
+  ]
+}

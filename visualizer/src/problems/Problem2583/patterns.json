@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2583",
+  "patterns": [
+    {
+      "name": "Level-order BFS",
+      "text": "A queue processes nodes level by level to compute each level sum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Kth selection",
+      "text": "Sorting or a size-k min-heap finds the kth largest sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect and sort",
+      "text": "Gathering all level sums and sorting is simple."
+    },
+    {
+      "name": "Heap of size k",
+      "text": "A min-heap keeps only k sums for O(L log k)."
+    }
+  ]
+}

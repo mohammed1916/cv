@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2123",
+  "similar": [
+    {
+      "number": 1349,
+      "title": "Maximum Students Taking Exam",
+      "relation": "similar_to",
+      "pattern": "grid conflicts on a bipartite board"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1362",
+  "patterns": [
+    {
+      "name": "Search from square root",
+      "text": "Scan downward from the square root; the first divisor gives the closest pair."
+    },
+    {
+      "name": "Try both candidates",
+      "text": "Evaluate num+1 and num+2 and keep the tighter pair."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all divisor pairs",
+      "text": "Scanning every divisor of both numbers is wasteful."
+    },
+    {
+      "name": "Start at the square root",
+      "text": "The first divisor found downward from the root gives the closest pair."
+    },
+    {
+      "name": "Compare two targets",
+      "text": "Run the search for both candidate numbers and keep the tighter pair."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1155",
+  "patterns": [
+    {
+      "name": "Count DP over dice",
+      "text": "State is dice used and running sum; add each face value to extend.",
+      "subpatterns": [
+        {
+          "name": "Dice layers",
+          "text": "dp over dice count and running sum."
+        }
+      ]
+    },
+    {
+      "name": "Modular counting",
+      "text": "Keep counts modulo a large prime to avoid overflow.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix-sum optimisation",
+      "text": "Transitions add a contiguous range so a sliding sum speeds them up.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Enumerating rolls is exponential."
+    },
+    {
+      "name": "Count DP",
+      "text": "Add counts of each face per die modulo a prime."
+    },
+    {
+      "name": "Prefix optimisation",
+      "text": "Use window sums to drop the face loop."
+    }
+  ]
+}

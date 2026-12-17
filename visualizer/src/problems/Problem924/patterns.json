@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "924",
+  "patterns": [
+    {
+      "name": "Component analysis",
+      "text": "Find connected components with union find.",
+      "subpatterns": []
+    },
+    {
+      "name": "Unique infection",
+      "text": "Removing a node helps only if it is the sole infected node of its component.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove nodes",
+      "text": "Simulate."
+    },
+    {
+      "name": "Components",
+      "text": "Analyse spread."
+    }
+  ]
+}

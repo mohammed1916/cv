@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1667",
+  "patterns": [
+    {
+      "name": "String functions",
+      "text": "Upper the first letter and lower the rest."
+    },
+    {
+      "name": "Order output",
+      "text": "Sort by user id."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Select names",
+      "text": "Raw values."
+    },
+    {
+      "name": "Transform case",
+      "text": "Concatenate UPPER(LEFT) and LOWER(SUBSTRING)."
+    }
+  ]
+}

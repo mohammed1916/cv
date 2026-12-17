@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1863",
+  "patterns": [
+    {
+      "name": "Subset enumeration",
+      "text": "Recurse with include/exclude or loop over bitmasks.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bit contribution",
+      "text": "Any bit present in some element appears in exactly half of all subset XORs.",
+      "subpatterns": [
+        {
+          "name": "OR times 2^(n-1)",
+          "text": "The answer is the OR of all values shifted by n-1."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Compute every XOR; exponential but small inputs allow it."
+    },
+    {
+      "name": "Bit counting",
+      "text": "Each set bit contributes in half the subsets, giving a closed form."
+    }
+  ]
+}

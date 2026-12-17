@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "820",
+  "patterns": [
+    {
+      "name": "Remove suffix words",
+      "text": "Drop words that are suffixes of others.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reversed trie",
+      "text": "Insert reversed words; sum leaf depths plus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Concatenate all",
+      "text": "Naive encoding wastes space."
+    },
+    {
+      "name": "Remove suffix words",
+      "text": "Drop words that are suffixes of others."
+    },
+    {
+      "name": "Reversed trie",
+      "text": "Count leaf depths."
+    }
+  ]
+}

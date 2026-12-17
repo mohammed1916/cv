@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "670",
+  "patterns": [
+    {
+      "name": "Last-occurrence table",
+      "text": "Record the last index of each digit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leftmost improving swap",
+      "text": "Scan left to right and swap with the largest later digit bigger than the current one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try swaps",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Last occurrence",
+      "text": "Digits."
+    },
+    {
+      "name": "Leftmost swap",
+      "text": "Best."
+    }
+  ]
+}

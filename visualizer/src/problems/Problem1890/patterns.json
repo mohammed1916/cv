@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "number": "1890",
+  "patterns": [
+    {
+      "name": "Filter then aggregate",
+      "text": "Restrict to one year and take the max time per user.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group and max",
+      "text": "One GROUP BY with a year filter."
+    }
+  ]
+}

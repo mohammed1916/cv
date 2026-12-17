@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2734",
+  "patterns": [
+    {
+      "name": "Greedy leftmost improvement",
+      "text": "Lexicographic order is decided by the first differing character, so the operation should start at the first character that can be decreased.",
+      "subpatterns": [
+        {
+          "name": "Skip leading a's",
+          "text": "Decrementing an a would make it z, so the run starts after the leading a's."
+        },
+        {
+          "name": "Stop at the next a",
+          "text": "The chosen substring ends just before the next a to avoid creating a z."
+        }
+      ]
+    },
+    {
+      "name": "Forced operation edge case",
+      "text": "Exactly one non-empty operation is required, so a string of only a's must change its last character to z as the least harmful choice.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every substring",
+      "text": "Applying the operation to each substring and comparing results is cubic."
+    },
+    {
+      "name": "Fix the start greedily",
+      "text": "The earliest non-a position is the best place to begin."
+    },
+    {
+      "name": "Extend to maximal run",
+      "text": "Decreasing the whole run until an a gives the smallest string in one linear pass."
+    }
+  ]
+}

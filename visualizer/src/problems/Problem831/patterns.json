@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "831",
+  "patterns": [
+    {
+      "name": "Branch by type",
+      "text": "Detect email by '@', otherwise phone.",
+      "subpatterns": []
+    },
+    {
+      "name": "Format rules",
+      "text": "Mask middle and keep only the needed digits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Mask directly",
+      "text": "Handle string types."
+    },
+    {
+      "name": "Branch by type",
+      "text": "Email versus phone."
+    },
+    {
+      "name": "Format rules",
+      "text": "Apply masking."
+    }
+  ]
+}

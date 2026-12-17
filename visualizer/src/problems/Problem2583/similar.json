@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2583",
+  "similar": [
+    {
+      "number": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "relation": "similar_to",
+      "pattern": "BFS per level"
+    },
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "select kth largest"
+    }
+  ]
+}

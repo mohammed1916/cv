@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1710",
+  "similar": [
+    {
+      "number": 1029,
+      "title": "Two City Scheduling",
+      "relation": "similar_to",
+      "pattern": "sort greedy"
+    },
+    {
+      "number": 881,
+      "title": "Boats to Save People",
+      "relation": "similar_to",
+      "pattern": "greedy capacity"
+    }
+  ]
+}

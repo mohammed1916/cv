@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2060",
+  "similar": [
+    {
+      "number": 408,
+      "title": "Valid Word Abbreviation",
+      "relation": "similar_to",
+      "pattern": "digits stand for skipped letters"
+    },
+    {
+      "number": 10,
+      "title": "Regular Expression Matching",
+      "relation": "similar_to",
+      "pattern": "two-pointer DP matching"
+    }
+  ]
+}

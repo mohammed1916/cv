@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1743",
+  "similar": [
+    {
+      "number": 1719,
+      "title": "Number Of Ways To Reconstruct A Tree",
+      "relation": "similar_to",
+      "pattern": "rebuild from adjacency"
+    },
+    {
+      "number": 332,
+      "title": "Reconstruct Itinerary",
+      "relation": "similar_to",
+      "pattern": "path from edges"
+    }
+  ]
+}

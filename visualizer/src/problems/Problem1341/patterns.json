@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1341",
+  "patterns": [
+    {
+      "name": "Union results",
+      "text": "Run one query for the most active user and one for the best-rated movie, then union them.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tiebreak",
+      "text": "Order each query by its measure and then by name, and limit it to one row.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two queries",
+      "text": "Top user and movie."
+    },
+    {
+      "name": "Union",
+      "text": "Combine results."
+    }
+  ]
+}

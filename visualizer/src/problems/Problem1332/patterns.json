@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1332",
+  "patterns": [
+    {
+      "name": "Two letters",
+      "text": "With only two letters, removing all of one letter and then all of the other always works, so the answer is at most two.",
+      "subpatterns": []
+    },
+    {
+      "name": "Palindrome check",
+      "text": "1 if whole string is palindrome.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Palindrome check",
+      "text": "Answer 1 if palindrome."
+    },
+    {
+      "name": "Two letters",
+      "text": "Otherwise remove each letter."
+    }
+  ]
+}

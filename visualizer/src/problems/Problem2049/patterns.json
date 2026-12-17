@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2049",
+  "patterns": [
+    {
+      "name": "Subtree sizes",
+      "text": "Product of child sizes and the rest.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per node",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single DFS",
+      "text": "Linear."
+    }
+  ]
+}

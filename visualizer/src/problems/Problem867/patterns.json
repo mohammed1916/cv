@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "867",
+  "patterns": [
+    {
+      "name": "Index swap",
+      "text": "Element at row i column j moves to row j column i.",
+      "subpatterns": []
+    },
+    {
+      "name": "New shape",
+      "text": "Allocate a result with swapped dimensions for non-square inputs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy",
+      "text": "Swap indices."
+    },
+    {
+      "name": "New shape",
+      "text": "Transpose."
+    }
+  ]
+}

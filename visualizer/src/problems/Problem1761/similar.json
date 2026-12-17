@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1761",
+  "similar": [
+    {
+      "number": 2242,
+      "title": "Maximum Score of a Node Sequence",
+      "relation": "similar_to",
+      "pattern": "small subgraph over edges"
+    },
+    {
+      "number": 1615,
+      "title": "Maximal Network Rank",
+      "relation": "similar_to",
+      "pattern": "degree reasoning"
+    }
+  ]
+}

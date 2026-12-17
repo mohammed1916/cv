@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1988",
+  "similar": [
+    {
+      "number": 1990,
+      "title": "Count the Number of Experiments",
+      "relation": "similar_to",
+      "pattern": "SQL"
+    },
+    {
+      "number": 1965,
+      "title": "Employees With Missing Information",
+      "relation": "similar_to",
+      "pattern": "SQL"
+    }
+  ]
+}

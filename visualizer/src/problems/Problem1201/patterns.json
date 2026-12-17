@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1201",
+  "patterns": [
+    {
+      "name": "Binary search on answer",
+      "text": "Find the smallest value whose count of multiples reaches n.",
+      "subpatterns": [
+        {
+          "name": "Count up to x",
+          "text": "Inclusion-exclusion counts multiples below a bound."
+        }
+      ]
+    },
+    {
+      "name": "Inclusion-exclusion",
+      "text": "Count multiples of a, b, c minus pairwise LCMs plus the triple LCM.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate",
+      "text": "Producing numbers in order is too slow."
+    },
+    {
+      "name": "Binary search",
+      "text": "Search the smallest x whose count reaches n using lcm terms."
+    }
+  ]
+}

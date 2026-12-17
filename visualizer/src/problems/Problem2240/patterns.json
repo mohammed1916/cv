@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2240",
+  "patterns": [
+    {
+      "name": "Enumeration",
+      "text": "Loop pens count and count pencils by division."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Double loop",
+      "text": "Slow."
+    },
+    {
+      "name": "Divide",
+      "text": "O(total/cost1)."
+    }
+  ]
+}

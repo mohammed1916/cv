@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2519",
+  "patterns": [
+    {
+      "name": "Fenwick tree",
+      "text": "Count how many smaller values lie on each side of an index."
+    },
+    {
+      "name": "Two-sided condition",
+      "text": "An index qualifies when both sides contain at least k smaller values."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan both sides",
+      "text": "Counting directly for every index is quadratic."
+    },
+    {
+      "name": "Binary indexed trees",
+      "text": "Prefix-count queries make each index logarithmic."
+    }
+  ]
+}

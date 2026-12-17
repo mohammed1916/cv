@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1812",
+  "similar": [
+    {
+      "number": 1823,
+      "title": "Find the Winner of the Circular Game",
+      "relation": "similar_to",
+      "pattern": "easy simulation"
+    },
+    {
+      "number": 1779,
+      "title": "Find Nearest Point That Has the Same X or Y Coordinate",
+      "relation": "similar_to",
+      "pattern": "coordinates"
+    }
+  ]
+}

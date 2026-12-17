@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "1559",
+  "patterns": [
+    {
+      "name": "Cycle detection in undirected graph",
+      "text": "A cycle exists when traversal reaches an already visited cell that is not the cell it came from.",
+      "subpatterns": [
+        {
+          "name": "Parent-aware DFS",
+          "text": "Passing the previous cell avoids mistaking the edge just walked as a cycle."
+        },
+        {
+          "name": "Iterative stack",
+          "text": "An explicit stack avoids recursion depth limits on large grids."
+        }
+      ]
+    },
+    {
+      "name": "Union-find on same-letter edges",
+      "text": "Joining each cell with right and down neighbours of the same letter detects a cycle when both are already in one set.",
+      "subpatterns": [
+        {
+          "name": "Only two directions",
+          "text": "Scanning right and down considers each edge once."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS without parent",
+      "text": "Plain visited checks report false cycles from back-tracking the same edge."
+    },
+    {
+      "name": "Track the parent",
+      "text": "Ignoring the immediate predecessor makes DFS detection correct."
+    },
+    {
+      "name": "Union-find alternative",
+      "text": "Merging along edges detects cycles without recursion in near-linear time."
+    }
+  ]
+}

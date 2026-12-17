@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2533",
+  "patterns": [
+    {
+      "name": "Counting DP",
+      "text": "Count strings of each length built from blocks of the two allowed sizes."
+    },
+    {
+      "name": "Range sum",
+      "text": "Add counts for every length within the allowed range."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Branching over blocks is exponential."
+    },
+    {
+      "name": "Bottom-up DP",
+      "text": "Filling lengths in order is linear."
+    }
+  ]
+}

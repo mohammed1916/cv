@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "285",
+  "patterns": [
+    {
+      "name": "BST descent",
+      "text": "Going left records a candidate successor; going right does not.",
+      "subpatterns": [
+        {
+          "name": "Smallest larger",
+          "text": "The successor is the smallest value above the target."
+        }
+      ]
+    },
+    {
+      "name": "Right subtree minimum",
+      "text": "With a right child, the successor is its leftmost node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Inorder list",
+      "text": "Linear."
+    },
+    {
+      "name": "Right subtree min",
+      "text": "Common case."
+    },
+    {
+      "name": "BST descent",
+      "text": "Track candidate."
+    }
+  ]
+}

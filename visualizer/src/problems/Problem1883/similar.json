@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1883",
+  "similar": [
+    {
+      "number": 1870,
+      "title": "Minimum Speed to Arrive on Time",
+      "relation": "similar_to",
+      "pattern": "rounding up waiting time"
+    },
+    {
+      "number": 1928,
+      "title": "Minimum Cost to Reach Destination in Time",
+      "relation": "similar_to",
+      "pattern": "DP with a resource budget"
+    }
+  ]
+}

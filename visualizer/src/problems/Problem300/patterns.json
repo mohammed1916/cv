@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "300",
+  "patterns": [
+    {
+      "name": "Quadratic DP",
+      "text": "dp[i] is one plus the best dp[j] for smaller earlier values.",
+      "subpatterns": [
+        {
+          "name": "Tails array",
+          "text": "Smallest tail for each length."
+        }
+      ]
+    },
+    {
+      "name": "Patience tails",
+      "text": "Keep the smallest tail per length and binary-search placement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential."
+    },
+    {
+      "name": "Quadratic DP",
+      "text": "Each end."
+    },
+    {
+      "name": "Patience tails",
+      "text": "n log n."
+    }
+  ]
+}

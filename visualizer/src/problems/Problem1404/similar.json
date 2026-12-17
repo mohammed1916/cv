@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1404",
+  "similar": [
+    {
+      "number": 1342,
+      "title": "Number of Steps to Reduce a Number to Zero",
+      "relation": "variation_of",
+      "pattern": "step simulation on bits"
+    }
+  ]
+}

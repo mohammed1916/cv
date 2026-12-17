@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "983",
+  "patterns": [
+    {
+      "name": "Day-indexed DP",
+      "text": "Cost up to day d is the cheapest of the three passes ending coverage at d.",
+      "subpatterns": []
+    },
+    {
+      "name": "Skip idle days",
+      "text": "Non-travel days inherit the previous cost.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Daily search",
+      "text": "Brute."
+    },
+    {
+      "name": "Day DP",
+      "text": "Min cost per day."
+    },
+    {
+      "name": "Skip idle",
+      "text": "Use travel days."
+    }
+  ]
+}

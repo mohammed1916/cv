@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1933",
+  "patterns": [
+    {
+      "name": "Run length rules",
+      "text": "Each run mod 3 must be 0, except one run with remainder 2.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Partition search",
+      "text": "Exponential."
+    },
+    {
+      "name": "Run scan",
+      "text": "Linear."
+    }
+  ]
+}

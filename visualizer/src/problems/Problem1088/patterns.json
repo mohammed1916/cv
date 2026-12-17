@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1088",
+  "patterns": [
+    {
+      "name": "Generate from valid digits",
+      "text": "DFS only over digits that rotate.",
+      "subpatterns": [
+        {
+          "name": "Rotatable digit DFS",
+          "text": "Grow numbers only from digits that have a rotated form."
+        }
+      ]
+    },
+    {
+      "name": "Filter changed rotations",
+      "text": "Count numbers whose rotation differs from itself and stay within the bound.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each number",
+      "text": "Testing every number up to n is too slow."
+    },
+    {
+      "name": "Generate from valid digits",
+      "text": "DFS builds only candidates made of rotatable digits."
+    },
+    {
+      "name": "Filter",
+      "text": "Count those whose rotation differs from themselves."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2094",
+  "similar": [
+    {
+      "number": 1291,
+      "title": "Sequential Digits",
+      "relation": "similar_to",
+      "pattern": "generate numbers"
+    },
+    {
+      "number": 2081,
+      "title": "Sum of k-Mirror Numbers",
+      "relation": "similar_to",
+      "pattern": "enumerate candidates"
+    }
+  ]
+}

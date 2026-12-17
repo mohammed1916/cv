@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "410",
+  "patterns": [
+    {
+      "name": "Binary search on answer",
+      "text": "Search the smallest maximum piece sum that a greedy check accepts, because if a cap works then every larger cap also works.",
+      "subpatterns": [
+        {
+          "name": "Bounds from max and total",
+          "text": "The answer lies between the largest single element and the sum of all elements."
+        }
+      ]
+    },
+    {
+      "name": "Greedy feasibility",
+      "text": "Pack elements into the current piece until adding the next would exceed the cap, then start a new piece and count how many were needed.",
+      "subpatterns": [
+        {
+          "name": "Greedy split count",
+          "text": "Count pieces needed under a cap by filling each one greedily from left to right."
+        }
+      ]
+    },
+    {
+      "name": "Partition DP",
+      "text": "A table over prefix length and piece count gives an exact alternative in cubic time, useful for small inputs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all splits",
+      "text": "Enumerating every partition into pieces is exponential."
+    },
+    {
+      "name": "Partition DP",
+      "text": "Dynamic programming over prefixes and piece counts makes it polynomial but still slow."
+    },
+    {
+      "name": "Greedy feasibility",
+      "text": "Checking whether a given cap fits within the piece limit takes one linear pass."
+    },
+    {
+      "name": "Binary search on answer",
+      "text": "Binary searching the cap with the greedy check gives n log of the sum time."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "857",
+  "similar": [
+    {
+      "number": 502,
+      "title": "IPO",
+      "relation": "similar_to",
+      "pattern": "sort plus heap selection"
+    },
+    {
+      "number": 1383,
+      "title": "Maximum Performance of a Team",
+      "relation": "variation_of",
+      "pattern": "sort by one key, heap the other"
+    },
+    {
+      "number": 2542,
+      "title": "Maximum Subsequence Score",
+      "relation": "variation_of",
+      "pattern": "sort by ratio, keep k smallest sums"
+    }
+  ]
+}

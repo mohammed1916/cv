@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1858",
+  "similar": [
+    {
+      "number": 720,
+      "title": "Longest Word in Dictionary",
+      "relation": "variation_of",
+      "pattern": "every prefix must also be a word"
+    },
+    {
+      "number": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "relation": "similar_to",
+      "pattern": "building and walking a trie"
+    }
+  ]
+}

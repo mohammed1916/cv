@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1339",
+  "patterns": [
+    {
+      "name": "Subtree sums",
+      "text": "A post-order pass computes the sum of every subtree along with the total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximize product",
+      "text": "Cutting above a subtree gives sub*(total-sub); take the maximum before applying the modulus.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subtree sums",
+      "text": "Compute all."
+    },
+    {
+      "name": "Maximise",
+      "text": "Product with total."
+    }
+  ]
+}

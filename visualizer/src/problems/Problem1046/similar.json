@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1046",
+  "similar": [
+    {
+      "number": 1049,
+      "title": "Last Stone Weight II",
+      "relation": "variation_of",
+      "pattern": "stone smashing"
+    },
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "heap usage"
+    }
+  ]
+}

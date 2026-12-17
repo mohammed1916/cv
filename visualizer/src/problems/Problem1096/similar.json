@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1096",
+  "similar": [
+    {
+      "number": 1087,
+      "title": "Brace Expansion",
+      "relation": "variation_of",
+      "pattern": "flat brace version"
+    },
+    {
+      "number": 224,
+      "title": "Basic Calculator",
+      "relation": "similar_to",
+      "pattern": "stack expression parsing"
+    }
+  ]
+}

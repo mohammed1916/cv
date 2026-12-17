@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "99",
+  "patterns": [
+    {
+      "name": "Inorder sequence with two swaps",
+      "text": "Swapping two nodes breaks the sorted inorder sequence at one or two places. Recording the first and second out-of-order nodes gives the pair to swap back.",
+      "subpatterns": [
+        {
+          "name": "Find the two drops",
+          "text": "The swapped nodes appear at inversions in inorder order."
+        }
+      ]
+    },
+    {
+      "name": "Constant extra space walk",
+      "text": "A Morris-style traversal threads temporary links through the tree, so the walk needs no stack. The links are removed as the walk finishes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect and sort",
+      "text": "Sorting values and rewriting uses linear space."
+    },
+    {
+      "name": "Inorder detection",
+      "text": "Track inversions during traversal."
+    },
+    {
+      "name": "Morris walk",
+      "text": "Threaded traversal fixes it in constant space."
+    }
+  ]
+}

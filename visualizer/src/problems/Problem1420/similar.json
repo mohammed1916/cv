@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1420",
+  "similar": [
+    {
+      "number": 1473,
+      "title": "Paint House III",
+      "relation": "similar_to",
+      "pattern": "DP with value, position and count"
+    },
+    {
+      "number": 1416,
+      "title": "Restore The Array",
+      "relation": "similar_to",
+      "pattern": "counting DP modulo"
+    }
+  ]
+}

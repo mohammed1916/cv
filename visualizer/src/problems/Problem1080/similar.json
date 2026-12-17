@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1080",
+  "similar": [
+    {
+      "number": 112,
+      "title": "Path Sum",
+      "relation": "similar_to",
+      "pattern": "root-to-leaf sums"
+    },
+    {
+      "number": 814,
+      "title": "Binary Tree Pruning",
+      "relation": "similar_to",
+      "pattern": "post-order pruning"
+    }
+  ]
+}

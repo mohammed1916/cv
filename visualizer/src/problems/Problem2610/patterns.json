@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2610",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "A value appearing c times needs at least c rows.",
+      "subpatterns": []
+    },
+    {
+      "name": "Row by occurrence",
+      "text": "The i-th occurrence of a value goes into row i.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated scanning",
+      "text": "Building rows by repeatedly removing distinct values is quadratic."
+    },
+    {
+      "name": "Occurrence index",
+      "text": "Placing each value by its running count builds rows in O(n)."
+    }
+  ]
+}

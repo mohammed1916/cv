@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1106",
+  "similar": [
+    {
+      "number": 224,
+      "title": "Basic Calculator",
+      "relation": "similar_to",
+      "pattern": "stack expression evaluation"
+    },
+    {
+      "number": 394,
+      "title": "Decode String",
+      "relation": "similar_to",
+      "pattern": "nested bracket stack"
+    }
+  ]
+}

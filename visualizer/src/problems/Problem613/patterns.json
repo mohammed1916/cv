@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "613",
+  "patterns": [
+    {
+      "name": "Sort and adjacent diff",
+      "text": "On a line, the closest pair is adjacent after sorting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Window LAG",
+      "text": "Use LAG over sorted values to get neighbour differences.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cross join",
+      "text": "All pairs."
+    },
+    {
+      "name": "Sort and diff",
+      "text": "Adjacent."
+    },
+    {
+      "name": "Window lag",
+      "text": "SQL."
+    }
+  ]
+}

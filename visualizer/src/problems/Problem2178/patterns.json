@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2178",
+  "patterns": [
+    {
+      "name": "Greedy",
+      "text": "Take 2, 4, 6... and fold the remainder into the last term."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Odd check",
+      "text": "Odd sums are impossible."
+    },
+    {
+      "name": "Smallest distinct evens",
+      "text": "Maximises count; merge leftover into the largest."
+    }
+  ]
+}

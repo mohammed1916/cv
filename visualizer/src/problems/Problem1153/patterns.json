@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1153",
+  "patterns": [
+    {
+      "name": "Function consistency",
+      "text": "Each source letter must map to a single target letter, checked with a map.",
+      "subpatterns": [
+        {
+          "name": "Mapping function",
+          "text": "Each source letter must map to one target letter."
+        }
+      ]
+    },
+    {
+      "name": "Free letter argument",
+      "text": "Conversion needs a spare unused letter as a temporary unless the strings are already equal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Consistency",
+      "text": "Reject if a letter needs two targets."
+    },
+    {
+      "name": "Free letter",
+      "text": "Cycles need a spare letter unless all 26 are used in the target."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1010",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "variation_of",
+      "pattern": "complement lookup"
+    },
+    {
+      "number": 974,
+      "title": "Subarray Sums Divisible by K",
+      "relation": "similar_to",
+      "pattern": "remainder counting"
+    }
+  ]
+}

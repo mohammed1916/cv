@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1648",
+  "similar": [
+    {
+      "number": 1482,
+      "title": "Minimum Number of Days to Make m Bouquets",
+      "relation": "similar_to",
+      "pattern": "binary search on a threshold value"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "168",
+  "patterns": [
+    {
+      "name": "Bijective base 26",
+      "text": "Subtract one before each modulo because there is no zero digit.",
+      "subpatterns": [
+        {
+          "name": "Subtract one first",
+          "text": "Shift to zero-based before taking the remainder."
+        }
+      ]
+    },
+    {
+      "name": "Build digits in reverse",
+      "text": "Collect letters least significant first, then reverse.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain base 26",
+      "text": "Fails because there is no zero."
+    },
+    {
+      "name": "Bijective base",
+      "text": "Subtract one each step."
+    },
+    {
+      "name": "Build reversed",
+      "text": "Collect letters then reverse."
+    }
+  ]
+}

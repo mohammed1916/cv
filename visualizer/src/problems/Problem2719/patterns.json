@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "2719",
+  "patterns": [
+    {
+      "name": "Digit dynamic programming",
+      "text": "Numbers up to a bound are built digit by digit while tracking the running digit sum and whether the prefix still equals the bound.",
+      "subpatterns": [
+        {
+          "name": "Tight flag",
+          "text": "While tight, the next digit is capped by the bound's digit."
+        },
+        {
+          "name": "Digit sum state",
+          "text": "The running sum is kept and pruned once it exceeds the maximum allowed."
+        }
+      ]
+    },
+    {
+      "name": "Range via prefix difference",
+      "text": "Count(num2) minus count(num1 - 1) gives the count in a closed range, or count(num1) is adjusted by checking num1 itself.",
+      "subpatterns": [
+        {
+          "name": "String decrement avoidance",
+          "text": "Checking num1 directly avoids decrementing a huge string number."
+        }
+      ]
+    },
+    {
+      "name": "Modular counting",
+      "text": "Counts are taken modulo a large prime because they grow far beyond native integer range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Iterate every number",
+      "text": "Looping over the range is impossible for values with many digits."
+    },
+    {
+      "name": "Count up to a bound",
+      "text": "Reformulating as count up to a limit allows prefix subtraction."
+    },
+    {
+      "name": "Memoised digit DP",
+      "text": "Caching by position, sum and tightness reduces the work to digits times sum range times ten."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1634",
+  "patterns": [
+    {
+      "name": "Two-pointer list merge",
+      "text": "Both lists are sorted by power, so walking them together like a merge aligns matching terms.",
+      "subpatterns": [
+        {
+          "name": "Dummy head node",
+          "text": "A sentinel simplifies appending result terms."
+        }
+      ]
+    },
+    {
+      "name": "Drop zero coefficients",
+      "text": "When equal powers cancel to zero the term is skipped so the result stays canonical.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect into a map",
+      "text": "Summing coefficients in a hash map then sorting works but loses the sorted structure."
+    },
+    {
+      "name": "Linear merge",
+      "text": "A merge-style walk adds equal powers and copies others in one pass without extra space."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "324",
+  "patterns": [
+    {
+      "name": "Median partition",
+      "text": "Find the median and place larger values at odd slots, smaller at even.",
+      "subpatterns": [
+        {
+          "name": "Median split",
+          "text": "Place small and large values alternately."
+        }
+      ]
+    },
+    {
+      "name": "Reverse interleave",
+      "text": "Sort, then fill from the end of each half to keep equal values apart.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort and interleave",
+      "text": "n log n."
+    },
+    {
+      "name": "Median partition",
+      "text": "Linear."
+    },
+    {
+      "name": "Reverse interleave",
+      "text": "Avoid ties."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1762",
+  "patterns": [
+    {
+      "name": "Right-to-left maximum",
+      "text": "Scan from the ocean side, keeping the tallest building seen.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Left-to-right alternative popping shorter buildings.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every building to the right",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Track running maximum",
+      "text": "One backward pass."
+    }
+  ]
+}

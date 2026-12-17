@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "669",
+  "patterns": [
+    {
+      "name": "BST pruning recursion",
+      "text": "If a node is below the range, return its trimmed right side; if above, its trimmed left side.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rebuild children",
+      "text": "Otherwise keep the node and trim both subtrees.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild",
+      "text": "Copy."
+    },
+    {
+      "name": "Pruning recursion",
+      "text": "Skip."
+    },
+    {
+      "name": "Rebuild children",
+      "text": "Attach."
+    }
+  ]
+}

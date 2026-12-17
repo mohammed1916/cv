@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1128",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "hash counting pairs"
+    },
+    {
+      "number": 1072,
+      "title": "Flip Columns For Maximum Number of Equal Rows",
+      "relation": "similar_to",
+      "pattern": "normalize then count"
+    }
+  ]
+}

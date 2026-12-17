@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1057",
+  "patterns": [
+    {
+      "name": "Sort all pairs",
+      "text": "Generate every worker-bike pair and sort by distance with index tie-breaks.",
+      "subpatterns": [
+        {
+          "name": "Distance buckets",
+          "text": "Manhattan distances are small, so bucket pairs by distance instead of sorting."
+        }
+      ]
+    },
+    {
+      "name": "Bucket by distance",
+      "text": "Small Manhattan distances allow bucket ordering instead of comparison sort.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort every pair",
+      "text": "Sorting all worker-bike pairs by distance and index assigns greedily."
+    },
+    {
+      "name": "Bucket by distance",
+      "text": "Grouping pairs in distance buckets keeps the tie order and avoids the sort."
+    }
+  ]
+}

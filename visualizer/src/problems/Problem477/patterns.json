@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "477",
+  "patterns": [
+    {
+      "name": "Per-bit counting",
+      "text": "Count ones and zeros at each bit position independently.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair contribution",
+      "text": "Each bit adds ones times zeros differing pairs to the total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise Hamming",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Per-bit counting",
+      "text": "Count ones per bit."
+    },
+    {
+      "name": "Pair contribution",
+      "text": "ones*zeros per bit."
+    }
+  ]
+}

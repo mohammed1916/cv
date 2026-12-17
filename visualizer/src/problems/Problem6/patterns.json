@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "6",
+  "patterns": [
+    {
+      "name": "Bouncing row index",
+      "text": "Walk the characters while a row index moves down and reverses direction at the ends. Each character is placed once into its row bucket, and the rows are concatenated at the end.",
+      "subpatterns": [
+        {
+          "name": "Direction flip at edges",
+          "text": "The row index reverses when it reaches the top or bottom row."
+        }
+      ]
+    },
+    {
+      "name": "Index-to-bucket mapping",
+      "text": "Mapping a sequence position to a bucket with a period-based formula turns a geometric layout into a simple loop.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Fill a 2D grid",
+      "text": "Placing characters in a full grid wastes space on empty cells."
+    },
+    {
+      "name": "Row buckets",
+      "text": "Appending each character to its row's list removes the empty cells."
+    },
+    {
+      "name": "Cycle arithmetic",
+      "text": "Computing positions from the cycle length reads rows directly."
+    }
+  ]
+}

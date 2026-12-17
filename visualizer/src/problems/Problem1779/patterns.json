@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1779",
+  "patterns": [
+    {
+      "name": "Linear scan",
+      "text": "Keep the valid point with the smallest Manhattan distance and lowest index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter then sort",
+      "text": "Extra work."
+    },
+    {
+      "name": "Single scan",
+      "text": "Keep the best so far."
+    }
+  ]
+}

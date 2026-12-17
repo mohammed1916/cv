@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "162",
+  "patterns": [
+    {
+      "name": "Binary search on slope",
+      "text": "Move toward the rising side because a peak must exist there.",
+      "subpatterns": [
+        {
+          "name": "Climb uphill",
+          "text": "Move toward the bigger neighbour."
+        }
+      ]
+    },
+    {
+      "name": "Boundary as minus infinity",
+      "text": "Treat outside cells as very low so edges can be peaks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Find the first drop."
+    },
+    {
+      "name": "Binary search on slope",
+      "text": "Follow the rising side."
+    },
+    {
+      "name": "Boundary minus infinity",
+      "text": "Edges guarantee a peak exists."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "241",
+  "patterns": [
+    {
+      "name": "Divide at operators",
+      "text": "Split at every operator and combine all left and right results.",
+      "subpatterns": [
+        {
+          "name": "Split at operators",
+          "text": "Combine results from both sides."
+        }
+      ]
+    },
+    {
+      "name": "Memoised substrings",
+      "text": "Cache results per substring to avoid repeated work.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Repeated substrings."
+    },
+    {
+      "name": "Memoised substrings",
+      "text": "Reuse results."
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "Range DP."
+    }
+  ]
+}

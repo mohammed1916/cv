@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "769",
+  "similar": [
+    {
+      "number": 768,
+      "title": "Max Chunks To Make Sorted II",
+      "relation": "variation_of",
+      "pattern": "general values"
+    },
+    {
+      "number": 763,
+      "title": "Partition Labels",
+      "relation": "similar_to",
+      "pattern": "cut when range closes"
+    }
+  ]
+}

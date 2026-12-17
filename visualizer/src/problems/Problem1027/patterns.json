@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1027",
+  "patterns": [
+    {
+      "name": "Map per index",
+      "text": "dp[i][diff] holds the longest chain ending at i with that difference.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair extension",
+      "text": "Extend the chain from each earlier index j by one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All subsequences."
+    },
+    {
+      "name": "DP",
+      "text": "Map differences."
+    }
+  ]
+}

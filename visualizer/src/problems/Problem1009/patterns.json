@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1009",
+  "patterns": [
+    {
+      "name": "Bit-length mask",
+      "text": "Build a mask of ones as wide as the number and XOR.",
+      "subpatterns": []
+    },
+    {
+      "name": "Zero edge case",
+      "text": "Zero has one bit, so its complement is one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bit flip",
+      "text": "Iterate bits."
+    },
+    {
+      "name": "Mask",
+      "text": "Use length."
+    }
+  ]
+}

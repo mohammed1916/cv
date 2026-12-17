@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2058",
+  "patterns": [
+    {
+      "name": "Linked list traversal",
+      "text": "Look at previous, current and next values while walking once."
+    },
+    {
+      "name": "Track first and last",
+      "text": "Remember the first, previous and latest critical positions.",
+      "subpatterns": [
+        {
+          "name": "Min gap on the fly",
+          "text": "Update the smallest gap between consecutive critical points."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect positions",
+      "text": "Store all critical indices, then compute gaps."
+    },
+    {
+      "name": "One pass",
+      "text": "Track first, previous and min gap without a list."
+    }
+  ]
+}

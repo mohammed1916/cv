@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2098",
+  "similar": [
+    {
+      "number": 2099,
+      "title": "Find Subsequence of Length K With the Largest Sum",
+      "relation": "similar_to",
+      "pattern": "top k elements"
+    },
+    {
+      "number": 1262,
+      "title": "Greatest Sum Divisible by Three",
+      "relation": "similar_to",
+      "pattern": "parity fix by swapping"
+    }
+  ]
+}

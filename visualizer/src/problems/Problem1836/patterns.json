@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1836",
+  "patterns": [
+    {
+      "name": "Counting",
+      "text": "Two passes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Counts",
+      "text": "Linear."
+    }
+  ]
+}

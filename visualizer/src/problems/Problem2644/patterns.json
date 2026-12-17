@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2644",
+  "patterns": [
+    {
+      "name": "Divisor counting",
+      "text": "Count divisible numbers for each divisor.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie break",
+      "text": "Choose the smallest divisor on ties.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested loops",
+      "text": "O(nm) is fine."
+    },
+    {
+      "name": "Track best",
+      "text": "Single comparison logic."
+    }
+  ]
+}

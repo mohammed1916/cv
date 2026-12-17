@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "458",
+  "patterns": [
+    {
+      "name": "Information counting",
+      "text": "Each pig has rounds+1 possible outcomes, so pigs give a base of states.",
+      "subpatterns": []
+    },
+    {
+      "name": "Logarithmic bound",
+      "text": "Find the smallest pig count whose state space covers all buckets.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate tests",
+      "text": "Not feasible."
+    },
+    {
+      "name": "Information counting",
+      "text": "Each pig has rounds+1 outcomes."
+    },
+    {
+      "name": "Logarithmic bound",
+      "text": "Find the smallest power covering the buckets."
+    }
+  ]
+}

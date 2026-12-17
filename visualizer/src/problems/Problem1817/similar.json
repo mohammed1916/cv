@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1817",
+  "similar": [
+    {
+      "number": 1772,
+      "title": "Sort Features By Popularity",
+      "relation": "similar_to",
+      "pattern": "counting"
+    },
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "similar_to",
+      "pattern": "counts"
+    }
+  ]
+}

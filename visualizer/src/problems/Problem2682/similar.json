@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2682",
+  "similar": [
+    {
+      "number": 1823,
+      "title": "Find the Winner of the Circular Game",
+      "relation": "similar_to",
+      "pattern": "simulation on a circle with modular steps"
+    }
+  ]
+}

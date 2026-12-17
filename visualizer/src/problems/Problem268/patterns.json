@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "268",
+  "patterns": [
+    {
+      "name": "Gauss sum",
+      "text": "Subtract the array sum from the expected total.",
+      "subpatterns": [
+        {
+          "name": "Expected sum",
+          "text": "Missing value is expected minus actual."
+        }
+      ]
+    },
+    {
+      "name": "XOR indices",
+      "text": "XOR all indices and values; the missing one remains.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "n log n."
+    },
+    {
+      "name": "Set",
+      "text": "Linear space."
+    },
+    {
+      "name": "Sum or XOR",
+      "text": "Constant space."
+    }
+  ]
+}

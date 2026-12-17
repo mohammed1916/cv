@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1199",
+  "similar": [
+    {
+      "number": 1167,
+      "title": "Minimum Cost to Connect Sticks",
+      "relation": "variation_of",
+      "pattern": "Huffman-style merging"
+    },
+    {
+      "number": 1000,
+      "title": "Minimum Cost to Merge Stones",
+      "relation": "similar_to",
+      "pattern": "merge cost"
+    }
+  ]
+}

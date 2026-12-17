@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2016",
+  "patterns": [
+    {
+      "name": "Running minimum",
+      "text": "Track min so far.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single pass",
+      "text": "Linear."
+    }
+  ]
+}

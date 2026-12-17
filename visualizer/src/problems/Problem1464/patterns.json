@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "1464",
+  "patterns": [
+    {
+      "name": "Top-two tracking",
+      "text": "Keep the two largest values in one pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic search."
+    },
+    {
+      "name": "Sort",
+      "text": "Take the top two after sorting."
+    },
+    {
+      "name": "One pass",
+      "text": "Track the two largest without sorting."
+    }
+  ]
+}

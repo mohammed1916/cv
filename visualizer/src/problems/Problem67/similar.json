@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "67",
+  "similar": [
+    { "number": 66, "title": "Plus One", "relation": "similar_to", "pattern": "carrying overflow from the right end of a digit sequence" },
+    { "number": 2, "title": "Add Two Numbers", "relation": "similar_to", "pattern": "adding two digit sequences with a running carry" },
+    { "number": 415, "title": "Add Strings", "relation": "similar_to", "pattern": "decimal addition of two strings" }
+  ]
+}

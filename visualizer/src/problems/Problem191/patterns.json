@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "191",
+  "patterns": [
+    {
+      "name": "Clear lowest set bit",
+      "text": "n & (n-1) removes one set bit per step.",
+      "subpatterns": [
+        {
+          "name": "Clear lowest bit",
+          "text": "n and n minus one drops one bit."
+        }
+      ]
+    },
+    {
+      "name": "Shift and test",
+      "text": "Check the low bit and shift right.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Shift and test",
+      "text": "Check each of 32 bits."
+    },
+    {
+      "name": "Clear lowest",
+      "text": "Loop runs once per set bit."
+    },
+    {
+      "name": "Popcount idea",
+      "text": "Built-ins hide the trick."
+    }
+  ]
+}

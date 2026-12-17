@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1125",
+  "similar": [
+    {
+      "number": 1066,
+      "title": "Campus Bikes II",
+      "relation": "similar_to",
+      "pattern": "bitmask DP"
+    },
+    {
+      "number": 943,
+      "title": "Find the Shortest Superstring",
+      "relation": "similar_to",
+      "pattern": "set-cover style bitmask DP"
+    }
+  ]
+}

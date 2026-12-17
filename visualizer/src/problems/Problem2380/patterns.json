@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2380",
+  "patterns": [
+    {
+      "name": "Simulation",
+      "text": "Replace every 01 with 10 each second until none remain; this is fine for small inputs."
+    },
+    {
+      "name": "DP on ones",
+      "text": "A one needs max(previous answer + 1, zeros seen so far) seconds, because it waits for zeros and for blocked ones."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate rounds",
+      "text": "Each round costs linear time and there can be linear rounds, giving quadratic work."
+    },
+    {
+      "name": "Count zeros before each one",
+      "text": "A one must pass every zero to its left, giving a lower bound."
+    },
+    {
+      "name": "Add the jam effect",
+      "text": "Taking max(zeros, prev + 1) accounts for ones blocking each other, giving a linear scan."
+    }
+  ]
+}

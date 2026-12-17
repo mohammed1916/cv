@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "873",
+  "patterns": [
+    {
+      "name": "Pair-ending DP",
+      "text": "State is the last two chosen indices; extend with the value that equals their sum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Value index map",
+      "text": "Look up the needed previous value in a hash map in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Check sequences."
+    },
+    {
+      "name": "Pair DP",
+      "text": "Track lengths."
+    },
+    {
+      "name": "Map",
+      "text": "Find previous."
+    }
+  ]
+}

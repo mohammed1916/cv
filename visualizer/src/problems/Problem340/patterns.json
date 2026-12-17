@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "340",
+  "patterns": [
+    {
+      "name": "Sliding window with counts",
+      "text": "Grow the right edge and shrink from the left while distinct count exceeds k.",
+      "subpatterns": [
+        {
+          "name": "Window counts",
+          "text": "Shrink when distinct exceeds k."
+        }
+      ]
+    },
+    {
+      "name": "Frequency map",
+      "text": "Remove a key when its count hits zero to keep the distinct count exact.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Window",
+      "text": "Linear."
+    },
+    {
+      "name": "Frequency map",
+      "text": "Track counts."
+    }
+  ]
+}

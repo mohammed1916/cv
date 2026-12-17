@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "50",
+  "similar": [
+    { "number": 372, "title": "Super Pow", "relation": "variation_of", "pattern": "fast exponentiation applied to a very large exponent" },
+    { "number": 29, "title": "Divide Two Integers", "relation": "similar_to", "pattern": "doubling steps that reach a large result in few operations" },
+    { "number": 69, "title": "Sqrt(x)", "relation": "similar_to", "pattern": "searching a numeric answer with a monotone halving rule" }
+  ]
+}

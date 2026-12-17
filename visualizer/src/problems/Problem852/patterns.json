@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "852",
+  "patterns": [
+    {
+      "name": "Binary search on slope",
+      "text": "Compare a middle value with its right neighbour to decide which half holds the peak.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotone predicate",
+      "text": "The condition \"still rising\" is true then false, so its boundary can be bisected.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Find peak."
+    },
+    {
+      "name": "Binary search",
+      "text": "Use slope."
+    }
+  ]
+}

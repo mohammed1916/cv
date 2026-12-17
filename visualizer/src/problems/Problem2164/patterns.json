@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2164",
+  "patterns": [
+    {
+      "name": "Separate and sort",
+      "text": "Sort even indices ascending and odd indices descending."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Extract by parity",
+      "text": "Split values by index parity."
+    },
+    {
+      "name": "Sort and merge back",
+      "text": "Interleave the sorted lists."
+    }
+  ]
+}

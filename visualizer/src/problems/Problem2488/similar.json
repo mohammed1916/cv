@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2488",
+  "similar": [
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "prefix balance with hash counts"
+    }
+  ]
+}

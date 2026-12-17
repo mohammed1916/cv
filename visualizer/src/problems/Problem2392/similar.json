@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2392",
+  "similar": [
+    {
+      "number": 210,
+      "title": "Course Schedule II",
+      "relation": "similar_to",
+      "pattern": "topological order from dependencies"
+    },
+    {
+      "number": 1203,
+      "title": "Sort Items by Groups Respecting Dependencies",
+      "relation": "similar_to",
+      "pattern": "two-level topological ordering"
+    }
+  ]
+}

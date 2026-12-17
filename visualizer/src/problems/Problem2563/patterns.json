@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2563",
+  "patterns": [
+    {
+      "name": "Sort then two pointers",
+      "text": "Order does not matter for pair counting, so sorting enables monotone pointer sweeps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count below a bound",
+      "text": "Pairs in [lower, upper] equal pairs below upper+1 minus pairs below lower.",
+      "subpatterns": [
+        {
+          "name": "Difference of counts",
+          "text": "Compute count(sum < x) twice and subtract."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Testing every pair is O(n^2)."
+    },
+    {
+      "name": "Sort plus binary search",
+      "text": "For each element, binary search the valid partner range in O(log n)."
+    },
+    {
+      "name": "Two-pointer counting",
+      "text": "Counting pairs under a bound with two pointers makes the scan linear after sorting."
+    }
+  ]
+}

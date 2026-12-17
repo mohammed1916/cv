@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "901",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Keep decreasing prices with accumulated spans.",
+      "subpatterns": []
+    },
+    {
+      "name": "Merge spans",
+      "text": "Pop smaller prices and add their spans to the current one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Scan back."
+    },
+    {
+      "name": "Stack",
+      "text": "Merge spans."
+    }
+  ]
+}

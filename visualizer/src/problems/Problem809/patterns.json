@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "809",
+  "patterns": [
+    {
+      "name": "Run-length encode",
+      "text": "Compare runs of both strings in lockstep.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stretch rule",
+      "text": "A run may extend only when the target run has length at least 3.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare directly",
+      "text": "Character checks miss stretch rules."
+    },
+    {
+      "name": "Run-length",
+      "text": "Compare letter groups."
+    },
+    {
+      "name": "Stretch rule",
+      "text": "A group may grow only to three or more."
+    }
+  ]
+}

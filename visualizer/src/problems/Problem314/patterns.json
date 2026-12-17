@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "314",
+  "patterns": [
+    {
+      "name": "BFS with column index",
+      "text": "Carry a column offset with each node; left is minus one, right plus one.",
+      "subpatterns": [
+        {
+          "name": "Column index",
+          "text": "Track column with each node."
+        }
+      ]
+    },
+    {
+      "name": "Bucket by column",
+      "text": "Group values per column and output from the minimum to maximum column.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS",
+      "text": "Needs sorting."
+    },
+    {
+      "name": "BFS",
+      "text": "Preserves order."
+    },
+    {
+      "name": "Buckets",
+      "text": "Group columns."
+    }
+  ]
+}

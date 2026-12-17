@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1397",
+  "similar": [
+    {
+      "number": 28,
+      "title": "Find the Index of the First Occurrence in a String",
+      "relation": "similar_to",
+      "pattern": "KMP automaton"
+    },
+    {
+      "number": 902,
+      "title": "Numbers At Most N Given Digit Set",
+      "relation": "similar_to",
+      "pattern": "digit DP with bounds"
+    }
+  ]
+}

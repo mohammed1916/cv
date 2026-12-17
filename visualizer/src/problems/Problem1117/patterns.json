@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1117",
+  "patterns": [
+    {
+      "name": "Counting semaphores",
+      "text": "Allow two hydrogen permits and one oxygen permit per molecule.",
+      "subpatterns": []
+    },
+    {
+      "name": "Barrier grouping",
+      "text": "Reset permits once a full group has formed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Counting semaphores",
+      "text": "Limit hydrogen and oxygen admissions."
+    },
+    {
+      "name": "Barrier",
+      "text": "Release exactly two H and one O per molecule."
+    }
+  ]
+}

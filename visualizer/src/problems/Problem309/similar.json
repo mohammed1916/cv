@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "309",
+  "similar": [
+    {
+      "number": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "relation": "variation_of",
+      "pattern": "single transaction"
+    },
+    {
+      "number": 122,
+      "title": "Best Time to Buy and Sell Stock II",
+      "relation": "variation_of",
+      "pattern": "unlimited transactions"
+    },
+    {
+      "number": 714,
+      "title": "Best Time to Buy and Sell Stock with Transaction Fee",
+      "relation": "variation_of",
+      "pattern": "state machine with fee"
+    }
+  ]
+}
+

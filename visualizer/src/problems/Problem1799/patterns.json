@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1799",
+  "patterns": [
+    {
+      "name": "Bitmask DP",
+      "text": "State is used numbers; operation index is implied by popcount.",
+      "subpatterns": [
+        {
+          "name": "Precomputed gcd",
+          "text": "Gcd per pair once."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all pairings",
+      "text": "Factorial."
+    },
+    {
+      "name": "Memoise by mask",
+      "text": "2^n states."
+    }
+  ]
+}

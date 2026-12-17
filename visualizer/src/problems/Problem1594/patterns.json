@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1594",
+  "patterns": [
+    {
+      "name": "Grid path dynamic programming",
+      "text": "Each cell's state depends only on the cell above and the cell to the left since moves go right or down.",
+      "subpatterns": [
+        {
+          "name": "Row-by-row fill",
+          "text": "Fill the table in reading order so both predecessors are ready."
+        }
+      ]
+    },
+    {
+      "name": "Max and min product pair",
+      "text": "Keep both the largest and smallest product per cell because multiplying by a negative number swaps them.",
+      "subpatterns": [
+        {
+          "name": "Sign flip handling",
+          "text": "For a negative cell, the new maximum comes from the previous minimum."
+        }
+      ]
+    },
+    {
+      "name": "Final sign check and modulo",
+      "text": "Return minus one when the best product is negative and apply the modulo only at the end to preserve comparisons.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all paths",
+      "text": "The number of monotone paths grows exponentially."
+    },
+    {
+      "name": "Max-only DP",
+      "text": "Keeping just the maximum fails when a negative cell turns a very negative product into the best one."
+    },
+    {
+      "name": "Track max and min",
+      "text": "Storing both extremes per cell makes the DP correct in grid-size time."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "813",
+  "patterns": [
+    {
+      "name": "Partition DP",
+      "text": "dp over prefix and group count with prefix sums.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Compute segment averages in O(1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try partitions",
+      "text": "Exponential choices."
+    },
+    {
+      "name": "Partition DP",
+      "text": "Best average with k groups ending at i."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Get segment averages quickly."
+    }
+  ]
+}

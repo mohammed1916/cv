@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "568",
+  "similar": [
+    {
+      "number": 787,
+      "title": "Cheapest Flights Within K Stops",
+      "relation": "similar_to",
+      "pattern": "DP over days and cities"
+    },
+    {
+      "number": 1575,
+      "title": "Count All Possible Routes",
+      "relation": "similar_to",
+      "pattern": "DP over location and time"
+    }
+  ]
+}

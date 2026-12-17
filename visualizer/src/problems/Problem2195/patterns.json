@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2195",
+  "patterns": [
+    {
+      "name": "Gap filling",
+      "text": "Use missing small integers from the gaps between sorted values."
+    },
+    {
+      "name": "Arithmetic series",
+      "text": "Sum a gap block in O(1)."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Add one by one",
+      "text": "k can be huge."
+    },
+    {
+      "name": "Sort and fill gaps",
+      "text": "Use series sums."
+    }
+  ]
+}

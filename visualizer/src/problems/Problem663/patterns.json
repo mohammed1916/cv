@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "663",
+  "patterns": [
+    {
+      "name": "Subtree sum collection",
+      "text": "A postorder pass records every subtree sum except the whole tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Half-total check",
+      "text": "Partition exists if total is even and some proper subtree sum equals half.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each edge",
+      "text": "Slow."
+    },
+    {
+      "name": "Subtree sums",
+      "text": "Collect."
+    },
+    {
+      "name": "Half total",
+      "text": "Check."
+    }
+  ]
+}

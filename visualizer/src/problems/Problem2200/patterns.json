@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2200",
+  "patterns": [
+    {
+      "name": "Range marking",
+      "text": "Mark indices within k of any key.",
+      "subpatterns": [
+        {
+          "name": "Sweep pointer",
+          "text": "Avoid re-marking by tracking furthest marked."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pair check",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Linear marking",
+      "text": "Advance a pointer per key."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1958",
+  "patterns": [
+    {
+      "name": "Eight-direction scan",
+      "text": "Walk outward in each direction from the move.",
+      "subpatterns": [
+        {
+          "name": "Sandwich check",
+          "text": "Require opposite colour cells and then own colour, length at least three."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every line",
+      "text": "Inspect all lines on the board."
+    },
+    {
+      "name": "Only lines through the move",
+      "text": "Walk eight rays from the new cell and stop early."
+    }
+  ]
+}

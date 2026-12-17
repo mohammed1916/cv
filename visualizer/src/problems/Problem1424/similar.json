@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1424",
+  "similar": [
+    {
+      "number": 498,
+      "title": "Diagonal Traverse",
+      "relation": "variation_of",
+      "pattern": "diagonal ordering"
+    }
+  ]
+}

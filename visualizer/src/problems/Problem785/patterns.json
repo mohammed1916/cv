@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "785",
+  "patterns": [
+    {
+      "name": "Two-coloring BFS/DFS",
+      "text": "Color neighbors opposite; a conflict means not bipartite.",
+      "subpatterns": []
+    },
+    {
+      "name": "Handle components",
+      "text": "Start a new coloring from every uncolored node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Guess colours",
+      "text": "Arbitrary assignment fails."
+    },
+    {
+      "name": "Two-colour BFS",
+      "text": "Colour neighbours opposite and detect conflicts."
+    },
+    {
+      "name": "Every component",
+      "text": "Start a search from each uncoloured node."
+    }
+  ]
+}

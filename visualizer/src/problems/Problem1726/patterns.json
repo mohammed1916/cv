@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1726",
+  "patterns": [
+    {
+      "name": "Product frequency",
+      "text": "Count pairs by product; each two pairs give 8 tuples."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Four loops",
+      "text": "O(n^4)."
+    },
+    {
+      "name": "Pair hash",
+      "text": "O(n^2)."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1426",
+  "patterns": [
+    {
+      "name": "Set membership",
+      "text": "Put all values in a set and count elements whose successor exists."
+    },
+    {
+      "name": "Duplicates count",
+      "text": "Each occurrence counts separately. Repeated values each contribute when their successor exists."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Set membership",
+      "text": "Store values and count elements whose successor exists."
+    },
+    {
+      "name": "Duplicates count",
+      "text": "Count each occurrence separately."
+    }
+  ]
+}

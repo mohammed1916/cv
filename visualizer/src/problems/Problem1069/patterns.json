@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1069",
+  "patterns": [
+    {
+      "name": "Group and sum",
+      "text": "Group rows by product and sum quantities.",
+      "subpatterns": []
+    },
+    {
+      "name": "Aggregate without join",
+      "text": "When only ids are needed, skip the lookup table.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group sales",
+      "text": "Group rows by product."
+    },
+    {
+      "name": "Sum quantity",
+      "text": "Aggregate totals without needing the product table."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1346",
+  "patterns": [
+    {
+      "name": "Hash set",
+      "text": "For each value, check whether its double or its exact half was already seen.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "Check before inserting so an element never pairs with itself.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hash set",
+      "text": "Check double or half."
+    },
+    {
+      "name": "Single pass",
+      "text": "Check before insert."
+    }
+  ]
+}

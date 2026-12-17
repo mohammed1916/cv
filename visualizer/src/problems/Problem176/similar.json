@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "176",
+  "similar": [
+    {
+      "number": 177,
+      "title": "Nth Highest Salary",
+      "relation": "variation_of",
+      "pattern": "general rank"
+    },
+    {
+      "number": 178,
+      "title": "Rank Scores",
+      "relation": "similar_to",
+      "pattern": "ranking"
+    }
+  ]
+}

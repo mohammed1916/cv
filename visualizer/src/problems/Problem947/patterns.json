@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "947",
+  "patterns": [
+    {
+      "name": "Union rows and columns",
+      "text": "Stones sharing a line are connected.",
+      "subpatterns": []
+    },
+    {
+      "name": "Answer by components",
+      "text": "Total minus component count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Union",
+      "text": "Rows and columns."
+    },
+    {
+      "name": "Count",
+      "text": "Components."
+    }
+  ]
+}

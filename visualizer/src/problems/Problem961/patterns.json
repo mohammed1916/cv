@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "961",
+  "patterns": [
+    {
+      "name": "Seen set",
+      "text": "Return the first value encountered twice.",
+      "subpatterns": []
+    },
+    {
+      "name": "Short-distance check",
+      "text": "The repeated value must appear within a small window, so compare near neighbours.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count everything",
+      "text": "Frequency counting works."
+    },
+    {
+      "name": "Short-distance check",
+      "text": "The repeated value must appear close to another copy."
+    }
+  ]
+}

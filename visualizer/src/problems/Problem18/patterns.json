@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "18",
+  "patterns": [
+    {
+      "name": "Nested fixed prefixes",
+      "text": "Fix two outer values with duplicate skipping and run a two-pointer scan over the rest, reducing a quartic search to cubic time.",
+      "subpatterns": [
+        {
+          "name": "Two fixed outer indices",
+          "text": "The outer loops fix two values and leave a two-sum."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate skipping at each level",
+      "text": "Skipping equal neighbours at every fixed level keeps the output free of repeated quadruplets.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Four loops",
+      "text": "Quartic search is far too slow."
+    },
+    {
+      "name": "Hash pairs",
+      "text": "Pair sums in a map are fast but duplicates are hard."
+    },
+    {
+      "name": "Sorted nested sweep",
+      "text": "Sorting, two anchors and two pointers give cubic time with clean skipping."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "123",
+  "patterns": [
+    {
+      "name": "Four-state machine",
+      "text": "Track best after first buy, first sell, second buy and second sell.",
+      "subpatterns": [
+        {
+          "name": "Four running values",
+          "text": "Track first buy, first sell, second buy, second sell."
+        }
+      ]
+    },
+    {
+      "name": "Prefix/suffix split",
+      "text": "Best one-trade profit on the left plus on the right of each split point.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every split",
+      "text": "Trying each split with linear scans is quadratic."
+    },
+    {
+      "name": "Prefix and suffix",
+      "text": "Best on each side of a split is linear."
+    },
+    {
+      "name": "State machine",
+      "text": "Four variables solve in one pass."
+    }
+  ]
+}

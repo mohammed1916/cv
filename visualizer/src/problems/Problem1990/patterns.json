@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1990",
+  "patterns": [
+    {
+      "name": "Cross join",
+      "text": "Generate all combos then left join counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count existing",
+      "text": "Misses zeros."
+    },
+    {
+      "name": "Cross join",
+      "text": "Includes zero counts."
+    }
+  ]
+}

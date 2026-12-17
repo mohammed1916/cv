@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2605",
+  "patterns": [
+    {
+      "name": "Common digit check",
+      "text": "A digit in both arrays is the best single-digit answer.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-digit composition",
+      "text": "Otherwise combine the minimums of each array, smaller digit first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all combinations",
+      "text": "Checking all digit pairs is tiny and correct."
+    },
+    {
+      "name": "Direct reasoning",
+      "text": "Using the set intersection and two minimums gives the answer in O(1)."
+    }
+  ]
+}

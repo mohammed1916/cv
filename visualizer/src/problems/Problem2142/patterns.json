@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2142",
+  "patterns": [
+    {
+      "name": "Join on time",
+      "text": "Assign each passenger to the earliest bus at or after their arrival."
+    },
+    {
+      "name": "Interval between buses",
+      "text": "Equivalently, a bus takes passengers arriving after the previous bus.",
+      "subpatterns": [
+        {
+          "name": "Previous bus via LAG",
+          "text": "Window function finds the prior departure."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find bus per passenger",
+      "text": "MIN of qualifying bus times."
+    },
+    {
+      "name": "Count per bus",
+      "text": "Left join and group so empty buses show zero."
+    }
+  ]
+}

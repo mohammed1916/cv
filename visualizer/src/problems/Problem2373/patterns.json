@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2373",
+  "patterns": [
+    {
+      "name": "Sliding 3x3 window",
+      "text": "Every output cell is the maximum over a fixed 3x3 block of the input."
+    },
+    {
+      "name": "Separable maximum",
+      "text": "Taking row-wise then column-wise maxima of width three reduces work per cell."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direct nine-cell scan",
+      "text": "Checking nine cells per output is already linear in the grid size."
+    },
+    {
+      "name": "Separable passes",
+      "text": "Two one-dimensional max passes reuse overlapping work for larger windows."
+    }
+  ]
+}

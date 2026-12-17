@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1162",
+  "patterns": [
+    {
+      "name": "Multi-source BFS",
+      "text": "Start from every land cell at once; the last water cell reached is farthest.",
+      "subpatterns": [
+        {
+          "name": "Water distance layers",
+          "text": "BFS from all land fills distances outward."
+        }
+      ]
+    },
+    {
+      "name": "Grid distance layers",
+      "text": "Each BFS layer increases the Manhattan-style distance by one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS per water cell",
+      "text": "Separate searches are too slow."
+    },
+    {
+      "name": "Multi-source BFS",
+      "text": "Start from all land at once; the last layer is the answer."
+    }
+  ]
+}

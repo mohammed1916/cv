@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "473",
+  "patterns": [
+    {
+      "name": "Backtracking with pruning",
+      "text": "Place largest sticks first and skip identical side states.",
+      "subpatterns": [
+        {
+          "name": "Sort descending",
+          "text": "Big sticks fail early."
+        }
+      ]
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Track used sticks as a mask and the fill of the current side.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every assignment",
+      "text": "Exponential."
+    },
+    {
+      "name": "Backtracking with pruning",
+      "text": "Skip equal side sums."
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Memoise used sets."
+    }
+  ]
+}

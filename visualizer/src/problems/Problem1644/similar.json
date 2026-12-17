@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1644",
+  "similar": [
+    {
+      "number": 236,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "relation": "variation_of",
+      "pattern": "LCA assuming both nodes exist"
+    },
+    {
+      "number": 1650,
+      "title": "Lowest Common Ancestor of a Binary Tree III",
+      "relation": "similar_to",
+      "pattern": "LCA variant with parent pointers"
+    }
+  ]
+}

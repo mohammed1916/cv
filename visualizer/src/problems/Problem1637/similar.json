@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1637",
+  "similar": [
+    {
+      "number": 164,
+      "title": "Maximum Gap",
+      "relation": "similar_to",
+      "pattern": "largest gap between sorted neighbours"
+    }
+  ]
+}

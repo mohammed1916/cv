@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "11",
+  "similar": [
+    { "number": 42, "title": "Trapping Rain Water", "relation": "similar_to", "pattern": "two pointers moving inward while tracking a boundary height" },
+    { "number": 15, "title": "3Sum", "relation": "similar_to", "pattern": "converging two pointers after fixing one element" },
+    { "number": 84, "title": "Largest Rectangle in Histogram", "relation": "similar_to", "pattern": "area bounded by the shorter of two sides" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1005",
+  "similar": [
+    {
+      "number": 2530,
+      "title": "Maximal Score After Applying K Operations",
+      "relation": "similar_to",
+      "pattern": "greedy with ordering"
+    },
+    {
+      "number": 1029,
+      "title": "Two City Scheduling",
+      "relation": "similar_to",
+      "pattern": "greedy sort"
+    }
+  ]
+}

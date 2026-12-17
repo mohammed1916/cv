@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "892",
+  "patterns": [
+    {
+      "name": "Per-stack area",
+      "text": "Each tower adds top, bottom and four sides.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subtract shared faces",
+      "text": "Remove twice the overlap with each neighbor and inside the stack.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count faces",
+      "text": "Each stack."
+    },
+    {
+      "name": "Subtract",
+      "text": "Remove shared."
+    }
+  ]
+}

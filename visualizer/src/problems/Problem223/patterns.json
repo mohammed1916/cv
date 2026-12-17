@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "223",
+  "patterns": [
+    {
+      "name": "Inclusion-exclusion",
+      "text": "Sum both areas minus the overlap.",
+      "subpatterns": [
+        {
+          "name": "Overlap width",
+          "text": "Intersection width is the smaller right minus the larger left."
+        }
+      ]
+    },
+    {
+      "name": "Interval intersection",
+      "text": "Overlap width is max(0, min right - max left), likewise for height.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Grid fill",
+      "text": "Too slow."
+    },
+    {
+      "name": "Interval overlap",
+      "text": "Compute overlap per axis."
+    },
+    {
+      "name": "Inclusion-exclusion",
+      "text": "Add areas minus overlap."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1828",
+  "patterns": [
+    {
+      "name": "Distance check",
+      "text": "Squared distance per point.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sqrt",
+      "text": "Float."
+    },
+    {
+      "name": "Squared",
+      "text": "Exact."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2621",
+  "patterns": [
+    {
+      "name": "Promise wrapper",
+      "text": "Wrap setTimeout in a Promise to await a delay.",
+      "subpatterns": []
+    },
+    {
+      "name": "Async functions",
+      "text": "async/await makes the delay readable.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Busy wait",
+      "text": "Spinning blocks the thread."
+    },
+    {
+      "name": "Timer promise",
+      "text": "Resolving after setTimeout is non-blocking."
+    }
+  ]
+}

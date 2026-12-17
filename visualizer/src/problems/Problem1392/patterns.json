@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1392",
+  "patterns": [
+    {
+      "name": "Prefix function",
+      "text": "The last value of the KMP failure table is the longest proper border.",
+      "subpatterns": [
+        {
+          "name": "Failure table",
+          "text": "The prefix function's last value is the longest proper border."
+        }
+      ]
+    },
+    {
+      "name": "Rolling hash",
+      "text": "Compare prefix and suffix hashes for every length."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every length",
+      "text": "Checking each prefix against the suffix is quadratic."
+    },
+    {
+      "name": "Rolling hash",
+      "text": "Hashes compare each candidate length in constant time."
+    },
+    {
+      "name": "Prefix function",
+      "text": "KMP gives the exact answer in one linear pass."
+    }
+  ]
+}

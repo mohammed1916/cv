@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "723",
+  "patterns": [
+    {
+      "name": "Mark then apply",
+      "text": "Find all runs of three first, then crush them together.",
+      "subpatterns": []
+    },
+    {
+      "name": "Gravity compaction",
+      "text": "Drop surviving candies down each column with a write pointer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Crush one at a time",
+      "text": "Removing runs immediately breaks overlapping matches."
+    },
+    {
+      "name": "Mark then apply",
+      "text": "Mark every run first, then clear all marks together."
+    },
+    {
+      "name": "Drop and repeat",
+      "text": "Apply gravity per column and loop until stable."
+    }
+  ]
+}

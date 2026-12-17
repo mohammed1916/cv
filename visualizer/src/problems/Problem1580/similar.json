@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1580",
+  "similar": [
+    {
+      "number": 1564,
+      "title": "Put Boxes Into the Warehouse I",
+      "relation": "variation_of",
+      "pattern": "effective room heights with prefix minimum"
+    }
+  ]
+}

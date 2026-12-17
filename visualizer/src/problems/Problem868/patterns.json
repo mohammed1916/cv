@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "868",
+  "patterns": [
+    {
+      "name": "Track last set bit",
+      "text": "Remember the position of the previous 1 and measure gaps as you scan.",
+      "subpatterns": []
+    },
+    {
+      "name": "Shift loop",
+      "text": "Repeatedly shift right to inspect each bit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan bits",
+      "text": "Find ones."
+    },
+    {
+      "name": "Track last",
+      "text": "Measure gaps."
+    }
+  ]
+}

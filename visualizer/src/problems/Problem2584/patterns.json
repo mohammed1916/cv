@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2584",
+  "patterns": [
+    {
+      "name": "Prime factor ranges",
+      "text": "Each prime factor spans from its first to last occurrence; a split is valid only outside all spans.",
+      "subpatterns": [
+        {
+          "name": "Last occurrence map",
+          "text": "Store last index for every prime factor."
+        }
+      ]
+    },
+    {
+      "name": "Interval reach sweep",
+      "text": "Scanning with the furthest last occurrence finds the first index where the prefix closes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Multiply products",
+      "text": "Computing products directly overflows and is slow."
+    },
+    {
+      "name": "Factorise numbers",
+      "text": "Trial division exposes prime factors of each value."
+    },
+    {
+      "name": "Sweep reach",
+      "text": "The first i where max reach equals i is the answer."
+    }
+  ]
+}

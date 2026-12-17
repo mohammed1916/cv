@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1272",
+  "patterns": [
+    {
+      "name": "Interval subtraction",
+      "text": "Each interval can produce a left remainder and a right remainder after cutting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Linear sweep",
+      "text": "Process sorted disjoint intervals once and emit the remaining pieces.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare",
+      "text": "Check overlaps."
+    },
+    {
+      "name": "Sweep",
+      "text": "Subtract the removed range."
+    }
+  ]
+}

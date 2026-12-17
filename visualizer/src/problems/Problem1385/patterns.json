@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1385",
+  "patterns": [
+    {
+      "name": "Sort and binary search",
+      "text": "Sort one array and find the closest element for each value."
+    },
+    {
+      "name": "Brute force check",
+      "text": "For small inputs compare all pairs directly."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Checking every pair works when arrays are small."
+    },
+    {
+      "name": "Sort and binary search",
+      "text": "Finding the nearest element in a sorted array answers each value in log time."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "414",
+  "patterns": [
+    {
+      "name": "Track top three",
+      "text": "Keep the three largest distinct values in variables and shift them down when a larger value arrives, all in one pass.",
+      "subpatterns": [
+        {
+          "name": "Null sentinels",
+          "text": "Use null or a wider type for empty slots so real minimum values are not confused with sentinels."
+        }
+      ]
+    },
+    {
+      "name": "Skip duplicates",
+      "text": "Ignore any value equal to one already tracked, because the ranking is over distinct values; if fewer than three exist, return the maximum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort distinct values",
+      "text": "Sorting the distinct values works but costs a log factor."
+    },
+    {
+      "name": "Track top three",
+      "text": "Updating three variables in one pass gives linear time."
+    },
+    {
+      "name": "Skip duplicates",
+      "text": "Ignoring repeats and falling back to the maximum handles small distinct sets."
+    }
+  ]
+}

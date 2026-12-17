@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1273",
+  "patterns": [
+    {
+      "name": "Post-order subtree sums",
+      "text": "Compute each node's subtree sum and node count bottom-up.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parent array tree",
+      "text": "Build child lists from the parent array before DFS.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parent tree",
+      "text": "Build children."
+    },
+    {
+      "name": "Post-order",
+      "text": "Drop zero-sum subtrees."
+    }
+  ]
+}

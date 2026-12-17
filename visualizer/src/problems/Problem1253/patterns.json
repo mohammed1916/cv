@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1253",
+  "patterns": [
+    {
+      "name": "Greedy column fill",
+      "text": "Columns needing two ones are forced; place single ones in whichever row has more remaining quota.",
+      "subpatterns": []
+    },
+    {
+      "name": "Feasibility check",
+      "text": "Verify that totals match and no row goes negative before returning.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Fill twos",
+      "text": "Place full columns."
+    },
+    {
+      "name": "Greedy ones",
+      "text": "Fill rows and check feasibility."
+    }
+  ]
+}

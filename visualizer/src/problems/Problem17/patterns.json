@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "17",
+  "patterns": [
+    {
+      "name": "Backtracking over choice lists",
+      "text": "At each digit, try every letter it maps to, recurse to the next digit, and remove the letter on return. The result is the Cartesian product of the choice sets.",
+      "subpatterns": [
+        {
+          "name": "Digit-to-letters map",
+          "text": "Each digit lists the letters it can become."
+        }
+      ]
+    },
+    {
+      "name": "Lookup table of choices",
+      "text": "A fixed mapping from each digit to its candidate characters keeps the branching step a single table access.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested loops",
+      "text": "Fixed nesting cannot handle any number of digits."
+    },
+    {
+      "name": "Iterative product",
+      "text": "Extending a result list digit by digit works."
+    },
+    {
+      "name": "Backtracking",
+      "text": "Recursion builds one combination at a time with little memory."
+    }
+  ]
+}

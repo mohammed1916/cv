@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "46",
+  "patterns": [
+    {
+      "name": "Choose, recurse, undo",
+      "text": "At each depth pick an unused value, recurse, then mark it unused again so the next sibling branch starts from the same state.",
+      "subpatterns": [
+        {
+          "name": "Mark then unmark",
+          "text": "Set a used flag before recursing and clear it after."
+        }
+      ]
+    },
+    {
+      "name": "Used-flag array",
+      "text": "A boolean array indexed by position tracks which values are already in the current partial arrangement, keeping each check constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested loops",
+      "text": "Fixed loops cannot vary in depth."
+    },
+    {
+      "name": "Insert-based building",
+      "text": "Inserting each element in every slot works but copies a lot."
+    },
+    {
+      "name": "Backtracking with flags",
+      "text": "Choose, recurse and undo builds each permutation once."
+    }
+  ]
+}

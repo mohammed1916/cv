@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1751",
+  "patterns": [
+    {
+      "name": "Dynamic programming",
+      "text": "Choose to take or skip each event while tracking how many picks remain.",
+      "subpatterns": [
+        {
+          "name": "Take-or-skip over sorted events",
+          "text": "State is event index plus remaining count."
+        }
+      ]
+    },
+    {
+      "name": "Binary search",
+      "text": "Find the next event starting after the current one ends.",
+      "subpatterns": [
+        {
+          "name": "Upper bound on start times",
+          "text": "Jump straight to the first compatible event."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every subset",
+      "text": "Correct but exponential."
+    },
+    {
+      "name": "Memoise index and count",
+      "text": "Removes repeated subproblems but scanning for the next event is linear."
+    },
+    {
+      "name": "Binary search next event",
+      "text": "Cuts each transition to logarithmic time."
+    }
+  ]
+}

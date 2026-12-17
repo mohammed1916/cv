@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "565",
+  "patterns": [
+    {
+      "name": "Cycle decomposition",
+      "text": "Because the array is a permutation, following indices splits it into disjoint cycles, and the answer is the length of the longest cycle.",
+      "subpatterns": []
+    },
+    {
+      "name": "Visited marking",
+      "text": "Mark each index once when it is visited so no cycle is walked twice, which keeps the total work linear.",
+      "subpatterns": [
+        {
+          "name": "In-place marking",
+          "text": "Overwriting visited entries with a sentinel avoids a separate visited array."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Follow from each start",
+      "text": "Walking the chain from every index separately is quadratic."
+    },
+    {
+      "name": "Mark visited indices",
+      "text": "Skipping already visited indices ensures each one is processed once."
+    },
+    {
+      "name": "Take the longest cycle",
+      "text": "Recording each cycle's length while marking gives the answer in linear time."
+    }
+  ]
+}

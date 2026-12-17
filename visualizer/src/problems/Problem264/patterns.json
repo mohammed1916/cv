@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "264",
+  "patterns": [
+    {
+      "name": "Three-pointer merge",
+      "text": "Each pointer tracks the next value to multiply by its prime; take the minimum.",
+      "subpatterns": [
+        {
+          "name": "Three pointers",
+          "text": "Each pointer multiplies by 2, 3 or 5."
+        }
+      ]
+    },
+    {
+      "name": "Skip duplicates",
+      "text": "Advance every pointer that produced the chosen minimum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each number",
+      "text": "Too slow."
+    },
+    {
+      "name": "Heap",
+      "text": "n log n."
+    },
+    {
+      "name": "Three-pointer merge",
+      "text": "Linear."
+    }
+  ]
+}

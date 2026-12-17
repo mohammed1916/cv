@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2518",
+  "patterns": [
+    {
+      "name": "Complement counting",
+      "text": "Count all partitions minus those where either group sums below k."
+    },
+    {
+      "name": "Subset-sum DP",
+      "text": "Count subsets whose sum is less than k with a bounded knapsack table."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate partitions",
+      "text": "Trying every split is exponential."
+    },
+    {
+      "name": "Count bad partitions",
+      "text": "Small sums are tractable, so subtract twice the bad count from the total."
+    }
+  ]
+}

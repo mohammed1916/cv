@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2061",
+  "similar": [
+    {
+      "number": 874,
+      "title": "Walking Robot Simulation",
+      "relation": "similar_to",
+      "pattern": "robot movement simulation"
+    },
+    {
+      "number": 489,
+      "title": "Robot Room Cleaner",
+      "relation": "similar_to",
+      "pattern": "robot coverage"
+    }
+  ]
+}

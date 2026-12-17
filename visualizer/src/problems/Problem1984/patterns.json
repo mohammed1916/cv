@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1984",
+  "patterns": [
+    {
+      "name": "Sort and slide",
+      "text": "Sort then slide a window of size k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sorted window",
+      "text": "O(n log n)."
+    }
+  ]
+}

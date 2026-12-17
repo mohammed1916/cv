@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "457",
+  "similar": [
+    {
+      "number": 141,
+      "title": "Linked List Cycle",
+      "relation": "similar_to",
+      "pattern": "fast and slow pointers"
+    },
+    {
+      "number": 287,
+      "title": "Find the Duplicate Number",
+      "relation": "similar_to",
+      "pattern": "cycle detection on index graph"
+    }
+  ]
+}

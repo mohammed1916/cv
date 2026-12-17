@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1041",
+  "patterns": [
+    {
+      "name": "One-pass simulation",
+      "text": "Run instructions once and track position and direction.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounded criterion",
+      "text": "Bounded iff back at origin or not facing north.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Run steps."
+    },
+    {
+      "name": "Bound",
+      "text": "Check cycle."
+    }
+  ]
+}

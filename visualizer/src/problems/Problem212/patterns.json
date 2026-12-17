@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "212",
+  "patterns": [
+    {
+      "name": "Trie-guided DFS",
+      "text": "Walk the grid while descending the trie, pruning dead prefixes.",
+      "subpatterns": [
+        {
+          "name": "Prune via trie",
+          "text": "Stop when the path is not a prefix."
+        }
+      ]
+    },
+    {
+      "name": "In-place visited mark",
+      "text": "Temporarily mark the cell during recursion and restore it after.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search each word",
+      "text": "Repeated board searches."
+    },
+    {
+      "name": "Trie-guided DFS",
+      "text": "One search for all words."
+    },
+    {
+      "name": "Remove found words",
+      "text": "Prune finished branches."
+    }
+  ]
+}

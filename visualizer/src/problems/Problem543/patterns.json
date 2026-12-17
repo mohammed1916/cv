@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "543",
+  "patterns": [
+    {
+      "name": "Height plus global best",
+      "text": "Return height upward while updating the best left+right height sum at every node.",
+      "subpatterns": []
+    },
+    {
+      "name": "Post-order traversal",
+      "text": "Children are solved before their parent combines them.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Height per node",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Post-order",
+      "text": "Compute heights once."
+    },
+    {
+      "name": "Global best",
+      "text": "Update diameter."
+    }
+  ]
+}

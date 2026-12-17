@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1478",
+  "similar": [
+    {
+      "number": 296,
+      "title": "Best Meeting Point",
+      "relation": "similar_to",
+      "pattern": "median minimises distance"
+    },
+    {
+      "number": 1335,
+      "title": "Minimum Difficulty of a Job Schedule",
+      "relation": "similar_to",
+      "pattern": "partition DP"
+    }
+  ]
+}

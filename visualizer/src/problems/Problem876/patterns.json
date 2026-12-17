@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "876",
+  "patterns": [
+    {
+      "name": "Fast and slow pointers",
+      "text": "Move one pointer two steps and another one step; the slow one ends in the middle.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "No length count is needed beforehand.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count length",
+      "text": "Two passes."
+    },
+    {
+      "name": "Fast slow",
+      "text": "Single pass."
+    }
+  ]
+}

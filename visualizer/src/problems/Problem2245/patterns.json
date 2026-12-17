@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2245",
+  "patterns": [
+    {
+      "name": "2D prefix factors",
+      "text": "Prefix counts of 2s and 5s in rows and columns."
+    },
+    {
+      "name": "Corner enumeration",
+      "text": "Each cell as turn with 4 directions."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk paths",
+      "text": "Slow."
+    },
+    {
+      "name": "Factor counts",
+      "text": "min(2s,5s)."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "O(1) per corner."
+    }
+  ]
+}

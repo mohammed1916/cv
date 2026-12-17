@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1610",
+  "patterns": [
+    {
+      "name": "Polar angle conversion",
+      "text": "Each point is turned into its angle from the observer with atan2, while points on the observer are counted separately.",
+      "subpatterns": [
+        {
+          "name": "Same-location count",
+          "text": "Points equal to the location are always visible and added at the end."
+        }
+      ]
+    },
+    {
+      "name": "Circular sliding window",
+      "text": "Sorted angles duplicated with +360 allow a two-pointer window of width at most the view angle.",
+      "subpatterns": [
+        {
+          "name": "Angle doubling",
+          "text": "Appending each angle plus 360 handles windows crossing the zero direction."
+        }
+      ]
+    },
+    {
+      "name": "Floating precision care",
+      "text": "Comparing angles with a small tolerance avoids losing points exactly on the boundary.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every start angle",
+      "text": "Counting points for each starting direction separately is quadratic."
+    },
+    {
+      "name": "Sort angles and slide",
+      "text": "Sorting lets a two-pointer window count points in linear time after the sort."
+    },
+    {
+      "name": "Wrap with duplicates",
+      "text": "Doubling the angle list fixes windows that wrap past 360 degrees."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2394",
+  "similar": [
+    {
+      "number": 1873,
+      "title": "Calculate Special Bonus",
+      "relation": "similar_to",
+      "pattern": "conditional per-employee SQL"
+    }
+  ]
+}

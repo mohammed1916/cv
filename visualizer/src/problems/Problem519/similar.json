@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "519",
+  "similar": [
+    {
+      "number": 528,
+      "title": "Random Pick with Weight",
+      "relation": "similar_to",
+      "pattern": "randomized sampling"
+    },
+    {
+      "number": 710,
+      "title": "Random Pick with Blacklist",
+      "relation": "similar_to",
+      "pattern": "remapping excluded values"
+    },
+    {
+      "number": 384,
+      "title": "Shuffle an Array",
+      "relation": "similar_to",
+      "pattern": "Fisher-Yates swap idea"
+    }
+  ]
+}

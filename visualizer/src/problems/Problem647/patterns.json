@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "647",
+  "patterns": [
+    {
+      "name": "Expand around center",
+      "text": "Grow from each center and count palindromes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Palindrome DP",
+      "text": "dp[i][j] true if ends match and inner is palindrome.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Cubic."
+    },
+    {
+      "name": "Palindrome DP",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Expand around centre",
+      "text": "Simple."
+    }
+  ]
+}

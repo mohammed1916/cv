@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1467",
+  "patterns": [
+    {
+      "name": "Combinatorial enumeration",
+      "text": "Distribute each colour between the boxes and count arrangements.",
+      "subpatterns": [
+        {
+          "name": "Multinomial weighting",
+          "text": "Weight each split by its number of orderings."
+        }
+      ]
+    },
+    {
+      "name": "Backtracking over colours",
+      "text": "Recurse colour by colour tracking sizes and distinct counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate permutations",
+      "text": "Factorial blow-up."
+    },
+    {
+      "name": "Split per colour",
+      "text": "Choose how many of each colour go left."
+    },
+    {
+      "name": "Weight by multinomials",
+      "text": "Combine counts to get probability."
+    }
+  ]
+}

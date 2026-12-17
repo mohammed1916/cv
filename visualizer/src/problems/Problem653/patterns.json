@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "653",
+  "patterns": [
+    {
+      "name": "Seen-set traversal",
+      "text": "Walk the tree and check whether target minus the current value was already seen.",
+      "subpatterns": []
+    },
+    {
+      "name": "Inorder plus two pointers",
+      "text": "Inorder gives a sorted list, so pointers from both ends can find the pair.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Seen set",
+      "text": "Complement."
+    },
+    {
+      "name": "Inorder pointers",
+      "text": "Sorted."
+    }
+  ]
+}

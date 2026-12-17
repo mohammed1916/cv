@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2032",
+  "patterns": [
+    {
+      "name": "Presence bitmask",
+      "text": "Mark which arrays contain each value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested checks",
+      "text": "Slow."
+    },
+    {
+      "name": "Bitmask count",
+      "text": "Linear."
+    }
+  ]
+}

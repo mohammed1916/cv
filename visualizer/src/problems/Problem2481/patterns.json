@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2481",
+  "patterns": [
+    {
+      "name": "Geometric case analysis",
+      "text": "An even count uses diameters, an odd count needs radius cuts.",
+      "subpatterns": [
+        {
+          "name": "Special case one",
+          "text": "A single slice needs no cuts."
+        }
+      ]
+    },
+    {
+      "name": "Constant-time formula",
+      "text": "Return n/2 for even n, n for odd n above one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Draw small cases",
+      "text": "Sketching few slices reveals the parity rule."
+    },
+    {
+      "name": "Formalise",
+      "text": "Turning the observation into a formula covers every n."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "509",
+  "patterns": [
+    {
+      "name": "Rolling two variables",
+      "text": "Each number depends only on the previous two, so two variables advanced in a loop replace a full table.",
+      "subpatterns": [
+        {
+          "name": "Base cases",
+          "text": "Zero and one return directly before the loop starts."
+        }
+      ]
+    },
+    {
+      "name": "Memoised recursion",
+      "text": "Caching each computed index turns the exponential recursion tree into a linear number of distinct calls.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion tree",
+          "text": "Each repeated subtree of the call tree collapses into one cached lookup."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Calling for n-1 and n-2 recomputes the same values exponentially many times."
+    },
+    {
+      "name": "Memoise each index",
+      "text": "Storing results per index makes every value computed once."
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "Filling values from small to large removes recursion overhead."
+    },
+    {
+      "name": "Two rolling variables",
+      "text": "Keeping only the last two values reduces memory to constant."
+    }
+  ]
+}

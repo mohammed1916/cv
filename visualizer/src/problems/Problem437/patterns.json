@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "437",
+  "patterns": [
+    {
+      "name": "Prefix sums on a path",
+      "text": "Along a root-to-node path, a downward path ending here sums to the target exactly when some earlier prefix equals the current prefix minus the target.",
+      "subpatterns": [
+        {
+          "name": "Seed zero prefix",
+          "text": "Storing a zero prefix count of one lets paths starting at the root be counted."
+        },
+        {
+          "name": "Hash map of counts",
+          "text": "Keep how many times each prefix sum appears on the current path."
+        }
+      ]
+    },
+    {
+      "name": "Backtrack the map",
+      "text": "After finishing a node's subtree its prefix count is decremented so sibling branches never see sums from a different path.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Start DFS from every node",
+      "text": "Launch a path-sum search from each node, which is quadratic on skewed trees."
+    },
+    {
+      "name": "Track path prefix sums",
+      "text": "Use running sums so a path sum is a difference of two prefixes."
+    },
+    {
+      "name": "Hash map with backtracking",
+      "text": "Count matching prefixes in constant time and undo on return for linear time."
+    }
+  ]
+}

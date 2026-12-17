@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1116",
+  "patterns": [
+    {
+      "name": "Dispatcher thread",
+      "text": "The zero printer decides which number thread runs next.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity routing",
+      "text": "Release odd or even semaphore based on the counter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Zero dispatcher",
+      "text": "The zero thread decides who prints next."
+    },
+    {
+      "name": "Parity routing",
+      "text": "Signal the odd or even thread by the next number."
+    }
+  ]
+}

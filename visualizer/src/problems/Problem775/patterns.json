@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "775",
+  "patterns": [
+    {
+      "name": "Local subset of global",
+      "text": "Equality holds only if no element is out of place by more than one position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix max check",
+      "text": "Track max of elements two or more behind and compare.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count both",
+      "text": "Counting global inversions directly is quadratic."
+    },
+    {
+      "name": "Local subset",
+      "text": "Every local inversion is global, so look for a non-local one."
+    },
+    {
+      "name": "Prefix max check",
+      "text": "Fail if a value two or more back exceeds the current."
+    }
+  ]
+}

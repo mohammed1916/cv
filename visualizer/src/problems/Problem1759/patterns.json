@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1759",
+  "patterns": [
+    {
+      "name": "Run-length counting",
+      "text": "A run of length L contributes L(L+1)/2 substrings.",
+      "subpatterns": [
+        {
+          "name": "Running streak sum",
+          "text": "Add the current streak length at each position."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List all substrings",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Count per run",
+      "text": "Each run adds a triangular number."
+    }
+  ]
+}

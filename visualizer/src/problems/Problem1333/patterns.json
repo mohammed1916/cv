@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1333",
+  "patterns": [
+    {
+      "name": "Filter",
+      "text": "Keep restaurants that satisfy the vegan flag, price limit and distance limit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Custom sort",
+      "text": "Sort by rating desc then id desc.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter",
+      "text": "Apply constraints."
+    },
+    {
+      "name": "Sort",
+      "text": "Rating then id descending."
+    }
+  ]
+}

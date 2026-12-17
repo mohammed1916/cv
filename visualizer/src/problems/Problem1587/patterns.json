@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1587",
+  "patterns": [
+    {
+      "name": "Join and aggregate",
+      "text": "Join users to their transactions and sum amounts per account to obtain each balance.",
+      "subpatterns": [
+        {
+          "name": "Group by account",
+          "text": "Grouping by the account key keeps the user's name available for output."
+        }
+      ]
+    },
+    {
+      "name": "Post-aggregate filter",
+      "text": "Use HAVING to keep only balances above the threshold, since WHERE cannot filter on an aggregate.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter rows directly",
+      "text": "Filtering individual transactions cannot express a condition on the total balance."
+    },
+    {
+      "name": "Sum per account",
+      "text": "Grouping and summing gives each user's balance."
+    },
+    {
+      "name": "HAVING threshold",
+      "text": "Applying the threshold after aggregation returns exactly the qualifying users."
+    }
+  ]
+}

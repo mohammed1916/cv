@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1707",
+  "patterns": [
+    {
+      "name": "Binary trie",
+      "text": "Greedy opposite bits.",
+      "subpatterns": [
+        {
+          "name": "Offline sort",
+          "text": "Insert numbers up to each query limit."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "O(nq)."
+    },
+    {
+      "name": "Trie per query",
+      "text": "Rebuild costs."
+    },
+    {
+      "name": "Offline sorted insert",
+      "text": "One trie shared."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1886",
+  "similar": [
+    {
+      "number": 48,
+      "title": "Rotate Image",
+      "relation": "similar_to",
+      "pattern": "rotating a square grid"
+    },
+    {
+      "number": 1861,
+      "title": "Rotating the Box",
+      "relation": "similar_to",
+      "pattern": "matrix rotation mapping"
+    }
+  ]
+}

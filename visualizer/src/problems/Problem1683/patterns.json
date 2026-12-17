@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1683",
+  "patterns": [
+    {
+      "name": "Length filter",
+      "text": "Keep rows where content length exceeds the limit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Select",
+      "text": "All rows."
+    },
+    {
+      "name": "Filter",
+      "text": "WHERE CHAR_LENGTH > limit."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "2675",
+  "patterns": [
+    {
+      "name": "Recursive path flattening",
+      "text": "Each nested object or array is turned into dot-joined key paths that lead to primitive values.",
+      "subpatterns": [
+        {
+          "name": "Arrays as indexed keys",
+          "text": "Array positions become path segments in the same way as object keys."
+        }
+      ]
+    },
+    {
+      "name": "Union of columns",
+      "text": "The header is the sorted union of all paths found across every row.",
+      "subpatterns": [
+        {
+          "name": "Lexicographic header sort",
+          "text": "Sorting keys as strings gives a deterministic column order."
+        }
+      ]
+    },
+    {
+      "name": "Missing values as empty",
+      "text": "A row lacking a given path fills that column with an empty string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Top-level keys only",
+      "text": "Using only first-level keys fails on nested objects."
+    },
+    {
+      "name": "Flatten each row",
+      "text": "Recursively build path-to-value maps for every row."
+    },
+    {
+      "name": "Build sorted header and rows",
+      "text": "Collect all paths, sort them, and emit each row with empty strings for absent paths."
+    }
+  ]
+}

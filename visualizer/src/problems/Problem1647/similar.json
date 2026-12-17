@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1647",
+  "similar": [
+    {
+      "number": 945,
+      "title": "Minimum Increment to Make Array Unique",
+      "relation": "similar_to",
+      "pattern": "greedy adjustment to force distinct values"
+    }
+  ]
+}

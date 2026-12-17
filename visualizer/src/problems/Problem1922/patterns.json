@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1922",
+  "patterns": [
+    {
+      "name": "Counting by position",
+      "text": "Even positions have 5 choices, odd have 4.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fast modular power",
+      "text": "Square and multiply in log time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate numbers",
+      "text": "Exponential."
+    },
+    {
+      "name": "Closed form with power",
+      "text": "5^even times 4^odd."
+    }
+  ]
+}

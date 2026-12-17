@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "418",
+  "patterns": [
+    {
+      "name": "Concatenate once",
+      "text": "Join words with spaces and advance a pointer row by row.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundary fixing",
+      "text": "Back up or skip spaces so words are not split.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate word by word",
+      "text": "Placing each word on each row is slow."
+    },
+    {
+      "name": "Concatenate once",
+      "text": "Treat the sentence as one looping string."
+    },
+    {
+      "name": "Boundary fixing",
+      "text": "Adjust the pointer to a word boundary per row."
+    }
+  ]
+}

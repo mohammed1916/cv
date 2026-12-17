@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1336",
+  "patterns": [
+    {
+      "name": "Count per visit",
+      "text": "Count how many transactions each user made on each visit, including visits with none.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fill zeros",
+      "text": "Generate every count from zero to the maximum so missing counts appear with frequency zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count visits",
+      "text": "Per user and visit."
+    },
+    {
+      "name": "Fill zeros",
+      "text": "Generate a full range."
+    }
+  ]
+}

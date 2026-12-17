@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1881",
+  "patterns": [
+    {
+      "name": "Greedy insertion point",
+      "text": "Insert the digit before the first digit it beats (positive) or loses to (negative).",
+      "subpatterns": [
+        {
+          "name": "Sign handling",
+          "text": "Negative numbers reverse the comparison."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all positions",
+      "text": "Build every candidate and compare; quadratic."
+    },
+    {
+      "name": "First improving position",
+      "text": "A single scan finds the best insertion point."
+    }
+  ]
+}

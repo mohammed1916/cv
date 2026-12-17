@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1724",
+  "similar": [
+    {
+      "number": 1697,
+      "title": "Checking Existence of Edge Length Limited Paths",
+      "relation": "variation_of",
+      "pattern": "offline version"
+    },
+    {
+      "number": 1584,
+      "title": "Min Cost to Connect All Points",
+      "relation": "similar_to",
+      "pattern": "MST"
+    }
+  ]
+}

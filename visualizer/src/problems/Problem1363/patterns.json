@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "1363",
+  "patterns": [
+    {
+      "name": "Remainder repair",
+      "text": "If the digit sum is not divisible by 3, remove the fewest smallest digits fixing the remainder.",
+      "subpatterns": [
+        {
+          "name": "Drop one digit",
+          "text": "Remove the smallest digit with the matching remainder if one exists."
+        },
+        {
+          "name": "Drop two digits",
+          "text": "Otherwise remove the two smallest digits with the other remainder."
+        }
+      ]
+    },
+    {
+      "name": "Counting sort output",
+      "text": "Emit digits from 9 down to 0 using counts."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Choosing digit subsets is exponential."
+    },
+    {
+      "name": "Fix the remainder",
+      "text": "Only one or two small digits ever need removing."
+    },
+    {
+      "name": "Emit by counts",
+      "text": "Writing digits from high to low with counts builds the largest number."
+    }
+  ]
+}

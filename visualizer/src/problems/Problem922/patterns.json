@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "922",
+  "patterns": [
+    {
+      "name": "Two pointers by parity",
+      "text": "One pointer walks even slots, another odd slots, swapping misplaced pairs.",
+      "subpatterns": []
+    },
+    {
+      "name": "In place",
+      "text": "No extra storage.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "By parity."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Swap."
+    }
+  ]
+}

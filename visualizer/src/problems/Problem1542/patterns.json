@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1542",
+  "patterns": [
+    {
+      "name": "Prefix parity mask",
+      "text": "Store earliest index of each mask.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All substrings",
+      "text": "Slow."
+    },
+    {
+      "name": "Mask map",
+      "text": "Check same and one-bit masks."
+    }
+  ]
+}

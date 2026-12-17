@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "247",
+  "patterns": [
+    {
+      "name": "Build outward",
+      "text": "Wrap shorter results with valid digit pairs to grow length by two.",
+      "subpatterns": [
+        {
+          "name": "Wrap pairs",
+          "text": "Add mirrored pairs around inner results."
+        }
+      ]
+    },
+    {
+      "name": "No leading zero",
+      "text": "Skip the 0-0 pair at the outermost layer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all numbers",
+      "text": "Too slow."
+    },
+    {
+      "name": "Build outward",
+      "text": "Recursive wrap."
+    },
+    {
+      "name": "No leading zero",
+      "text": "Skip zero at the outer layer."
+    }
+  ]
+}

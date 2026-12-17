@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "815",
+  "similar": [
+    {
+      "number": 127,
+      "title": "Word Ladder",
+      "relation": "similar_to",
+      "pattern": "BFS over groups"
+    },
+    {
+      "number": 1345,
+      "title": "Jump Game IV",
+      "relation": "similar_to",
+      "pattern": "BFS with group expansion"
+    }
+  ]
+}

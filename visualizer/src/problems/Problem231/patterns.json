@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "231",
+  "patterns": [
+    {
+      "name": "Clear lowest bit",
+      "text": "n & (n-1) is zero exactly when n has a single set bit.",
+      "subpatterns": [
+        {
+          "name": "Single set bit",
+          "text": "Powers of two have exactly one bit."
+        }
+      ]
+    },
+    {
+      "name": "Positivity guard",
+      "text": "Non-positive values are never powers of two.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated division",
+      "text": "Loop until odd."
+    },
+    {
+      "name": "Clear lowest bit",
+      "text": "One check."
+    },
+    {
+      "name": "Positivity guard",
+      "text": "Exclude zero and negatives."
+    }
+  ]
+}

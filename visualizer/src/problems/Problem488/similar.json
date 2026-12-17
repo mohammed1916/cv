@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "488",
+  "similar": [
+    {
+      "number": 546,
+      "title": "Remove Boxes",
+      "relation": "similar_to",
+      "pattern": "removal games with merging"
+    },
+    {
+      "number": 1000,
+      "title": "Minimum Cost to Merge Stones",
+      "relation": "similar_to",
+      "pattern": "interval collapse"
+    }
+  ]
+}

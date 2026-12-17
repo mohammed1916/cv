@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1579",
+  "similar": [
+    {
+      "number": 684,
+      "title": "Redundant Connection",
+      "relation": "similar_to",
+      "pattern": "detecting a cycle edge with union-find"
+    },
+    {
+      "number": 1319,
+      "title": "Number of Operations to Make Network Connected",
+      "relation": "similar_to",
+      "pattern": "counting components and surplus edges with union-find"
+    }
+  ]
+}

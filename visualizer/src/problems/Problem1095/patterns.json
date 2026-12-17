@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1095",
+  "patterns": [
+    {
+      "name": "Find peak",
+      "text": "Binary search on slope to locate the top.",
+      "subpatterns": [
+        {
+          "name": "Peak split",
+          "text": "The peak divides the array into increasing and decreasing halves."
+        }
+      ]
+    },
+    {
+      "name": "Two monotone searches",
+      "text": "Search ascending side first, then descending side with reversed comparison.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for target",
+      "text": "Linear probing exceeds the call limit."
+    },
+    {
+      "name": "Find peak",
+      "text": "Binary search for the peak index."
+    },
+    {
+      "name": "Two searches",
+      "text": "Binary search the ascending side, then the descending side."
+    }
+  ]
+}

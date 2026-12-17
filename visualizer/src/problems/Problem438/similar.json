@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "438",
+  "similar": [
+    {
+      "number": 567,
+      "title": "Permutation in String",
+      "relation": "variation_of",
+      "pattern": "existence version"
+    },
+    {
+      "number": 76,
+      "title": "Minimum Window Substring",
+      "relation": "similar_to",
+      "pattern": "sliding window counts"
+    }
+  ]
+}

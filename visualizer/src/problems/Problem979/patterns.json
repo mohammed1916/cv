@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "979",
+  "patterns": [
+    {
+      "name": "Excess flow",
+      "text": "Each subtree passes coins minus nodes across its parent edge.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum of absolute flows",
+      "text": "Total moves equal the sum of absolute excess over every edge.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Move coins",
+      "text": "Simulation."
+    },
+    {
+      "name": "Excess flow",
+      "text": "Count balance per subtree."
+    },
+    {
+      "name": "Sum moves",
+      "text": "Add absolute flows."
+    }
+  ]
+}

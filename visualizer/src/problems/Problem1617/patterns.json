@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1617",
+  "patterns": [
+    {
+      "name": "Subset enumeration",
+      "text": "With at most fifteen cities, every subset of cities is a candidate subtree.",
+      "subpatterns": [
+        {
+          "name": "Connectivity check",
+          "text": "A subset counts only if its number of internal edges is its size minus one."
+        }
+      ]
+    },
+    {
+      "name": "All-pairs distances",
+      "text": "Floyd-Warshall or BFS from each node gives distances used to find each subset's diameter.",
+      "subpatterns": [
+        {
+          "name": "Max pair in subset",
+          "text": "The diameter is the largest distance between two cities in the subset."
+        }
+      ]
+    },
+    {
+      "name": "Counting by distance",
+      "text": "Each valid subset increments the bucket of its diameter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS per subset",
+      "text": "Running connectivity and diameter BFS per subset is correct but repetitive."
+    },
+    {
+      "name": "Precomputed distances",
+      "text": "Precomputing all pairs makes the diameter a lookup over pairs."
+    },
+    {
+      "name": "Edge-count connectivity",
+      "text": "Counting edges inside the subset replaces a traversal for the tree check."
+    }
+  ]
+}

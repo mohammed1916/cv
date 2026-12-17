@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1038",
+  "similar": [
+    {
+      "number": 538,
+      "title": "Convert BST to Greater Tree",
+      "relation": "variation_of",
+      "pattern": "reverse inorder sum"
+    },
+    {
+      "number": 94,
+      "title": "Binary Tree Inorder Traversal",
+      "relation": "similar_to",
+      "pattern": "inorder traversal"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1269",
+  "patterns": [
+    {
+      "name": "Position DP",
+      "text": "dp[step][pos] counts ways; move left, right or stay.",
+      "subpatterns": [
+        {
+          "name": "Reachable bound",
+          "text": "Positions beyond steps/2 cannot return."
+        }
+      ]
+    },
+    {
+      "name": "Bound positions",
+      "text": "Never consider positions beyond steps/2 since you must return.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Try moves."
+    },
+    {
+      "name": "Position DP",
+      "text": "Bound positions and roll DP."
+    }
+  ]
+}

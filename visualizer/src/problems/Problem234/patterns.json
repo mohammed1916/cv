@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "234",
+  "patterns": [
+    {
+      "name": "Fast/slow middle",
+      "text": "Fast pointer finds the midpoint in one pass.",
+      "subpatterns": [
+        {
+          "name": "Reverse second half",
+          "text": "Compare halves after reversing one."
+        }
+      ]
+    },
+    {
+      "name": "Reverse and compare",
+      "text": "Reverse the second half and compare it against the first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy to array",
+      "text": "Extra space."
+    },
+    {
+      "name": "Find middle",
+      "text": "Fast and slow."
+    },
+    {
+      "name": "Reverse and compare",
+      "text": "Constant space."
+    }
+  ]
+}

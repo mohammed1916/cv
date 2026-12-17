@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "1556",
+  "patterns": [
+    {
+      "name": "Group from the right",
+      "text": "Digits are grouped in threes counting from the least significant end so the leftmost group may be shorter.",
+      "subpatterns": [
+        {
+          "name": "Reverse-and-chunk",
+          "text": "Walk backwards, inserting a separator after every third digit except at the front."
+        }
+      ]
+    },
+    {
+      "name": "String building",
+      "text": "Characters are collected in a list and joined once to avoid repeated string copying.",
+      "subpatterns": [
+        {
+          "name": "Small-number case",
+          "text": "Numbers below one thousand need no separator at all."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Insert by index",
+      "text": "Repeatedly inserting dots into a string works but copies the string each time."
+    },
+    {
+      "name": "Backward scan with counter",
+      "text": "A single reverse pass with a three-count places every separator correctly."
+    }
+  ]
+}

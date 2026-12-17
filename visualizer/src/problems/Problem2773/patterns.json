@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2773",
+  "patterns": [
+    {
+      "name": "Depth-first height",
+      "text": "Compute height as one plus the larger child height, recursing from the root.",
+      "subpatterns": []
+    },
+    {
+      "name": "Detecting cyclic leaf links",
+      "text": "Leaves are linked in a cycle, so a child pointer that points back to a leaf's neighbour must not be followed.",
+      "subpatterns": [
+        {
+          "name": "Back-link test",
+          "text": "Treat a node as a leaf when its left child's right pointer returns to it."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain height recursion",
+      "text": "Following every pointer loops forever on the leaf cycle."
+    },
+    {
+      "name": "Leaf test",
+      "text": "Recognising the back-link pattern stops recursion at real leaves."
+    },
+    {
+      "name": "Height with leaf stop",
+      "text": "Combining both gives the correct height in linear time."
+    }
+  ]
+}

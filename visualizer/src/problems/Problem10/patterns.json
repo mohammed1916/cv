@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "10",
+  "patterns": [
+    {
+      "name": "Two-dimensional prefix DP",
+      "text": "Let each cell answer whether the first i text characters match the first j pattern characters, filling the grid from the base case forward.",
+      "subpatterns": [
+        {
+          "name": "Star as zero or more",
+          "text": "A starred token either vanishes or consumes one matching character and stays."
+        }
+      ]
+    },
+    {
+      "name": "Optional repetition by skip or repeat",
+      "text": "A token that may repeat is handled by either skipping it entirely or consuming one more matching character from the text.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Trying both star choices recursively repeats work exponentially."
+    },
+    {
+      "name": "Memoise index pairs",
+      "text": "Caching each text and pattern position makes the recursion polynomial."
+    },
+    {
+      "name": "Bottom-up prefix table",
+      "text": "A filled table removes recursion and shows every subproblem."
+    }
+  ]
+}

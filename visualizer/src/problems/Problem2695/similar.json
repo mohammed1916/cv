@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2695",
+  "similar": [
+    {
+      "number": 2690,
+      "title": "Infinite Method Object",
+      "relation": "similar_to",
+      "pattern": "overriding JavaScript object conversion"
+    }
+  ]
+}

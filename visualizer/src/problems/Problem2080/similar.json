@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2080",
+  "similar": [
+    {
+      "number": 981,
+      "title": "Time Based Key-Value Store",
+      "relation": "similar_to",
+      "pattern": "binary search in per-key lists"
+    },
+    {
+      "number": 303,
+      "title": "Range Sum Query - Immutable",
+      "relation": "similar_to",
+      "pattern": "range query preprocessing"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "930",
+  "patterns": [
+    {
+      "name": "Prefix count map",
+      "text": "Count earlier prefixes equal to current minus goal.",
+      "subpatterns": []
+    },
+    {
+      "name": "At most difference",
+      "text": "Count subarrays with at most goal minus at most goal-1.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All subarrays."
+    },
+    {
+      "name": "Prefix",
+      "text": "Count sums."
+    }
+  ]
+}

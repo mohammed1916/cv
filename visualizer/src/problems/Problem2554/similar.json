@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2554",
+  "similar": [
+    {
+      "number": 2557,
+      "title": "Maximum Number of Integers to Choose From a Range II",
+      "relation": "variation_of",
+      "pattern": "same greedy with huge ranges"
+    }
+  ]
+}

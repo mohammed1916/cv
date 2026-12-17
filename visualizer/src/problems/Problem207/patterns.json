@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "207",
+  "patterns": [
+    {
+      "name": "Kahn's algorithm",
+      "text": "Repeatedly remove zero in-degree nodes; leftovers indicate a cycle.",
+      "subpatterns": [
+        {
+          "name": "Zero in-degree first",
+          "text": "Process courses with no prerequisites."
+        }
+      ]
+    },
+    {
+      "name": "DFS colouring",
+      "text": "A back edge to a node on the current stack proves a cycle.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "DFS colouring",
+      "text": "Detect a back edge."
+    },
+    {
+      "name": "Kahn's queue",
+      "text": "Count processed nodes."
+    }
+  ]
+}

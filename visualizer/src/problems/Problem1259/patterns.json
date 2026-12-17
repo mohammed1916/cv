@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1259",
+  "patterns": [
+    {
+      "name": "Split DP",
+      "text": "Pair person 1 with someone so both sides hold an even count, then multiply the sub-answers.",
+      "subpatterns": [
+        {
+          "name": "Split by partner",
+          "text": "The first person's partner splits the circle into two sides."
+        }
+      ]
+    },
+    {
+      "name": "Catalan numbers",
+      "text": "Non-crossing pairings of 2k points are counted by the k-th Catalan number.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Try every partner."
+    },
+    {
+      "name": "Split DP",
+      "text": "Multiply counts of both sides (Catalan numbers)."
+    }
+  ]
+}

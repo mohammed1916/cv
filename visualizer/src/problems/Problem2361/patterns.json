@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2361",
+  "patterns": [
+    {
+      "name": "Two-state DP",
+      "text": "Track the cheapest cost to reach each stop on the regular line and on the express line.",
+      "subpatterns": [
+        {
+          "name": "Transition cost",
+          "text": "Switching to express adds the fixed cost; switching back is free."
+        }
+      ]
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Only the previous stop's two values are needed, so the table compresses to two numbers."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every line choice per segment",
+      "text": "Enumerating choices is exponential in the number of stops."
+    },
+    {
+      "name": "Keep best cost per line",
+      "text": "Two states per stop capture everything the future needs."
+    },
+    {
+      "name": "Roll the states",
+      "text": "Updating two variables in place gives linear time and constant space."
+    }
+  ]
+}

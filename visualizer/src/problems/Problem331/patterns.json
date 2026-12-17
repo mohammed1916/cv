@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "331",
+  "patterns": [
+    {
+      "name": "Slot counting",
+      "text": "Each node uses one slot and real nodes open two; slots must never go negative.",
+      "subpatterns": [
+        {
+          "name": "Slot counting",
+          "text": "Each node uses and creates slots."
+        }
+      ]
+    },
+    {
+      "name": "Stack collapse",
+      "text": "Replace a node followed by two nulls with a null until one remains.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build tree",
+      "text": "Extra work."
+    },
+    {
+      "name": "Stack collapse",
+      "text": "Reduce leaves."
+    },
+    {
+      "name": "Slot counting",
+      "text": "Constant space."
+    }
+  ]
+}

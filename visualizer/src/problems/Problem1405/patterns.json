@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1405",
+  "patterns": [
+    {
+      "name": "Max-heap greedy",
+      "text": "Always append the most plentiful letter unless it would create three in a row."
+    },
+    {
+      "name": "Fallback to second",
+      "text": "When blocked, use the next most plentiful letter."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtrack strings",
+      "text": "Exploring all strings is exponential."
+    },
+    {
+      "name": "Max-heap greedy",
+      "text": "Always use the most plentiful allowed letter."
+    },
+    {
+      "name": "Second fallback",
+      "text": "When blocked, place one of the next letter instead."
+    }
+  ]
+}

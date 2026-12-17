@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "819",
+  "similar": [
+    {
+      "number": 692,
+      "title": "Top K Frequent Words",
+      "relation": "similar_to",
+      "pattern": "word frequency"
+    },
+    {
+      "number": 884,
+      "title": "Uncommon Words from Two Sentences",
+      "relation": "similar_to",
+      "pattern": "word counting"
+    }
+  ]
+}

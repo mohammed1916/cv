@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2387",
+  "similar": [
+    {
+      "number": 378,
+      "title": "Kth Smallest Element in a Sorted Matrix",
+      "relation": "variation_of",
+      "pattern": "binary search on value with counting"
+    },
+    {
+      "number": 4,
+      "title": "Median of Two Sorted Arrays",
+      "relation": "similar_to",
+      "pattern": "median from sorted sources"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1052",
+  "patterns": [
+    {
+      "name": "Baseline plus bonus",
+      "text": "Sum the guaranteed value first, then maximize the extra gain from one window.",
+      "subpatterns": [
+        {
+          "name": "Gain window",
+          "text": "Only the extra customers won during grumpy minutes depend on the window position."
+        }
+      ]
+    },
+    {
+      "name": "Fixed sliding window",
+      "text": "Add the entering element and drop the leaving one to track window gain in O(1) per step.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every window",
+      "text": "Recomputing satisfaction for each window start is quadratic."
+    },
+    {
+      "name": "Split base and gain",
+      "text": "Count always-satisfied customers once, then only the window gain varies."
+    },
+    {
+      "name": "Slide the gain",
+      "text": "Add the entering minute and drop the leaving one to find the best gain in one pass."
+    }
+  ]
+}

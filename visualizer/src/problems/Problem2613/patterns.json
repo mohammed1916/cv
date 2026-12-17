@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2613",
+  "patterns": [
+    {
+      "name": "Divide and conquer closest pair",
+      "text": "Manhattan distances can use the classic closest-pair split.",
+      "subpatterns": []
+    },
+    {
+      "name": "Lexicographic tie break",
+      "text": "Among equal distances choose the smallest index pair.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "O(n^2) comparisons are too slow."
+    },
+    {
+      "name": "Closest pair",
+      "text": "A split by coordinate with a strip check gives O(n log n)."
+    }
+  ]
+}

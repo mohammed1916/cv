@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2706",
+  "patterns": [
+    {
+      "name": "Two smallest in one pass",
+      "text": "The cheapest pair is always the two smallest prices, which can be tracked with two running minima without sorting.",
+      "subpatterns": [
+        {
+          "name": "Shift on new minimum",
+          "text": "A new smallest value pushes the old smallest into second place."
+        }
+      ]
+    },
+    {
+      "name": "Budget fallback",
+      "text": "If the cheapest pair costs more than the money held, the original money is returned unchanged.",
+      "subpatterns": [
+        {
+          "name": "Non-negative leftover",
+          "text": "Only a leftover that is zero or more counts as a valid purchase."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every pair",
+      "text": "Checking all pairs works but is quadratic."
+    },
+    {
+      "name": "Sort and take two",
+      "text": "Sorting exposes the cheapest pair but costs n log n."
+    },
+    {
+      "name": "Track two minima",
+      "text": "A single scan keeping the two smallest prices gives the answer in linear time."
+    }
+  ]
+}

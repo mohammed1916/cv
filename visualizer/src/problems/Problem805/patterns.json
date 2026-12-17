@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "805",
+  "patterns": [
+    {
+      "name": "Fix subset size",
+      "text": "Average equality requires sum*k divisible by n for subset size k.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subset sum by size",
+      "text": "DP or meet-in-middle on sums grouped by count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Exponential split search."
+    },
+    {
+      "name": "Fix subset size",
+      "text": "A subset size k needs sum total times k over n."
+    },
+    {
+      "name": "Sums by size",
+      "text": "Track reachable sums per subset size."
+    }
+  ]
+}

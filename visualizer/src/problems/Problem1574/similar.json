@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1574",
+  "similar": [
+    {
+      "number": 581,
+      "title": "Shortest Unsorted Continuous Subarray",
+      "relation": "similar_to",
+      "pattern": "sorted prefix and suffix boundaries"
+    },
+    {
+      "number": 2970,
+      "title": "Count the Number of Incremovable Subarrays I",
+      "relation": "similar_to",
+      "pattern": "removing a subarray to leave a sorted array"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2509",
+  "similar": [
+    {
+      "number": 236,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "climb to common ancestor"
+    }
+  ]
+}

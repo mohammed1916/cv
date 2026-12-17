@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1223",
+  "patterns": [
+    {
+      "name": "Run-length DP",
+      "text": "State tracks last face and its current consecutive count.",
+      "subpatterns": [
+        {
+          "name": "Run-length state",
+          "text": "State includes the last face and its run length."
+        }
+      ]
+    },
+    {
+      "name": "Constraint per face",
+      "text": "Extending a run is allowed only below that face's limit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate",
+      "text": "Listing every roll sequence grows exponentially."
+    },
+    {
+      "name": "Run DP",
+      "text": "Count by face and run length."
+    }
+  ]
+}

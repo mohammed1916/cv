@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1492",
+  "similar": [
+    {
+      "number": 507,
+      "title": "Perfect Number",
+      "relation": "similar_to",
+      "pattern": "divisor enumeration"
+    },
+    {
+      "number": 1390,
+      "title": "Four Divisors",
+      "relation": "similar_to",
+      "pattern": "divisor pairs"
+    }
+  ]
+}

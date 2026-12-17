@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "690",
+  "patterns": [
+    {
+      "name": "Id lookup map",
+      "text": "Map ids to records for constant-time access.",
+      "subpatterns": []
+    },
+    {
+      "name": "DFS sum",
+      "text": "Add the importance of an employee and all reachable subordinates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search list",
+      "text": "Slow."
+    },
+    {
+      "name": "Id map",
+      "text": "Lookup."
+    },
+    {
+      "name": "DFS sum",
+      "text": "Total."
+    }
+  ]
+}

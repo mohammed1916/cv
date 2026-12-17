@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2592",
+  "patterns": [
+    {
+      "name": "Sorting and two pointers",
+      "text": "Sort, then greedily match each smallest value with the smallest strictly larger value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy matching",
+      "text": "Using the smallest winner saves bigger values for later.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Factorial search is infeasible."
+    },
+    {
+      "name": "Sort and match",
+      "text": "A two-pointer greedy counts wins in O(n log n)."
+    }
+  ]
+}

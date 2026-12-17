@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "480",
+  "patterns": [
+    {
+      "name": "Two heaps",
+      "text": "Keep a lower max-heap and upper min-heap balanced to read the median.",
+      "subpatterns": []
+    },
+    {
+      "name": "Lazy deletion",
+      "text": "Mark outgoing elements and drop them when they reach a heap top.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort each window",
+      "text": "Slow."
+    },
+    {
+      "name": "Two heaps",
+      "text": "Balance halves."
+    },
+    {
+      "name": "Lazy deletion",
+      "text": "Remove outgoing elements later."
+    }
+  ]
+}

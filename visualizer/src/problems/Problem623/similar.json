@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "623",
+  "similar": [
+    {
+      "number": 617,
+      "title": "Merge Two Binary Trees",
+      "relation": "similar_to",
+      "pattern": "tree modification by recursion"
+    },
+    {
+      "number": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "relation": "similar_to",
+      "pattern": "level-order traversal"
+    }
+  ]
+}

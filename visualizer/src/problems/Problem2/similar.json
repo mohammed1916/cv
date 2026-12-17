@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "2",
+  "similar": [
+    { "number": 445, "title": "Add Two Numbers II", "relation": "variation_of", "pattern": "digit-by-digit addition over linked lists, with the most significant digit first" },
+    { "number": 67, "title": "Add Binary", "relation": "similar_to", "pattern": "carry propagation while adding two digit sequences" },
+    { "number": 21, "title": "Merge Two Sorted Lists", "relation": "similar_to", "pattern": "walking two linked lists with a dummy head and building a new chain" }
+  ]
+}

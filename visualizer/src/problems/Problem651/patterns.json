@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "651",
+  "patterns": [
+    {
+      "name": "DP over keystrokes",
+      "text": "Let best[i] be the most characters after i presses; the last block is a select-copy followed by repeated pastes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Enumerate break point",
+      "text": "For each i try every position where the copy happened and multiply the buffer by the number of pastes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Exponential."
+    },
+    {
+      "name": "Keystroke DP",
+      "text": "Best."
+    },
+    {
+      "name": "Break point",
+      "text": "Copy."
+    }
+  ]
+}

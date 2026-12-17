@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "997",
+  "similar": [
+    {
+      "number": 277,
+      "title": "Find the Celebrity",
+      "relation": "variation_of",
+      "pattern": "in/out degree identity"
+    },
+    {
+      "number": 1557,
+      "title": "Minimum Number of Vertices to Reach All Nodes",
+      "relation": "similar_to",
+      "pattern": "in-degree reasoning"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "595",
+  "similar": [
+    {
+      "number": 596,
+      "title": "Classes With at Least 5 Students",
+      "relation": "similar_to",
+      "pattern": "basic SQL filtering"
+    },
+    {
+      "number": 584,
+      "title": "Find Customer Referee",
+      "relation": "similar_to",
+      "pattern": "where clause filtering"
+    }
+  ]
+}

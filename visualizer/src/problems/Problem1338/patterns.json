@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1338",
+  "patterns": [
+    {
+      "name": "Frequency sort",
+      "text": "Sort value frequencies descending so each removed value deletes as many elements as possible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy count",
+      "text": "Count chosen values until at least half the array has been removed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Frequency sort",
+      "text": "Remove frequent values."
+    },
+    {
+      "name": "Greedy",
+      "text": "Stop at half."
+    }
+  ]
+}

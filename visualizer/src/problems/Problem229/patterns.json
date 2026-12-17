@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "229",
+  "patterns": [
+    {
+      "name": "Extended Boyer-Moore",
+      "text": "Keep two candidates with counters, cancelling triples.",
+      "subpatterns": [
+        {
+          "name": "Two candidates",
+          "text": "At most two values can exceed a third."
+        }
+      ]
+    },
+    {
+      "name": "Verification pass",
+      "text": "Recount candidates to confirm they exceed n/3.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Counting map",
+      "text": "Linear space."
+    },
+    {
+      "name": "Extended voting",
+      "text": "Two candidates."
+    },
+    {
+      "name": "Verification",
+      "text": "Check final counts."
+    }
+  ]
+}

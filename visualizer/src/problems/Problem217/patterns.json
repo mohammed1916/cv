@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "217",
+  "patterns": [
+    {
+      "name": "Hash set",
+      "text": "Insert each value and report when one is already present.",
+      "subpatterns": [
+        {
+          "name": "Seen set",
+          "text": "Report on first repeat."
+        }
+      ]
+    },
+    {
+      "name": "Sort and scan",
+      "text": "After sorting, duplicates sit next to each other.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every pair",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort",
+      "text": "Adjacent duplicates."
+    },
+    {
+      "name": "Hash set",
+      "text": "Linear time."
+    }
+  ]
+}

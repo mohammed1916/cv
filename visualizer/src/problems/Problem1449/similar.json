@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1449",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "unbounded knapsack"
+    },
+    {
+      "number": 179,
+      "title": "Largest Number",
+      "relation": "similar_to",
+      "pattern": "maximizing a number from digits"
+    }
+  ]
+}

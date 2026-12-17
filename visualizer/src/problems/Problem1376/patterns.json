@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1376",
+  "patterns": [
+    {
+      "name": "Build children lists",
+      "text": "Convert manager array into an adjacency list."
+    },
+    {
+      "name": "Max weighted depth",
+      "text": "DFS accumulating inform times; answer is the largest root-to-leaf total."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build children lists",
+      "text": "Invert the manager array so traversal can go downward."
+    },
+    {
+      "name": "Weighted depth DFS",
+      "text": "Accumulate inform times along each path."
+    },
+    {
+      "name": "Take the maximum",
+      "text": "The longest accumulated path is the total time."
+    }
+  ]
+}

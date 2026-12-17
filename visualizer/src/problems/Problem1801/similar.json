@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1801",
+  "similar": [
+    {
+      "number": 2034,
+      "title": "Stock Price Fluctuation",
+      "relation": "similar_to",
+      "pattern": "heaps"
+    },
+    {
+      "number": 1834,
+      "title": "Single-Threaded CPU",
+      "relation": "similar_to",
+      "pattern": "priority queues"
+    }
+  ]
+}

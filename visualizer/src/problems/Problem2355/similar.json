@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2355",
+  "similar": [
+    {
+      "number": 84,
+      "title": "Largest Rectangle in Histogram",
+      "relation": "similar_to",
+      "pattern": "monotonic stack of previous smaller elements"
+    },
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "similar_to",
+      "pattern": "monotonic stack with DP over previous smaller"
+    }
+  ]
+}

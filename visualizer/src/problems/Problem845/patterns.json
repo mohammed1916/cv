@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "845",
+  "patterns": [
+    {
+      "name": "Up and down runs",
+      "text": "Track increasing and decreasing lengths while scanning.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reset on flat",
+      "text": "Reset when equal neighbors break the shape.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check peaks",
+      "text": "Expand around each."
+    },
+    {
+      "name": "Runs",
+      "text": "Track up and down lengths."
+    },
+    {
+      "name": "Reset",
+      "text": "Reset on flats."
+    }
+  ]
+}

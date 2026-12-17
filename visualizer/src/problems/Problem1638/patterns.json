@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1638",
+  "patterns": [
+    {
+      "name": "Enumerate aligned start pairs",
+      "text": "Every pair of start positions in the two strings is a diagonal along which substrings are compared.",
+      "subpatterns": [
+        {
+          "name": "Expand around a mismatch",
+          "text": "For each single mismatching position, count equal stretches to its left and right and multiply."
+        }
+      ]
+    },
+    {
+      "name": "Diagonal dynamic programming",
+      "text": "Tables of equal-run lengths ending and starting at each index pair let counts be combined in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all substring pairs",
+      "text": "Brute force over all substring pairs is far too slow beyond tiny inputs."
+    },
+    {
+      "name": "Extend from each start pair",
+      "text": "Walking each diagonal while tracking mismatches counts in cubic time."
+    },
+    {
+      "name": "Left and right run tables",
+      "text": "Precomputed equal-run lengths make each mismatch contribute left times right in quadratic time."
+    }
+  ]
+}

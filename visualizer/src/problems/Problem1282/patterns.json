@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1282",
+  "patterns": [
+    {
+      "name": "Bucket by size",
+      "text": "Collect people by their required group size.",
+      "subpatterns": []
+    },
+    {
+      "name": "Chunk emission",
+      "text": "Once a bucket reaches its size, emit it as a group and start fresh.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bucket",
+      "text": "Group by size."
+    },
+    {
+      "name": "Emit",
+      "text": "Output full chunks."
+    }
+  ]
+}

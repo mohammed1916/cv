@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2493",
+  "patterns": [
+    {
+      "name": "Bipartite check",
+      "text": "Groups exist only if each component is bipartite."
+    },
+    {
+      "name": "BFS from every node",
+      "text": "Maximum layers per component equals the largest BFS depth over all starts.",
+      "subpatterns": [
+        {
+          "name": "Sum over components",
+          "text": "Add the best layer count of each component."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check bipartiteness",
+      "text": "An odd cycle means no valid grouping."
+    },
+    {
+      "name": "BFS depths",
+      "text": "Running BFS from each node finds the largest layering per component."
+    }
+  ]
+}

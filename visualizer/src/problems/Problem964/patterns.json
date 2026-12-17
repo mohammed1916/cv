@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "964",
+  "patterns": [
+    {
+      "name": "Base-x digit DP",
+      "text": "Express the target in base x and decide each digit by adding up or rounding to the next power.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cost per power",
+      "text": "Using x^k costs k operators (2 for x^0), driving carry choices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search expressions",
+      "text": "Expression search explodes."
+    },
+    {
+      "name": "Base-x digits",
+      "text": "Represent the target in base x."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Choose to round each digit up or down."
+    }
+  ]
+}

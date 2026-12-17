@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "756",
+  "patterns": [
+    {
+      "name": "Backtracking by rows",
+      "text": "Build each next row cell by cell from allowed triples, then recurse upward.",
+      "subpatterns": []
+    },
+    {
+      "name": "Memoize failed rows",
+      "text": "Cache rows that cannot reach the top to prune repeated work.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all tops",
+      "text": "Choose a block for every pair recursively."
+    },
+    {
+      "name": "Row by row",
+      "text": "Build the next row fully before moving up."
+    },
+    {
+      "name": "Memoise rows",
+      "text": "Cache rows known to fail."
+    }
+  ]
+}

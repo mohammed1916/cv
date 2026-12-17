@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2571",
+  "patterns": [
+    {
+      "name": "Binary run handling",
+      "text": "A single 1 bit costs one subtraction, while a run of ones is cheaper by adding to carry it upward.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy or DP over bits",
+      "text": "Scanning bits with a carry decides each step locally.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS over values",
+      "text": "Exploring numbers by adding or subtracting powers of two works but is wasteful."
+    },
+    {
+      "name": "Bitwise greedy",
+      "text": "Treating isolated ones and runs differently gives the answer in O(log n)."
+    }
+  ]
+}

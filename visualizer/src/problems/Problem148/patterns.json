@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "148",
+  "patterns": [
+    {
+      "name": "Top-down merge sort",
+      "text": "Split at the middle with slow/fast pointers, sort halves, merge.",
+      "subpatterns": [
+        {
+          "name": "Split at middle",
+          "text": "Fast and slow pointers split the list."
+        }
+      ]
+    },
+    {
+      "name": "Bottom-up merge",
+      "text": "Merge runs of size 1, 2, 4 ... for constant extra space.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Array sort",
+      "text": "Extra space needed."
+    },
+    {
+      "name": "Top-down merge sort",
+      "text": "Recursion uses log space."
+    },
+    {
+      "name": "Bottom-up merge",
+      "text": "Iterative passes use constant space."
+    }
+  ]
+}

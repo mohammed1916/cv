@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2614",
+  "patterns": [
+    {
+      "name": "Diagonal traversal",
+      "text": "Visit both diagonals with i and n-1-i.",
+      "subpatterns": []
+    },
+    {
+      "name": "Primality test",
+      "text": "Trial division up to sqrt decides primality.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan the matrix",
+      "text": "Checking every cell is unnecessary."
+    },
+    {
+      "name": "Diagonals only",
+      "text": "Only O(n) diagonal values need primality checks."
+    }
+  ]
+}

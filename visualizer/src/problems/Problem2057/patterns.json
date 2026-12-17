@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2057",
+  "patterns": [
+    {
+      "name": "Linear scan",
+      "text": "Check each index against its modulo condition and return the first match."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all",
+      "text": "Test every index in order."
+    },
+    {
+      "name": "Stop at first",
+      "text": "Returning early gives the smallest index."
+    }
+  ]
+}

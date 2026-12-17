@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "354",
+  "patterns": [
+    {
+      "name": "Sort to reduce dimension",
+      "text": "Sort by width ascending and height descending so equal widths cannot nest, then only heights matter.",
+      "subpatterns": [
+        {
+          "name": "Descending height tie-break",
+          "text": "Sorting equal widths by decreasing height stops them nesting inside each other."
+        }
+      ]
+    },
+    {
+      "name": "Patience LIS",
+      "text": "Binary-search each height into an array of smallest tails to get the LIS length in n log n.",
+      "subpatterns": [
+        {
+          "name": "Tails with binary search",
+          "text": "Keep the smallest tail for each chain length and update it by binary search."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise nesting DP",
+      "text": "Compare every pair of envelopes, a quadratic chain DP."
+    },
+    {
+      "name": "Sort to one dimension",
+      "text": "Sorting by width turns the problem into a longest increasing run of heights."
+    },
+    {
+      "name": "Patience LIS",
+      "text": "Binary-search tails make the increasing subsequence step logarithmic."
+    }
+  ]
+}

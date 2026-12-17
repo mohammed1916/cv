@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2514",
+  "patterns": [
+    {
+      "name": "Multinomial coefficients",
+      "text": "Each word contributes its length factorial divided by factorials of its letter counts."
+    },
+    {
+      "name": "Modular inverse",
+      "text": "Divide under the modulus using inverse factorials via Fermat's little theorem."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate permutations",
+      "text": "Listing arrangements is exponential."
+    },
+    {
+      "name": "Factorial formula",
+      "text": "Multiplying per-word multinomials with precomputed factorials gives linear time."
+    }
+  ]
+}

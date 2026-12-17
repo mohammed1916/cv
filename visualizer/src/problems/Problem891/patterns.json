@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "891",
+  "patterns": [
+    {
+      "name": "Sort first",
+      "text": "Order does not matter for width, so sort the values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Power contribution",
+      "text": "Each value is the maximum in 2^i subsets and minimum in 2^(n-1-i) subsets.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All subsets."
+    },
+    {
+      "name": "Sort",
+      "text": "Order values."
+    },
+    {
+      "name": "Contribution",
+      "text": "Use powers."
+    }
+  ]
+}

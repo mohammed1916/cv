@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1888",
+  "patterns": [
+    {
+      "name": "Doubled string for rotations",
+      "text": "Rotations become windows of length n over s+s.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sliding mismatch count",
+      "text": "Track mismatches against both alternating targets while sliding.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rotate and count each time",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Slide over s+s",
+      "text": "Update mismatches per step for linear time."
+    }
+  ]
+}

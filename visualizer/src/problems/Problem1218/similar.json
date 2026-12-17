@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1218",
+  "similar": [
+    {
+      "number": 1027,
+      "title": "Longest Arithmetic Subsequence",
+      "relation": "variation_of",
+      "pattern": "arithmetic subsequence DP"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "subsequence DP"
+    }
+  ]
+}

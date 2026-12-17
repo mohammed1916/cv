@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "127",
+  "patterns": [
+    {
+      "name": "Implicit graph BFS",
+      "text": "Words are nodes and single-letter changes are edges; BFS gives shortest length.",
+      "subpatterns": [
+        {
+          "name": "One-letter neighbours",
+          "text": "Words differing by one letter are edges."
+        }
+      ]
+    },
+    {
+      "name": "Bidirectional BFS",
+      "text": "Expand the smaller frontier from both ends to cut the search.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Building the graph pairwise is slow."
+    },
+    {
+      "name": "Wildcard buckets",
+      "text": "Generic patterns find neighbours fast."
+    },
+    {
+      "name": "Bidirectional BFS",
+      "text": "Searching from both ends shrinks layers."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "number": "1579",
+  "patterns": [
+    {
+      "name": "Union-find (disjoint sets)",
+      "text": "Maintain components with path compression and union by rank so that each edge tells us instantly whether it connects new components.",
+      "subpatterns": [
+        {
+          "name": "Two parallel structures",
+          "text": "Keep one structure for the first person and one for the second, since their usable edge sets differ."
+        },
+        {
+          "name": "Redundant edge counting",
+          "text": "An edge whose endpoints are already joined is removable and increments the answer."
+        }
+      ]
+    },
+    {
+      "name": "Greedy edge priority",
+      "text": "Process shared edges before personal ones because a shared edge serves both people at once and can never be worse.",
+      "subpatterns": [
+        {
+          "name": "Shared edges first",
+          "text": "Union shared edges into both structures, then add each person's own edges only to their structure."
+        }
+      ]
+    },
+    {
+      "name": "Connectivity verification",
+      "text": "After all unions, both structures must form a single component, otherwise the graph cannot be fully traversed and the answer is minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try removing subsets of edges",
+      "text": "Testing every removal set for connectivity is exponential."
+    },
+    {
+      "name": "Build a spanning forest per person",
+      "text": "Union-find shows that only n-1 edges per person are needed, with the rest redundant."
+    },
+    {
+      "name": "Prioritise shared edges",
+      "text": "Adding shared edges first maximises reuse, so the leftover edges are exactly the maximum removable count."
+    },
+    {
+      "name": "Final connectivity check",
+      "text": "Verifying both structures have one component handles the impossible case."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "number": "74",
+  "similar": [
+    { "number": 240, "title": "Search a 2D Matrix II", "relation": "variation_of", "pattern": "searching a matrix with sorted rows and columns instead of one flattened order" },
+    { "number": 35, "title": "Search Insert Position", "relation": "similar_to", "pattern": "binary search over a sorted range" }
+  ]
+}

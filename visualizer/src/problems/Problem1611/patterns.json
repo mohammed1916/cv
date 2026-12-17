@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1611",
+  "patterns": [
+    {
+      "name": "Gray code inverse",
+      "text": "The operations walk the Gray code sequence, so the answer is the index whose Gray code equals n.",
+      "subpatterns": [
+        {
+          "name": "Prefix XOR",
+          "text": "XOR together n shifted right by 1, 2, 4 and so on to invert the Gray code."
+        }
+      ]
+    },
+    {
+      "name": "Recursive highest-bit reduction",
+      "text": "Clearing bit k from 2^k takes 2^(k+1)-1 steps, giving a recurrence over the highest set bit.",
+      "subpatterns": [
+        {
+          "name": "Alternating signs",
+          "text": "Successive set bits from the top contribute with alternating plus and minus signs."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Breadth-first search over states is correct but exponential in bits."
+    },
+    {
+      "name": "Highest-bit recurrence",
+      "text": "Using the cost formula for powers of two reduces the problem to the remaining lower bits."
+    },
+    {
+      "name": "Gray-code XOR fold",
+      "text": "Recognising the inverse Gray map gives a few XOR-shift steps."
+    }
+  ]
+}

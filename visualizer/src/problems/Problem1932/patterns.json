@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1932",
+  "patterns": [
+    {
+      "name": "Root finding",
+      "text": "Root is the tree whose value is not a leaf elsewhere.",
+      "subpatterns": []
+    },
+    {
+      "name": "Merge by leaf value",
+      "text": "Attach trees and validate bounds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try merges",
+      "text": "Exponential."
+    },
+    {
+      "name": "Map plus validation",
+      "text": "Linear."
+    }
+  ]
+}

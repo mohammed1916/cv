@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1802",
+  "patterns": [
+    {
+      "name": "Binary search on answer",
+      "text": "Check the minimal sum for a peak value.",
+      "subpatterns": [
+        {
+          "name": "Arithmetic series sum",
+          "text": "Sides decrease by one to one."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Raise peak by one",
+      "text": "Too slow."
+    },
+    {
+      "name": "Binary search with formula",
+      "text": "Log steps."
+    }
+  ]
+}

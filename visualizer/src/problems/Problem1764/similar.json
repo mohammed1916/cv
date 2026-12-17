@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1764",
+  "similar": [
+    {
+      "number": 28,
+      "title": "Find the Index of the First Occurrence in a String",
+      "relation": "similar_to",
+      "pattern": "pattern matching"
+    },
+    {
+      "number": 1566,
+      "title": "Detect Pattern of Length M Repeated K or More Times",
+      "relation": "similar_to",
+      "pattern": "array matching"
+    }
+  ]
+}

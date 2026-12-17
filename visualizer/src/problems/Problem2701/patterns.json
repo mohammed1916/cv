@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "number": "2701",
+  "patterns": [
+    {
+      "name": "Gaps and islands",
+      "text": "Rows belonging to one unbroken streak share a constant key formed by the date minus a running row number, so grouping by that key isolates each streak.",
+      "subpatterns": [
+        {
+          "name": "Row-number offset key",
+          "text": "Subtracting ROW_NUMBER days from the transaction date gives the same anchor for every day in a streak."
+        },
+        {
+          "name": "Streak length filter",
+          "text": "A HAVING clause keeps only islands that span at least three days."
+        }
+      ]
+    },
+    {
+      "name": "Window comparison with previous row",
+      "text": "LAG lets each row see the prior transaction of the same customer so the query can test both date adjacency and a strictly larger amount.",
+      "subpatterns": [
+        {
+          "name": "Break on non-increase",
+          "text": "A row whose amount does not exceed its predecessor starts a new island rather than extending one."
+        }
+      ]
+    },
+    {
+      "name": "Island boundary output",
+      "text": "Each surviving island is reported through its minimum and maximum dates, sorted by customer to give deterministic output.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self-join triples",
+      "text": "Joining three copies of the table finds length-three streaks but cannot report the full maximal span."
+    },
+    {
+      "name": "Mark streak breaks with LAG",
+      "text": "Flagging rows where the day is not consecutive or the amount fails to rise identifies where new streaks begin."
+    },
+    {
+      "name": "Running sum of break flags",
+      "text": "A cumulative sum of the flags assigns a streak id to every row within each customer."
+    },
+    {
+      "name": "Group and filter islands",
+      "text": "Grouping by customer and streak id with a count of at least three yields the start and end dates directly."
+    }
+  ]
+}

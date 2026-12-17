@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2721",
+  "patterns": [
+    {
+      "name": "Manual Promise.all",
+      "text": "A new Promise starts every function at once, stores each result at its index, and resolves when all have finished.",
+      "subpatterns": [
+        {
+          "name": "Indexed results",
+          "text": "Writing into the original slot keeps output order independent of completion order."
+        },
+        {
+          "name": "Completion counter",
+          "text": "A counter rather than array length tracks how many have finished."
+        }
+      ]
+    },
+    {
+      "name": "Fail fast rejection",
+      "text": "The first rejection rejects the outer promise immediately with that reason.",
+      "subpatterns": [
+        {
+          "name": "Ignore later settles",
+          "text": "Once settled, a promise ignores further resolve or reject calls."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Await in a loop",
+      "text": "Sequential awaiting runs functions one after another, losing parallelism."
+    },
+    {
+      "name": "Start all at once",
+      "text": "Calling every function first makes them run concurrently."
+    },
+    {
+      "name": "Track completions by count",
+      "text": "Counting resolved results handles out-of-order finishes and empty inputs correctly."
+    }
+  ]
+}

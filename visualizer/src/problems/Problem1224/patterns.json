@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1224",
+  "patterns": [
+    {
+      "name": "Count of counts",
+      "text": "Maintain value counts and how many values have each count.",
+      "subpatterns": [
+        {
+          "name": "Count of counts",
+          "text": "Track how many values have each frequency."
+        }
+      ]
+    },
+    {
+      "name": "Valid shapes check",
+      "text": "After each prefix test the few shapes where removing one element equalises frequencies.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track counts",
+      "text": "Maintain frequency maps."
+    },
+    {
+      "name": "Valid shapes",
+      "text": "Check the few valid patterns at each prefix."
+    }
+  ]
+}

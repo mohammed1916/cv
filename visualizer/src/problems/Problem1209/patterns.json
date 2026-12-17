@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1209",
+  "patterns": [
+    {
+      "name": "Stack of runs",
+      "text": "Store character and run count; pop when count reaches k.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cascade removal",
+      "text": "Removing a run lets neighbours merge naturally on the stack.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated rescans",
+      "text": "Remove runs repeatedly."
+    },
+    {
+      "name": "Stack of runs",
+      "text": "Track counts and pop when k is reached."
+    }
+  ]
+}

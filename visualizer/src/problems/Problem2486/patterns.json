@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2486",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Greedily match the target's prefix inside the source."
+    },
+    {
+      "name": "Remaining suffix",
+      "text": "Characters left unmatched must be appended."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try appends",
+      "text": "Trying different appended strings is unnecessary."
+    },
+    {
+      "name": "Greedy match",
+      "text": "Matching as much of the target prefix as possible gives the answer in one scan."
+    }
+  ]
+}

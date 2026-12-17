@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "703",
+  "similar": [
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "variation_of",
+      "pattern": "size-k min-heap"
+    },
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "similar_to",
+      "pattern": "bounded heap of top items"
+    },
+    {
+      "number": 295,
+      "title": "Find Median from Data Stream",
+      "relation": "similar_to",
+      "pattern": "heap maintenance over a stream"
+    }
+  ]
+}

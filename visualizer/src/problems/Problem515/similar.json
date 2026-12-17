@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "515",
+  "similar": [
+    {
+      "number": 513,
+      "title": "Find Bottom Left Tree Value",
+      "relation": "similar_to",
+      "pattern": "level-order traversal"
+    },
+    {
+      "number": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "relation": "similar_to",
+      "pattern": "BFS by level"
+    },
+    {
+      "number": 637,
+      "title": "Average of Levels in Binary Tree",
+      "relation": "variation_of",
+      "pattern": "per-level aggregate"
+    }
+  ]
+}

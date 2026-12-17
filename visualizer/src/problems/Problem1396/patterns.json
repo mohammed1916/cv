@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1396",
+  "patterns": [
+    {
+      "name": "Check-in map",
+      "text": "Store each traveller's start station and time."
+    },
+    {
+      "name": "Route aggregates",
+      "text": "Accumulate total time and trip counts per route for averages."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store full trips",
+      "text": "Keeping every trip and averaging later is wasteful."
+    },
+    {
+      "name": "Check-in map",
+      "text": "Remember each traveller's start until they leave."
+    },
+    {
+      "name": "Route aggregates",
+      "text": "Keep total time and count per route for instant averages."
+    }
+  ]
+}

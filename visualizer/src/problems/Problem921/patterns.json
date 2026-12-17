@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "921",
+  "patterns": [
+    {
+      "name": "Balance counter",
+      "text": "Track open count; unmatched closes need an insertion.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leftover opens",
+      "text": "Any open count remaining at the end also needs closes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count",
+      "text": "Track balance."
+    },
+    {
+      "name": "Leftover",
+      "text": "Add opens."
+    }
+  ]
+}

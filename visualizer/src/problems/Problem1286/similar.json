@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1286",
+  "similar": [
+    {
+      "number": 77,
+      "title": "Combinations",
+      "relation": "variation_of",
+      "pattern": "combination generation"
+    },
+    {
+      "number": 284,
+      "title": "Peeking Iterator",
+      "relation": "similar_to",
+      "pattern": "iterator design"
+    }
+  ]
+}

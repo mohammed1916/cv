@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1083",
+  "patterns": [
+    {
+      "name": "Conditional aggregation",
+      "text": "Sum flags for each product name per buyer.",
+      "subpatterns": []
+    },
+    {
+      "name": "HAVING filter",
+      "text": "Keep buyers with one product count positive and the other zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flag products",
+      "text": "Aggregate per buyer whether they bought each product."
+    },
+    {
+      "name": "Filter with HAVING",
+      "text": "Keep buyers with the first product and not the second."
+    }
+  ]
+}

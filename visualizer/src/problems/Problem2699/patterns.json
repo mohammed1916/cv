@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "2699",
+  "patterns": [
+    {
+      "name": "Dijkstra shortest path",
+      "text": "Shortest distances are computed with a priority queue, ignoring or fixing unknown-weight edges.",
+      "subpatterns": [
+        {
+          "name": "Baseline without free edges",
+          "text": "Running with unknown edges removed checks whether target is already too short."
+        },
+        {
+          "name": "Minimum weight trial",
+          "text": "Setting unknown edges to 1 checks whether the target is even reachable that low."
+        }
+      ]
+    },
+    {
+      "name": "Incremental edge assignment",
+      "text": "Assign unknown edges one by one, raising each just enough so the shortest distance reaches the target.",
+      "subpatterns": [
+        {
+          "name": "Two-pass distance adjustment",
+          "text": "A second Dijkstra uses distances to the destination from the first pass to set each free edge's weight exactly."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute-force weights",
+      "text": "Trying weight combinations for unknown edges is infeasible."
+    },
+    {
+      "name": "Bounds check",
+      "text": "Distances with free edges removed and set to 1 tell whether a solution exists."
+    },
+    {
+      "name": "Adjust one edge at a time",
+      "text": "Increasing edges sequentially with repeated Dijkstra works but is slow."
+    },
+    {
+      "name": "Two-pass Dijkstra",
+      "text": "Using first-pass distances lets the second pass fix every free edge in one run."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1368",
+  "patterns": [
+    {
+      "name": "0-1 BFS",
+      "text": "Following the arrow costs 0 and changing it costs 1, so a deque gives shortest paths.",
+      "subpatterns": [
+        {
+          "name": "Deque relaxation",
+          "text": "Push zero-cost moves to the front and cost-one moves to the back."
+        }
+      ]
+    },
+    {
+      "name": "Grid as graph",
+      "text": "Each cell links to four neighbours with weighted edges."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all sign changes",
+      "text": "Brute force over modifications is exponential."
+    },
+    {
+      "name": "Dijkstra on grid",
+      "text": "Edge costs of zero or one make it a shortest-path problem."
+    },
+    {
+      "name": "0-1 BFS",
+      "text": "A deque replaces the heap because only two costs exist."
+    }
+  ]
+}

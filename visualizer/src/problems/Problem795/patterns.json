@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "795",
+  "patterns": [
+    {
+      "name": "Count at most",
+      "text": "Answer = count(max <= R) - count(max <= L-1).",
+      "subpatterns": []
+    },
+    {
+      "name": "Last-index tracking",
+      "text": "Track last too-large position and last valid one to count per end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Every subarray is slow."
+    },
+    {
+      "name": "Count at most",
+      "text": "Count subarrays with max at most R minus those at most L-1."
+    },
+    {
+      "name": "Last index",
+      "text": "Track the latest good and bad positions."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "668",
+  "patterns": [
+    {
+      "name": "Binary search on value",
+      "text": "Search the answer range and count entries not exceeding mid.",
+      "subpatterns": []
+    },
+    {
+      "name": "Row-wise counting",
+      "text": "Row i contributes min(mid/i, n) entries.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate table",
+      "text": "Huge."
+    },
+    {
+      "name": "Binary search value",
+      "text": "Count."
+    },
+    {
+      "name": "Row counting",
+      "text": "Fast."
+    }
+  ]
+}

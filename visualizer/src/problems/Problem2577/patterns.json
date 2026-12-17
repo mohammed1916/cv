@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2577",
+  "patterns": [
+    {
+      "name": "Dijkstra on grid",
+      "text": "The earliest arrival time per cell is found with a min-heap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Waiting by back and forth",
+      "text": "Moving back and forth spends two seconds, so arrival is adjusted to match parity.",
+      "subpatterns": [
+        {
+          "name": "Parity fix",
+          "text": "If the wait is odd, add one extra second."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Unit-step BFS ignores the opening times of cells."
+    },
+    {
+      "name": "Dijkstra with times",
+      "text": "Using arrival times as distances respects the constraints."
+    },
+    {
+      "name": "Parity adjustment",
+      "text": "Correct waiting by oscillation and handling the stuck start case completes it."
+    }
+  ]
+}

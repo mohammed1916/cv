@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1691",
+  "patterns": [
+    {
+      "name": "Sort dimensions",
+      "text": "Sort each cuboid internally, then all cuboids."
+    },
+    {
+      "name": "LIS weighted DP",
+      "text": "dp[i] max height ending at i."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try rotations",
+      "text": "Many combinations."
+    },
+    {
+      "name": "Sort-inside insight",
+      "text": "Height is largest side."
+    },
+    {
+      "name": "Weighted LIS",
+      "text": "O(n^2) DP."
+    }
+  ]
+}

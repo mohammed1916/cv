@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "623",
+  "patterns": [
+    {
+      "name": "Depth-targeted BFS",
+      "text": "Walk to depth d-1 and splice in new nodes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rewire children",
+      "text": "New left node takes old left subtree, new right takes old right.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Depth."
+    },
+    {
+      "name": "BFS to depth",
+      "text": "Find level."
+    },
+    {
+      "name": "Rewire children",
+      "text": "Insert."
+    }
+  ]
+}

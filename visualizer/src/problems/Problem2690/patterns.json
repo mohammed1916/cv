@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2690",
+  "patterns": [
+    {
+      "name": "Proxy get trap",
+      "text": "A Proxy intercepts every property access so arbitrary method names can be answered.",
+      "subpatterns": [
+        {
+          "name": "Return a function",
+          "text": "The trap returns a function that, when called, yields the accessed property name."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic property names",
+      "text": "The property key received by the trap is used as the method's output, so no names are defined in advance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Predefine methods",
+      "text": "Explicitly listing methods cannot cover unknown names."
+    },
+    {
+      "name": "Proxy with get handler",
+      "text": "Intercepting access lets any name produce a callable returning itself."
+    }
+  ]
+}

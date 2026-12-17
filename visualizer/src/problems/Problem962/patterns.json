@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "962",
+  "patterns": [
+    {
+      "name": "Decreasing stack of candidates",
+      "text": "Keep indices with strictly smaller values as possible left ends.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reverse sweep pop",
+      "text": "Scan from the right, popping left candidates that the current value can pair with.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Decreasing stack",
+      "text": "Keep candidate left indices."
+    },
+    {
+      "name": "Reverse sweep",
+      "text": "Pop matches from the right."
+    }
+  ]
+}

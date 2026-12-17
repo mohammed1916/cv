@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1154",
+  "similar": [
+    {
+      "number": 1185,
+      "title": "Day of the Week",
+      "relation": "similar_to",
+      "pattern": "calendar arithmetic"
+    },
+    {
+      "number": 1360,
+      "title": "Number of Days Between Two Dates",
+      "relation": "similar_to",
+      "pattern": "day counting with leap years"
+    }
+  ]
+}

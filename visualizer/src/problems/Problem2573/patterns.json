@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2573",
+  "patterns": [
+    {
+      "name": "Greedy construction",
+      "text": "Each position either matches an earlier position with lcp>0 or takes the next new letter.",
+      "subpatterns": []
+    },
+    {
+      "name": "LCP verification",
+      "text": "Recomputing the LCP table from the built string checks consistency.",
+      "subpatterns": [
+        {
+          "name": "Backward DP",
+          "text": "lcp[i][j] = s[i]==s[j] ? lcp[i+1][j+1]+1 : 0."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all strings",
+      "text": "Brute force over alphabets is impossible."
+    },
+    {
+      "name": "Assign letters greedily",
+      "text": "Using lcp[i][j]>0 as equality builds the smallest candidate."
+    },
+    {
+      "name": "Verify table",
+      "text": "An O(n^2) recompute rejects inconsistent inputs."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "51",
+  "patterns": [
+    {
+      "name": "Row-by-row backtracking",
+      "text": "Place one item per row and recurse only into safe squares, undoing the choice when a row has no valid option.",
+      "subpatterns": [
+        {
+          "name": "Column and diagonal sets",
+          "text": "Track used columns and both diagonal directions."
+        }
+      ]
+    },
+    {
+      "name": "Constraint sets for pruning",
+      "text": "Track occupied columns and diagonals in sets or boolean arrays so each safety check is constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all boards",
+      "text": "Placing queens anywhere is astronomically large."
+    },
+    {
+      "name": "One queen per row",
+      "text": "Row-by-row placement removes row conflicts."
+    },
+    {
+      "name": "Constant-time conflict checks",
+      "text": "Sets for columns and diagonals prune each placement instantly."
+    }
+  ]
+}

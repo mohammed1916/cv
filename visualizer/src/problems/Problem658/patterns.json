@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "658",
+  "patterns": [
+    {
+      "name": "Window binary search",
+      "text": "Binary search the left edge of a length-k window by comparing distances at both ends.",
+      "subpatterns": []
+    },
+    {
+      "name": "Shrink from ends",
+      "text": "Alternatively drop the farther end until k elements remain.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort by distance",
+      "text": "Slow."
+    },
+    {
+      "name": "Binary search window",
+      "text": "Start."
+    },
+    {
+      "name": "Shrink ends",
+      "text": "Alternative."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1693",
+  "patterns": [
+    {
+      "name": "Distinct count per group",
+      "text": "Count distinct ids per date and maker."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join the tables",
+      "text": "Bring the needed rows together before any counting."
+    },
+    {
+      "name": "Group and aggregate",
+      "text": "Collapse rows per key so each answer row is one summary."
+    }
+  ]
+}

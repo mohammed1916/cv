@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1734",
+  "patterns": [
+    {
+      "name": "XOR tricks",
+      "text": "Total XOR minus odd-indexed encoded gives first."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try first values",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "XOR of all 1..n",
+      "text": "Find first, then decode."
+    }
+  ]
+}

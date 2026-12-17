@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1795",
+  "patterns": [
+    {
+      "name": "Unpivot",
+      "text": "Union a select per store column, dropping nulls.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Select columns",
+      "text": "Wrong shape."
+    },
+    {
+      "name": "UNION per store",
+      "text": "Row per store."
+    }
+  ]
+}

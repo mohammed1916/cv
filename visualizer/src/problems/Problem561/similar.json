@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "561",
+  "similar": [
+    {
+      "number": 1913,
+      "title": "Maximum Product Difference Between Two Pairs",
+      "relation": "similar_to",
+      "pattern": "sort then pair greedily"
+    },
+    {
+      "number": 881,
+      "title": "Boats to Save People",
+      "relation": "similar_to",
+      "pattern": "sort and pair"
+    }
+  ]
+}

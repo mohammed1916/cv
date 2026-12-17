@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "338",
+  "patterns": [
+    {
+      "name": "DP on bits",
+      "text": "Bits of i equal bits of i shifted right plus its lowest bit.",
+      "subpatterns": [
+        {
+          "name": "Drop lowest bit",
+          "text": "Bits of i equal bits of i shifted plus last bit."
+        }
+      ]
+    },
+    {
+      "name": "Clear lowest bit",
+      "text": "Alternatively bits of i is one plus bits of i AND (i-1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count each",
+      "text": "n log n."
+    },
+    {
+      "name": "DP",
+      "text": "Linear."
+    },
+    {
+      "name": "Clear lowest",
+      "text": "Alternative."
+    }
+  ]
+}

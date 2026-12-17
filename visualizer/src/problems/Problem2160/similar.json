@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2160",
+  "similar": [
+    {
+      "number": 2578,
+      "title": "Split With Minimum Sum",
+      "relation": "similar_to",
+      "pattern": "distribute sorted digits"
+    }
+  ]
+}

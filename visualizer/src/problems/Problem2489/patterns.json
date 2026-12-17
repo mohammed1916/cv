@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2489",
+  "patterns": [
+    {
+      "name": "Weighted balance",
+      "text": "Score zeros and ones so a valid substring has total zero.",
+      "subpatterns": [
+        {
+          "name": "Weights from the ratio",
+          "text": "Use num2 for each zero and -num1 for each one."
+        }
+      ]
+    },
+    {
+      "name": "Prefix hash counting",
+      "text": "Count equal prefix balances."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count every substring",
+      "text": "Checking ratios for all substrings is quadratic."
+    },
+    {
+      "name": "Prefix hashing",
+      "text": "Equal balances mark valid substrings, counted in linear time."
+    }
+  ]
+}

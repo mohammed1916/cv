@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2207",
+  "patterns": [
+    {
+      "name": "Greedy insertion",
+      "text": "Put the first char at start or second at end."
+    },
+    {
+      "name": "Running counts",
+      "text": "Count pattern pairs left to right."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every slot",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Best ends",
+      "text": "Insertion at an end is optimal."
+    }
+  ]
+}

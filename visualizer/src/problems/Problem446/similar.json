@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "446",
+  "similar": [
+    {
+      "number": 413,
+      "title": "Arithmetic Slices",
+      "relation": "variation_of",
+      "pattern": "contiguous version"
+    },
+    {
+      "number": 1027,
+      "title": "Longest Arithmetic Subsequence",
+      "relation": "similar_to",
+      "pattern": "difference DP"
+    }
+  ]
+}

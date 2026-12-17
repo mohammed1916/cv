@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1476",
+  "patterns": [
+    {
+      "name": "Lazy update log",
+      "text": "Store updates and resolve queries by checking latest covering update.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direct overwrite",
+      "text": "Write values into the grid for each update.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Overwrite grid",
+      "text": "Simple, costs area per update."
+    },
+    {
+      "name": "Update history",
+      "text": "Queries scan updates newest first; good when updates are few."
+    }
+  ]
+}

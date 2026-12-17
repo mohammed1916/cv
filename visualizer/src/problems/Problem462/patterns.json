@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "462",
+  "patterns": [
+    {
+      "name": "Median minimizes L1",
+      "text": "Sum of absolute differences is smallest at a median value.",
+      "subpatterns": [
+        {
+          "name": "Median target",
+          "text": "The sum of absolute moves is minimised at the median."
+        }
+      ]
+    },
+    {
+      "name": "Quickselect",
+      "text": "Find the median in expected linear time without full sorting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every target",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Median minimizes L1",
+      "text": "Sort and use the middle."
+    },
+    {
+      "name": "Quickselect",
+      "text": "Find the median in linear time."
+    }
+  ]
+}

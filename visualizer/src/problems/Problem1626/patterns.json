@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "1626",
+  "patterns": [
+    {
+      "name": "Sort to fix one dimension",
+      "text": "Sorting players by age (then score) means conflicts can only be checked on the score dimension for any chosen team.",
+      "subpatterns": [
+        {
+          "name": "Tie-break on second key",
+          "text": "Breaking age ties by score guarantees equal-age players never create a false conflict."
+        }
+      ]
+    },
+    {
+      "name": "Weighted LIS dynamic programming",
+      "text": "Each player ends a best team whose total is its own score plus the best compatible earlier team value.",
+      "subpatterns": [
+        {
+          "name": "Quadratic predecessor scan",
+          "text": "Every earlier player with a score not greater than the current one is a valid predecessor."
+        },
+        {
+          "name": "Fenwick prefix maximum",
+          "text": "Indexing by score lets a tree return the best compatible total in logarithmic time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every subset",
+      "text": "Checking all teams for conflicts is exponential and only works for tiny rosters."
+    },
+    {
+      "name": "Sort by age and score",
+      "text": "Ordering removes the age comparison so only scores need to be non-decreasing in the chosen sequence."
+    },
+    {
+      "name": "Quadratic weighted DP",
+      "text": "Storing the best total ending at each player turns the search into an LIS-style recurrence."
+    },
+    {
+      "name": "Prefix-maximum tree",
+      "text": "A Fenwick tree over scores replaces the inner loop when the roster is large."
+    }
+  ]
+}

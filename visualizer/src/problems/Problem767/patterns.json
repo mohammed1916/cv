@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "767",
+  "patterns": [
+    {
+      "name": "Feasibility by max count",
+      "text": "Impossible if the top frequency exceeds half rounded up.",
+      "subpatterns": []
+    },
+    {
+      "name": "Even-odd placement",
+      "text": "Fill even indices with the most frequent letter first, then the rest.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try arrangements",
+      "text": "Permutations are too many."
+    },
+    {
+      "name": "Feasibility",
+      "text": "Fail if a letter appears more than half the length, rounded up."
+    },
+    {
+      "name": "Even then odd",
+      "text": "Place the most frequent letter on even slots, then fill the rest."
+    }
+  ]
+}

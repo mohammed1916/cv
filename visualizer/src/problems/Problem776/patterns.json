@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "776",
+  "patterns": [
+    {
+      "name": "Recursive split",
+      "text": "Split a subtree into <= and > parts and reattach one half to the root.",
+      "subpatterns": []
+    },
+    {
+      "name": "BST ordering",
+      "text": "Value comparison decides which side to descend.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect and rebuild",
+      "text": "Rebuilding trees from values is wasteful."
+    },
+    {
+      "name": "Recursive split",
+      "text": "Split the subtree on the side that straddles the target."
+    },
+    {
+      "name": "Reattach",
+      "text": "Hook the returned halves to keep BST order."
+    }
+  ]
+}

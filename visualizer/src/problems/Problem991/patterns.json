@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "991",
+  "patterns": [
+    {
+      "name": "Work backwards",
+      "text": "From the target, halve when even or add one when odd until below start.",
+      "subpatterns": []
+    },
+    {
+      "name": "Finish with decrements",
+      "text": "Once below start, the remaining gap is pure subtraction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Forward search",
+      "text": "Too large."
+    },
+    {
+      "name": "Backward",
+      "text": "Halve target."
+    }
+  ]
+}

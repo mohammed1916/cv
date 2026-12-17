@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2156",
+  "patterns": [
+    {
+      "name": "Rolling hash",
+      "text": "Slide a fixed-length polynomial hash in O(1) per step.",
+      "subpatterns": [
+        {
+          "name": "Reverse rolling",
+          "text": "Roll from the right so the new char multiplies by power^0 and no modular division is needed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hash each window",
+      "text": "O(nk) recomputation."
+    },
+    {
+      "name": "Roll left-to-right",
+      "text": "Needs modular inverse which may not exist."
+    },
+    {
+      "name": "Roll right-to-left",
+      "text": "Removing the far char by a precomputed power avoids division."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1122",
+  "patterns": [
+    {
+      "name": "Counting array",
+      "text": "Count every value first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered emission",
+      "text": "Emit listed values in given order, then the rest ascending.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count values",
+      "text": "Tally every value."
+    },
+    {
+      "name": "Ordered emission",
+      "text": "Emit by the second array's order, then leftovers ascending."
+    }
+  ]
+}

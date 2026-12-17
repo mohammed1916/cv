@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "8",
+  "similar": [
+    { "number": 65, "title": "Valid Number", "relation": "similar_to", "pattern": "scanning a string through a set of allowed shapes with explicit states" },
+    { "number": 7, "title": "Reverse Integer", "relation": "similar_to", "pattern": "accumulating digits with an overflow bound" },
+    { "number": 13, "title": "Roman to Integer", "relation": "similar_to", "pattern": "single left-to-right scan that accumulates a numeric value from characters" }
+  ]
+}

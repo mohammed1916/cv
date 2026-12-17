@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1443",
+  "similar": [
+    {
+      "number": 1376,
+      "title": "Time Needed to Inform All Employees",
+      "relation": "similar_to",
+      "pattern": "tree DFS aggregation"
+    },
+    {
+      "number": 1377,
+      "title": "Frog Position After T Seconds",
+      "relation": "similar_to",
+      "pattern": "undirected tree DFS"
+    }
+  ]
+}

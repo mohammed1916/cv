@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1882",
+  "patterns": [
+    {
+      "name": "Two heaps",
+      "text": "Free servers ordered by weight and index; busy servers ordered by finish time.",
+      "subpatterns": [
+        {
+          "name": "Jump time when all busy",
+          "text": "Advance the clock to the earliest finish if no server is free."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan servers per task",
+      "text": "Linear search per task; quadratic."
+    },
+    {
+      "name": "Free and busy heaps",
+      "text": "Release finished servers and pick the best free one in log time."
+    }
+  ]
+}

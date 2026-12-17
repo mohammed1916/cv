@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "821",
+  "patterns": [
+    {
+      "name": "Two-direction pass",
+      "text": "Sweep left and right tracking the last target position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Take minimum",
+      "text": "Each index keeps the smaller distance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search per index",
+      "text": "Scan for nearest char."
+    },
+    {
+      "name": "Two passes",
+      "text": "Compute distances left and right."
+    },
+    {
+      "name": "Take min",
+      "text": "Combine passes."
+    }
+  ]
+}

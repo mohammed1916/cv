@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1639",
+  "patterns": [
+    {
+      "name": "Column frequency precomputation",
+      "text": "Since all words share a length, count each letter per column once so choices are aggregated.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-index counting DP",
+      "text": "State pairs a target position with a column; skip the column or use it with its letter count.",
+      "subpatterns": [
+        {
+          "name": "Rolling one-dimensional table",
+          "text": "Iterating target positions backwards lets one array hold the table."
+        }
+      ]
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Counts grow fast so every addition and product is taken modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive choice per column",
+      "text": "Trying every word per column is exponential."
+    },
+    {
+      "name": "Memoise target and column",
+      "text": "Caching each state removes repeats but still loops over words."
+    },
+    {
+      "name": "Use column letter counts",
+      "text": "Multiplying by the frequency of the needed letter collapses the word loop."
+    }
+  ]
+}

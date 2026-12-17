@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1014",
+  "patterns": [
+    {
+      "name": "Split the score",
+      "text": "Separate into a term on the left index and a term on the right index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Running best left",
+      "text": "Track the best left term seen so far while scanning right.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairs",
+      "text": "Brute."
+    },
+    {
+      "name": "Split score",
+      "text": "Track best left."
+    }
+  ]
+}

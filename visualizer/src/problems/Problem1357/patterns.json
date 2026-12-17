@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1357",
+  "patterns": [
+    {
+      "name": "Counter state",
+      "text": "Keep a running customer count and apply the discount whenever it hits a multiple of n."
+    },
+    {
+      "name": "Price lookup map",
+      "text": "Map product ids to prices for constant-time bill computation."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute customer index",
+      "text": "Counting customers each call is unnecessary."
+    },
+    {
+      "name": "Running counter",
+      "text": "A counter modulo n tells which customer gets the discount."
+    },
+    {
+      "name": "Price map",
+      "text": "A hash map makes each bill total linear in its items."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "917",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Move inward skipping non-letters and swap letters.",
+      "subpatterns": []
+    },
+    {
+      "name": "In-place swap",
+      "text": "Work on a char array.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Reverse",
+      "text": "Letters only."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Swap."
+    }
+  ]
+}

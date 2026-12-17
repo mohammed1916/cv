@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "655",
+  "patterns": [
+    {
+      "name": "Height-sized grid",
+      "text": "Grid width is 2^h - 1, so compute height first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Midpoint recursion",
+      "text": "Place each node at the middle of its column range and split the range for children.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute height",
+      "text": "Size."
+    },
+    {
+      "name": "Grid",
+      "text": "Width."
+    },
+    {
+      "name": "Midpoint recursion",
+      "text": "Place."
+    }
+  ]
+}

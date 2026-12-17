@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "64",
+  "similar": [
+    { "number": 62, "title": "Unique Paths", "relation": "similar_to", "pattern": "the same right-and-down grid recurrence" },
+    { "number": 931, "title": "Minimum Falling Path Sum", "relation": "similar_to", "pattern": "cheapest path accumulated row by row" },
+    { "number": 120, "title": "Triangle", "relation": "similar_to", "pattern": "minimum cost path built from the cheaper predecessor" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "960",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "variation_of",
+      "pattern": "LIS over columns"
+    },
+    {
+      "number": 955,
+      "title": "Delete Columns to Make Sorted II",
+      "relation": "variation_of",
+      "pattern": "column deletion"
+    }
+  ]
+}

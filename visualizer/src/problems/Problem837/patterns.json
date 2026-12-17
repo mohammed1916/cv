@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "837",
+  "patterns": [
+    {
+      "name": "Probability DP",
+      "text": "dp[i] is average of previous maxPts values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sliding window sum",
+      "text": "Maintain the sum of active states.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Simulate draws."
+    },
+    {
+      "name": "Probability DP",
+      "text": "Compute by score."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Maintain window sums."
+    }
+  ]
+}

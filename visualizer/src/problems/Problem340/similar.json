@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "340",
+  "similar": [
+    {
+      "number": 159,
+      "title": "Longest Substring with At Most Two Distinct Characters",
+      "relation": "variation_of",
+      "pattern": "k equals two"
+    },
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "sliding window"
+    },
+    {
+      "number": 904,
+      "title": "Fruit Into Baskets",
+      "relation": "similar_to",
+      "pattern": "two-type window"
+    }
+  ]
+}
+

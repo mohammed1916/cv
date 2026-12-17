@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2208",
+  "patterns": [
+    {
+      "name": "Greedy max-heap",
+      "text": "Always halve the current largest."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort repeatedly",
+      "text": "Slow."
+    },
+    {
+      "name": "Heap",
+      "text": "log n per operation."
+    }
+  ]
+}

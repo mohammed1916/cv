@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "513",
+  "patterns": [
+    {
+      "name": "Level-order BFS",
+      "text": "Process the tree level by level and remember the first node of each level, so the last remembered value is the bottom-left one.",
+      "subpatterns": [
+        {
+          "name": "Queue size per level",
+          "text": "Reading the queue length at each level's start separates levels cleanly."
+        }
+      ]
+    },
+    {
+      "name": "Right-to-left trick",
+      "text": "Enqueue the right child before the left so the very last node dequeued is the leftmost node of the deepest row.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track depth in DFS",
+      "text": "A depth-first walk visiting left first and recording the first node at each new depth works."
+    },
+    {
+      "name": "Level-order BFS",
+      "text": "Breadth-first search makes the first node of the last level easy to identify."
+    },
+    {
+      "name": "Right-to-left BFS",
+      "text": "Reversing child order means the final dequeued node is the answer with no level bookkeeping."
+    }
+  ]
+}

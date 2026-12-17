@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1982",
+  "patterns": [
+    {
+      "name": "Recover via difference",
+      "text": "Smallest difference reveals an element magnitude.",
+      "subpatterns": []
+    },
+    {
+      "name": "Multiset splitting",
+      "text": "Split sums into with and without that element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "Exponential."
+    },
+    {
+      "name": "Recursive splitting",
+      "text": "Peel one element each round."
+    }
+  ]
+}

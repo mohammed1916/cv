@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "21",
+  "similar": [
+    { "number": 23, "title": "Merge k Sorted Lists", "relation": "variation_of", "pattern": "the same ordered merge generalised from two lists to many" },
+    { "number": 88, "title": "Merge Sorted Array", "relation": "similar_to", "pattern": "merging two sorted sequences by repeatedly taking the smaller head" },
+    { "number": 2, "title": "Add Two Numbers", "relation": "similar_to", "pattern": "walking two linked lists together and building a new chain" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1592",
+  "similar": [
+    {
+      "number": 68,
+      "title": "Text Justification",
+      "relation": "similar_to",
+      "pattern": "distributing spaces evenly between words"
+    }
+  ]
+}

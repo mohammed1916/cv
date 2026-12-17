@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1025",
+  "patterns": [
+    {
+      "name": "Parity insight",
+      "text": "Even starting values win by always moving to odd.",
+      "subpatterns": []
+    },
+    {
+      "name": "Win/lose DP",
+      "text": "A state wins if some move reaches a losing state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Game moves."
+    },
+    {
+      "name": "Parity",
+      "text": "Even wins."
+    }
+  ]
+}

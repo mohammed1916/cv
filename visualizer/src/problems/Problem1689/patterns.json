@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1689",
+  "patterns": [
+    {
+      "name": "Max digit observation",
+      "text": "Answer equals the largest digit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subtract greedily",
+      "text": "Repeatedly remove a deci-binary number."
+    },
+    {
+      "name": "Max digit",
+      "text": "Each number contributes at most 1 per digit."
+    }
+  ]
+}

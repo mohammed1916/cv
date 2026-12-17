@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2073",
+  "patterns": [
+    {
+      "name": "Queue simulation",
+      "text": "Rotate people until the target finishes."
+    },
+    {
+      "name": "Direct counting",
+      "text": "Each person ahead contributes min(t, need), behind min(t, need-1)."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate queue",
+      "text": "Works but costs sum of tickets."
+    },
+    {
+      "name": "Closed form",
+      "text": "One pass using min contributions."
+    }
+  ]
+}

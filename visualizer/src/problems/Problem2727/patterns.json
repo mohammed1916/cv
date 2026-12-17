@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "2727",
+  "patterns": [
+    {
+      "name": "Early-exit key scan",
+      "text": "Starting to iterate over keys and returning false on the very first one answers emptiness without counting every key.",
+      "subpatterns": [
+        {
+          "name": "for-in short circuit",
+          "text": "A loop that returns immediately inside its body runs at most once."
+        }
+      ]
+    },
+    {
+      "name": "Uniform object and array handling",
+      "text": "Arrays and plain objects both expose enumerable own keys, so one check covers both input shapes.",
+      "subpatterns": [
+        {
+          "name": "Length shortcut",
+          "text": "Checking Object.keys length works too but builds the full key list first."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build all keys",
+      "text": "Collecting every key into a list and checking its length is correct but uses memory proportional to the object size."
+    },
+    {
+      "name": "Stop at first key",
+      "text": "Returning as soon as any key is seen gives a constant-time answer for non-empty inputs."
+    }
+  ]
+}

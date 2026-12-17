@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "1553",
+  "patterns": [
+    {
+      "name": "Memoised recursion",
+      "text": "The minimum days for n is computed from smaller values and cached in a hash map because only a few distinct states appear.",
+      "subpatterns": [
+        {
+          "name": "Sparse state map",
+          "text": "A dictionary stores only reached values instead of an array of size n."
+        }
+      ]
+    },
+    {
+      "name": "Unit steps only to reach divisibility",
+      "text": "It is never better to subtract one more times than needed to reach a multiple of two or three, so those steps are folded into the remainder.",
+      "subpatterns": [
+        {
+          "name": "Two-branch recurrence",
+          "text": "The answer is one plus the better of n%2 + f(n/2) and n%3 + f(n/3)."
+        }
+      ]
+    },
+    {
+      "name": "Logarithmic state space",
+      "text": "Because every branch divides by two or three, the number of distinct states is polylogarithmic in n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain DP over 1..n",
+      "text": "A table for every value up to n is correct but impossible for very large n."
+    },
+    {
+      "name": "BFS over operations",
+      "text": "Breadth-first search finds the minimum but still explores too many states."
+    },
+    {
+      "name": "Fold the minus-one steps",
+      "text": "Charging the remainder before dividing leaves only two branches per state."
+    },
+    {
+      "name": "Memoise the two branches",
+      "text": "Caching results makes the reachable states tiny and the solution fast."
+    }
+  ]
+}

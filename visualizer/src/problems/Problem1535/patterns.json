@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1535",
+  "patterns": [
+    {
+      "name": "Champion streak",
+      "text": "Track current winner and win count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate queue",
+      "text": "Slow for large k."
+    },
+    {
+      "name": "One pass",
+      "text": "Max element wins if not earlier."
+    }
+  ]
+}

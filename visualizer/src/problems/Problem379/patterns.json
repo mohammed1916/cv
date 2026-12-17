@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "379",
+  "patterns": [
+    {
+      "name": "Free queue",
+      "text": "Keep unused numbers in a queue for constant-time allocation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Membership array",
+      "text": "A boolean array answers availability checks and guards double release.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for free number",
+      "text": "Searching linearly for a free slot is slow."
+    },
+    {
+      "name": "Free queue",
+      "text": "Hand out numbers from a queue of released ones."
+    },
+    {
+      "name": "Membership array",
+      "text": "A boolean array answers availability checks."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "53",
+  "patterns": [
+    {
+      "name": "Kadane's running state",
+      "text": "Keep the best sum of a segment ending at the current index, either extending the previous segment or starting fresh.",
+      "subpatterns": [
+        {
+          "name": "Extend or restart",
+          "text": "Continue the current sum or start again at this element."
+        }
+      ]
+    },
+    {
+      "name": "Track a global and a local best",
+      "text": "Store the best answer seen so far separately from the running value so a negative prefix never hides a later peak.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every subarray",
+      "text": "Cubic or quadratic scanning is too slow."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Best sum minus smallest prefix is linear."
+    },
+    {
+      "name": "Kadane's scan",
+      "text": "Keeping a running best sum ending here finishes in one pass."
+    }
+  ]
+}

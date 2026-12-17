@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "136",
+  "similar": [
+    {
+      "number": 137,
+      "title": "Single Number II",
+      "relation": "variation_of",
+      "pattern": "others appear thrice"
+    },
+    {
+      "number": 260,
+      "title": "Single Number III",
+      "relation": "variation_of",
+      "pattern": "two singles"
+    },
+    {
+      "number": 268,
+      "title": "Missing Number",
+      "relation": "similar_to",
+      "pattern": "XOR cancellation"
+    }
+  ]
+}

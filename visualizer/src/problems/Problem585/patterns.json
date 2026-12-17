@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "585",
+  "patterns": [
+    {
+      "name": "Count via window",
+      "text": "Use COUNT windows partitioned by the 2015 value and by the latitude-longitude pair to label each policy with how many share each property.",
+      "subpatterns": [
+        {
+          "name": "Grouped subquery alternative",
+          "text": "IN subqueries over grouped counts express the same membership tests without windows."
+        }
+      ]
+    },
+    {
+      "name": "Combine conditions",
+      "text": "Keep policies whose 2015 value is shared by another holder but whose location is unique, then sum their 2016 values and round the total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subqueries",
+      "text": "Separate correlated subqueries per row work but repeat scans."
+    },
+    {
+      "name": "Window counts",
+      "text": "Two partitioned counts label every row with both properties in one pass."
+    },
+    {
+      "name": "Filter and sum",
+      "text": "Applying both conditions and summing the 2016 values gives the rounded answer."
+    }
+  ]
+}

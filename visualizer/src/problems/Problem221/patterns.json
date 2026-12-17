@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "221",
+  "patterns": [
+    {
+      "name": "Square DP",
+      "text": "A cell's square side is one plus the minimum of its top, left and diagonal.",
+      "subpatterns": [
+        {
+          "name": "Min of three neighbours",
+          "text": "Square size grows from top, left and diagonal."
+        }
+      ]
+    },
+    {
+      "name": "Row compression",
+      "text": "Only the previous row of DP values is needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every square",
+      "text": "Too slow."
+    },
+    {
+      "name": "Square DP",
+      "text": "Quadratic table."
+    },
+    {
+      "name": "Row compression",
+      "text": "One row of state."
+    }
+  ]
+}

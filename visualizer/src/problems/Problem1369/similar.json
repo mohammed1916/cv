@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1369",
+  "similar": [
+    {
+      "number": 1321,
+      "title": "Restaurant Growth",
+      "relation": "similar_to",
+      "pattern": "window functions over dates"
+    }
+  ]
+}

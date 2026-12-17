@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1098",
+  "patterns": [
+    {
+      "name": "Date window join",
+      "text": "Left join orders restricted to the last year.",
+      "subpatterns": []
+    },
+    {
+      "name": "Filter old items",
+      "text": "Exclude books available for under a month and keep those with low sales.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Date window",
+      "text": "Exclude books available for less than a month."
+    },
+    {
+      "name": "Sum recent sales",
+      "text": "Keep books with fewer than ten copies sold in the last year."
+    }
+  ]
+}

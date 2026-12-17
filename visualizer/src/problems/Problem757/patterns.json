@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "757",
+  "patterns": [
+    {
+      "name": "Sort by end",
+      "text": "Sort by right end (ties: larger start first) so picks at the right edge serve the most later intervals.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track last two picks",
+      "text": "Keep the two largest chosen points to know how many each interval already contains.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pick many points",
+      "text": "Greedy without ordering wastes picks."
+    },
+    {
+      "name": "Sort by end",
+      "text": "Handle intervals that end earliest first."
+    },
+    {
+      "name": "Track last two",
+      "text": "Add points at the end only when an interval lacks two picks."
+    }
+  ]
+}

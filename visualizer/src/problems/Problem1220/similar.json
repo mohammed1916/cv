@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1220",
+  "similar": [
+    {
+      "number": 935,
+      "title": "Knight Dialer",
+      "relation": "similar_to",
+      "pattern": "transition-count DP"
+    },
+    {
+      "number": 1641,
+      "title": "Count Sorted Vowel Strings",
+      "relation": "similar_to",
+      "pattern": "vowel string counting"
+    }
+  ]
+}

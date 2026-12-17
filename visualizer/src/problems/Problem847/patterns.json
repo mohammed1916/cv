@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "847",
+  "patterns": [
+    {
+      "name": "BFS on (node, mask)",
+      "text": "State tracks the current node and visited set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Multi-source start",
+      "text": "Begin from every node simultaneously.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "BFS state",
+      "text": "Use node and visited mask."
+    },
+    {
+      "name": "Multi-source",
+      "text": "Start from all nodes."
+    }
+  ]
+}

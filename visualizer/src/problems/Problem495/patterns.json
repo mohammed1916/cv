@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "495",
+  "patterns": [
+    {
+      "name": "Overlap clipping",
+      "text": "Each event adds the smaller of the duration and the gap to the next event.",
+      "subpatterns": []
+    },
+    {
+      "name": "Linear sweep",
+      "text": "Process sorted times once, adding the full duration for the last.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Mark each second",
+      "text": "Slow."
+    },
+    {
+      "name": "Overlap clipping",
+      "text": "Add min(duration, gap)."
+    },
+    {
+      "name": "Linear sweep",
+      "text": "One pass."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1037",
+  "patterns": [
+    {
+      "name": "Cross product test",
+      "text": "Points are a boomerang when the cross product is non-zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Integer arithmetic",
+      "text": "Avoid slopes and division.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check",
+      "text": "Collinear."
+    },
+    {
+      "name": "Cross product",
+      "text": "Area test."
+    }
+  ]
+}

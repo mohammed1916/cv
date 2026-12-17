@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2148",
+  "similar": [
+    {
+      "number": 1365,
+      "title": "How Many Numbers Are Smaller Than the Current Number",
+      "relation": "similar_to",
+      "pattern": "compare against other values"
+    }
+  ]
+}

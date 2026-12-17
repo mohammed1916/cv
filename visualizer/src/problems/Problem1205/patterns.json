@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1205",
+  "patterns": [
+    {
+      "name": "Union events",
+      "text": "Combine approved transactions and chargebacks as separate tagged rows.",
+      "subpatterns": []
+    },
+    {
+      "name": "Group by month and country",
+      "text": "Sum counts and amounts conditionally per tag.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Union events",
+      "text": "Combine approvals and chargebacks."
+    },
+    {
+      "name": "Group",
+      "text": "Aggregate by month and country."
+    }
+  ]
+}

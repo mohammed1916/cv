@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "636",
+  "patterns": [
+    {
+      "name": "Call stack",
+      "text": "Push on start, pop on end, crediting elapsed time to the top.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pause parent",
+      "text": "Track previous timestamp so nested calls pause the caller.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Interval tracking",
+      "text": "Hard."
+    },
+    {
+      "name": "Call stack",
+      "text": "Nesting."
+    },
+    {
+      "name": "Pause parent",
+      "text": "Exclusive time."
+    }
+  ]
+}

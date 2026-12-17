@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1851",
+  "similar": [
+    {
+      "number": 2251,
+      "title": "Number of Flowers in Full Bloom",
+      "relation": "similar_to",
+      "pattern": "offline queries against intervals"
+    },
+    {
+      "number": 1847,
+      "title": "Closest Room",
+      "relation": "similar_to",
+      "pattern": "sort queries offline and add candidates incrementally"
+    },
+    {
+      "number": 2070,
+      "title": "Most Beautiful Item for Each Query",
+      "relation": "similar_to",
+      "pattern": "sorted queries with a growing candidate set"
+    }
+  ]
+}

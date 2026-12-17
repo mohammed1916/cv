@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "425",
+  "similar": [
+    {
+      "number": 422,
+      "title": "Valid Word Square",
+      "relation": "similar_to",
+      "pattern": "symmetric grids"
+    },
+    {
+      "number": 212,
+      "title": "Word Search II",
+      "relation": "similar_to",
+      "pattern": "trie-guided backtracking"
+    }
+  ]
+}

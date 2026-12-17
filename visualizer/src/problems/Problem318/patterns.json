@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "318",
+  "patterns": [
+    {
+      "name": "Letter bitmask",
+      "text": "Encode each word's letter set as a 26-bit integer.",
+      "subpatterns": [
+        {
+          "name": "Letter masks",
+          "text": "Disjoint words share no bits."
+        }
+      ]
+    },
+    {
+      "name": "Disjoint test",
+      "text": "Two words share no letters when the AND of their masks is zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare letters",
+      "text": "Slow."
+    },
+    {
+      "name": "Bitmasks",
+      "text": "Fast test."
+    },
+    {
+      "name": "Disjoint test",
+      "text": "AND equals zero."
+    }
+  ]
+}

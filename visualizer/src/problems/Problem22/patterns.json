@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "22",
+  "patterns": [
+    {
+      "name": "Pruned backtracking",
+      "text": "Only add an opening bracket while the count is below the limit, and a closing bracket only when it does not exceed the openings. Invalid branches are never explored.",
+      "subpatterns": [
+        {
+          "name": "Open and close counts",
+          "text": "Add an opener while any remain and a closer only when it stays balanced."
+        }
+      ]
+    },
+    {
+      "name": "Counter state instead of a stack",
+      "text": "Two counters capture the balance state, so the recursion carries only the current string and the two numbers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all strings",
+      "text": "Building every bracket string and filtering is exponential waste."
+    },
+    {
+      "name": "Validate as you go",
+      "text": "Rejecting a string the moment it breaks prunes early."
+    },
+    {
+      "name": "Count-guided backtracking",
+      "text": "Using open and close counters only builds valid strings."
+    }
+  ]
+}

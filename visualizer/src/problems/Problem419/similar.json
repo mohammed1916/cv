@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "419",
+  "similar": [
+    {
+      "number": 200,
+      "title": "Number of Islands",
+      "relation": "similar_to",
+      "pattern": "counting components"
+    },
+    {
+      "number": 695,
+      "title": "Max Area of Island",
+      "relation": "similar_to",
+      "pattern": "grid components"
+    }
+  ]
+}

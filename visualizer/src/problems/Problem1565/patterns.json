@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1565",
+  "patterns": [
+    {
+      "name": "Group by month",
+      "text": "Dates are formatted into a year-month string and grouped so each month gets one output row.",
+      "subpatterns": [
+        {
+          "name": "Date formatting",
+          "text": "DATE_FORMAT or LEFT on the date extracts the month key."
+        }
+      ]
+    },
+    {
+      "name": "Filtered distinct counts",
+      "text": "Only orders above the threshold are kept before counting distinct orders and distinct customers.",
+      "subpatterns": [
+        {
+          "name": "COUNT DISTINCT",
+          "text": "Distinct counting avoids double counting repeat customers within a month."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count everything",
+      "text": "Counting all rows ignores the amount filter and repeat customers."
+    },
+    {
+      "name": "Filter then group",
+      "text": "Applying WHERE before grouping restricts to qualifying orders."
+    },
+    {
+      "name": "Distinct per month",
+      "text": "Counting distinct ids per month key gives the required columns."
+    }
+  ]
+}

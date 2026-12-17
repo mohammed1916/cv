@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "638",
+  "patterns": [
+    {
+      "name": "Memoized DFS",
+      "text": "State is remaining needs vector; try each offer or buy singly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pruning offers",
+      "text": "Skip offers that exceed any need.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all buys",
+      "text": "Exponential."
+    },
+    {
+      "name": "Memoized DFS",
+      "text": "Needs."
+    },
+    {
+      "name": "Prune offers",
+      "text": "Skip."
+    }
+  ]
+}

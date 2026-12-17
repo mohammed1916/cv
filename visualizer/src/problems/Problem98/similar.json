@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "98",
+  "similar": [
+    { "number": 99, "title": "Recover Binary Search Tree", "relation": "similar_to", "pattern": "checking the ordering invariant of a binary search tree" },
+    { "number": 230, "title": "Kth Smallest Element in a BST", "relation": "similar_to", "pattern": "inorder traversal that relies on sorted order" },
+    { "number": 530, "title": "Minimum Absolute Difference in BST", "relation": "similar_to", "pattern": "inorder walk comparing neighbouring values" }
+  ]
+}

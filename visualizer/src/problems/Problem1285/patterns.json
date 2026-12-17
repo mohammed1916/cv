@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1285",
+  "patterns": [
+    {
+      "name": "Gaps and islands",
+      "text": "value minus row number is constant within a consecutive run.",
+      "subpatterns": []
+    },
+    {
+      "name": "Group min/max",
+      "text": "Group by that key and take min and max for each range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Gaps and islands",
+      "text": "Group runs."
+    },
+    {
+      "name": "Min and max",
+      "text": "Report range ends."
+    }
+  ]
+}

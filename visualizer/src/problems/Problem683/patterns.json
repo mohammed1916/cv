@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "683",
+  "patterns": [
+    {
+      "name": "Inverted array",
+      "text": "Store the day each slot blooms, then look for windows of length k+2.",
+      "subpatterns": []
+    },
+    {
+      "name": "Window validation",
+      "text": "A window works if every inside day is later than both endpoints.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate days",
+      "text": "Slow."
+    },
+    {
+      "name": "Inverted array",
+      "text": "Day by position."
+    },
+    {
+      "name": "Window check",
+      "text": "Gaps."
+    }
+  ]
+}

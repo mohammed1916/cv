@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "679",
+  "similar": [
+    {
+      "number": 282,
+      "title": "Expression Add Operators",
+      "relation": "similar_to",
+      "pattern": "insert operators to hit a target"
+    },
+    {
+      "number": 241,
+      "title": "Different Ways to Add Parentheses",
+      "relation": "similar_to",
+      "pattern": "all ways to parenthesise"
+    },
+    {
+      "number": 46,
+      "title": "Permutations",
+      "relation": "similar_to",
+      "pattern": "permutation search"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1487",
+  "similar": [
+    {
+      "number": 609,
+      "title": "Find Duplicate File in System",
+      "relation": "similar_to",
+      "pattern": "name hashing"
+    },
+    {
+      "number": 1436,
+      "title": "Destination City",
+      "relation": "similar_to",
+      "pattern": "hash set lookup"
+    }
+  ]
+}

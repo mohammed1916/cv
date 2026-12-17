@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "325",
+  "patterns": [
+    {
+      "name": "Prefix sum hash map",
+      "text": "Store the first index of each prefix sum; a match with sum minus k gives a subarray.",
+      "subpatterns": [
+        {
+          "name": "Earliest prefix",
+          "text": "Store first index of each prefix sum."
+        }
+      ]
+    },
+    {
+      "name": "Keep earliest index",
+      "text": "Never overwrite an existing prefix entry so subarrays stay as long as possible.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix map",
+      "text": "Linear."
+    },
+    {
+      "name": "Earliest index",
+      "text": "Longest length."
+    }
+  ]
+}

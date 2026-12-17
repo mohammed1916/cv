@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1613",
+  "patterns": [
+    {
+      "name": "Recursive number generation",
+      "text": "A recursive CTE produces every id from 1 to the largest existing customer id.",
+      "subpatterns": [
+        {
+          "name": "Bound by max",
+          "text": "The recursion stops at MAX(customer_id) so no ids beyond the range appear."
+        }
+      ]
+    },
+    {
+      "name": "Anti-join on generated ids",
+      "text": "Generated ids with no matching customer row are the missing ones, found with NOT IN or a LEFT JOIN null test.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered result",
+      "text": "Missing ids are returned in ascending order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Numbers table",
+      "text": "Joining against a fixed numbers table works only if one exists."
+    },
+    {
+      "name": "Recursive CTE",
+      "text": "Generating the sequence on the fly removes that dependency."
+    },
+    {
+      "name": "Anti-join filter",
+      "text": "Keeping only unmatched generated ids gives the gaps directly."
+    }
+  ]
+}

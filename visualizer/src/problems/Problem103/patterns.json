@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "103",
+  "patterns": [
+    {
+      "name": "Level BFS",
+      "text": "Group nodes per level using the queue size.",
+      "subpatterns": [
+        {
+          "name": "Alternate insertion side",
+          "text": "Odd levels fill from the right."
+        }
+      ]
+    },
+    {
+      "name": "Direction toggle",
+      "text": "Flip a flag each level and reverse or fill the level list from the other end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain levels",
+      "text": "Collect normal level order first."
+    },
+    {
+      "name": "Reverse odd levels",
+      "text": "Reversing alternate lists works."
+    },
+    {
+      "name": "Deque insertion",
+      "text": "Inserting at the right end avoids reversal."
+    }
+  ]
+}

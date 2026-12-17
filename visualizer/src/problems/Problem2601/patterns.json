@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2601",
+  "patterns": [
+    {
+      "name": "Sieve of primes",
+      "text": "Precompute primes up to the maximum value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy largest subtraction",
+      "text": "For each element, subtract the largest prime that keeps it above the previous one.",
+      "subpatterns": [
+        {
+          "name": "Binary search primes",
+          "text": "Find the largest valid prime by searching the sorted prime list."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all primes",
+      "text": "Checking each prime per element is slow."
+    },
+    {
+      "name": "Sieve and greedy",
+      "text": "Making each value as small as possible left to right leaves the most room."
+    },
+    {
+      "name": "Binary search",
+      "text": "Searching the prime list speeds each step to O(log P)."
+    }
+  ]
+}

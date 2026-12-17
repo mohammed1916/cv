@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2764",
+  "similar": [
+    {
+      "number": 255,
+      "title": "Verify Preorder Sequence in Binary Search Tree",
+      "relation": "similar_to",
+      "pattern": "validate a preorder order with a stack of ancestors"
+    },
+    {
+      "number": 331,
+      "title": "Verify Preorder Serialization of a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "check if a sequence can be a preorder traversal"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1198",
+  "patterns": [
+    {
+      "name": "Counting occurrences",
+      "text": "Count values across rows; the smallest seen in every row wins.",
+      "subpatterns": []
+    },
+    {
+      "name": "Row pointers",
+      "text": "Advance pointers in sorted rows toward the current maximum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per value",
+      "text": "Count occurrences across rows."
+    },
+    {
+      "name": "First full",
+      "text": "Return the smallest value present in all rows."
+    }
+  ]
+}

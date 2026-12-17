@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1685",
+  "patterns": [
+    {
+      "name": "Prefix sums on sorted data",
+      "text": "Left part contributes i*v - prefix, right part suffix - count*v."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise sums",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "O(n)."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1925",
+  "patterns": [
+    {
+      "name": "Enumerate pairs",
+      "text": "Check whether a*a+b*b is a perfect square within range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Cubic."
+    },
+    {
+      "name": "Pair loop plus sqrt",
+      "text": "Quadratic."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2730",
+  "patterns": [
+    {
+      "name": "Sliding window with a budget",
+      "text": "Grow the right edge and shrink the left edge whenever more than one adjacent equal pair is inside the window.",
+      "subpatterns": [
+        {
+          "name": "Count adjacent duplicates",
+          "text": "The window tracks how many neighbouring equal pairs it contains."
+        },
+        {
+          "name": "Shrink past the old pair",
+          "text": "When a second pair enters, the left edge moves just beyond the first pair."
+        }
+      ]
+    },
+    {
+      "name": "Brute-force verification",
+      "text": "For small inputs every substring can be checked directly, which is a useful baseline for the window answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Testing all substrings and counting pairs costs cubic or quadratic time."
+    },
+    {
+      "name": "Expand from each start",
+      "text": "Extending each start until a second pair appears avoids recounting but is still quadratic."
+    },
+    {
+      "name": "Two-pointer window",
+      "text": "Keeping one pair budget and moving the left pointer forward gives linear time."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "956",
+  "similar": [
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "similar_to",
+      "pattern": "subset-sum DP"
+    },
+    {
+      "number": 1049,
+      "title": "Last Stone Weight II",
+      "relation": "similar_to",
+      "pattern": "balance two groups"
+    }
+  ]
+}

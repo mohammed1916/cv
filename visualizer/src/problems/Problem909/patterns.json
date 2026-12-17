@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "909",
+  "patterns": [
+    {
+      "name": "BFS on squares",
+      "text": "Each roll gives up to six edges; BFS yields the fewest moves.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boustrophedon mapping",
+      "text": "Convert a square number to row and column accounting for alternating direction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search",
+      "text": "Plain BFS."
+    },
+    {
+      "name": "Mapping",
+      "text": "Convert board."
+    }
+  ]
+}

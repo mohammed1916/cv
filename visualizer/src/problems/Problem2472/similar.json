@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2472",
+  "similar": [
+    {
+      "number": 647,
+      "title": "Palindromic Substrings",
+      "relation": "similar_to",
+      "pattern": "expand around centres"
+    },
+    {
+      "number": 435,
+      "title": "Non-overlapping Intervals",
+      "relation": "similar_to",
+      "pattern": "greedy earliest end selection"
+    }
+  ]
+}

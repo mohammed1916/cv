@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1271",
+  "similar": [
+    {
+      "number": 405,
+      "title": "Convert a Number to Hexadecimal",
+      "relation": "variation_of",
+      "pattern": "hex conversion"
+    },
+    {
+      "number": 168,
+      "title": "Excel Sheet Column Title",
+      "relation": "similar_to",
+      "pattern": "base mapping"
+    }
+  ]
+}

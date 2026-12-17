@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1970",
+  "patterns": [
+    {
+      "name": "Binary search on day",
+      "text": "Check reachability via BFS for a given day.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reverse union-find",
+      "text": "Add land backwards until top and bottom connect.",
+      "subpatterns": [
+        {
+          "name": "Virtual top and bottom",
+          "text": "Two extra nodes simplify connection checks."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS each day",
+      "text": "Too slow."
+    },
+    {
+      "name": "Binary search plus BFS",
+      "text": "Log factor."
+    },
+    {
+      "name": "Reverse union-find",
+      "text": "Near linear."
+    }
+  ]
+}

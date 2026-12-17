@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "87",
+  "patterns": [
+    {
+      "name": "Split and swap recursion",
+      "text": "Try every split point, then test both the straight and the swapped pairing of the halves. A substring pair is valid if either pairing matches.",
+      "subpatterns": [
+        {
+          "name": "Swap or not at each cut",
+          "text": "Each split either keeps or swaps the two halves."
+        }
+      ]
+    },
+    {
+      "name": "Memoise on substring pairs",
+      "text": "Cache results by the start positions of both substrings and their length. Many splits revisit the same pair, so the cache removes most of the work.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Trying all splits is exponential."
+    },
+    {
+      "name": "Prune by letters",
+      "text": "Different letter counts stop early."
+    },
+    {
+      "name": "Memoise substrings",
+      "text": "Caching pairs makes it polynomial."
+    }
+  ]
+}

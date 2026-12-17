@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1258",
+  "patterns": [
+    {
+      "name": "Union-find groups",
+      "text": "Union synonym pairs so every word maps to its full equivalence class.",
+      "subpatterns": []
+    },
+    {
+      "name": "Product backtracking",
+      "text": "Replace each word by every member of its sorted group to generate sentences in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Union synonyms",
+      "text": "Group words."
+    },
+    {
+      "name": "Product backtracking",
+      "text": "Generate sorted sentences."
+    }
+  ]
+}

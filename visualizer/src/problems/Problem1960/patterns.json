@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1960",
+  "patterns": [
+    {
+      "name": "Manacher",
+      "text": "Find odd palindrome radii around every centre in linear time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix and suffix best",
+      "text": "Best palindrome ending by i and starting after i, then combine.",
+      "subpatterns": [
+        {
+          "name": "Propagating radii",
+          "text": "Push lengths to neighbours to get prefix maxima."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substring pairs",
+      "text": "Far too slow."
+    },
+    {
+      "name": "Expand around centres",
+      "text": "Quadratic but simple."
+    },
+    {
+      "name": "Manacher plus prefix maxima",
+      "text": "Linear pass combines left and right best."
+    }
+  ]
+}

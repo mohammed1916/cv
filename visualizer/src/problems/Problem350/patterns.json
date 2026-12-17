@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "350",
+  "patterns": [
+    {
+      "name": "Count map",
+      "text": "Count one array and decrement on matches from the other.",
+      "subpatterns": [
+        {
+          "name": "Count map",
+          "text": "Counts allow repeats."
+        }
+      ]
+    },
+    {
+      "name": "Sorted two pointers",
+      "text": "With sorted input walk both arrays, emitting equal pairs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort",
+      "text": "Two pointers."
+    },
+    {
+      "name": "Count map",
+      "text": "Linear."
+    }
+  ]
+}

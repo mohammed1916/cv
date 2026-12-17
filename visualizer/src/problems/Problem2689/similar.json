@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2689",
+  "similar": [
+    {
+      "number": 1545,
+      "title": "Find Kth Bit in Nth Binary String",
+      "relation": "similar_to",
+      "pattern": "indexing into an implicitly concatenated string"
+    }
+  ]
+}

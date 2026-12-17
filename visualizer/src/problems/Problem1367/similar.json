@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1367",
+  "similar": [
+    {
+      "number": 572,
+      "title": "Subtree of Another Tree",
+      "relation": "similar_to",
+      "pattern": "matching a structure within a tree"
+    },
+    {
+      "number": 28,
+      "title": "Find the Index of the First Occurrence in a String",
+      "relation": "similar_to",
+      "pattern": "pattern matching"
+    }
+  ]
+}

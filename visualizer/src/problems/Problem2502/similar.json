@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2502",
+  "similar": [
+    {
+      "number": 2276,
+      "title": "Count Integers in Intervals",
+      "relation": "similar_to",
+      "pattern": "manage occupied ranges"
+    }
+  ]
+}

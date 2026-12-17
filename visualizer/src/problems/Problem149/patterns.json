@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "149",
+  "patterns": [
+    {
+      "name": "Slope hashing per anchor",
+      "text": "For each point, count others by reduced slope fraction.",
+      "subpatterns": [
+        {
+          "name": "Reduced slope keys",
+          "text": "Divide slope parts by their gcd."
+        }
+      ]
+    },
+    {
+      "name": "GCD normalization",
+      "text": "Divide dx and dy by their gcd and fix sign to avoid floating error.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every triple",
+      "text": "Cubic checking is slow."
+    },
+    {
+      "name": "Float slopes",
+      "text": "Doubles lose precision."
+    },
+    {
+      "name": "Gcd-normalised keys",
+      "text": "Exact keys per anchor are quadratic."
+    }
+  ]
+}

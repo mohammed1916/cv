@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "715",
+  "patterns": [
+    {
+      "name": "Disjoint interval set",
+      "text": "Store non-overlapping sorted intervals and merge or split on updates.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered lookup",
+      "text": "Find affected intervals by binary search on their starts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Boolean array",
+      "text": "Marking every number fails for huge ranges."
+    },
+    {
+      "name": "Interval list",
+      "text": "Store disjoint intervals and merge on add."
+    },
+    {
+      "name": "Ordered lookup",
+      "text": "Use sorted keys to find overlapping intervals quickly for add, remove and query."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1620",
+  "similar": [
+    {
+      "number": 1162,
+      "title": "As Far from Land as Possible",
+      "relation": "similar_to",
+      "pattern": "evaluate grid positions by distances"
+    }
+  ]
+}

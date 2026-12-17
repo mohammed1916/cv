@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "583",
+  "patterns": [
+    {
+      "name": "LCS reduction",
+      "text": "Characters kept in both strings form a common subsequence, so the fewest deletions equals both lengths minus twice the longest common subsequence.",
+      "subpatterns": []
+    },
+    {
+      "name": "2D string DP",
+      "text": "Fill a table where each cell holds the answer for a prefix of each string, matching characters extend the diagonal and mismatches take the better neighbour.",
+      "subpatterns": [
+        {
+          "name": "Direct deletion DP",
+          "text": "The table can store deletions directly, adding one when a character is removed from either side."
+        },
+        {
+          "name": "Rolling row",
+          "text": "Only the previous row is needed, reducing memory to one string's length."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Trying to delete from either string at each mismatch is exponential."
+    },
+    {
+      "name": "Memoised prefixes",
+      "text": "Caching by the two prefix lengths removes the repeated subproblems."
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "An iterative prefix table, optionally with a rolling row, gives the count in quadratic time."
+    }
+  ]
+}

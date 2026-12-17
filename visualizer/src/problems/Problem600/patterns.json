@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "600",
+  "patterns": [
+    {
+      "name": "Fibonacci on bit lengths",
+      "text": "Count of length-k binary strings without adjacent ones follows Fibonacci.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit DP on binary",
+      "text": "Walk bits from high to low, adding counts when a 1 can become 0, stopping at two consecutive ones.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each number",
+      "text": "Slow."
+    },
+    {
+      "name": "Fibonacci counts",
+      "text": "By length."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Walk bits."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "61",
+  "patterns": [
+    {
+      "name": "Modular shift",
+      "text": "Only k modulo the length matters, so the rotation point is found from the new tail position.",
+      "subpatterns": [
+        {
+          "name": "Effective shift",
+          "text": "Reduce the shift modulo the length first."
+        }
+      ]
+    },
+    {
+      "name": "Close the cycle",
+      "text": "Link the tail to the head to form a loop, then break it at the computed new tail.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rotate one step at a time",
+      "text": "Repeated single moves cost length times k."
+    },
+    {
+      "name": "Modular shift",
+      "text": "Reducing k makes it linear."
+    },
+    {
+      "name": "Ring and cut",
+      "text": "Close the list into a loop and cut at the new tail."
+    }
+  ]
+}

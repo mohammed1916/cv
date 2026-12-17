@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1428",
+  "patterns": [
+    {
+      "name": "Staircase walk",
+      "text": "Start top-right, move left on 1 and down on 0."
+    },
+    {
+      "name": "Binary search per row",
+      "text": "Each sorted row can be searched for its first 1."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all cells",
+      "text": "Reading every cell is expensive under query limits."
+    },
+    {
+      "name": "Binary search per row",
+      "text": "Each sorted row yields its first one quickly."
+    },
+    {
+      "name": "Staircase walk",
+      "text": "From the top-right corner move left or down."
+    }
+  ]
+}

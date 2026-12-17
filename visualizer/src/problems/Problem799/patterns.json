@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "799",
+  "patterns": [
+    {
+      "name": "Overflow propagation",
+      "text": "Pour all into the top, split excess half to each child.",
+      "subpatterns": []
+    },
+    {
+      "name": "Row DP",
+      "text": "Keep only the current row of amounts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate pours",
+      "text": "Pour glass by glass is too slow."
+    },
+    {
+      "name": "Overflow propagation",
+      "text": "Pass extra to children row by row."
+    },
+    {
+      "name": "Row DP",
+      "text": "Keep one row at a time."
+    }
+  ]
+}

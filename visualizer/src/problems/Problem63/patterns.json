@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "63",
+  "patterns": [
+    {
+      "name": "Blocked cells zero the state",
+      "text": "Set a blocked cell's count to zero so it contributes nothing to cells that depend on it.",
+      "subpatterns": [
+        {
+          "name": "Obstacle gives zero",
+          "text": "A blocked cell contributes no paths."
+        }
+      ]
+    },
+    {
+      "name": "Edge initialisation stops early",
+      "text": "Once a blocked cell appears in the first row or column, every later cell on that edge has no route.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion with blocks",
+      "text": "Plain recursion repeats work."
+    },
+    {
+      "name": "Grid table",
+      "text": "A table with zeroed obstacles counts correctly."
+    },
+    {
+      "name": "Rolling row",
+      "text": "One row of state is enough."
+    }
+  ]
+}

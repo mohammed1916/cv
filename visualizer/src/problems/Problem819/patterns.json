@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "819",
+  "patterns": [
+    {
+      "name": "Normalize tokens",
+      "text": "Lowercase and split on punctuation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counter with ban set",
+      "text": "Skip banned words and take the most frequent.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split words",
+      "text": "Tokenise text."
+    },
+    {
+      "name": "Normalise and count",
+      "text": "Lowercase, strip punctuation, skip banned."
+    }
+  ]
+}

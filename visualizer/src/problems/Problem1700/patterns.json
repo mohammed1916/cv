@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1700",
+  "patterns": [
+    {
+      "name": "Count preferences",
+      "text": "Count who wants each type; stop when the top sandwich has no taker."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Queue simulation",
+      "text": "Rotate until stuck."
+    },
+    {
+      "name": "Counting",
+      "text": "O(n) without rotations."
+    }
+  ]
+}

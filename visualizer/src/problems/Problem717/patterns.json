@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "717",
+  "patterns": [
+    {
+      "name": "Greedy parse",
+      "text": "Advance one step on a 0 and two steps on a 1 until reaching the end.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity of ones",
+      "text": "The ones run immediately before the final 0 decides the last character's type.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse from the start",
+      "text": "Walk through the bits decoding one- and two-bit characters."
+    },
+    {
+      "name": "Parity shortcut",
+      "text": "Only the run of ones before the last zero matters, and its parity decides."
+    }
+  ]
+}

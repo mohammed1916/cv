@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1407",
+  "patterns": [
+    {
+      "name": "Left join sum",
+      "text": "Sum ride distances per user, keeping users without rides."
+    },
+    {
+      "name": "Null to zero",
+      "text": "Use IFNULL/COALESCE and order by distance then name."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum per user",
+      "text": "Left join and sum distances."
+    },
+    {
+      "name": "Default and order",
+      "text": "Turn nulls into zero and sort by distance and name."
+    }
+  ]
+}

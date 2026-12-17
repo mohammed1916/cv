@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1132",
+  "patterns": [
+    {
+      "name": "Daily ratio",
+      "text": "Per day, divide removed spam posts by reported spam posts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Average of ratios",
+      "text": "Average daily percentages afterwards.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Daily ratio",
+      "text": "Compute removal percentage per day."
+    },
+    {
+      "name": "Average",
+      "text": "Average the daily percentages."
+    }
+  ]
+}

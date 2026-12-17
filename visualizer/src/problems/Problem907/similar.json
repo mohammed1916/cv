@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "907",
+  "similar": [
+    {
+      "number": 2104,
+      "title": "Sum of Subarray Ranges",
+      "relation": "variation_of",
+      "pattern": "contribution with stacks"
+    },
+    {
+      "number": 84,
+      "title": "Largest Rectangle in Histogram",
+      "relation": "similar_to",
+      "pattern": "nearest smaller elements"
+    },
+    {
+      "number": 891,
+      "title": "Sum of Subsequence Widths",
+      "relation": "similar_to",
+      "pattern": "contribution technique"
+    }
+  ]
+}

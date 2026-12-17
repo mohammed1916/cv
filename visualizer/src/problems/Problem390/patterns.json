@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "390",
+  "patterns": [
+    {
+      "name": "Track head only",
+      "text": "Keep the first remaining number, the step and count; the head moves when going left or when the count is odd.",
+      "subpatterns": []
+    },
+    {
+      "name": "Halving rounds",
+      "text": "Each pass halves the list and doubles the step, so it finishes in log rounds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate eliminations",
+      "text": "Removing elements from a list is quadratic."
+    },
+    {
+      "name": "Track head only",
+      "text": "Only the first remaining number and the step matter."
+    },
+    {
+      "name": "Halve per round",
+      "text": "Move the head when going left or when the count is odd."
+    }
+  ]
+}

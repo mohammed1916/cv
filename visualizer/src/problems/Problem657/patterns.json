@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "657",
+  "patterns": [
+    {
+      "name": "Displacement counting",
+      "text": "Track net horizontal and vertical change; return true only if both are zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character tally",
+      "text": "Equal counts of opposite moves cancel out.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate moves",
+      "text": "Track."
+    },
+    {
+      "name": "Character tally",
+      "text": "Balanced."
+    }
+  ]
+}

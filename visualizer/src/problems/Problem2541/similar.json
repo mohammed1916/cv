@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2541",
+  "similar": [
+    {
+      "number": 453,
+      "title": "Minimum Moves to Equal Array Elements",
+      "relation": "similar_to",
+      "pattern": "balance of differences"
+    }
+  ]
+}

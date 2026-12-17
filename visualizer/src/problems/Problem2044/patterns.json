@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2044",
+  "patterns": [
+    {
+      "name": "Subset enumeration",
+      "text": "Count subsets reaching the max OR.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtracking",
+      "text": "2^n."
+    },
+    {
+      "name": "DP over OR values",
+      "text": "Count ways per OR."
+    }
+  ]
+}

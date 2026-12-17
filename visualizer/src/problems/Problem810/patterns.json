@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "810",
+  "patterns": [
+    {
+      "name": "XOR invariant",
+      "text": "Starting XOR zero wins immediately.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity argument",
+      "text": "With even length the first player can always avoid losing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Game tree",
+      "text": "Search is exponential."
+    },
+    {
+      "name": "XOR invariant",
+      "text": "A zero XOR wins immediately."
+    },
+    {
+      "name": "Parity",
+      "text": "With even length the first player always wins."
+    }
+  ]
+}

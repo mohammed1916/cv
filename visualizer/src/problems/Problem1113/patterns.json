@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1113",
+  "patterns": [
+    {
+      "name": "Filter by date and action",
+      "text": "Keep reports from the target day.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct count by reason",
+      "text": "Count distinct posts per extra field.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter day",
+      "text": "Keep reports from the given date."
+    },
+    {
+      "name": "Count distinct",
+      "text": "Count distinct posts for each report reason."
+    }
+  ]
+}

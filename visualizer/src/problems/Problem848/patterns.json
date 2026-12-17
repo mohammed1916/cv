@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "848",
+  "patterns": [
+    {
+      "name": "Suffix sum",
+      "text": "Each letter shifts by the sum of later shift values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modulo 26",
+      "text": "Reduce sums to avoid overflow.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Shift each",
+      "text": "Repeated shifts are slow."
+    },
+    {
+      "name": "Suffix sums",
+      "text": "Accumulate shifts."
+    },
+    {
+      "name": "Modulo",
+      "text": "Wrap letters."
+    }
+  ]
+}

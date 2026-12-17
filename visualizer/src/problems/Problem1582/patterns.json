@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1582",
+  "patterns": [
+    {
+      "name": "Row and column aggregates",
+      "text": "Precompute the number of ones in each row and each column so any cell can be tested in constant time.",
+      "subpatterns": [
+        {
+          "name": "Count arrays",
+          "text": "Two arrays sized by rows and columns replace repeated scans of a line."
+        }
+      ]
+    },
+    {
+      "name": "Condition check per cell",
+      "text": "A one is special exactly when its row count and column count both equal one, which is checked in a second pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan row and column per one",
+      "text": "Checking the full row and column for every one costs extra work proportional to the matrix width and height."
+    },
+    {
+      "name": "Precompute counts",
+      "text": "Storing row and column sums once lets each cell be decided in constant time."
+    },
+    {
+      "name": "Second pass test",
+      "text": "Counting cells whose row and column totals are both one gives the answer in linear time over the matrix."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "230",
+  "patterns": [
+    {
+      "name": "Inorder gives sorted order",
+      "text": "The kth visited node in inorder is the answer.",
+      "subpatterns": [
+        {
+          "name": "Inorder count",
+          "text": "The kth inorder node is the answer."
+        }
+      ]
+    },
+    {
+      "name": "Iterative stack",
+      "text": "Stop the traversal early once k nodes are popped.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect list",
+      "text": "Store all values."
+    },
+    {
+      "name": "Recursive inorder",
+      "text": "Stop at k."
+    },
+    {
+      "name": "Iterative stack",
+      "text": "Stop early."
+    }
+  ]
+}

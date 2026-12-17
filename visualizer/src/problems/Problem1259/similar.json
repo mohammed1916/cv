@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1259",
+  "similar": [
+    {
+      "number": 96,
+      "title": "Unique Binary Search Trees",
+      "relation": "similar_to",
+      "pattern": "Catalan-style split DP"
+    },
+    {
+      "number": 22,
+      "title": "Generate Parentheses",
+      "relation": "similar_to",
+      "pattern": "non-crossing pairings"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1677",
+  "patterns": [
+    {
+      "name": "Left join and sum",
+      "text": "Keep every product and sum invoice fields."
+    },
+    {
+      "name": "Null handling",
+      "text": "Coalesce empty sums to zero."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join the tables",
+      "text": "Bring the needed rows together before any counting."
+    },
+    {
+      "name": "Group and aggregate",
+      "text": "Collapse rows per key so each answer row is one summary."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "266",
+  "similar": [
+    {
+      "number": 267,
+      "title": "Palindrome Permutation II",
+      "relation": "variation_of",
+      "pattern": "generate palindromes"
+    },
+    {
+      "number": 409,
+      "title": "Longest Palindrome",
+      "relation": "similar_to",
+      "pattern": "odd count"
+    },
+    {
+      "number": 242,
+      "title": "Valid Anagram",
+      "relation": "similar_to",
+      "pattern": "frequency count"
+    }
+  ]
+}

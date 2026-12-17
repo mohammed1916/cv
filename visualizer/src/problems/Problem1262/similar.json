@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1262",
+  "similar": [
+    {
+      "number": 1590,
+      "title": "Make Sum Divisible by P",
+      "relation": "similar_to",
+      "pattern": "remainder reasoning"
+    },
+    {
+      "number": 974,
+      "title": "Subarray Sums Divisible by K",
+      "relation": "similar_to",
+      "pattern": "modulo states"
+    }
+  ]
+}

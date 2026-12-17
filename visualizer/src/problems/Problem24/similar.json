@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "24",
+  "similar": [
+    { "number": 25, "title": "Reverse Nodes in k-Group", "relation": "similar_to", "pattern": "relinking consecutive groups of nodes in place" },
+    { "number": 206, "title": "Reverse Linked List", "relation": "similar_to", "pattern": "pointer rewiring with a saved next reference" },
+    { "number": 92, "title": "Reverse Linked List II", "relation": "similar_to", "pattern": "reversing one segment of a list with a dummy head" }
+  ]
+}

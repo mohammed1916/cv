@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2552",
+  "patterns": [
+    {
+      "name": "Fix the middle pair",
+      "text": "Enumerating the two middle indices j<k turns a four-index count into a product of two independent counts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix count tables",
+      "text": "Precomputed counts of smaller values to the left and larger values to the right answer each factor in O(1).",
+      "subpatterns": [
+        {
+          "name": "2D prefix counting",
+          "text": "Build less-than counts incrementally while scanning positions."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Four nested loops",
+      "text": "Checking every quadruple is O(n^4) and far too slow."
+    },
+    {
+      "name": "Fix j and k",
+      "text": "Counting valid i and l separately for each middle pair reduces the work to O(n^2) pairs times counting cost."
+    },
+    {
+      "name": "Precompute counts",
+      "text": "Storing left-smaller and right-larger counts makes each pair O(1), giving O(n^2) overall."
+    }
+  ]
+}

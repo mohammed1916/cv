@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1809",
+  "patterns": [
+    {
+      "name": "Anti-join",
+      "text": "Find playback sessions with no ad inside them.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join all",
+      "text": "Wrong."
+    },
+    {
+      "name": "Left join null",
+      "text": "Correct."
+    }
+  ]
+}

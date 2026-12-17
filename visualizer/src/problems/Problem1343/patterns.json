@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1343",
+  "patterns": [
+    {
+      "name": "Fixed window",
+      "text": "Slide a window of size k, adding the entering value and removing the leaving value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Threshold compare",
+      "text": "Compare the window sum with k times the threshold to avoid division.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Window",
+      "text": "Slide the sum."
+    },
+    {
+      "name": "Compare",
+      "text": "Sum against k times threshold."
+    }
+  ]
+}

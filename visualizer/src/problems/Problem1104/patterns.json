@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1104",
+  "patterns": [
+    {
+      "name": "Heap parent",
+      "text": "In normal labeling the parent is label/2.",
+      "subpatterns": [
+        {
+          "name": "Mirror label",
+          "text": "In a zigzag row a label maps to start+end-label."
+        }
+      ]
+    },
+    {
+      "name": "Mirror within level",
+      "text": "Reflect labels via level min+max minus label to account for alternating direction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the tree",
+      "text": "Constructing the tree is unnecessary."
+    },
+    {
+      "name": "Parent and mirror",
+      "text": "Halve the label and mirror within the level to climb to the root."
+    }
+  ]
+}

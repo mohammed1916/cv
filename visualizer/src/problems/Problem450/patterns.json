@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "450",
+  "patterns": [
+    {
+      "name": "Search then splice",
+      "text": "Find the node by comparisons; handle 0 or 1 child directly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Successor replacement",
+      "text": "With two children, copy the in-order successor and delete it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild tree",
+      "text": "Too much work."
+    },
+    {
+      "name": "Search then splice",
+      "text": "Find the node and handle child cases."
+    },
+    {
+      "name": "Successor replacement",
+      "text": "Two children use the inorder successor."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1321",
+  "patterns": [
+    {
+      "name": "Rolling window",
+      "text": "SUM OVER rows between 6 preceding and current.",
+      "subpatterns": []
+    },
+    {
+      "name": "Daily aggregation",
+      "text": "First sum per day, then window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Daily sum",
+      "text": "Aggregate days."
+    },
+    {
+      "name": "Window",
+      "text": "Seven-day rolling totals."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1489",
+  "patterns": [
+    {
+      "name": "Kruskal with union-find",
+      "text": "Build MST weight.",
+      "subpatterns": [
+        {
+          "name": "Exclude edge test",
+          "text": "If weight rises without edge, it is critical."
+        },
+        {
+          "name": "Force edge test",
+          "text": "If forcing it keeps weight, it is pseudo-critical."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Base MST",
+      "text": "Find optimal weight."
+    },
+    {
+      "name": "Per-edge experiments",
+      "text": "Rerun Kruskal excluding or forcing each edge."
+    }
+  ]
+}

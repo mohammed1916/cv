@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1500",
+  "patterns": [
+    {
+      "name": "Id reuse heap",
+      "text": "Min-heap of freed ids.",
+      "subpatterns": []
+    },
+    {
+      "name": "Chunk owner maps",
+      "text": "Map chunk to users holding it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear id search",
+      "text": "Slow."
+    },
+    {
+      "name": "Heap of free ids",
+      "text": "Smallest id fast."
+    },
+    {
+      "name": "Chunk index",
+      "text": "Answer requests by set lookup."
+    }
+  ]
+}

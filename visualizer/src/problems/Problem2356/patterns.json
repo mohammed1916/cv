@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2356",
+  "patterns": [
+    {
+      "name": "Grouped aggregation",
+      "text": "Group rows by teacher and count how many different subjects appear in each group.",
+      "subpatterns": [
+        {
+          "name": "COUNT DISTINCT",
+          "text": "Distinct counting ignores the same subject taught in several departments."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count all rows",
+      "text": "A plain count per teacher overcounts subjects repeated across departments."
+    },
+    {
+      "name": "Count distinct subjects",
+      "text": "Applying DISTINCT inside the count gives each subject exactly once per teacher."
+    }
+  ]
+}

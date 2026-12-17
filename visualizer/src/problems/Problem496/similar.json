@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "496",
+  "similar": [
+    {
+      "number": 503,
+      "title": "Next Greater Element II",
+      "relation": "variation_of",
+      "pattern": "next greater in circular array"
+    },
+    {
+      "number": 739,
+      "title": "Daily Temperatures",
+      "relation": "similar_to",
+      "pattern": "monotonic stack next greater"
+    }
+  ]
+}

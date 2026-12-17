@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "430",
+  "patterns": [
+    {
+      "name": "DFS splicing",
+      "text": "When a node has a child list, the flattened child list is inserted between that node and its old next, preserving depth-first order.",
+      "subpatterns": [
+        {
+          "name": "Find child tail",
+          "text": "Walk to the end of the flattened child list to reconnect it with the saved next node."
+        }
+      ]
+    },
+    {
+      "name": "Stack of pending nexts",
+      "text": "An explicit stack remembers the next pointers skipped while descending into children, so they can be reattached after the child chain ends.",
+      "subpatterns": [
+        {
+          "name": "Clear child pointers",
+          "text": "Set each child pointer to null after splicing so the result is a single level."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flatten to an array",
+      "text": "Collect nodes in depth-first order and relink them, using extra memory."
+    },
+    {
+      "name": "Recursive splice",
+      "text": "Flatten each child recursively and insert it, returning the tail for reconnection."
+    },
+    {
+      "name": "Iterative stack",
+      "text": "Push saved next pointers and splice in one pass without recursion."
+    }
+  ]
+}

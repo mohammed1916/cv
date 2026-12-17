@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2177",
+  "patterns": [
+    {
+      "name": "Arithmetic",
+      "text": "Three consecutive integers sum to 3x."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search",
+      "text": "Unnecessary."
+    },
+    {
+      "name": "Divisibility",
+      "text": "Check num%3 and output x-1, x, x+1."
+    }
+  ]
+}

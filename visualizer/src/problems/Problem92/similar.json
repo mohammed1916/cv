@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "92",
+  "similar": [
+    { "number": 206, "title": "Reverse Linked List", "relation": "variation_of", "pattern": "reversing pointers, here limited to one segment" },
+    { "number": 25, "title": "Reverse Nodes in k-Group", "relation": "similar_to", "pattern": "reversing consecutive blocks of a linked list" },
+    { "number": 24, "title": "Swap Nodes in Pairs", "relation": "similar_to", "pattern": "local pointer rewiring with a dummy head" }
+  ]
+}

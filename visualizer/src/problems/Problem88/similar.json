@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "88",
+  "similar": [
+    { "number": 21, "title": "Merge Two Sorted Lists", "relation": "similar_to", "pattern": "merging two sorted sequences with one pointer per input" },
+    { "number": 977, "title": "Squares of a Sorted Array", "relation": "similar_to", "pattern": "two pointers working inward or outward over a sorted array" },
+    { "number": 283, "title": "Move Zeroes", "relation": "similar_to", "pattern": "in-place rewriting of an array with a write index" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1412",
+  "patterns": [
+    {
+      "name": "Per-exam extremes",
+      "text": "Use window MAX and MIN per exam to flag top and bottom scorers."
+    },
+    {
+      "name": "Exclusion",
+      "text": "Keep students who took exams but were never flagged."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Window extremes",
+      "text": "Mark scores equal to each exam's max or min."
+    },
+    {
+      "name": "Exclude",
+      "text": "Keep students who took exams but never hit an extreme."
+    }
+  ]
+}

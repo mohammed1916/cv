@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "30",
+  "patterns": [
+    {
+      "name": "Sliding window over fixed-size blocks",
+      "text": "Because every word has the same length, check windows that step by word length, so each start offset is scanned independently.",
+      "subpatterns": [
+        {
+          "name": "Per-offset windows",
+          "text": "Run one sliding window for each offset within a word length."
+        }
+      ]
+    },
+    {
+      "name": "Count matching with a hash map",
+      "text": "Keep a count of the words still needed and a count of those seen in the window; a window is valid when the two agree.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every start",
+      "text": "Rebuilding counts at each start index is slow."
+    },
+    {
+      "name": "Word-step window",
+      "text": "Sliding by whole words reuses counts."
+    },
+    {
+      "name": "Shrink on excess",
+      "text": "Dropping words from the left when a count overflows keeps the window valid."
+    }
+  ]
+}

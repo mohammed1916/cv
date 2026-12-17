@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2615",
+  "patterns": [
+    {
+      "name": "Group by value",
+      "text": "Indices with the same value form independent lists.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums of indices",
+      "text": "Sum of distances to other positions uses left and right counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise distances",
+      "text": "Comparing all equal pairs is quadratic."
+    },
+    {
+      "name": "Prefix sums per group",
+      "text": "Running sums give each answer in O(1), total O(n)."
+    }
+  ]
+}

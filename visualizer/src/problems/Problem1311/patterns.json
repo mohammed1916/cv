@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1311",
+  "patterns": [
+    {
+      "name": "BFS to level",
+      "text": "Find friends at exact distance.",
+      "subpatterns": []
+    },
+    {
+      "name": "Frequency sort",
+      "text": "Count videos, sort by freq then name.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS level",
+      "text": "Find friends at distance."
+    },
+    {
+      "name": "Sort",
+      "text": "Order videos by frequency."
+    }
+  ]
+}

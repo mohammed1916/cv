@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2098",
+  "patterns": [
+    {
+      "name": "Greedy top k",
+      "text": "Take k largest values."
+    },
+    {
+      "name": "Parity fix",
+      "text": "If odd, swap the smallest chosen odd/even with the largest unchosen opposite parity."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Top k",
+      "text": "Fast but may be odd."
+    },
+    {
+      "name": "One swap",
+      "text": "Two candidate swaps fix parity."
+    }
+  ]
+}

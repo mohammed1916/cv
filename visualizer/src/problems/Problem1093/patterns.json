@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1093",
+  "patterns": [
+    {
+      "name": "Histogram statistics",
+      "text": "Derive min, max, mean, mode from counts directly.",
+      "subpatterns": [
+        {
+          "name": "Cumulative counts",
+          "text": "Use the running count to find median positions without expanding the sample."
+        }
+      ]
+    },
+    {
+      "name": "Median by cumulative count",
+      "text": "Walk cumulative counts to the middle rank(s).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand values",
+      "text": "Rebuilding the full sample is too large."
+    },
+    {
+      "name": "Histogram stats",
+      "text": "Compute min, max, mean and mode from counts."
+    },
+    {
+      "name": "Median walk",
+      "text": "Locate the middle positions through cumulative counts."
+    }
+  ]
+}

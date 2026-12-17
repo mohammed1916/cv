@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1300",
+  "patterns": [
+    {
+      "name": "Sort and prefix",
+      "text": "Sorting lets you compute the capped sum quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search cap",
+      "text": "Find the cap where sum crosses the target and compare neighbors.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Prefix sums."
+    },
+    {
+      "name": "Binary search",
+      "text": "Find the cap."
+    }
+  ]
+}

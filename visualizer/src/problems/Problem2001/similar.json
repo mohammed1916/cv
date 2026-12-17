@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2001",
+  "similar": [
+    {
+      "number": 1010,
+      "title": "Pairs of Songs With Total Durations Divisible by 60",
+      "relation": "similar_to",
+      "pattern": "counting pairs with a key"
+    },
+    {
+      "number": 1512,
+      "title": "Number of Good Pairs",
+      "relation": "similar_to",
+      "pattern": "counting equal pairs"
+    }
+  ]
+}

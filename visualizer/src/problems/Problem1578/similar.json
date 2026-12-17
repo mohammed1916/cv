@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1578",
+  "similar": [
+    {
+      "number": 1446,
+      "title": "Consecutive Characters",
+      "relation": "similar_to",
+      "pattern": "scanning runs of equal adjacent characters"
+    }
+  ]
+}

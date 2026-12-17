@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1539",
+  "patterns": [
+    {
+      "name": "Binary search on missing count",
+      "text": "arr[i]-i-1 missing before i.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear",
+      "text": "O(n)."
+    },
+    {
+      "name": "Binary search",
+      "text": "Find boundary."
+    }
+  ]
+}

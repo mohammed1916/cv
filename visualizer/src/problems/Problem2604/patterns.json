@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2604",
+  "patterns": [
+    {
+      "name": "Binary search on time",
+      "text": "If all grains are eaten by time t, any larger t also works.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy coverage check",
+      "text": "Each hen, left to right, covers the leftmost uneaten grains as far as its time allows.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Assign grains exhaustively",
+      "text": "Trying assignments is exponential."
+    },
+    {
+      "name": "Binary search",
+      "text": "Search the minimal time."
+    },
+    {
+      "name": "Greedy check",
+      "text": "Sorted hens and grains are covered in O(n + m) per check."
+    }
+  ]
+}

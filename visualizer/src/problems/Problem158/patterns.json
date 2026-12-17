@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "158",
+  "patterns": [
+    {
+      "name": "Persistent buffer",
+      "text": "Keep leftover characters between calls so nothing read is lost.",
+      "subpatterns": [
+        {
+          "name": "Leftover buffer",
+          "text": "Keep unused characters between calls."
+        }
+      ]
+    },
+    {
+      "name": "Pointer and count state",
+      "text": "Track the read position and valid length of the internal buffer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Fresh read per call",
+      "text": "Leftover characters get lost."
+    },
+    {
+      "name": "Persistent buffer",
+      "text": "Store them for the next call."
+    },
+    {
+      "name": "Index and count",
+      "text": "Track read position and size."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "225",
+  "patterns": [
+    {
+      "name": "Rotate on push",
+      "text": "After enqueueing, rotate older elements behind the new one.",
+      "subpatterns": [
+        {
+          "name": "Rotate after push",
+          "text": "Rotate the queue so the newest is in front."
+        }
+      ]
+    },
+    {
+      "name": "Two-queue transfer",
+      "text": "Move all but the last element to a helper queue to pop.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two queues",
+      "text": "Transfer on each pop."
+    },
+    {
+      "name": "Rotate on push",
+      "text": "One queue."
+    },
+    {
+      "name": "Constant top",
+      "text": "Front is the top."
+    }
+  ]
+}

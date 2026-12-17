@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "327",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "Range sums become differences of prefix values, turning the task into pair counting.",
+      "subpatterns": [
+        {
+          "name": "Prefix ranges",
+          "text": "Count earlier prefixes in a range."
+        }
+      ]
+    },
+    {
+      "name": "Merge sort window",
+      "text": "During merging, two moving pointers count right prefixes within the bounds.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fenwick with compression",
+      "text": "Count earlier prefixes in a value window using ranked indices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Merge sort",
+      "text": "n log n."
+    },
+    {
+      "name": "Fenwick",
+      "text": "With compression."
+    }
+  ]
+}

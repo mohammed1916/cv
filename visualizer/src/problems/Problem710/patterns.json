@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "710",
+  "patterns": [
+    {
+      "name": "Remap blocked values",
+      "text": "Map each blacklisted value inside the allowed range to an unused value beyond it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Uniform draw",
+      "text": "Sample from the size of the allowed set and translate through the remap table.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rejection sampling",
+      "text": "Redrawing until a valid value appears can loop many times."
+    },
+    {
+      "name": "Shrink the range",
+      "text": "Draw only from the count of allowed values."
+    },
+    {
+      "name": "Remap blocked slots",
+      "text": "Point each blocked low value to an unused high value so every draw is valid."
+    }
+  ]
+}

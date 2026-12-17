@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "442",
+  "similar": [
+    {
+      "number": 448,
+      "title": "Find All Numbers Disappeared in an Array",
+      "relation": "similar_to",
+      "pattern": "index marking"
+    },
+    {
+      "number": 287,
+      "title": "Find the Duplicate Number",
+      "relation": "similar_to",
+      "pattern": "value-index mapping"
+    }
+  ]
+}

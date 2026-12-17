@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "171",
+  "patterns": [
+    {
+      "name": "Positional accumulation",
+      "text": "Multiply the running total by 26 and add each letter's value.",
+      "subpatterns": [
+        {
+          "name": "Multiply by 26",
+          "text": "Each letter shifts the total and adds its value."
+        }
+      ]
+    },
+    {
+      "name": "Letter to digit mapping",
+      "text": "Map A..Z to 1..26.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Power sum",
+      "text": "Compute powers explicitly."
+    },
+    {
+      "name": "Horner accumulation",
+      "text": "Multiply then add."
+    },
+    {
+      "name": "Letter mapping",
+      "text": "A minus offset gives the digit."
+    }
+  ]
+}

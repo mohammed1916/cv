@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2740",
+  "similar": [
+    {
+      "number": 1200,
+      "title": "Minimum Absolute Difference",
+      "relation": "similar_to",
+      "pattern": "sort then compare only neighbours"
+    }
+  ]
+}

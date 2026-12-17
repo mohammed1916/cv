@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1270",
+  "patterns": [
+    {
+      "name": "Chained self-joins",
+      "text": "Join the employee table to itself several times to walk up management levels.",
+      "subpatterns": []
+    },
+    {
+      "name": "Recursive CTE",
+      "text": "Alternatively walk the hierarchy recursively with a depth limit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self joins",
+      "text": "Chain managers."
+    },
+    {
+      "name": "Recursive CTE",
+      "text": "Walk any depth."
+    }
+  ]
+}

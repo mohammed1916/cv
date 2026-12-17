@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "933",
+  "patterns": [
+    {
+      "name": "Queue window",
+      "text": "Push new times and pop those older than the window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Size equals answer",
+      "text": "The queue length is the count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store",
+      "text": "Track calls."
+    },
+    {
+      "name": "Queue",
+      "text": "Keep window."
+    }
+  ]
+}

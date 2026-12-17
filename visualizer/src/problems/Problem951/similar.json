@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "951",
+  "similar": [
+    {
+      "number": 100,
+      "title": "Same Tree",
+      "relation": "variation_of",
+      "pattern": "recursive tree equality"
+    },
+    {
+      "number": 101,
+      "title": "Symmetric Tree",
+      "relation": "similar_to",
+      "pattern": "mirrored subtree comparison"
+    },
+    {
+      "number": 572,
+      "title": "Subtree of Another Tree",
+      "relation": "similar_to",
+      "pattern": "tree matching recursion"
+    }
+  ]
+}

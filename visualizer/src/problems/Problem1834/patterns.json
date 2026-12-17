@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1834",
+  "patterns": [
+    {
+      "name": "Heap simulation",
+      "text": "Shortest available task.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Heap",
+      "text": "Log."
+    }
+  ]
+}

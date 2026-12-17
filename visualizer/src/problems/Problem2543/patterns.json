@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2543",
+  "patterns": [
+    {
+      "name": "Reverse operations",
+      "text": "Work backward from the target to the start."
+    },
+    {
+      "name": "GCD power of two",
+      "text": "The target is reachable exactly when its gcd is a power of two."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS",
+      "text": "The state space is unbounded."
+    },
+    {
+      "name": "GCD test",
+      "text": "One gcd computation answers it."
+    }
+  ]
+}

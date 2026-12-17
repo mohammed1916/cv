@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "760",
+  "patterns": [
+    {
+      "name": "Value index map",
+      "text": "Map each value in the second array to an index for O(1) lookup.",
+      "subpatterns": []
+    },
+    {
+      "name": "Duplicates handling",
+      "text": "Any matching index is acceptable, so a list or single index per value works.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search each value",
+      "text": "Finding indices with a scan is quadratic."
+    },
+    {
+      "name": "Index map",
+      "text": "Map each value to an index in the second array."
+    }
+  ]
+}

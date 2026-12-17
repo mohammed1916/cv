@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "267",
+  "similar": [
+    {
+      "number": 266,
+      "title": "Palindrome Permutation",
+      "relation": "variation_of",
+      "pattern": "feasibility"
+    },
+    {
+      "number": 47,
+      "title": "Permutations II",
+      "relation": "similar_to",
+      "pattern": "unique permutations"
+    },
+    {
+      "number": 409,
+      "title": "Longest Palindrome",
+      "relation": "similar_to",
+      "pattern": "counts"
+    }
+  ]
+}

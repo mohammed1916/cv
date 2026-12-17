@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1128",
+  "patterns": [
+    {
+      "name": "Canonical key",
+      "text": "Order each pair so rotated dominoes share a key.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pairs from counts",
+      "text": "Add the prior count of the key as each new item arrives.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Canonical key",
+      "text": "Order each domino's halves."
+    },
+    {
+      "name": "Pairs from counts",
+      "text": "Add c*(c-1)/2 per key."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1906",
+  "similar": [
+    {
+      "number": 2055,
+      "title": "Plates Between Candles",
+      "relation": "similar_to",
+      "pattern": "prefix counts for range queries"
+    },
+    {
+      "number": 303,
+      "title": "Range Sum Query - Immutable",
+      "relation": "similar_to",
+      "pattern": "prefix sums"
+    }
+  ]
+}

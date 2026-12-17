@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1244",
+  "similar": [
+    {
+      "number": 355,
+      "title": "Design Twitter",
+      "relation": "similar_to",
+      "pattern": "top-k design"
+    },
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "similar_to",
+      "pattern": "top k selection"
+    }
+  ]
+}

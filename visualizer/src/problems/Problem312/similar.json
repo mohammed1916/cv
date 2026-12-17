@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "312",
+  "similar": [
+    {
+      "number": 1039,
+      "title": "Minimum Score Triangulation of Polygon",
+      "relation": "similar_to",
+      "pattern": "interval DP on last split"
+    },
+    {
+      "number": 1000,
+      "title": "Minimum Cost to Merge Stones",
+      "relation": "similar_to",
+      "pattern": "interval DP"
+    },
+    {
+      "number": 375,
+      "title": "Guess Number Higher or Lower II",
+      "relation": "similar_to",
+      "pattern": "interval DP"
+    }
+  ]
+}
+

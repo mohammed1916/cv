@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "258",
+  "patterns": [
+    {
+      "name": "Digital root",
+      "text": "Repeated digit sums equal 1 + (n-1) mod 9 for positive n.",
+      "subpatterns": [
+        {
+          "name": "Digital root",
+          "text": "The result follows a modulo nine rule."
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "text": "Sum digits until a single digit remains.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum repeatedly",
+      "text": "Simple loop."
+    },
+    {
+      "name": "Observe pattern",
+      "text": "Results cycle."
+    },
+    {
+      "name": "Formula",
+      "text": "One expression."
+    }
+  ]
+}

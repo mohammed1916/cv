@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "563",
+  "patterns": [
+    {
+      "name": "Post-order aggregation",
+      "text": "Return each subtree's sum to the parent, so the tilt of a node is the absolute difference of its two child sums computed at no extra cost.",
+      "subpatterns": []
+    },
+    {
+      "name": "Global accumulator",
+      "text": "Add each node's tilt to a running total kept outside the return value, since the function must return sums while the answer is a separate quantity.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute subtree sums",
+      "text": "Computing sums separately for every node revisits subtrees and is quadratic."
+    },
+    {
+      "name": "Post-order sums",
+      "text": "Returning sums from children computes all of them in one traversal."
+    },
+    {
+      "name": "Accumulate tilts",
+      "text": "Adding each tilt to a shared total during that traversal produces the answer in linear time."
+    }
+  ]
+}

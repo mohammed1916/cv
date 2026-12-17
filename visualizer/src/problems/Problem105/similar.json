@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "105",
+  "similar": [
+    {
+      "number": 106,
+      "title": "Construct Binary Tree from Inorder and Postorder Traversal",
+      "relation": "variation_of",
+      "pattern": "postorder root at end"
+    },
+    {
+      "number": 889,
+      "title": "Construct Binary Tree from Preorder and Postorder Traversal",
+      "relation": "similar_to",
+      "pattern": "two traversals rebuild"
+    }
+  ]
+}

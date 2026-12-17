@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2172",
+  "similar": [
+    {
+      "number": 1879,
+      "title": "Minimum XOR Sum of Two Arrays",
+      "relation": "similar_to",
+      "pattern": "assignment bitmask DP"
+    }
+  ]
+}

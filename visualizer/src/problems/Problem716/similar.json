@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "716",
+  "similar": [
+    {
+      "number": 155,
+      "title": "Min Stack",
+      "relation": "variation_of",
+      "pattern": "stack with extremum tracking"
+    },
+    {
+      "number": 146,
+      "title": "LRU Cache",
+      "relation": "similar_to",
+      "pattern": "linked list plus ordered index"
+    }
+  ]
+}

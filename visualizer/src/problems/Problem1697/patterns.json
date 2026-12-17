@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1697",
+  "patterns": [
+    {
+      "name": "Offline queries",
+      "text": "Sort queries by limit."
+    },
+    {
+      "name": "Union-find",
+      "text": "Add edges below limit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS per query",
+      "text": "Too slow."
+    },
+    {
+      "name": "Sort edges and queries",
+      "text": "Incremental unions answer each query."
+    }
+  ]
+}

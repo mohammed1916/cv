@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1967",
+  "patterns": [
+    {
+      "name": "Substring check",
+      "text": "Test each pattern inside the word.",
+      "subpatterns": [
+        {
+          "name": "Aho-Corasick",
+          "text": "Match all patterns in one pass for large inputs."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Built-in search",
+      "text": "Simple per-pattern scan."
+    },
+    {
+      "name": "Automaton",
+      "text": "Single pass for many patterns."
+    }
+  ]
+}

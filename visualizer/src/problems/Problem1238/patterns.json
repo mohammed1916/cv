@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1238",
+  "patterns": [
+    {
+      "name": "Gray code",
+      "text": "i XOR (i shift right 1) gives adjacent codes differing in one bit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rotate by start",
+      "text": "XOR every code with start so the cycle begins there.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Gray code",
+      "text": "Build reflected codes."
+    },
+    {
+      "name": "Rotate",
+      "text": "Start at the given value."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1019",
+  "patterns": [
+    {
+      "name": "List to array",
+      "text": "Copy values into an array for index access.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Pop indices whose value is smaller than the current one and record it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan forward",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Stack",
+      "text": "Monotonic."
+    }
+  ]
+}

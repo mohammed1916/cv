@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "85",
+  "patterns": [
+    {
+      "name": "Reduce a grid to histograms",
+      "text": "For each row, keep a height per column that counts consecutive ones ending at that row. Each row then becomes a histogram problem.",
+      "subpatterns": [
+        {
+          "name": "Row heights",
+          "text": "Each row's column heights form a histogram."
+        }
+      ]
+    },
+    {
+      "name": "Reuse a solved subroutine",
+      "text": "Once a row is a histogram, the largest rectangle under it is solved by the stack method from the previous problem. The answer is the best value over all rows.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All rectangles",
+      "text": "Brute force is too slow."
+    },
+    {
+      "name": "Width per cell",
+      "text": "Counting widths and scanning upward is cubic."
+    },
+    {
+      "name": "Histogram per row",
+      "text": "Reusing the stack routine per row is quadratic."
+    }
+  ]
+}

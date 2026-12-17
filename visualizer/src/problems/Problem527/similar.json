@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "527",
+  "similar": [
+    {
+      "number": 408,
+      "title": "Valid Word Abbreviation",
+      "relation": "similar_to",
+      "pattern": "abbreviation format"
+    },
+    {
+      "number": 411,
+      "title": "Minimum Unique Word Abbreviation",
+      "relation": "similar_to",
+      "pattern": "unique abbreviations"
+    },
+    {
+      "number": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "relation": "similar_to",
+      "pattern": "shared prefix lengths"
+    }
+  ]
+}

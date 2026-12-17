@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2490",
+  "patterns": [
+    {
+      "name": "Adjacent pair check",
+      "text": "Compare each word's last letter to the next word's first."
+    },
+    {
+      "name": "Wraparound",
+      "text": "Also compare the final word to the first."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split into words",
+      "text": "Splitting gives pairs explicitly."
+    },
+    {
+      "name": "Check spaces in place",
+      "text": "Examining letters around each space avoids the split."
+    }
+  ]
+}

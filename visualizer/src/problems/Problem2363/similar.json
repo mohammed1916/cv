@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2363",
+  "similar": [
+    {
+      "number": 1636,
+      "title": "Sort Array by Increasing Frequency",
+      "relation": "similar_to",
+      "pattern": "accumulate then sort by key"
+    },
+    {
+      "number": 2215,
+      "title": "Find the Difference of Two Arrays",
+      "relation": "similar_to",
+      "pattern": "combining two value lists via hash"
+    }
+  ]
+}

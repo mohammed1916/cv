@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1233",
+  "similar": [
+    {
+      "number": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "relation": "similar_to",
+      "pattern": "prefix structure"
+    },
+    {
+      "number": 1166,
+      "title": "Design File System",
+      "relation": "similar_to",
+      "pattern": "path segments"
+    }
+  ]
+}

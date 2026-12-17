@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2566",
+  "similar": [
+    {
+      "number": 1432,
+      "title": "Max Difference You Can Get From Changing an Integer",
+      "relation": "variation_of",
+      "pattern": "digit remapping for extremes"
+    }
+  ]
+}

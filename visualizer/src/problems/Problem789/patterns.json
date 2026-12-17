@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "789",
+  "patterns": [
+    {
+      "name": "Manhattan distance race",
+      "text": "You escape if every ghost is strictly farther from the target than you.",
+      "subpatterns": []
+    },
+    {
+      "name": "Intercept argument",
+      "text": "A ghost that can reach the target first can wait there.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate chase",
+      "text": "Simulating moves is unnecessary."
+    },
+    {
+      "name": "Distance race",
+      "text": "Compare Manhattan distances to the target."
+    },
+    {
+      "name": "Intercept argument",
+      "text": "A ghost that arrives first can wait at the target."
+    }
+  ]
+}

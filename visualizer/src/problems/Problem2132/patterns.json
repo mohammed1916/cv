@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2132",
+  "patterns": [
+    {
+      "name": "2D prefix sums",
+      "text": "Test whether a stamp-sized rectangle is fully empty in O(1)."
+    },
+    {
+      "name": "2D difference array",
+      "text": "Mark every legal stamp, then check every empty cell got covered."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Place stamps one by one",
+      "text": "Checking each placement cell by cell is too slow."
+    },
+    {
+      "name": "Prefix sum test",
+      "text": "Fast legality check per top-left corner."
+    },
+    {
+      "name": "Difference coverage",
+      "text": "Accumulate stamps and verify coverage in linear time."
+    }
+  ]
+}

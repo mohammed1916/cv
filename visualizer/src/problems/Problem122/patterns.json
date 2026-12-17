@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "122",
+  "patterns": [
+    {
+      "name": "Sum positive deltas",
+      "text": "Every upward day-to-day move can be captured.",
+      "subpatterns": [
+        {
+          "name": "Positive deltas",
+          "text": "Every daily rise contributes profit."
+        }
+      ]
+    },
+    {
+      "name": "Hold/free states",
+      "text": "Two-state DP of holding or not holding a share.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all trades",
+      "text": "Exhaustive search explodes."
+    },
+    {
+      "name": "Hold and free states",
+      "text": "A small DP tracks both."
+    },
+    {
+      "name": "Sum gains",
+      "text": "Adding all positive differences is simplest."
+    }
+  ]
+}

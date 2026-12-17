@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "number": "52",
+  "similar": [
+    { "number": 51, "title": "N-Queens", "relation": "variation_of", "pattern": "same constraints, but the full boards are listed rather than counted" },
+    { "number": 46, "title": "Permutations", "relation": "similar_to", "pattern": "building complete candidates by backtracking over choices" },
+    { "number": 78, "title": "Subsets", "relation": "similar_to", "pattern": "enumerating a decision tree without storing every partial state" },
+    { "number": 37, "title": "Sudoku Solver", "relation": "similar_to", "pattern": "pruned search with constant-time constraint checks" }
+  ]
+}

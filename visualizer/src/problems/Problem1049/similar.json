@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1049",
+  "similar": [
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "variation_of",
+      "pattern": "subset sum"
+    },
+    {
+      "number": 1046,
+      "title": "Last Stone Weight",
+      "relation": "similar_to",
+      "pattern": "stone smashing"
+    }
+  ]
+}

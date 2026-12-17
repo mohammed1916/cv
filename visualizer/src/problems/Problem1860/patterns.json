@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1860",
+  "patterns": [
+    {
+      "name": "Simulation",
+      "text": "Each second subtract the current amount from the larger stick until neither fits.",
+      "subpatterns": [
+        {
+          "name": "Bounded steps",
+          "text": "Since the amount grows by one each second, steps are about the square root of memory."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate seconds",
+      "text": "Direct simulation is fast enough because step count grows only like a square root."
+    },
+    {
+      "name": "Analyse the bound",
+      "text": "Knowing the step count is small justifies the plain loop."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "499",
+  "patterns": [
+    {
+      "name": "Dijkstra over stops",
+      "text": "Rolling balls form weighted edges between stop cells, so a priority queue ordered by distance and then by the direction string finds the shortest and lexicographically smallest route.",
+      "subpatterns": [
+        {
+          "name": "Tuple priority",
+          "text": "Compare (distance, path) pairs so equal distances fall back to the alphabetically smaller instruction string."
+        },
+        {
+          "name": "Relax on better pair",
+          "text": "Update a cell only when the new distance is smaller or equal with a smaller path string."
+        }
+      ]
+    },
+    {
+      "name": "Stop at hole",
+      "text": "While rolling, check every cell passed; if the ball reaches the hole it drops in immediately, so the roll ends there rather than at the wall.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS by moves",
+      "text": "Counting moves ignores that rolls have different lengths, so it can return a longer route."
+    },
+    {
+      "name": "Dijkstra on distance",
+      "text": "Using rolled distance as edge weight gives the true shortest route to the hole."
+    },
+    {
+      "name": "Tie-break by path string",
+      "text": "Adding the instruction string to the priority picks the lexicographically smallest among equally short routes."
+    }
+  ]
+}

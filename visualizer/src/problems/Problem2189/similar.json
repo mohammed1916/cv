@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2189",
+  "similar": [
+    {
+      "number": 518,
+      "title": "Coin Change II",
+      "relation": "similar_to",
+      "pattern": "counting combinations"
+    }
+  ]
+}

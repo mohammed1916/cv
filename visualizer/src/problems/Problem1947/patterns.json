@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1947",
+  "patterns": [
+    {
+      "name": "Bitmask assignment DP",
+      "text": "State is set of used mentors.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Mask DP",
+      "text": "2^n times n."
+    }
+  ]
+}

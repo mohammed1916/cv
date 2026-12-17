@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2209",
+  "patterns": [
+    {
+      "name": "2D DP",
+      "text": "dp[i][j] = min white tiles in prefix i with j carpets.",
+      "subpatterns": [
+        {
+          "name": "Skip or cover",
+          "text": "Leave tile or jump back carpet length."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try placements",
+      "text": "Exponential."
+    },
+    {
+      "name": "DP prefix",
+      "text": "Place a carpet ending here or not."
+    },
+    {
+      "name": "Rolling rows",
+      "text": "Reduce memory."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "5",
+  "patterns": [
+    {
+      "name": "Expand around center",
+      "text": "Every palindrome mirrors around a center, so growing outward from each of the 2n-1 centers covers all candidates in quadratic time with constant extra space.",
+      "subpatterns": [
+        {
+          "name": "Odd and even centres",
+          "text": "Both single-character and between-character centres must be expanded."
+        }
+      ]
+    },
+    {
+      "name": "Interval table of palindrome flags",
+      "text": "A table recording whether each substring is a palindrome lets a longer span reuse the answer for its inner span.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test every substring",
+      "text": "Checking each substring for palindromes costs cubic time."
+    },
+    {
+      "name": "Palindrome table",
+      "text": "An interval table reuses inner results for quadratic time."
+    },
+    {
+      "name": "Expand from centres",
+      "text": "Growing outward from each centre is quadratic time with constant space."
+    }
+  ]
+}

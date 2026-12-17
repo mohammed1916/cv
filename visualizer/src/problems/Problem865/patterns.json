@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "865",
+  "patterns": [
+    {
+      "name": "Return depth and node",
+      "text": "Each call reports subtree depth along with the answer node for that subtree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Equal depth merge",
+      "text": "When both sides are equally deep the current node is the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find depths",
+      "text": "Compute depth."
+    },
+    {
+      "name": "Merge",
+      "text": "Return depth and node."
+    }
+  ]
+}

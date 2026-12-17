@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "467",
+  "patterns": [
+    {
+      "name": "Longest run per ending",
+      "text": "Store the longest valid run ending at each letter; its length counts unique substrings.",
+      "subpatterns": []
+    },
+    {
+      "name": "Consecutive run tracking",
+      "text": "Extend the run while each letter follows the previous cyclically.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Consecutive runs",
+      "text": "Track run length of wrapping letters."
+    },
+    {
+      "name": "Longest per ending",
+      "text": "Sum max run per letter."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "553",
+  "patterns": [
+    {
+      "name": "Math observation",
+      "text": "Since every number is positive and at least two, dividing the first number by the quotient of all the rest makes the denominator as small as possible and the result as large as possible.",
+      "subpatterns": [
+        {
+          "name": "Small cases",
+          "text": "With one or two numbers no parentheses are needed, so handle them separately."
+        }
+      ]
+    },
+    {
+      "name": "String building",
+      "text": "Once the structure is known, build the expression directly with one pair of parentheses around everything after the first number.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all parenthesisations",
+      "text": "Evaluating every grouping recursively finds the maximum but grows exponentially."
+    },
+    {
+      "name": "Interval DP for min and max",
+      "text": "Storing the minimum and maximum value of each range makes the search polynomial."
+    },
+    {
+      "name": "Math observation",
+      "text": "Noticing the denominator is minimised by chaining all later divisions reduces the work to building one string."
+    }
+  ]
+}

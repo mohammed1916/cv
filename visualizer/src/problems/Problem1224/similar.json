@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1224",
+  "similar": [
+    {
+      "number": 1207,
+      "title": "Unique Number of Occurrences",
+      "relation": "similar_to",
+      "pattern": "frequency of frequencies"
+    },
+    {
+      "number": 895,
+      "title": "Maximum Frequency Stack",
+      "relation": "similar_to",
+      "pattern": "frequency tracking"
+    }
+  ]
+}

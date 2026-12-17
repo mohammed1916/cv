@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2393",
+  "similar": [
+    {
+      "number": 1513,
+      "title": "Number of Substrings With Only 1s",
+      "relation": "similar_to",
+      "pattern": "counting by current run length"
+    },
+    {
+      "number": 413,
+      "title": "Arithmetic Slices",
+      "relation": "similar_to",
+      "pattern": "counting subarrays from run extension"
+    }
+  ]
+}

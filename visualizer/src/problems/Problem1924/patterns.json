@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1924",
+  "patterns": [
+    {
+      "name": "Minimum enclosing circle",
+      "text": "Randomised incremental Welzl algorithm.",
+      "subpatterns": []
+    },
+    {
+      "name": "Circle from points",
+      "text": "Build from two or three boundary points.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all triples",
+      "text": "Cubic or worse."
+    },
+    {
+      "name": "Randomised incremental",
+      "text": "Expected linear."
+    }
+  ]
+}

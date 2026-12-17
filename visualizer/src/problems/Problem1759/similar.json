@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1759",
+  "similar": [
+    {
+      "number": 1513,
+      "title": "Number of Substrings With Only 1s",
+      "relation": "variation_of",
+      "pattern": "runs give triangular counts"
+    },
+    {
+      "number": 2348,
+      "title": "Number of Zero-Filled Subarrays",
+      "relation": "similar_to",
+      "pattern": "counting run substrings"
+    }
+  ]
+}

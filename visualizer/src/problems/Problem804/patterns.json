@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "804",
+  "patterns": [
+    {
+      "name": "Transform then set",
+      "text": "Translate each word and count distinct results.",
+      "subpatterns": []
+    },
+    {
+      "name": "Lookup table",
+      "text": "Map letters to codes by index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Translate words",
+      "text": "Map each letter to Morse."
+    },
+    {
+      "name": "Set of codes",
+      "text": "Count distinct transformations."
+    }
+  ]
+}

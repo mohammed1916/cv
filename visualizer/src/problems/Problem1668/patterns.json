@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1668",
+  "patterns": [
+    {
+      "name": "Grow repetition",
+      "text": "Repeat word until it no longer occurs."
+    },
+    {
+      "name": "DP over end positions",
+      "text": "dp[i] counts consecutive copies ending at i."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeat and search",
+      "text": "Simple, O(n^2)."
+    },
+    {
+      "name": "DP on matches",
+      "text": "Linear-ish with match checks."
+    }
+  ]
+}

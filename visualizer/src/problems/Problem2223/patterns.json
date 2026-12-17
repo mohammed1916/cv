@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2223",
+  "patterns": [
+    {
+      "name": "Z-function",
+      "text": "Each suffix score is its Z value."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare each suffix",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Z-array",
+      "text": "Linear sum."
+    }
+  ]
+}

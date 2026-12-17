@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "number": "2756",
+  "patterns": [
+    {
+      "name": "Throttled batching",
+      "text": "Collect keys requested during a cooldown window and send them together in one batched request when the window ends.",
+      "subpatterns": [
+        {
+          "name": "Immediate first call",
+          "text": "A call after an idle period is sent at once while later calls wait for the window."
+        },
+        {
+          "name": "Chunking by limit",
+          "text": "Pending keys are split into groups no larger than the batch size."
+        }
+      ]
+    },
+    {
+      "name": "Promise resolution mapping",
+      "text": "Store each caller's resolve and reject functions keyed by request so the batch result can be distributed back.",
+      "subpatterns": [
+        {
+          "name": "Duplicate keys",
+          "text": "Each queued caller gets its own entry even when keys repeat."
+        },
+        {
+          "name": "Batch failure",
+          "text": "An error from a batch rejects every promise waiting on that batch."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "One request per call",
+      "text": "Sending each key separately ignores the batching requirement and floods the backend."
+    },
+    {
+      "name": "Queue keys during cooldown",
+      "text": "A timer window gathers keys into a pending list."
+    },
+    {
+      "name": "Resolve callers from batch results",
+      "text": "Mapping results back by position fulfils each caller's own promise."
+    },
+    {
+      "name": "Respect size limits and errors",
+      "text": "Splitting into limited chunks and rejecting on failure completes the behaviour."
+    }
+  ]
+}

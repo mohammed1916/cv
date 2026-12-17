@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "775",
+  "similar": [
+    {
+      "number": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "relation": "similar_to",
+      "pattern": "inversion counting"
+    },
+    {
+      "number": 493,
+      "title": "Reverse Pairs",
+      "relation": "similar_to",
+      "pattern": "pair inversions"
+    }
+  ]
+}

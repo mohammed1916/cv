@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1200",
+  "patterns": [
+    {
+      "name": "Sort and scan",
+      "text": "After sorting, the smallest gap is between neighbours.",
+      "subpatterns": []
+    },
+    {
+      "name": "Collect ties",
+      "text": "Gather every adjacent pair matching the minimum gap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Order values."
+    },
+    {
+      "name": "Scan neighbours",
+      "text": "Collect pairs at the minimum gap."
+    }
+  ]
+}

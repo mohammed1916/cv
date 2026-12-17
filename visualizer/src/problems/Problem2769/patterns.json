@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2769",
+  "patterns": [
+    {
+      "name": "Closed-form reasoning",
+      "text": "Each operation can move x and num toward each other by two in total, so the best x is num plus twice the step count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Symmetric moves",
+      "text": "Shifting x down and num up together closes the gap by two per operation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Trying values with simulation works but is unnecessary."
+    },
+    {
+      "name": "Count gap closure",
+      "text": "Recognising each step closes the gap by two gives num + 2t directly."
+    }
+  ]
+}

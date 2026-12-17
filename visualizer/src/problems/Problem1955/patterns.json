@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1955",
+  "patterns": [
+    {
+      "name": "Staged counting DP",
+      "text": "Track how many subsequences end in each stage 0, 01, 012.",
+      "subpatterns": [
+        {
+          "name": "State transition per digit",
+          "text": "Each digit either extends or skips, doubling counts plus the previous stage."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Exponential in length."
+    },
+    {
+      "name": "Stage counters",
+      "text": "Keep three counts updated per character."
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Apply the modulus at every update."
+    }
+  ]
+}

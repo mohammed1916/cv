@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2672",
+  "patterns": [
+    {
+      "name": "Incremental pair counting",
+      "text": "Instead of recounting, track the number of equal coloured adjacent pairs and adjust it only around the changed index.",
+      "subpatterns": [
+        {
+          "name": "Remove old contributions",
+          "text": "Before recolouring, subtract pairs with left and right neighbours that matched the old colour."
+        }
+      ]
+    },
+    {
+      "name": "Uncoloured cells handling",
+      "text": "Cells with colour zero never form a pair, so equality checks must require a nonzero colour.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount after each query",
+      "text": "Scanning the whole array per query is quadratic overall."
+    },
+    {
+      "name": "Local adjustment",
+      "text": "Subtract the old neighbour matches and add the new ones, giving constant work per query."
+    }
+  ]
+}

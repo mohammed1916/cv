@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1564",
+  "patterns": [
+    {
+      "name": "Prefix minimum heights",
+      "text": "A box can reach room i only if it fits every room before it, so each room's effective height is the running minimum.",
+      "subpatterns": [
+        {
+          "name": "Monotone effective heights",
+          "text": "The effective heights are non-increasing from the entrance."
+        }
+      ]
+    },
+    {
+      "name": "Greedy matching with two pointers",
+      "text": "Smallest boxes go to the deepest rooms, scanning rooms from the back and boxes in ascending order.",
+      "subpatterns": [
+        {
+          "name": "Sort boxes",
+          "text": "Sorting boxes ascending makes the deep-room matching greedy."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try box orders",
+      "text": "Searching placements explicitly is far too slow."
+    },
+    {
+      "name": "Effective heights",
+      "text": "Taking prefix minima turns the warehouse into a non-increasing sequence."
+    },
+    {
+      "name": "Two-pointer greedy",
+      "text": "Matching sorted boxes against rooms from the back counts the maximum in linear time after sorting."
+    }
+  ]
+}

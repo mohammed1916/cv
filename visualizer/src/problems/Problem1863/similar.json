@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1863",
+  "similar": [
+    {
+      "number": 78,
+      "title": "Subsets",
+      "relation": "similar_to",
+      "pattern": "enumerating subsets"
+    },
+    {
+      "number": 2275,
+      "title": "Largest Combination With Bitwise AND Greater Than Zero",
+      "relation": "similar_to",
+      "pattern": "reasoning per bit"
+    }
+  ]
+}

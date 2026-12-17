@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "580",
+  "patterns": [
+    {
+      "name": "Left join for zero counts",
+      "text": "Start from the department table and left join students so that departments with nobody enrolled still appear in the output.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count non-null",
+      "text": "Count the student id column instead of all rows, because the null produced for an empty department must contribute zero, then order by count and name.",
+      "subpatterns": [
+        {
+          "name": "COUNT(column) vs COUNT(*)",
+          "text": "COUNT(*) would report one for empty departments, while COUNT(student_id) correctly reports zero."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Inner join",
+      "text": "An inner join loses departments without students entirely."
+    },
+    {
+      "name": "Left join from departments",
+      "text": "Driving from departments keeps every department in the result."
+    },
+    {
+      "name": "Count the key and order",
+      "text": "Counting student ids and sorting by count then name gives the exact required output."
+    }
+  ]
+}

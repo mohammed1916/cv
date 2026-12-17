@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1056",
+  "patterns": [
+    {
+      "name": "Digit rotation map",
+      "text": "Map each digit to its 180-degree image and reject digits without one.",
+      "subpatterns": [
+        {
+          "name": "Valid rotation digits",
+          "text": "Only 0, 1, 6, 8 and 9 survive a half-turn."
+        }
+      ]
+    },
+    {
+      "name": "Reverse build",
+      "text": "Build the rotated number by reading digits in reverse and compare with the original.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check digits",
+      "text": "Reject any digit that has no rotated form."
+    },
+    {
+      "name": "Build rotated value",
+      "text": "Read digits from the right and map them to form the rotated number, then compare."
+    }
+  ]
+}

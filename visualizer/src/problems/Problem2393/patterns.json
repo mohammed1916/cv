@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2393",
+  "patterns": [
+    {
+      "name": "Run-length counting",
+      "text": "Track the length of the current increasing run; each element adds that many subarrays ending at it."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Validating each subarray is quadratic or worse."
+    },
+    {
+      "name": "Count by run length",
+      "text": "The run ending at i contributes its length, giving linear time."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2692",
+  "patterns": [
+    {
+      "name": "Proxy set and delete traps",
+      "text": "Intercept writes and deletions and throw descriptive errors instead of changing state.",
+      "subpatterns": [
+        {
+          "name": "Array vs object messages",
+          "text": "Index writes on arrays and key writes on objects report different error strings."
+        }
+      ]
+    },
+    {
+      "name": "Method interception",
+      "text": "Mutating array methods such as push or sort are wrapped so calling them throws.",
+      "subpatterns": [
+        {
+          "name": "Recursive wrapping",
+          "text": "Nested values are wrapped too, so deep mutations are also blocked."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Object.freeze",
+      "text": "Freezing silently ignores writes and does not throw the required messages."
+    },
+    {
+      "name": "Top-level Proxy",
+      "text": "A proxy throws for direct writes but misses nested objects."
+    },
+    {
+      "name": "Recursive Proxy with method guards",
+      "text": "Wrapping nested values and mutating methods covers every path."
+    }
+  ]
+}

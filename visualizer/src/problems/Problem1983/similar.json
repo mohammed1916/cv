@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1983",
+  "similar": [
+    {
+      "number": 525,
+      "title": "Contiguous Array",
+      "relation": "similar_to",
+      "pattern": "prefix balance"
+    },
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "prefix sums"
+    }
+  ]
+}

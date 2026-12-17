@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1266",
+  "similar": [
+    {
+      "number": 1197,
+      "title": "Minimum Knight Moves",
+      "relation": "similar_to",
+      "pattern": "grid move distance"
+    },
+    {
+      "number": 1620,
+      "title": "Coordinate With Maximum Network Quality",
+      "relation": "similar_to",
+      "pattern": "coordinate geometry"
+    }
+  ]
+}

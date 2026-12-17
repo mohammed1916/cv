@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "363",
+  "patterns": [
+    {
+      "name": "Compress to 1D",
+      "text": "Fix a pair of boundary columns and sum each row between them to get an array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered prefix set",
+      "text": "For each prefix find the smallest earlier prefix at least current minus k using a sorted set.",
+      "subpatterns": [
+        {
+          "name": "Lower bound for prefix - k",
+          "text": "Find the smallest earlier prefix at least current minus k."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every rectangle",
+      "text": "Summing all rectangles directly is far too slow."
+    },
+    {
+      "name": "Compress rows to 1D",
+      "text": "Fix a pair of columns and collapse rows into a single array."
+    },
+    {
+      "name": "Ordered prefix set",
+      "text": "Find the best subarray sum not exceeding k with a sorted set."
+    }
+  ]
+}

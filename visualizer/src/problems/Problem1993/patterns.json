@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1993",
+  "patterns": [
+    {
+      "name": "Ancestor check",
+      "text": "Walk up parents.",
+      "subpatterns": []
+    },
+    {
+      "name": "Descendant check",
+      "text": "DFS down.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk per call",
+      "text": "Lock and unlock are O(1); upgrade walks ancestors and descendants."
+    },
+    {
+      "name": "Child lists",
+      "text": "Precompute children so the descendant scan is direct."
+    }
+  ]
+}

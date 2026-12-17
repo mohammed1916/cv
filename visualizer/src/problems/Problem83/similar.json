@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "83",
+  "similar": [
+    { "number": 82, "title": "Remove Duplicates from Sorted List II", "relation": "variation_of", "pattern": "same sorted linked list, but every copy of a repeated value is removed" },
+    { "number": 26, "title": "Remove Duplicates from Sorted Array", "relation": "similar_to", "pattern": "compaction of duplicates in a sorted sequence" },
+    { "number": 80, "title": "Remove Duplicates from Sorted Array II", "relation": "similar_to", "pattern": "keeping a limited number of copies in a sorted sequence" }
+  ]
+}

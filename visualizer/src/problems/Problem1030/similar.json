@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1030",
+  "similar": [
+    {
+      "number": 973,
+      "title": "K Closest Points to Origin",
+      "relation": "similar_to",
+      "pattern": "sort by distance"
+    },
+    {
+      "number": 542,
+      "title": "01 Matrix",
+      "relation": "similar_to",
+      "pattern": "grid BFS distance"
+    }
+  ]
+}

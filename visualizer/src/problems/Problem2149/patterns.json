@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2149",
+  "patterns": [
+    {
+      "name": "Two write pointers",
+      "text": "Positives fill even slots, negatives odd slots, keeping order."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split lists",
+      "text": "Two lists then interleave."
+    },
+    {
+      "name": "Direct placement",
+      "text": "Write into the result with two indices."
+    }
+  ]
+}

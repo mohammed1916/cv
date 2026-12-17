@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "159",
+  "patterns": [
+    {
+      "name": "Variable sliding window",
+      "text": "Grow the right edge and shrink the left until the window is valid again.",
+      "subpatterns": [
+        {
+          "name": "Shrink at three",
+          "text": "Shrink when a third distinct character enters."
+        }
+      ]
+    },
+    {
+      "name": "Frequency map",
+      "text": "Count characters in the window to know when a type disappears.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All substrings",
+      "text": "Quadratic checking."
+    },
+    {
+      "name": "Window with counts",
+      "text": "Shrink while too many distinct."
+    },
+    {
+      "name": "Last index map",
+      "text": "Jump left past the oldest character."
+    }
+  ]
+}

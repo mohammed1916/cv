@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "452",
+  "patterns": [
+    {
+      "name": "Sort by right endpoint",
+      "text": "Ordering intervals by end lets one choice cover as many later ones as possible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy stabbing",
+      "text": "Shoot at the current end and skip every interval that contains that point.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try arrows everywhere",
+      "text": "Wasteful."
+    },
+    {
+      "name": "Sort by right endpoint",
+      "text": "Shoot at the earliest end."
+    },
+    {
+      "name": "Greedy stabbing",
+      "text": "New arrow only when a balloon is missed."
+    }
+  ]
+}

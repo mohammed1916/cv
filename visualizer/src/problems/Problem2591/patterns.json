@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2591",
+  "patterns": [
+    {
+      "name": "Greedy allocation",
+      "text": "Give each child one dollar, then hand out seven more to as many as possible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Edge case handling",
+      "text": "Leftover money and the forbidden four-dollar case adjust the count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try distributions",
+      "text": "Enumerating allocations is unnecessary."
+    },
+    {
+      "name": "Arithmetic with cases",
+      "text": "Computing how many get eight and fixing the special cases answers in O(1)."
+    }
+  ]
+}

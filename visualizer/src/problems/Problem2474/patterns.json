@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2474",
+  "patterns": [
+    {
+      "name": "Group by year",
+      "text": "Aggregate each customer's purchases per year."
+    },
+    {
+      "name": "Self-join or window comparison",
+      "text": "Compare each year with the next to ensure strict increase with no gaps.",
+      "subpatterns": [
+        {
+          "name": "Fill missing years",
+          "text": "Missing years count as zero, which breaks the increase."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Yearly totals",
+      "text": "Summing per customer and year sets up the comparison."
+    },
+    {
+      "name": "Consecutive comparison",
+      "text": "Checking each pair of adjacent years finds customers that never fail."
+    }
+  ]
+}

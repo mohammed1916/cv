@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "759",
+  "patterns": [
+    {
+      "name": "Flatten and sort",
+      "text": "Pool every interval, sort by start, and merge to find covered time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Gap extraction",
+      "text": "Free time is the gaps between consecutive merged intervals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-employee gaps",
+      "text": "Gaps of one employee alone are not common."
+    },
+    {
+      "name": "Flatten and sort",
+      "text": "Merge all intervals into one ordered list."
+    },
+    {
+      "name": "Collect gaps",
+      "text": "Report spaces between merged busy blocks."
+    }
+  ]
+}

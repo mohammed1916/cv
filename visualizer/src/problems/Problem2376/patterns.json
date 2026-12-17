@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2376",
+  "patterns": [
+    {
+      "name": "Digit DP",
+      "text": "Count numbers up to n with all distinct digits by walking digits from the most significant.",
+      "subpatterns": [
+        {
+          "name": "Tight flag",
+          "text": "Track whether the prefix still equals n's prefix to limit the next digit."
+        },
+        {
+          "name": "Used-digit mask",
+          "text": "A 10-bit mask records which digits are already used."
+        }
+      ]
+    },
+    {
+      "name": "Permutation counting",
+      "text": "Shorter lengths are counted with falling factorial products of remaining digits."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every number",
+      "text": "Iterating up to n is far too slow for large n."
+    },
+    {
+      "name": "Count shorter lengths",
+      "text": "Numbers with fewer digits are counted by permutation formulas."
+    },
+    {
+      "name": "Walk n's prefix with a mask",
+      "text": "Digit DP with tight and mask states handles the same-length numbers exactly."
+    }
+  ]
+}

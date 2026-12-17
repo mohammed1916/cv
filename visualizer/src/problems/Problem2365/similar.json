@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2365",
+  "similar": [
+    {
+      "number": 621,
+      "title": "Task Scheduler",
+      "relation": "similar_to",
+      "pattern": "cooldown between equal tasks"
+    }
+  ]
+}

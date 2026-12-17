@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "689",
+  "patterns": [
+    {
+      "name": "Window sums",
+      "text": "Precompute sums of all length-k windows.",
+      "subpatterns": []
+    },
+    {
+      "name": "Best left and right",
+      "text": "Track the best index to the left and right of each middle window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Window sums",
+      "text": "Precompute."
+    },
+    {
+      "name": "Best left/right",
+      "text": "Combine."
+    }
+  ]
+}

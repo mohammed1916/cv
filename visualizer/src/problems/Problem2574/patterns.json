@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2574",
+  "patterns": [
+    {
+      "name": "Prefix and suffix sums",
+      "text": "Left sum and right sum at each index follow from a running total and the overall total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "Keeping one running left sum avoids storing two arrays.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute sums",
+      "text": "Summing both sides for each index is O(n^2)."
+    },
+    {
+      "name": "Running total",
+      "text": "Total minus left minus current gives the right sum in O(1)."
+    }
+  ]
+}

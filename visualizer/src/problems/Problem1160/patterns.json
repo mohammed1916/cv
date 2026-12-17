@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1160",
+  "patterns": [
+    {
+      "name": "Frequency budget",
+      "text": "Count available letters once; each word fits if its counts never exceed them.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum qualifying lengths",
+      "text": "Add the length of every word that fits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count chars",
+      "text": "Build the available letter budget."
+    },
+    {
+      "name": "Fit test",
+      "text": "Sum lengths of words fitting the budget."
+    }
+  ]
+}

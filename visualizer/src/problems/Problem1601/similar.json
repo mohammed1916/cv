@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1601",
+  "similar": [
+    {
+      "number": 1595,
+      "title": "Minimum Cost to Connect Two Groups of Points",
+      "relation": "similar_to",
+      "pattern": "bitmask search over small choice sets"
+    },
+    {
+      "number": 78,
+      "title": "Subsets",
+      "relation": "similar_to",
+      "pattern": "enumerate every subset"
+    }
+  ]
+}

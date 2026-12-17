@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "number": "326",
+  "similar": [
+    {
+      "number": 231,
+      "title": "Power of Two",
+      "relation": "variation_of",
+      "pattern": "base two"
+    },
+    {
+      "number": 342,
+      "title": "Power of Four",
+      "relation": "variation_of",
+      "pattern": "base four"
+    }
+  ]
+}
+

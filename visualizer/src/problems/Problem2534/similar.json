@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2534",
+  "similar": [
+    {
+      "number": 1834,
+      "title": "Single-Threaded CPU",
+      "relation": "similar_to",
+      "pattern": "queue simulation"
+    }
+  ]
+}

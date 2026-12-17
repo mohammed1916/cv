@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "412",
+  "similar": [
+    {
+      "number": 1195,
+      "title": "Fizz Buzz Multithreaded",
+      "relation": "variation_of",
+      "pattern": "concurrent version"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "divisibility iteration"
+    }
+  ]
+}

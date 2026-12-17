@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2467",
+  "patterns": [
+    {
+      "name": "Path to root",
+      "text": "Record Bob's arrival time at each node on his path to the root.",
+      "subpatterns": [
+        {
+          "name": "Parent pointers",
+          "text": "A first DFS stores parents so Bob's path can be walked."
+        }
+      ]
+    },
+    {
+      "name": "Tree DFS with timing",
+      "text": "Alice's DFS adds full, half, or no reward depending on who arrives first.",
+      "subpatterns": [
+        {
+          "name": "Leaf maximum",
+          "text": "Take the best total over all leaves."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate both walkers jointly",
+      "text": "Tracking every pair of moves is messy and expensive."
+    },
+    {
+      "name": "Precompute Bob's times",
+      "text": "Knowing when Bob reaches each node decides sharing locally."
+    },
+    {
+      "name": "Single DFS for Alice",
+      "text": "One traversal accumulates income and maximises at leaves."
+    }
+  ]
+}

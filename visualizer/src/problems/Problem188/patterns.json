@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "188",
+  "patterns": [
+    {
+      "name": "Buy/sell state DP",
+      "text": "Track best profit holding or not holding for each transaction count.",
+      "subpatterns": [
+        {
+          "name": "Transaction states",
+          "text": "Track buy and sell for each count."
+        }
+      ]
+    },
+    {
+      "name": "Unlimited shortcut",
+      "text": "If k is large enough, sum every positive day-to-day rise.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential choices."
+    },
+    {
+      "name": "Table by k",
+      "text": "Quadratic in k and n."
+    },
+    {
+      "name": "Unlimited shortcut",
+      "text": "Large k becomes the simple greedy."
+    }
+  ]
+}

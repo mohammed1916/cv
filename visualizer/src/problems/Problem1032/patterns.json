@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1032",
+  "patterns": [
+    {
+      "name": "Reversed-word trie",
+      "text": "Insert reversed words and match the stream from newest char backward.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounded history",
+      "text": "Keep only the last max-length characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check",
+      "text": "Recent chars."
+    },
+    {
+      "name": "Trie",
+      "text": "Reverse words."
+    }
+  ]
+}

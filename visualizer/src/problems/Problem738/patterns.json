@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "738",
+  "patterns": [
+    {
+      "name": "Find the drop",
+      "text": "Locate the first place a digit is greater than the next one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Decrement and fill nines",
+      "text": "Lower that digit, back up over equal digits, and set the rest to 9.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Decrease and check",
+      "text": "Stepping down one by one is too slow."
+    },
+    {
+      "name": "Find the drop",
+      "text": "Locate where digits stop being non-decreasing."
+    },
+    {
+      "name": "Decrement and fill",
+      "text": "Lower that digit and set all later digits to nine."
+    }
+  ]
+}

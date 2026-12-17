@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1522",
+  "similar": [
+    {
+      "number": 543,
+      "title": "Diameter of Binary Tree",
+      "relation": "variation_of",
+      "pattern": "diameter via heights"
+    },
+    {
+      "number": 1245,
+      "title": "Tree Diameter",
+      "relation": "similar_to",
+      "pattern": "longest path"
+    }
+  ]
+}

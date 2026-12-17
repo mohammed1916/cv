@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "2657",
+  "patterns": [
+    {
+      "name": "Prefix set intersection",
+      "text": "At each prefix length we need the count of values that have appeared in both arrays so far.",
+      "subpatterns": [
+        {
+          "name": "Frequency counter of seen values",
+          "text": "Increment a counter per value and count a match the moment it reaches two."
+        }
+      ]
+    },
+    {
+      "name": "Incremental answer",
+      "text": "The common count only grows, so each step adds the new matches caused by the two newly revealed elements.",
+      "subpatterns": [
+        {
+          "name": "Same value at one index",
+          "text": "When both arrays reveal the same value at once, it must be counted only once."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per prefix",
+      "text": "Intersecting two sets for every prefix costs quadratic time."
+    },
+    {
+      "name": "Running counter",
+      "text": "Track appearances per value and add one when a value is seen for the second time, giving linear time."
+    }
+  ]
+}

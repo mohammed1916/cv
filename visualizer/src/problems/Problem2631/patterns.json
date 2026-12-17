@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2631",
+  "patterns": [
+    {
+      "name": "Hash grouping",
+      "text": "Map each element to its key list.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prototype method",
+      "text": "Attach groupBy to arrays.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter per key",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single pass map",
+      "text": "O(n) grouping."
+    }
+  ]
+}

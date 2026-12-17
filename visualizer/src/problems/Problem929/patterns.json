@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "929",
+  "patterns": [
+    {
+      "name": "Normalize local part",
+      "text": "Drop dots and cut at plus.",
+      "subpatterns": []
+    },
+    {
+      "name": "Set of addresses",
+      "text": "Count distinct normalized addresses.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Normalise",
+      "text": "Clean emails."
+    },
+    {
+      "name": "Set",
+      "text": "Count unique."
+    }
+  ]
+}

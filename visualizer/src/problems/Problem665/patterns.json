@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "665",
+  "patterns": [
+    {
+      "name": "Single violation repair",
+      "text": "On the first drop, decide whether to lower the earlier value or raise the current one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Violation counting",
+      "text": "More than one needed fix means the answer is false.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try changes",
+      "text": "Slow."
+    },
+    {
+      "name": "Count violations",
+      "text": "More than one fails."
+    },
+    {
+      "name": "Repair",
+      "text": "Choose fix."
+    }
+  ]
+}

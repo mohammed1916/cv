@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1141",
+  "patterns": [
+    {
+      "name": "Window filter",
+      "text": "Keep activities within the date range.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct users per day",
+      "text": "Count distinct users grouped by date.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Date window",
+      "text": "Filter activities to the period."
+    },
+    {
+      "name": "Distinct per day",
+      "text": "Count distinct users per date."
+    }
+  ]
+}

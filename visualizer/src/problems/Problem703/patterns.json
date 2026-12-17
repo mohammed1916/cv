@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "703",
+  "patterns": [
+    {
+      "name": "Size-k min-heap",
+      "text": "Keep only the k largest values; the heap root is the kth largest.",
+      "subpatterns": []
+    },
+    {
+      "name": "Streaming update",
+      "text": "Push each new value and pop the minimum whenever the heap grows beyond k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort on every add",
+      "text": "Re-sorting all scores each time is correct but slow."
+    },
+    {
+      "name": "Keep only k items",
+      "text": "Only the top k values matter, so a min-heap of size k suffices."
+    },
+    {
+      "name": "Peek the heap root",
+      "text": "The smallest of the kept k is exactly the answer after each insert."
+    }
+  ]
+}

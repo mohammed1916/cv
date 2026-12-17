@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "620",
+  "patterns": [
+    {
+      "name": "Row filtering",
+      "text": "Combine an odd-id test with a description inequality.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordering",
+      "text": "Sort the result by rating descending.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter rows",
+      "text": "Odd and not boring."
+    },
+    {
+      "name": "Order",
+      "text": "Rating."
+    }
+  ]
+}

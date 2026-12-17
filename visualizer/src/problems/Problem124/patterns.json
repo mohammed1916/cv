@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "124",
+  "patterns": [
+    {
+      "name": "Gain vs answer",
+      "text": "Return the best single-branch gain upward, but update the global answer with both branches.",
+      "subpatterns": [
+        {
+          "name": "Clamp negatives",
+          "text": "Ignore a negative branch by treating it as zero."
+        }
+      ]
+    },
+    {
+      "name": "Clamp negatives",
+      "text": "Drop a child branch whose gain is negative.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every path",
+      "text": "Enumerating all paths is too slow."
+    },
+    {
+      "name": "Gain recursion",
+      "text": "Return one-sided gains upward."
+    },
+    {
+      "name": "Global answer",
+      "text": "Combine both sides at each node for the result."
+    }
+  ]
+}

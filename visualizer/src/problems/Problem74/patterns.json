@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "74",
+  "patterns": [
+    {
+      "name": "Flattened index mapping",
+      "text": "Treat the grid as one sorted sequence and convert a middle index back to row and column with division and remainder.",
+      "subpatterns": [
+        {
+          "name": "Index to row and column",
+          "text": "A flat index maps to a cell by division and remainder."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on a virtual array",
+      "text": "Apply the standard halving search to the virtual index range without copying the matrix.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Checking every cell ignores ordering."
+    },
+    {
+      "name": "Two searches",
+      "text": "Find the row then the column."
+    },
+    {
+      "name": "Virtual array",
+      "text": "One binary search over the flattened range."
+    }
+  ]
+}

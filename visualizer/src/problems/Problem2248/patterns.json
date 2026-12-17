@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2248",
+  "patterns": [
+    {
+      "name": "Counting",
+      "text": "Count values appearing in all arrays."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count",
+      "text": "Freq equals array count."
+    },
+    {
+      "name": "Sorted output",
+      "text": "Ascending."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1781",
+  "similar": [
+    {
+      "number": 1759,
+      "title": "Count Number of Homogenous Substrings",
+      "relation": "similar_to",
+      "pattern": "substring counting"
+    },
+    {
+      "number": 2262,
+      "title": "Total Appeal of A String",
+      "relation": "similar_to",
+      "pattern": "sum over substrings"
+    }
+  ]
+}

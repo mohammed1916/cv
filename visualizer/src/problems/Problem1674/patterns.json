@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1674",
+  "patterns": [
+    {
+      "name": "Difference array over targets",
+      "text": "Each pair adds cost 0/1/2 over target ranges.",
+      "subpatterns": [
+        {
+          "name": "Range classification",
+          "text": "Ranges for 0, 1 and 2 moves per pair."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every target",
+      "text": "O(n*limit)."
+    },
+    {
+      "name": "Delta updates",
+      "text": "Prefix sum gives cost for all targets."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2466",
+  "patterns": [
+    {
+      "name": "Counting DP",
+      "text": "dp[len] counts strings of exact length by appending a block of zeros or ones.",
+      "subpatterns": [
+        {
+          "name": "Two step sizes",
+          "text": "Each length comes from length minus zero-block or minus one-block."
+        }
+      ]
+    },
+    {
+      "name": "Range summation",
+      "text": "Add dp values for lengths within the allowed range, modulo a prime."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Branching on each block choice explores a huge tree."
+    },
+    {
+      "name": "Memoise each length",
+      "text": "Caching counts per length collapses repeated branches."
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "Filling lengths in order removes recursion and sums the answer range."
+    }
+  ]
+}

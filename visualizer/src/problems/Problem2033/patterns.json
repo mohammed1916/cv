@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2033",
+  "patterns": [
+    {
+      "name": "Median target",
+      "text": "Median minimises total distance.",
+      "subpatterns": [
+        {
+          "name": "Remainder check",
+          "text": "All values must share remainder mod x."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every target",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Median",
+      "text": "O(n log n)."
+    }
+  ]
+}

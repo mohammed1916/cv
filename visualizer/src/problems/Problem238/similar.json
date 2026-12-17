@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "238",
+  "similar": [
+    {
+      "number": 42,
+      "title": "Trapping Rain Water",
+      "relation": "similar_to",
+      "pattern": "prefix/suffix passes"
+    },
+    {
+      "number": 152,
+      "title": "Maximum Product Subarray",
+      "relation": "similar_to",
+      "pattern": "products"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2134",
+  "patterns": [
+    {
+      "name": "Circular sliding window",
+      "text": "A window as wide as the number of ones; swaps needed are the zeros inside it.",
+      "subpatterns": [
+        {
+          "name": "Wrap with modulo",
+          "text": "Index modulo n handles circularity."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear window",
+      "text": "Ignores groups that wrap around."
+    },
+    {
+      "name": "Circular window",
+      "text": "Slide over 2n positions or use modulo indexes."
+    }
+  ]
+}

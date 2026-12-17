@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "349",
+  "patterns": [
+    {
+      "name": "Set intersection",
+      "text": "Put one array into a set and collect members of the other.",
+      "subpatterns": [
+        {
+          "name": "Set intersection",
+          "text": "Unique common values."
+        }
+      ]
+    },
+    {
+      "name": "Sort and two pointers",
+      "text": "Sort both and advance the smaller side, recording distinct matches.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort",
+      "text": "Two pointers."
+    },
+    {
+      "name": "Sets",
+      "text": "Linear."
+    }
+  ]
+}

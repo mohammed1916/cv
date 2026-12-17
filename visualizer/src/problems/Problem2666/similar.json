@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2666",
+  "similar": [
+    {
+      "number": 2620,
+      "title": "Counter",
+      "relation": "similar_to",
+      "pattern": "closure keeps private state between calls"
+    }
+  ]
+}

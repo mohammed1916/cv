@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "273",
+  "patterns": [
+    {
+      "name": "Chunk by thousands",
+      "text": "Process three-digit groups and attach scale words.",
+      "subpatterns": [
+        {
+          "name": "Thousand chunks",
+          "text": "Each three-digit chunk gets a scale word."
+        }
+      ]
+    },
+    {
+      "name": "Lookup tables",
+      "text": "Use word tables for under twenty and for tens.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hardcode",
+      "text": "Impossible."
+    },
+    {
+      "name": "Chunk by thousands",
+      "text": "Reuse small helper."
+    },
+    {
+      "name": "Lookup tables",
+      "text": "Words for parts."
+    }
+  ]
+}

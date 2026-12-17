@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "685",
+  "similar": [
+    {
+      "number": 684,
+      "title": "Redundant Connection",
+      "relation": "variation_of",
+      "pattern": "redundant edge undirected"
+    },
+    {
+      "number": 261,
+      "title": "Graph Valid Tree",
+      "relation": "similar_to",
+      "pattern": "tree validity"
+    },
+    {
+      "number": 207,
+      "title": "Course Schedule",
+      "relation": "similar_to",
+      "pattern": "directed cycle detection"
+    }
+  ]
+}

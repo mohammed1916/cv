@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1562",
+  "similar": [
+    {
+      "number": 683,
+      "title": "K Empty Slots",
+      "relation": "similar_to",
+      "pattern": "tracking contiguous runs as positions turn on"
+    },
+    {
+      "number": 128,
+      "title": "Longest Consecutive Sequence",
+      "relation": "similar_to",
+      "pattern": "boundary-length bookkeeping for runs"
+    }
+  ]
+}

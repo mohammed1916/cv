@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "588",
+  "patterns": [
+    {
+      "name": "Trie of directories",
+      "text": "Model the file system as a tree where each path segment is a child node and file nodes additionally store their content, so lookup cost depends on path depth rather than total size.",
+      "subpatterns": [
+        {
+          "name": "Sorted child listing",
+          "text": "Children are kept in a sorted map or sorted at list time so directory listings come out in lexical order."
+        },
+        {
+          "name": "File node content",
+          "text": "Appending to a file node's content buffer implements repeated writes."
+        }
+      ]
+    },
+    {
+      "name": "Path splitting",
+      "text": "Split each path on slashes, skip the empty root piece, and walk the trie creating missing nodes for mkdir and file writes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Map of paths",
+      "text": "A flat map from full path to data makes listing a directory require scanning every key."
+    },
+    {
+      "name": "Tree of segments",
+      "text": "Storing segments as nested nodes makes each operation walk only its own path."
+    },
+    {
+      "name": "File versus directory nodes",
+      "text": "Marking file nodes lets ls return the file name alone and appends accumulate content."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "784",
+  "similar": [
+    {
+      "number": 78,
+      "title": "Subsets",
+      "relation": "similar_to",
+      "pattern": "binary choice backtracking"
+    },
+    {
+      "number": 17,
+      "title": "Letter Combinations of a Phone Number",
+      "relation": "similar_to",
+      "pattern": "branching per character"
+    }
+  ]
+}

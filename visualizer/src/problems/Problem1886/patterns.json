@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "number": "1886",
+  "patterns": [
+    {
+      "name": "Rotation mapping",
+      "text": "A 90-degree turn maps (i, j) to (j, n-1-i).",
+      "subpatterns": []
+    },
+    {
+      "name": "Check four orientations",
+      "text": "Compare after 0 to 3 rotations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rotate and compare",
+      "text": "Rotate in place up to four times."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2544",
+  "patterns": [
+    {
+      "name": "Digit extraction",
+      "text": "Read digits one at a time."
+    },
+    {
+      "name": "Alternating sign",
+      "text": "Flip the sign for each successive digit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "From the right",
+      "text": "Processing from the right needs a final sign fix."
+    },
+    {
+      "name": "From the left",
+      "text": "Using the string order gives the sign directly."
+    }
+  ]
+}

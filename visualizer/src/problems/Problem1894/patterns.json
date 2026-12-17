@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1894",
+  "patterns": [
+    {
+      "name": "Modulo the full cycle",
+      "text": "Reduce k by total demand so only one round remains.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix search",
+      "text": "Scan or binary search prefix sums to find the student.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate rounds",
+      "text": "Could take many full cycles."
+    },
+    {
+      "name": "Modulo then scan",
+      "text": "One reduction and one pass."
+    }
+  ]
+}

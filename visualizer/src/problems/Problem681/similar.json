@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "681",
+  "similar": [
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "similar_to",
+      "pattern": "next lexicographic arrangement"
+    },
+    {
+      "number": 539,
+      "title": "Minimum Time Difference",
+      "relation": "similar_to",
+      "pattern": "time difference"
+    }
+  ]
+}

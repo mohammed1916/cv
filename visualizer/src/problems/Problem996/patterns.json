@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "996",
+  "patterns": [
+    {
+      "name": "Backtracking with counts",
+      "text": "Place values from a frequency map to skip duplicate orderings.",
+      "subpatterns": []
+    },
+    {
+      "name": "Square adjacency graph",
+      "text": "Precompute which pairs sum to a perfect square.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permute",
+      "text": "Too many."
+    },
+    {
+      "name": "Graph",
+      "text": "Use square edges."
+    },
+    {
+      "name": "Backtrack",
+      "text": "Count arrangements."
+    }
+  ]
+}

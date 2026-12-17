@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2077",
+  "similar": [
+    {
+      "number": 1761,
+      "title": "Minimum Degree of a Connected Trio in a Graph",
+      "relation": "variation_of",
+      "pattern": "triangle counting"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1017",
+  "similar": [
+    {
+      "number": 504,
+      "title": "Base 7",
+      "relation": "similar_to",
+      "pattern": "base conversion"
+    },
+    {
+      "number": 168,
+      "title": "Excel Sheet Column Title",
+      "relation": "similar_to",
+      "pattern": "custom base digits"
+    }
+  ]
+}

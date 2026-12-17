@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2590",
+  "patterns": [
+    {
+      "name": "Per-user storage",
+      "text": "A map from user to their tasks keeps operations local.",
+      "subpatterns": []
+    },
+    {
+      "name": "Filter and sort",
+      "text": "Pending tasks are filtered by tag and ordered by due date when listed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Global list scan",
+      "text": "Storing all tasks in one list makes every query scan everything."
+    },
+    {
+      "name": "Index by user",
+      "text": "Per-user lists and an id map make add, complete and list efficient."
+    }
+  ]
+}

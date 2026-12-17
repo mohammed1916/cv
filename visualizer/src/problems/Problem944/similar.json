@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "944",
+  "similar": [
+    {
+      "number": 955,
+      "title": "Delete Columns to Make Sorted II",
+      "relation": "variation_of",
+      "pattern": "column deletion"
+    }
+  ]
+}

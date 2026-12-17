@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2720",
+  "patterns": [
+    {
+      "name": "Symmetrise undirected edges",
+      "text": "Friendships are stored once per pair, so a UNION of both column orders makes each user appear with every friend.",
+      "subpatterns": [
+        {
+          "name": "Deduplicate with UNION",
+          "text": "Plain UNION removes duplicate pairs if a relation appears in both directions."
+        }
+      ]
+    },
+    {
+      "name": "Grouped ratio",
+      "text": "Each user's friend count is divided by the total number of distinct users and scaled to a percentage rounded to two decimals.",
+      "subpatterns": [
+        {
+          "name": "Total users subquery",
+          "text": "The denominator counts distinct users across the symmetrised list."
+        },
+        {
+          "name": "Rounding",
+          "text": "ROUND applies after multiplying by 100 to avoid precision loss."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count one column",
+      "text": "Counting only user1 misses friends recorded the other way round."
+    },
+    {
+      "name": "Union both directions",
+      "text": "Adding the swapped pairs gives a complete friend list."
+    },
+    {
+      "name": "Divide by total users",
+      "text": "Grouping and dividing by the distinct user count yields the popularity percentage."
+    }
+  ]
+}

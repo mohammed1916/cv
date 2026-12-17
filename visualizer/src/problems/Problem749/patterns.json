@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "749",
+  "patterns": [
+    {
+      "name": "Region scoring",
+      "text": "Find each infected region and the healthy cells it threatens.",
+      "subpatterns": []
+    },
+    {
+      "name": "Contain then spread",
+      "text": "Wall the most threatening region, then let the others expand one step.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find regions",
+      "text": "Locate infected regions with flood fill."
+    },
+    {
+      "name": "Score threats",
+      "text": "Count the uninfected cells each region would reach next."
+    },
+    {
+      "name": "Wall then spread",
+      "text": "Wall off the worst region, let others spread, and repeat."
+    }
+  ]
+}

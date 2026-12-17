@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2383",
+  "patterns": [
+    {
+      "name": "Greedy simulation",
+      "text": "Fight opponents in order and train just enough before each fight that you would otherwise lose.",
+      "subpatterns": [
+        {
+          "name": "Energy versus total",
+          "text": "Energy needs exceed the total opponent energy, so that part has a closed form."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search training amounts",
+      "text": "Trying many training plans is unnecessary."
+    },
+    {
+      "name": "Fix only deficits",
+      "text": "Adding exactly the shortfall plus one at each failing fight is optimal because training is only ever needed earlier."
+    }
+  ]
+}

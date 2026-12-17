@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2365",
+  "patterns": [
+    {
+      "name": "Simulation with last-seen map",
+      "text": "Track the day each task type last ran and jump forward when the cooldown has not passed.",
+      "subpatterns": [
+        {
+          "name": "Jump instead of tick",
+          "text": "Move the day directly to last + space + 1 rather than idling one day at a time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Tick day by day",
+      "text": "Simulating each idle day separately can take time proportional to the gaps."
+    },
+    {
+      "name": "Remember last day per type",
+      "text": "A map tells immediately how long the current task must wait."
+    },
+    {
+      "name": "Jump the clock",
+      "text": "Setting the day to max(day+1, last+space+1) gives linear time."
+    }
+  ]
+}

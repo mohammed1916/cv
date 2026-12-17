@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2673",
+  "patterns": [
+    {
+      "name": "Post-order tree aggregation",
+      "text": "Processing children before parents lets each node know the largest path cost in each subtree.",
+      "subpatterns": [
+        {
+          "name": "Implicit array tree",
+          "text": "Node i has children 2i and 2i+1, so iterating indices backwards is a post-order."
+        }
+      ]
+    },
+    {
+      "name": "Equalise siblings greedily",
+      "text": "At each node, raising the cheaper child to match the costlier one costs their difference, and doing it as high as possible is optimal.",
+      "subpatterns": [
+        {
+          "name": "Propagate the maximum",
+          "text": "Add the larger child total to the parent's cost before moving up."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Adjust leaves only",
+      "text": "Raising each leaf path to the global maximum overcounts shared increments."
+    },
+    {
+      "name": "Raise at the highest node",
+      "text": "Fix differences between sibling subtrees at their parent so one increment covers many paths."
+    },
+    {
+      "name": "Backward array pass",
+      "text": "Walk indices from last to first, accumulating differences in one linear pass."
+    }
+  ]
+}

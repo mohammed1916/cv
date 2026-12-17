@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2680",
+  "similar": [
+    {
+      "number": 2411,
+      "title": "Smallest Subarrays With Maximum Bitwise OR",
+      "relation": "similar_to",
+      "pattern": "bitwise OR aggregation across elements"
+    }
+  ]
+}

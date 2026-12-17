@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "669",
+  "similar": [
+    {
+      "number": 450,
+      "title": "Delete Node in a BST",
+      "relation": "similar_to",
+      "pattern": "BST node removal"
+    },
+    {
+      "number": 700,
+      "title": "Search in a Binary Search Tree",
+      "relation": "similar_to",
+      "pattern": "BST guided recursion"
+    },
+    {
+      "number": 1325,
+      "title": "Delete Leaves With a Given Value",
+      "relation": "similar_to",
+      "pattern": "prune nodes recursively"
+    }
+  ]
+}

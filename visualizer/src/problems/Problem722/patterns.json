@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "722",
+  "patterns": [
+    {
+      "name": "State machine scan",
+      "text": "Track whether you are inside a block comment while reading characters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Line buffering",
+      "text": "Accumulate kept characters and emit a line only when it is non-empty outside a block.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Line by line",
+      "text": "Handling lines alone breaks block comments across lines."
+    },
+    {
+      "name": "State machine",
+      "text": "Track whether you are inside a block comment while scanning characters."
+    },
+    {
+      "name": "Buffer output",
+      "text": "Keep a pending line and emit it only when not inside a block."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "485",
+  "patterns": [
+    {
+      "name": "Running count",
+      "text": "Extend a counter on ones and reset on zeros, tracking the maximum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "One linear scan suffices with constant memory.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check runs",
+      "text": "Simple."
+    },
+    {
+      "name": "Running count",
+      "text": "Reset on zero."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "106",
+  "patterns": [
+    {
+      "name": "Root from the back",
+      "text": "Consume postorder from the end, building right subtree before left.",
+      "subpatterns": [
+        {
+          "name": "Last postorder is root",
+          "text": "The last postorder value is the root."
+        }
+      ]
+    },
+    {
+      "name": "Range recursion",
+      "text": "Pass inorder bounds so each call builds exactly one subtree.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear search split",
+      "text": "Searching is quadratic."
+    },
+    {
+      "name": "Index map",
+      "text": "A map finds splits quickly."
+    },
+    {
+      "name": "Build right first",
+      "text": "Consuming postorder from the back requires right then left."
+    }
+  ]
+}

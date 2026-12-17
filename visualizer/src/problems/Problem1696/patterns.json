@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1696",
+  "patterns": [
+    {
+      "name": "DP with sliding max",
+      "text": "dp[i]=a[i]+max of last k.",
+      "subpatterns": [
+        {
+          "name": "Monotonic deque",
+          "text": "Keep decreasing dp values."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP O(nk)",
+      "text": "Scan k previous."
+    },
+    {
+      "name": "Heap",
+      "text": "O(n log n)."
+    },
+    {
+      "name": "Deque",
+      "text": "O(n)."
+    }
+  ]
+}

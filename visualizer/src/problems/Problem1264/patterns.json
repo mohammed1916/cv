@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1264",
+  "patterns": [
+    {
+      "name": "Join then aggregate",
+      "text": "Combine the related tables first, then group rows and compute the summary per group.",
+      "subpatterns": []
+    },
+    {
+      "name": "Conditional aggregation",
+      "text": "Use CASE inside SUM or COUNT to tally only rows meeting a condition.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find friends",
+      "text": "Collect friend ids."
+    },
+    {
+      "name": "Exclude liked",
+      "text": "Recommend unliked pages."
+    }
+  ]
+}

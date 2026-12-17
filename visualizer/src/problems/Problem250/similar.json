@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "250",
+  "similar": [
+    {
+      "number": 687,
+      "title": "Longest Univalue Path",
+      "relation": "similar_to",
+      "pattern": "univalue trees"
+    },
+    {
+      "number": 965,
+      "title": "Univalued Binary Tree",
+      "relation": "similar_to",
+      "pattern": "uniform values"
+    }
+  ]
+}

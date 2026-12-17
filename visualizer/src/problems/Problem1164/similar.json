@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1164",
+  "similar": [
+    {
+      "number": 1174,
+      "title": "Immediate Food Delivery II",
+      "relation": "similar_to",
+      "pattern": "latest record per key"
+    },
+    {
+      "number": 1158,
+      "title": "Market Analysis I",
+      "relation": "similar_to",
+      "pattern": "default for missing rows"
+    }
+  ]
+}

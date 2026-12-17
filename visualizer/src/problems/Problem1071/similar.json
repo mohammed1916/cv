@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1071",
+  "similar": [
+    {
+      "number": 459,
+      "title": "Repeated Substring Pattern",
+      "relation": "similar_to",
+      "pattern": "string built by repetition"
+    },
+    {
+      "number": 914,
+      "title": "X of a Kind in a Deck of Cards",
+      "relation": "similar_to",
+      "pattern": "gcd of counts"
+    }
+  ]
+}

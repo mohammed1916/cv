@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "574",
+  "patterns": [
+    {
+      "name": "Aggregate then top-1",
+      "text": "Group votes by candidate id, count them, and order by that count descending with a limit of one, because the winner is just the largest group.",
+      "subpatterns": [
+        {
+          "name": "Subquery winner id",
+          "text": "Finding the winning id in a derived table keeps the aggregation separate from the name lookup."
+        },
+        {
+          "name": "Rank window",
+          "text": "RANK() over the counts makes the top-1 choice explicit and extendable to ties."
+        }
+      ]
+    },
+    {
+      "name": "Join to names",
+      "text": "Join the winning candidate id back to the candidate table to output the name, which also discards votes for ids that do not exist.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count votes",
+      "text": "Grouping the vote rows by candidate id gives each candidate's total support."
+    },
+    {
+      "name": "Order and limit",
+      "text": "Sorting the totals descending and keeping one row isolates the single winner."
+    },
+    {
+      "name": "Join for the name",
+      "text": "Joining that id to the candidate table turns the winning id into the required name."
+    }
+  ]
+}

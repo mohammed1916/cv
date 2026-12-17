@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1884",
+  "similar": [
+    {
+      "number": 887,
+      "title": "Super Egg Drop",
+      "relation": "variation_of",
+      "pattern": "generalised to k eggs"
+    },
+    {
+      "number": 375,
+      "title": "Guess Number Higher or Lower II",
+      "relation": "similar_to",
+      "pattern": "minimax over choices"
+    }
+  ]
+}

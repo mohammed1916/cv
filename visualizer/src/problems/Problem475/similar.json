@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "475",
+  "similar": [
+    {
+      "number": 35,
+      "title": "Search Insert Position",
+      "relation": "similar_to",
+      "pattern": "binary search insertion point"
+    },
+    {
+      "number": 658,
+      "title": "Find K Closest Elements",
+      "relation": "similar_to",
+      "pattern": "nearest values in sorted array"
+    }
+  ]
+}

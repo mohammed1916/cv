@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "366",
+  "patterns": [
+    {
+      "name": "Height grouping",
+      "text": "A node height from the bottom decides which removal round it falls into.",
+      "subpatterns": []
+    },
+    {
+      "name": "Post-order",
+      "text": "Compute children heights before the parent so each node is placed once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeatedly strip leaves",
+      "text": "Removing leaves round by round rescans the tree each time."
+    },
+    {
+      "name": "Height from the bottom",
+      "text": "A node's round equals its height counted from leaves."
+    },
+    {
+      "name": "Post-order grouping",
+      "text": "Compute heights once and append each node to its group."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "975",
+  "patterns": [
+    {
+      "name": "Sorted next-jump via stack",
+      "text": "Sort indices by value and use a monotonic stack to find each jump target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Backward reachability DP",
+      "text": "Track whether odd and even jumps from each index reach the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate jumps",
+      "text": "Repeated scans."
+    },
+    {
+      "name": "Next jump",
+      "text": "Use sorted stacks."
+    },
+    {
+      "name": "Reachability DP",
+      "text": "Fill backwards."
+    }
+  ]
+}

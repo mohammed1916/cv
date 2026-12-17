@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "34",
+  "similar": [
+    { "number": 35, "title": "Search Insert Position", "relation": "similar_to", "pattern": "lower-bound binary search over a sorted list" },
+    { "number": 33, "title": "Search in Rotated Sorted Array", "relation": "similar_to", "pattern": "binary search with a tailored halving rule" },
+    { "number": 704, "title": "Binary Search", "relation": "variation_of", "pattern": "the plain form of the same halving loop, finding one exact value" }
+  ]
+}

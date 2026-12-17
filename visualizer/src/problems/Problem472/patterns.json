@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "472",
+  "patterns": [
+    {
+      "name": "Word break DP",
+      "text": "Mark prefixes that split into known words and check the full length.",
+      "subpatterns": [
+        {
+          "name": "Word break per word",
+          "text": "Check if a word splits into shorter words."
+        }
+      ]
+    },
+    {
+      "name": "Process short words first",
+      "text": "Sort by length so only shorter words are in the dictionary when testing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test all splits",
+      "text": "Exponential."
+    },
+    {
+      "name": "Word break DP",
+      "text": "Prefix-boolean table."
+    },
+    {
+      "name": "Short words first",
+      "text": "Add words to the dictionary by length."
+    }
+  ]
+}

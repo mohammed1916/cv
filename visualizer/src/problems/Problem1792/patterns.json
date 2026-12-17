@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1792",
+  "patterns": [
+    {
+      "name": "Greedy with max-heap",
+      "text": "Give each student to the class with the largest marginal gain.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan classes",
+      "text": "n per student."
+    },
+    {
+      "name": "Heap of gains",
+      "text": "Log per student."
+    }
+  ]
+}

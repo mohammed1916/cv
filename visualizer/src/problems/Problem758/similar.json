@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "758",
+  "similar": [
+    {
+      "number": 616,
+      "title": "Add Bold Tag in String",
+      "relation": "variation_of",
+      "pattern": "same marking problem"
+    },
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "merge marked spans"
+    }
+  ]
+}

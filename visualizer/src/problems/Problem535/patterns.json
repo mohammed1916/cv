@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "535",
+  "patterns": [
+    {
+      "name": "Hash map of ids",
+      "text": "Map a generated short key to the original URL and back.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counter or random keys",
+      "text": "Use an incrementing id in a compact base or random keys checked for collisions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store full URLs",
+      "text": "Map keys."
+    },
+    {
+      "name": "Counter keys",
+      "text": "Simple ids."
+    },
+    {
+      "name": "Random keys",
+      "text": "Hard to guess."
+    }
+  ]
+}

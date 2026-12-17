@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1729",
+  "similar": [
+    {
+      "number": 1693,
+      "title": "Daily Leads and Partners",
+      "relation": "similar_to",
+      "pattern": "group counting"
+    },
+    {
+      "number": 1741,
+      "title": "Find Total Time Spent by Each Employee",
+      "relation": "similar_to",
+      "pattern": "group sum"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1198",
+  "similar": [
+    {
+      "number": 1213,
+      "title": "Intersection of Three Sorted Arrays",
+      "relation": "variation_of",
+      "pattern": "common elements in sorted lists"
+    },
+    {
+      "number": 349,
+      "title": "Intersection of Two Arrays",
+      "relation": "similar_to",
+      "pattern": "set intersection"
+    }
+  ]
+}

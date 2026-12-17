@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2056",
+  "patterns": [
+    {
+      "name": "Backtracking",
+      "text": "Pick a direction and distance for each piece, then test the combined move.",
+      "subpatterns": [
+        {
+          "name": "Enumerate moves per piece",
+          "text": "List all destinations for rook, bishop or queen."
+        }
+      ]
+    },
+    {
+      "name": "Time-step simulation",
+      "text": "Advance all pieces second by second and reject any collision."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate combinations",
+      "text": "Product of each piece's move options."
+    },
+    {
+      "name": "Simulate per second",
+      "text": "Checking only final squares misses mid-path collisions."
+    },
+    {
+      "name": "Prune early",
+      "text": "Validate as pieces are added to cut search."
+    }
+  ]
+}

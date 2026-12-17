@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "638",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "unbounded choice DP"
+    },
+    {
+      "number": 1601,
+      "title": "Maximum Number of Achievable Transfer Requests",
+      "relation": "similar_to",
+      "pattern": "memo over count vectors"
+    }
+  ]
+}

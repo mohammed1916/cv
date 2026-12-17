@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "389",
+  "patterns": [
+    {
+      "name": "XOR cancellation",
+      "text": "XOR all characters of both strings; paired letters cancel leaving the extra one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum difference",
+      "text": "The difference of character code sums is the added character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count both strings",
+      "text": "Frequency tables find the extra letter."
+    },
+    {
+      "name": "Sum difference",
+      "text": "The character code difference reveals it."
+    },
+    {
+      "name": "XOR cancellation",
+      "text": "Paired letters cancel, leaving the extra one."
+    }
+  ]
+}

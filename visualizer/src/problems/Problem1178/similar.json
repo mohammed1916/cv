@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1178",
+  "similar": [
+    {
+      "number": 1255,
+      "title": "Maximum Score Words Formed by Letters",
+      "relation": "similar_to",
+      "pattern": "letter bitmasks"
+    },
+    {
+      "number": 318,
+      "title": "Maximum Product of Word Lengths",
+      "relation": "similar_to",
+      "pattern": "word bitmask encoding"
+    }
+  ]
+}

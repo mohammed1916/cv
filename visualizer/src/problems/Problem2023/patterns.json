@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2023",
+  "patterns": [
+    {
+      "name": "Prefix-suffix hashing",
+      "text": "Count pairs whose concatenation is target.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Hash lookup",
+      "text": "Linear."
+    }
+  ]
+}

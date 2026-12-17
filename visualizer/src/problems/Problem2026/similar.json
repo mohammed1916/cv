@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2026",
+  "similar": [
+    {
+      "number": 1667,
+      "title": "Fix Names in a Table",
+      "relation": "similar_to",
+      "pattern": "string filter in SQL"
+    },
+    {
+      "number": 1757,
+      "title": "Recyclable and Low Fat Products",
+      "relation": "similar_to",
+      "pattern": "row filtering"
+    }
+  ]
+}

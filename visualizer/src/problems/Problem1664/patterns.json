@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1664",
+  "patterns": [
+    {
+      "name": "Parity prefix sums",
+      "text": "Separate odd and even index sums.",
+      "subpatterns": [
+        {
+          "name": "Parity flip after removal",
+          "text": "Elements after the removed one swap parity."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove and recount",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Prefix even/odd sums",
+      "text": "O(1) check per removal."
+    }
+  ]
+}

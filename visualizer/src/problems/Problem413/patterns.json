@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "413",
+  "patterns": [
+    {
+      "name": "Run-length DP",
+      "text": "The number of arithmetic slices ending at an index is one more than at the previous index when the difference stays the same, and zero otherwise.",
+      "subpatterns": [
+        {
+          "name": "Constant-space counter",
+          "text": "Only the previous count is needed, so a single variable replaces the array."
+        }
+      ]
+    },
+    {
+      "name": "Running total",
+      "text": "Add each index's slice count to the answer as you go, which sums every arithmetic slice exactly once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Testing every subarray for constant difference is quadratic or worse."
+    },
+    {
+      "name": "Run-length DP",
+      "text": "Extending the previous count by one whenever the difference repeats gives linear time."
+    },
+    {
+      "name": "Running total",
+      "text": "Adding each ending count to a total counts all slices in one pass."
+    }
+  ]
+}

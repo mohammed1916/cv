@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "145",
+  "patterns": [
+    {
+      "name": "Reversed modified preorder",
+      "text": "Visit root, right, left and reverse the output.",
+      "subpatterns": [
+        {
+          "name": "Reverse of root-right-left",
+          "text": "Reversing a modified preorder gives postorder."
+        }
+      ]
+    },
+    {
+      "name": "Last-visited stack",
+      "text": "Emit a node only after its right child has been processed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Simple recursive postorder."
+    },
+    {
+      "name": "Reversed preorder",
+      "text": "Two stacks or reversal."
+    },
+    {
+      "name": "Last-visited stack",
+      "text": "One stack with a visited marker."
+    }
+  ]
+}

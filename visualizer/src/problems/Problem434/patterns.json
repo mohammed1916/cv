@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "434",
+  "patterns": [
+    {
+      "name": "Count word starts",
+      "text": "A segment begins at a non-space character that is either the first character or follows a space, so counting those positions counts the segments.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "Scanning once with this rule handles leading, trailing and repeated spaces as well as an empty string without building any split array.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split on spaces",
+      "text": "Splitting naively produces empty pieces from extra spaces that must be filtered out."
+    },
+    {
+      "name": "Filter empty pieces",
+      "text": "Discard empty tokens after splitting to get the right count with extra memory."
+    },
+    {
+      "name": "Count starts in place",
+      "text": "Count positions where a segment starts for a constant-space single pass."
+    }
+  ]
+}

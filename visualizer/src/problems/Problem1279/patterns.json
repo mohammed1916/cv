@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1279",
+  "patterns": [
+    {
+      "name": "Mutual exclusion",
+      "text": "Guard shared light state with a lock.",
+      "subpatterns": []
+    },
+    {
+      "name": "State check then act",
+      "text": "Switch the light only when the requesting road is not green.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Lock",
+      "text": "Guard light state."
+    },
+    {
+      "name": "Check then act",
+      "text": "Switch if needed."
+    }
+  ]
+}

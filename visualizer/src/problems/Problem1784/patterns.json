@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1784",
+  "patterns": [
+    {
+      "name": "Pattern detection",
+      "text": "More than one segment exists iff '01' appears.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count segments",
+      "text": "Works."
+    },
+    {
+      "name": "Look for '01'",
+      "text": "Single substring check."
+    }
+  ]
+}

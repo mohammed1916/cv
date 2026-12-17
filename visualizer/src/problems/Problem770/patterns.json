@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "770",
+  "patterns": [
+    {
+      "name": "Polynomial as map",
+      "text": "Represent expressions as maps from sorted variable tuples to coefficients.",
+      "subpatterns": []
+    },
+    {
+      "name": "Recursive descent",
+      "text": "Parse with precedence, combining polynomials by add, subtract and multiply.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Evaluate numbers only",
+      "text": "Variables need symbolic handling."
+    },
+    {
+      "name": "Polynomial maps",
+      "text": "Represent terms as maps from variable lists to coefficients."
+    },
+    {
+      "name": "Recursive parse",
+      "text": "Combine polynomials with precedence, then format in order."
+    }
+  ]
+}

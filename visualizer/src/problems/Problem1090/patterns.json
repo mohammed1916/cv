@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1090",
+  "patterns": [
+    {
+      "name": "Sort by value",
+      "text": "Consider items from highest value down.",
+      "subpatterns": [
+        {
+          "name": "Label quotas",
+          "text": "Cap how many items each label may contribute."
+        }
+      ]
+    },
+    {
+      "name": "Per-label quota",
+      "text": "Skip items whose label has hit its use limit until count is reached.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort descending",
+      "text": "Consider items from highest value."
+    },
+    {
+      "name": "Apply quotas",
+      "text": "Take an item only if the limit and its label quota allow."
+    }
+  ]
+}

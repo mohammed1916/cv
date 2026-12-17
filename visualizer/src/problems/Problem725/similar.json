@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "725",
+  "similar": [
+    {
+      "number": 61,
+      "title": "Rotate List",
+      "relation": "similar_to",
+      "pattern": "list length then cut"
+    },
+    {
+      "number": 86,
+      "title": "Partition List",
+      "relation": "similar_to",
+      "pattern": "splitting a list"
+    }
+  ]
+}

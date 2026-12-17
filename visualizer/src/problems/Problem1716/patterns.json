@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1716",
+  "patterns": [
+    {
+      "name": "Arithmetic series",
+      "text": "Full weeks plus a partial week."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate days",
+      "text": "Day by day."
+    },
+    {
+      "name": "Formula",
+      "text": "Sum weeks in closed form."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2118",
+  "patterns": [
+    {
+      "name": "String aggregation",
+      "text": "Format each term, then concatenate them in descending power order."
+    },
+    {
+      "name": "CASE formatting",
+      "text": "Choose sign, coefficient and exponent text from the row values.",
+      "subpatterns": [
+        {
+          "name": "Power special cases",
+          "text": "Powers zero and one print differently."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Format each term",
+      "text": "A CASE expression turns one row into its text piece."
+    },
+    {
+      "name": "Ordered concatenation",
+      "text": "GROUP_CONCAT with ORDER BY joins the pieces and appends the right side."
+    }
+  ]
+}

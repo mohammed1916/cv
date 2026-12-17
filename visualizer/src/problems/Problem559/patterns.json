@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "559",
+  "patterns": [
+    {
+      "name": "Recursive depth",
+      "text": "The depth of a node is one plus the largest depth among its children, so a post-order recursion computes it directly.",
+      "subpatterns": [
+        {
+          "name": "Leaf and empty cases",
+          "text": "An empty tree has depth zero and a node with no children has depth one."
+        }
+      ]
+    },
+    {
+      "name": "Level-order BFS",
+      "text": "Process the queue one full layer at a time and count the layers, which gives the depth without recursion.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate root-to-leaf paths",
+      "text": "Listing every path and taking the longest is correct but stores unnecessary paths."
+    },
+    {
+      "name": "Recursive maximum over children",
+      "text": "Returning one plus the best child depth computes the answer in one traversal."
+    },
+    {
+      "name": "Breadth-first layer count",
+      "text": "Counting layers with a queue avoids deep recursion on tall trees."
+    }
+  ]
+}

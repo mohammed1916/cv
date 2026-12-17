@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "722",
+  "similar": [
+    {
+      "number": 20,
+      "title": "Valid Parentheses",
+      "relation": "similar_to",
+      "pattern": "stateful character scan"
+    },
+    {
+      "number": 394,
+      "title": "Decode String",
+      "relation": "similar_to",
+      "pattern": "string parsing"
+    }
+  ]
+}

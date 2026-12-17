@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1210",
+  "patterns": [
+    {
+      "name": "State BFS",
+      "text": "State is tail position and orientation; BFS gives minimum moves.",
+      "subpatterns": []
+    },
+    {
+      "name": "Move validity",
+      "text": "Check free cells for slide and the 2x2 block for rotation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "State",
+      "text": "Track tail position and orientation."
+    },
+    {
+      "name": "BFS",
+      "text": "Explore valid moves and rotations."
+    }
+  ]
+}

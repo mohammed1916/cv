@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1859",
+  "patterns": [
+    {
+      "name": "Split and place by index",
+      "text": "Split into tokens, read the trailing digit, and drop each word into its slot.",
+      "subpatterns": [
+        {
+          "name": "Bucket placement",
+          "text": "An array indexed by position avoids an explicit sort."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort by digit",
+      "text": "Sort tokens by their last character, then strip it."
+    },
+    {
+      "name": "Direct placement",
+      "text": "Write each word into its slot in linear time."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1538",
+  "patterns": [
+    {
+      "name": "Group comparison",
+      "text": "Compare query outcomes with a reference.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Reference query",
+      "text": "Base response."
+    },
+    {
+      "name": "Classify",
+      "text": "Swap one index each query."
+    }
+  ]
+}

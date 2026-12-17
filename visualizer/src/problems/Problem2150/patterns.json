@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2150",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "A lonely value appears once and neither neighbour value exists."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort and compare",
+      "text": "Sorting allows neighbour checks with a log factor."
+    },
+    {
+      "name": "Hash map",
+      "text": "Linear count then check x-1 and x+1."
+    }
+  ]
+}

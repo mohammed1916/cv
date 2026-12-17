@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "729",
+  "patterns": [
+    {
+      "name": "Overlap test",
+      "text": "Two half-open intervals clash when each starts before the other ends.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered map",
+      "text": "Keep bookings sorted to check only neighbors.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare with all",
+      "text": "Check new booking against every previous one."
+    },
+    {
+      "name": "Ordered neighbours",
+      "text": "Keep bookings sorted and only check the predecessor and successor."
+    }
+  ]
+}

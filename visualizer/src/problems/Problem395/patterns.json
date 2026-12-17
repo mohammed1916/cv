@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "395",
+  "patterns": [
+    {
+      "name": "Divide at rare characters",
+      "text": "A character occurring fewer than k times cannot be in the answer, so split around it and recurse.",
+      "subpatterns": [
+        {
+          "name": "Split on rare letters",
+          "text": "Letters appearing fewer than k times can never be inside an answer."
+        }
+      ]
+    },
+    {
+      "name": "Window per distinct count",
+      "text": "Fix the number of distinct letters and slide a window, checking that all reach k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Counting each substring's letters is cubic."
+    },
+    {
+      "name": "Divide at rare characters",
+      "text": "Recurse on pieces between invalid letters."
+    },
+    {
+      "name": "Window per distinct count",
+      "text": "Fix the number of distinct letters and slide a window."
+    }
+  ]
+}

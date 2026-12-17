@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "811",
+  "patterns": [
+    {
+      "name": "Suffix enumeration",
+      "text": "Each domain credits all its dotted suffixes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counter map",
+      "text": "Aggregate counts in a hash map.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count full domains",
+      "text": "Only counting the full name misses parents."
+    },
+    {
+      "name": "Suffix enumeration",
+      "text": "Add counts for each suffix."
+    }
+  ]
+}

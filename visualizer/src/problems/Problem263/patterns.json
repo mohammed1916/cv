@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "263",
+  "patterns": [
+    {
+      "name": "Repeated division",
+      "text": "Divide out 2, 3 and 5 fully; only 1 should remain.",
+      "subpatterns": [
+        {
+          "name": "Divide out factors",
+          "text": "Remove 2, 3 and 5 repeatedly."
+        }
+      ]
+    },
+    {
+      "name": "Guard non-positive",
+      "text": "Zero and negatives are never valid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Prime factorise",
+      "text": "Too general."
+    },
+    {
+      "name": "Repeated division",
+      "text": "Simple."
+    },
+    {
+      "name": "Guard non-positive",
+      "text": "Reject zero and negatives."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1323",
+  "patterns": [
+    {
+      "name": "First change",
+      "text": "Change the leftmost 6 to 9.",
+      "subpatterns": []
+    },
+    {
+      "name": "String operation",
+      "text": "Converting to a string and replacing only the first 6 performs the single best change.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "First six",
+      "text": "Find the leftmost 6."
+    },
+    {
+      "name": "Replace",
+      "text": "Change it to 9."
+    }
+  ]
+}

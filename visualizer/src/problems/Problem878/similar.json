@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "878",
+  "similar": [
+    {
+      "number": 1201,
+      "title": "Ugly Number III",
+      "relation": "variation_of",
+      "pattern": "count multiples with inclusion-exclusion"
+    },
+    {
+      "number": 875,
+      "title": "Koko Eating Bananas",
+      "relation": "similar_to",
+      "pattern": "binary search on answer"
+    }
+  ]
+}

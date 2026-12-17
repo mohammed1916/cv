@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2019",
+  "similar": [
+    {
+      "number": 241,
+      "title": "Different Ways to Add Parentheses",
+      "relation": "similar_to",
+      "pattern": "interval DP"
+    },
+    {
+      "number": 224,
+      "title": "Basic Calculator",
+      "relation": "similar_to",
+      "pattern": "expression evaluation"
+    }
+  ]
+}

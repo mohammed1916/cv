@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2105",
+  "similar": [
+    {
+      "number": 2079,
+      "title": "Watering Plants",
+      "relation": "variation_of",
+      "pattern": "watering simulation"
+    },
+    {
+      "number": 11,
+      "title": "Container With Most Water",
+      "relation": "similar_to",
+      "pattern": "two pointers"
+    }
+  ]
+}

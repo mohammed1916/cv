@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2090",
+  "patterns": [
+    {
+      "name": "Fixed sliding window",
+      "text": "Window of 2k+1 sums updated in O(1)."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Alternative constant time window sum."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum each window",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Slide",
+      "text": "Add new, subtract old."
+    }
+  ]
+}

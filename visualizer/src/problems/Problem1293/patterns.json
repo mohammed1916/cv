@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1293",
+  "patterns": [
+    {
+      "name": "Augmented BFS",
+      "text": "State is (row, col, eliminations left).",
+      "subpatterns": [
+        {
+          "name": "Elimination state",
+          "text": "Add remaining eliminations to the BFS state."
+        }
+      ]
+    },
+    {
+      "name": "Best remaining pruning",
+      "text": "Skip a cell if already visited with at least as many eliminations left.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Ignore eliminations."
+    },
+    {
+      "name": "Augmented BFS",
+      "text": "Track k and prune."
+    }
+  ]
+}

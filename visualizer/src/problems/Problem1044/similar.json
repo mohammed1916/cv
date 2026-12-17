@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1044",
+  "similar": [
+    {
+      "number": 1062,
+      "title": "Longest Repeating Substring",
+      "relation": "variation_of",
+      "pattern": "repeated substring"
+    },
+    {
+      "number": 718,
+      "title": "Maximum Length of Repeated Subarray",
+      "relation": "similar_to",
+      "pattern": "binary search on length"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2204",
+  "patterns": [
+    {
+      "name": "Leaf peeling",
+      "text": "Remove degree-1 nodes until only the cycle remains."
+    },
+    {
+      "name": "Multi-source BFS",
+      "text": "BFS from cycle nodes."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find cycle",
+      "text": "Peel leaves."
+    },
+    {
+      "name": "Distances",
+      "text": "BFS outward."
+    }
+  ]
+}

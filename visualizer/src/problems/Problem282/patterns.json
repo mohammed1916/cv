@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "282",
+  "patterns": [
+    {
+      "name": "Backtracking over splits",
+      "text": "Choose each operand length and operator recursively.",
+      "subpatterns": [
+        {
+          "name": "Track last term",
+          "text": "Undo the last term for multiplication."
+        }
+      ]
+    },
+    {
+      "name": "Track last term",
+      "text": "Keep the last multiplied term to undo it when applying *.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leading zero rule",
+      "text": "Operands with a leading zero must be single digits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Evaluate each expression",
+      "text": "Slow."
+    },
+    {
+      "name": "Backtracking",
+      "text": "Build expressions."
+    },
+    {
+      "name": "Last term",
+      "text": "Handle precedence inline."
+    }
+  ]
+}

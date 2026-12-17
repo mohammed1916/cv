@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "704",
+  "patterns": [
+    {
+      "name": "Binary search",
+      "text": "Maintain a closed range and discard the half that cannot contain the target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Loop invariant",
+      "text": "If the target exists, it stays inside the current range after every step.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Checking every element ignores the sorted order."
+    },
+    {
+      "name": "Halve the range",
+      "text": "Compare with the middle and drop the half that cannot hold the target."
+    },
+    {
+      "name": "Tight invariant",
+      "text": "Keep the target inside [lo, hi] so the loop ends cleanly."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2395",
+  "patterns": [
+    {
+      "name": "Set of window sums",
+      "text": "Compute each adjacent pair sum and check if it was seen before."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs of sums",
+      "text": "Pairwise comparison is quadratic."
+    },
+    {
+      "name": "Hash the sums",
+      "text": "A set makes the check linear."
+    }
+  ]
+}

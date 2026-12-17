@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1909",
+  "patterns": [
+    {
+      "name": "Single violation handling",
+      "text": "Find the first drop and try removing either side.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove each index",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Fix at first drop",
+      "text": "Linear check of two options."
+    }
+  ]
+}

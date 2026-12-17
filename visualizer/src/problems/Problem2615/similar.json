@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2615",
+  "similar": [
+    {
+      "number": 1685,
+      "title": "Sum of Absolute Differences in a Sorted Array",
+      "relation": "variation_of",
+      "pattern": "prefix sums of positions"
+    }
+  ]
+}

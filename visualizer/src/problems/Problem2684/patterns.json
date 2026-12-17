@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2684",
+  "patterns": [
+    {
+      "name": "Column-by-column grid DP",
+      "text": "Moves only go to the next column, so reachability or move count is computed one column at a time.",
+      "subpatterns": [
+        {
+          "name": "Three predecessors",
+          "text": "Each cell can be reached from the up-diagonal, same row, or down-diagonal cell of the previous column."
+        },
+        {
+          "name": "Strictly increasing guard",
+          "text": "A transition is allowed only when the destination value exceeds the source value."
+        }
+      ]
+    },
+    {
+      "name": "Early termination",
+      "text": "If no cell in a column is reachable, no later column can be either, so the scan stops.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS from every first-column cell",
+      "text": "Plain recursion revisits the same cells many times."
+    },
+    {
+      "name": "Memoise per cell",
+      "text": "Caching the best path length from each cell makes it linear in grid size."
+    },
+    {
+      "name": "Forward reachability by column",
+      "text": "Propagating a reachable set column by column gives the farthest column with simple iteration."
+    }
+  ]
+}

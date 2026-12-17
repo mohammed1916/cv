@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1740",
+  "patterns": [
+    {
+      "name": "LCA then depths",
+      "text": "Distance = depth p + depth q from LCA."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Graph BFS",
+      "text": "Convert to graph."
+    },
+    {
+      "name": "LCA",
+      "text": "Single DFS."
+    }
+  ]
+}

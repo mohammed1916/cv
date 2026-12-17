@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1585",
+  "similar": [
+    {
+      "number": 1505,
+      "title": "Minimum Possible Integer After at Most K Adjacent Swaps On Digits",
+      "relation": "similar_to",
+      "pattern": "per-digit position queues for movable digits"
+    }
+  ]
+}

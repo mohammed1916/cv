@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1889",
+  "similar": [
+    {
+      "number": 2300,
+      "title": "Successful Pairs of Spells and Potions",
+      "relation": "similar_to",
+      "pattern": "binary search over sorted values"
+    },
+    {
+      "number": 1838,
+      "title": "Frequency of the Most Frequent Element",
+      "relation": "similar_to",
+      "pattern": "sorting plus prefix sums"
+    }
+  ]
+}

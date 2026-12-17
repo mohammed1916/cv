@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "279",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "unbounded knapsack"
+    },
+    {
+      "number": 70,
+      "title": "Climbing Stairs",
+      "relation": "similar_to",
+      "pattern": "DP over sums"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "number theory"
+    }
+  ]
+}

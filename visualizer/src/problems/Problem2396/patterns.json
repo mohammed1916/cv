@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2396",
+  "patterns": [
+    {
+      "name": "Base conversion",
+      "text": "Writing n in base n-2 always gives 12, which is not a palindrome."
+    },
+    {
+      "name": "Mathematical proof",
+      "text": "Because one base always fails, the answer is always false."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert in every base",
+      "text": "Checking each base is correct but unnecessary."
+    },
+    {
+      "name": "Spot the failing base",
+      "text": "Base n-2 is never palindromic, so a constant answer suffices."
+    }
+  ]
+}

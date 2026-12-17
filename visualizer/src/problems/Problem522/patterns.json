@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "522",
+  "patterns": [
+    {
+      "name": "Whole strings as candidates",
+      "text": "The best uncommon subsequence is always one of the given strings in full.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-pointer subsequence test",
+      "text": "Check each candidate against every other string and keep the longest that fits none.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Whole strings as candidates",
+      "text": "Only full strings matter."
+    },
+    {
+      "name": "Subsequence test",
+      "text": "Two pointers."
+    }
+  ]
+}

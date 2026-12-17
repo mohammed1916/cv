@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "854",
+  "patterns": [
+    {
+      "name": "BFS over states",
+      "text": "Treat each string as a node and each useful swap as an edge, then search level by level.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prune useless swaps",
+      "text": "Only swap to fix the first mismatched position, which keeps the branching small.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try swaps",
+      "text": "Exhaustive."
+    },
+    {
+      "name": "BFS",
+      "text": "Search states."
+    },
+    {
+      "name": "Prune",
+      "text": "Only useful swaps."
+    }
+  ]
+}

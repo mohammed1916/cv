@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "328",
+  "patterns": [
+    {
+      "name": "Two chains",
+      "text": "Build odd and even chains by alternately advancing pointers.",
+      "subpatterns": [
+        {
+          "name": "Two chains",
+          "text": "Odd and even chains."
+        }
+      ]
+    },
+    {
+      "name": "Splice",
+      "text": "Attach the even chain head after the odd chain tail.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy",
+      "text": "Extra space."
+    },
+    {
+      "name": "Two chains",
+      "text": "In place."
+    },
+    {
+      "name": "Splice",
+      "text": "Join chains."
+    }
+  ]
+}

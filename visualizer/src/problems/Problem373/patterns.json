@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "373",
+  "patterns": [
+    {
+      "name": "Heap frontier",
+      "text": "Seed a min-heap with pairs from the first column and expand only the next neighbour of each popped pair.",
+      "subpatterns": [
+        {
+          "name": "Seed first column",
+          "text": "Start with each first-array element paired to the first of the second array."
+        }
+      ]
+    },
+    {
+      "name": "Implicit sorted matrix",
+      "text": "Pair sums form rows that are sorted, so the task is a k-way merge.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all pairs",
+      "text": "Building and sorting every pair is too large."
+    },
+    {
+      "name": "View as sorted matrix",
+      "text": "Pair sums grow along rows and columns."
+    },
+    {
+      "name": "Heap frontier",
+      "text": "Expand only the next neighbour of each popped pair."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2524",
+  "similar": [
+    {
+      "number": 1004,
+      "title": "Max Consecutive Ones III",
+      "relation": "similar_to",
+      "pattern": "sliding window with counts"
+    }
+  ]
+}

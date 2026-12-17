@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "274",
+  "similar": [
+    {
+      "number": 275,
+      "title": "H-Index II",
+      "relation": "variation_of",
+      "pattern": "sorted input"
+    },
+    {
+      "number": 1608,
+      "title": "Special Array With X Elements Greater Than or Equal X",
+      "relation": "similar_to",
+      "pattern": "threshold count"
+    },
+    {
+      "number": 912,
+      "title": "Sort an Array",
+      "relation": "similar_to",
+      "pattern": "sorting"
+    }
+  ]
+}

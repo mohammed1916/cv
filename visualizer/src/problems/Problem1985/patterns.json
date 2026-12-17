@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1985",
+  "patterns": [
+    {
+      "name": "String number comparison",
+      "text": "Compare by length then lexicographically.",
+      "subpatterns": []
+    },
+    {
+      "name": "Selection",
+      "text": "Use a heap or quickselect.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert to integers",
+      "text": "Big numbers are slow."
+    },
+    {
+      "name": "Custom compare sort",
+      "text": "Correct."
+    },
+    {
+      "name": "Heap selection",
+      "text": "Avoids full sort."
+    }
+  ]
+}

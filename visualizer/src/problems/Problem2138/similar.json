@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2138",
+  "similar": [
+    {
+      "number": 1528,
+      "title": "Shuffle String",
+      "relation": "similar_to",
+      "pattern": "simple string building"
+    }
+  ]
+}

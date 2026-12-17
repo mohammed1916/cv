@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "54",
+  "similar": [
+    { "number": 59, "title": "Spiral Matrix II", "relation": "variation_of", "pattern": "the same ring-by-ring boundary walk, writing values instead of reading them" },
+    { "number": 48, "title": "Rotate Image", "relation": "similar_to", "pattern": "processing a square matrix layer by layer" },
+    { "number": 885, "title": "Spiral Matrix III", "relation": "similar_to", "pattern": "walking a spiral path with growing step lengths" }
+  ]
+}

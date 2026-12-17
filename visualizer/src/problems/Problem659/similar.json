@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "659",
+  "similar": [
+    {
+      "number": 846,
+      "title": "Hand of Straights",
+      "relation": "variation_of",
+      "pattern": "group cards into straight runs"
+    },
+    {
+      "number": 1296,
+      "title": "Divide Array in Sets of K Consecutive Numbers",
+      "relation": "variation_of",
+      "pattern": "divide array into consecutive sets"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "subsequence building"
+    }
+  ]
+}

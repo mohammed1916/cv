@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2678",
+  "patterns": [
+    {
+      "name": "Fixed-offset field extraction",
+      "text": "Each record encodes fields at known character positions, so the age is read directly from a two-character substring.",
+      "subpatterns": [
+        {
+          "name": "Digit pair to number",
+          "text": "Two characters are combined as tens and units digits to form the age."
+        }
+      ]
+    },
+    {
+      "name": "Filtered counting",
+      "text": "Scan all records once and count those whose extracted value passes a threshold test.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse the whole record",
+      "text": "Splitting every field is unnecessary work when only one field matters."
+    },
+    {
+      "name": "Read the age slice only",
+      "text": "Jumping straight to the known offset and comparing against the threshold gives a clean linear scan."
+    }
+  ]
+}

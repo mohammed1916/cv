@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1101",
+  "patterns": [
+    {
+      "name": "Sort events by time",
+      "text": "Process friendships chronologically.",
+      "subpatterns": []
+    },
+    {
+      "name": "Component counter",
+      "text": "Decrement count on each successful union; stop at one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort logs",
+      "text": "Process friendships in time order."
+    },
+    {
+      "name": "Union-find counter",
+      "text": "Merge groups and stop when one component remains."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "590",
+  "similar": [
+    {
+      "number": 145,
+      "title": "Binary Tree Postorder Traversal",
+      "relation": "variation_of",
+      "pattern": "postorder traversal"
+    },
+    {
+      "number": 589,
+      "title": "N-ary Tree Preorder Traversal",
+      "relation": "similar_to",
+      "pattern": "N-ary traversal"
+    },
+    {
+      "number": 559,
+      "title": "Maximum Depth of N-ary Tree",
+      "relation": "similar_to",
+      "pattern": "N-ary tree"
+    }
+  ]
+}

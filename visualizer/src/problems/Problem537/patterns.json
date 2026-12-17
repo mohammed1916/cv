@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "537",
+  "patterns": [
+    {
+      "name": "Parse parts",
+      "text": "Split each string into real and imaginary integers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Expand the product",
+      "text": "Apply (a+bi)(c+di) = (ac-bd) + (ad+bc)i and format the result.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse parts",
+      "text": "Real and imaginary."
+    },
+    {
+      "name": "Expand product",
+      "text": "Apply formula."
+    }
+  ]
+}

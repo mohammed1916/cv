@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2391",
+  "patterns": [
+    {
+      "name": "Independent trucks",
+      "text": "Each garbage type is collected separately, so total time is the sum over types."
+    },
+    {
+      "name": "Last occurrence and prefix travel",
+      "text": "Each truck travels only to the last house with its type; prefix sums give that travel time."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each truck fully",
+      "text": "Walking every truck to the end overcounts travel."
+    },
+    {
+      "name": "Stop at last needed house",
+      "text": "Tracking last positions and prefix travel gives a linear solution."
+    }
+  ]
+}

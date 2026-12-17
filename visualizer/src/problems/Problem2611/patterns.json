@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2611",
+  "patterns": [
+    {
+      "name": "Difference sorting",
+      "text": "Give mouse one the cheeses where its gain over mouse two is largest.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy selection",
+      "text": "Start with all for mouse two, then add top k differences.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP over choices",
+      "text": "A k-dimensional DP works but is O(nk)."
+    },
+    {
+      "name": "Sort by difference",
+      "text": "Selecting the top k differences gives O(n log n)."
+    }
+  ]
+}

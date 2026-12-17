@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "353",
+  "similar": [
+    {
+      "number": 348,
+      "title": "Design Tic-Tac-Toe",
+      "relation": "similar_to",
+      "pattern": "game state simulation"
+    },
+    {
+      "number": 362,
+      "title": "Design Hit Counter",
+      "relation": "similar_to",
+      "pattern": "queue-backed design"
+    }
+  ]
+}

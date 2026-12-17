@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1223",
+  "similar": [
+    {
+      "number": 1155,
+      "title": "Number of Dice Rolls With Target Sum",
+      "relation": "similar_to",
+      "pattern": "dice DP"
+    },
+    {
+      "number": 1220,
+      "title": "Count Vowels Permutation",
+      "relation": "similar_to",
+      "pattern": "sequence count DP"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1345",
+  "patterns": [
+    {
+      "name": "BFS",
+      "text": "Breadth-first search over indices gives the fewest jumps to the last index.",
+      "subpatterns": [
+        {
+          "name": "Value groups",
+          "text": "Equal values link indices."
+        }
+      ]
+    },
+    {
+      "name": "Clear groups",
+      "text": "After using a value's index list once, clear it so equal-value jumps are not rescanned.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS",
+      "text": "Shortest jumps."
+    },
+    {
+      "name": "Clear groups",
+      "text": "Use each value list once."
+    }
+  ]
+}

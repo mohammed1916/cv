@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2006",
+  "patterns": [
+    {
+      "name": "Hash counts",
+      "text": "Count value plus and minus k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Hash counts",
+      "text": "Linear."
+    }
+  ]
+}

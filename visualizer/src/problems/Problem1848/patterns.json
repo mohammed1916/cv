@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1848",
+  "patterns": [
+    {
+      "name": "Linear scan",
+      "text": "Min distance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan",
+      "text": "Linear."
+    },
+    {
+      "name": "Expand from start",
+      "text": "Early stop."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "60",
+  "similar": [
+    { "number": 31, "title": "Next Permutation", "relation": "similar_to", "pattern": "reasoning about lexicographic order of permutations" },
+    { "number": 46, "title": "Permutations", "relation": "similar_to", "pattern": "enumerating arrangements of a digit pool" },
+    { "number": 47, "title": "Permutations II", "relation": "similar_to", "pattern": "choosing from a shrinking pool of remaining items" }
+  ]
+}

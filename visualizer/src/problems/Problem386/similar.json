@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "386",
+  "similar": [
+    {
+      "number": 440,
+      "title": "K-th Smallest in Lexicographical Order",
+      "relation": "variation_of",
+      "pattern": "lexicographic counting"
+    },
+    {
+      "number": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "relation": "similar_to",
+      "pattern": "implicit 10-ary tree"
+    }
+  ]
+}

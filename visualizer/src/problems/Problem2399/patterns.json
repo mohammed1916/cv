@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2399",
+  "patterns": [
+    {
+      "name": "First-occurrence map",
+      "text": "Record the first index of each letter and check the gap when it appears again."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search for each pair",
+      "text": "Finding both occurrences by scanning is quadratic."
+    },
+    {
+      "name": "Store first index",
+      "text": "One pass with a 26-slot array checks every gap in linear time."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "466",
+  "similar": [
+    {
+      "number": 686,
+      "title": "Repeated String Match",
+      "relation": "similar_to",
+      "pattern": "repeated string matching"
+    },
+    {
+      "number": 459,
+      "title": "Repeated Substring Pattern",
+      "relation": "similar_to",
+      "pattern": "string periodicity"
+    }
+  ]
+}

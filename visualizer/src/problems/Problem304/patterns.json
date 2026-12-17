@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "304",
+  "patterns": [
+    {
+      "name": "2D prefix sums",
+      "text": "Each cell stores the sum of the rectangle from the origin to it.",
+      "subpatterns": [
+        {
+          "name": "2D prefix",
+          "text": "Rectangle sums from four corners."
+        }
+      ]
+    },
+    {
+      "name": "Inclusion-exclusion",
+      "text": "Region sum equals the big corner minus two strips plus the doubly removed corner.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum per query",
+      "text": "Slow."
+    },
+    {
+      "name": "Row prefixes",
+      "text": "Linear per query."
+    },
+    {
+      "name": "2D prefix",
+      "text": "Constant."
+    }
+  ]
+}

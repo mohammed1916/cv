@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "28",
+  "patterns": [
+    {
+      "name": "Naive sliding window match",
+      "text": "Align the pattern at each start position and compare characters left to right, stopping at the first mismatch.",
+      "subpatterns": [
+        {
+          "name": "Restart on mismatch",
+          "text": "The naive matcher restarts one position later after any mismatch."
+        }
+      ]
+    },
+    {
+      "name": "Failure-table skipping",
+      "text": "A precomputed table of the longest proper border for each pattern prefix lets the search resume without moving back in the text.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each start",
+      "text": "Comparing at every start is simple but can be quadratic."
+    },
+    {
+      "name": "Failure table",
+      "text": "Precomputing border lengths tells where to resume."
+    },
+    {
+      "name": "Linear KMP scan",
+      "text": "The text pointer never moves backward, giving linear time."
+    }
+  ]
+}

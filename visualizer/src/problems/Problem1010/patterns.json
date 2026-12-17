@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1010",
+  "patterns": [
+    {
+      "name": "Remainder buckets",
+      "text": "Count earlier remainders and pair with the complementary remainder.",
+      "subpatterns": []
+    },
+    {
+      "name": "Self-complement remainders",
+      "text": "Remainders 0 and 30 pair within their own bucket.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairs",
+      "text": "Check all."
+    },
+    {
+      "name": "Remainders",
+      "text": "Count buckets."
+    }
+  ]
+}

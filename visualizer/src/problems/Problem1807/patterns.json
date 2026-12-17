@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1807",
+  "patterns": [
+    {
+      "name": "Hash map substitution",
+      "text": "Parse each bracket key and replace from the map.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated replace",
+      "text": "Slow."
+    },
+    {
+      "name": "Single pass build",
+      "text": "Linear."
+    }
+  ]
+}

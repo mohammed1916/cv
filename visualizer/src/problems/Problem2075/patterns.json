@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2075",
+  "patterns": [
+    {
+      "name": "Matrix indexing",
+      "text": "Compute the grid width from length and rows, read diagonals."
+    },
+    {
+      "name": "Trailing trim",
+      "text": "Remove trailing spaces at the end."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build grid",
+      "text": "Fill 2D then read."
+    },
+    {
+      "name": "Index directly",
+      "text": "Compute positions without a grid."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "934",
+  "patterns": [
+    {
+      "name": "Flood fill first island",
+      "text": "Mark one island with DFS.",
+      "subpatterns": []
+    },
+    {
+      "name": "Multi-source BFS",
+      "text": "Expand from all its cells until the other island is reached.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search",
+      "text": "BFS."
+    },
+    {
+      "name": "Flood",
+      "text": "Mark island."
+    }
+  ]
+}

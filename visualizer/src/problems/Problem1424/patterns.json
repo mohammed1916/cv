@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1424",
+  "patterns": [
+    {
+      "name": "Group by index sum",
+      "text": "Cells on one anti-diagonal share row plus column."
+    },
+    {
+      "name": "BFS order",
+      "text": "Traversing from the top-left yields the required ordering."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate diagonals",
+      "text": "Walking rectangular diagonals fails on ragged rows."
+    },
+    {
+      "name": "Group by index sum",
+      "text": "Bucket cells by row plus column in order."
+    }
+  ]
+}

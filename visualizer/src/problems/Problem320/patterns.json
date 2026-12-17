@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "320",
+  "patterns": [
+    {
+      "name": "Binary choice backtracking",
+      "text": "For each character either keep it or fold it into a running count.",
+      "subpatterns": [
+        {
+          "name": "Count runs",
+          "text": "Abbreviate by counting skipped letters."
+        }
+      ]
+    },
+    {
+      "name": "Flush counters",
+      "text": "Emit the pending count before appending a kept character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All masks."
+    },
+    {
+      "name": "Backtracking",
+      "text": "Choices."
+    },
+    {
+      "name": "Flush counters",
+      "text": "Format."
+    }
+  ]
+}

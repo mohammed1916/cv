@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "71",
+  "patterns": [
+    {
+      "name": "Stack for path components",
+      "text": "Split the path into components, push valid names, pop on a parent reference, and skip empty or current-directory parts.",
+      "subpatterns": [
+        {
+          "name": "Pop on parent",
+          "text": "A parent marker removes the last kept directory."
+        }
+      ]
+    },
+    {
+      "name": "Normalise by rule",
+      "text": "Apply each separator and dot rule as a separate case so the final stack gives the canonical form.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split by slash",
+      "text": "Splitting exposes components."
+    },
+    {
+      "name": "Stack of directories",
+      "text": "Push names, pop on parent, ignore dots."
+    },
+    {
+      "name": "Join the result",
+      "text": "Rebuilding with slashes gives the canonical path."
+    }
+  ]
+}

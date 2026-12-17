@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1971",
+  "patterns": [
+    {
+      "name": "Graph traversal",
+      "text": "BFS or DFS from the source.",
+      "subpatterns": []
+    },
+    {
+      "name": "Union-find",
+      "text": "Union edges and compare roots.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS recursion",
+      "text": "Simple but deep stacks."
+    },
+    {
+      "name": "Iterative BFS",
+      "text": "Avoids recursion."
+    },
+    {
+      "name": "Union-find",
+      "text": "Edge-only processing."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "420",
+  "similar": [
+    {
+      "number": 1957,
+      "title": "Delete Characters to Make Fancy String",
+      "relation": "similar_to",
+      "pattern": "repeating runs"
+    },
+    {
+      "number": 2299,
+      "title": "Strong Password Checker II",
+      "relation": "similar_to",
+      "pattern": "password rules"
+    }
+  ]
+}

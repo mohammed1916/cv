@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1334",
+  "similar": [
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "shortest paths"
+    },
+    {
+      "number": 1462,
+      "title": "Course Schedule IV",
+      "relation": "similar_to",
+      "pattern": "Floyd-Warshall"
+    }
+  ]
+}

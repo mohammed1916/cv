@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1942",
+  "patterns": [
+    {
+      "name": "Two heaps",
+      "text": "Free chairs min-heap and occupied heap by leave time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan chairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Heaps",
+      "text": "n log n."
+    }
+  ]
+}

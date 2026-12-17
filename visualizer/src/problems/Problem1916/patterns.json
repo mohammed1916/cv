@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1916",
+  "patterns": [
+    {
+      "name": "Tree topological counts",
+      "text": "Orderings of a tree equal n! divided by product of subtree sizes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular combinatorics",
+      "text": "Factorials and inverses under a prime modulus.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Combine subtrees",
+      "text": "Multinomial merging per node."
+    },
+    {
+      "name": "Closed form",
+      "text": "n! over product of sizes."
+    }
+  ]
+}

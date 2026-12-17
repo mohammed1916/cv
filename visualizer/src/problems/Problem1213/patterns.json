@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1213",
+  "patterns": [
+    {
+      "name": "Three pointers",
+      "text": "Advance the pointer at the smallest value; record when all match.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash counting alternative",
+      "text": "Count values across all three arrays and keep those seen three times, in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hash counts",
+      "text": "Count values over arrays."
+    },
+    {
+      "name": "Three pointers",
+      "text": "Advance the smallest to find common values."
+    }
+  ]
+}

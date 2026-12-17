@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1192",
+  "similar": [
+    {
+      "number": 1568,
+      "title": "Minimum Number of Days to Disconnect Island",
+      "relation": "similar_to",
+      "pattern": "graph connectivity"
+    },
+    {
+      "number": 684,
+      "title": "Redundant Connection",
+      "relation": "similar_to",
+      "pattern": "edge criticality"
+    }
+  ]
+}

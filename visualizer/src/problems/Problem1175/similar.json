@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1175",
+  "similar": [
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "sieve"
+    },
+    {
+      "number": 1922,
+      "title": "Count Good Numbers",
+      "relation": "similar_to",
+      "pattern": "counting with modular product"
+    }
+  ]
+}

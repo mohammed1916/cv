@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "8",
+  "patterns": [
+    {
+      "name": "Staged scanner",
+      "text": "Split the parse into phases (skip whitespace, read an optional sign, read digits) and stop at the first character that does not fit the current phase.",
+      "subpatterns": [
+        {
+          "name": "Whitespace, sign, digits",
+          "text": "The scanner moves through fixed phases and stops at the first invalid character."
+        }
+      ]
+    },
+    {
+      "name": "Clamp on overflow",
+      "text": "Before each digit is appended, compare against the limit and clamp the result instead of letting the value overflow.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Library parse",
+      "text": "A built-in parser rejects or mishandles the forgiving input rules."
+    },
+    {
+      "name": "Phase-by-phase scan",
+      "text": "Explicit stages handle spaces, sign and digits in order."
+    },
+    {
+      "name": "Clamp while accumulating",
+      "text": "Checking the bound at each digit stops overflow early."
+    }
+  ]
+}

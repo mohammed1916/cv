@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1818",
+  "patterns": [
+    {
+      "name": "Binary search nearest",
+      "text": "Find the best replacement in sorted copy.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sorted search",
+      "text": "n log n."
+    }
+  ]
+}

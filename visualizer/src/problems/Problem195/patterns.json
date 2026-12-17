@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "195",
+  "patterns": [
+    {
+      "name": "Line-number filter",
+      "text": "Select a line by its number with sed or awk.",
+      "subpatterns": [
+        {
+          "name": "Line filter",
+          "text": "Print only line ten."
+        }
+      ]
+    },
+    {
+      "name": "Short-file safety",
+      "text": "Produce nothing when the file is shorter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Read all lines",
+      "text": "Uses memory."
+    },
+    {
+      "name": "Counter",
+      "text": "Track line numbers."
+    },
+    {
+      "name": "Short-file safety",
+      "text": "No output for short files."
+    }
+  ]
+}

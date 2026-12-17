@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1015",
+  "similar": [
+    {
+      "number": 1018,
+      "title": "Binary Prefix Divisible By 5",
+      "relation": "similar_to",
+      "pattern": "remainder of growing number"
+    },
+    {
+      "number": 202,
+      "title": "Happy Number",
+      "relation": "similar_to",
+      "pattern": "cycle in sequence"
+    }
+  ]
+}

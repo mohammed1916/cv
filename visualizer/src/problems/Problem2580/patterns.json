@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2580",
+  "patterns": [
+    {
+      "name": "Interval merging",
+      "text": "Sorting by start and merging overlaps gives independent connected groups.",
+      "subpatterns": []
+    },
+    {
+      "name": "Power of two counting",
+      "text": "Each independent group goes to one of two sets, giving 2^groups.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Union-find over pairs",
+      "text": "Checking all pairs for overlap is quadratic."
+    },
+    {
+      "name": "Sort and merge",
+      "text": "Merging in one sweep counts groups in O(n log n), then a modular power gives the answer."
+    }
+  ]
+}

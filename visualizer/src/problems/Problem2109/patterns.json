@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2109",
+  "patterns": [
+    {
+      "name": "Two-pointer merge",
+      "text": "Walk the string and the sorted space indices."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Insert repeatedly",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Build once",
+      "text": "Linear builder."
+    }
+  ]
+}

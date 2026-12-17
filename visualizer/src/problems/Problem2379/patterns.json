@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2379",
+  "patterns": [
+    {
+      "name": "Fixed sliding window",
+      "text": "Count white blocks in each window of length k by adding the new block and removing the old one."
+    },
+    {
+      "name": "Minimum over windows",
+      "text": "The recolour count of a window equals its number of white blocks; take the minimum."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each window",
+      "text": "Counting k cells per window costs O(nk)."
+    },
+    {
+      "name": "Slide the count",
+      "text": "Updating with one entering and one leaving cell gives linear time."
+    }
+  ]
+}

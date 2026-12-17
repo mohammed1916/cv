@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1540",
+  "patterns": [
+    {
+      "name": "Shift counting",
+      "text": "Each shift value repeats every 26 moves.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track shifts",
+      "text": "Count each needed shift."
+    },
+    {
+      "name": "Check limit",
+      "text": "Max needed move within k."
+    }
+  ]
+}

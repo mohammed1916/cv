@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "329",
+  "patterns": [
+    {
+      "name": "Memoised DFS",
+      "text": "Cache the longest path from each cell; strict increase makes the graph acyclic.",
+      "subpatterns": [
+        {
+          "name": "Memoised DFS",
+          "text": "Cache longest path from each cell."
+        }
+      ]
+    },
+    {
+      "name": "Topological peeling",
+      "text": "Alternatively peel cells by outdegree layers; the layer count is the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS each cell",
+      "text": "Exponential."
+    },
+    {
+      "name": "Memoised",
+      "text": "Linear in cells."
+    },
+    {
+      "name": "Topological",
+      "text": "Peel layers."
+    }
+  ]
+}

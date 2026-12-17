@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "612",
+  "similar": [
+    {
+      "number": 613,
+      "title": "Shortest Distance in a Line",
+      "relation": "variation_of",
+      "pattern": "minimum pairwise distance"
+    },
+    {
+      "number": 973,
+      "title": "K Closest Points to Origin",
+      "relation": "similar_to",
+      "pattern": "Euclidean distance"
+    }
+  ]
+}

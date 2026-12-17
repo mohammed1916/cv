@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "768",
+  "patterns": [
+    {
+      "name": "Monotonic stack of chunk maxima",
+      "text": "Merge chunks whose max exceeds the new value; stack size is the answer.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix max vs suffix min",
+      "text": "Cut where the prefix maximum is at most the suffix minimum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every split",
+      "text": "Checking chunk boundaries naively is quadratic."
+    },
+    {
+      "name": "Prefix max vs suffix min",
+      "text": "Cut where everything left is at most everything right."
+    },
+    {
+      "name": "Chunk stack",
+      "text": "Keep chunk maxima and merge when a smaller value appears."
+    }
+  ]
+}

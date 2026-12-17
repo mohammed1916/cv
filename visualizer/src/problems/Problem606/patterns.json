@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "606",
+  "patterns": [
+    {
+      "name": "Preorder serialization",
+      "text": "Emit the node value then recurse into children inside parentheses.",
+      "subpatterns": []
+    },
+    {
+      "name": "Empty-child marker",
+      "text": "Keep an empty pair only when a missing left child precedes a right child.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive string",
+      "text": "Build."
+    },
+    {
+      "name": "Empty marker",
+      "text": "Missing left."
+    }
+  ]
+}

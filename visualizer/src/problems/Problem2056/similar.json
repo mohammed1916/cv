@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2056",
+  "similar": [
+    {
+      "number": 51,
+      "title": "N-Queens",
+      "relation": "similar_to",
+      "pattern": "backtracking piece placement"
+    },
+    {
+      "number": 52,
+      "title": "N-Queens II",
+      "relation": "similar_to",
+      "pattern": "count valid configurations"
+    }
+  ]
+}

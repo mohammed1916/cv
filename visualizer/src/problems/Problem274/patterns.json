@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "274",
+  "patterns": [
+    {
+      "name": "Counting buckets",
+      "text": "Cap counts at n and scan from high to low accumulating papers.",
+      "subpatterns": [
+        {
+          "name": "Count buckets",
+          "text": "Cap counts at n."
+        }
+      ]
+    },
+    {
+      "name": "Sort and scan",
+      "text": "After descending sort, find the last index where value covers rank.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute check",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort and scan",
+      "text": "n log n."
+    },
+    {
+      "name": "Counting buckets",
+      "text": "Linear."
+    }
+  ]
+}

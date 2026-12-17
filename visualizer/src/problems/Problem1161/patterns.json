@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1161",
+  "patterns": [
+    {
+      "name": "Level BFS",
+      "text": "Process the queue one level at a time and sum node values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track best level",
+      "text": "Keep the earliest level with the largest sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Level BFS",
+      "text": "Sum each level."
+    },
+    {
+      "name": "Track best",
+      "text": "Keep the smallest level with the largest sum."
+    }
+  ]
+}

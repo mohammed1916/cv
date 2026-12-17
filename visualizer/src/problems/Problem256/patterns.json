@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "256",
+  "patterns": [
+    {
+      "name": "Per-color DP",
+      "text": "Cost of painting house i a color equals its cost plus the cheapest different color before.",
+      "subpatterns": [
+        {
+          "name": "Different colour before",
+          "text": "Each house takes the cheapest different colour previously."
+        }
+      ]
+    },
+    {
+      "name": "Rolling state",
+      "text": "Keep only the previous row of costs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all",
+      "text": "Exponential."
+    },
+    {
+      "name": "DP table",
+      "text": "Three states."
+    },
+    {
+      "name": "Rolling",
+      "text": "Constant space."
+    }
+  ]
+}

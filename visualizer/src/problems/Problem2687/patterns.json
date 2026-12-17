@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2687",
+  "patterns": [
+    {
+      "name": "Group-wise maximum",
+      "text": "Group rides by bike and take the latest end time as the last time used.",
+      "subpatterns": [
+        {
+          "name": "MAX on timestamps",
+          "text": "Datetime values compare chronologically, so MAX gives the most recent use."
+        }
+      ]
+    },
+    {
+      "name": "Sorted output",
+      "text": "Order the aggregated rows by last-used time descending to match the required ranking.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan rows manually",
+      "text": "Picking each bike's latest row via correlated subqueries is clumsy."
+    },
+    {
+      "name": "GROUP BY with MAX",
+      "text": "One grouped aggregation plus ORDER BY yields the result directly."
+    }
+  ]
+}

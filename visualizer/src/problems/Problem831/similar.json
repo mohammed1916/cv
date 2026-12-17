@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "831",
+  "similar": [
+    {
+      "number": 468,
+      "title": "Validate IP Address",
+      "relation": "similar_to",
+      "pattern": "string parsing"
+    },
+    {
+      "number": 929,
+      "title": "Unique Email Addresses",
+      "relation": "similar_to",
+      "pattern": "email normalization"
+    }
+  ]
+}

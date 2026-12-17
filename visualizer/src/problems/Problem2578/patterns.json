@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2578",
+  "patterns": [
+    {
+      "name": "Sort digits",
+      "text": "Small digits should take the most significant positions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Alternate assignment",
+      "text": "Dealing sorted digits alternately to two numbers keeps both short and small.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all splits",
+      "text": "Enumerating digit partitions is exponential."
+    },
+    {
+      "name": "Sort and alternate",
+      "text": "Greedy alternating assignment gives the minimum in O(d log d)."
+    }
+  ]
+}

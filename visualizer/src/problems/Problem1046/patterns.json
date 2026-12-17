@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1046",
+  "patterns": [
+    {
+      "name": "Max-heap simulation",
+      "text": "Pop the two heaviest, push the difference.",
+      "subpatterns": []
+    },
+    {
+      "name": "Termination",
+      "text": "Stop when at most one stone remains.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Smash stones."
+    },
+    {
+      "name": "Heap",
+      "text": "Max-heap."
+    }
+  ]
+}

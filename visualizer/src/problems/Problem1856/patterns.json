@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1856",
+  "patterns": [
+    {
+      "name": "Monotonic stack spans",
+      "text": "Find for each element the nearest smaller value on both sides to get the widest range where it is the minimum.",
+      "subpatterns": [
+        {
+          "name": "Previous and next smaller",
+          "text": "Two passes or one pass with pops determine both boundaries."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Range sums over each span are read in constant time from prefix sums.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subarrays",
+      "text": "Compute min and sum for all subarrays; cubic or quadratic."
+    },
+    {
+      "name": "Fix the minimum",
+      "text": "Only the widest subarray around each element as minimum matters."
+    },
+    {
+      "name": "Stack plus prefix sums",
+      "text": "Find spans with a monotonic stack and sum them in O(1)."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "351",
+  "patterns": [
+    {
+      "name": "Backtracking count",
+      "text": "Extend a path one key at a time, undo the visit on return, and tally paths whose length is in range.",
+      "subpatterns": [
+        {
+          "name": "Visited-digit mask",
+          "text": "Track used keypad digits so each pattern step can test availability quickly."
+        }
+      ]
+    },
+    {
+      "name": "Skip table",
+      "text": "Precompute which middle key lies between two keys so a jump is allowed only if that key was already used.",
+      "subpatterns": []
+    },
+    {
+      "name": "Symmetry reduction",
+      "text": "Corners and edges behave alike, so compute one representative and multiply.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every sequence",
+      "text": "Enumerating all digit orders shows the search space but ignores jump legality."
+    },
+    {
+      "name": "Add skip table",
+      "text": "Record the middle key each jump crosses so illegal moves are rejected instantly."
+    },
+    {
+      "name": "Exploit symmetry",
+      "text": "Corner and edge starts behave alike, so count one of each and multiply."
+    }
+  ]
+}

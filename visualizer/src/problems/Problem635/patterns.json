@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "635",
+  "patterns": [
+    {
+      "name": "Granularity prefix",
+      "text": "Truncate timestamps to the chosen unit before comparing.",
+      "subpatterns": []
+    },
+    {
+      "name": "Lexicographic compare",
+      "text": "Fixed-width timestamps compare correctly as strings.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse times",
+      "text": "Complex."
+    },
+    {
+      "name": "Granularity prefix",
+      "text": "Truncate."
+    },
+    {
+      "name": "Compare strings",
+      "text": "Range."
+    }
+  ]
+}

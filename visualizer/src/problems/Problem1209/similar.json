@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1209",
+  "similar": [
+    {
+      "number": 1047,
+      "title": "Remove All Adjacent Duplicates In String",
+      "relation": "variation_of",
+      "pattern": "stack removal"
+    },
+    {
+      "number": 2696,
+      "title": "Minimum String Length After Removing Substrings",
+      "relation": "similar_to",
+      "pattern": "stack cancellation"
+    }
+  ]
+}

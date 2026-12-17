@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2520",
+  "similar": [
+    {
+      "number": 1295,
+      "title": "Find Numbers with Even Number of Digits",
+      "relation": "similar_to",
+      "pattern": "digit extraction"
+    }
+  ]
+}

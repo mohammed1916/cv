@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1344",
+  "patterns": [
+    {
+      "name": "Angle formula",
+      "text": "The hour hand moves 30 degrees per hour plus 0.5 per minute; the minute hand 6 per minute.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum angle",
+      "text": "Take the absolute difference d and return the smaller of d and 360-d.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Angles",
+      "text": "Compute both hands."
+    },
+    {
+      "name": "Minimum",
+      "text": "Take the smaller angle."
+    }
+  ]
+}

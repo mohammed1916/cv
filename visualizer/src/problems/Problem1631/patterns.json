@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1631",
+  "patterns": [
+    {
+      "name": "Bottleneck shortest path",
+      "text": "Path cost is the largest single step, so Dijkstra relaxes with max instead of sum.",
+      "subpatterns": [
+        {
+          "name": "Modified Dijkstra",
+          "text": "A heap pops the cell with the smallest current maximum effort first."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on the answer",
+      "text": "For a candidate effort a BFS checks whether the corner is reachable using only steps within that limit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Union-find over sorted edges",
+      "text": "Adding edges in increasing weight until both corners connect yields the minimum bottleneck.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all paths",
+      "text": "Exhaustive DFS explodes exponentially on a grid."
+    },
+    {
+      "name": "Binary search plus BFS",
+      "text": "Monotone feasibility lets us search the effort value."
+    },
+    {
+      "name": "Max-relaxing Dijkstra",
+      "text": "Directly computing the minimum bottleneck with a heap avoids the outer search."
+    }
+  ]
+}

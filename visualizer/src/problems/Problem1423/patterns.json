@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1423",
+  "patterns": [
+    {
+      "name": "Complement window",
+      "text": "Taking k from the ends equals leaving a contiguous middle window with minimum sum."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Slide a fixed-size window over the remaining part."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive choices",
+      "text": "Choosing left or right each time is exponential."
+    },
+    {
+      "name": "Complement window",
+      "text": "Leaving a middle window of fixed size is equivalent."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Slide to find the smallest middle sum."
+    }
+  ]
+}

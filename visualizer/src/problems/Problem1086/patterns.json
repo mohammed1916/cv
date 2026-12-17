@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1086",
+  "patterns": [
+    {
+      "name": "Group by id",
+      "text": "Collect scores per student in a map.",
+      "subpatterns": [
+        {
+          "name": "Top-five keep",
+          "text": "Keep a bounded heap per student so only the best five scores stay."
+        }
+      ]
+    },
+    {
+      "name": "Top-k heap",
+      "text": "Keep a size-5 min-heap per student and average it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group all scores",
+      "text": "Collect and sort every student's list."
+    },
+    {
+      "name": "Bounded heap",
+      "text": "Maintain a small heap per id to average the top five."
+    }
+  ]
+}

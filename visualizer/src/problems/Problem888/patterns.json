@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "888",
+  "patterns": [
+    {
+      "name": "Balanced difference",
+      "text": "The needed swap satisfies a fixed difference equal to half the total gap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash lookup",
+      "text": "Put one side in a set and look up each partner.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try swaps",
+      "text": "Brute."
+    },
+    {
+      "name": "Balance",
+      "text": "Compute diff."
+    },
+    {
+      "name": "Hash",
+      "text": "Find match."
+    }
+  ]
+}

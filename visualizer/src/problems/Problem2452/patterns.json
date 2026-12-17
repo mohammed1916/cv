@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2452",
+  "patterns": [
+    {
+      "name": "Brute-force comparison",
+      "text": "Compare each query word to each dictionary word position by position, since the sizes are small.",
+      "subpatterns": [
+        {
+          "name": "Early exit on mismatch budget",
+          "text": "Stop scanning a pair as soon as more than two positions differ."
+        }
+      ]
+    },
+    {
+      "name": "Hamming distance",
+      "text": "Two equal-length words are close when the count of differing positions is at most two."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all edits",
+      "text": "Enumerating every two-letter change explodes in count and is unnecessary."
+    },
+    {
+      "name": "Count mismatches per pair",
+      "text": "Directly measuring the Hamming distance to each dictionary word is simple and fast enough."
+    },
+    {
+      "name": "Stop early",
+      "text": "Breaking once a third mismatch appears trims wasted work on clearly distant pairs."
+    }
+  ]
+}

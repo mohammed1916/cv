@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1840",
+  "similar": [
+    {
+      "number": 135,
+      "title": "Candy",
+      "relation": "variation_of",
+      "pattern": "two pass"
+    },
+    {
+      "number": 1846,
+      "title": "Maximum Element After Decreasing and Rearranging",
+      "relation": "similar_to",
+      "pattern": "limits"
+    }
+  ]
+}

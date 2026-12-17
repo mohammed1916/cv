@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "115",
+  "patterns": [
+    {
+      "name": "Prefix-pair DP",
+      "text": "State counts ways to form a prefix of the target from a prefix of the source.",
+      "subpatterns": [
+        {
+          "name": "Match adds diagonal",
+          "text": "A matching character adds the count using both prefixes shorter."
+        }
+      ]
+    },
+    {
+      "name": "Take or skip",
+      "text": "On a character match, add the ways using it to the ways skipping it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rolling row",
+      "text": "Iterate target index backwards to keep a single array.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Taking or skipping each character is exponential."
+    },
+    {
+      "name": "2D table",
+      "text": "Counting by prefixes is quadratic."
+    },
+    {
+      "name": "Rolling row",
+      "text": "Updating one row backward saves space."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1607",
+  "patterns": [
+    {
+      "name": "Anti-join",
+      "text": "Sellers are kept only when no order of theirs falls in the target year, using NOT IN or a LEFT JOIN with a null test.",
+      "subpatterns": [
+        {
+          "name": "Filter inside join",
+          "text": "Place the year condition in the join clause so unmatched sellers still appear with nulls."
+        }
+      ]
+    },
+    {
+      "name": "Null-safe exclusion",
+      "text": "NOT EXISTS avoids the NOT IN pitfall where a null in the subquery would remove every row.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered output",
+      "text": "The remaining seller names are sorted ascending as required.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subquery list",
+      "text": "Selecting sellers not in the year's seller list is the direct first idea."
+    },
+    {
+      "name": "Left join with nulls",
+      "text": "Moving the year filter into the join condition keeps sellers without matching sales."
+    },
+    {
+      "name": "NOT EXISTS",
+      "text": "A correlated existence test is robust against nulls and reads clearly."
+    }
+  ]
+}

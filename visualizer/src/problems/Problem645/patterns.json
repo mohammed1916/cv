@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "645",
+  "patterns": [
+    {
+      "name": "Sign marking",
+      "text": "Negate values at seen indices to find the duplicate and missing one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum equations",
+      "text": "Use sum and sum of squares differences.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Slow."
+    },
+    {
+      "name": "Sign marking",
+      "text": "Duplicate."
+    },
+    {
+      "name": "Sum equations",
+      "text": "Math."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1646",
+  "patterns": [
+    {
+      "name": "Direct recurrence simulation",
+      "text": "Fill the array where even indices copy their half and odd indices sum two neighbours of the half.",
+      "subpatterns": []
+    },
+    {
+      "name": "Running maximum with edge cases",
+      "text": "Track the maximum while filling and handle n equal to zero separately.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive definition",
+      "text": "Recomputing values recursively repeats work."
+    },
+    {
+      "name": "Bottom-up array",
+      "text": "Filling indices in order computes each value once and tracks the max."
+    }
+  ]
+}

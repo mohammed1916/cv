@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2058",
+  "similar": [
+    {
+      "number": 876,
+      "title": "Middle of the Linked List",
+      "relation": "similar_to",
+      "pattern": "single pass linked list traversal"
+    },
+    {
+      "number": 162,
+      "title": "Find Peak Element",
+      "relation": "similar_to",
+      "pattern": "local extremum detection"
+    }
+  ]
+}

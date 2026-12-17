@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2747",
+  "patterns": [
+    {
+      "name": "Offline sliding window over time",
+      "text": "Sort logs by time and queries by time, maintaining a window of logs within the interval ending at each query.",
+      "subpatterns": [
+        {
+          "name": "Server counter",
+          "text": "A count map tracks how many active logs each server has in the window."
+        },
+        {
+          "name": "Distinct count",
+          "text": "A separate tally of servers with positive count gives zero-request servers as n minus it."
+        }
+      ]
+    },
+    {
+      "name": "Restoring query order",
+      "text": "Queries are processed sorted, and answers are written back to their original indices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan logs per query",
+      "text": "Each query scanning all logs is quadratic."
+    },
+    {
+      "name": "Sort queries",
+      "text": "Sorted queries make the window move only forward."
+    },
+    {
+      "name": "Two pointers with counts",
+      "text": "Adding and removing logs gives n log n overall."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "839",
+  "patterns": [
+    {
+      "name": "Union-find",
+      "text": "Union strings that are similar.",
+      "subpatterns": []
+    },
+    {
+      "name": "Similarity check",
+      "text": "Exactly zero or two positions differ.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all",
+      "text": "Check every pair."
+    },
+    {
+      "name": "Similarity",
+      "text": "Test two-swap similarity."
+    },
+    {
+      "name": "Union-find",
+      "text": "Group similar strings."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1911",
+  "patterns": [
+    {
+      "name": "Two-state DP",
+      "text": "Track the best sum with even and odd length subsequences.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Two states",
+      "text": "Constant memory in one pass."
+    }
+  ]
+}

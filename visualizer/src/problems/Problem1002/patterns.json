@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1002",
+  "patterns": [
+    {
+      "name": "Min frequency",
+      "text": "Take the minimum count of each letter across all words.",
+      "subpatterns": []
+    },
+    {
+      "name": "Expand counts",
+      "text": "Output each letter as many times as its minimum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count",
+      "text": "Each word."
+    },
+    {
+      "name": "Min frequency",
+      "text": "Combine counts."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2469",
+  "patterns": [
+    {
+      "name": "Direct formula",
+      "text": "Apply the two unit-conversion formulas to the input."
+    },
+    {
+      "name": "Floating-point output",
+      "text": "Return both results as decimals in a pair."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Read the formulas",
+      "text": "Identifying the offsets and scale factors is all that is needed."
+    },
+    {
+      "name": "Return both values",
+      "text": "Computing both conversions in one function finishes it."
+    }
+  ]
+}

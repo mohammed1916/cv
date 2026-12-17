@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2569",
+  "patterns": [
+    {
+      "name": "Segment tree with lazy flips",
+      "text": "A lazy tree stores count of ones per range and supports range flip updates.",
+      "subpatterns": [
+        {
+          "name": "Lazy invert",
+          "text": "Flipping a node sets ones to length minus ones."
+        }
+      ]
+    },
+    {
+      "name": "Aggregate sum update",
+      "text": "The second array's total grows by p times the count of ones, so only a running sum is needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate directly",
+      "text": "Flipping and summing element by element is O(n) per query."
+    },
+    {
+      "name": "Track total only",
+      "text": "The second array is only queried as a total, so it becomes a single number."
+    },
+    {
+      "name": "Lazy segment tree",
+      "text": "Range flips and ones counting in O(log n) finish the solution."
+    }
+  ]
+}

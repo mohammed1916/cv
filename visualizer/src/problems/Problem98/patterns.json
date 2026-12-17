@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "98",
+  "patterns": [
+    {
+      "name": "Pass down allowed bounds",
+      "text": "Each node must fall strictly inside a range inherited from its ancestors. Going left tightens the upper bound and going right raises the lower bound.",
+      "subpatterns": [
+        {
+          "name": "Narrow bounds",
+          "text": "Going left caps the maximum and going right raises the minimum."
+        }
+      ]
+    },
+    {
+      "name": "Inorder must be increasing",
+      "text": "An alternative check walks the tree in order and confirms each value exceeds the previous one. The walk stops early at the first violation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check only children",
+      "text": "Local checks miss deeper violations."
+    },
+    {
+      "name": "Bounds recursion",
+      "text": "Passing ranges validates all ancestors."
+    },
+    {
+      "name": "Inorder check",
+      "text": "An increasing inorder sequence proves validity."
+    }
+  ]
+}

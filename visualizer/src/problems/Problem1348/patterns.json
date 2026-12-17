@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1348",
+  "patterns": [
+    {
+      "name": "Sorted times",
+      "text": "Keep each tweet name's times in a sorted list.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bucket",
+      "text": "Divide the query range into frequency-sized chunks and count times falling in each.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sorted times",
+      "text": "Store per name."
+    },
+    {
+      "name": "Buckets",
+      "text": "Divide into chunks."
+    }
+  ]
+}

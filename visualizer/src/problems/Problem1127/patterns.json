@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1127",
+  "patterns": [
+    {
+      "name": "Classify per user-day",
+      "text": "Label each user-day as mobile, desktop or both.",
+      "subpatterns": []
+    },
+    {
+      "name": "Scaffold join",
+      "text": "Cross join dates with platform list to show zero rows.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Classify days",
+      "text": "Label each user-day as mobile, desktop or both."
+    },
+    {
+      "name": "Scaffold join",
+      "text": "Join to a full date-platform grid to report zeros."
+    }
+  ]
+}

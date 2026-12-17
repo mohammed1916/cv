@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1537",
+  "patterns": [
+    {
+      "name": "Two-pointer merge",
+      "text": "Sum segments between common values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Graph DP",
+      "text": "Works."
+    },
+    {
+      "name": "Merge",
+      "text": "Take max segment at each shared value."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1262",
+  "patterns": [
+    {
+      "name": "Remainder DP",
+      "text": "Keep the best sum for each remainder 0,1,2 and update with every number.",
+      "subpatterns": [
+        {
+          "name": "Remainder states",
+          "text": "Track the best sum for each remainder modulo 3."
+        }
+      ]
+    },
+    {
+      "name": "Remove smallest",
+      "text": "Alternatively take all, then drop the smallest one or two numbers fixing the remainder.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove smallest",
+      "text": "Drop the smallest values with fitting remainders."
+    },
+    {
+      "name": "Remainder DP",
+      "text": "Update three states per number."
+    }
+  ]
+}

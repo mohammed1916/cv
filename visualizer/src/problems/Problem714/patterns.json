@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "714",
+  "patterns": [
+    {
+      "name": "Hold/free states",
+      "text": "Track best profit while holding a share and while not holding one.",
+      "subpatterns": [
+        {
+          "name": "Two rolling variables",
+          "text": "Hold and free values replace the full table."
+        }
+      ]
+    },
+    {
+      "name": "Fee on transaction",
+      "text": "Subtract the fee once per completed trade when selling.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all trades",
+      "text": "Enumerating buy and sell pairs is too slow."
+    },
+    {
+      "name": "Two states per day",
+      "text": "Track best profit while holding and while free."
+    },
+    {
+      "name": "Charge the fee once",
+      "text": "Subtract the fee on each sale inside the transition."
+    }
+  ]
+}

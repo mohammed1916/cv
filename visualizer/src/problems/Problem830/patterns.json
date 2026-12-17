@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "830",
+  "patterns": [
+    {
+      "name": "Run scan",
+      "text": "Track run start and report runs of length at least 3.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two pointers",
+      "text": "Advance end while same character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan runs",
+      "text": "Walk through the string."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Record runs of length three or more."
+    }
+  ]
+}

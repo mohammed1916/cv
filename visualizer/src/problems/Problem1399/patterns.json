@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1399",
+  "patterns": [
+    {
+      "name": "Digit sum buckets",
+      "text": "Group numbers by digit sum. Each number lands in the bucket keyed by the sum of its digits."
+    },
+    {
+      "name": "Count max groups",
+      "text": "Find the largest bucket size and count buckets reaching it."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bucket by digit sum",
+      "text": "Group numbers by digit sum."
+    },
+    {
+      "name": "Count largest buckets",
+      "text": "Find the largest size and count buckets of that size."
+    }
+  ]
+}

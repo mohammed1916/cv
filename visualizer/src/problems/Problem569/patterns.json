@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "569",
+  "patterns": [
+    {
+      "name": "Window ranking",
+      "text": "Number the rows within each company ordered by salary and count the company's rows, so middle positions can be identified without a self-join.",
+      "subpatterns": [
+        {
+          "name": "Tie-safe ordering",
+          "text": "Break salary ties by id so row numbers are deterministic."
+        }
+      ]
+    },
+    {
+      "name": "Median by position",
+      "text": "Keep rows whose rank lies between half the count and half the count plus one, which selects one middle row for odd sizes and two for even sizes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort per company",
+      "text": "Ordering each company's salaries shows where the middle lies."
+    },
+    {
+      "name": "Add row numbers and counts",
+      "text": "Window functions attach the rank and company size to each row."
+    },
+    {
+      "name": "Filter median positions",
+      "text": "Keeping ranks around the half count returns exactly the median rows."
+    }
+  ]
+}

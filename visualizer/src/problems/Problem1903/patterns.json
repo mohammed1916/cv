@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1903",
+  "patterns": [
+    {
+      "name": "Scan from the right",
+      "text": "The answer is the prefix ending at the last odd digit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Right scan",
+      "text": "One pass."
+    }
+  ]
+}

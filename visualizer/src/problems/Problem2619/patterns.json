@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2619",
+  "patterns": [
+    {
+      "name": "Prototype extension",
+      "text": "Adding a method to Array.prototype makes it callable on every array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Edge case return",
+      "text": "An empty array returns -1.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Standalone function",
+      "text": "A helper works but is not a method."
+    },
+    {
+      "name": "Prototype method",
+      "text": "Defining on the prototype fulfils the API."
+    }
+  ]
+}

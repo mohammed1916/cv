@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "228",
+  "similar": [
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "interval grouping"
+    },
+    {
+      "number": 163,
+      "title": "Missing Ranges",
+      "relation": "variation_of",
+      "pattern": "range gaps"
+    }
+  ]
+}

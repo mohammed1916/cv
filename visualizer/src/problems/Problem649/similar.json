@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "649",
+  "similar": [
+    {
+      "number": 735,
+      "title": "Asteroid Collision",
+      "relation": "similar_to",
+      "pattern": "queue simulation"
+    },
+    {
+      "number": 1700,
+      "title": "Number of Students Unable to Eat Lunch",
+      "relation": "similar_to",
+      "pattern": "round queue simulation"
+    }
+  ]
+}

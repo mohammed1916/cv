@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2638",
+  "patterns": [
+    {
+      "name": "Chain grouping",
+      "text": "Group by residue mod k and sort each chain.",
+      "subpatterns": []
+    },
+    {
+      "name": "House robber DP",
+      "text": "Count subsets avoiding adjacent k-differences.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Split into chains",
+      "text": "Independent groups multiply."
+    },
+    {
+      "name": "DP per chain",
+      "text": "Take-or-skip counting gives O(n log n)."
+    }
+  ]
+}

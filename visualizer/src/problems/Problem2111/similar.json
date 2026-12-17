@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2111",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "patience sorting"
+    },
+    {
+      "number": 1964,
+      "title": "Find the Longest Valid Obstacle Course at Each Position",
+      "relation": "similar_to",
+      "pattern": "non-decreasing LIS"
+    }
+  ]
+}

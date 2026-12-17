@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "832",
+  "patterns": [
+    {
+      "name": "Reverse and invert",
+      "text": "Reverse each row and flip bits in one pass.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two pointers",
+      "text": "Swap ends with inversion.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two steps",
+      "text": "Reverse then invert."
+    },
+    {
+      "name": "Single pass",
+      "text": "Two pointers combine both."
+    }
+  ]
+}

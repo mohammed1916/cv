@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2132",
+  "similar": [
+    {
+      "number": 304,
+      "title": "Range Sum Query 2D - Immutable",
+      "relation": "similar_to",
+      "pattern": "2D prefix sums for rectangle checks"
+    },
+    {
+      "number": 221,
+      "title": "Maximal Square",
+      "relation": "similar_to",
+      "pattern": "grid rectangle reasoning"
+    }
+  ]
+}

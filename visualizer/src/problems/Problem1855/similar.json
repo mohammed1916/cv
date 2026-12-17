@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1855",
+  "similar": [
+    {
+      "number": 962,
+      "title": "Maximum Width Ramp",
+      "relation": "similar_to",
+      "pattern": "largest index gap satisfying an order condition"
+    },
+    {
+      "number": 2563,
+      "title": "Count the Number of Fair Pairs",
+      "relation": "similar_to",
+      "pattern": "two pointers across sorted data"
+    }
+  ]
+}

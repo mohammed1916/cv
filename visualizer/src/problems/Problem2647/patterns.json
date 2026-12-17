@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2647",
+  "patterns": [
+    {
+      "name": "Pattern construction",
+      "text": "Seed a repeating row pattern.",
+      "subpatterns": []
+    },
+    {
+      "name": "Row period",
+      "text": "Patterns repeat every four rows.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate spread",
+      "text": "Search seeds."
+    },
+    {
+      "name": "Periodic pattern",
+      "text": "Construct directly."
+    }
+  ]
+}

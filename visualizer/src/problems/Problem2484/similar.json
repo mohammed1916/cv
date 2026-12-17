@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2484",
+  "similar": [
+    {
+      "number": 1930,
+      "title": "Unique Length-3 Palindromic Subsequences",
+      "relation": "variation_of",
+      "pattern": "count palindromes by fixing the centre"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "673",
+  "patterns": [
+    {
+      "name": "Length plus count DP",
+      "text": "Track best length and number of ways for each ending index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Merge on ties",
+      "text": "When an equal length is reached again add counts; when exceeded, reset.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "LIS lengths",
+      "text": "DP."
+    },
+    {
+      "name": "Counts",
+      "text": "Ways."
+    },
+    {
+      "name": "Merge ties",
+      "text": "Add."
+    }
+  ]
+}

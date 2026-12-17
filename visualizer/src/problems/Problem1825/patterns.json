@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1825",
+  "patterns": [
+    {
+      "name": "Three multisets",
+      "text": "Sliding window split into low, middle, high.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort window",
+      "text": "Slow."
+    },
+    {
+      "name": "Balanced sets",
+      "text": "Log."
+    }
+  ]
+}

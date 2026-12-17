@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "167",
+  "patterns": [
+    {
+      "name": "Converging two pointers",
+      "text": "Move the left pointer up if the sum is small, the right down if it is large.",
+      "subpatterns": [
+        {
+          "name": "Move by comparison",
+          "text": "Too small moves left forward and too big moves right back."
+        }
+      ]
+    },
+    {
+      "name": "Sorted order invariant",
+      "text": "Sorting guarantees each move discards impossible pairs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every pair",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Binary search",
+      "text": "Per element log search."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Linear with constant space."
+    }
+  ]
+}

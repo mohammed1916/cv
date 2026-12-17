@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "31",
+  "patterns": [
+    {
+      "name": "Find pivot from the right",
+      "text": "Scan from the end to find the first position that is smaller than its right neighbour; everything to its right is already in descending order.",
+      "subpatterns": [
+        {
+          "name": "Rightmost ascent",
+          "text": "The pivot is the last index whose value is smaller than its right neighbour."
+        }
+      ]
+    },
+    {
+      "name": "Swap then reverse the suffix",
+      "text": "Swap the pivot with the smallest larger value to its right, then reverse the descending tail to get the smallest arrangement after the prefix.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List all permutations",
+      "text": "Generating and sorting all orders is factorial."
+    },
+    {
+      "name": "Find the pivot",
+      "text": "Scanning from the right finds where change must happen."
+    },
+    {
+      "name": "Swap and reverse",
+      "text": "Swapping with the next larger value and reversing the tail gives the smallest increase."
+    }
+  ]
+}

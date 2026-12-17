@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1017",
+  "patterns": [
+    {
+      "name": "Negative-base division",
+      "text": "Repeatedly divide by -2 and fix negative remainders.",
+      "subpatterns": []
+    },
+    {
+      "name": "Remainder adjust",
+      "text": "When a remainder is negative add 2 and bump the quotient.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert",
+      "text": "Base change."
+    },
+    {
+      "name": "Negative base",
+      "text": "Adjust remainders."
+    }
+  ]
+}

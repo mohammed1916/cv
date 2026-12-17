@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "248",
+  "patterns": [
+    {
+      "name": "Generate by length",
+      "text": "Enumerate candidates for each length between the bounds.",
+      "subpatterns": [
+        {
+          "name": "Range filter",
+          "text": "Keep generated numbers within bounds."
+        }
+      ]
+    },
+    {
+      "name": "Bound filtering",
+      "text": "Compare same-length candidates as strings against the limits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each number",
+      "text": "Too slow."
+    },
+    {
+      "name": "Generate by length",
+      "text": "Build per length."
+    },
+    {
+      "name": "Bound filtering",
+      "text": "Compare by length then value."
+    }
+  ]
+}

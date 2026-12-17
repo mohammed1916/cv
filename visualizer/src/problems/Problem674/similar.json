@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "674",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "increasing sequences"
+    },
+    {
+      "number": 673,
+      "title": "Number of Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "count increasing subsequences"
+    },
+    {
+      "number": 485,
+      "title": "Max Consecutive Ones",
+      "relation": "similar_to",
+      "pattern": "longest run scan"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1329",
+  "similar": [
+    {
+      "number": 498,
+      "title": "Diagonal Traverse",
+      "relation": "similar_to",
+      "pattern": "diagonals"
+    },
+    {
+      "number": 766,
+      "title": "Toeplitz Matrix",
+      "relation": "similar_to",
+      "pattern": "diagonal key"
+    }
+  ]
+}

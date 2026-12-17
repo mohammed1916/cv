@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2645",
+  "patterns": [
+    {
+      "name": "Greedy pattern matching",
+      "text": "Walk expecting a, b, c cyclically.",
+      "subpatterns": []
+    },
+    {
+      "name": "Block counting",
+      "text": "Count increasing runs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulation",
+      "text": "Insert missing letters."
+    },
+    {
+      "name": "Run count",
+      "text": "3*runs - n gives the answer."
+    }
+  ]
+}

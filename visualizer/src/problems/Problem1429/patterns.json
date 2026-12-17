@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1429",
+  "patterns": [
+    {
+      "name": "Ordered set plus counts",
+      "text": "Keep unique values in insertion order and remove them when duplicated."
+    },
+    {
+      "name": "Lazy queue",
+      "text": "Pop the queue front while it is no longer unique."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for unique",
+      "text": "Searching from the start each call is linear."
+    },
+    {
+      "name": "Counts plus queue",
+      "text": "Pop the front lazily while it is no longer unique."
+    }
+  ]
+}

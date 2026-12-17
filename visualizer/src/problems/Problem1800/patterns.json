@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1800",
+  "patterns": [
+    {
+      "name": "Run tracking",
+      "text": "Reset the sum when ascent breaks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Running sum",
+      "text": "Linear."
+    }
+  ]
+}

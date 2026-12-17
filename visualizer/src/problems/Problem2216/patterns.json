@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2216",
+  "patterns": [
+    {
+      "name": "Greedy pairing",
+      "text": "Keep a pair only when the two differ."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate deletes",
+      "text": "Index shifting."
+    },
+    {
+      "name": "Count kept length",
+      "text": "Odd/even tracking."
+    }
+  ]
+}

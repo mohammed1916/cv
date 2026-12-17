@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1642",
+  "patterns": [
+    {
+      "name": "Greedy with a min-heap",
+      "text": "Ladders cover the largest climbs, so a heap keeps the ladder-sized set of biggest climbs seen.",
+      "subpatterns": [
+        {
+          "name": "Pop smallest into bricks",
+          "text": "When the heap exceeds the ladder count, its smallest climb is paid in bricks."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on reachable index",
+      "text": "Alternatively, test a prefix by sorting its climbs and checking bricks cover all but the largest ones.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Branch on bricks or ladder",
+      "text": "Recursion over both choices is exponential."
+    },
+    {
+      "name": "Binary search with sorting",
+      "text": "Monotone reachability allows a log-factor feasibility search."
+    },
+    {
+      "name": "Heap of largest climbs",
+      "text": "Online heap allocation reaches the answer in one pass."
+    }
+  ]
+}

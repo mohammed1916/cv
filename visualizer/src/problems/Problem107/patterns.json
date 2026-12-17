@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "107",
+  "patterns": [
+    {
+      "name": "Level BFS",
+      "text": "Collect each level by queue size.",
+      "subpatterns": [
+        {
+          "name": "Collect top-down",
+          "text": "Gather levels normally first."
+        }
+      ]
+    },
+    {
+      "name": "Reverse at end",
+      "text": "Build levels top-down, then reverse the outer list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Insert at front",
+      "text": "Prepending each level is costly."
+    },
+    {
+      "name": "Normal BFS",
+      "text": "Standard level order gathers lists."
+    },
+    {
+      "name": "Reverse at end",
+      "text": "One reversal gives bottom-up order."
+    }
+  ]
+}

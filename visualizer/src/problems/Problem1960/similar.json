@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1960",
+  "similar": [
+    {
+      "number": 5,
+      "title": "Longest Palindromic Substring",
+      "relation": "similar_to",
+      "pattern": "palindrome centres"
+    },
+    {
+      "number": 2002,
+      "title": "Maximum Product of the Length of Two Palindromic Subsequences",
+      "relation": "variation_of",
+      "pattern": "product of two palindromes"
+    }
+  ]
+}

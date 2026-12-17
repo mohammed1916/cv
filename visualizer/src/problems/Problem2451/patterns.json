@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2451",
+  "patterns": [
+    {
+      "name": "Signature hashing",
+      "text": "Turn each string into a tuple of adjacent letter gaps so equal shapes compare as equal keys.",
+      "subpatterns": [
+        {
+          "name": "Difference array of a word",
+          "text": "Record the gap between each pair of neighbouring letters."
+        }
+      ]
+    },
+    {
+      "name": "Frequency counting",
+      "text": "Count how many words share each signature and return the word whose signature appears once."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every pair",
+      "text": "Checking each word's gaps against all others works but repeats the same comparisons many times."
+    },
+    {
+      "name": "Hash the gap tuple",
+      "text": "Building one key per word lets a single counting pass find the odd one out."
+    }
+  ]
+}

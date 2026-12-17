@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "111",
+  "similar": [
+    {
+      "number": 104,
+      "title": "Maximum Depth of Binary Tree",
+      "relation": "similar_to",
+      "pattern": "depth recursion"
+    },
+    {
+      "number": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "relation": "similar_to",
+      "pattern": "BFS by level"
+    }
+  ]
+}

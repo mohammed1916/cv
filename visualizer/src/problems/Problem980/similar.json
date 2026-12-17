@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "980",
+  "similar": [
+    {
+      "number": 63,
+      "title": "Unique Paths II",
+      "relation": "variation_of",
+      "pattern": "grid paths with obstacles"
+    },
+    {
+      "number": 79,
+      "title": "Word Search",
+      "relation": "similar_to",
+      "pattern": "grid backtracking"
+    }
+  ]
+}

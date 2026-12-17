@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1130",
+  "patterns": [
+    {
+      "name": "Monotonic stack greedy",
+      "text": "Remove the smallest leaf paired with its smaller neighbour.",
+      "subpatterns": [
+        {
+          "name": "Remove smaller leaf",
+          "text": "The smallest leaf should be combined with its smaller neighbour."
+        }
+      ]
+    },
+    {
+      "name": "Interval DP",
+      "text": "Split an interval and add product of max leaves on each side.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Interval DP",
+      "text": "Try every root split over leaf ranges."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Greedily pop the smallest with its smaller neighbour in linear time."
+    }
+  ]
+}

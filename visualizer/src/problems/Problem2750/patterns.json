@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2750",
+  "patterns": [
+    {
+      "name": "Product of gaps",
+      "text": "Each cut must lie between two consecutive ones, so the answer multiplies the distances between neighbouring ones.",
+      "subpatterns": [
+        {
+          "name": "Modulo product",
+          "text": "The product is reduced modulo the prime after each multiplication."
+        }
+      ]
+    },
+    {
+      "name": "No ones edge case",
+      "text": "An array without any one cannot be split into good parts, so the answer is zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP over prefixes",
+      "text": "Counting splits ending at each index works but is more complex."
+    },
+    {
+      "name": "Independent choices",
+      "text": "Cuts between different pairs of ones are independent."
+    },
+    {
+      "name": "Multiply gaps",
+      "text": "One pass multiplying gaps gives linear time."
+    }
+  ]
+}

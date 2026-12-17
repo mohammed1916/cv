@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "89",
+  "similar": [
+    { "number": 78, "title": "Subsets", "relation": "similar_to", "pattern": "building all n-bit patterns by doubling a previous set" },
+    { "number": 191, "title": "Number of 1 Bits", "relation": "similar_to", "pattern": "reasoning about individual bits of integers" },
+    { "number": 338, "title": "Counting Bits", "relation": "similar_to", "pattern": "bit-level recurrence over integers from zero up" }
+  ]
+}

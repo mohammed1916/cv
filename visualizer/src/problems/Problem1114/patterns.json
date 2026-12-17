@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1114",
+  "patterns": [
+    {
+      "name": "Signal chain",
+      "text": "Each step releases a latch or semaphore for the next.",
+      "subpatterns": []
+    },
+    {
+      "name": "Happens-before",
+      "text": "Ordering is enforced by blocking until the predecessor signals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Signal chain",
+      "text": "Each method waits for a signal from the previous."
+    },
+    {
+      "name": "Happens-before",
+      "text": "Use latches or semaphores to enforce order."
+    }
+  ]
+}

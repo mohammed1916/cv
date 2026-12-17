@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1377",
+  "similar": [
+    {
+      "number": 688,
+      "title": "Knight Probability in Chessboard",
+      "relation": "similar_to",
+      "pattern": "probability propagation"
+    }
+  ]
+}

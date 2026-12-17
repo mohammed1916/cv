@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "777",
+  "similar": [
+    {
+      "number": 2337,
+      "title": "Move Pieces to Obtain a String",
+      "relation": "variation_of",
+      "pattern": "same piece movement"
+    },
+    {
+      "number": 844,
+      "title": "Backspace String Compare",
+      "relation": "similar_to",
+      "pattern": "two-pointer comparison"
+    }
+  ]
+}

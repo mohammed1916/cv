@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2051",
+  "similar": [
+    {
+      "number": 1795,
+      "title": "Rearrange Products Table",
+      "relation": "similar_to",
+      "pattern": "conditional labelling per row in SQL"
+    },
+    {
+      "number": 1934,
+      "title": "Confirmation Rate",
+      "relation": "similar_to",
+      "pattern": "left join with ratio and default"
+    }
+  ]
+}

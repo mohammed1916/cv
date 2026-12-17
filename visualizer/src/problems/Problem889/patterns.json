@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "889",
+  "patterns": [
+    {
+      "name": "Root split",
+      "text": "The value after the root in preorder starts the left subtree; its postorder position gives the size.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index map",
+      "text": "Store postorder positions in a hash map for constant lookup.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recurse",
+      "text": "Split by root."
+    },
+    {
+      "name": "Index map",
+      "text": "Locate quickly."
+    }
+  ]
+}

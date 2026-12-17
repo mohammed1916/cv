@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1837",
+  "similar": [
+    {
+      "number": 1780,
+      "title": "Check if Number is a Sum of Powers of Three",
+      "relation": "similar_to",
+      "pattern": "base"
+    },
+    {
+      "number": 258,
+      "title": "Add Digits",
+      "relation": "similar_to",
+      "pattern": "digits"
+    }
+  ]
+}

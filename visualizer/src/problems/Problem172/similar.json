@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "172",
+  "similar": [
+    {
+      "number": 793,
+      "title": "Preimage Size of Factorial Zeroes Function",
+      "relation": "variation_of",
+      "pattern": "inverse zero count"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "number theory counting"
+    }
+  ]
+}

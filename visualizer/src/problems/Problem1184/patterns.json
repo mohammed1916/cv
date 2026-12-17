@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1184",
+  "patterns": [
+    {
+      "name": "Circular distance",
+      "text": "Sum one direction between stops; the other direction is total minus that.",
+      "subpatterns": []
+    },
+    {
+      "name": "Normalise endpoints",
+      "text": "Swap so start is before destination.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Normalise",
+      "text": "Swap so start is before destination."
+    },
+    {
+      "name": "Two directions",
+      "text": "Take the smaller of the clockwise and total minus it."
+    }
+  ]
+}

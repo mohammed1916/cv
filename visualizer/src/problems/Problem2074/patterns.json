@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2074",
+  "patterns": [
+    {
+      "name": "Group-wise traversal",
+      "text": "Walk groups of growing size, measuring the real length of each.",
+      "subpatterns": [
+        {
+          "name": "Last short group",
+          "text": "The final group may be smaller; parity uses its real size."
+        }
+      ]
+    },
+    {
+      "name": "In-place reversal",
+      "text": "Reverse a segment and reconnect."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy to array",
+      "text": "Uses extra space."
+    },
+    {
+      "name": "Reverse in place",
+      "text": "Count, reverse even groups, relink."
+    }
+  ]
+}

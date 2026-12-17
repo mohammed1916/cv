@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "334",
+  "patterns": [
+    {
+      "name": "Two smallest trackers",
+      "text": "Keep the smallest value and the smallest second element of a pair; anything larger completes a triple.",
+      "subpatterns": [
+        {
+          "name": "Two smallest",
+          "text": "Track first and second."
+        }
+      ]
+    },
+    {
+      "name": "Greedy threshold",
+      "text": "Lower thresholds whenever possible so later elements have the best chance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Cubic."
+    },
+    {
+      "name": "Prefix and suffix",
+      "text": "Linear space."
+    },
+    {
+      "name": "Two trackers",
+      "text": "Constant space."
+    }
+  ]
+}

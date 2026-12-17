@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "198",
+  "patterns": [
+    {
+      "name": "Take or skip DP",
+      "text": "Best at i is max of skipping i or taking i plus best at i-2.",
+      "subpatterns": [
+        {
+          "name": "Take or skip",
+          "text": "Rob the house or keep the previous best."
+        }
+      ]
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Only two previous values are needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential branching."
+    },
+    {
+      "name": "Memo table",
+      "text": "Linear time."
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Two values suffice."
+    }
+  ]
+}

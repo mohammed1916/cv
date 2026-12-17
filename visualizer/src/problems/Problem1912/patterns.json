@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1912",
+  "patterns": [
+    {
+      "name": "Ordered sets",
+      "text": "Per movie sorted unrented copies, plus one sorted rented set.",
+      "subpatterns": [
+        {
+          "name": "Composite keys",
+          "text": "Order by price, shop and movie."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort on each query",
+      "text": "Slow."
+    },
+    {
+      "name": "Maintain ordered sets",
+      "text": "Updates and queries in log time."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1736",
+  "similar": [
+    {
+      "number": 1663,
+      "title": "Smallest String With A Given Numeric Value",
+      "relation": "similar_to",
+      "pattern": "greedy digit fill"
+    },
+    {
+      "number": 949,
+      "title": "Largest Time for Given Digits",
+      "relation": "similar_to",
+      "pattern": "time formation"
+    }
+  ]
+}

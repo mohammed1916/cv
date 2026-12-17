@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2703",
+  "similar": [
+    {
+      "number": 2667,
+      "title": "Create Hello World Function",
+      "relation": "similar_to",
+      "pattern": "basic function signature practice in JavaScript"
+    }
+  ]
+}

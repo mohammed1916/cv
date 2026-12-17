@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1281",
+  "patterns": [
+    {
+      "name": "Digit extraction",
+      "text": "Repeatedly take n % 10 and divide by 10.",
+      "subpatterns": []
+    },
+    {
+      "name": "Running aggregates",
+      "text": "Track product and sum together in the same loop.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Digits",
+      "text": "Extract digits."
+    },
+    {
+      "name": "Aggregates",
+      "text": "Track product and sum."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1740",
+  "similar": [
+    {
+      "number": 236,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "LCA"
+    },
+    {
+      "number": 863,
+      "title": "All Nodes Distance K in Binary Tree",
+      "relation": "similar_to",
+      "pattern": "tree distances"
+    }
+  ]
+}

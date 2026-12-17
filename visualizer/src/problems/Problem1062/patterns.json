@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1062",
+  "patterns": [
+    {
+      "name": "Binary search on length",
+      "text": "If a repeat of length L exists, every shorter length also has one.",
+      "subpatterns": [
+        {
+          "name": "Length monotonicity",
+          "text": "If a repeat of length L exists, every shorter length repeats too."
+        }
+      ]
+    },
+    {
+      "name": "Suffix DP",
+      "text": "dp[i][j] extends matching runs ending at two different positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all lengths",
+      "text": "Testing each length with a set of substrings is slow."
+    },
+    {
+      "name": "Binary search length",
+      "text": "Monotonicity lets binary search choose the length tested."
+    },
+    {
+      "name": "Suffix DP",
+      "text": "Alternatively, dp over pairs of end positions gives longest common extensions directly."
+    }
+  ]
+}

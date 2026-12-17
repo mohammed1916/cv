@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "2666",
+  "patterns": [
+    {
+      "name": "Closure flag",
+      "text": "A boolean captured in the wrapper records whether the original function has already run.",
+      "subpatterns": [
+        {
+          "name": "Return undefined afterwards",
+          "text": "Every later call skips the function and yields undefined."
+        }
+      ]
+    },
+    {
+      "name": "Argument forwarding",
+      "text": "The wrapper passes all received arguments to the original function on the first call.",
+      "subpatterns": [
+        {
+          "name": "Rest parameters",
+          "text": "Collect arguments with rest syntax and spread them into the call."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direct call",
+      "text": "Calling the function each time cannot stop repeat executions."
+    },
+    {
+      "name": "Guarded wrapper",
+      "text": "Wrap it in a closure that checks and sets a flag so only the first call runs."
+    }
+  ]
+}

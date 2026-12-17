@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1458",
+  "patterns": [
+    {
+      "name": "Two-sequence DP",
+      "text": "dp[i][j] is the best using prefixes of both arrays.",
+      "subpatterns": [
+        {
+          "name": "Take, skip either",
+          "text": "Pair the current elements or skip one of them."
+        },
+        {
+          "name": "Non-empty constraint",
+          "text": "Initialise to negative infinity so at least one pair is chosen."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsequence pairs",
+      "text": "Exponential."
+    },
+    {
+      "name": "LCS-style table",
+      "text": "Reuse best results for prefix pairs."
+    },
+    {
+      "name": "Handle all-negative",
+      "text": "Force a non-empty pick by starting each cell with the single product."
+    }
+  ]
+}

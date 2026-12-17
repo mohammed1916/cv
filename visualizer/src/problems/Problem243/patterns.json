@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "243",
+  "patterns": [
+    {
+      "name": "Last-seen indices",
+      "text": "Track the latest positions of both words and update the minimum gap.",
+      "subpatterns": [
+        {
+          "name": "Last seen positions",
+          "text": "Update distance when either word appears."
+        }
+      ]
+    },
+    {
+      "name": "Single pass",
+      "text": "One scan suffices without storing all positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Index lists",
+      "text": "Extra space."
+    },
+    {
+      "name": "Pairwise compare",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single pass",
+      "text": "Constant space."
+    }
+  ]
+}

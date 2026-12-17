@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "436",
+  "similar": [
+    {
+      "number": 35,
+      "title": "Search Insert Position",
+      "relation": "similar_to",
+      "pattern": "lower bound"
+    },
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "interval sorting"
+    }
+  ]
+}

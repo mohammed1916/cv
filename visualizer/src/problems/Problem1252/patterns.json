@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1252",
+  "patterns": [
+    {
+      "name": "Row/column counters",
+      "text": "Track how often each row and column was bumped instead of updating every cell.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity counting",
+      "text": "A cell is odd when exactly one of its row or column counts is odd, so combine odd-row and odd-column totals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Increment cells."
+    },
+    {
+      "name": "Counters",
+      "text": "Use row and column parity."
+    }
+  ]
+}

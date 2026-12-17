@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "593",
+  "patterns": [
+    {
+      "name": "Pairwise distances",
+      "text": "Compute all six distances between the four points; a valid square has exactly two distinct nonzero values, the smaller occurring four times as sides and the larger twice as diagonals.",
+      "subpatterns": [
+        {
+          "name": "Distinct-value set",
+          "text": "Checking the set of distances has size two and excludes zero catches duplicated points."
+        },
+        {
+          "name": "Sorted distance check",
+          "text": "Sorting the six values and comparing the first four and last two gives the same test."
+        }
+      ]
+    },
+    {
+      "name": "Squared distances",
+      "text": "Use squared lengths so that all comparisons stay in integers and avoid floating point rounding errors.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Angles",
+      "text": "Checking right angles for every ordering is complicated and order-dependent."
+    },
+    {
+      "name": "Six pairwise distances",
+      "text": "Comparing all pair distances makes the test independent of input order."
+    },
+    {
+      "name": "Integer squared check",
+      "text": "Using squared distances with a nonzero guard gives an exact constant-time test."
+    }
+  ]
+}

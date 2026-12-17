@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1427",
+  "patterns": [
+    {
+      "name": "Net shift",
+      "text": "Combine all shifts into one net amount modulo length."
+    },
+    {
+      "name": "Slice rotation",
+      "text": "Apply one rotation using slicing. The net shift is applied once to the whole string."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Apply each shift",
+      "text": "Rotating per operation is wasteful."
+    },
+    {
+      "name": "Net shift",
+      "text": "Combine all shifts into one rotation."
+    }
+  ]
+}

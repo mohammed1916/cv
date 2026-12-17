@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "835",
+  "patterns": [
+    {
+      "name": "Shift vector counting",
+      "text": "Count pairs of ones by translation vector.",
+      "subpatterns": []
+    },
+    {
+      "name": "Brute-force shifts",
+      "text": "Try every offset for small grids.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Shift all",
+      "text": "Try every offset."
+    },
+    {
+      "name": "Vector counting",
+      "text": "Count shifts between ones."
+    }
+  ]
+}

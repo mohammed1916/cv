@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "361",
+  "patterns": [
+    {
+      "name": "Segment reuse",
+      "text": "Recount kills in a row or column segment only when a wall resets it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Row and column caches",
+      "text": "Keep one row count and a per-column count, refreshing them at segment starts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan from every empty cell",
+      "text": "Walking four directions from each cell repeats work."
+    },
+    {
+      "name": "Reuse segment counts",
+      "text": "Enemies between walls are the same for every cell in that segment."
+    },
+    {
+      "name": "Row and column caches",
+      "text": "Recompute a segment count only after a wall boundary."
+    }
+  ]
+}

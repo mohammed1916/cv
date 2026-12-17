@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1204",
+  "patterns": [
+    {
+      "name": "Running total window",
+      "text": "Compute cumulative weight in boarding order with a window sum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Last within limit",
+      "text": "Pick the final person whose running total stays within capacity.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Running total",
+      "text": "Accumulate weight by turn."
+    },
+    {
+      "name": "Last fit",
+      "text": "Keep the last person within the limit."
+    }
+  ]
+}

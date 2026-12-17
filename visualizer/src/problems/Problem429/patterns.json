@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "429",
+  "patterns": [
+    {
+      "name": "BFS by level",
+      "text": "Processing the queue in batches equal to its size at the start of each round separates nodes neatly into levels.",
+      "subpatterns": [
+        {
+          "name": "Level snapshot",
+          "text": "Record the queue length before the loop so newly added children wait for the next level."
+        }
+      ]
+    },
+    {
+      "name": "Enqueue all children",
+      "text": "An N-ary node can have any number of children, so every child in its list is pushed rather than just a left and right pair, and an empty root yields no levels.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS with depth",
+      "text": "Traverse recursively and append values to the list for their depth."
+    },
+    {
+      "name": "Queue with depth tags",
+      "text": "Store depth alongside each node in a BFS queue to group outputs."
+    },
+    {
+      "name": "Batch the queue",
+      "text": "Process exactly one level per round so no depth tags are needed."
+    }
+  ]
+}

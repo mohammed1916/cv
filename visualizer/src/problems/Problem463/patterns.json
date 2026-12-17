@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "463",
+  "patterns": [
+    {
+      "name": "Edge counting",
+      "text": "Each land cell adds four sides minus shared sides with land neighbours.",
+      "subpatterns": []
+    },
+    {
+      "name": "Grid scan",
+      "text": "Visit each cell once and check only up and left neighbours to avoid double counting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flood fill",
+      "text": "Unneeded."
+    },
+    {
+      "name": "Edge counting",
+      "text": "Each land cell adds 4."
+    },
+    {
+      "name": "Grid scan",
+      "text": "Subtract 2 per adjacent pair."
+    }
+  ]
+}

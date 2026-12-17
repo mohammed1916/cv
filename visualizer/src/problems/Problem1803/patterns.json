@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1803",
+  "patterns": [
+    {
+      "name": "Binary trie",
+      "text": "Count earlier values with XOR below a bound.",
+      "subpatterns": [
+        {
+          "name": "Count below bound",
+          "text": "Count(high+1)-Count(low)."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Trie with counts",
+      "text": "Log per element."
+    }
+  ]
+}

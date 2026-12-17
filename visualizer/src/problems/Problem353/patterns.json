@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "353",
+  "patterns": [
+    {
+      "name": "Deque body",
+      "text": "Push the new head at the front and pop the tail unless food was eaten.",
+      "subpatterns": [
+        {
+          "name": "Tail pop before head push",
+          "text": "Free the tail cell before checking a self-collision on the new head."
+        }
+      ]
+    },
+    {
+      "name": "Hash set occupancy",
+      "text": "Track body cells in a set for constant-time self-collision checks; remove the tail before checking.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store body as a list",
+      "text": "Scanning the body for collisions on every move costs time proportional to length."
+    },
+    {
+      "name": "Add occupancy set",
+      "text": "A hash set makes collision checks constant time."
+    },
+    {
+      "name": "Deque updates",
+      "text": "Push the head and pop the tail so every move is constant work."
+    }
+  ]
+}

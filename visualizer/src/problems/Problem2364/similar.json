@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2364",
+  "similar": [
+    {
+      "number": 1814,
+      "title": "Count Nice Pairs in an Array",
+      "relation": "variation_of",
+      "pattern": "rewrite pair condition as equal key"
+    },
+    {
+      "number": 2006,
+      "title": "Count Number of Pairs With Absolute Difference K",
+      "relation": "similar_to",
+      "pattern": "hash counting of pairs"
+    }
+  ]
+}

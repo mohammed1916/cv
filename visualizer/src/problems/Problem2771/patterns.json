@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2771",
+  "patterns": [
+    {
+      "name": "Two-state DP",
+      "text": "Keep the longest valid run ending at i when choosing from the first array and when choosing from the second.",
+      "subpatterns": [
+        {
+          "name": "Four transitions",
+          "text": "Each state can extend from either previous state if the value order holds."
+        }
+      ]
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Only the previous index's two states are needed, so space is constant.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all choices",
+      "text": "Choosing an array per index gives exponentially many sequences."
+    },
+    {
+      "name": "State per last choice",
+      "text": "Recording run length by which array was used last is enough to extend."
+    },
+    {
+      "name": "Rolling two-state scan",
+      "text": "Keeping only previous values gives linear time and constant space."
+    }
+  ]
+}

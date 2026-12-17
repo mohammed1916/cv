@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "14",
+  "patterns": [
+    {
+      "name": "Column-wise vertical scan",
+      "text": "Compare the characters at the same index across all strings and stop at the first column where they differ or a string ends.",
+      "subpatterns": [
+        {
+          "name": "Stop at first mismatch",
+          "text": "The scan ends at the first column where any string differs."
+        }
+      ]
+    },
+    {
+      "name": "Shrink the candidate prefix",
+      "text": "Start from the first string as the candidate and cut it down whenever another string disagrees.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Pairwise prefixes repeat work."
+    },
+    {
+      "name": "Shrink a candidate",
+      "text": "Trimming the first string against each other string works."
+    },
+    {
+      "name": "Vertical scan",
+      "text": "Checking one column across all strings stops as soon as possible."
+    }
+  ]
+}

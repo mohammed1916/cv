@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1250",
+  "similar": [
+    {
+      "number": 365,
+      "title": "Water and Jug Problem",
+      "relation": "similar_to",
+      "pattern": "gcd and Bezout"
+    },
+    {
+      "number": 914,
+      "title": "X of a Kind in a Deck of Cards",
+      "relation": "similar_to",
+      "pattern": "gcd of array"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "989",
+  "patterns": [
+    {
+      "name": "Carry propagation",
+      "text": "Add from the last digit, carrying into earlier positions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prepend leftover carry",
+      "text": "Continue while carry remains after the array ends.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert",
+      "text": "Numbers overflow."
+    },
+    {
+      "name": "Carry",
+      "text": "Add digits."
+    }
+  ]
+}

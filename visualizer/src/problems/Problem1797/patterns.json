@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1797",
+  "patterns": [
+    {
+      "name": "Hash map with expiry",
+      "text": "Store expiry per token, ignore expired ones.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan everything",
+      "text": "Fine but slower."
+    },
+    {
+      "name": "Lazy expiry",
+      "text": "Check on access, purge on count."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1663",
+  "patterns": [
+    {
+      "name": "Greedy from the back",
+      "text": "Put the biggest letter possible at the end.",
+      "subpatterns": [
+        {
+          "name": "Reserve minimum",
+          "text": "Leave at least 1 per remaining position."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all strings",
+      "text": "Too many."
+    },
+    {
+      "name": "Fill from the right",
+      "text": "Place min(26, remaining-needed) at each end slot."
+    }
+  ]
+}

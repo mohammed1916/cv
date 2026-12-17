@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2640",
+  "patterns": [
+    {
+      "name": "Running maximum",
+      "text": "Track the max seen so far.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sum",
+      "text": "Accumulate conversion values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute",
+      "text": "Quadratic."
+    },
+    {
+      "name": "One pass",
+      "text": "Max and sum together in O(n)."
+    }
+  ]
+}

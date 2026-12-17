@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1895",
+  "patterns": [
+    {
+      "name": "Prefix sums on rows, columns and diagonals",
+      "text": "Each line sum becomes O(1).",
+      "subpatterns": []
+    },
+    {
+      "name": "Largest size first",
+      "text": "Try sizes descending and stop at the first valid square.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute sums",
+      "text": "Each check costs the square area."
+    },
+    {
+      "name": "Prefix lines",
+      "text": "Each check costs linear in side length."
+    }
+  ]
+}

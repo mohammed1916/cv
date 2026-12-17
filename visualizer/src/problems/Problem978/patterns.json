@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "978",
+  "patterns": [
+    {
+      "name": "Sign alternation tracking",
+      "text": "Extend the run while comparison signs alternate; reset otherwise.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-state DP",
+      "text": "Keep run lengths ending with an up step and with a down step.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Track signs",
+      "text": "Extend turbulent runs."
+    },
+    {
+      "name": "Two-state DP",
+      "text": "Up and down lengths."
+    }
+  ]
+}

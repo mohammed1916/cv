@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "251",
+  "patterns": [
+    {
+      "name": "Two-pointer cursor",
+      "text": "Track an outer row index and inner column index, skipping empty rows before each read.",
+      "subpatterns": [
+        {
+          "name": "Lazy advance",
+          "text": "Skip empty rows only when needed."
+        }
+      ]
+    },
+    {
+      "name": "Lazy advance",
+      "text": "Normalize the cursor in hasNext so next can stay simple.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flatten upfront",
+      "text": "Extra memory."
+    },
+    {
+      "name": "Two indices",
+      "text": "Row and column."
+    },
+    {
+      "name": "Lazy advance",
+      "text": "Handle empty rows."
+    }
+  ]
+}

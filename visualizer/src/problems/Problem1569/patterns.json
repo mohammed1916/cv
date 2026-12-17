@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1569",
+  "patterns": [
+    {
+      "name": "Divide by root",
+      "text": "The first element is the root, and the remaining values split into left and right subsequences whose orders are independent.",
+      "subpatterns": [
+        {
+          "name": "Stable partition",
+          "text": "Each side keeps its relative order from the original array."
+        }
+      ]
+    },
+    {
+      "name": "Interleaving count",
+      "text": "The two subsequences can be merged in C(left+right, left) ways, multiplied by the ways for each side.",
+      "subpatterns": [
+        {
+          "name": "Pascal triangle table",
+          "text": "Binomials are precomputed modulo the prime."
+        }
+      ]
+    },
+    {
+      "name": "Exclude the original",
+      "text": "The result counts all valid orders, so one is subtracted to exclude the given array.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permute everything",
+      "text": "Building a BST for every permutation is factorial time."
+    },
+    {
+      "name": "Recursive split",
+      "text": "Splitting at the root reduces the problem to independent subtrees."
+    },
+    {
+      "name": "Multiply by interleavings",
+      "text": "Using binomial coefficients modulo 1e9+7 counts merges in O(n^2) overall."
+    }
+  ]
+}

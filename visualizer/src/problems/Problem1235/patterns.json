@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1235",
+  "patterns": [
+    {
+      "name": "Weighted interval scheduling",
+      "text": "Sort by end time; best is max of skipping or taking plus best compatible.",
+      "subpatterns": [
+        {
+          "name": "Previous compatible job",
+          "text": "Binary search finds the last job ending before a start."
+        }
+      ]
+    },
+    {
+      "name": "Binary search predecessor",
+      "text": "Find the last job ending before the current start.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Try take or skip."
+    },
+    {
+      "name": "Weighted interval DP",
+      "text": "Sort by end and binary search predecessors."
+    }
+  ]
+}

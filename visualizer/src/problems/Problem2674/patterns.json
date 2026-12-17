@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "2674",
+  "patterns": [
+    {
+      "name": "Fast and slow pointers",
+      "text": "Moving one pointer two steps for each single step of another finds the midpoint of the cycle.",
+      "subpatterns": [
+        {
+          "name": "Stop before wrapping",
+          "text": "Stop the fast pointer when its next or next-next node is the head."
+        }
+      ]
+    },
+    {
+      "name": "Relinking circular lists",
+      "text": "Two new cycles are formed by pointing the first half's tail to the head and the second half's tail to its new start.",
+      "subpatterns": [
+        {
+          "name": "Odd lengths",
+          "text": "The first half takes the extra node when the length is odd."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count then walk",
+      "text": "Measure the length and walk to the midpoint, which uses two passes."
+    },
+    {
+      "name": "Single pass midpoint",
+      "text": "Use fast and slow pointers to find both split points in one pass and relink them."
+    }
+  ]
+}

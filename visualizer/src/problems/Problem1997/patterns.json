@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1997",
+  "patterns": [
+    {
+      "name": "Prefix-sum DP",
+      "text": "Days to reach i+1 depend on the days to come back from the jump target.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate visits",
+      "text": "Exponential days."
+    },
+    {
+      "name": "Recurrence",
+      "text": "dp[i+1] = 2*dp[i] - dp[next[i]] + 2 modulo."
+    }
+  ]
+}

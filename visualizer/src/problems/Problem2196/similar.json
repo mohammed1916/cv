@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2196",
+  "similar": [
+    {
+      "number": 105,
+      "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+      "relation": "similar_to",
+      "pattern": "tree reconstruction"
+    }
+  ]
+}

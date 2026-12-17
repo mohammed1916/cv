@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "309",
+  "patterns": [
+    {
+      "name": "State machine DP",
+      "text": "Track best profit while holding, just sold, and resting, with transitions per day.",
+      "subpatterns": [
+        {
+          "name": "Cooldown state",
+          "text": "A rest state after selling."
+        }
+      ]
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Only the previous day's states are needed, so constant space suffices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Exponential."
+    },
+    {
+      "name": "State DP",
+      "text": "Three states."
+    },
+    {
+      "name": "Rolling",
+      "text": "Constant space."
+    }
+  ]
+}

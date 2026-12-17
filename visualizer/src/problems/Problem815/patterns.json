@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "815",
+  "patterns": [
+    {
+      "name": "BFS over routes",
+      "text": "Treat routes as nodes; stops connect routes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Expand each route once",
+      "text": "Mark routes visited to avoid repeated scans.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS over stops",
+      "text": "Stop-level BFS revisits routes."
+    },
+    {
+      "name": "BFS over routes",
+      "text": "Each bus ride is one level."
+    },
+    {
+      "name": "Expand once",
+      "text": "Mark routes used to avoid repeats."
+    }
+  ]
+}

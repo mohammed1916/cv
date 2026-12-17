@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1275",
+  "patterns": [
+    {
+      "name": "Line counters",
+      "text": "Keep +1/-1 sums for rows, columns and diagonals; magnitude 3 means a win.",
+      "subpatterns": []
+    },
+    {
+      "name": "Result by move count",
+      "text": "With no winner, nine moves means draw else pending.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Counters",
+      "text": "Track lines."
+    },
+    {
+      "name": "Result",
+      "text": "Decide by move count."
+    }
+  ]
+}

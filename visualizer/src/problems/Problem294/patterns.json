@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "294",
+  "patterns": [
+    {
+      "name": "Memoized minimax",
+      "text": "A state wins if any move leads to a losing state for the opponent.",
+      "subpatterns": [
+        {
+          "name": "Cache state",
+          "text": "Store win or loss per board."
+        }
+      ]
+    },
+    {
+      "name": "State caching",
+      "text": "Cache results by string to avoid repeated subgames.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain minimax",
+      "text": "Exponential."
+    },
+    {
+      "name": "Memoised",
+      "text": "Reuse states."
+    },
+    {
+      "name": "State caching",
+      "text": "Big speedup."
+    }
+  ]
+}

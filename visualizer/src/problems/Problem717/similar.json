@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "717",
+  "similar": [
+    {
+      "number": 91,
+      "title": "Decode Ways",
+      "relation": "similar_to",
+      "pattern": "prefix-code parsing"
+    },
+    {
+      "number": 55,
+      "title": "Jump Game",
+      "relation": "similar_to",
+      "pattern": "forward jumps over an array"
+    }
+  ]
+}

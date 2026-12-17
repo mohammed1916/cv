@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1901",
+  "similar": [
+    {
+      "number": 162,
+      "title": "Find Peak Element",
+      "relation": "variation_of",
+      "pattern": "1D peak binary search"
+    },
+    {
+      "number": 852,
+      "title": "Peak Index in a Mountain Array",
+      "relation": "similar_to",
+      "pattern": "binary search on slope"
+    }
+  ]
+}

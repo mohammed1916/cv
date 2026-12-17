@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1468",
+  "patterns": [
+    {
+      "name": "Group aggregate join",
+      "text": "Compute each company's max salary then join back.",
+      "subpatterns": [
+        {
+          "name": "Window max",
+          "text": "Use MAX over partition by company."
+        }
+      ]
+    },
+    {
+      "name": "Tiered rate",
+      "text": "Pick a tax rate with CASE and round.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find company max",
+      "text": "Aggregate per company."
+    },
+    {
+      "name": "Apply rate",
+      "text": "Map max to rate and adjust each salary."
+    }
+  ]
+}

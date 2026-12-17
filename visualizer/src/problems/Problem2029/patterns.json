@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2029",
+  "patterns": [
+    {
+      "name": "Modulo counting",
+      "text": "Only residues mod 3 matter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Exponential."
+    },
+    {
+      "name": "Residue cases",
+      "text": "Constant time."
+    }
+  ]
+}

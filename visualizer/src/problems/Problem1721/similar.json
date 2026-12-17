@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1721",
+  "similar": [
+    {
+      "number": 19,
+      "title": "Remove Nth Node From End of List",
+      "relation": "similar_to",
+      "pattern": "k-th from end"
+    },
+    {
+      "number": 24,
+      "title": "Swap Nodes in Pairs",
+      "relation": "similar_to",
+      "pattern": "node swap"
+    }
+  ]
+}

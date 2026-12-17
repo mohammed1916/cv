@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "55",
+  "patterns": [
+    {
+      "name": "Greedy farthest reach",
+      "text": "Scan left to right while tracking the farthest index reachable so far, and fail if the scan reaches an index beyond it.",
+      "subpatterns": [
+        {
+          "name": "Farthest reach so far",
+          "text": "Track the furthest index reachable from any visited index."
+        }
+      ]
+    },
+    {
+      "name": "Early exit on success",
+      "text": "Once the farthest reach covers the last index, the answer is known and the rest of the scan can be skipped.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive tries",
+      "text": "Exploring each jump is exponential."
+    },
+    {
+      "name": "Reachability DP",
+      "text": "Marking reachable indices is quadratic."
+    },
+    {
+      "name": "Greedy reach",
+      "text": "One pass keeps the reach and fails when an index lies beyond it."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1254",
+  "patterns": [
+    {
+      "name": "Border elimination",
+      "text": "Flood the land connected to the border first so it cannot count as closed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Component counting",
+      "text": "Each remaining DFS/BFS start is one closed island.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Border flood",
+      "text": "Remove edge-touching land."
+    },
+    {
+      "name": "Count",
+      "text": "Count remaining islands."
+    }
+  ]
+}

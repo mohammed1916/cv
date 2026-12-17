@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1110",
+  "similar": [
+    {
+      "number": 450,
+      "title": "Delete Node in a BST",
+      "relation": "similar_to",
+      "pattern": "tree deletion"
+    },
+    {
+      "number": 814,
+      "title": "Binary Tree Pruning",
+      "relation": "similar_to",
+      "pattern": "post-order rebuild"
+    }
+  ]
+}

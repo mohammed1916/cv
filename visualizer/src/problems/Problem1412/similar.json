@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1412",
+  "similar": [
+    {
+      "number": 1867,
+      "title": "Orders With Maximum Quantity Above Average",
+      "relation": "similar_to",
+      "pattern": "comparison with group extremes"
+    }
+  ]
+}

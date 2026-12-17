@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1522",
+  "patterns": [
+    {
+      "name": "Top-two heights",
+      "text": "Sum two deepest children at each node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Slow."
+    },
+    {
+      "name": "Post-order",
+      "text": "Track best two heights."
+    }
+  ]
+}

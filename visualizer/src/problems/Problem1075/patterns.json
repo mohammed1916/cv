@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1075",
+  "patterns": [
+    {
+      "name": "Join then average",
+      "text": "Join projects to employees and average experience per project.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rounding",
+      "text": "Round the aggregate to two decimals in the projection.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join projects",
+      "text": "Attach each employee's experience to their project."
+    },
+    {
+      "name": "Average and round",
+      "text": "Compute the average experience per project to two decimals."
+    }
+  ]
+}

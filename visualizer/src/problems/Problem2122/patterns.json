@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2122",
+  "patterns": [
+    {
+      "name": "Try every k",
+      "text": "The smallest pairs with each candidate higher value."
+    },
+    {
+      "name": "Greedy matching",
+      "text": "Pair smallest remaining with value plus 2k."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Exponential."
+    },
+    {
+      "name": "Fix k",
+      "text": "Candidates from the smallest."
+    },
+    {
+      "name": "Multiset match",
+      "text": "Greedy check."
+    }
+  ]
+}

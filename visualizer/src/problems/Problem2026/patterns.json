@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2026",
+  "patterns": [
+    {
+      "name": "Ratio filter",
+      "text": "Compare likes to total votes and order by id.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute ratio",
+      "text": "Divide likes by total."
+    },
+    {
+      "name": "Filter and order",
+      "text": "Keep rows under the threshold, sorted."
+    }
+  ]
+}

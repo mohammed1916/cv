@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "1597",
+  "patterns": [
+    {
+      "name": "Operator precedence parsing",
+      "text": "Use two stacks, one for operators and one for subtree nodes, and reduce whenever a waiting operator has equal or higher precedence.",
+      "subpatterns": [
+        {
+          "name": "Reduce step",
+          "text": "Pop an operator and two nodes, then push a new node with them as children."
+        },
+        {
+          "name": "Parentheses as barriers",
+          "text": "An opening bracket blocks reductions until its closing bracket flushes the stack."
+        }
+      ]
+    },
+    {
+      "name": "Recursive descent alternative",
+      "text": "Parse expression, term and factor levels recursively so precedence is encoded by the call structure.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert manually",
+      "text": "Building a tree by repeatedly searching for the lowest-precedence operator is quadratic."
+    },
+    {
+      "name": "Shunting-yard with nodes",
+      "text": "Two stacks build the tree in a single left-to-right scan."
+    },
+    {
+      "name": "Handle parentheses and left-associativity",
+      "text": "Reducing on equal precedence and at closing brackets yields the correct in-order tree."
+    }
+  ]
+}

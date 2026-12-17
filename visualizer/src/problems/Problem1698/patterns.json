@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1698",
+  "patterns": [
+    {
+      "name": "Trie of suffixes",
+      "text": "Count new trie nodes."
+    },
+    {
+      "name": "Rolling hash",
+      "text": "Hash all substrings into a set."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Set of substrings",
+      "text": "O(n^3)."
+    },
+    {
+      "name": "Suffix trie",
+      "text": "O(n^2) nodes counted."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1036",
+  "patterns": [
+    {
+      "name": "Bounded BFS",
+      "text": "Blocks can enclose only limited area, so escape after visiting enough cells.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-sided check",
+      "text": "Search from both source and target.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS",
+      "text": "Large grid."
+    },
+    {
+      "name": "Bound",
+      "text": "Limit steps."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "878",
+  "patterns": [
+    {
+      "name": "Binary search on value",
+      "text": "Count how many magical numbers are at most x and search for the smallest x reaching n.",
+      "subpatterns": []
+    },
+    {
+      "name": "Inclusion-exclusion",
+      "text": "Multiples of a plus multiples of b minus multiples of their lcm.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count numbers",
+      "text": "Iterate."
+    },
+    {
+      "name": "Binary search",
+      "text": "Search value."
+    },
+    {
+      "name": "Inclusion",
+      "text": "Count multiples."
+    }
+  ]
+}

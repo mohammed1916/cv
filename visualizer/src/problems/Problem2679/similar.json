@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2679",
+  "similar": [
+    {
+      "number": 2500,
+      "title": "Delete Greatest Value in Each Row",
+      "relation": "similar_to",
+      "pattern": "sort rows then sum column maxima"
+    }
+  ]
+}

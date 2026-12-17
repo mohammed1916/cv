@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "591",
+  "patterns": [
+    {
+      "name": "Stack of open tags",
+      "text": "Push each start tag name and pop when a matching end tag appears, because tags must nest properly and the whole code must sit inside one outer tag.",
+      "subpatterns": [
+        {
+          "name": "Outer wrapper check",
+          "text": "The stack must be non-empty for every character after the first, ensuring a single enclosing tag."
+        }
+      ]
+    },
+    {
+      "name": "Careful parser",
+      "text": "Scan character by character, recognising start tags, end tags and raw character data sections, and validate tag names for allowed length and uppercase letters.",
+      "subpatterns": [
+        {
+          "name": "Raw data skipping",
+          "text": "Inside a character data section everything up to its terminator is skipped without tag parsing."
+        },
+        {
+          "name": "Name validation",
+          "text": "Each tag name is checked for length bounds and uppercase-only content before pushing."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Regex",
+      "text": "Pattern matching struggles with nesting and special sections and is fragile."
+    },
+    {
+      "name": "Stack-based matching",
+      "text": "A stack verifies proper nesting of start and end tags."
+    },
+    {
+      "name": "Full scanner",
+      "text": "Adding raw-data handling, name validation and the outer-tag rule completes the validator."
+    }
+  ]
+}

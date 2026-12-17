@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1780",
+  "patterns": [
+    {
+      "name": "Base conversion",
+      "text": "Valid exactly when no base-3 digit is 2.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets of powers",
+      "text": "Exponential."
+    },
+    {
+      "name": "Check digits",
+      "text": "Digit 2 means a power is reused."
+    }
+  ]
+}

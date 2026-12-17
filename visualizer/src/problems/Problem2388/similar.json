@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2388",
+  "similar": [
+    {
+      "number": 1795,
+      "title": "Rearrange Products Table",
+      "relation": "similar_to",
+      "pattern": "SQL reshaping with row order"
+    }
+  ]
+}

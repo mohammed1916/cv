@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2649",
+  "similar": [
+    {
+      "number": 2625,
+      "title": "Flatten Deeply Nested Array",
+      "relation": "similar_to",
+      "pattern": "nested flattening"
+    }
+  ]
+}

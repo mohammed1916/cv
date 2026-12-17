@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1372",
+  "patterns": [
+    {
+      "name": "Directional DFS",
+      "text": "Return the longest zigzag continuing left and right from each node."
+    },
+    {
+      "name": "Global maximum",
+      "text": "Update a best value as each node is processed."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Start from every node",
+      "text": "Walking zigzags from each node repeats work."
+    },
+    {
+      "name": "Directional DFS",
+      "text": "Each node returns its best length when arrived from the left or right."
+    },
+    {
+      "name": "Global maximum",
+      "text": "Update the best while returning so one traversal suffices."
+    }
+  ]
+}

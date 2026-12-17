@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1084",
+  "patterns": [
+    {
+      "name": "Range check on all rows",
+      "text": "Require MIN and MAX sale dates of a product to lie within the window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Group then filter",
+      "text": "Use HAVING over per-product date bounds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group per product",
+      "text": "Aggregate sale dates for each product."
+    },
+    {
+      "name": "Range test",
+      "text": "Keep products whose earliest and latest sale fall in the window."
+    }
+  ]
+}

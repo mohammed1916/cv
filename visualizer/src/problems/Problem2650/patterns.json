@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2650",
+  "patterns": [
+    {
+      "name": "Generator driving",
+      "text": "Advance a generator with resolved values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cancellation",
+      "text": "Throw into the generator on cancel.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Run promises manually",
+      "text": "Hard to cancel."
+    },
+    {
+      "name": "Generator runner",
+      "text": "Supports cancellation."
+    }
+  ]
+}

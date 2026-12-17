@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2099",
+  "similar": [
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "top k selection"
+    },
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "similar_to",
+      "pattern": "selection"
+    }
+  ]
+}

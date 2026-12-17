@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1806",
+  "patterns": [
+    {
+      "name": "Track one index",
+      "text": "Follow index 1 until it returns.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate array",
+      "text": "n per step."
+    },
+    {
+      "name": "Track one element",
+      "text": "Constant per step."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "341",
+  "patterns": [
+    {
+      "name": "Lazy stack iterator",
+      "text": "Keep a stack of positions and only expand lists when the next integer is needed.",
+      "subpatterns": [
+        {
+          "name": "Lazy stack",
+          "text": "Expand only on demand."
+        }
+      ]
+    },
+    {
+      "name": "hasNext does the work",
+      "text": "Advance in hasNext until an integer is on top so next is trivial.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flatten upfront",
+      "text": "Extra space."
+    },
+    {
+      "name": "Stack",
+      "text": "Lazy."
+    },
+    {
+      "name": "hasNext work",
+      "text": "Prepare next."
+    }
+  ]
+}

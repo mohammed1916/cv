@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1164",
+  "patterns": [
+    {
+      "name": "Latest change before date",
+      "text": "For each product pick the most recent price change on or before the cutoff.",
+      "subpatterns": []
+    },
+    {
+      "name": "Default value",
+      "text": "Products without such a change fall back to the starting price via union or coalesce.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Latest change",
+      "text": "Find each product's last change before the date."
+    },
+    {
+      "name": "Default",
+      "text": "Use the starting price when none exists."
+    }
+  ]
+}

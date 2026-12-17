@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "299",
+  "patterns": [
+    {
+      "name": "Position match",
+      "text": "Count exact matches in one pass.",
+      "subpatterns": [
+        {
+          "name": "Exact matches",
+          "text": "Count same positions first."
+        }
+      ]
+    },
+    {
+      "name": "Shared counts",
+      "text": "Use digit counts for both strings; the min sums minus exact matches give partial matches.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Pairwise."
+    },
+    {
+      "name": "Position match",
+      "text": "Bulls."
+    },
+    {
+      "name": "Shared counts",
+      "text": "Cows from counts."
+    }
+  ]
+}

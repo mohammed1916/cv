@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1633",
+  "patterns": [
+    {
+      "name": "Grouped count over total",
+      "text": "Registrations are counted per contest and divided by the total number of users from a scalar subquery.",
+      "subpatterns": [
+        {
+          "name": "Scalar subquery denominator",
+          "text": "The user total is computed once and reused for every contest group."
+        }
+      ]
+    },
+    {
+      "name": "Rounding and multi-key ordering",
+      "text": "Percentages are rounded to two decimals and sorted descending with contest id breaking ties.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per contest",
+      "text": "Grouping registrations gives attendance but not a percentage."
+    },
+    {
+      "name": "Divide by total users",
+      "text": "A subquery supplies the denominator and rounding plus tie ordering finish the result."
+    }
+  ]
+}

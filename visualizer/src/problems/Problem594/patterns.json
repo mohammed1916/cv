@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "594",
+  "patterns": [
+    {
+      "name": "Frequency map",
+      "text": "Count each value, then for each key whose successor value is also present combine both counts, since a harmonious subsequence uses only two adjacent values.",
+      "subpatterns": [
+        {
+          "name": "Single-pass update",
+          "text": "Updating the best answer while counting checks both neighbours of each new value."
+        },
+        {
+          "name": "Sort and window",
+          "text": "Sorting and sliding a window whose max minus min is at most one also works."
+        }
+      ]
+    },
+    {
+      "name": "Neighbour key lookup",
+      "text": "Only checking value plus one avoids counting each pair twice and correctly ignores sequences of a single repeated value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check subsequences",
+      "text": "Enumerating subsequences is exponential."
+    },
+    {
+      "name": "Count frequencies",
+      "text": "Counting each value shows order is irrelevant for this length question."
+    },
+    {
+      "name": "Pair adjacent keys",
+      "text": "Summing counts of each value and its successor and taking the maximum gives the answer in linear time."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1519",
+  "patterns": [
+    {
+      "name": "Post-order counts",
+      "text": "Return label counts from children.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-node DFS",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Merged counts",
+      "text": "26-length arrays bubbled up."
+    }
+  ]
+}

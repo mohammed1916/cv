@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1012",
+  "patterns": [
+    {
+      "name": "Complement counting",
+      "text": "Count numbers with all-distinct digits and subtract.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit DP with mask",
+      "text": "Walk the bound digits tracking used digits and tightness.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count repeats",
+      "text": "Brute."
+    },
+    {
+      "name": "Complement",
+      "text": "Count distinct digits."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Use mask."
+    }
+  ]
+}

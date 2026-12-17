@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "558",
+  "similar": [
+    {
+      "number": 427,
+      "title": "Construct Quad Tree",
+      "relation": "variation_of",
+      "pattern": "quad-tree construction"
+    },
+    {
+      "number": 589,
+      "title": "N-ary Tree Preorder Traversal",
+      "relation": "similar_to",
+      "pattern": "recursive tree traversal"
+    }
+  ]
+}

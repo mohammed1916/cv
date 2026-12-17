@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "910",
+  "patterns": [
+    {
+      "name": "Sort then split",
+      "text": "After sorting, the optimal choice raises a prefix and lowers the suffix.",
+      "subpatterns": []
+    },
+    {
+      "name": "Try every split",
+      "text": "For each split compute new extremes from four candidates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all",
+      "text": "Brute."
+    },
+    {
+      "name": "Sort",
+      "text": "Order values."
+    },
+    {
+      "name": "Split",
+      "text": "Check partitions."
+    }
+  ]
+}

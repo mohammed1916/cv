@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1666",
+  "patterns": [
+    {
+      "name": "Path reversal",
+      "text": "Walk from leaf to root reversing parent links.",
+      "subpatterns": [
+        {
+          "name": "Left child reassignment",
+          "text": "Old parent becomes left child after moving existing left to right."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild tree",
+      "text": "Expensive."
+    },
+    {
+      "name": "Iterative re-parenting",
+      "text": "Fix pointers along the leaf-to-root path only."
+    }
+  ]
+}

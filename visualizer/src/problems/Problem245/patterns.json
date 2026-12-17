@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "245",
+  "patterns": [
+    {
+      "name": "Shared-slot update",
+      "text": "When both words are equal, compare against the previous occurrence.",
+      "subpatterns": [
+        {
+          "name": "Same word case",
+          "text": "When both words match, use the previous index."
+        }
+      ]
+    },
+    {
+      "name": "Last-seen indices",
+      "text": "Track recent positions and minimise the difference.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Index lists",
+      "text": "Separate logic."
+    },
+    {
+      "name": "Last-seen indices",
+      "text": "Handle equal words."
+    },
+    {
+      "name": "Shared slot",
+      "text": "Update one variable."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2247",
+  "patterns": [
+    {
+      "name": "Bitmask DP",
+      "text": "State is visited set and current city."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS all paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Memo state",
+      "text": "2^n*n."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "186",
+  "similar": [
+    {
+      "number": 151,
+      "title": "Reverse Words in a String",
+      "relation": "variation_of",
+      "pattern": "word reversal"
+    },
+    {
+      "number": 189,
+      "title": "Rotate Array",
+      "relation": "similar_to",
+      "pattern": "reverse trick"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2655",
+  "similar": [
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "sort ranges and sweep coverage"
+    },
+    {
+      "number": 163,
+      "title": "Missing Ranges",
+      "relation": "similar_to",
+      "pattern": "report the gaps between covered parts"
+    }
+  ]
+}

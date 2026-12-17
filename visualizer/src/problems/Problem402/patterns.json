@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "402",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Pop larger previous digits while removals remain so earlier positions get smaller digits.",
+      "subpatterns": [
+        {
+          "name": "Pop larger previous digit",
+          "text": "A larger digit before a smaller one should be removed first."
+        }
+      ]
+    },
+    {
+      "name": "Greedy leftmost improvement",
+      "text": "A smaller digit earlier always dominates, so fix the leftmost position first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Strip leading zeros",
+      "text": "Normalize the result and return zero when empty.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all removals",
+      "text": "Choosing k digits to delete is combinatorial."
+    },
+    {
+      "name": "Greedy leftmost improvement",
+      "text": "Remove the first digit that is bigger than the next one."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Do all removals in one pass."
+    },
+    {
+      "name": "Clean up",
+      "text": "Trim extra digits from the end and strip leading zeros."
+    }
+  ]
+}

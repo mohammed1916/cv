@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "881",
+  "patterns": [
+    {
+      "name": "Sort then pair",
+      "text": "Pair the heaviest remaining person with the lightest if they fit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two pointers",
+      "text": "Move inward from both ends, always removing the heaviest.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Greedy",
+      "text": "Pair people."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Match heavy and light."
+    }
+  ]
+}

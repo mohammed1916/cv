@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1654",
+  "patterns": [
+    {
+      "name": "BFS on states",
+      "text": "Shortest jump count is BFS layers.",
+      "subpatterns": [
+        {
+          "name": "Position plus last-move flag",
+          "text": "Track whether the last jump was backward."
+        }
+      ]
+    },
+    {
+      "name": "Bounded search space",
+      "text": "Cap the forward range so BFS terminates."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS on position",
+      "text": "Ignores the no-two-backward rule."
+    },
+    {
+      "name": "Add direction to state",
+      "text": "Visited set keyed by (position, backward flag)."
+    },
+    {
+      "name": "Limit upper bound",
+      "text": "Stop exploring beyond a safe maximum position."
+    }
+  ]
+}

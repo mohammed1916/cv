@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "604",
+  "patterns": [
+    {
+      "name": "Lazy decoding",
+      "text": "Keep a pointer and remaining count instead of expanding the whole string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Iterator state",
+      "text": "Store the current char and count so next and hasNext stay O(1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Decode fully",
+      "text": "Memory."
+    },
+    {
+      "name": "Lazy decoding",
+      "text": "On demand."
+    },
+    {
+      "name": "Iterator state",
+      "text": "Track."
+    }
+  ]
+}

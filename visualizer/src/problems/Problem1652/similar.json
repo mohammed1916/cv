@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1652",
+  "similar": [
+    {
+      "number": 189,
+      "title": "Rotate Array",
+      "relation": "similar_to",
+      "pattern": "circular indexing"
+    },
+    {
+      "number": 643,
+      "title": "Maximum Average Subarray I",
+      "relation": "similar_to",
+      "pattern": "fixed window sum"
+    }
+  ]
+}

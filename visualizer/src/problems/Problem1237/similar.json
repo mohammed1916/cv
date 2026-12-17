@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1237",
+  "similar": [
+    {
+      "number": 240,
+      "title": "Search a 2D Matrix II",
+      "relation": "similar_to",
+      "pattern": "staircase search"
+    },
+    {
+      "number": 167,
+      "title": "Two Sum II - Input Array Is Sorted",
+      "relation": "similar_to",
+      "pattern": "two pointers on monotonic values"
+    }
+  ]
+}

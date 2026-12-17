@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "784",
+  "patterns": [
+    {
+      "name": "Branch on letters",
+      "text": "Each letter doubles the outputs with lower and upper choices.",
+      "subpatterns": []
+    },
+    {
+      "name": "Iterative expansion",
+      "text": "Grow the result list character by character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all",
+      "text": "Recurse and branch on letters."
+    },
+    {
+      "name": "Iterative expansion",
+      "text": "Double the list at each letter."
+    }
+  ]
+}

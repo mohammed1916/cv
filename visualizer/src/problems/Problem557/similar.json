@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "557",
+  "similar": [
+    {
+      "number": 151,
+      "title": "Reverse Words in a String",
+      "relation": "variation_of",
+      "pattern": "reverse words in a string"
+    },
+    {
+      "number": 344,
+      "title": "Reverse String",
+      "relation": "similar_to",
+      "pattern": "two-pointer reversal"
+    },
+    {
+      "number": 541,
+      "title": "Reverse String II",
+      "relation": "similar_to",
+      "pattern": "segment-wise reversal"
+    }
+  ]
+}

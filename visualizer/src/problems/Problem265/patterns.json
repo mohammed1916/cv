@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "265",
+  "patterns": [
+    {
+      "name": "Best and second-best",
+      "text": "Track the two smallest previous costs so each color reads a valid predecessor in O(1).",
+      "subpatterns": [
+        {
+          "name": "Best and second best",
+          "text": "Only two previous minima matter."
+        }
+      ]
+    },
+    {
+      "name": "Row DP",
+      "text": "Each row depends only on the row above.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every colour",
+      "text": "Cubic."
+    },
+    {
+      "name": "Row DP",
+      "text": "Quadratic per row."
+    },
+    {
+      "name": "Two minima",
+      "text": "Linear per row."
+    }
+  ]
+}

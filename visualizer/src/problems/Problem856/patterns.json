@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "856",
+  "patterns": [
+    {
+      "name": "Stack of depth scores",
+      "text": "Push a fresh score when opening and fold the inner score into the parent on closing.",
+      "subpatterns": []
+    },
+    {
+      "name": "Depth counting",
+      "text": "Each innermost pair contributes a power of two based on its nesting depth.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Parse nested pairs."
+    },
+    {
+      "name": "Stack depth",
+      "text": "Accumulate scores."
+    }
+  ]
+}

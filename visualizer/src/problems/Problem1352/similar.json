@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1352",
+  "similar": [
+    {
+      "number": 238,
+      "title": "Product of Array Except Self",
+      "relation": "similar_to",
+      "pattern": "prefix products"
+    },
+    {
+      "number": 303,
+      "title": "Range Sum Query - Immutable",
+      "relation": "similar_to",
+      "pattern": "prefix aggregates for suffix queries"
+    }
+  ]
+}

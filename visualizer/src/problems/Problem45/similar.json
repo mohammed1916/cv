@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "45",
+  "similar": [
+    { "number": 55, "title": "Jump Game", "relation": "variation_of", "pattern": "the same reachable-range greedy, asked as yes or no instead of fewest jumps" },
+    { "number": 1306, "title": "Jump Game III", "relation": "similar_to", "pattern": "traversing reachable positions from jump values" },
+    { "number": 1696, "title": "Jump Game VI", "relation": "similar_to", "pattern": "jump-range optimisation with a monotone window" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "298",
+  "similar": [
+    {
+      "number": 549,
+      "title": "Binary Tree Longest Consecutive Sequence II",
+      "relation": "variation_of",
+      "pattern": "any direction"
+    },
+    {
+      "number": 128,
+      "title": "Longest Consecutive Sequence",
+      "relation": "similar_to",
+      "pattern": "consecutive runs"
+    },
+    {
+      "number": 124,
+      "title": "Binary Tree Maximum Path Sum",
+      "relation": "similar_to",
+      "pattern": "tree DFS"
+    }
+  ]
+}

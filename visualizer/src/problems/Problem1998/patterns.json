@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1998",
+  "patterns": [
+    {
+      "name": "Union-find by factor",
+      "text": "Join numbers sharing a prime factor.",
+      "subpatterns": [
+        {
+          "name": "Sieve factors",
+          "text": "Use smallest prime factor sieve."
+        }
+      ]
+    },
+    {
+      "name": "Sorted comparison",
+      "text": "Each position must be in the same component as the sorted value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise gcd edges",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Factor unions",
+      "text": "Near linear."
+    },
+    {
+      "name": "Compare with sorted",
+      "text": "Check component of each position."
+    }
+  ]
+}

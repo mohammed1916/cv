@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2388",
+  "patterns": [
+    {
+      "name": "Carry forward",
+      "text": "Use row order and a running group counter so each null row inherits the last non-null value.",
+      "subpatterns": [
+        {
+          "name": "Window functions",
+          "text": "A cumulative count of non-null values defines the groups."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join on previous id",
+      "text": "A single self-join only fills one null in a row."
+    },
+    {
+      "name": "Group by running count",
+      "text": "Window-based grouping fills any run of nulls with the preceding value."
+    }
+  ]
+}

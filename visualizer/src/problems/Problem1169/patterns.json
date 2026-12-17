@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1169",
+  "patterns": [
+    {
+      "name": "Parse records",
+      "text": "Split each entry into name, time, amount and city.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pairwise window check",
+      "text": "Compare transactions of the same name within the time window for different cities.",
+      "subpatterns": []
+    },
+    {
+      "name": "Mark by index",
+      "text": "Flag invalid entries by position so duplicates are handled correctly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse records",
+      "text": "Split each transaction."
+    },
+    {
+      "name": "Pairwise check",
+      "text": "Mark records with large amounts or nearby same-name transactions in other cities."
+    }
+  ]
+}

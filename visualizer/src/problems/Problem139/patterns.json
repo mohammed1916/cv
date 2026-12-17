@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "139",
+  "patterns": [
+    {
+      "name": "Prefix DP",
+      "text": "dp[i] is true if some earlier true position plus a dictionary word reaches i.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion tree",
+          "text": "Cache whether each start index can finish."
+        }
+      ]
+    },
+    {
+      "name": "Memoized DFS",
+      "text": "Cache whether each suffix can be segmented.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion tree",
+      "text": "Trying every word at every start is exponential."
+    },
+    {
+      "name": "Memoise each start",
+      "text": "Each start is solved once."
+    },
+    {
+      "name": "Bottom-up prefix table",
+      "text": "Boolean prefixes fill without recursion."
+    }
+  ]
+}

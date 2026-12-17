@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "95",
+  "patterns": [
+    {
+      "name": "Divide by root choice",
+      "text": "Choose each value in a range as the root, build every left subtree from the smaller values and every right subtree from the larger ones. Combine each pair of results.",
+      "subpatterns": [
+        {
+          "name": "Root splits range",
+          "text": "Each root value splits the range into left and right subtrees."
+        }
+      ]
+    },
+    {
+      "name": "Memoise subproblems by range",
+      "text": "The same value range produces the same subtrees, so caching lists by range avoids rebuilding them. Sharing the cached subtrees is safe when they are not modified.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive build",
+      "text": "Combining left and right lists for each root works."
+    },
+    {
+      "name": "Memoise ranges",
+      "text": "Reusing range results avoids rebuilding."
+    },
+    {
+      "name": "Bottom-up by length",
+      "text": "Tables by range length remove recursion."
+    }
+  ]
+}

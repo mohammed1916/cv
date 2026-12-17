@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2632",
+  "patterns": [
+    {
+      "name": "Argument accumulation",
+      "text": "Collect arguments until reaching fn.length.",
+      "subpatterns": []
+    },
+    {
+      "name": "Recursive closures",
+      "text": "Return new functions with more arguments.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Fixed arity",
+      "text": "Hand-written currying is not general."
+    },
+    {
+      "name": "Generic curry",
+      "text": "Recursion over collected args handles any arity."
+    }
+  ]
+}

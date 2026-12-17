@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1255",
+  "patterns": [
+    {
+      "name": "Subset backtracking",
+      "text": "Try including or skipping each word while tracking remaining letter counts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count budget",
+      "text": "Maintain a 26-letter count array and undo changes on return.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subsets",
+      "text": "Try word subsets."
+    },
+    {
+      "name": "Budget",
+      "text": "Check letter counts."
+    }
+  ]
+}

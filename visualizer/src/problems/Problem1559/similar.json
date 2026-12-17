@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1559",
+  "similar": [
+    {
+      "number": 684,
+      "title": "Redundant Connection",
+      "relation": "similar_to",
+      "pattern": "union-find cycle detection"
+    },
+    {
+      "number": 200,
+      "title": "Number of Islands",
+      "relation": "similar_to",
+      "pattern": "grid connected-component traversal"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "44",
+  "patterns": [
+    {
+      "name": "Greedy star backtrack",
+      "text": "When a star appears, remember its position and the text index; on a later mismatch, let the star absorb one more character instead of exploring every split.",
+      "subpatterns": [
+        {
+          "name": "Remember last star",
+          "text": "Store the last star and the text position it matched to retry from there."
+        }
+      ]
+    },
+    {
+      "name": "Prefix DP table",
+      "text": "A table where cell (i, j) records whether the first i pattern symbols match the first j text characters gives an exact solution when greedy backtracking is not enough.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Branching on every star is exponential."
+    },
+    {
+      "name": "Prefix DP table",
+      "text": "A table over prefixes makes it polynomial."
+    },
+    {
+      "name": "Greedy star backtrack",
+      "text": "Only the latest star needs retrying, giving near-linear behaviour."
+    }
+  ]
+}

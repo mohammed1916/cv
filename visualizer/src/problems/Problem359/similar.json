@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "359",
+  "similar": [
+    {
+      "number": 362,
+      "title": "Design Hit Counter",
+      "relation": "similar_to",
+      "pattern": "time-window design"
+    },
+    {
+      "number": 146,
+      "title": "LRU Cache",
+      "relation": "similar_to",
+      "pattern": "hash map design"
+    }
+  ]
+}

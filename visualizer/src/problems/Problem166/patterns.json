@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "166",
+  "patterns": [
+    {
+      "name": "Long division",
+      "text": "Produce digits by multiplying the remainder by ten and dividing.",
+      "subpatterns": [
+        {
+          "name": "Remainder positions",
+          "text": "A repeated remainder marks a repeating cycle."
+        }
+      ]
+    },
+    {
+      "name": "Remainder memo",
+      "text": "Record where each remainder first appeared; a repeat marks the cycle start.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sign and overflow care",
+      "text": "Handle the sign separately and use wide integers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Float division",
+      "text": "Floating point loses digits."
+    },
+    {
+      "name": "Long division",
+      "text": "Digit by digit."
+    },
+    {
+      "name": "Remainder memo",
+      "text": "Insert parentheses at the first repeat."
+    }
+  ]
+}

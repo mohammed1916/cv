@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "796",
+  "patterns": [
+    {
+      "name": "Doubling",
+      "text": "goal is a rotation if equal length and contained in s+s.",
+      "subpatterns": []
+    },
+    {
+      "name": "KMP search",
+      "text": "Use linear substring search for guaranteed speed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try rotations",
+      "text": "Rotate and compare each time."
+    },
+    {
+      "name": "Doubling",
+      "text": "A rotation is a substring of the string doubled."
+    },
+    {
+      "name": "KMP",
+      "text": "Search in linear time."
+    }
+  ]
+}

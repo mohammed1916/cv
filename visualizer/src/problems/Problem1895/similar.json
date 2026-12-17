@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1895",
+  "similar": [
+    {
+      "number": 1878,
+      "title": "Get Biggest Three Rhombus Sums in a Grid",
+      "relation": "similar_to",
+      "pattern": "grid shape sums"
+    },
+    {
+      "number": 840,
+      "title": "Magic Squares In Grid",
+      "relation": "similar_to",
+      "pattern": "checking magic squares"
+    }
+  ]
+}

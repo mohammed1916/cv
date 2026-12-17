@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1543",
+  "similar": [
+    {
+      "number": 1667,
+      "title": "Fix Names in a Table",
+      "relation": "similar_to",
+      "pattern": "string cleanup"
+    },
+    {
+      "number": 1484,
+      "title": "Group Sold Products By The Date",
+      "relation": "similar_to",
+      "pattern": "grouping"
+    }
+  ]
+}

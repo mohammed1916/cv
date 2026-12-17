@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1627",
+  "patterns": [
+    {
+      "name": "Union-find connectivity",
+      "text": "Queries ask only whether two cities share a component, so a disjoint set answers each in near-constant time.",
+      "subpatterns": [
+        {
+          "name": "Path compression and union by rank",
+          "text": "These optimisations keep the many find calls almost constant time."
+        }
+      ]
+    },
+    {
+      "name": "Sieve-style multiple enumeration",
+      "text": "Every divisor above the threshold links all of its multiples, which captures every edge implied by a common divisor.",
+      "subpatterns": [
+        {
+          "name": "Harmonic sum bound",
+          "text": "Iterating multiples of each divisor costs about n log n in total."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair's gcd",
+      "text": "Building edges for all pairs costs quadratic gcd work and is too slow."
+    },
+    {
+      "name": "Link through divisors",
+      "text": "Any common divisor above the threshold connects all its multiples, so unite multiples of each such divisor."
+    },
+    {
+      "name": "Answer queries with find",
+      "text": "After all unions, each query compares two roots."
+    }
+  ]
+}

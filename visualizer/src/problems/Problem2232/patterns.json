@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "number": "2232",
+  "patterns": [
+    {
+      "name": "Enumeration",
+      "text": "Try every left and right parenthesis position."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All splits",
+      "text": "Quadratic in length is fine."
+    }
+  ]
+}

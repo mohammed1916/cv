@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1413",
+  "similar": [
+    {
+      "number": 1480,
+      "title": "Running Sum of 1d Array",
+      "relation": "similar_to",
+      "pattern": "prefix sums"
+    }
+  ]
+}

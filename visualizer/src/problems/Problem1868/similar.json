@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1868",
+  "similar": [
+    {
+      "number": 986,
+      "title": "Interval List Intersections",
+      "relation": "similar_to",
+      "pattern": "two pointers over segments"
+    },
+    {
+      "number": 443,
+      "title": "String Compression",
+      "relation": "similar_to",
+      "pattern": "run-length encoding"
+    }
+  ]
+}

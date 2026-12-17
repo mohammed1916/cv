@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1951",
+  "patterns": [
+    {
+      "name": "Self-join",
+      "text": "Join the follow table to itself on the followed user to pair up two followers.",
+      "subpatterns": [
+        {
+          "name": "Ordered pair filter",
+          "text": "Keep only pairs with the first id smaller to avoid duplicates."
+        }
+      ]
+    },
+    {
+      "name": "Group then rank",
+      "text": "Count shared items per pair, then keep pairs whose count equals the maximum.",
+      "subpatterns": [
+        {
+          "name": "Window max",
+          "text": "Compare each count with a window or subquery maximum."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all pairs",
+      "text": "List every follower pair, which repeats each pair twice."
+    },
+    {
+      "name": "Join on common followee",
+      "text": "Self-join so each row is one shared follow, with an ordering filter."
+    },
+    {
+      "name": "Keep the top count",
+      "text": "Group per pair and filter to the global maximum count."
+    }
+  ]
+}

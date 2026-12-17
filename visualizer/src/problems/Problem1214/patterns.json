@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1214",
+  "patterns": [
+    {
+      "name": "Hash complement",
+      "text": "Store values of one tree, then search for target minus each value of the other.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dual in-order iterators",
+      "text": "Walk one tree ascending and the other descending like two pointers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hash complement",
+      "text": "Store one tree's values."
+    },
+    {
+      "name": "Two iterators",
+      "text": "Walk sorted streams toward the target."
+    }
+  ]
+}

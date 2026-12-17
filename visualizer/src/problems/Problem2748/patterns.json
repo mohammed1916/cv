@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2748",
+  "patterns": [
+    {
+      "name": "Counting by digit",
+      "text": "Keep counts of first digits seen so far and, for each number, add counts of first digits coprime with its last digit.",
+      "subpatterns": [
+        {
+          "name": "Ten buckets",
+          "text": "Only digits one to nine matter, so the check per number is constant."
+        }
+      ]
+    },
+    {
+      "name": "GCD coprimality test",
+      "text": "Two digits are coprime exactly when their greatest common divisor is one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Double loop",
+      "text": "Checking each pair is quadratic but fine for small inputs."
+    },
+    {
+      "name": "Digit counters",
+      "text": "Bucketing first digits makes each number cost constant time."
+    }
+  ]
+}

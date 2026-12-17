@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "347",
+  "similar": [
+    {
+      "number": 692,
+      "title": "Top K Frequent Words",
+      "relation": "variation_of",
+      "pattern": "words with tie order"
+    },
+    {
+      "number": 451,
+      "title": "Sort Characters By Frequency",
+      "relation": "similar_to",
+      "pattern": "frequency ranking"
+    },
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "selection"
+    }
+  ]
+}
+

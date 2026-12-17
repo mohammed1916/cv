@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "618",
+  "patterns": [
+    {
+      "name": "Pivot by row number",
+      "text": "Number students within each continent and group by that number.",
+      "subpatterns": []
+    },
+    {
+      "name": "Conditional aggregation",
+      "text": "Use MAX(CASE ...) to place each continent in its own column.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Row numbers",
+      "text": "By continent."
+    },
+    {
+      "name": "Pivot",
+      "text": "Conditional max."
+    }
+  ]
+}

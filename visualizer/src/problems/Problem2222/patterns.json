@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2222",
+  "patterns": [
+    {
+      "name": "Middle counting",
+      "text": "For each middle, multiply opposite types left and right."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Cubic."
+    },
+    {
+      "name": "Prefix counts",
+      "text": "O(n)."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2475",
+  "patterns": [
+    {
+      "name": "Frequency grouping",
+      "text": "Only distinct values matter, so count how often each appears."
+    },
+    {
+      "name": "Prefix products",
+      "text": "For each value group, multiply counts before, at, and after it.",
+      "subpatterns": [
+        {
+          "name": "Left times mid times right",
+          "text": "Running totals form all distinct triples."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Checking all triplets is cubic."
+    },
+    {
+      "name": "Count by value",
+      "text": "Grouped counts with running left totals give linear time after counting."
+    }
+  ]
+}

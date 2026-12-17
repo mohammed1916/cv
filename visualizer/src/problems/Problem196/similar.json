@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "196",
+  "similar": [
+    {
+      "number": 182,
+      "title": "Duplicate Emails",
+      "relation": "similar_to",
+      "pattern": "duplicate detection"
+    },
+    {
+      "number": 176,
+      "title": "Second Highest Salary",
+      "relation": "similar_to",
+      "pattern": "SQL row selection"
+    }
+  ]
+}

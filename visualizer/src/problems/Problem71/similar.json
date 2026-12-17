@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "71",
+  "similar": [
+    { "number": 20, "title": "Valid Parentheses", "relation": "similar_to", "pattern": "a stack that pushes and pops as the path is scanned" },
+    { "number": 150, "title": "Evaluate Reverse Polish Notation", "relation": "similar_to", "pattern": "stack-based processing of tokens" },
+    { "number": 394, "title": "Decode String", "relation": "similar_to", "pattern": "a stack that saves and restores state around nested parts" }
+  ]
+}

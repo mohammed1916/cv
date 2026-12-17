@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1625",
+  "patterns": [
+    {
+      "name": "State-space search",
+      "text": "BFS or DFS from the start string over the two operations visits every reachable string.",
+      "subpatterns": [
+        {
+          "name": "Visited set",
+          "text": "Strings already seen are skipped, keeping the search finite."
+        }
+      ]
+    },
+    {
+      "name": "Track lexicographic minimum",
+      "text": "The smallest string among all visited states is the answer.",
+      "subpatterns": []
+    },
+    {
+      "name": "Structure-based enumeration",
+      "text": "Rotations form a cycle and additions repeat every ten, so reachable states can be enumerated directly.",
+      "subpatterns": [
+        {
+          "name": "Odd rotation parity",
+          "text": "Odd shifts allow both even and odd positions to be incremented independently."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Full BFS",
+      "text": "Exploring every reachable string is correct since the state count is bounded."
+    },
+    {
+      "name": "Enumerate by structure",
+      "text": "Iterating over rotations and add counts avoids a queue."
+    },
+    {
+      "name": "Parity of rotation",
+      "text": "Using rotation gcd to decide which positions can change tightens the enumeration."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1340",
+  "patterns": [
+    {
+      "name": "DP order",
+      "text": "Process indices in increasing height so every reachable lower index is already solved.",
+      "subpatterns": [
+        {
+          "name": "Height order",
+          "text": "Process indices from lowest to highest so jumps reach solved cells."
+        }
+      ]
+    },
+    {
+      "name": "Memo DFS",
+      "text": "Memoise the longest jump sequence from each index, exploring both directions until a taller bar blocks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Memo DFS",
+      "text": "Cache longest paths."
+    },
+    {
+      "name": "Height order DP",
+      "text": "Bottom-up by height."
+    }
+  ]
+}

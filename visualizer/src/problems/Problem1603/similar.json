@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1603",
+  "similar": [
+    {
+      "number": 705,
+      "title": "Design HashMap",
+      "relation": "similar_to",
+      "pattern": "fixed-capacity design class"
+    },
+    {
+      "number": 1845,
+      "title": "Seat Reservation Manager",
+      "relation": "similar_to",
+      "pattern": "stateful resource allocation design"
+    }
+  ]
+}

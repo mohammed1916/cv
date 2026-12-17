@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2682",
+  "patterns": [
+    {
+      "name": "Circular simulation",
+      "text": "Pass the ball with growing step sizes using modular arithmetic on positions until someone receives it twice.",
+      "subpatterns": [
+        {
+          "name": "Increasing stride",
+          "text": "The i-th pass moves i times k seats around the circle."
+        }
+      ]
+    },
+    {
+      "name": "Visited marking",
+      "text": "A boolean array records who has touched the ball; unvisited friends at the end are the losers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate with a list of visits",
+      "text": "Searching a list for repeats each turn is slow."
+    },
+    {
+      "name": "Boolean visited array",
+      "text": "Marking seats makes the repeat check constant time and the final scan linear."
+    }
+  ]
+}

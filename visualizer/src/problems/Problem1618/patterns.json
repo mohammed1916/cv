@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "1618",
+  "patterns": [
+    {
+      "name": "Binary search on answer",
+      "text": "Fitting is monotone in font size, so the largest size that fits can be bisected.",
+      "subpatterns": [
+        {
+          "name": "Upper bound search",
+          "text": "Keep the last size that fits while moving the low end up."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility check",
+      "text": "For a size, total width is the sum of character widths and height is the font height, both compared to the screen.",
+      "subpatterns": [
+        {
+          "name": "Width early exit",
+          "text": "Stop summing once the running width exceeds the screen."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every font",
+      "text": "Checking each font from largest down is correct but linear in fonts."
+    },
+    {
+      "name": "Bisect fonts",
+      "text": "Monotonicity lets binary search cut the number of checks to logarithmic."
+    }
+  ]
+}

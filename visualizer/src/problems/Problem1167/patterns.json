@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1167",
+  "patterns": [
+    {
+      "name": "Huffman merging",
+      "text": "Always combine the two smallest pieces using a min-heap.",
+      "subpatterns": [
+        {
+          "name": "Smallest pair first",
+          "text": "Merging the two smallest sticks minimises cost."
+        }
+      ]
+    },
+    {
+      "name": "Cost accumulation",
+      "text": "Each merge adds the new combined length to the total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Any order",
+      "text": "Merging arbitrarily gives extra cost."
+    },
+    {
+      "name": "Min-heap",
+      "text": "Repeatedly merge the two smallest and accumulate cost."
+    }
+  ]
+}

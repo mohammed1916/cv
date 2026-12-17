@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "423",
+  "patterns": [
+    {
+      "name": "Unique marker letters",
+      "text": "Some digit words own a letter no other digit word uses, such as z for zero or w for two, so counting that letter counts the digit directly.",
+      "subpatterns": [
+        {
+          "name": "Even digits first",
+          "text": "Zero, two, four, six and eight each have a private letter and are fixed in the first pass."
+        }
+      ]
+    },
+    {
+      "name": "Peel in order",
+      "text": "Once the unique digits are removed, letters shared with them become unique to the remaining digits, so a fixed order resolves all ten counts.",
+      "subpatterns": [
+        {
+          "name": "Subtract shared letters",
+          "text": "For example h counts three only after eight's h has been subtracted."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try digit combinations",
+      "text": "Search over multisets of digit words that use the letters, which explodes combinatorially."
+    },
+    {
+      "name": "Count letter frequencies",
+      "text": "Tally the scrambled letters once so each digit can be derived arithmetically."
+    },
+    {
+      "name": "Resolve in a fixed order",
+      "text": "Use private letters first and then subtract to unlock the rest, finishing in linear time."
+    }
+  ]
+}

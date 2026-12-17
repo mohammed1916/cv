@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1156",
+  "patterns": [
+    {
+      "name": "Run-length groups",
+      "text": "Compress the string into blocks of equal characters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bridge one gap",
+      "text": "Two same-letter blocks split by a single other char can merge if a spare copy exists elsewhere.",
+      "subpatterns": []
+    },
+    {
+      "name": "Global counts cap",
+      "text": "A merged run cannot exceed the total occurrences of that letter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Run groups",
+      "text": "Compress the string into letter runs."
+    },
+    {
+      "name": "Bridge gaps",
+      "text": "Join runs separated by one character, capped by total letter counts."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1648",
+  "patterns": [
+    {
+      "name": "Greedy sell highest first",
+      "text": "Selling the currently most valuable ball maximises profit, so we sell from the top down.",
+      "subpatterns": [
+        {
+          "name": "Sort and sell in layers",
+          "text": "Sorted counts let whole layers of equal value be sold with an arithmetic sum."
+        }
+      ]
+    },
+    {
+      "name": "Binary search the cutoff value",
+      "text": "Find the threshold where balls above it number at most the orders, then sell the remainder at the threshold.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic series with modulo",
+      "text": "Profit from a range of values is computed with the series formula under a modulus.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Heap one ball at a time",
+      "text": "Popping single balls is too slow for huge order counts."
+    },
+    {
+      "name": "Layered greedy",
+      "text": "Selling whole bands of equal value at once cuts the work to sorted passes."
+    },
+    {
+      "name": "Threshold search",
+      "text": "Binary search on the final value gives a clean closed-form total."
+    }
+  ]
+}

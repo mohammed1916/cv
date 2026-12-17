@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2735",
+  "patterns": [
+    {
+      "name": "Enumerate rotation count",
+      "text": "Try each number of rotations k from zero to n minus one, paying k times x plus the cheapest collection cost under that limit.",
+      "subpatterns": [
+        {
+          "name": "Running minimum per type",
+          "text": "For each type keep the minimum price seen over the first k rotations and update it as k grows."
+        }
+      ]
+    },
+    {
+      "name": "Incremental cost update",
+      "text": "Increasing k by one only adds one new candidate price per type, so the total can be refreshed in linear time per k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every plan",
+      "text": "Choosing rotations independently per type ignores that rotations are shared."
+    },
+    {
+      "name": "Fix the shared rotation count",
+      "text": "Fixing k makes each type pick its best price among k plus one positions."
+    },
+    {
+      "name": "Rolling minima",
+      "text": "Updating each type's minimum as k increases gives quadratic time without recomputation."
+    }
+  ]
+}

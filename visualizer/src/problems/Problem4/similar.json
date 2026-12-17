@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "4",
+  "similar": [
+    { "number": 215, "title": "Kth Largest Element in an Array", "relation": "similar_to", "pattern": "selecting an order statistic without fully sorting" },
+    { "number": 88, "title": "Merge Sorted Array", "relation": "similar_to", "pattern": "combining two sorted arrays into one ordered sequence" },
+    { "number": 295, "title": "Find Median from Data Stream", "relation": "similar_to", "pattern": "maintaining a running median from two halves" }
+  ]
+}

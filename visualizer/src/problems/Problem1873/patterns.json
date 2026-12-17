@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1873",
+  "patterns": [
+    {
+      "name": "Conditional expression",
+      "text": "Use CASE or IF to choose the bonus per row.",
+      "subpatterns": [
+        {
+          "name": "String and parity tests",
+          "text": "Combine an odd id test with a name prefix test."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Union of filtered sets",
+      "text": "Two queries glued together."
+    },
+    {
+      "name": "Single CASE",
+      "text": "One pass with a conditional column."
+    }
+  ]
+}

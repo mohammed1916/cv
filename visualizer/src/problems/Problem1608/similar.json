@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1608",
+  "similar": [
+    {
+      "number": 274,
+      "title": "H-Index",
+      "relation": "similar_to",
+      "pattern": "count values at least x for candidate x"
+    }
+  ]
+}

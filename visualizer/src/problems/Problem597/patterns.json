@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "597",
+  "patterns": [
+    {
+      "name": "Distinct pair counts",
+      "text": "Count unique request and accept pairs separately.",
+      "subpatterns": []
+    },
+    {
+      "name": "Safe division",
+      "text": "Return zero when there are no requests and round the ratio.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count pairs",
+      "text": "Distinct."
+    },
+    {
+      "name": "Safe division",
+      "text": "Avoid zero."
+    }
+  ]
+}

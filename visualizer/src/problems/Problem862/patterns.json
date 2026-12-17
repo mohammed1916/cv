@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "862",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "Turn any subarray sum into a difference of two prefix values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotonic deque",
+      "text": "Keep increasing prefix indices; pop from the front when a valid window is found and from the back when dominated.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Track sums."
+    },
+    {
+      "name": "Deque",
+      "text": "Maintain candidates."
+    }
+  ]
+}

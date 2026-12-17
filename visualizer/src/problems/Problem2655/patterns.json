@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2655",
+  "patterns": [
+    {
+      "name": "Sort by start",
+      "text": "Ordering ranges by their left endpoint lets a single sweep track how far coverage has reached.",
+      "subpatterns": [
+        {
+          "name": "Coverage frontier",
+          "text": "Keep the largest right endpoint seen so far as the boundary of covered positions."
+        }
+      ]
+    },
+    {
+      "name": "Gap extraction",
+      "text": "Whenever the next range starts beyond the frontier plus one, the positions between them form an uncovered range.",
+      "subpatterns": [
+        {
+          "name": "Tail gap",
+          "text": "After the sweep, any space between the frontier and n minus one is the final gap."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Mark every cell",
+      "text": "A boolean array of length n works but is impossible when n is huge."
+    },
+    {
+      "name": "Sort and merge",
+      "text": "Merge overlapping ranges first, then read gaps between merged blocks."
+    },
+    {
+      "name": "Single sweep",
+      "text": "Emit gaps directly while advancing the frontier, without building merged blocks."
+    }
+  ]
+}

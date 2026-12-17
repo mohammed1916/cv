@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1913",
+  "patterns": [
+    {
+      "name": "Track extremes",
+      "text": "Keep the two largest and two smallest values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "n log n."
+    },
+    {
+      "name": "One pass",
+      "text": "Linear with four variables."
+    }
+  ]
+}

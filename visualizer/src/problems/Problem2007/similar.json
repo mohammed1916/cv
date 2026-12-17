@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2007",
+  "similar": [
+    {
+      "number": 954,
+      "title": "Array of Doubled Pairs",
+      "relation": "variation_of",
+      "pattern": "doubled pairs"
+    },
+    {
+      "number": 870,
+      "title": "Advantage Shuffle",
+      "relation": "similar_to",
+      "pattern": "sorted greedy"
+    }
+  ]
+}

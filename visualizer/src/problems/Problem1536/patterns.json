@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1536",
+  "patterns": [
+    {
+      "name": "Trailing zeros",
+      "text": "Each row needs enough trailing zeros.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy bubble",
+      "text": "Bring nearest valid row up.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute zeros",
+      "text": "Per row."
+    },
+    {
+      "name": "Greedy swaps",
+      "text": "Adjacent shifts count."
+    }
+  ]
+}

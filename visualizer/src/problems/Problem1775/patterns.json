@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1775",
+  "patterns": [
+    {
+      "name": "Greedy",
+      "text": "Close the gap with the largest possible single change first.",
+      "subpatterns": [
+        {
+          "name": "Counting buckets",
+          "text": "Gains are 1..5, so counting replaces sorting."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search change sequences",
+      "text": "Explodes."
+    },
+    {
+      "name": "Largest gain first",
+      "text": "Each operation removes the most difference."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "132",
+  "patterns": [
+    {
+      "name": "Min-cut DP",
+      "text": "cuts[i] is the fewest cuts for the prefix ending at i.",
+      "subpatterns": [
+        {
+          "name": "Cuts ending here",
+          "text": "Minimum cuts for each prefix end."
+        }
+      ]
+    },
+    {
+      "name": "Center expansion",
+      "text": "Expand around each center to update cut counts without a full table.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtracking",
+      "text": "Exploring partitions is exponential."
+    },
+    {
+      "name": "Table with palindrome table",
+      "text": "Quadratic DP with a lookup table."
+    },
+    {
+      "name": "Centre expansion",
+      "text": "Updating cuts while expanding saves space."
+    }
+  ]
+}

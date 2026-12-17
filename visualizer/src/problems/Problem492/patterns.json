@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "492",
+  "patterns": [
+    {
+      "name": "Search from square root",
+      "text": "Start near the square root so the first divisor gives the closest pair.",
+      "subpatterns": []
+    },
+    {
+      "name": "Divisor pairing",
+      "text": "Each divisor below the root pairs with one above it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all widths",
+      "text": "Slow."
+    },
+    {
+      "name": "From square root",
+      "text": "Search downward."
+    },
+    {
+      "name": "Divisor pairing",
+      "text": "First divisor gives best pair."
+    }
+  ]
+}

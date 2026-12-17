@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "284",
+  "patterns": [
+    {
+      "name": "Cached lookahead",
+      "text": "Pre-fetch one element so peek does not consume it.",
+      "subpatterns": [
+        {
+          "name": "Cached next",
+          "text": "Store the next item ahead of time."
+        }
+      ]
+    },
+    {
+      "name": "Consistent hasNext",
+      "text": "Base hasNext on whether a cached value exists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Wrap list",
+      "text": "Extra copy."
+    },
+    {
+      "name": "Cache",
+      "text": "Peek without advancing."
+    },
+    {
+      "name": "Consistent hasNext",
+      "text": "Uses the cache."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "635",
+  "similar": [
+    {
+      "number": 981,
+      "title": "Time Based Key-Value Store",
+      "relation": "similar_to",
+      "pattern": "timestamped store"
+    },
+    {
+      "number": 359,
+      "title": "Logger Rate Limiter",
+      "relation": "similar_to",
+      "pattern": "timestamp-based design"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1016",
+  "patterns": [
+    {
+      "name": "Check each number",
+      "text": "Convert each number to binary and test substring presence.",
+      "subpatterns": []
+    },
+    {
+      "name": "Length bound",
+      "text": "Only the upper half needs checking since halving gives the lower half.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check numbers",
+      "text": "Brute."
+    },
+    {
+      "name": "Bound",
+      "text": "Limit length."
+    }
+  ]
+}

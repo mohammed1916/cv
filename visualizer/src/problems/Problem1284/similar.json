@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1284",
+  "similar": [
+    {
+      "number": 773,
+      "title": "Sliding Puzzle",
+      "relation": "similar_to",
+      "pattern": "BFS over board states"
+    },
+    {
+      "number": 1263,
+      "title": "Minimum Moves to Move a Box to Their Target Location",
+      "relation": "similar_to",
+      "pattern": "state BFS"
+    }
+  ]
+}

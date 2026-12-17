@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "451",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Tally each character once with a hash map or fixed array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bucket sort by count",
+      "text": "Place items into buckets indexed by their count to avoid a comparison sort.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort by comparator",
+      "text": "Log factor."
+    },
+    {
+      "name": "Frequency counting",
+      "text": "Count letters."
+    },
+    {
+      "name": "Bucket by count",
+      "text": "Output from the highest bucket."
+    }
+  ]
+}

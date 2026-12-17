@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1850",
+  "patterns": [
+    {
+      "name": "Next permutation",
+      "text": "Apply k times.",
+      "subpatterns": []
+    },
+    {
+      "name": "Swap counting",
+      "text": "Adjacent swaps.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "k steps."
+    },
+    {
+      "name": "Count swaps",
+      "text": "Greedy."
+    }
+  ]
+}

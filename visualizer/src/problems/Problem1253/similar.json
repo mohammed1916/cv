@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1253",
+  "similar": [
+    {
+      "number": 1605,
+      "title": "Find Valid Matrix Given Row and Column Sums",
+      "relation": "similar_to",
+      "pattern": "build matrix from sums greedily"
+    },
+    {
+      "number": 1029,
+      "title": "Two City Scheduling",
+      "relation": "similar_to",
+      "pattern": "greedy assignment between two groups"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "345",
+  "patterns": [
+    {
+      "name": "Filtered two pointers",
+      "text": "Advance each pointer past non-vowels, then swap the pair.",
+      "subpatterns": [
+        {
+          "name": "Vowel pointers",
+          "text": "Skip non-vowels."
+        }
+      ]
+    },
+    {
+      "name": "Set membership",
+      "text": "Use a vowel set covering both cases for constant-time checks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect vowels",
+      "text": "Extra space."
+    },
+    {
+      "name": "Two pointers",
+      "text": "In place."
+    },
+    {
+      "name": "Set membership",
+      "text": "Fast tests."
+    }
+  ]
+}

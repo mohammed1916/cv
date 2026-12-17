@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2162",
+  "patterns": [
+    {
+      "name": "Enumeration",
+      "text": "Try every minutes/seconds split that equals the target time.",
+      "subpatterns": [
+        {
+          "name": "Two candidates",
+          "text": "Only (m, s) and (m-1, s+60) are valid."
+        }
+      ]
+    },
+    {
+      "name": "Cost simulation",
+      "text": "Count moves and pushes for the digit string after dropping leading zeros."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all 4-digit inputs",
+      "text": "Works but wasteful."
+    },
+    {
+      "name": "Two splits only",
+      "text": "Reduces to computing cost of two candidates."
+    }
+  ]
+}

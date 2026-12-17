@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1768",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Alternate between strings then append the leftover.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Alternate until one ends",
+      "text": "Main loop."
+    },
+    {
+      "name": "Append remainder",
+      "text": "Handles unequal lengths."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "745",
+  "patterns": [
+    {
+      "name": "Combined key trie",
+      "text": "Insert each suffix + separator + word so one lookup matches both ends.",
+      "subpatterns": []
+    },
+    {
+      "name": "Store best index",
+      "text": "Keep the largest word index at every trie node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all words",
+      "text": "Test each word per query."
+    },
+    {
+      "name": "Combined key",
+      "text": "Insert every suffix#word string into one trie."
+    },
+    {
+      "name": "Store best index",
+      "text": "Keep the largest index at each trie node."
+    }
+  ]
+}

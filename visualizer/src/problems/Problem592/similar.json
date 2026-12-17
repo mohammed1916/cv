@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "592",
+  "similar": [
+    {
+      "number": 166,
+      "title": "Fraction to Recurring Decimal",
+      "relation": "similar_to",
+      "pattern": "fraction arithmetic"
+    },
+    {
+      "number": 640,
+      "title": "Solve the Equation",
+      "relation": "similar_to",
+      "pattern": "parsing signed terms"
+    }
+  ]
+}

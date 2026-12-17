@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "779",
+  "patterns": [
+    {
+      "name": "Parent tracing",
+      "text": "Each symbol comes from its parent at index/2, flipped when odd.",
+      "subpatterns": []
+    },
+    {
+      "name": "Popcount parity",
+      "text": "The answer is the parity of set bits in k-1.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build rows",
+      "text": "Generating all rows explodes."
+    },
+    {
+      "name": "Trace parents",
+      "text": "Each symbol comes from a parent and flips on right children."
+    },
+    {
+      "name": "Popcount parity",
+      "text": "The answer is the parity of set bits in the index."
+    }
+  ]
+}

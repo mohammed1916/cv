@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "972",
+  "patterns": [
+    {
+      "name": "Convert to fraction",
+      "text": "Turn the repeating part into numerator over 9...9 and compare exact fractions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Expand repetend",
+      "text": "Alternatively expand the repeating part enough digits and compare floats.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String compare",
+      "text": "Fails for repeats."
+    },
+    {
+      "name": "Fraction conversion",
+      "text": "Compute exact rational values."
+    },
+    {
+      "name": "Expand repeat",
+      "text": "Use repetend formulas."
+    }
+  ]
+}

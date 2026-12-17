@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1849",
+  "patterns": [
+    {
+      "name": "Backtracking",
+      "text": "Try first piece then descend.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All splits",
+      "text": "Exponential."
+    },
+    {
+      "name": "Prune",
+      "text": "Fast."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "667",
+  "similar": [
+    {
+      "number": 526,
+      "title": "Beautiful Arrangement",
+      "relation": "variation_of",
+      "pattern": "arrangements with index rules"
+    },
+    {
+      "number": 1734,
+      "title": "Decode XORed Permutation",
+      "relation": "similar_to",
+      "pattern": "constructing a permutation"
+    }
+  ]
+}

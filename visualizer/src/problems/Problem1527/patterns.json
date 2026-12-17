@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1527",
+  "patterns": [
+    {
+      "name": "Word-prefix match",
+      "text": "Match code at start or after a space.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "LIKE start",
+      "text": "Misses later words."
+    },
+    {
+      "name": "Two patterns",
+      "text": "Start or ' DIAB1'."
+    }
+  ]
+}

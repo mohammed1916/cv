@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "407",
+  "similar": [
+    {
+      "number": 42,
+      "title": "Trapping Rain Water",
+      "relation": "variation_of",
+      "pattern": "1D version"
+    },
+    {
+      "number": 778,
+      "title": "Swim in Rising Water",
+      "relation": "similar_to",
+      "pattern": "min-heap boundary expansion"
+    }
+  ]
+}

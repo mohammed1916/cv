@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1715",
+  "similar": [
+    {
+      "number": 1677,
+      "title": "Product's Worth Over Invoices",
+      "relation": "similar_to",
+      "pattern": "sum with left join"
+    },
+    {
+      "number": 1084,
+      "title": "Sales Analysis III",
+      "relation": "similar_to",
+      "pattern": "join then aggregate"
+    }
+  ]
+}

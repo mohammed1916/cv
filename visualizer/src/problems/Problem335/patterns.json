@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "335",
+  "patterns": [
+    {
+      "name": "Case analysis of crossing",
+      "text": "Only a few local patterns of the last four to six moves can cause a crossing.",
+      "subpatterns": [
+        {
+          "name": "Crossing cases",
+          "text": "Check three crossing patterns."
+        }
+      ]
+    },
+    {
+      "name": "Constant window",
+      "text": "Check each new segment against a fixed number of previous ones.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Slow."
+    },
+    {
+      "name": "Case analysis",
+      "text": "Constant cases."
+    },
+    {
+      "name": "Window",
+      "text": "Last few moves."
+    }
+  ]
+}

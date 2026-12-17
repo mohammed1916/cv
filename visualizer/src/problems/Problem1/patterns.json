@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1",
+  "patterns": [
+    {
+      "name": "Hash map complement lookup",
+      "text": "Store each value with its index as you scan, and check whether the needed complement has already been seen. This turns a quadratic pair search into a single pass.",
+      "subpatterns": [
+        {
+          "name": "Single-pass insert after check",
+          "text": "Look up the complement before storing the current value so an element never pairs with itself."
+        }
+      ]
+    },
+    {
+      "name": "Trade space for time",
+      "text": "A small auxiliary map converts repeated search work into constant-time membership checks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair",
+      "text": "Nested loops find the answer but cost quadratic time."
+    },
+    {
+      "name": "Sort with two pointers",
+      "text": "Sorting speeds the search but loses the original indices unless they are carried along."
+    },
+    {
+      "name": "One-pass hash map",
+      "text": "Remembering seen values by index answers each lookup in constant time."
+    }
+  ]
+}

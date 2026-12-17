@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1294",
+  "patterns": [
+    {
+      "name": "CASE classification",
+      "text": "Map averaged values to labels with CASE thresholds.",
+      "subpatterns": []
+    },
+    {
+      "name": "Filter then group",
+      "text": "Restrict to the target month and group by country.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Classify",
+      "text": "Use CASE ranges."
+    },
+    {
+      "name": "Filter",
+      "text": "Group by country for the month."
+    }
+  ]
+}

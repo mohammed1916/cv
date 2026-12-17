@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2022",
+  "similar": [
+    {
+      "number": 566,
+      "title": "Reshape the Matrix",
+      "relation": "variation_of",
+      "pattern": "reshape"
+    },
+    {
+      "number": 1260,
+      "title": "Shift 2D Grid",
+      "relation": "similar_to",
+      "pattern": "index math"
+    }
+  ]
+}

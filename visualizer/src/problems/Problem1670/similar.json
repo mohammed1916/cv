@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1670",
+  "similar": [
+    {
+      "number": 641,
+      "title": "Design Circular Deque",
+      "relation": "similar_to",
+      "pattern": "deque design"
+    },
+    {
+      "number": 707,
+      "title": "Design Linked List",
+      "relation": "similar_to",
+      "pattern": "list operations"
+    }
+  ]
+}

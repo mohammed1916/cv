@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2241",
+  "similar": [
+    {
+      "number": 2043,
+      "title": "Simple Bank System",
+      "relation": "similar_to",
+      "pattern": "design with state"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2031",
+  "similar": [
+    {
+      "number": 525,
+      "title": "Contiguous Array",
+      "relation": "similar_to",
+      "pattern": "prefix balance"
+    },
+    {
+      "number": 493,
+      "title": "Reverse Pairs",
+      "relation": "similar_to",
+      "pattern": "counting by prefix order"
+    }
+  ]
+}

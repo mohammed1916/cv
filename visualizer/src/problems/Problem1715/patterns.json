@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1715",
+  "patterns": [
+    {
+      "name": "Left join with coalesce",
+      "text": "Add chest contents to box counts."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join the tables",
+      "text": "Bring the needed rows together before any counting."
+    },
+    {
+      "name": "Group and aggregate",
+      "text": "Collapse rows per key so each answer row is one summary."
+    }
+  ]
+}

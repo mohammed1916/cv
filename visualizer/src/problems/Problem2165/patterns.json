@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2165",
+  "patterns": [
+    {
+      "name": "Digit sorting",
+      "text": "Sort digits ascending for positives, descending for negatives.",
+      "subpatterns": [
+        {
+          "name": "Leading zero fix",
+          "text": "Swap the first nonzero digit to the front."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort digits",
+      "text": "Gives extreme value."
+    },
+    {
+      "name": "Handle sign and zeros",
+      "text": "Negative flips order; positives need a nonzero lead."
+    }
+  ]
+}

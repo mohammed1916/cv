@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2173",
+  "patterns": [
+    {
+      "name": "Gaps and islands",
+      "text": "Difference of row numbers groups consecutive wins."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Order matches",
+      "text": "Row number per player."
+    },
+    {
+      "name": "Group by island key",
+      "text": "Count each streak and take the max."
+    }
+  ]
+}

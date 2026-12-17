@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "531",
+  "patterns": [
+    {
+      "name": "Row and column counts",
+      "text": "Precount black cells per row and column, then a cell is lonely when both counts are one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-pass scan",
+      "text": "One pass to count, one pass to check.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each pixel",
+      "text": "Slow."
+    },
+    {
+      "name": "Row and column counts",
+      "text": "Precompute."
+    },
+    {
+      "name": "Two-pass scan",
+      "text": "Count lonely."
+    }
+  ]
+}

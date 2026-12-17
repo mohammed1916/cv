@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1063",
+  "patterns": [
+    {
+      "name": "Next smaller boundary",
+      "text": "Each start extends until the first later value smaller than it.",
+      "subpatterns": [
+        {
+          "name": "Next smaller index",
+          "text": "Each start index can extend until the first smaller value to its right."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic stack count",
+      "text": "Keep a non-decreasing stack; its size after each push adds valid subarrays ending there.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Testing each start and end is quadratic."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Popping when a smaller value arrives gives each start its count in one pass."
+    }
+  ]
+}

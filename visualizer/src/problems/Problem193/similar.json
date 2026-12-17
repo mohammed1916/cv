@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "193",
+  "similar": [
+    {
+      "number": 195,
+      "title": "Tenth Line",
+      "relation": "similar_to",
+      "pattern": "shell line filter"
+    },
+    {
+      "number": 192,
+      "title": "Word Frequency",
+      "relation": "similar_to",
+      "pattern": "shell text processing"
+    }
+  ]
+}

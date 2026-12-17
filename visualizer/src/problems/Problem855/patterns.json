@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "855",
+  "patterns": [
+    {
+      "name": "Ordered seat set",
+      "text": "Keep occupied seats sorted and scan gaps to find the best new seat.",
+      "subpatterns": []
+    },
+    {
+      "name": "Gap evaluation",
+      "text": "Edge gaps score their full length while interior gaps score half their length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan seats",
+      "text": "Linear search."
+    },
+    {
+      "name": "Ordered set",
+      "text": "Track occupied seats."
+    },
+    {
+      "name": "Best gap",
+      "text": "Choose max distance."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1469",
+  "similar": [
+    {
+      "number": 104,
+      "title": "Maximum Depth of Binary Tree",
+      "relation": "similar_to",
+      "pattern": "tree traversal"
+    },
+    {
+      "number": 1430,
+      "title": "Check If a String Is a Valid Sequence from Root to Leaves Path in a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "tree DFS"
+    }
+  ]
+}

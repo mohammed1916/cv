@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "986",
+  "patterns": [
+    {
+      "name": "Two-pointer sweep",
+      "text": "Advance the interval that ends first after recording any overlap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Overlap formula",
+      "text": "Intersection is max of starts to min of ends when non-empty.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Compare all."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Advance by end."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "483",
+  "patterns": [
+    {
+      "name": "Enumerate digit count",
+      "text": "Try each possible number of ones from largest to smallest.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search the base",
+      "text": "For a fixed length, binary search the base whose geometric sum matches.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every base",
+      "text": "Too many."
+    },
+    {
+      "name": "Enumerate digit count",
+      "text": "Lengths are limited."
+    },
+    {
+      "name": "Binary search base",
+      "text": "Find base for each length."
+    }
+  ]
+}

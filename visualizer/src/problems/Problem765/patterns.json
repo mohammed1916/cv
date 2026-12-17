@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "765",
+  "patterns": [
+    {
+      "name": "Greedy swap",
+      "text": "Fix each pair by swapping the partner into place; each swap resolves one couple.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cycle counting",
+      "text": "Answer equals pairs minus number of cycles in the couple graph.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try swaps",
+      "text": "Exploring all swaps is too broad."
+    },
+    {
+      "name": "Greedy partner swap",
+      "text": "Fix each seat pair by swapping the partner in."
+    },
+    {
+      "name": "Cycle view",
+      "text": "The answer equals pairs minus cycles in the couple graph."
+    }
+  ]
+}

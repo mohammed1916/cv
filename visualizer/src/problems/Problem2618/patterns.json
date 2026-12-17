@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2618",
+  "patterns": [
+    {
+      "name": "Prototype chain walk",
+      "text": "Follow Object.getPrototypeOf until null or a match.",
+      "subpatterns": []
+    },
+    {
+      "name": "Primitive boxing",
+      "text": "Primitives must be treated as their wrapper prototypes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Use instanceof",
+      "text": "Fails for primitives and non-function classes."
+    },
+    {
+      "name": "Manual chain walk",
+      "text": "Walking prototypes handles all cases safely."
+    }
+  ]
+}

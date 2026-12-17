@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "624",
+  "similar": [
+    {
+      "number": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "relation": "similar_to",
+      "pattern": "running min while scanning"
+    },
+    {
+      "number": 53,
+      "title": "Maximum Subarray",
+      "relation": "similar_to",
+      "pattern": "one-pass extreme tracking"
+    }
+  ]
+}

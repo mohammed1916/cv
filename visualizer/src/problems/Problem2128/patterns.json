@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2128",
+  "patterns": [
+    {
+      "name": "Row pattern invariant",
+      "text": "Flips only work if every row equals the first row or its complement."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search flip sequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Compare to first row",
+      "text": "One linear check per row decides it."
+    }
+  ]
+}

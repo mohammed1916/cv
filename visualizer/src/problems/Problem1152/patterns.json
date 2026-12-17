@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1152",
+  "patterns": [
+    {
+      "name": "Sort then group",
+      "text": "Order visits by time, then collect each user's ordered site list.",
+      "subpatterns": []
+    },
+    {
+      "name": "Enumerate triples",
+      "text": "Generate every ordered 3-combination per user, dedupe per user, and count with a hash map.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie-break ordering",
+      "text": "Pick the highest count, breaking ties lexicographically.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group visits",
+      "text": "Sort visits per user by time."
+    },
+    {
+      "name": "Count patterns",
+      "text": "Enumerate distinct triples per user and pick the best with ties sorted."
+    }
+  ]
+}

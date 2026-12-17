@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1299",
+  "patterns": [
+    {
+      "name": "Right-to-left max",
+      "text": "Scan from the end keeping the running maximum.",
+      "subpatterns": []
+    },
+    {
+      "name": "In-place replace",
+      "text": "Store old value before overwriting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Right max",
+      "text": "Scan from the right."
+    },
+    {
+      "name": "In place",
+      "text": "Replace values."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1709",
+  "patterns": [
+    {
+      "name": "LEAD window",
+      "text": "Next visit per user, default a fixed end date."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self join",
+      "text": "Find next date by min."
+    },
+    {
+      "name": "Window LEAD",
+      "text": "Direct gap computation."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1713",
+  "patterns": [
+    {
+      "name": "LCS to LIS",
+      "text": "Map to target indices; distinct target turns LCS into LIS."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "LCS DP",
+      "text": "O(nm)."
+    },
+    {
+      "name": "Index map + LIS",
+      "text": "O(n log n)."
+    }
+  ]
+}

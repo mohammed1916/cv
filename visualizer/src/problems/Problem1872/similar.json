@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1872",
+  "similar": [
+    {
+      "number": 877,
+      "title": "Stone Game",
+      "relation": "similar_to",
+      "pattern": "two-player optimal play"
+    },
+    {
+      "number": 1690,
+      "title": "Stone Game VII",
+      "relation": "similar_to",
+      "pattern": "difference-based game DP"
+    },
+    {
+      "number": 1406,
+      "title": "Stone Game III",
+      "relation": "similar_to",
+      "pattern": "suffix DP on score difference"
+    }
+  ]
+}

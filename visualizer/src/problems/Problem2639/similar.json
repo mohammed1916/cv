@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2639",
+  "similar": [
+    {
+      "number": 2643,
+      "title": "Row With Maximum Ones",
+      "relation": "similar_to",
+      "pattern": "column-wise grid scan"
+    }
+  ]
+}

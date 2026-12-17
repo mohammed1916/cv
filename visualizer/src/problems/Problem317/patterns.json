@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "317",
+  "patterns": [
+    {
+      "name": "BFS from every source",
+      "text": "Run BFS from each building and accumulate distances in each empty cell.",
+      "subpatterns": [
+        {
+          "name": "BFS from each building",
+          "text": "Sum distances from every building."
+        }
+      ]
+    },
+    {
+      "name": "Reach counting",
+      "text": "Track how many buildings reach each cell; only cells reached by all qualify.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS from each cell",
+      "text": "Too slow."
+    },
+    {
+      "name": "From buildings",
+      "text": "Better."
+    },
+    {
+      "name": "Reach counts",
+      "text": "Valid cells."
+    }
+  ]
+}

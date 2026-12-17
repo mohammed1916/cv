@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "303",
+  "similar": [
+    {
+      "number": 304,
+      "title": "Range Sum Query 2D - Immutable",
+      "relation": "variation_of",
+      "pattern": "2D prefix sums"
+    },
+    {
+      "number": 307,
+      "title": "Range Sum Query - Mutable",
+      "relation": "variation_of",
+      "pattern": "prefix sums with updates"
+    },
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "prefix sum differences"
+    }
+  ]
+}
+

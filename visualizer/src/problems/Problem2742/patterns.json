@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2742",
+  "patterns": [
+    {
+      "name": "0/1 knapsack on walls",
+      "text": "Hiring the paid painter for wall i covers it plus time[i] free walls, so choose items whose total coverage reaches n at minimum cost.",
+      "subpatterns": [
+        {
+          "name": "Capped target",
+          "text": "Coverage beyond n is clipped so the table size stays n plus one."
+        },
+        {
+          "name": "Reverse iteration",
+          "text": "Updating the coverage table backwards keeps each wall used once."
+        }
+      ]
+    },
+    {
+      "name": "Reformulating the objective",
+      "text": "Turning a two-painter schedule into a single covering count removes the time interaction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every assignment",
+      "text": "Assigning each wall to either painter is exponential."
+    },
+    {
+      "name": "Memoised index and remaining",
+      "text": "Recursion on index and walls still needed caches states."
+    },
+    {
+      "name": "One-dimensional knapsack",
+      "text": "A capped coverage array gives n squared time and linear memory."
+    }
+  ]
+}

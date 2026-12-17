@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "475",
+  "patterns": [
+    {
+      "name": "Sort and binary search",
+      "text": "For each house find the nearest heater on either side.",
+      "subpatterns": []
+    },
+    {
+      "name": "Max of mins",
+      "text": "The radius is the largest distance among each house's nearest heater.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every heater per house",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort and binary search",
+      "text": "Nearest heater per house."
+    },
+    {
+      "name": "Max of mins",
+      "text": "Radius is the largest nearest distance."
+    }
+  ]
+}

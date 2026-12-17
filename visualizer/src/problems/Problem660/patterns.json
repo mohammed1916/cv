@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "660",
+  "patterns": [
+    {
+      "name": "Base 9 conversion",
+      "text": "Numbers without digit 9 are exactly base-9 numerals, so write n in base 9.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit restriction mapping",
+      "text": "Treat a forbidden digit as removing one symbol from the numeral system.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Slow."
+    },
+    {
+      "name": "Base 9",
+      "text": "Conversion."
+    }
+  ]
+}

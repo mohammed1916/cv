@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1422",
+  "patterns": [
+    {
+      "name": "Split scoring",
+      "text": "Score is zeros on the left plus ones on the right."
+    },
+    {
+      "name": "Single pass",
+      "text": "Track zeros minus ones and add total ones."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every split",
+      "text": "Counting each split is quadratic."
+    },
+    {
+      "name": "Single pass",
+      "text": "Track zeros minus ones and add the total ones."
+    }
+  ]
+}

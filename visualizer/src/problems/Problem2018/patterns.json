@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2018",
+  "patterns": [
+    {
+      "name": "Segment scan",
+      "text": "Check each maximal slot.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all positions",
+      "text": "Slow."
+    },
+    {
+      "name": "Slot matching",
+      "text": "Both directions."
+    }
+  ]
+}

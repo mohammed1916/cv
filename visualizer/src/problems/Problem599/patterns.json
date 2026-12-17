@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "599",
+  "patterns": [
+    {
+      "name": "Index map",
+      "text": "Store one list's strings with indices for O(1) lookups.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track min sum with ties",
+      "text": "Reset the answer on a smaller sum, append on equal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Index map",
+      "text": "Lookup."
+    },
+    {
+      "name": "Min sum ties",
+      "text": "Collect."
+    }
+  ]
+}

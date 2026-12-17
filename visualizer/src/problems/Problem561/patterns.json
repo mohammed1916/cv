@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "561",
+  "patterns": [
+    {
+      "name": "Sort and pair neighbours",
+      "text": "After sorting, pair each value with its neighbour so that the smaller element of each pair is as large as possible and no big value is wasted.",
+      "subpatterns": [
+        {
+          "name": "Sum every other element",
+          "text": "The answer is the sum of the elements at even sorted positions."
+        }
+      ]
+    },
+    {
+      "name": "Counting sort",
+      "text": "When values lie in a small bounded range, bucket counts replace comparison sorting and give linear time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all pairings",
+      "text": "Enumerating every way to pair the values is combinatorial."
+    },
+    {
+      "name": "Sort and pair adjacent",
+      "text": "Sorting and taking every other element gives the optimal sum in n log n time."
+    },
+    {
+      "name": "Counting sort",
+      "text": "Using value buckets removes the log factor for bounded inputs."
+    }
+  ]
+}

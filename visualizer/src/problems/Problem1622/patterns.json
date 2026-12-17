@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1622",
+  "patterns": [
+    {
+      "name": "Global lazy affine transform",
+      "text": "All additions and multiplications are kept as one global a*x+b map instead of touching every element.",
+      "subpatterns": [
+        {
+          "name": "Store inverse-normalised values",
+          "text": "Append (val - b) / a so later reads apply the current map to every element correctly."
+        }
+      ]
+    },
+    {
+      "name": "Modular inverse",
+      "text": "Division in the normalisation uses Fermat's inverse since the modulus is prime.",
+      "subpatterns": [
+        {
+          "name": "Nonzero multipliers",
+          "text": "Multipliers are at least one, so the global factor is never zero."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Update every element",
+      "text": "Applying each operation to the whole list is linear per call."
+    },
+    {
+      "name": "Lazy affine map",
+      "text": "Composing one global transform makes updates constant time."
+    },
+    {
+      "name": "Normalise on append",
+      "text": "Storing values through the inverse map keeps reads consistent for late elements."
+    }
+  ]
+}

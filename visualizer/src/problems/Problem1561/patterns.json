@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1561",
+  "patterns": [
+    {
+      "name": "Sort and greedy pairing",
+      "text": "After sorting, giving the smallest third to the last player and taking the second largest of each top pair maximises your share.",
+      "subpatterns": [
+        {
+          "name": "Stride two from the top",
+          "text": "Take every second element starting just below the maximum for n/3 picks."
+        }
+      ]
+    },
+    {
+      "name": "Exchange argument",
+      "text": "Any choice that sacrifices a smaller pile to the third player can be swapped without loss, proving the greedy.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all triplet groupings",
+      "text": "Enumerating groupings is exponential."
+    },
+    {
+      "name": "Sort descending",
+      "text": "Ordering exposes that the largest pile always goes to the first player."
+    },
+    {
+      "name": "Feed smallest to the third player",
+      "text": "Discarding the bottom third and striding the rest gives the optimum."
+    }
+  ]
+}

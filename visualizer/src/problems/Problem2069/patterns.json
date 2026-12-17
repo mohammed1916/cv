@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2069",
+  "patterns": [
+    {
+      "name": "Perimeter cycle",
+      "text": "The robot only moves on the border, so steps reduce modulo the perimeter.",
+      "subpatterns": [
+        {
+          "name": "Origin direction fix",
+          "text": "At the start cell after a full loop the facing is south."
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "text": "Walk the remaining steps with turns."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Step by step",
+      "text": "Too slow for big step counts."
+    },
+    {
+      "name": "Modulo perimeter",
+      "text": "Reduce steps; handle the facing edge case."
+    }
+  ]
+}

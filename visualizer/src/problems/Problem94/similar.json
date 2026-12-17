@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "94",
+  "similar": [
+    { "number": 144, "title": "Binary Tree Preorder Traversal", "relation": "variation_of", "pattern": "the same traversal family with a different visit order" },
+    { "number": 145, "title": "Binary Tree Postorder Traversal", "relation": "similar_to", "pattern": "tree walk with an explicit stack or recursion" },
+    { "number": 230, "title": "Kth Smallest Element in a BST", "relation": "similar_to", "pattern": "inorder walk over a binary search tree" }
+  ]
+}

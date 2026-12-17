@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2718",
+  "patterns": [
+    {
+      "name": "Reverse processing",
+      "text": "Later queries overwrite earlier ones, so scanning queries from last to first lets the first time a line is seen be its final value.",
+      "subpatterns": [
+        {
+          "name": "Skip seen lines",
+          "text": "A row or column already set later is ignored when met again."
+        }
+      ]
+    },
+    {
+      "name": "Counting unaffected cells",
+      "text": "When a row is set in reverse order, it only fills columns not yet fixed, so its contribution is value times remaining free columns.",
+      "subpatterns": [
+        {
+          "name": "Track remaining counts",
+          "text": "Counters of untouched rows and columns shrink as lines are fixed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the full matrix",
+      "text": "Applying each query to an n by n grid is quadratic per query."
+    },
+    {
+      "name": "Reverse the query order",
+      "text": "Seeing final writers first avoids overwriting."
+    },
+    {
+      "name": "Multiply by free cells",
+      "text": "Using counts of unfixed lines gives each query's contribution in constant time."
+    }
+  ]
+}

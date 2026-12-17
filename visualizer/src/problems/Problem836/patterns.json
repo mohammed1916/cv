@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "836",
+  "patterns": [
+    {
+      "name": "Axis projection",
+      "text": "Overlap requires positive overlap on both axes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Min/max bounds",
+      "text": "Overlap width is min right minus max left.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check corners",
+      "text": "Overlap tests by cases."
+    },
+    {
+      "name": "Axis projection",
+      "text": "Intervals overlap on both axes."
+    }
+  ]
+}

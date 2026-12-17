@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "834",
+  "patterns": [
+    {
+      "name": "Rerooting",
+      "text": "Compute root answer, then shift root across edges.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subtree counts",
+      "text": "Moving the root changes distance by n - 2*size.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS per node",
+      "text": "Repeat for every root."
+    },
+    {
+      "name": "Subtree counts",
+      "text": "Compute sizes."
+    },
+    {
+      "name": "Reroot",
+      "text": "Move the root using counts."
+    }
+  ]
+}

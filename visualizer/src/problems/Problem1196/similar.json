@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1196",
+  "similar": [
+    {
+      "number": 1167,
+      "title": "Minimum Cost to Connect Sticks",
+      "relation": "similar_to",
+      "pattern": "greedy on smallest"
+    },
+    {
+      "number": 2279,
+      "title": "Maximum Bags With Full Capacity of Rocks",
+      "relation": "similar_to",
+      "pattern": "sorted greedy fill"
+    }
+  ]
+}

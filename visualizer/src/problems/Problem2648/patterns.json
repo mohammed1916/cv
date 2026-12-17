@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2648",
+  "patterns": [
+    {
+      "name": "Generators",
+      "text": "Yield values lazily.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-variable iteration",
+      "text": "Keep the last two values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Array of values",
+      "text": "Precompute."
+    },
+    {
+      "name": "Generator",
+      "text": "Infinite lazy sequence."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "607",
+  "patterns": [
+    {
+      "name": "Anti-join",
+      "text": "Exclude entities that have any matching row using NOT IN or NOT EXISTS.",
+      "subpatterns": []
+    },
+    {
+      "name": "Multi-table join",
+      "text": "Join orders to companies to find the excluded set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join sales",
+      "text": "Find buyers."
+    },
+    {
+      "name": "Anti-join",
+      "text": "Exclude."
+    }
+  ]
+}

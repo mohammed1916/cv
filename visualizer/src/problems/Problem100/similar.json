@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "100",
+  "similar": [
+    { "number": 101, "title": "Symmetric Tree", "relation": "variation_of", "pattern": "parallel recursion over two subtrees compared node by node" },
+    { "number": 572, "title": "Subtree of Another Tree", "relation": "similar_to", "pattern": "tree comparison reused at each node of a larger tree" },
+    { "number": 104, "title": "Maximum Depth of Binary Tree", "relation": "similar_to", "pattern": "recursive tree walk returning a result per subtree" }
+  ]
+}

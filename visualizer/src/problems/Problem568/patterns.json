@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "568",
+  "patterns": [
+    {
+      "name": "DP over weeks and cities",
+      "text": "Let the best total for a week and city come from any city that can fly into it or the same city, plus the vacation days there, since each week's choice only depends on the location.",
+      "subpatterns": [
+        {
+          "name": "Self-loop for staying",
+          "text": "Treat staying in the same city as always allowed when building transitions."
+        }
+      ]
+    },
+    {
+      "name": "Reverse iteration",
+      "text": "Process weeks from the last to the first so each row depends on the next one, letting a single row array be reused.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every schedule",
+      "text": "Choosing a city each week by brute force grows exponentially with weeks."
+    },
+    {
+      "name": "Memoise week and city",
+      "text": "Caching the best result per week and current city removes repeated schedule suffixes."
+    },
+    {
+      "name": "Tabulate in reverse",
+      "text": "Filling weeks backward with one rolling row gives the answer with linear memory in cities."
+    }
+  ]
+}

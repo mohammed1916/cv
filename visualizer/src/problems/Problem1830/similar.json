@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1830",
+  "similar": [
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "similar_to",
+      "pattern": "permutation"
+    },
+    {
+      "number": 60,
+      "title": "Permutation Sequence",
+      "relation": "similar_to",
+      "pattern": "ranking"
+    }
+  ]
+}

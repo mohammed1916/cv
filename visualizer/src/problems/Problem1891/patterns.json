@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1891",
+  "patterns": [
+    {
+      "name": "Binary search on length",
+      "text": "More ribbons can be cut at shorter lengths, so feasibility is monotonic.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each length",
+      "text": "Linear in max length."
+    },
+    {
+      "name": "Binary search",
+      "text": "Count pieces per guess in O(n)."
+    }
+  ]
+}

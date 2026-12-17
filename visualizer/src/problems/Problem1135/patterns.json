@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1135",
+  "patterns": [
+    {
+      "name": "Kruskal",
+      "text": "Sort edges by cost and union endpoints if disconnected.",
+      "subpatterns": [
+        {
+          "name": "Cheapest edge first",
+          "text": "Kruskal adds the smallest edge joining two components."
+        }
+      ]
+    },
+    {
+      "name": "Connectivity check",
+      "text": "Fail if fewer than n-1 edges were used.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Kruskal",
+      "text": "Sort edges and unite with union-find."
+    },
+    {
+      "name": "Connectivity check",
+      "text": "Fail if fewer than n-1 edges were added."
+    }
+  ]
+}

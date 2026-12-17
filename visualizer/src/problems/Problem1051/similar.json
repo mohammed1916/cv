@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1051",
+  "similar": [
+    {
+      "number": 75,
+      "title": "Sort Colors",
+      "relation": "similar_to",
+      "pattern": "counting sort on small value range"
+    },
+    {
+      "number": 1122,
+      "title": "Relative Sort Array",
+      "relation": "similar_to",
+      "pattern": "counting-based reordering"
+    }
+  ]
+}

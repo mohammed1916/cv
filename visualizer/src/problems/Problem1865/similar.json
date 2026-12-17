@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1865",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "variation_of",
+      "pattern": "complement lookup in a hash map"
+    },
+    {
+      "number": 170,
+      "title": "Two Sum III - Data structure design",
+      "relation": "similar_to",
+      "pattern": "design with a frequency map"
+    }
+  ]
+}

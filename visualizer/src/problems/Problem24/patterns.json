@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "24",
+  "patterns": [
+    {
+      "name": "In-place pair swap",
+      "text": "For each adjacent pair, rewire the previous node, then the two nodes, and move on past the pair. Only pointers change, not values.",
+      "subpatterns": [
+        {
+          "name": "Three-pointer pair swap",
+          "text": "Rewire previous, first and second nodes for each pair."
+        }
+      ]
+    },
+    {
+      "name": "Dummy head with a trailing pointer",
+      "text": "A sentinel before the head and a pointer tracking the last settled node keep all swaps uniform.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Swap values",
+      "text": "Exchanging values avoids relinking but is not allowed."
+    },
+    {
+      "name": "Recursive pairs",
+      "text": "Swap the first pair and recurse on the rest."
+    },
+    {
+      "name": "Iterative with dummy",
+      "text": "A dummy node and moving pointer swap pairs in constant space."
+    }
+  ]
+}

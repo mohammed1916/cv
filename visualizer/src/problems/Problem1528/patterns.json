@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1528",
+  "patterns": [
+    {
+      "name": "Direct placement",
+      "text": "Write each char at its target index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort by index",
+      "text": "Works."
+    },
+    {
+      "name": "Place",
+      "text": "O(n)."
+    }
+  ]
+}

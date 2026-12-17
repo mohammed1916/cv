@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1295",
+  "patterns": [
+    {
+      "name": "Digit count",
+      "text": "Count digits by division or string length.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity filter",
+      "text": "Count numbers whose digit count is even.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count digits",
+      "text": "Measure length."
+    },
+    {
+      "name": "Filter",
+      "text": "Keep even lengths."
+    }
+  ]
+}

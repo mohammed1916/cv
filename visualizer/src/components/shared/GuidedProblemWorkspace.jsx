@@ -5,6 +5,7 @@ import TemplateStage, { TemplateCompareProvider } from './TemplateStage';
 import EdgeCasesPanel from './EdgeCasesPanel';
 import StateFlowGraph from './StateFlowGraph';
 import { presetOverview } from './inputPresets.jsx';
+import { withProblemData } from '../../problemData/loadProblemData';
 import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } from './guidedTemplate';
 
 // A problem page in guided learning: problem, alternatives (one stage each), the four template stages
@@ -13,7 +14,7 @@ import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } fro
 // edgeCases (optional): { requirements, strategy, tags, build(input) -> run, renderVisual(item, run) } adds an edge-cases stage.
 // Legacy walkthrough props (tutorial, visuals, narration, storyguide, getLearningSteps, renderLearningScene) are accepted too:
 // a caller's own version replaces the generated one, so problems with bespoke walkthroughs can use this wrapper.
-export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual = () => null, renderReasoning, traceNarration, edgeCases, renderOverview, renderPatterns, storyguide: customStoryguide, getLearningSteps: customSteps, renderLearningScene: customScene, ...passThrough }) {
+export default function GuidedProblemWorkspace({ definition, alternatives = [], template: templateProp, renderVisual = () => null, renderReasoning, traceNarration, edgeCases, renderOverview, renderPatterns, storyguide: customStoryguide, getLearningSteps: customSteps, renderLearningScene: customScene, ...passThrough }) {
   // Every step explains itself: the solver's own `why`, else the phase's description, then the step's message.
   // The problem's own reasoning (renderReasoning) follows as the longer explanation.
   const reasoningWithWhy = ({ run, step }) => {
@@ -21,6 +22,8 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
     const own = renderReasoning ? renderReasoning({ run, step }) : null;
     return <>{why && <p className="guided-step-why" data-phase={step?.phase}>{why}</p>}{own}</>;
   };
+  // Similar problems and patterns from the problem folder's JSON files, when filled in.
+  const template = useMemo(() => withProblemData(templateProp, definition.number), [templateProp, definition.number]);
   const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives, edgeCases: edgeCases ? true : undefined, stateFlow: definition.stateFlow ? true : undefined }), [definition, alternatives, edgeCases]);
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
   const getLearningSteps = ({ scene, run, approach }) => guideBeats(scene, { definition, alternatives, approach, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });

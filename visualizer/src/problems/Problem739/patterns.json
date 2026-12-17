@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "739",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Keep indices with decreasing values; a warmer day pops and resolves them.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distance answer",
+      "text": "The wait is the popping index minus the stored index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan forward",
+      "text": "Searching for the next warmer day per day is quadratic."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Keep unresolved days and pop them when a warmer day arrives."
+    },
+    {
+      "name": "Distance answer",
+      "text": "Store the index gap for each popped day."
+    }
+  ]
+}

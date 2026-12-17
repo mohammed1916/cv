@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2189",
+  "patterns": [
+    {
+      "name": "Counting DP",
+      "text": "Count ways with strictly decreasing row sizes.",
+      "subpatterns": [
+        {
+          "name": "Memo by cards and row cap",
+          "text": "State (remaining, max triangles)."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Repeats subproblems."
+    },
+    {
+      "name": "Memoise",
+      "text": "Polynomial states."
+    },
+    {
+      "name": "Knapsack style",
+      "text": "Rows act as distinct items."
+    }
+  ]
+}

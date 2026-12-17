@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "446",
+  "patterns": [
+    {
+      "name": "Per-index difference maps",
+      "text": "Count weak subsequences ending at i with each difference.",
+      "subpatterns": [
+        {
+          "name": "Weak vs strong count",
+          "text": "Pairs count as length two; only extensions add slices."
+        }
+      ]
+    },
+    {
+      "name": "Add only extended ones",
+      "text": "Counts carried from j already have length at least two.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Difference maps",
+      "text": "Count sequences ending at each index by difference."
+    },
+    {
+      "name": "Add only extended ones",
+      "text": "Sum counts that reach length three."
+    }
+  ]
+}

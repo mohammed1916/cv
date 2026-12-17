@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1518",
+  "patterns": [
+    {
+      "name": "Exchange simulation",
+      "text": "Trade empties for full bottles repeatedly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Loop until too few empties."
+    },
+    {
+      "name": "Formula",
+      "text": "n + (n-1)/(k-1)."
+    }
+  ]
+}

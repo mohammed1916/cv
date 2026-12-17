@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1783",
+  "patterns": [
+    {
+      "name": "Unpivot",
+      "text": "Union the four tournament columns into one column.",
+      "subpatterns": []
+    },
+    {
+      "name": "Group and count",
+      "text": "Count wins per player.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count each column",
+      "text": "Four separate queries."
+    },
+    {
+      "name": "Union then group",
+      "text": "One aggregate."
+    }
+  ]
+}

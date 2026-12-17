@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2000",
+  "patterns": [
+    {
+      "name": "Two pointer reverse",
+      "text": "Find the first occurrence and reverse up to it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Slice and join",
+      "text": "Simple."
+    },
+    {
+      "name": "In-place swap",
+      "text": "Two pointers."
+    }
+  ]
+}

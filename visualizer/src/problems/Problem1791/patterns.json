@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1791",
+  "patterns": [
+    {
+      "name": "Shared endpoint",
+      "text": "The center appears in the first two edges.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count degrees",
+      "text": "Linear."
+    },
+    {
+      "name": "Compare two edges",
+      "text": "Constant."
+    }
+  ]
+}

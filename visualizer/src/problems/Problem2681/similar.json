@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2681",
+  "similar": [
+    {
+      "number": 891,
+      "title": "Sum of Subsequence Widths",
+      "relation": "similar_to",
+      "pattern": "sort then count contributions of min/max across subsets"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1240",
+  "patterns": [
+    {
+      "name": "Skyline backtracking",
+      "text": "Fill the lowest leftmost empty spot with squares of decreasing size.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pruning",
+      "text": "Abandon branches once the count reaches the best found.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtrack",
+      "text": "Fill the lowest skyline cell."
+    },
+    {
+      "name": "Prune",
+      "text": "Stop when exceeding the best."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2237",
+  "patterns": [
+    {
+      "name": "Difference array",
+      "text": "Add ranges then prefix-sum brightness."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-light loop",
+      "text": "O(n*range)."
+    },
+    {
+      "name": "Difference array",
+      "text": "O(n)."
+    }
+  ]
+}

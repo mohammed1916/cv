@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "490",
+  "similar": [
+    {
+      "number": 505,
+      "title": "The Maze II",
+      "relation": "variation_of",
+      "pattern": "rolling ball shortest distance"
+    },
+    {
+      "number": 499,
+      "title": "The Maze III",
+      "relation": "variation_of",
+      "pattern": "rolling ball with hole"
+    }
+  ]
+}

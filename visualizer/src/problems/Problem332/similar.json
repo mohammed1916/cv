@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "number": "332",
+  "similar": [
+    {
+      "number": 753,
+      "title": "Cracking the Safe",
+      "relation": "similar_to",
+      "pattern": "Eulerian path"
+    },
+    {
+      "number": 2097,
+      "title": "Valid Arrangement of Pairs",
+      "relation": "variation_of",
+      "pattern": "Eulerian path on pairs"
+    }
+  ]
+}
+

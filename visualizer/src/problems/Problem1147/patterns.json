@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1147",
+  "patterns": [
+    {
+      "name": "Greedy outer match",
+      "text": "Peel the shortest equal prefix and suffix as early as possible.",
+      "subpatterns": [
+        {
+          "name": "Outer chunks",
+          "text": "Match the shortest equal prefix and suffix greedily."
+        }
+      ]
+    },
+    {
+      "name": "Rolling hash compare",
+      "text": "Compare prefix and suffix chunks by hash.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Greedy outer match",
+      "text": "Peel matching ends repeatedly."
+    },
+    {
+      "name": "Rolling hash",
+      "text": "Compare growing ends in O(1) each."
+    }
+  ]
+}

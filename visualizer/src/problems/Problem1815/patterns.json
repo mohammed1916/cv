@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1815",
+  "patterns": [
+    {
+      "name": "Remainder reduction",
+      "text": "Only each group's remainder modulo batch size matters; pair complementary remainders greedily.",
+      "subpatterns": []
+    },
+    {
+      "name": "Memoised DP on remainder counts",
+      "text": "State is the leftover counts per remainder plus the current running remainder.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all orders",
+      "text": "Factorial and infeasible."
+    },
+    {
+      "name": "Reduce to remainders",
+      "text": "Pairs summing to the batch size are always happy together."
+    },
+    {
+      "name": "Memoise count vectors",
+      "text": "Collapses equal states into one."
+    }
+  ]
+}

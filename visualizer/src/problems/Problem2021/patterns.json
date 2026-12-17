@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2021",
+  "patterns": [
+    {
+      "name": "Difference map",
+      "text": "Add at start and subtract after end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per position",
+      "text": "Too large."
+    },
+    {
+      "name": "Sorted events",
+      "text": "Linear after sort."
+    }
+  ]
+}

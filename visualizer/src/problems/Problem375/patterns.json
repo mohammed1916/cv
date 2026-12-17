@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "375",
+  "patterns": [
+    {
+      "name": "Interval minimax DP",
+      "text": "For each range choose the guess minimizing the guess cost plus the worse side.",
+      "subpatterns": [
+        {
+          "name": "Pick the worst branch",
+          "text": "Cost of a guess is its value plus the more expensive side."
+        }
+      ]
+    },
+    {
+      "name": "Length ordering",
+      "text": "Fill ranges by increasing length so subranges are ready.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Binary search guess",
+      "text": "Halving minimises guesses, not money, so it fails."
+    },
+    {
+      "name": "Interval minimax DP",
+      "text": "Choose the guess minimising the worst-case cost of each range."
+    },
+    {
+      "name": "Fill by length",
+      "text": "Solve short ranges before longer ones."
+    }
+  ]
+}

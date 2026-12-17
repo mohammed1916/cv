@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2689",
+  "patterns": [
+    {
+      "name": "Tree descent by length",
+      "text": "Each internal node knows its total length, so the k-th character lies in the left child if k is within its length and otherwise in the right with k reduced.",
+      "subpatterns": [
+        {
+          "name": "Subtract left length",
+          "text": "Moving right shifts k by the left subtree's length."
+        }
+      ]
+    },
+    {
+      "name": "Leaf lookup",
+      "text": "Upon reaching a leaf the character is read directly from its stored value at position k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Concatenate everything",
+      "text": "Building the full string costs memory proportional to its length."
+    },
+    {
+      "name": "Descend by lengths",
+      "text": "Walking down using stored lengths visits only one root-to-leaf path."
+    }
+  ]
+}

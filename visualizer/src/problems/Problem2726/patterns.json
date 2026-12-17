@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "2726",
+  "patterns": [
+    {
+      "name": "Fluent interface",
+      "text": "Each mutating method updates internal state and returns the same instance so calls can be chained in one expression.",
+      "subpatterns": [
+        {
+          "name": "Return this",
+          "text": "Ending every operation with a reference to the instance lets the next call act on the updated value."
+        }
+      ]
+    },
+    {
+      "name": "Guarded arithmetic",
+      "text": "Operations that have an invalid input, like dividing by zero, are checked before the state changes and raise a clear error.",
+      "subpatterns": [
+        {
+          "name": "Throw before mutate",
+          "text": "Validation happens first so a failed call leaves the stored result untouched."
+        }
+      ]
+    },
+    {
+      "name": "Accessor for the result",
+      "text": "A separate getter exposes the accumulated value so the chain can end by reading it out.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Standalone functions",
+      "text": "Separate helper functions compute results, but they cannot be chained because each returns a plain number."
+    },
+    {
+      "name": "Stateful class",
+      "text": "Storing the running value in the instance lets several operations build on one result."
+    },
+    {
+      "name": "Return the instance",
+      "text": "Returning the instance from every operation turns the separate calls into a fluent chain with an error guard for division."
+    }
+  ]
+}

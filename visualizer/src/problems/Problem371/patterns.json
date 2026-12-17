@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "371",
+  "patterns": [
+    {
+      "name": "XOR and carry",
+      "text": "XOR adds bits without carrying while AND shifted left produces the carries, so repeating these two steps until the carry vanishes performs addition without the plus operator.",
+      "subpatterns": [
+        {
+          "name": "Iterative carry loop",
+          "text": "Replace the pair with the XOR sum and shifted carry repeatedly until no carry bits remain."
+        },
+        {
+          "name": "Recursive formulation",
+          "text": "Express the sum as a recursive call on the partial sum and carry, terminating when the carry is zero."
+        }
+      ]
+    },
+    {
+      "name": "Fixed width masking",
+      "text": "Languages with unbounded integers need every intermediate masked to 32 bits, and the final value converted back to a signed number when its top bit is set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bitwise addition idea",
+      "text": "Notice that XOR gives the carry-free sum while AND marks every position that produces a carry."
+    },
+    {
+      "name": "Loop until no carry",
+      "text": "Feed the shifted carry back into the sum repeatedly until no carry bits remain."
+    },
+    {
+      "name": "Handle negative numbers",
+      "text": "Mask results to 32 bits and reinterpret the top bit as the sign so negative operands terminate correctly."
+    }
+  ]
+}

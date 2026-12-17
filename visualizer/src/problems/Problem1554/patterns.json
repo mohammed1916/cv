@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1554",
+  "patterns": [
+    {
+      "name": "Wildcard masking",
+      "text": "Replacing each position in turn with a wildcard turns 'differ by one character' into an exact match on the masked string.",
+      "subpatterns": [
+        {
+          "name": "Per-position bucket",
+          "text": "Masks for the same position are compared only with each other."
+        }
+      ]
+    },
+    {
+      "name": "Rolling hash",
+      "text": "Precomputing each word's polynomial hash lets the hash with one character removed be computed in constant time.",
+      "subpatterns": [
+        {
+          "name": "Subtract one term",
+          "text": "The masked hash is the full hash minus that character's weighted contribution."
+        }
+      ]
+    },
+    {
+      "name": "Collision handling",
+      "text": "Hash matches should be verified or a strong modulus used so distinct strings are not reported falsely.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every pair",
+      "text": "Checking all pairs character by character is O(n^2 m) and too slow."
+    },
+    {
+      "name": "Masked strings in a set",
+      "text": "Building each masked string costs O(m) per position, giving O(n m^2)."
+    },
+    {
+      "name": "Rolling hash masks",
+      "text": "Constant-time masked hashes bring the work to O(n m)."
+    }
+  ]
+}

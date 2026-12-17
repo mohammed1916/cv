@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "925",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Match runs of equal characters in both strings.",
+      "subpatterns": []
+    },
+    {
+      "name": "Run length check",
+      "text": "The typed run must be at least as long as the name run.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare",
+      "text": "Check chars."
+    },
+    {
+      "name": "Runs",
+      "text": "Two pointers."
+    }
+  ]
+}

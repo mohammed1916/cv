@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "376",
+  "patterns": [
+    {
+      "name": "Up and down states",
+      "text": "Track best length ending on a rise and on a fall, updating from the opposite state.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count turning points",
+      "text": "Greedily count sign changes of consecutive differences, ignoring zeros.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subsequence DP",
+      "text": "Track the longest wiggle ending at each index quadratically."
+    },
+    {
+      "name": "Up and down states",
+      "text": "Keep only the best length ending going up or down."
+    },
+    {
+      "name": "Count turning points",
+      "text": "Each sign change of the difference adds one."
+    }
+  ]
+}

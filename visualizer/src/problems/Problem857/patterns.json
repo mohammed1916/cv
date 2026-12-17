@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "857",
+  "patterns": [
+    {
+      "name": "Sort by ratio",
+      "text": "Process workers by wage-to-quality ratio so the current worker sets the pay rate.",
+      "subpatterns": []
+    },
+    {
+      "name": "Max-heap of k qualities",
+      "text": "Keep the k smallest qualities seen so far and evict the largest when over capacity.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try groups",
+      "text": "Too many."
+    },
+    {
+      "name": "Sort ratio",
+      "text": "Order by wage per quality."
+    },
+    {
+      "name": "Heap",
+      "text": "Keep smallest qualities."
+    }
+  ]
+}

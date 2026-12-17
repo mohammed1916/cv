@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2137",
+  "patterns": [
+    {
+      "name": "Binary search on a real value",
+      "text": "Guess the final level and test it.",
+      "subpatterns": [
+        {
+          "name": "Loss-aware check",
+          "text": "Water given away must cover deficits after the percentage loss."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Guess levels",
+      "text": "Testing many levels by hand is unbounded."
+    },
+    {
+      "name": "Monotone check",
+      "text": "Higher levels are harder, so bisect until precision is enough."
+    }
+  ]
+}

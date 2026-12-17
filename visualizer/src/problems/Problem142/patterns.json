@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "142",
+  "patterns": [
+    {
+      "name": "Meet then reset",
+      "text": "After the pointers meet, restart one at head; stepping both by one meets at the entry.",
+      "subpatterns": [
+        {
+          "name": "Reset to head",
+          "text": "After meeting, a pointer from head meets the other at the entry."
+        }
+      ]
+    },
+    {
+      "name": "Distance argument",
+      "text": "Head-to-entry distance equals meeting-point-to-entry distance modulo cycle length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Visited set",
+      "text": "The first repeated node is the entry."
+    },
+    {
+      "name": "Detect cycle",
+      "text": "Floyd finds a meeting point."
+    },
+    {
+      "name": "Distance argument",
+      "text": "Resetting one pointer finds the entry."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2170",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Count values at even and at odd indices separately.",
+      "subpatterns": [
+        {
+          "name": "Top two per side",
+          "text": "Keep best and second best to resolve conflicts."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all value pairs",
+      "text": "Too many."
+    },
+    {
+      "name": "Most frequent per side",
+      "text": "Works unless both are equal."
+    },
+    {
+      "name": "Second best fallback",
+      "text": "Handles the collision case."
+    }
+  ]
+}

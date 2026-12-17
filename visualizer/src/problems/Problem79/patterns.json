@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "79",
+  "patterns": [
+    {
+      "name": "Grid DFS with undo",
+      "text": "Mark a cell as used before exploring its neighbours, then unmark it when the branch fails. This lets each cell appear once per path without a copy of the grid.",
+      "subpatterns": [
+        {
+          "name": "Mark visited in place",
+          "text": "Temporarily overwrite the cell to block reuse."
+        }
+      ]
+    },
+    {
+      "name": "Early exit on match",
+      "text": "Check the next character before recursing, and return as soon as the full word is matched. Failing branches are abandoned immediately.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every path",
+      "text": "Unpruned search explodes."
+    },
+    {
+      "name": "DFS with undo",
+      "text": "Restore marks when returning."
+    },
+    {
+      "name": "Prune early",
+      "text": "Stop on first mismatch or once found."
+    }
+  ]
+}

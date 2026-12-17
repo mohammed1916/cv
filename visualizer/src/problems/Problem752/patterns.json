@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "752",
+  "patterns": [
+    {
+      "name": "BFS on states",
+      "text": "Treat each configuration as a node and neighbors as one-move changes; BFS gives fewest moves.",
+      "subpatterns": []
+    },
+    {
+      "name": "Blocked set",
+      "text": "Mark dead states as visited up front so they are never expanded.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all sequences",
+      "text": "Blind search revisits states."
+    },
+    {
+      "name": "BFS on states",
+      "text": "Treat each code as a node with eight neighbours."
+    },
+    {
+      "name": "Skip deadends",
+      "text": "Mark dead codes as visited before starting."
+    }
+  ]
+}

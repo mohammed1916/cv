@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2130",
+  "patterns": [
+    {
+      "name": "Fast and slow pointers",
+      "text": "Find the middle in one pass."
+    },
+    {
+      "name": "In-place reversal",
+      "text": "Reverse the back half and pair nodes from both ends."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy to array",
+      "text": "Twin sums are easy but cost linear extra space."
+    },
+    {
+      "name": "Reverse half",
+      "text": "Pair twins with constant extra space."
+    }
+  ]
+}

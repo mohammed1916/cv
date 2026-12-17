@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1418",
+  "similar": [
+    {
+      "number": 1366,
+      "title": "Rank Teams by Votes",
+      "relation": "similar_to",
+      "pattern": "tabulating counts"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "372",
+  "patterns": [
+    {
+      "name": "Modular exponentiation",
+      "text": "Square-and-multiply with a modulo after every multiplication keeps all values small while computing large powers in logarithmic steps.",
+      "subpatterns": [
+        {
+          "name": "Fast power helper",
+          "text": "A helper computes base to a small exponent modulo the fixed modulus by repeated squaring."
+        }
+      ]
+    },
+    {
+      "name": "Digit-wise exponent",
+      "text": "Because the exponent is given as a digit list, process it left to right by raising the running result to the tenth power and multiplying by the base to the current digit.",
+      "subpatterns": [
+        {
+          "name": "Power of ten split",
+          "text": "Use the identity that a power with exponent 10x plus d equals the x-power raised to ten times the base to d."
+        }
+      ]
+    },
+    {
+      "name": "Reduce the base first",
+      "text": "Taking the base modulo the modulus before anything else keeps each multiplication within safe integer range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute the huge power",
+      "text": "Raising the base to the full exponent directly overflows immediately and is far too slow."
+    },
+    {
+      "name": "Modular exponentiation",
+      "text": "Applying the modulus after each multiplication keeps every intermediate value bounded."
+    },
+    {
+      "name": "Digit-by-digit exponent",
+      "text": "Folding the exponent digits one at a time avoids ever building the giant exponent as a number."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2765",
+  "similar": [
+    {
+      "number": 2760,
+      "title": "Longest Even Odd Subarray With Threshold",
+      "relation": "similar_to",
+      "pattern": "extend a run while adjacent elements alternate"
+    },
+    {
+      "number": 978,
+      "title": "Longest Turbulent Subarray",
+      "relation": "similar_to",
+      "pattern": "alternating up-down pattern in one scan"
+    }
+  ]
+}

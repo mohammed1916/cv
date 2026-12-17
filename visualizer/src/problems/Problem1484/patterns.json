@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1484",
+  "patterns": [
+    {
+      "name": "Group with string aggregation",
+      "text": "Count distinct products and concatenate them sorted.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Distinct per date",
+      "text": "Remove duplicates."
+    },
+    {
+      "name": "Aggregate",
+      "text": "Count and join names in order."
+    }
+  ]
+}

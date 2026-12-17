@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "914",
+  "patterns": [
+    {
+      "name": "Count values",
+      "text": "Tally occurrences per card.",
+      "subpatterns": []
+    },
+    {
+      "name": "GCD of counts",
+      "text": "A group size works if it divides every count, so check gcd at least two.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count",
+      "text": "Frequencies."
+    },
+    {
+      "name": "GCD",
+      "text": "Check grouping."
+    }
+  ]
+}

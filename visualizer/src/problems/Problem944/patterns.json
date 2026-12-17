@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "944",
+  "patterns": [
+    {
+      "name": "Column scan",
+      "text": "Check each column for order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count unsorted",
+      "text": "Count failing columns.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan",
+      "text": "Columns."
+    },
+    {
+      "name": "Count",
+      "text": "Unsorted."
+    }
+  ]
+}

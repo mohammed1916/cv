@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1237",
+  "patterns": [
+    {
+      "name": "Monotone two pointers",
+      "text": "Start x low and y high; move based on comparison with the target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotonic bound search",
+      "text": "Because the function grows in both arguments, binary search on y for each x also works.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all",
+      "text": "Try every pair."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Exploit monotonicity."
+    }
+  ]
+}

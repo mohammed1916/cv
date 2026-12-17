@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1948",
+  "patterns": [
+    {
+      "name": "Trie of folders",
+      "text": "Build tree from paths.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subtree serialisation",
+      "text": "Hash child structure to detect duplicates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare subtrees",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Serialise and count",
+      "text": "Linear-ish."
+    }
+  ]
+}

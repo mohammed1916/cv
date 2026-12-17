@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "566",
+  "patterns": [
+    {
+      "name": "Linear index mapping",
+      "text": "Treat both matrices as one row-major sequence, so element number i goes to row i divided by the new column count and column i modulo it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Feasibility check",
+      "text": "If the total element counts differ, return the original matrix unchanged, because no reshape can preserve every value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flatten then refill",
+      "text": "Copying into a flat list and refilling the new shape works but uses an extra buffer."
+    },
+    {
+      "name": "Check feasibility first",
+      "text": "Comparing total sizes up front handles impossible reshapes immediately."
+    },
+    {
+      "name": "Map indices directly",
+      "text": "Computing target positions from a running index fills the new matrix without a buffer."
+    }
+  ]
+}

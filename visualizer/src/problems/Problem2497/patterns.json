@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2497",
+  "patterns": [
+    {
+      "name": "Adjacency values",
+      "text": "Gather neighbour values for each node."
+    },
+    {
+      "name": "Top-k positives",
+      "text": "Add up to k largest positive neighbour values to the centre.",
+      "subpatterns": [
+        {
+          "name": "Partial sort or heap",
+          "text": "Select largest values without full sorting if desired."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort all neighbours",
+      "text": "Sorting each list works in n log n."
+    },
+    {
+      "name": "Keep only positives",
+      "text": "Skipping negatives ensures sums never decrease."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "487",
+  "similar": [
+    {
+      "number": 485,
+      "title": "Max Consecutive Ones",
+      "relation": "variation_of",
+      "pattern": "longest run of ones"
+    },
+    {
+      "number": 1004,
+      "title": "Max Consecutive Ones III",
+      "relation": "variation_of",
+      "pattern": "window with limited zeros"
+    }
+  ]
+}

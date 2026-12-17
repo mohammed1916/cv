@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1510",
+  "patterns": [
+    {
+      "name": "Win/lose DP",
+      "text": "A position wins if some square move leads to a losing one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential."
+    },
+    {
+      "name": "Memo/table",
+      "text": "dp over stones."
+    }
+  ]
+}

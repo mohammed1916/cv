@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1461",
+  "similar": [
+    {
+      "number": 187,
+      "title": "Repeated DNA Sequences",
+      "relation": "similar_to",
+      "pattern": "rolling window hashing"
+    },
+    {
+      "number": 1923,
+      "title": "Longest Common Subpath",
+      "relation": "similar_to",
+      "pattern": "rolling hash of windows"
+    }
+  ]
+}

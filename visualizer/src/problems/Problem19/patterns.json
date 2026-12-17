@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "19",
+  "patterns": [
+    {
+      "name": "Fixed-gap two pointers",
+      "text": "Move a lead pointer n steps ahead, then advance both pointers together until the lead reaches the end; the trailing pointer then sits before the target node.",
+      "subpatterns": [
+        {
+          "name": "Lead by n steps",
+          "text": "The front pointer starts n nodes ahead so the back one stops before the target."
+        }
+      ]
+    },
+    {
+      "name": "Sentinel head for deletion",
+      "text": "A dummy node in front of the head removes the special case of deleting the first node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count then walk",
+      "text": "Two passes find the length and then the node."
+    },
+    {
+      "name": "Gap pointers",
+      "text": "One pass keeps a fixed gap between two pointers."
+    },
+    {
+      "name": "Sentinel head",
+      "text": "A dummy node makes removing the first node the same as any other."
+    }
+  ]
+}

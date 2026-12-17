@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "59",
+  "patterns": [
+    {
+      "name": "Ring-by-ring fill",
+      "text": "Fill the outer ring first, then move each boundary inward and repeat until the counter has covered every cell.",
+      "subpatterns": [
+        {
+          "name": "Fill by layer",
+          "text": "Each ring is filled clockwise before moving inward."
+        }
+      ]
+    },
+    {
+      "name": "Counter as state",
+      "text": "Keep a running value that increments on each write so the traversal and the fill share one loop.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direction simulation",
+      "text": "Turning when blocked writes numbers in order."
+    },
+    {
+      "name": "Bounds-based fill",
+      "text": "Shrinking bounds remove the need for checks."
+    },
+    {
+      "name": "Ring formula",
+      "text": "Ring indices give a clean structured fill."
+    }
+  ]
+}

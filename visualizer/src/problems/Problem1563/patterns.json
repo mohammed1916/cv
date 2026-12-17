@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "1563",
+  "patterns": [
+    {
+      "name": "Interval dynamic programming",
+      "text": "The best score of a segment depends on the best scores of its sub-segments after a split, so states are intervals.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion on intervals",
+          "text": "Top-down recursion caches each (left, right) pair."
+        },
+        {
+          "name": "Prefix sums",
+          "text": "Segment totals come from a prefix array in constant time."
+        }
+      ]
+    },
+    {
+      "name": "Keep the smaller half",
+      "text": "At each split you keep the half with smaller sum, or the better of both on a tie.",
+      "subpatterns": [
+        {
+          "name": "Tie handling",
+          "text": "Equal halves let you choose whichever side gives the larger future score."
+        }
+      ]
+    },
+    {
+      "name": "Monotone split optimisation",
+      "text": "Because the balanced split point moves monotonically, running maxima reduce the transition cost.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Trying every split recursively recomputes the same intervals exponentially."
+    },
+    {
+      "name": "Memoise intervals",
+      "text": "Caching each interval yields O(n^3), acceptable for moderate n."
+    },
+    {
+      "name": "Running best per side",
+      "text": "Maintaining prefix maxima for left and right sides cuts the work to O(n^2)."
+    }
+  ]
+}

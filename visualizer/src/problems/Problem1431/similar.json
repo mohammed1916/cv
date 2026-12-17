@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1431",
+  "similar": [
+    {
+      "number": 2011,
+      "title": "Final Value of Variable After Performing Operations",
+      "relation": "similar_to",
+      "pattern": "basic array pass"
+    }
+  ]
+}

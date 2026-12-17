@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2713",
+  "patterns": [
+    {
+      "name": "Process cells in value order",
+      "text": "Sorting cells by value ensures every smaller cell has its answer ready before a larger one is evaluated.",
+      "subpatterns": [
+        {
+          "name": "Group equal values",
+          "text": "Cells with the same value are computed together before any best values are updated, since equal moves are not allowed."
+        }
+      ]
+    },
+    {
+      "name": "Row and column best DP",
+      "text": "Any cell in the same row or column can be the next step, so storing the best path length per row and per column replaces scanning whole lines.",
+      "subpatterns": [
+        {
+          "name": "Cell value from line maxima",
+          "text": "A cell's length is one more than the larger of its row best and column best."
+        },
+        {
+          "name": "Deferred updates",
+          "text": "Row and column bests are updated after the whole equal-value group is computed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS from every cell",
+      "text": "Exploring all row and column moves recursively repeats work and is too slow."
+    },
+    {
+      "name": "Memoise per cell",
+      "text": "Caching path lengths helps but each cell still scans its full row and column."
+    },
+    {
+      "name": "Sort and keep line maxima",
+      "text": "Processing in value order with per-row and per-column bests gives near n log n time."
+    }
+  ]
+}

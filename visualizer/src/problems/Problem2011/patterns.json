@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2011",
+  "patterns": [
+    {
+      "name": "Simulation",
+      "text": "Apply each operation in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse each",
+      "text": "Check whether the operation has a plus or minus."
+    },
+    {
+      "name": "Middle character",
+      "text": "The middle character alone decides the sign."
+    }
+  ]
+}

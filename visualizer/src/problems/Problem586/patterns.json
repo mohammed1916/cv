@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "586",
+  "patterns": [
+    {
+      "name": "Group and order",
+      "text": "Group orders by customer number, count rows per group and sort by that count descending, because the wanted customer has the largest group.",
+      "subpatterns": [
+        {
+          "name": "Max-count subquery",
+          "text": "Comparing each count with the maximum count also handles possible ties."
+        }
+      ]
+    },
+    {
+      "name": "Limit 1",
+      "text": "Taking only the first row after sorting isolates the single customer with the most orders, which suffices when the top count is unique.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group",
+      "text": "Grouping orders by customer gives each customer's order count."
+    },
+    {
+      "name": "Sort by count",
+      "text": "Ordering groups by count descending brings the largest to the top."
+    },
+    {
+      "name": "Keep first row",
+      "text": "Limiting to one row returns the customer with the most orders."
+    }
+  ]
+}

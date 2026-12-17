@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1829",
+  "patterns": [
+    {
+      "name": "Prefix XOR",
+      "text": "Complement within mask.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix",
+      "text": "Linear."
+    }
+  ]
+}

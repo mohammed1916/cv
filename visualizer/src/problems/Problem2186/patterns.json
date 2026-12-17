@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2186",
+  "patterns": [
+    {
+      "name": "Frequency difference",
+      "text": "Sum absolute differences of letter counts."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count both",
+      "text": "Two arrays of 26."
+    },
+    {
+      "name": "Sum abs diff",
+      "text": "Each surplus needs one addition."
+    }
+  ]
+}

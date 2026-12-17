@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1192",
+  "patterns": [
+    {
+      "name": "Tarjan low-link",
+      "text": "DFS discovery times and lowest reachable times identify bridges.",
+      "subpatterns": [
+        {
+          "name": "Low link",
+          "text": "A child's low value shows whether it can reach above its parent."
+        }
+      ]
+    },
+    {
+      "name": "Bridge condition",
+      "text": "An edge to a child is critical if the child's low time exceeds the parent's discovery time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove each edge",
+      "text": "Testing connectivity per edge is slow."
+    },
+    {
+      "name": "Tarjan",
+      "text": "One DFS finds bridges where low exceeds discovery time."
+    }
+  ]
+}

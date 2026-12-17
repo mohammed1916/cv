@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "79",
+  "similar": [
+    { "number": 212, "title": "Word Search II", "relation": "variation_of", "pattern": "grid path search for many words, sharing the same DFS idea" },
+    { "number": 200, "title": "Number of Islands", "relation": "similar_to", "pattern": "DFS over neighbouring grid cells with visited marking" },
+    { "number": 130, "title": "Surrounded Regions", "relation": "similar_to", "pattern": "flood fill from the border to mark which cells can be reached" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1931",
+  "similar": [
+    {
+      "number": 1411,
+      "title": "Number of Ways to Paint N × 3 Grid",
+      "relation": "variation_of",
+      "pattern": "column profile DP"
+    },
+    {
+      "number": 1659,
+      "title": "Maximize Grid Happiness",
+      "relation": "similar_to",
+      "pattern": "profile DP"
+    }
+  ]
+}

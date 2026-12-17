@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "288",
+  "similar": [
+    {
+      "number": 408,
+      "title": "Valid Word Abbreviation",
+      "relation": "similar_to",
+      "pattern": "abbreviations"
+    },
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "similar_to",
+      "pattern": "canonical key"
+    }
+  ]
+}

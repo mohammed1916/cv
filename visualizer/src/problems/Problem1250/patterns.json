@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1250",
+  "patterns": [
+    {
+      "name": "Bezout identity",
+      "text": "Integer combinations reach 1 exactly when the gcd is 1.",
+      "subpatterns": []
+    },
+    {
+      "name": "Running gcd",
+      "text": "Fold gcd across the array and stop early at 1.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bezout",
+      "text": "A combination equals one if gcd is one."
+    },
+    {
+      "name": "Running gcd",
+      "text": "Fold gcd over values."
+    }
+  ]
+}

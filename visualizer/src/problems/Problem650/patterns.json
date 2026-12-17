@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "650",
+  "patterns": [
+    {
+      "name": "Prime factor sum",
+      "text": "Minimum steps equals sum of prime factors.",
+      "subpatterns": []
+    },
+    {
+      "name": "Divisor DP",
+      "text": "dp[i] = min over divisors d of dp[d] + i/d.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS",
+      "text": "Steps."
+    },
+    {
+      "name": "Divisor DP",
+      "text": "Minimum."
+    },
+    {
+      "name": "Prime factors",
+      "text": "Sum."
+    }
+  ]
+}

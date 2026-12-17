@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2587",
+  "patterns": [
+    {
+      "name": "Greedy descending order",
+      "text": "Placing large values first keeps prefix sums positive as long as possible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix counting",
+      "text": "Count how many prefix sums stay positive after reordering.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All permutations",
+      "text": "Trying every order is factorial."
+    },
+    {
+      "name": "Sort descending",
+      "text": "Sorting in decreasing order is optimal, giving O(n log n)."
+    }
+  ]
+}

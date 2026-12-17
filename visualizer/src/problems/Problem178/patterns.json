@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "178",
+  "patterns": [
+    {
+      "name": "Dense rank window",
+      "text": "Rank values so ties share a rank and no gaps appear.",
+      "subpatterns": [
+        {
+          "name": "Dense rank",
+          "text": "Ties share rank without gaps."
+        }
+      ]
+    },
+    {
+      "name": "Count distinct higher",
+      "text": "Rank equals distinct values greater or equal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Correlated count",
+      "text": "Count distinct higher scores."
+    },
+    {
+      "name": "Window function",
+      "text": "DENSE_RANK computes directly."
+    },
+    {
+      "name": "Ordering",
+      "text": "Sort by score descending."
+    }
+  ]
+}

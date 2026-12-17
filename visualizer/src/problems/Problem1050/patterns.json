@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1050",
+  "patterns": [
+    {
+      "name": "Group by pair",
+      "text": "Group rows by actor and director together.",
+      "subpatterns": []
+    },
+    {
+      "name": "HAVING count",
+      "text": "Keep groups with at least three rows.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group",
+      "text": "Pairs."
+    },
+    {
+      "name": "Filter",
+      "text": "HAVING count."
+    }
+  ]
+}

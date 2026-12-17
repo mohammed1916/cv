@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "192",
+  "patterns": [
+    {
+      "name": "Pipeline tokenising",
+      "text": "Split text into one word per line with tr.",
+      "subpatterns": [
+        {
+          "name": "Tokenise words",
+          "text": "Split text into words."
+        }
+      ]
+    },
+    {
+      "name": "Sort-uniq-count",
+      "text": "Sort, count duplicates, then sort by count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Manual parse",
+      "text": "Tedious scripting."
+    },
+    {
+      "name": "Pipeline",
+      "text": "Tokenise, sort and count."
+    },
+    {
+      "name": "Sort by count",
+      "text": "Order the counts descending."
+    }
+  ]
+}

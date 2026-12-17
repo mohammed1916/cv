@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "928",
+  "patterns": [
+    {
+      "name": "Remove then explore",
+      "text": "Search clean nodes ignoring infected ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Credit unique source",
+      "text": "A clean region reached by exactly one infected node counts toward that node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove",
+      "text": "Simulate infection."
+    },
+    {
+      "name": "Unique",
+      "text": "Credit source."
+    }
+  ]
+}

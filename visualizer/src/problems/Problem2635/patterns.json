@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2635",
+  "patterns": [
+    {
+      "name": "Element mapping",
+      "text": "Apply fn to each element and index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Preallocation",
+      "text": "Build a new array of same length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Built-in map",
+      "text": "Not allowed."
+    },
+    {
+      "name": "Loop",
+      "text": "Write results by index."
+    }
+  ]
+}

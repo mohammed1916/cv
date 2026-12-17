@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2372",
+  "patterns": [
+    {
+      "name": "Left join with aggregation",
+      "text": "Join salespersons to customers and sales, summing prices per salesperson.",
+      "subpatterns": [
+        {
+          "name": "Null to zero",
+          "text": "COALESCE or IFNULL makes people with no sales report zero."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Inner join",
+      "text": "Inner joins drop salespeople without sales."
+    },
+    {
+      "name": "Left join and coalesce",
+      "text": "Left joins keep everyone, and converting null sums to zero completes the report."
+    }
+  ]
+}

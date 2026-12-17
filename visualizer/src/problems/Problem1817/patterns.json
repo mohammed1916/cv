@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1817",
+  "patterns": [
+    {
+      "name": "Hash set per user",
+      "text": "Distinct minutes per user.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Raw counts",
+      "text": "Duplicates."
+    },
+    {
+      "name": "Sets",
+      "text": "Correct."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2378",
+  "similar": [
+    {
+      "number": 337,
+      "title": "House Robber III",
+      "relation": "variation_of",
+      "pattern": "tree DP with take/skip states"
+    },
+    {
+      "number": 968,
+      "title": "Binary Tree Cameras",
+      "relation": "similar_to",
+      "pattern": "tree DP with small per-node states"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "877",
+  "patterns": [
+    {
+      "name": "Interval minimax DP",
+      "text": "Score difference for a range is the best of taking either end minus the opponent's best.",
+      "subpatterns": [
+        {
+          "name": "Range minimax table",
+          "text": "Best score difference for each interval."
+        }
+      ]
+    },
+    {
+      "name": "Parity argument",
+      "text": "The first player can always take all even or all odd positions, guaranteeing a win.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Game DP",
+      "text": "Interval search."
+    },
+    {
+      "name": "Parity",
+      "text": "First player wins."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "240",
+  "similar": [
+    {
+      "number": 74,
+      "title": "Search a 2D Matrix",
+      "relation": "variation_of",
+      "pattern": "fully sorted matrix"
+    },
+    {
+      "number": 378,
+      "title": "Kth Smallest Element in a Sorted Matrix",
+      "relation": "similar_to",
+      "pattern": "sorted matrix"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2561",
+  "similar": [
+    {
+      "number": 1775,
+      "title": "Equal Sum Arrays With Minimum Number of Operations",
+      "relation": "similar_to",
+      "pattern": "greedy balancing between two arrays"
+    }
+  ]
+}

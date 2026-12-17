@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1645",
+  "patterns": [
+    {
+      "name": "Generated month calendar",
+      "text": "A twelve-month spine keeps months with no activity in the report.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct working drivers per month",
+      "text": "Accepted rides joined to the month count distinct drivers who worked that month.",
+      "subpatterns": []
+    },
+    {
+      "name": "Safe percentage with zero denominators",
+      "text": "Months with no available drivers report zero rather than dividing by zero, then rounding.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count working drivers",
+      "text": "Grouping accepted rides drops months and ignores availability."
+    },
+    {
+      "name": "Join with available drivers",
+      "text": "Cumulative available counts give the denominator per month."
+    },
+    {
+      "name": "Guard and round",
+      "text": "Handling zero denominators and rounding finishes the percentage."
+    }
+  ]
+}

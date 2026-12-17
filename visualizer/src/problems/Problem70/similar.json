@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "70",
+  "similar": [
+    { "number": 746, "title": "Min Cost Climbing Stairs", "relation": "variation_of", "pattern": "the same step recurrence with a cost added to each step" },
+    { "number": 198, "title": "House Robber", "relation": "similar_to", "pattern": "a one-or-two-back recurrence over a line" },
+    { "number": 509, "title": "Fibonacci Number", "relation": "similar_to", "pattern": "the same two-term recurrence" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1853",
+  "patterns": [
+    {
+      "name": "SQL date formatting",
+      "text": "Convert stored dates into a readable text form with a formatting function.",
+      "subpatterns": [
+        {
+          "name": "Format specifiers",
+          "text": "Choose weekday, month name, day and year tokens to build the output."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Manual string pieces",
+      "text": "Extract parts separately and concatenate, which is verbose and error-prone."
+    },
+    {
+      "name": "Single format call",
+      "text": "One formatting function with the right specifiers produces the whole label."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1878",
+  "patterns": [
+    {
+      "name": "Shape enumeration",
+      "text": "Try every centre and every size of rhombus that fits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Diagonal prefix sums",
+      "text": "Prefix sums along both diagonal directions give each border edge quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Top-three set",
+      "text": "Keep only three distinct largest sums.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk each border",
+      "text": "Sum border cells directly per rhombus."
+    },
+    {
+      "name": "Diagonal prefixes",
+      "text": "Each side becomes an O(1) difference."
+    }
+  ]
+}

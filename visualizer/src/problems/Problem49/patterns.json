@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "49",
+  "patterns": [
+    {
+      "name": "Canonical key hash map",
+      "text": "Map each item to a key that every equivalent item shares, then collect items with the same key into one bucket.",
+      "subpatterns": [
+        {
+          "name": "Sorted letters as key",
+          "text": "Anagrams share the same sorted letters."
+        }
+      ]
+    },
+    {
+      "name": "Sorted-letters key",
+      "text": "Sorting a word's letters is a simple canonical key; counting letters is an alternative that avoids the sort.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Pairwise anagram checks are slow."
+    },
+    {
+      "name": "Sorted key map",
+      "text": "Grouping by sorted letters is n k log k."
+    },
+    {
+      "name": "Count signature",
+      "text": "A letter-count key avoids sorting each word."
+    }
+  ]
+}

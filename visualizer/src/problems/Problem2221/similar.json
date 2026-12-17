@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2221",
+  "similar": [
+    {
+      "number": 118,
+      "title": "Pascal's Triangle",
+      "relation": "similar_to",
+      "pattern": "binomial reduction"
+    }
+  ]
+}

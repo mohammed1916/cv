@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1599",
+  "similar": [
+    {
+      "number": 1701,
+      "title": "Average Waiting Time",
+      "relation": "similar_to",
+      "pattern": "step-by-step queue simulation"
+    }
+  ]
+}

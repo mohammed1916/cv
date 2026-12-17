@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "622",
+  "patterns": [
+    {
+      "name": "Ring buffer",
+      "text": "Use a fixed array with head index and size, wrapping by modulo.",
+      "subpatterns": []
+    },
+    {
+      "name": "Full vs empty",
+      "text": "Track the count to distinguish full from empty.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List",
+      "text": "Shifts."
+    },
+    {
+      "name": "Ring buffer",
+      "text": "Indices."
+    },
+    {
+      "name": "Full vs empty",
+      "text": "Count."
+    }
+  ]
+}

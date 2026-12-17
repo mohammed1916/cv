@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "249",
+  "similar": [
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "variation_of",
+      "pattern": "canonical-key grouping"
+    },
+    {
+      "number": 205,
+      "title": "Isomorphic Strings",
+      "relation": "similar_to",
+      "pattern": "pattern equivalence"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1267",
+  "patterns": [
+    {
+      "name": "Row/column counts",
+      "text": "Count servers per row and column in one pass.",
+      "subpatterns": []
+    },
+    {
+      "name": "Second pass check",
+      "text": "A server communicates if its row or column holds more than one server.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Row and column counts",
+      "text": "Count servers."
+    },
+    {
+      "name": "Second pass",
+      "text": "Keep servers with company."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "14",
+  "similar": [
+    { "number": 28, "title": "Find the Index of the First Occurrence in a String", "relation": "similar_to", "pattern": "character-by-character comparison of aligned strings" },
+    { "number": 208, "title": "Implement Trie (Prefix Tree)", "relation": "similar_to", "pattern": "shared prefixes of a set of strings" },
+    { "number": 58, "title": "Length of Last Word", "relation": "similar_to", "pattern": "scanning strings from one end and stopping at a mismatch" }
+  ]
+}

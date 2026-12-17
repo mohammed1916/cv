@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "204",
+  "patterns": [
+    {
+      "name": "Sieve of Eratosthenes",
+      "text": "Cross out multiples of each prime starting at its square.",
+      "subpatterns": [
+        {
+          "name": "Cross out multiples",
+          "text": "Each prime marks its multiples."
+        }
+      ]
+    },
+    {
+      "name": "Bound at sqrt",
+      "text": "Only primes up to the square root need to sieve.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Trial division",
+      "text": "Slow per number."
+    },
+    {
+      "name": "Sieve",
+      "text": "Mark composites."
+    },
+    {
+      "name": "Start at square",
+      "text": "Begin at p times p."
+    }
+  ]
+}

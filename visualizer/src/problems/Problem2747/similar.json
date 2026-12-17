@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2747",
+  "similar": [
+    {
+      "number": 2251,
+      "title": "Number of Flowers in Full Bloom",
+      "relation": "similar_to",
+      "pattern": "sort queries and events, sweep with pointers"
+    }
+  ]
+}

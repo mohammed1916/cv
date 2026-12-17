@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2656",
+  "patterns": [
+    {
+      "name": "Greedy maximum choice",
+      "text": "Always picking the largest element is optimal because each pick increases that same element by one.",
+      "subpatterns": [
+        {
+          "name": "Repeated reuse",
+          "text": "The same element is chosen all k times since it stays the maximum."
+        }
+      ]
+    },
+    {
+      "name": "Arithmetic series sum",
+      "text": "The chosen values are m, m+1, up to m+k-1, whose total is k times m plus k times k-1 over two.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate k picks",
+      "text": "Find the maximum, add it, and increment it k times."
+    },
+    {
+      "name": "Closed-form series",
+      "text": "Notice the picks form a consecutive run and sum them in constant time after one max scan."
+    }
+  ]
+}

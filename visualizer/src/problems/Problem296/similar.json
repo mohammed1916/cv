@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "296",
+  "similar": [
+    {
+      "number": 462,
+      "title": "Minimum Moves to Equal Array Elements II",
+      "relation": "similar_to",
+      "pattern": "median minimizes"
+    },
+    {
+      "number": 317,
+      "title": "Shortest Distance from All Buildings",
+      "relation": "similar_to",
+      "pattern": "grid distances"
+    }
+  ]
+}

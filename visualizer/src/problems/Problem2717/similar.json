@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2717",
+  "similar": [
+    {
+      "number": 2340,
+      "title": "Minimum Adjacent Swaps to Make a Valid Array",
+      "relation": "variation_of",
+      "pattern": "moving the minimum left and maximum right with adjacent swaps"
+    }
+  ]
+}

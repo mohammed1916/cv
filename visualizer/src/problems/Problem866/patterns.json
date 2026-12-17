@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "866",
+  "patterns": [
+    {
+      "name": "Generate palindromes",
+      "text": "Build palindromes from their first half instead of scanning every integer.",
+      "subpatterns": []
+    },
+    {
+      "name": "Skip even lengths",
+      "text": "Even-length palindromes are divisible by 11, so only 11 qualifies among them.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check numbers",
+      "text": "Too slow."
+    },
+    {
+      "name": "Generate palindromes",
+      "text": "Construct candidates."
+    },
+    {
+      "name": "Skip even",
+      "text": "Avoid non-primes."
+    }
+  ]
+}

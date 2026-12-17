@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1635",
+  "patterns": [
+    {
+      "name": "Generated month calendar",
+      "text": "A recursive CTE or values list produces all twelve months so empty months still appear.",
+      "subpatterns": [
+        {
+          "name": "Left join to the calendar",
+          "text": "Joining facts onto the month list preserves months with no activity."
+        }
+      ]
+    },
+    {
+      "name": "Cumulative active driver count",
+      "text": "Drivers active in a month are those who joined on or before its end, counted per month.",
+      "subpatterns": []
+    },
+    {
+      "name": "Null to zero coalescing",
+      "text": "Months without accepted rides report zero instead of null.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group rides by month",
+      "text": "Plain grouping drops months with no rides."
+    },
+    {
+      "name": "Join onto a month spine",
+      "text": "A generated calendar keeps all months in the output."
+    },
+    {
+      "name": "Add cumulative drivers",
+      "text": "Counting joins up to each month end and coalescing nulls completes the report."
+    }
+  ]
+}

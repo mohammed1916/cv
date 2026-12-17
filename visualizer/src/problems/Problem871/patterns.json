@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "871",
+  "patterns": [
+    {
+      "name": "Lazy max-heap",
+      "text": "Pass stations and remember their fuel; only refuel when running out, taking the largest seen.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reach expansion",
+      "text": "Each refuel extends the reachable distance as far as possible.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try stops",
+      "text": "Exponential."
+    },
+    {
+      "name": "Heap",
+      "text": "Pick largest fuel."
+    },
+    {
+      "name": "Reach",
+      "text": "Expand range."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2713",
+  "similar": [
+    {
+      "number": 329,
+      "title": "Longest Increasing Path in a Matrix",
+      "relation": "similar_to",
+      "pattern": "longest strictly increasing path over cells"
+    },
+    {
+      "number": 1632,
+      "title": "Rank Transform of a Matrix",
+      "relation": "similar_to",
+      "pattern": "processing cells by value with row and column state"
+    }
+  ]
+}

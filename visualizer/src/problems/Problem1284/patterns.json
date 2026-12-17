@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1284",
+  "patterns": [
+    {
+      "name": "Bitmask state",
+      "text": "Encode the small matrix as an integer so flips are XOR with masks.",
+      "subpatterns": []
+    },
+    {
+      "name": "BFS on states",
+      "text": "Explore states by flip count until the zero matrix appears.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bitmask state",
+      "text": "Encode the grid."
+    },
+    {
+      "name": "BFS",
+      "text": "Find the fewest flips."
+    }
+  ]
+}

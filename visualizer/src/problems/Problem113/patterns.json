@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "113",
+  "patterns": [
+    {
+      "name": "Backtracking path",
+      "text": "Push a node on entry and pop it on exit to reuse one path list.",
+      "subpatterns": [
+        {
+          "name": "Copy at leaf",
+          "text": "Store a copy of the path when a leaf matches."
+        }
+      ]
+    },
+    {
+      "name": "Copy at leaf",
+      "text": "Snapshot the path when a leaf hits the target.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy per call",
+      "text": "Passing new lists each call is costly."
+    },
+    {
+      "name": "Shared path",
+      "text": "Push and pop one list."
+    },
+    {
+      "name": "Backtracking",
+      "text": "Undo after each child keeps memory small."
+    }
+  ]
+}

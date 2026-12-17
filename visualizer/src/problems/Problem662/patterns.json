@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "662",
+  "patterns": [
+    {
+      "name": "Heap-style indexing",
+      "text": "Give children positions 2i and 2i+1; width is last minus first index on a level.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index normalisation",
+      "text": "Subtract the first index of each level to prevent overflow.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS levels",
+      "text": "Width."
+    },
+    {
+      "name": "Heap index",
+      "text": "Position."
+    },
+    {
+      "name": "Normalise",
+      "text": "Avoid overflow."
+    }
+  ]
+}

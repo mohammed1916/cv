@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2643",
+  "patterns": [
+    {
+      "name": "Row counting",
+      "text": "Count ones per row.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie break",
+      "text": "Keep the first row with max.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan rows",
+      "text": "O(mn)."
+    },
+    {
+      "name": "Track best",
+      "text": "Update only on strict improvement."
+    }
+  ]
+}

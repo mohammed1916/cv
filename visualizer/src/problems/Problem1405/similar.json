@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1405",
+  "similar": [
+    {
+      "number": 767,
+      "title": "Reorganize String",
+      "relation": "similar_to",
+      "pattern": "greedy with max-heap"
+    },
+    {
+      "number": 984,
+      "title": "String Without AAA or BBB",
+      "relation": "variation_of",
+      "pattern": "no triple repeats"
+    }
+  ]
+}

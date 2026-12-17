@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1647",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Only the count of each letter matters, so the problem reduces to a list of frequencies.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy decrement to an unused frequency",
+      "text": "Each frequency is lowered until it is unused or zero, counting deletions.",
+      "subpatterns": [
+        {
+          "name": "Sort descending with a cap",
+          "text": "Sorting lets each frequency be capped at one below the previous kept value."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try deletion combinations",
+      "text": "Exploring which letters to delete is exponential."
+    },
+    {
+      "name": "Used-set greedy",
+      "text": "Lowering each frequency until free is optimal and fast for small alphabets."
+    }
+  ]
+}

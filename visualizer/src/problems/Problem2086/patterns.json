@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2086",
+  "patterns": [
+    {
+      "name": "Greedy placement",
+      "text": "Prefer the right side of each hamster to cover the next.",
+      "subpatterns": [
+        {
+          "name": "Skip ahead",
+          "text": "After placing, jump past the covered hamster."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try both sides",
+      "text": "Exponential."
+    },
+    {
+      "name": "Right-first greedy",
+      "text": "Covers the most future hamsters."
+    }
+  ]
+}

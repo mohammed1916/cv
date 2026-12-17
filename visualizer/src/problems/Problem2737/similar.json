@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2737",
+  "similar": [
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "single-source shortest paths on weighted directed edges"
+    }
+  ]
+}

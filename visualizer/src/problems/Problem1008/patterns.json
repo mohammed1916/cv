@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1008",
+  "patterns": [
+    {
+      "name": "Bounds recursion",
+      "text": "Consume values in order while they fit the allowed upper bound.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotonic stack build",
+      "text": "Attach each value to the last stack node smaller than it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Insert",
+      "text": "BST inserts."
+    },
+    {
+      "name": "Bounds recursion",
+      "text": "Use limits."
+    },
+    {
+      "name": "Stack",
+      "text": "Build linearly."
+    }
+  ]
+}

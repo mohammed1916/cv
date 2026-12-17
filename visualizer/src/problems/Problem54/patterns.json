@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "54",
+  "patterns": [
+    {
+      "name": "Shrinking boundaries",
+      "text": "Maintain top, bottom, left and right limits and move each limit inward after finishing one side of the traversal.",
+      "subpatterns": [
+        {
+          "name": "Four bounds",
+          "text": "Top, bottom, left and right shrink after each side is read."
+        }
+      ]
+    },
+    {
+      "name": "Direction cycling",
+      "text": "Rotate through a fixed list of directions and turn when the next cell is outside the bounds or already visited.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Visited grid",
+      "text": "Turning on visited cells works but uses extra space."
+    },
+    {
+      "name": "Direction cycling",
+      "text": "Rotating direction on blocked cells traces the spiral."
+    },
+    {
+      "name": "Shrinking bounds",
+      "text": "Moving boundaries inward needs no extra memory."
+    }
+  ]
+}

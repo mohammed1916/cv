@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1834",
+  "similar": [
+    {
+      "number": 1801,
+      "title": "Number of Orders in the Backlog",
+      "relation": "similar_to",
+      "pattern": "heap"
+    },
+    {
+      "number": 621,
+      "title": "Task Scheduler",
+      "relation": "similar_to",
+      "pattern": "scheduling"
+    }
+  ]
+}

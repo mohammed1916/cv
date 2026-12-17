@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1276",
+  "patterns": [
+    {
+      "name": "Linear equations",
+      "text": "Solve two equations in two unknowns directly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Integrality check",
+      "text": "Accept only nonnegative integer solutions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Equations",
+      "text": "Solve for burgers."
+    },
+    {
+      "name": "Integrality",
+      "text": "Check whole nonnegative counts."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2602",
+  "patterns": [
+    {
+      "name": "Sorting and prefix sums",
+      "text": "Sorted values with prefix sums give the total distance to any target quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search split",
+      "text": "Find how many elements are below the query value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum per query",
+      "text": "Computing absolute differences per query is O(nq)."
+    },
+    {
+      "name": "Prefix sums plus binary search",
+      "text": "Each query costs O(log n)."
+    }
+  ]
+}

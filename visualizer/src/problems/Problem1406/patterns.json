@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1406",
+  "patterns": [
+    {
+      "name": "Score difference DP",
+      "text": "dp[i] is the best lead the mover can get from index i.",
+      "subpatterns": [
+        {
+          "name": "Lead DP",
+          "text": "Store the mover's best score lead from each suffix."
+        }
+      ]
+    },
+    {
+      "name": "Suffix sums",
+      "text": "Take 1 to 3 stones and subtract the opponent's best lead."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Game tree",
+      "text": "Exploring every move sequence is exponential."
+    },
+    {
+      "name": "Memoised minimax",
+      "text": "Each start index has one best lead."
+    },
+    {
+      "name": "Bottom-up suffix DP",
+      "text": "Fill leads from the end using one to three takes."
+    }
+  ]
+}

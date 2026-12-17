@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "141",
+  "patterns": [
+    {
+      "name": "Floyd tortoise and hare",
+      "text": "A fast pointer meets a slow one iff there is a cycle.",
+      "subpatterns": [
+        {
+          "name": "Fast catches slow",
+          "text": "A faster pointer meets the slower one inside a cycle."
+        }
+      ]
+    },
+    {
+      "name": "Visited set",
+      "text": "Record nodes seen; a repeat means a cycle.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Visited set",
+      "text": "Remembering nodes uses space."
+    },
+    {
+      "name": "Two speeds",
+      "text": "Fast and slow pointers detect cycles."
+    },
+    {
+      "name": "Constant space",
+      "text": "No extra memory is needed."
+    }
+  ]
+}

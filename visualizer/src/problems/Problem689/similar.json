@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "689",
+  "similar": [
+    {
+      "number": 123,
+      "title": "Best Time to Buy and Sell Stock III",
+      "relation": "similar_to",
+      "pattern": "best of limited transactions"
+    },
+    {
+      "number": 1031,
+      "title": "Maximum Sum of Two Non-Overlapping Subarrays",
+      "relation": "variation_of",
+      "pattern": "two non-overlapping subarrays"
+    },
+    {
+      "number": 209,
+      "title": "Minimum Size Subarray Sum",
+      "relation": "similar_to",
+      "pattern": "fixed window sums"
+    }
+  ]
+}

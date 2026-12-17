@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2390",
+  "similar": [
+    {
+      "number": 844,
+      "title": "Backspace String Compare",
+      "relation": "variation_of",
+      "pattern": "stack for deletion characters"
+    },
+    {
+      "number": 1047,
+      "title": "Remove All Adjacent Duplicates In String",
+      "relation": "similar_to",
+      "pattern": "stack-based string reduction"
+    }
+  ]
+}

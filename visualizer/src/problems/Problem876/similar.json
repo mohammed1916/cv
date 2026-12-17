@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "876",
+  "similar": [
+    {
+      "number": 141,
+      "title": "Linked List Cycle",
+      "relation": "similar_to",
+      "pattern": "fast and slow pointers"
+    },
+    {
+      "number": 19,
+      "title": "Remove Nth Node From End of List",
+      "relation": "similar_to",
+      "pattern": "two pointers on a list"
+    },
+    {
+      "number": 2095,
+      "title": "Delete the Middle Node of a Linked List",
+      "relation": "variation_of",
+      "pattern": "find the middle"
+    }
+  ]
+}

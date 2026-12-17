@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1964",
+  "patterns": [
+    {
+      "name": "Patience sorting",
+      "text": "Keep smallest tails per length and binary search.",
+      "subpatterns": [
+        {
+          "name": "Upper bound",
+          "text": "Non-decreasing needs the first tail greater than value."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quadratic DP",
+      "text": "Each position checks all earlier."
+    },
+    {
+      "name": "Tails with binary search",
+      "text": "O(n log n) and gives answer per index."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "700",
+  "similar": [
+    {
+      "number": 701,
+      "title": "Insert into a Binary Search Tree",
+      "relation": "similar_to",
+      "pattern": "BST insertion"
+    },
+    {
+      "number": 450,
+      "title": "Delete Node in a BST",
+      "relation": "similar_to",
+      "pattern": "BST deletion"
+    },
+    {
+      "number": 235,
+      "title": "Lowest Common Ancestor of a Binary Search Tree",
+      "relation": "similar_to",
+      "pattern": "BST guided search"
+    }
+  ]
+}

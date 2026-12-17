@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2741",
+  "patterns": [
+    {
+      "name": "Bitmask dynamic programming",
+      "text": "State is the set of used elements plus the last element placed, and transitions append an unused element that divides or is divided by it.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion",
+          "text": "Top-down recursion over mask and last index caches each state once."
+        },
+        {
+          "name": "Bottom-up table",
+          "text": "Iterating masks in increasing order fills the same table without recursion."
+        }
+      ]
+    },
+    {
+      "name": "Adjacency precomputation",
+      "text": "Precomputing which pairs satisfy the divisibility rule turns each transition into a table lookup.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate permutations",
+      "text": "Trying all n factorial orders is infeasible."
+    },
+    {
+      "name": "Recursion with last element",
+      "text": "Backtracking with the last value prunes invalid prefixes but still repeats work."
+    },
+    {
+      "name": "Memoise mask and last",
+      "text": "Caching gives n squared times two to the n time."
+    }
+  ]
+}

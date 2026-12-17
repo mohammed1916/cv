@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "1595",
+  "patterns": [
+    {
+      "name": "Bitmask dynamic programming",
+      "text": "Process the first group one point at a time while a mask records which second-group points are already connected.",
+      "subpatterns": [
+        {
+          "name": "Row-by-mask transitions",
+          "text": "For each first-group point, try connecting it to each second-group point and update the new mask."
+        }
+      ]
+    },
+    {
+      "name": "Cheapest cover for leftovers",
+      "text": "Any second-group point still uncovered at the end attaches to its cheapest first-group partner.",
+      "subpatterns": [
+        {
+          "name": "Precomputed column minimum",
+          "text": "Store the minimum cost per second-group point to finish the remaining mask in one sum."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every edge subset",
+      "text": "Choosing any subset of edges is exponential in the full grid."
+    },
+    {
+      "name": "Each left point picks one edge",
+      "text": "Requiring each first-group point to take a single edge structures the search."
+    },
+    {
+      "name": "Mask over the small side",
+      "text": "A DP over masks of the second group makes the search polynomial in the first group."
+    },
+    {
+      "name": "Finish with cheapest attachments",
+      "text": "Adding minimum costs for uncovered points completes the optimal solution."
+    }
+  ]
+}

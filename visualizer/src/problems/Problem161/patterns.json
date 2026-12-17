@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "161",
+  "patterns": [
+    {
+      "name": "Single mismatch scan",
+      "text": "Walk both strings until the first difference, then compare the remaining tails.",
+      "subpatterns": [
+        {
+          "name": "Handle first mismatch",
+          "text": "At the first difference, compare the remaining tails."
+        }
+      ]
+    },
+    {
+      "name": "Length-difference cases",
+      "text": "Handle replace for equal lengths and insert/delete when lengths differ by one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Edit distance DP",
+      "text": "Full DP is overkill."
+    },
+    {
+      "name": "Length cases",
+      "text": "Lengths differing by more than one fail."
+    },
+    {
+      "name": "Single mismatch scan",
+      "text": "Compare tails after one mismatch."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "576",
+  "patterns": [
+    {
+      "name": "DP over moves",
+      "text": "Keep a grid of the number of ways the ball can be at each cell after k moves, and whenever a move would leave the grid add those ways to the answer, since paths only depend on position and moves used.",
+      "subpatterns": [
+        {
+          "name": "Rolling two grids",
+          "text": "Only the previous move's grid is needed, so two layers keep memory at grid size."
+        },
+        {
+          "name": "Memoised recursion",
+          "text": "Caching the count for each cell and remaining moves gives the same result top-down."
+        }
+      ]
+    },
+    {
+      "name": "Modulo arithmetic",
+      "text": "Path counts grow exponentially, so every addition is reduced modulo the given prime to keep numbers bounded while preserving the final remainder.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS paths",
+      "text": "Exploring every move sequence is exponential in the number of moves."
+    },
+    {
+      "name": "Memoise cell and moves",
+      "text": "Caching by row, column and remaining moves removes repeated subproblems."
+    },
+    {
+      "name": "Bottom-up layers",
+      "text": "Iterating move layers with two grids gives the same counts with small memory."
+    }
+  ]
+}

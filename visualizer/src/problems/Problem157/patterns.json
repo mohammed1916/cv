@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "157",
+  "patterns": [
+    {
+      "name": "Chunked reading",
+      "text": "Pull fixed-size blocks and copy only what is still needed.",
+      "subpatterns": [
+        {
+          "name": "Copy from chunk",
+          "text": "Copy up to the remaining needed characters."
+        }
+      ]
+    },
+    {
+      "name": "Early stop",
+      "text": "Stop when the source returns a short block or the quota is met.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Read all",
+      "text": "Reading everything wastes calls."
+    },
+    {
+      "name": "Chunked reads",
+      "text": "Read in blocks of four."
+    },
+    {
+      "name": "Early stop",
+      "text": "Stop at end of file or once enough."
+    }
+  ]
+}

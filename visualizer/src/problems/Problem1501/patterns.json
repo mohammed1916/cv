@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1501",
+  "patterns": [
+    {
+      "name": "Join through phone prefix",
+      "text": "Map callers to country by code.",
+      "subpatterns": []
+    },
+    {
+      "name": "Compare group average",
+      "text": "Country average vs global average.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Union both call sides",
+      "text": "Each call counts for caller and callee."
+    },
+    {
+      "name": "Compare averages",
+      "text": "HAVING avg > global."
+    }
+  ]
+}

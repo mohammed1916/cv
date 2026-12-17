@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1708",
+  "patterns": [
+    {
+      "name": "Best start",
+      "text": "Distinct values: compare first element of each window."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all windows",
+      "text": "O(nk)."
+    },
+    {
+      "name": "Max start",
+      "text": "O(n)."
+    }
+  ]
+}

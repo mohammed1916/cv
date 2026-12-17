@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "388",
+  "patterns": [
+    {
+      "name": "Depth by tabs",
+      "text": "Counting the leading tab characters on each line tells you how deep that entry sits, which replaces the need to build an explicit tree.",
+      "subpatterns": [
+        {
+          "name": "Split on newlines",
+          "text": "Split the input into lines first so each entry can be inspected independently for its depth and name."
+        }
+      ]
+    },
+    {
+      "name": "Prefix length stack",
+      "text": "Store the cumulative path length for each depth, so a line's full path length is its parent's length plus its own name plus a separator.",
+      "subpatterns": [
+        {
+          "name": "Overwrite deeper levels",
+          "text": "When a shallower line appears, simply overwrite that depth's entry, which implicitly discards all deeper siblings."
+        },
+        {
+          "name": "Files update the best",
+          "text": "Only names containing a dot are files, and only they are allowed to update the maximum length."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build full paths",
+      "text": "Storing every complete path string works but wastes space and time on repeated prefixes."
+    },
+    {
+      "name": "Depth by tabs",
+      "text": "Using the tab count gives each entry's level without parsing a tree."
+    },
+    {
+      "name": "Prefix length stack",
+      "text": "Keeping one cumulative length per depth gives each path length in constant time."
+    },
+    {
+      "name": "Track files only",
+      "text": "Updating the answer only on file lines ensures directories never count as results."
+    }
+  ]
+}

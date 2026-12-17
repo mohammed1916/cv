@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "419",
+  "patterns": [
+    {
+      "name": "Count heads only",
+      "text": "Count a cell if neither its top nor left neighbor is a ship part.",
+      "subpatterns": []
+    },
+    {
+      "name": "One pass, no mutation",
+      "text": "Use local neighbor checks instead of a flood fill.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flood fill ships",
+      "text": "DFS works but mutates or uses memory."
+    },
+    {
+      "name": "Count heads only",
+      "text": "Count cells with no ship above or to the left."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1946",
+  "patterns": [
+    {
+      "name": "Greedy substring",
+      "text": "Start at the first improving digit and continue while not worse.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try substrings",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Greedy scan",
+      "text": "Linear."
+    }
+  ]
+}

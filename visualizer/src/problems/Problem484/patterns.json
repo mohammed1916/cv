@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "484",
+  "patterns": [
+    {
+      "name": "Reverse decreasing runs",
+      "text": "Start sorted and reverse each block that the pattern marks as decreasing.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stack flush",
+      "text": "Push numbers and pop all when an increase or end is reached.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Stack flush",
+      "text": "Push then pop on I."
+    },
+    {
+      "name": "Reverse decreasing runs",
+      "text": "Reverse segments of D."
+    }
+  ]
+}

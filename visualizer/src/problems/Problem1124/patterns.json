@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1124",
+  "patterns": [
+    {
+      "name": "Score as plus/minus",
+      "text": "Map days to +1/-1 and use running balance.",
+      "subpatterns": [
+        {
+          "name": "Plus/minus score",
+          "text": "Tiring days count +1 and others -1."
+        }
+      ]
+    },
+    {
+      "name": "First occurrence map",
+      "text": "For balance s, look up the first index of s-1 to find the longest positive span.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all intervals",
+      "text": "Quadratic search for positive sums."
+    },
+    {
+      "name": "Prefix with first occurrence",
+      "text": "Look up the first index of score - 1 to get the longest positive interval."
+    }
+  ]
+}

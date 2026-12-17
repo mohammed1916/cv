@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1067",
+  "similar": [
+    {
+      "number": 233,
+      "title": "Number of Digit One",
+      "relation": "variation_of",
+      "pattern": "count digit occurrences up to n"
+    },
+    {
+      "number": 902,
+      "title": "Numbers At Most N Given Digit Set",
+      "relation": "similar_to",
+      "pattern": "digit-by-digit counting"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "386",
+  "patterns": [
+    {
+      "name": "Implicit preorder",
+      "text": "Numbers form a 10-ary tree; visit by multiplying by ten when possible, else increment and strip trailing nines.",
+      "subpatterns": []
+    },
+    {
+      "name": "Constant space walk",
+      "text": "The next value is derived from the current one without recursion.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort as strings",
+      "text": "Converting and sorting costs an extra log factor."
+    },
+    {
+      "name": "Recursive preorder",
+      "text": "Visit numbers as a ten-way tree in order."
+    },
+    {
+      "name": "Constant space walk",
+      "text": "Step to the next number arithmetically without recursion."
+    }
+  ]
+}

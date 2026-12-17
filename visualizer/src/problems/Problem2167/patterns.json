@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2167",
+  "patterns": [
+    {
+      "name": "Prefix/suffix DP",
+      "text": "Cost to clear a prefix is min(remove from left, previous + 2)."
+    },
+    {
+      "name": "Kadane reformulation",
+      "text": "Middle cost sums 2 per illegal cell; minimise left+middle+right."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all splits",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Left DP",
+      "text": "Best cost for each prefix."
+    },
+    {
+      "name": "One pass",
+      "text": "Combine with suffix removal by n-1-i."
+    }
+  ]
+}

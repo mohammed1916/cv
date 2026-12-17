@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "160",
+  "patterns": [
+    {
+      "name": "Pointer switching",
+      "text": "Each pointer jumps to the other list's head at its end so both cover equal total length.",
+      "subpatterns": [
+        {
+          "name": "Switch heads",
+          "text": "Each pointer moves to the other list after finishing."
+        }
+      ]
+    },
+    {
+      "name": "Length alignment",
+      "text": "Alternatively advance the longer list by the length difference first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Set of nodes",
+      "text": "Storing one list uses space."
+    },
+    {
+      "name": "Length alignment",
+      "text": "Advance the longer list first."
+    },
+    {
+      "name": "Pointer switching",
+      "text": "Equal total distances meet at the intersection."
+    }
+  ]
+}

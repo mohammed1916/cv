@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1845",
+  "similar": [
+    {
+      "number": 1834,
+      "title": "Single-Threaded CPU",
+      "relation": "similar_to",
+      "pattern": "heap"
+    },
+    {
+      "number": 1801,
+      "title": "Number of Orders in the Backlog",
+      "relation": "similar_to",
+      "pattern": "heap"
+    }
+  ]
+}

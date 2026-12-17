@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1734",
+  "similar": [
+    {
+      "number": 1720,
+      "title": "Decode XORed Array",
+      "relation": "variation_of",
+      "pattern": "XOR decode"
+    },
+    {
+      "number": 268,
+      "title": "Missing Number",
+      "relation": "similar_to",
+      "pattern": "XOR of 1..n"
+    }
+  ]
+}

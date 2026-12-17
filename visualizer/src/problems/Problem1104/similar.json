@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1104",
+  "similar": [
+    {
+      "number": 662,
+      "title": "Maximum Width of Binary Tree",
+      "relation": "similar_to",
+      "pattern": "heap-style indices"
+    },
+    {
+      "number": 222,
+      "title": "Count Complete Tree Nodes",
+      "relation": "similar_to",
+      "pattern": "level ranges"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1225",
+  "similar": [
+    {
+      "number": 180,
+      "title": "Consecutive Numbers",
+      "relation": "similar_to",
+      "pattern": "consecutive row runs"
+    },
+    {
+      "number": 1204,
+      "title": "Last Person to Fit in the Bus",
+      "relation": "similar_to",
+      "pattern": "window functions"
+    }
+  ]
+}

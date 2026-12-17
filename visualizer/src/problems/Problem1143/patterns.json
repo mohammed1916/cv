@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1143",
+  "patterns": [
+    {
+      "name": "Two-string DP",
+      "text": "dp[i][j] is LCS of prefixes.",
+      "subpatterns": [
+        {
+          "name": "Prefix-pair table",
+          "text": "dp of two prefixes builds on smaller prefixes."
+        }
+      ]
+    },
+    {
+      "name": "Match or skip",
+      "text": "Matching chars extend diagonal; otherwise take the better skip.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Plain match-or-skip recursion is exponential."
+    },
+    {
+      "name": "Memo table",
+      "text": "Fill dp over prefix pairs bottom-up."
+    },
+    {
+      "name": "Rolling row",
+      "text": "Keep only the previous row to save space."
+    }
+  ]
+}

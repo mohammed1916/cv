@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1355",
+  "patterns": [
+    {
+      "name": "Group and count",
+      "text": "Aggregate participants per activity with GROUP BY."
+    },
+    {
+      "name": "Exclude extremes",
+      "text": "Compare each count with the overall maximum and minimum using subqueries."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per activity",
+      "text": "Grouping gives each activity's participant total."
+    },
+    {
+      "name": "Find extremes",
+      "text": "Subqueries give the overall largest and smallest totals."
+    },
+    {
+      "name": "Filter both out",
+      "text": "Keep only activities strictly between those extremes."
+    }
+  ]
+}

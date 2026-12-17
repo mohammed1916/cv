@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1274",
+  "patterns": [
+    {
+      "name": "Quadtree divide",
+      "text": "Split the rectangle into four parts and recurse only where the probe reports ships.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pruned recursion",
+      "text": "Stop when the area is a single point or contains nothing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quadtree",
+      "text": "Split rectangles."
+    },
+    {
+      "name": "Prune",
+      "text": "Skip empty areas."
+    }
+  ]
+}

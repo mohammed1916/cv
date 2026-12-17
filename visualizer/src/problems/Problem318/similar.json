@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "318",
+  "similar": [
+    {
+      "number": 1239,
+      "title": "Maximum Length of a Concatenated String with Unique Characters",
+      "relation": "similar_to",
+      "pattern": "letter bitmasks"
+    },
+    {
+      "number": 191,
+      "title": "Number of 1 Bits",
+      "relation": "similar_to",
+      "pattern": "bit manipulation on masks"
+    }
+  ]
+}

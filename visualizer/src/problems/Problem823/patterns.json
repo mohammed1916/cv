@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "823",
+  "patterns": [
+    {
+      "name": "Sorted DP",
+      "text": "dp[x] sums dp[a]*dp[x/a] over divisors a.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash lookups",
+      "text": "Check quotient membership in a map.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try trees",
+      "text": "Exponential construction."
+    },
+    {
+      "name": "Sorted DP",
+      "text": "Count trees per root in sorted order."
+    },
+    {
+      "name": "Hash lookup",
+      "text": "Find factor pairs quickly."
+    }
+  ]
+}

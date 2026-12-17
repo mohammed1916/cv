@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2022",
+  "patterns": [
+    {
+      "name": "Index math",
+      "text": "Row i/n and col i%n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Size check",
+      "text": "Reject when m*n differs from length."
+    },
+    {
+      "name": "Index math",
+      "text": "Place element i at row i/n, column i%n."
+    }
+  ]
+}

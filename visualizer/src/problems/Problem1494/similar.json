@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1494",
+  "similar": [
+    {
+      "number": 1136,
+      "title": "Parallel Courses",
+      "relation": "variation_of",
+      "pattern": "layered prerequisites"
+    },
+    {
+      "number": 698,
+      "title": "Partition to K Equal Sum Subsets",
+      "relation": "similar_to",
+      "pattern": "bitmask DP"
+    }
+  ]
+}

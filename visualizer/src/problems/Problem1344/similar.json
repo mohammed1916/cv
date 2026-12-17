@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1344",
+  "similar": [
+    {
+      "number": 1266,
+      "title": "Minimum Time Visiting All Points",
+      "relation": "similar_to",
+      "pattern": "math"
+    },
+    {
+      "number": 1323,
+      "title": "Maximum 69 Number",
+      "relation": "similar_to",
+      "pattern": "simple"
+    }
+  ]
+}

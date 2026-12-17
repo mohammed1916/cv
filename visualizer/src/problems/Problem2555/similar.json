@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2555",
+  "similar": [
+    {
+      "number": 1031,
+      "title": "Maximum Sum of Two Non-Overlapping Subarrays",
+      "relation": "similar_to",
+      "pattern": "best left window plus current window"
+    }
+  ]
+}

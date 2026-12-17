@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2495",
+  "patterns": [
+    {
+      "name": "Complement counting",
+      "text": "Count all subarrays minus those of only odd numbers."
+    },
+    {
+      "name": "Last even position",
+      "text": "For each end, subarrays starting at or before the latest even are even-product."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each subarray",
+      "text": "Multiplying each subarray is quadratic or worse."
+    },
+    {
+      "name": "Track last even index",
+      "text": "Adding latest even index plus one per position is linear."
+    }
+  ]
+}

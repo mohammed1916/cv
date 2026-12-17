@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "112",
+  "patterns": [
+    {
+      "name": "Remaining target",
+      "text": "Subtract each node value and check zero at a leaf.",
+      "subpatterns": [
+        {
+          "name": "Subtract as you go",
+          "text": "Pass down the remaining target."
+        }
+      ]
+    },
+    {
+      "name": "Root-to-leaf DFS",
+      "text": "Only leaves terminate a valid path.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All paths",
+      "text": "Listing all root-to-leaf sums is wasteful."
+    },
+    {
+      "name": "DFS with remaining",
+      "text": "Check at leaves only."
+    },
+    {
+      "name": "Iterative stack",
+      "text": "Pairs of node and remaining avoid recursion."
+    }
+  ]
+}

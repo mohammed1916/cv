@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1299",
+  "similar": [
+    {
+      "number": 739,
+      "title": "Daily Temperatures",
+      "relation": "similar_to",
+      "pattern": "right-side scanning"
+    },
+    {
+      "number": 503,
+      "title": "Next Greater Element II",
+      "relation": "similar_to",
+      "pattern": "greater-to-right"
+    }
+  ]
+}

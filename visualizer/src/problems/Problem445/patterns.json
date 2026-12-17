@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "445",
+  "patterns": [
+    {
+      "name": "Stacks to reverse",
+      "text": "Pushing both lists' digits onto stacks lets addition start from the least significant digit even though the lists store the most significant first.",
+      "subpatterns": [
+        {
+          "name": "Carry handling",
+          "text": "Keep popping while either stack or a carry remains so a final carry adds a new digit."
+        }
+      ]
+    },
+    {
+      "name": "Head insertion",
+      "text": "Each new sum digit is placed at the front of the result list, so the output comes out in the correct most-significant-first order without reversing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Reverse lists",
+      "text": "Reverse both inputs, add as usual and reverse the result, which modifies the inputs."
+    },
+    {
+      "name": "Use stacks",
+      "text": "Push digits onto stacks so the inputs stay unchanged."
+    },
+    {
+      "name": "Prepend results",
+      "text": "Insert each sum node at the head to produce the answer in order directly."
+    }
+  ]
+}

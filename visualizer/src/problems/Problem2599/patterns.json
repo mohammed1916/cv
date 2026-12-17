@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2599",
+  "patterns": [
+    {
+      "name": "Prefix sum tracking",
+      "text": "Running sum shows when a prefix goes negative.",
+      "subpatterns": []
+    },
+    {
+      "name": "Min-heap regret",
+      "text": "When negative, move the most negative seen element to the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try orders",
+      "text": "Searching placements is exponential."
+    },
+    {
+      "name": "Heap greedy",
+      "text": "Removing the smallest element so far each time fixes the prefix with the fewest moves."
+    }
+  ]
+}

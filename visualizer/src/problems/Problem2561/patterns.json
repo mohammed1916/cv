@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2561",
+  "patterns": [
+    {
+      "name": "Frequency balancing",
+      "text": "Counting combined frequencies shows which values must move and checks that each count is even.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cheap swap via minimum",
+      "text": "A swap can be done directly or through the global minimum twice, so cost is min(value, 2*min).",
+      "subpatterns": [
+        {
+          "name": "Pair smallest with largest",
+          "text": "Sort excess items and match cheap ones against expensive ones."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search swap sequences",
+      "text": "Simulating swaps blindly is exponential."
+    },
+    {
+      "name": "Compute excess lists",
+      "text": "Frequency differences determine exactly which values must change sides."
+    },
+    {
+      "name": "Greedy pricing",
+      "text": "Sorting excesses and pricing each swap by min(x, 2*globalMin) gives the optimal cost."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1261",
+  "patterns": [
+    {
+      "name": "Heap labelling",
+      "text": "Children of value x get 2x+1 and 2x+2, so a DFS restores every value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash set lookup",
+      "text": "Store recovered values in a set to answer find queries in O(1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recover labels",
+      "text": "Assign heap labels."
+    },
+    {
+      "name": "Hash set",
+      "text": "Look up values in O(1)."
+    }
+  ]
+}

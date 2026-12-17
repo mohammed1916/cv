@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "137",
+  "similar": [
+    {
+      "number": 136,
+      "title": "Single Number",
+      "relation": "variation_of",
+      "pattern": "others appear twice"
+    },
+    {
+      "number": 260,
+      "title": "Single Number III",
+      "relation": "variation_of",
+      "pattern": "two singles"
+    }
+  ]
+}

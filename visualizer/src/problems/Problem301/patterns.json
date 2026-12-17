@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "301",
+  "patterns": [
+    {
+      "name": "Level-order BFS over edits",
+      "text": "Explore strings by number of deletions so the first valid level gives the minimum removals.",
+      "subpatterns": [
+        {
+          "name": "Minimum removals",
+          "text": "Count extra opens and closes first."
+        }
+      ]
+    },
+    {
+      "name": "Balance counter",
+      "text": "Track open minus close; a negative balance or leftover opens means the string is invalid.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pruned backtracking",
+      "text": "Precompute how many of each bracket must go, then skip duplicate choices while deleting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS levels",
+      "text": "Generate edits."
+    },
+    {
+      "name": "Counters",
+      "text": "Know how many to remove."
+    },
+    {
+      "name": "Pruned backtracking",
+      "text": "Remove only needed."
+    }
+  ]
+}

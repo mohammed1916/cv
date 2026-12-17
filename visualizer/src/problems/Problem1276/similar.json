@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1276",
+  "similar": [
+    {
+      "number": 1281,
+      "title": "Subtract the Product and Sum of Digits of an Integer",
+      "relation": "similar_to",
+      "pattern": "simple arithmetic"
+    },
+    {
+      "number": 1317,
+      "title": "Convert Integer to the Sum of Two No-Zero Integers",
+      "relation": "similar_to",
+      "pattern": "math construction"
+    }
+  ]
+}

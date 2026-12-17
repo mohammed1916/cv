@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2649",
+  "patterns": [
+    {
+      "name": "Recursive generators",
+      "text": "yield* into subarrays.",
+      "subpatterns": []
+    },
+    {
+      "name": "Explicit stack",
+      "text": "Iterative traversal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flatten first",
+      "text": "Uses extra memory."
+    },
+    {
+      "name": "Lazy generator",
+      "text": "Yields on demand."
+    }
+  ]
+}

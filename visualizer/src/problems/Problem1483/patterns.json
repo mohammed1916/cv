@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1483",
+  "patterns": [
+    {
+      "name": "Binary lifting",
+      "text": "Store 2^j-th ancestors for each node.",
+      "subpatterns": [
+        {
+          "name": "Jump by bits",
+          "text": "Decompose k into powers of two."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk parents",
+      "text": "k steps per query."
+    },
+    {
+      "name": "Jump table",
+      "text": "log k jumps per query."
+    }
+  ]
+}

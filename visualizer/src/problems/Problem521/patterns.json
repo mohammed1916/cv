@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "521",
+  "patterns": [
+    {
+      "name": "Brain-teaser reasoning",
+      "text": "If the strings differ the longer one cannot be a subsequence of the other, so its length is the answer.",
+      "subpatterns": []
+    },
+    {
+      "name": "Equal case",
+      "text": "Identical strings have no uncommon subsequence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Unneeded."
+    },
+    {
+      "name": "Reasoning",
+      "text": "Different strings answer longest."
+    }
+  ]
+}

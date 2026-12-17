@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2175",
+  "similar": [
+    {
+      "number": 178,
+      "title": "Rank Scores",
+      "relation": "similar_to",
+      "pattern": "window ranking"
+    }
+  ]
+}

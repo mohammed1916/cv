@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1455",
+  "similar": [
+    {
+      "number": 14,
+      "title": "Longest Common Prefix",
+      "relation": "similar_to",
+      "pattern": "prefix matching"
+    },
+    {
+      "number": 2185,
+      "title": "Counting Words With a Given Prefix",
+      "relation": "similar_to",
+      "pattern": "prefix test per word"
+    }
+  ]
+}

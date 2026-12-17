@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1149",
+  "patterns": [
+    {
+      "name": "Per viewer-day distinct",
+      "text": "Count distinct articles per viewer per date.",
+      "subpatterns": []
+    },
+    {
+      "name": "Threshold",
+      "text": "Keep viewers whose count exceeds one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per day",
+      "text": "Count distinct articles per viewer and date."
+    },
+    {
+      "name": "Threshold",
+      "text": "Keep viewers above one."
+    }
+  ]
+}

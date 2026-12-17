@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "846",
+  "patterns": [
+    {
+      "name": "Greedy from smallest",
+      "text": "Start groups at the smallest remaining card.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counter map",
+      "text": "Decrement counts for each consecutive value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try groups",
+      "text": "Brute force grouping."
+    },
+    {
+      "name": "Greedy smallest",
+      "text": "Start from the smallest."
+    },
+    {
+      "name": "Counter",
+      "text": "Consume counts."
+    }
+  ]
+}

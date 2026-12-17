@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "677",
+  "similar": [
+    {
+      "number": 208,
+      "title": "Implement Trie",
+      "relation": "similar_to",
+      "pattern": "prefix tree"
+    },
+    {
+      "number": 676,
+      "title": "Implement Magic Dictionary",
+      "relation": "similar_to",
+      "pattern": "trie-backed dictionary"
+    },
+    {
+      "number": 1268,
+      "title": "Search Suggestions System",
+      "relation": "similar_to",
+      "pattern": "prefix lookup"
+    }
+  ]
+}

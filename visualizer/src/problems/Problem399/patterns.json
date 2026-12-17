@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "399",
+  "patterns": [
+    {
+      "name": "Weighted graph search",
+      "text": "Edges carry ratios; a query is the product of weights along a path.",
+      "subpatterns": [
+        {
+          "name": "BFS with product",
+          "text": "Multiply edge weights along the found path."
+        }
+      ]
+    },
+    {
+      "name": "Weighted union-find",
+      "text": "Store ratio to parent and compress paths while multiplying weights.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Edge per equation",
+      "text": "Store each ratio and its inverse."
+    },
+    {
+      "name": "Weighted graph search",
+      "text": "Search from numerator to denominator per query."
+    },
+    {
+      "name": "Weighted union-find",
+      "text": "Keep ratios to roots for near-constant queries."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1136",
+  "patterns": [
+    {
+      "name": "Kahn levels",
+      "text": "Process zero-indegree nodes level by level; levels are semesters.",
+      "subpatterns": [
+        {
+          "name": "Semester layers",
+          "text": "Each Kahn round is one semester."
+        }
+      ]
+    },
+    {
+      "name": "Cycle detection",
+      "text": "If not all nodes are processed, return impossible.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Topological order",
+      "text": "Remove nodes with zero in-degree."
+    },
+    {
+      "name": "Count levels",
+      "text": "Process round by round and detect a cycle if nodes remain."
+    }
+  ]
+}

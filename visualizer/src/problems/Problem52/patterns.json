@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "52",
+  "patterns": [
+    {
+      "name": "Counting instead of listing",
+      "text": "When only the number of solutions matters, increment a counter at each completed branch and skip storing the boards.",
+      "subpatterns": [
+        {
+          "name": "Count leaves only",
+          "text": "Add one when the last row is filled instead of storing boards."
+        }
+      ]
+    },
+    {
+      "name": "Bitmask constraint tracking",
+      "text": "Represent used columns and diagonals as bit sets so each row's safe squares can be found with bitwise operations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List all boards",
+      "text": "Storing full boards wastes memory when only the count is needed."
+    },
+    {
+      "name": "Count with sets",
+      "text": "Backtracking with conflict sets counts solutions."
+    },
+    {
+      "name": "Bitmasks",
+      "text": "Masks give fast free-slot enumeration."
+    }
+  ]
+}

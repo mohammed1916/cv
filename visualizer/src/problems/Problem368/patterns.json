@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "368",
+  "patterns": [
+    {
+      "name": "Sort then chain DP",
+      "text": "After sorting, a larger number extends a chain if divisible by the previous element.",
+      "subpatterns": [
+        {
+          "name": "Divisibility chain",
+          "text": "After sorting, divisibility of the last element implies divisibility of all earlier ones."
+        }
+      ]
+    },
+    {
+      "name": "Parent pointers",
+      "text": "Store the predecessor for each best chain to rebuild the subset.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Checking every subset for pairwise divisibility is exponential."
+    },
+    {
+      "name": "Sort then chain DP",
+      "text": "Extend the longest chain ending at each smaller divisor."
+    },
+    {
+      "name": "Parent pointers",
+      "text": "Record predecessors to rebuild the subset."
+    }
+  ]
+}

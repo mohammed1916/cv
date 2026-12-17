@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2250",
+  "similar": [
+    {
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "relation": "similar_to",
+      "pattern": "sort plus binary search"
+    }
+  ]
+}

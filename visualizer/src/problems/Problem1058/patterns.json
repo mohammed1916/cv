@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1058",
+  "patterns": [
+    {
+      "name": "Floor baseline",
+      "text": "Floor everything first, then decide how many values must be rounded up.",
+      "subpatterns": [
+        {
+          "name": "Fractional ranking",
+          "text": "Choosing which values to round up depends only on their fractional parts."
+        }
+      ]
+    },
+    {
+      "name": "Greedy by fractional part",
+      "text": "Round up the values with the largest fractional parts to minimize added error.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Feasibility bounds",
+      "text": "Floors give the minimum sum and ceilings the maximum; the target must lie between."
+    },
+    {
+      "name": "Greedy ceilings",
+      "text": "Round up the needed number of values with the largest fractions to minimise error."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1531",
+  "patterns": [
+    {
+      "name": "DP with deletions",
+      "text": "State (index, deletions left).",
+      "subpatterns": [
+        {
+          "name": "Group extension",
+          "text": "Extend a run of one char deleting others."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all deletions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Memo",
+      "text": "Cache index, k."
+    },
+    {
+      "name": "Length cost",
+      "text": "Count digits by run length."
+    }
+  ]
+}

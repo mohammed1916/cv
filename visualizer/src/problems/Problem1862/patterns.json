@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1862",
+  "patterns": [
+    {
+      "name": "Frequency prefix sums",
+      "text": "Count values per magnitude and prefix-sum them to count values in any range.",
+      "subpatterns": []
+    },
+    {
+      "name": "Harmonic enumeration over multiples",
+      "text": "For each divisor d, iterate quotient blocks [k*d, (k+1)*d) which totals n log n.",
+      "subpatterns": [
+        {
+          "name": "Quotient blocks",
+          "text": "All numbers in one block share the same floor value."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Divide every pair; quadratic."
+    },
+    {
+      "name": "Count per value",
+      "text": "Group equal values to cut repeated work."
+    },
+    {
+      "name": "Multiples with prefix counts",
+      "text": "Sum block counts times quotient for each distinct divisor."
+    }
+  ]
+}

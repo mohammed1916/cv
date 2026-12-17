@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2048",
+  "patterns": [
+    {
+      "name": "Enumeration",
+      "text": "Generate balanced numbers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan upward",
+      "text": "Check each number."
+    },
+    {
+      "name": "Generate candidates",
+      "text": "Sort and binary search."
+    }
+  ]
+}

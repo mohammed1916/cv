@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "960",
+  "patterns": [
+    {
+      "name": "Complement view",
+      "text": "Minimum deletions equals columns minus the longest keepable chain.",
+      "subpatterns": []
+    },
+    {
+      "name": "Multi-row LIS DP",
+      "text": "Column j can follow i only if every row is non-decreasing from i to j.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try deletions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Keep view",
+      "text": "Choose the most columns to keep."
+    },
+    {
+      "name": "Multi-row LIS",
+      "text": "Keep column j after i only if all rows agree."
+    }
+  ]
+}

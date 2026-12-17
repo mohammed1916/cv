@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "2668",
+  "patterns": [
+    {
+      "name": "Group and maximum",
+      "text": "Grouping rows by employee and taking the largest salary picks the most recent record because salaries only increase.",
+      "subpatterns": [
+        {
+          "name": "Carry identity columns",
+          "text": "Keep name and department fields consistent within each group."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate history rows",
+      "text": "Each employee may appear several times, and only one row per employee must remain in the result.",
+      "subpatterns": [
+        {
+          "name": "Window ranking alternative",
+          "text": "Rank rows per employee by salary descending and keep rank one."
+        }
+      ]
+    },
+    {
+      "name": "Deterministic ordering",
+      "text": "The final rows are sorted by employee id to give a stable output.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Return all rows",
+      "text": "Selecting everything keeps outdated duplicate salary rows."
+    },
+    {
+      "name": "Aggregate per employee",
+      "text": "Group by employee fields and keep the maximum salary for one row each."
+    },
+    {
+      "name": "Order the output",
+      "text": "Sort by employee id so the result order is defined."
+    }
+  ]
+}

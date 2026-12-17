@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1111",
+  "patterns": [
+    {
+      "name": "Depth parity split",
+      "text": "Assign brackets by depth parity to halve max depth.",
+      "subpatterns": [
+        {
+          "name": "Depth parity",
+          "text": "Alternating parentheses by depth halves the maximum nesting."
+        }
+      ]
+    },
+    {
+      "name": "Running depth",
+      "text": "Track depth as you scan to label each bracket.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track depth",
+      "text": "Compute current depth while scanning."
+    },
+    {
+      "name": "Parity split",
+      "text": "Assign each parenthesis to a group by depth parity."
+    }
+  ]
+}

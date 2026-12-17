@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "551",
+  "patterns": [
+    {
+      "name": "Single pass counting",
+      "text": "Walk the record once, keeping a running total of absences and the length of the current run of lates, since both rules can be checked from those two counters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Early exit",
+      "text": "Return false the moment absences or consecutive lates cross their limits, which avoids scanning the rest of the record unnecessarily.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count each rule separately",
+      "text": "Counting absences in one pass and searching for a late triple in another is correct but scans twice."
+    },
+    {
+      "name": "Combine counters in one pass",
+      "text": "Tracking both counters together checks both rules in a single scan."
+    },
+    {
+      "name": "Early exit on violation",
+      "text": "Stopping as soon as a rule breaks saves work on clearly invalid records."
+    }
+  ]
+}

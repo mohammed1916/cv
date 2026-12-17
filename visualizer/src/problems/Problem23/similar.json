@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "23",
+  "similar": [
+    { "number": 21, "title": "Merge Two Sorted Lists", "relation": "variation_of", "pattern": "the two-list special case of this merge" },
+    { "number": 215, "title": "Kth Largest Element in an Array", "relation": "similar_to", "pattern": "a bounded heap that always exposes the next candidate" },
+    { "number": 378, "title": "Kth Smallest Element in a Sorted Matrix", "relation": "similar_to", "pattern": "a heap over several sorted sequences" }
+  ]
+}

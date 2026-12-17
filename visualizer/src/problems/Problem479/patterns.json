@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "479",
+  "patterns": [
+    {
+      "name": "Build palindromes from the top half",
+      "text": "Generate candidates in descending order by mirroring a left half.",
+      "subpatterns": []
+    },
+    {
+      "name": "Factor check",
+      "text": "Test divisors from the largest n-digit value downward until one fits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Multiply all pairs",
+      "text": "Too slow."
+    },
+    {
+      "name": "Build palindromes from the top",
+      "text": "Try largest first."
+    },
+    {
+      "name": "Factor check",
+      "text": "Find a valid factor."
+    }
+  ]
+}

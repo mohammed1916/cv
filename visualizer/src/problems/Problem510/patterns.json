@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "510",
+  "patterns": [
+    {
+      "name": "Right subtree leftmost",
+      "text": "If the node has a right child, its inorder successor is the leftmost node of that right subtree, the smallest larger value.",
+      "subpatterns": [
+        {
+          "name": "Descend left",
+          "text": "Step into the right child once and then follow left links until none remain."
+        }
+      ]
+    },
+    {
+      "name": "Climb parents",
+      "text": "Otherwise walk up parent links until arriving from a left child; that parent is the successor, and reaching the root means there is none.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find root and traverse",
+      "text": "Climbing to the root and doing a full inorder walk finds the successor in linear time."
+    },
+    {
+      "name": "Use right subtree",
+      "text": "When a right child exists, its leftmost node answers directly."
+    },
+    {
+      "name": "Climb via parents",
+      "text": "Otherwise climbing until coming from a left child finds the successor in height time."
+    }
+  ]
+}

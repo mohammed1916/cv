@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1649",
+  "patterns": [
+    {
+      "name": "Fenwick tree counting",
+      "text": "A tree indexed by value returns how many inserted elements are smaller or larger in log time.",
+      "subpatterns": [
+        {
+          "name": "Strictly smaller and strictly larger",
+          "text": "Equal values count toward neither side, so two prefix queries are needed."
+        }
+      ]
+    },
+    {
+      "name": "Choose the cheaper side",
+      "text": "Each insertion costs the minimum of the smaller count and the larger count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Insert into a list",
+      "text": "Linear insertion and counting costs quadratic time."
+    },
+    {
+      "name": "Fenwick tree over values",
+      "text": "Prefix counts give each insertion's cost in logarithmic time."
+    }
+  ]
+}

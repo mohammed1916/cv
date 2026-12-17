@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1138",
+  "patterns": [
+    {
+      "name": "Letter to coordinates",
+      "text": "Compute row and column via division and modulo.",
+      "subpatterns": []
+    },
+    {
+      "name": "Safe move order",
+      "text": "Move up and left before down and right to avoid the short last row.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Grid coordinates",
+      "text": "Map each letter to its row and column."
+    },
+    {
+      "name": "Safe move order",
+      "text": "Move up and left before down and right to avoid the short last row."
+    }
+  ]
+}

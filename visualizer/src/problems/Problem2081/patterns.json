@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2081",
+  "patterns": [
+    {
+      "name": "Palindrome generation",
+      "text": "Build base-10 palindromes in increasing order by length.",
+      "subpatterns": [
+        {
+          "name": "Mirror half",
+          "text": "Create from the first half."
+        }
+      ]
+    },
+    {
+      "name": "Base conversion check",
+      "text": "Test each in base k."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan integers",
+      "text": "Too slow."
+    },
+    {
+      "name": "Generate palindromes",
+      "text": "Only check palindromic decimals in order."
+    }
+  ]
+}

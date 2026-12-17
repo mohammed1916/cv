@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1855",
+  "patterns": [
+    {
+      "name": "Two pointers on non-increasing arrays",
+      "text": "Because both arrays are sorted downwards, the valid partner pointer only moves forward.",
+      "subpatterns": [
+        {
+          "name": "Advance the lagging pointer",
+          "text": "Move i when it cannot pair, else extend j for a wider distance."
+        }
+      ]
+    },
+    {
+      "name": "Binary search alternative",
+      "text": "For each i, binary search the last j in the second array still large enough.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every pair",
+      "text": "Check all index pairs; quadratic."
+    },
+    {
+      "name": "Binary search per index",
+      "text": "Use sortedness to find the farthest partner in log time."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Monotonic movement of both indices gives linear time."
+    }
+  ]
+}

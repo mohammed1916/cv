@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "975",
+  "similar": [
+    {
+      "number": 503,
+      "title": "Next Greater Element II",
+      "relation": "similar_to",
+      "pattern": "next greater with stack"
+    },
+    {
+      "number": 1340,
+      "title": "Jump Game V",
+      "relation": "similar_to",
+      "pattern": "jump reachability DP"
+    }
+  ]
+}

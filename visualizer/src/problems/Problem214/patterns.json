@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "214",
+  "patterns": [
+    {
+      "name": "KMP failure function",
+      "text": "Build prefix function on s + sep + reverse(s) to find the longest palindromic prefix.",
+      "subpatterns": [
+        {
+          "name": "Longest palindromic prefix",
+          "text": "Find the longest prefix that is a palindrome."
+        }
+      ]
+    },
+    {
+      "name": "Prepend reversed tail",
+      "text": "Reverse the non-palindromic suffix and add it to the front.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every prefix",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Reverse compare",
+      "text": "Still quadratic."
+    },
+    {
+      "name": "KMP failure",
+      "text": "Linear prefix finding."
+    }
+  ]
+}

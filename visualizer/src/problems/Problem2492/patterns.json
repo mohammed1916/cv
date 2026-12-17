@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2492",
+  "patterns": [
+    {
+      "name": "Connected component",
+      "text": "Everything reachable from city 1 can be used on the walk."
+    },
+    {
+      "name": "Minimum over component edges",
+      "text": "The answer is the smallest weight of any road inside that component.",
+      "subpatterns": [
+        {
+          "name": "BFS or union-find",
+          "text": "Either traversal or DSU identifies the component."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Shortest path thinking",
+      "text": "Treating it as Dijkstra misses that roads can be reused."
+    },
+    {
+      "name": "Component minimum",
+      "text": "Taking the minimum edge in city 1's component is linear."
+    }
+  ]
+}

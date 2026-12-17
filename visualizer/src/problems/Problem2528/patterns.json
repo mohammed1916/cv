@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2528",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Search for the largest minimum power achievable with the extra stations."
+    },
+    {
+      "name": "Greedy placement",
+      "text": "Place needed stations as far right as their range allows, tracked with a difference array."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try placements",
+      "text": "Distributing stations exhaustively is exponential."
+    },
+    {
+      "name": "Greedy check",
+      "text": "A linear sweep with a difference array verifies each candidate."
+    }
+  ]
+}

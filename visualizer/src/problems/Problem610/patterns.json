@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "610",
+  "patterns": [
+    {
+      "name": "Triangle inequality",
+      "text": "Every pair of sides must sum to more than the third.",
+      "subpatterns": []
+    },
+    {
+      "name": "CASE output",
+      "text": "Return a yes/no label per row with CASE.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check sides",
+      "text": "Simple."
+    },
+    {
+      "name": "Triangle inequality",
+      "text": "Rule."
+    },
+    {
+      "name": "CASE output",
+      "text": "Label."
+    }
+  ]
+}

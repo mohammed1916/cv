@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "2685",
+  "patterns": [
+    {
+      "name": "Component discovery",
+      "text": "Use DFS, BFS or union-find to group vertices into connected components.",
+      "subpatterns": [
+        {
+          "name": "Union-find with sizes",
+          "text": "Tracking component size alongside the root makes later checks direct."
+        }
+      ]
+    },
+    {
+      "name": "Completeness by edge count",
+      "text": "A component with v vertices is complete exactly when it holds v(v-1)/2 edges.",
+      "subpatterns": [
+        {
+          "name": "Degree check",
+          "text": "Equivalently every vertex in the component has degree v-1."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every vertex pair",
+      "text": "Testing all pairs inside each component is quadratic per component."
+    },
+    {
+      "name": "Count edges per component",
+      "text": "Comparing the edge total with v(v-1)/2 verifies completeness in linear time."
+    }
+  ]
+}

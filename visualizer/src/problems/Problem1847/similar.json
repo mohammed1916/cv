@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1847",
+  "similar": [
+    {
+      "number": 1818,
+      "title": "Minimum Absolute Sum Difference",
+      "relation": "similar_to",
+      "pattern": "nearest"
+    },
+    {
+      "number": 1707,
+      "title": "Maximum XOR With an Element From Array",
+      "relation": "similar_to",
+      "pattern": "offline queries"
+    }
+  ]
+}

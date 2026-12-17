@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2744",
+  "patterns": [
+    {
+      "name": "Hash set of seen strings",
+      "text": "For each word check whether its reverse was seen earlier, and count a pair if so.",
+      "subpatterns": [
+        {
+          "name": "Distinct words",
+          "text": "Because words are distinct, each reverse match forms exactly one pair."
+        }
+      ]
+    },
+    {
+      "name": "Palindrome edge case",
+      "text": "A two-letter palindrome would match itself, but distinctness prevents double counting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "A double loop checks each pair in quadratic time."
+    },
+    {
+      "name": "Seen set",
+      "text": "Looking up reverses in a set gives linear time."
+    }
+  ]
+}

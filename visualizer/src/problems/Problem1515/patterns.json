@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1515",
+  "patterns": [
+    {
+      "name": "Convex optimisation",
+      "text": "Geometric median via iterative search.",
+      "subpatterns": [
+        {
+          "name": "Shrinking step search",
+          "text": "Move towards lower cost, halve the step."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Grid scan",
+      "text": "Imprecise."
+    },
+    {
+      "name": "Gradient/step descent",
+      "text": "Converges to the minimum."
+    }
+  ]
+}

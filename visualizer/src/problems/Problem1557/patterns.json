@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "1557",
+  "patterns": [
+    {
+      "name": "In-degree zero sources",
+      "text": "In a directed acyclic graph, every node with an incoming edge is reachable from some source, so exactly the zero in-degree nodes are required.",
+      "subpatterns": [
+        {
+          "name": "Necessity",
+          "text": "A node with no incoming edge can only be reached by starting there."
+        },
+        {
+          "name": "Sufficiency",
+          "text": "Following edges backwards from any node ends at a source because there are no cycles."
+        }
+      ]
+    },
+    {
+      "name": "Edge scan marking",
+      "text": "One pass over the edges marks every destination, and unmarked nodes form the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets of starts",
+      "text": "Searching for the smallest set of start nodes by reachability is exponential."
+    },
+    {
+      "name": "Reason about sources",
+      "text": "Observing that sources are mandatory and sufficient removes all search."
+    },
+    {
+      "name": "Mark destinations",
+      "text": "A single linear pass over edges produces the answer."
+    }
+  ]
+}

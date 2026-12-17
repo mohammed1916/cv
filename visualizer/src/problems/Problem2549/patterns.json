@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2549",
+  "patterns": [
+    {
+      "name": "Key observation",
+      "text": "n modulo n-1 is one, so n-1 always joins the board."
+    },
+    {
+      "name": "Closure",
+      "text": "Repeating the argument adds every number down to 2."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Running the process works."
+    },
+    {
+      "name": "Formula",
+      "text": "The answer is n-1, or 1 when n is 1."
+    }
+  ]
+}

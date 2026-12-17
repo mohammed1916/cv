@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1896",
+  "patterns": [
+    {
+      "name": "Expression parsing with a stack",
+      "text": "Build values for parenthesised subexpressions.",
+      "subpatterns": []
+    },
+    {
+      "name": "DP of value and flip cost",
+      "text": "Each subexpression keeps its value and minimum cost to flip it.",
+      "subpatterns": [
+        {
+          "name": "Operator change cases",
+          "text": "Flipping may change the operator or one operand."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all edits",
+      "text": "Exponential."
+    },
+    {
+      "name": "Cost pair per node",
+      "text": "Combine children with rules for & and "
+    }
+  ]
+}

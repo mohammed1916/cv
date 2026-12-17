@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "393",
+  "patterns": [
+    {
+      "name": "Leading bit mask",
+      "text": "Counting the leading one bits of a byte tells you whether it is a single byte or the start of a two, three or four byte character.",
+      "subpatterns": [
+        {
+          "name": "Mask and compare",
+          "text": "Compare the byte against masks like 0xE0 and 0xF0 to classify how many continuation bytes are expected."
+        }
+      ]
+    },
+    {
+      "name": "Continuation counter",
+      "text": "Keep a counter of the continuation bytes still owed, and require each following byte to start with the bits 10 until the counter reaches zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reject invalid leaders",
+      "text": "A lone continuation byte or a leader with five or more ones is invalid, and the data must end with no continuation bytes still owed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Interpret bytes ad hoc",
+      "text": "Checking each case separately with nested conditions is error-prone and misses edge cases."
+    },
+    {
+      "name": "Leading bit mask",
+      "text": "Using the count of leading ones decides how many continuation bytes must follow."
+    },
+    {
+      "name": "Continuation counter",
+      "text": "Decrementing a counter on each 10-prefixed byte validates characters in a single pass."
+    },
+    {
+      "name": "Final state check",
+      "text": "Requiring the counter to be zero at the end catches truncated characters."
+    }
+  ]
+}

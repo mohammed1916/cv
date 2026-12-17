@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2632",
+  "similar": [
+    {
+      "number": 2629,
+      "title": "Function Composition",
+      "relation": "similar_to",
+      "pattern": "function transformation"
+    }
+  ]
+}

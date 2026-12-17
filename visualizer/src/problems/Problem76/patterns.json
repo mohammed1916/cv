@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "76",
+  "patterns": [
+    {
+      "name": "Sliding window with need counts",
+      "text": "Track how many of each required character are still missing inside the window. Expand the right edge until every requirement is met, then record the window.",
+      "subpatterns": [
+        {
+          "name": "Formed count",
+          "text": "Track how many required letters are fully satisfied."
+        }
+      ]
+    },
+    {
+      "name": "Shrink while valid",
+      "text": "Once the window is valid, move the left edge inward to look for a shorter valid window. Stop shrinking the moment a requirement would break.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All windows",
+      "text": "Checking every substring is cubic."
+    },
+    {
+      "name": "Expand and test",
+      "text": "Re-checking counts each step is slow."
+    },
+    {
+      "name": "Expand and shrink",
+      "text": "Shrink the window while it stays valid for linear time."
+    }
+  ]
+}

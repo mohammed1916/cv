@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2458",
+  "patterns": [
+    {
+      "name": "Tree DFS precomputation",
+      "text": "Compute depth and subtree height of every node once.",
+      "subpatterns": [
+        {
+          "name": "Euler tour order",
+          "text": "Record entry order so a subtree becomes a contiguous range."
+        }
+      ]
+    },
+    {
+      "name": "Prefix and suffix maxima",
+      "text": "The tree height without a subtree is the best depth outside its range, found from prefix and suffix maxima.",
+      "subpatterns": [
+        {
+          "name": "Top-two heights per level",
+          "text": "Alternatively keep the two tallest per level to answer each removal."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per query",
+      "text": "Removing the subtree and measuring height again costs linear time per query."
+    },
+    {
+      "name": "Precompute depth and height",
+      "text": "Knowing each node's depth and height lets a query reason about what remains."
+    },
+    {
+      "name": "Outside-range maxima",
+      "text": "Prefix and suffix maxima over the traversal answer each query in constant time."
+    }
+  ]
+}

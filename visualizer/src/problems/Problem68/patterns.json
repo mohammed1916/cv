@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "68",
+  "patterns": [
+    {
+      "name": "Greedy line filling",
+      "text": "Add words to the current line while they still fit, then start a new line, which decides each line's contents in one pass.",
+      "subpatterns": [
+        {
+          "name": "Pack words greedily",
+          "text": "Add words while they fit with one space each."
+        }
+      ]
+    },
+    {
+      "name": "Distribute spare space",
+      "text": "Divide the leftover spaces among the gaps of a line, giving the extra spaces to the leftmost gaps.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pack lines",
+      "text": "Decide which words share a line."
+    },
+    {
+      "name": "Spread spaces",
+      "text": "Distribute extra spaces left-heavy across gaps."
+    },
+    {
+      "name": "Special last line",
+      "text": "Left-justify the final line and single-word lines."
+    }
+  ]
+}

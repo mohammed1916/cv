@@ -597,8 +597,16 @@ function PatternsScene({ template, problemNumber }) {
       {comparison.sections.map(item => <span key={item.id} className="template-stage__pattern-tile" data-section={item.id} data-status={item.status === 'shared' ? 'shared' : 'changed'} title={item.title}>{item.title}</span>)}
     </div>}
     <div className="template-stage__pattern-tiles" data-view="shared" aria-label="Shared patterns">
-      {(template.patterns ?? []).map(item => <span key={item.name} className="template-stage__pattern-tile" data-status="shared" title={item.name}>{item.name}</span>)}
+      {(template.patterns ?? []).map(item => <span key={item.name} className="template-stage__pattern-group">
+        <span className="template-stage__pattern-tile" data-status="shared" title={item.text ?? item.name}>{item.name}</span>
+        {(item.subpatterns ?? []).map(sub => <span key={sub.name} className="template-stage__pattern-sub" title={sub.text ?? sub.name}>{sub.name}</span>)}
+      </span>)}
     </div>
+    {template.mastery?.length > 0 && <ol className="template-stage__mastery" aria-label="Mastery progression">
+      {template.mastery.map((step, i) => <li key={step.name} className="template-stage__mastery-step" title={step.text}>
+        <span className="template-stage__mastery-level">{i + 1}</span>{step.name}
+      </li>)}
+    </ol>}
   </div>;
 }
 

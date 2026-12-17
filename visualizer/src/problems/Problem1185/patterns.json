@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1185",
+  "patterns": [
+    {
+      "name": "Days since anchor",
+      "text": "Count days from a known reference date, handling leap years.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modulo seven",
+      "text": "The weekday is the offset modulo 7 from the anchor weekday.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Days since anchor",
+      "text": "Count days from a known date."
+    },
+    {
+      "name": "Modulo seven",
+      "text": "Map to a weekday."
+    }
+  ]
+}

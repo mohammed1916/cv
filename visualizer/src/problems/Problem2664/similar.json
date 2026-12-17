@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2664",
+  "similar": [
+    {
+      "number": 2596,
+      "title": "Check Knight Tour Configuration",
+      "relation": "similar_to",
+      "pattern": "knight moves visiting every cell once"
+    },
+    {
+      "number": 51,
+      "title": "N-Queens",
+      "relation": "similar_to",
+      "pattern": "board backtracking with undo"
+    }
+  ]
+}

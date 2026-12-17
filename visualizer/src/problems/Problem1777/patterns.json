@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1777",
+  "patterns": [
+    {
+      "name": "Pivot",
+      "text": "Turn store rows into columns with conditional aggregation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "One query per store",
+      "text": "Repetitive joins."
+    },
+    {
+      "name": "Group with CASE",
+      "text": "One pass produces each column."
+    }
+  ]
+}

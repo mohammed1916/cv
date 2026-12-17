@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1573",
+  "patterns": [
+    {
+      "name": "Count ones",
+      "text": "Each piece must contain one third of the ones, so the total count decides feasibility.",
+      "subpatterns": [
+        {
+          "name": "Not divisible by three",
+          "text": "The answer is zero when the ones cannot be split evenly."
+        }
+      ]
+    },
+    {
+      "name": "Gap products",
+      "text": "The number of ways equals the choices for each cut, which are the zero gaps between the k-th and (k+1)-th ones.",
+      "subpatterns": [
+        {
+          "name": "Gap after k and 2k",
+          "text": "Multiply the gap lengths after the k-th and 2k-th ones."
+        }
+      ]
+    },
+    {
+      "name": "All-zero combinatorics",
+      "text": "With no ones, any two cut positions work, giving C(n-1, 2) ways.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all cut pairs",
+      "text": "Checking every pair of cuts is quadratic."
+    },
+    {
+      "name": "Count ones per third",
+      "text": "Knowing each part needs total/3 ones restricts the cut positions."
+    },
+    {
+      "name": "Multiply gap sizes",
+      "text": "Multiplying the two gap widths modulo the prime gives O(n)."
+    }
+  ]
+}

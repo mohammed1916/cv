@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "861",
+  "patterns": [
+    {
+      "name": "Leading bit greedy",
+      "text": "Flip any row whose first bit is zero, since the leftmost column dominates the value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Column majority",
+      "text": "For later columns flip when zeros outnumber ones.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try flips",
+      "text": "Exponential."
+    },
+    {
+      "name": "Leading bit",
+      "text": "Ensure first column ones."
+    },
+    {
+      "name": "Column majority",
+      "text": "Flip columns."
+    }
+  ]
+}

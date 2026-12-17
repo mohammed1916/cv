@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1144",
+  "similar": [
+    {
+      "number": 376,
+      "title": "Wiggle Subsequence",
+      "relation": "similar_to",
+      "pattern": "alternating pattern"
+    },
+    {
+      "number": 280,
+      "title": "Wiggle Sort",
+      "relation": "similar_to",
+      "pattern": "zigzag arrangement"
+    }
+  ]
+}

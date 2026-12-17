@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "899",
+  "patterns": [
+    {
+      "name": "Case split",
+      "text": "With one move allowed only rotations are reachable; otherwise any permutation is.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sorting",
+      "text": "When k exceeds one the answer is the sorted string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try moves",
+      "text": "Brute."
+    },
+    {
+      "name": "Case split",
+      "text": "k>1 sorts."
+    }
+  ]
+}

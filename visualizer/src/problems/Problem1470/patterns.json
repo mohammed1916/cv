@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1470",
+  "patterns": [
+    {
+      "name": "Index interleaving",
+      "text": "Output alternates between the two halves.",
+      "subpatterns": [
+        {
+          "name": "Two pointers",
+          "text": "Read index i and i+n together."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build new array",
+      "text": "Append x_i then y_i."
+    },
+    {
+      "name": "In-place encoding",
+      "text": "Optional: pack two values per slot to avoid extra space."
+    }
+  ]
+}

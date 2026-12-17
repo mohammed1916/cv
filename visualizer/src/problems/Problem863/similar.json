@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "863",
+  "similar": [
+    {
+      "number": 1740,
+      "title": "Find Distance in a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "tree distances"
+    },
+    {
+      "number": 2385,
+      "title": "Amount of Time for Binary Tree to Be Infected",
+      "relation": "variation_of",
+      "pattern": "BFS from a tree node"
+    },
+    {
+      "number": 742,
+      "title": "Closest Leaf in a Binary Tree",
+      "relation": "variation_of",
+      "pattern": "tree as undirected graph"
+    }
+  ]
+}

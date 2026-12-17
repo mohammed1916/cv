@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "436",
+  "patterns": [
+    {
+      "name": "Sort starts with indices",
+      "text": "Pairing each start value with its original index and sorting them allows searching by value while still reporting the right position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search lower bound",
+      "text": "For each interval the answer is the first sorted start not smaller than its end, found by binary search, or minus one when none exists.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer alternative",
+          "text": "Sorting ends too lets a single sweep match ends to starts without separate searches."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for each interval",
+      "text": "Check every other interval's start for each end, which is quadratic."
+    },
+    {
+      "name": "Sort the starts",
+      "text": "Sort start points once while remembering indices."
+    },
+    {
+      "name": "Binary search each end",
+      "text": "Look up the smallest qualifying start in logarithmic time per interval."
+    }
+  ]
+}

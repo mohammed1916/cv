@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2714",
+  "patterns": [
+    {
+      "name": "Dijkstra on expanded states",
+      "text": "The state becomes node plus hops used, and the usual priority queue relaxation runs over this layered graph.",
+      "subpatterns": [
+        {
+          "name": "Normal edge",
+          "text": "Taking an edge at full weight keeps the hop count unchanged."
+        },
+        {
+          "name": "Free hop edge",
+          "text": "Taking an edge at zero cost increases the hop count by one if hops remain."
+        }
+      ]
+    },
+    {
+      "name": "Answer over all layers",
+      "text": "The destination may be reached with any number of hops up to k, so the minimum across those layers is reported.",
+      "subpatterns": [
+        {
+          "name": "Early stop on pop",
+          "text": "The first time the destination is popped, its distance is already optimal."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain Dijkstra",
+      "text": "Ignoring hops misses the zero-cost options."
+    },
+    {
+      "name": "Try every hop subset",
+      "text": "Enumerating which edges become free is exponential."
+    },
+    {
+      "name": "Layered state graph",
+      "text": "Adding hops used to the state lets one Dijkstra handle all choices in time proportional to k times edges log."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "941",
+  "patterns": [
+    {
+      "name": "Climb then descend",
+      "text": "Walk up, then down, and check end reached.",
+      "subpatterns": []
+    },
+    {
+      "name": "Edge peaks",
+      "text": "Peak cannot be first or last.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check",
+      "text": "Climb then descend."
+    },
+    {
+      "name": "Edges",
+      "text": "Peak not ends."
+    }
+  ]
+}

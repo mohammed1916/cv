@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "537",
+  "similar": [
+    {
+      "number": 43,
+      "title": "Multiply Strings",
+      "relation": "similar_to",
+      "pattern": "arithmetic on string input"
+    },
+    {
+      "number": 592,
+      "title": "Fraction Addition and Subtraction",
+      "relation": "similar_to",
+      "pattern": "parse and compute formatted numbers"
+    }
+  ]
+}

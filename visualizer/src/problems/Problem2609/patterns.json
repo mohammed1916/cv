@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2609",
+  "patterns": [
+    {
+      "name": "Run-length counting",
+      "text": "Track consecutive zeros followed by consecutive ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Balanced length",
+      "text": "A balanced block length is twice the min of the two runs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Checking every substring is O(n^3)."
+    },
+    {
+      "name": "Run counting",
+      "text": "Linear scan with two counters gives O(n)."
+    }
+  ]
+}

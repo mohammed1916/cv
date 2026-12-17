@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "998",
+  "patterns": [
+    {
+      "name": "Right-spine insertion",
+      "text": "Appended value descends the right spine until it exceeds a node.",
+      "subpatterns": []
+    },
+    {
+      "name": "New root case",
+      "text": "If larger than the root, it becomes root with old tree on its left.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild",
+      "text": "Construct new tree."
+    },
+    {
+      "name": "Insert spine",
+      "text": "Adjust right path."
+    }
+  ]
+}

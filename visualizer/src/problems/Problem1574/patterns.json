@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1574",
+  "patterns": [
+    {
+      "name": "Sorted prefix and suffix",
+      "text": "The kept parts must be a non-decreasing prefix and a non-decreasing suffix, so their longest versions are found first.",
+      "subpatterns": [
+        {
+          "name": "Boundary detection",
+          "text": "Walk from each end while order holds."
+        }
+      ]
+    },
+    {
+      "name": "Two-pointer bridging",
+      "text": "For each prefix end, advance the suffix pointer until it can follow the prefix, minimising the removed middle.",
+      "subpatterns": [
+        {
+          "name": "Monotone suffix pointer",
+          "text": "The suffix start only moves right as the prefix grows."
+        }
+      ]
+    },
+    {
+      "name": "Edge options",
+      "text": "Removing everything after the prefix or before the suffix are candidates too.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every removal",
+      "text": "Checking all subarrays for sortedness is cubic or quadratic."
+    },
+    {
+      "name": "Find sorted ends",
+      "text": "The longest sorted prefix and suffix bound every valid answer."
+    },
+    {
+      "name": "Bridge with two pointers",
+      "text": "Merging prefix and suffix with a moving pointer gives O(n)."
+    }
+  ]
+}

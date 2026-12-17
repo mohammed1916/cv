@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2711",
+  "similar": [
+    {
+      "number": 1329,
+      "title": "Sort the Matrix Diagonally",
+      "relation": "similar_to",
+      "pattern": "processing each top-left to bottom-right diagonal"
+    },
+    {
+      "number": 498,
+      "title": "Diagonal Traverse",
+      "relation": "similar_to",
+      "pattern": "diagonal indexing in a grid"
+    }
+  ]
+}

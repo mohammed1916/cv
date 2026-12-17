@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "426",
+  "patterns": [
+    {
+      "name": "Inorder linking",
+      "text": "An inorder traversal of a binary search tree visits values in sorted order, so linking each node to the previously visited one produces the sorted list.",
+      "subpatterns": [
+        {
+          "name": "Track previous node",
+          "text": "Keep a reference to the last visited node and set its right pointer and the current left pointer."
+        }
+      ]
+    },
+    {
+      "name": "Close the circle",
+      "text": "After the traversal the first and last nodes must point to each other so the list becomes circular, and an empty tree simply returns nothing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect then link",
+      "text": "Store nodes in an array via traversal and link neighbours afterwards, using linear extra space."
+    },
+    {
+      "name": "Link during traversal",
+      "text": "Connect each node to its predecessor while visiting so no array is needed."
+    },
+    {
+      "name": "Join head and tail",
+      "text": "Finish by linking the first and last nodes to make the list circular."
+    }
+  ]
+}

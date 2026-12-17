@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "118",
+  "patterns": [
+    {
+      "name": "Row from previous row",
+      "text": "Each inner value is the sum of the two above it.",
+      "subpatterns": [
+        {
+          "name": "Adjacent sums",
+          "text": "Each inner value sums two values above."
+        }
+      ]
+    },
+    {
+      "name": "Fixed edges",
+      "text": "Every row starts and ends with one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Formula per value",
+      "text": "Computing binomials individually is slow."
+    },
+    {
+      "name": "Row from previous",
+      "text": "Building each row from the last is natural."
+    },
+    {
+      "name": "Fixed edges",
+      "text": "Ones on both ends complete each row."
+    }
+  ]
+}

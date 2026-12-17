@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1469",
+  "patterns": [
+    {
+      "name": "Tree traversal",
+      "text": "Visit each node and inspect its children.",
+      "subpatterns": [
+        {
+          "name": "Single-child detection",
+          "text": "Record the child when exactly one exists."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Visit nodes",
+      "text": "Any traversal works."
+    },
+    {
+      "name": "Check child count",
+      "text": "Collect lone children from parents with one child."
+    }
+  ]
+}

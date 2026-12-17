@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2363",
+  "patterns": [
+    {
+      "name": "Hash accumulation",
+      "text": "Add weights for each value from both lists into one map."
+    },
+    {
+      "name": "Sorted output",
+      "text": "Sort the merged entries by value to produce the required order.",
+      "subpatterns": [
+        {
+          "name": "Counting array",
+          "text": "Values are small, so an indexed array also avoids sorting."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Match items by nested search",
+      "text": "Searching the second list for each item is quadratic."
+    },
+    {
+      "name": "Sum weights in a map",
+      "text": "One map merges both lists in linear time."
+    },
+    {
+      "name": "Emit by sorted key",
+      "text": "Sorting the keys, or using an indexed array, produces ordered output."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1580",
+  "patterns": [
+    {
+      "name": "Effective height preprocessing",
+      "text": "Each room's usable height is limited by the lowest room on its path, so cap it by the prefix minimum from whichever side is better.",
+      "subpatterns": [
+        {
+          "name": "Two-sided prefix minimum",
+          "text": "Compute minima from the left and from the right and keep the larger for each room."
+        }
+      ]
+    },
+    {
+      "name": "Greedy sorted matching",
+      "text": "Sort boxes and effective heights and match the smallest boxes to the smallest rooms to fit as many boxes as possible.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer assignment",
+          "text": "Walk both sorted lists, placing a box whenever it fits the current room."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate pushes",
+      "text": "Trying every order and entry side for boxes is combinatorial."
+    },
+    {
+      "name": "Reduce rooms to effective heights",
+      "text": "Taking the better of the left and right prefix minima turns the warehouse into a set of independent slots."
+    },
+    {
+      "name": "Sort and greedily match",
+      "text": "Pairing sorted boxes with sorted effective heights counts the maximum boxes in n log n time."
+    }
+  ]
+}

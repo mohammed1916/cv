@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2536",
+  "patterns": [
+    {
+      "name": "2D difference array",
+      "text": "Mark the four corners of each rectangle increment."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Two prefix passes recover the final matrix."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Increment directly",
+      "text": "Updating every cell per query is slow."
+    },
+    {
+      "name": "Difference marks",
+      "text": "Constant work per query plus one prefix pass is efficient."
+    }
+  ]
+}

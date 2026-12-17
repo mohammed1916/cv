@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1956",
+  "patterns": [
+    {
+      "name": "Binary search on time",
+      "text": "If day d works then later days work, so search the earliest day.",
+      "subpatterns": []
+    },
+    {
+      "name": "Chebyshev geometry",
+      "text": "Spread is a diamond, so rotate coordinates to turn it into squares.",
+      "subpatterns": [
+        {
+          "name": "Candidate points",
+          "text": "Test intersection points of square boundaries."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every grid cell per day",
+      "text": "Far too slow."
+    },
+    {
+      "name": "Binary search days",
+      "text": "Reduce to a feasibility check per day."
+    },
+    {
+      "name": "Rotated squares check",
+      "text": "Check whether k diamonds share a point via rotated rectangles."
+    }
+  ]
+}

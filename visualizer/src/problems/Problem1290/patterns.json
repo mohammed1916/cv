@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1290",
+  "patterns": [
+    {
+      "name": "Shift accumulate",
+      "text": "value = value*2 + bit for each node.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "Walk the list once from head to tail.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Shift",
+      "text": "Multiply by two and add."
+    },
+    {
+      "name": "Single pass",
+      "text": "Walk the list."
+    }
+  ]
+}

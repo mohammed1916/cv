@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1711",
+  "patterns": [
+    {
+      "name": "Power-of-two complements",
+      "text": "For each item try 22 targets with a hash count."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Hash count",
+      "text": "O(22n)."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "121",
+  "similar": [
+    {
+      "number": 122,
+      "title": "Best Time to Buy and Sell Stock II",
+      "relation": "variation_of",
+      "pattern": "unlimited trades"
+    },
+    {
+      "number": 123,
+      "title": "Best Time to Buy and Sell Stock III",
+      "relation": "variation_of",
+      "pattern": "two trades"
+    },
+    {
+      "number": 53,
+      "title": "Maximum Subarray",
+      "relation": "similar_to",
+      "pattern": "running best"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1106",
+  "patterns": [
+    {
+      "name": "Operator stack",
+      "text": "Push symbols and evaluate when a closing bracket arrives.",
+      "subpatterns": [
+        {
+          "name": "Operator frames",
+          "text": "Each operator collects results until its closing parenthesis."
+        }
+      ]
+    },
+    {
+      "name": "Short evaluation",
+      "text": "Reduce operands with and/or/not at each close.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive descent",
+      "text": "Parse and evaluate nested calls recursively."
+    },
+    {
+      "name": "Operator stack",
+      "text": "Evaluate iteratively by pushing values and reducing at each close."
+    }
+  ]
+}

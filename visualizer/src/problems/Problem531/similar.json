@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "531",
+  "similar": [
+    {
+      "number": 533,
+      "title": "Lonely Pixel II",
+      "relation": "variation_of",
+      "pattern": "row and column counts"
+    },
+    {
+      "number": 73,
+      "title": "Set Matrix Zeroes",
+      "relation": "similar_to",
+      "pattern": "row/column bookkeeping"
+    }
+  ]
+}

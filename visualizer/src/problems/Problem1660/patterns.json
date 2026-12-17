@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1660",
+  "patterns": [
+    {
+      "name": "BFS right-to-left",
+      "text": "Visiting right first lets you see the wrong target already."
+    },
+    {
+      "name": "Visited set",
+      "text": "Detect a right pointer to a seen node."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find bad node",
+      "text": "Level scan notices a right child already visited."
+    },
+    {
+      "name": "Remove subtree",
+      "text": "Detach it from its parent."
+    }
+  ]
+}

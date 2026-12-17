@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "206",
+  "similar": [
+    {
+      "number": 92,
+      "title": "Reverse Linked List II",
+      "relation": "variation_of",
+      "pattern": "partial reversal"
+    },
+    {
+      "number": 25,
+      "title": "Reverse Nodes in k-Group",
+      "relation": "variation_of",
+      "pattern": "group reversal"
+    },
+    {
+      "number": 234,
+      "title": "Palindrome Linked List",
+      "relation": "similar_to",
+      "pattern": "reverse half"
+    }
+  ]
+}

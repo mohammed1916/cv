@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "939",
+  "patterns": [
+    {
+      "name": "Diagonal pairs",
+      "text": "Treat two points as opposite corners.",
+      "subpatterns": []
+    },
+    {
+      "name": "Point set",
+      "text": "Check the other corners in a set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All rectangles."
+    },
+    {
+      "name": "Diagonals",
+      "text": "Use pairs."
+    }
+  ]
+}

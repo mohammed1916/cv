@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1081",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Pop larger letters that reappear later before pushing a smaller one.",
+      "subpatterns": [
+        {
+          "name": "Greedy stack",
+          "text": "Keep the result increasing whenever later copies allow removing a larger letter."
+        }
+      ]
+    },
+    {
+      "name": "Seen set",
+      "text": "Skip letters already in the stack to keep each once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsequences",
+      "text": "Exhaustive search of distinct-letter subsequences is exponential."
+    },
+    {
+      "name": "Last occurrence",
+      "text": "Knowing each letter's last index tells when a letter can safely be dropped."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Pop larger letters that reappear later, skipping letters already in the stack."
+    }
+  ]
+}

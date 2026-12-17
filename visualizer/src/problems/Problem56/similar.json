@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "56",
+  "similar": [
+    { "number": 57, "title": "Insert Interval", "relation": "variation_of", "pattern": "the same overlap-and-extend merge applied to a sorted list with one insertion" },
+    { "number": 435, "title": "Non-overlapping Intervals", "relation": "similar_to", "pattern": "sorting intervals by end or start to compare neighbours" },
+    { "number": 986, "title": "Interval List Intersections", "relation": "similar_to", "pattern": "two-pointer sweeping across ordered interval lists" }
+  ]
+}

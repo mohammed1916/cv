@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "536",
+  "patterns": [
+    {
+      "name": "Recursive descent parser",
+      "text": "Read a number, then parse an optional left and right parenthesised subtree with a shared index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stack parsing",
+      "text": "Push nodes on open parentheses and attach to the parent on close.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Stack parsing",
+      "text": "Track parents."
+    },
+    {
+      "name": "Recursive descent",
+      "text": "Parse value and children."
+    }
+  ]
+}

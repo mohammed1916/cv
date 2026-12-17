@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1042",
+  "patterns": [
+    {
+      "name": "Greedy colouring",
+      "text": "Low degree guarantees a free colour for each node.",
+      "subpatterns": []
+    },
+    {
+      "name": "Neighbour exclusion",
+      "text": "Pick the first type not used by neighbours.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Colour",
+      "text": "Greedy."
+    },
+    {
+      "name": "Exclude",
+      "text": "Neighbour colours."
+    }
+  ]
+}

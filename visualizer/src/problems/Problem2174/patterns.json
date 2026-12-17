@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2174",
+  "patterns": [
+    {
+      "name": "State search",
+      "text": "Encode the grid as a bitmask and BFS or backtrack."
+    },
+    {
+      "name": "Backtracking",
+      "text": "Clear one cell's row and column and recurse."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try sequences",
+      "text": "Order is huge."
+    },
+    {
+      "name": "Bitmask state",
+      "text": "Small grid fits in an integer."
+    },
+    {
+      "name": "Memo/BFS",
+      "text": "Avoids revisiting states."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "468",
+  "similar": [
+    {
+      "number": 93,
+      "title": "Restore IP Addresses",
+      "relation": "similar_to",
+      "pattern": "IPv4 segment validation"
+    },
+    {
+      "number": 65,
+      "title": "Valid Number",
+      "relation": "similar_to",
+      "pattern": "string format validation"
+    }
+  ]
+}

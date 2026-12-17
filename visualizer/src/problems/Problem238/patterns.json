@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "238",
+  "patterns": [
+    {
+      "name": "Prefix and suffix products",
+      "text": "Each answer is the product to the left times the product to the right.",
+      "subpatterns": [
+        {
+          "name": "Prefix times suffix",
+          "text": "Product of everything left and right."
+        }
+      ]
+    },
+    {
+      "name": "Output-array reuse",
+      "text": "Store prefixes in the result, then fold in suffixes with one variable.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Division",
+      "text": "Breaks with zeros."
+    },
+    {
+      "name": "Two arrays",
+      "text": "Prefix and suffix arrays."
+    },
+    {
+      "name": "Output reuse",
+      "text": "Constant extra space."
+    }
+  ]
+}

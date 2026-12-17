@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "442",
+  "patterns": [
+    {
+      "name": "Sign marking",
+      "text": "Because values lie between one and n, each value names an index, and flipping that slot negative marks it seen so a second visit to a negative slot reveals a duplicate.",
+      "subpatterns": [
+        {
+          "name": "Absolute value lookup",
+          "text": "Read the absolute value of each element since earlier steps may have negated it."
+        }
+      ]
+    },
+    {
+      "name": "Values as indices",
+      "text": "The bounded range lets the input array itself act as the visited table, giving linear time with no extra memory beyond the output.",
+      "subpatterns": [
+        {
+          "name": "Cyclic placement",
+          "text": "Alternatively swap each value into its home index and report values that cannot be placed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hash set",
+      "text": "Track seen values in a set, which is linear but uses extra memory."
+    },
+    {
+      "name": "Sort and compare neighbours",
+      "text": "Sort the array and report equal adjacent values in n log n time."
+    },
+    {
+      "name": "Mark in place",
+      "text": "Negate indexed slots to detect repeats in linear time and constant extra space."
+    }
+  ]
+}

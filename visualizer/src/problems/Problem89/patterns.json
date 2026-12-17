@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "89",
+  "patterns": [
+    {
+      "name": "Reflect and prefix",
+      "text": "Build the sequence for n bits by writing the previous sequence, then its reverse with a leading bit set. Adjacent entries differ in exactly one bit at every step.",
+      "subpatterns": [
+        {
+          "name": "Mirror and prefix",
+          "text": "Reflect the previous list and add a leading one bit."
+        }
+      ]
+    },
+    {
+      "name": "Closed-form bit trick",
+      "text": "Each Gray code value equals the number XOR its right shift by one. This gives the same sequence directly without building earlier levels.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search by flipping",
+      "text": "Exploring one-bit changes is slow."
+    },
+    {
+      "name": "Reflection",
+      "text": "Building by reflection guarantees one-bit steps."
+    },
+    {
+      "name": "Closed form",
+      "text": "i XOR i shifted right gives each code."
+    }
+  ]
+}

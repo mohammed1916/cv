@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2389",
+  "patterns": [
+    {
+      "name": "Greedy smallest first",
+      "text": "To fit as many elements as possible under a limit, take the smallest ones."
+    },
+    {
+      "name": "Prefix sums with binary search",
+      "text": "Sort, build prefix sums and binary search each query's limit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per query",
+      "text": "Sorting or summing for every query is slow."
+    },
+    {
+      "name": "Sort once and prefix",
+      "text": "Prefix sums of sorted values answer 'how many fit' as a monotone search."
+    },
+    {
+      "name": "Binary search queries",
+      "text": "Each query is answered in logarithmic time."
+    }
+  ]
+}

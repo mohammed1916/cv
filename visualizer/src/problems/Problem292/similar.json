@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "292",
+  "similar": [
+    {
+      "number": 294,
+      "title": "Flip Game II",
+      "relation": "similar_to",
+      "pattern": "game theory"
+    },
+    {
+      "number": 877,
+      "title": "Stone Game",
+      "relation": "similar_to",
+      "pattern": "two-player games"
+    },
+    {
+      "number": 1025,
+      "title": "Divisor Game",
+      "relation": "similar_to",
+      "pattern": "winning positions"
+    }
+  ]
+}

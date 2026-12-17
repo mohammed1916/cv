@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "864",
+  "patterns": [
+    {
+      "name": "BFS with key mask",
+      "text": "Augment grid position with a bitmask of collected keys.",
+      "subpatterns": []
+    },
+    {
+      "name": "State dedup",
+      "text": "Mark visited per (cell, mask) pair so paths with different keys are not merged.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS",
+      "text": "Plain grid."
+    },
+    {
+      "name": "Key mask",
+      "text": "Track keys."
+    },
+    {
+      "name": "Dedup",
+      "text": "Avoid repeats."
+    }
+  ]
+}

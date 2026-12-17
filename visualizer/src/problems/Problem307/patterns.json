@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "307",
+  "patterns": [
+    {
+      "name": "Fenwick tree",
+      "text": "Point updates and prefix queries both run in logarithmic time using lowbit jumps.",
+      "subpatterns": [
+        {
+          "name": "Fenwick tree",
+          "text": "Prefix sums with updates."
+        }
+      ]
+    },
+    {
+      "name": "Segment tree",
+      "text": "Each node keeps its segment sum; updates and queries walk one root-to-leaf path.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute",
+      "text": "Linear updates."
+    },
+    {
+      "name": "Fenwick",
+      "text": "Log updates."
+    },
+    {
+      "name": "Segment tree",
+      "text": "Alternative."
+    }
+  ]
+}

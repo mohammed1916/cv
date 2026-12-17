@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1583",
+  "similar": [
+    {
+      "number": 1366,
+      "title": "Rank Teams by Votes",
+      "relation": "similar_to",
+      "pattern": "position lookup within preference lists"
+    }
+  ]
+}

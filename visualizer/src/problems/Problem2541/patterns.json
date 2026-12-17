@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2541",
+  "patterns": [
+    {
+      "name": "Difference balancing",
+      "text": "Total amount added must equal the total removed."
+    },
+    {
+      "name": "Divisibility",
+      "text": "Each difference must be a multiple of k."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Applying operations one at a time is slow."
+    },
+    {
+      "name": "Sum differences",
+      "text": "Checking divisibility and balance per index is linear."
+    }
+  ]
+}

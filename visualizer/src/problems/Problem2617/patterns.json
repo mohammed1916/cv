@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2617",
+  "patterns": [
+    {
+      "name": "BFS over cells",
+      "text": "Minimum visited cells come from BFS.",
+      "subpatterns": []
+    },
+    {
+      "name": "Unvisited sets per row and column",
+      "text": "Sorted sets remove cells once they are visited.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Naive BFS",
+      "text": "Exploring every move from each cell is O(mn(m+n))."
+    },
+    {
+      "name": "Track unvisited",
+      "text": "Per-row and per-column structures skip visited cells."
+    },
+    {
+      "name": "Amortised BFS",
+      "text": "Each cell is removed once, making it near O(mn log)."
+    }
+  ]
+}

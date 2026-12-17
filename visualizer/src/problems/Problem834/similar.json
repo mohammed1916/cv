@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "834",
+  "similar": [
+    {
+      "number": 310,
+      "title": "Minimum Height Trees",
+      "relation": "similar_to",
+      "pattern": "tree rerooting"
+    },
+    {
+      "number": 2581,
+      "title": "Count Number of Possible Root Nodes",
+      "relation": "similar_to",
+      "pattern": "rerooting DP"
+    }
+  ]
+}

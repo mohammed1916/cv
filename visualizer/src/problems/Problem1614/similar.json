@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1614",
+  "similar": [
+    {
+      "number": 1021,
+      "title": "Remove Outermost Parentheses",
+      "relation": "similar_to",
+      "pattern": "running depth counter"
+    },
+    {
+      "number": 1111,
+      "title": "Maximum Nesting Depth of Two Valid Parentheses Strings",
+      "relation": "variation_of",
+      "pattern": "depth of nested parentheses"
+    }
+  ]
+}

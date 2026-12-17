@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2066",
+  "patterns": [
+    {
+      "name": "Window running sum",
+      "text": "SUM over a partition by account ordered by day."
+    },
+    {
+      "name": "CASE sign",
+      "text": "Turn deposit and withdraw into signed amounts."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Correlated subquery",
+      "text": "Recomputes for each row."
+    },
+    {
+      "name": "Window function",
+      "text": "One ordered pass gives balances."
+    }
+  ]
+}

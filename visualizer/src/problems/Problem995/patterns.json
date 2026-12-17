@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "995",
+  "patterns": [
+    {
+      "name": "Greedy left-to-right flip",
+      "text": "The leftmost zero must be fixed by a flip starting there.",
+      "subpatterns": []
+    },
+    {
+      "name": "Difference array of flips",
+      "text": "Record where flips end so current parity is O(1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flip each",
+      "text": "Brute."
+    },
+    {
+      "name": "Greedy",
+      "text": "Flip leftmost zero."
+    },
+    {
+      "name": "Difference array",
+      "text": "Track flips."
+    }
+  ]
+}

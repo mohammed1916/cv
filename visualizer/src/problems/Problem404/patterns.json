@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "404",
+  "patterns": [
+    {
+      "name": "Parent-aware leaf detection",
+      "text": "A leaf cannot tell on its own that it is a left child, so the parent checks whether its left child exists and has no children.",
+      "subpatterns": [
+        {
+          "name": "Pass an is-left flag",
+          "text": "Alternatively pass a flag into the recursion that marks whether the current node was reached as a left child."
+        }
+      ]
+    },
+    {
+      "name": "Recursive DFS accumulation",
+      "text": "Each call returns the left-leaf sum of its subtree, and the parent adds both children's results plus any qualifying left leaf.",
+      "subpatterns": []
+    },
+    {
+      "name": "Empty and single-node trees",
+      "text": "An empty tree or a lone root has no left leaves, so both return zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Visit all nodes",
+      "text": "A plain traversal visits every node but cannot tell which leaves are left ones."
+    },
+    {
+      "name": "Parent-aware detection",
+      "text": "Checking the left child from its parent identifies left leaves correctly."
+    },
+    {
+      "name": "Accumulate in recursion",
+      "text": "Returning subtree sums combines all contributions in one linear traversal."
+    }
+  ]
+}

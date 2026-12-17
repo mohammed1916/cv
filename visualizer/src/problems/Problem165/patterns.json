@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "165",
+  "patterns": [
+    {
+      "name": "Split and compare segments",
+      "text": "Compare numeric parts one by one, treating missing parts as zero.",
+      "subpatterns": [
+        {
+          "name": "Compare numeric parts",
+          "text": "Compare each part as an integer."
+        }
+      ]
+    },
+    {
+      "name": "Two-pointer parsing",
+      "text": "Parse each part on the fly without building arrays.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String compare",
+      "text": "Lexical comparison fails."
+    },
+    {
+      "name": "Split and compare",
+      "text": "Pad missing parts with zero."
+    },
+    {
+      "name": "Two-pointer parse",
+      "text": "Parse parts without splitting."
+    }
+  ]
+}

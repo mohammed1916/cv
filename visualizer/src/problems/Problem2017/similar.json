@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2017",
+  "similar": [
+    {
+      "number": 64,
+      "title": "Minimum Path Sum",
+      "relation": "similar_to",
+      "pattern": "grid paths"
+    },
+    {
+      "number": 1981,
+      "title": "Minimize the Difference Between Target and Chosen Elements",
+      "relation": "similar_to",
+      "pattern": "minimax"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1520",
+  "patterns": [
+    {
+      "name": "Closure intervals",
+      "text": "Expand each char's span to include contained chars.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy by end",
+      "text": "Choose smallest-ending valid intervals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Spans",
+      "text": "First/last per char."
+    },
+    {
+      "name": "Expand",
+      "text": "Close over inner chars."
+    },
+    {
+      "name": "Greedy",
+      "text": "Pick non-overlapping."
+    }
+  ]
+}

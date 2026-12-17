@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1651",
+  "patterns": [
+    {
+      "name": "Calendar table",
+      "text": "Generate every month so empty months still appear.",
+      "subpatterns": [
+        {
+          "name": "Recursive month CTE",
+          "text": "Build 1..12 with a recursive query."
+        }
+      ]
+    },
+    {
+      "name": "Window aggregate",
+      "text": "A rolling sum over neighbouring months.",
+      "subpatterns": [
+        {
+          "name": "Three-row frame",
+          "text": "ROWS between current and two following."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Monthly totals",
+      "text": "Join rides to months and sum distance and duration."
+    },
+    {
+      "name": "Fill gaps",
+      "text": "Left join from the month list so missing months count as zero."
+    },
+    {
+      "name": "Rolling average",
+      "text": "Average each three-month window and keep only valid starts."
+    }
+  ]
+}

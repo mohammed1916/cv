@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "38",
+  "patterns": [
+    {
+      "name": "Run-length simulation",
+      "text": "Scan the current string, group each maximal run of equal characters, and emit its length followed by the character to build the next term.",
+      "subpatterns": [
+        {
+          "name": "Group equal runs",
+          "text": "Each run becomes a count followed by the digit."
+        }
+      ]
+    },
+    {
+      "name": "Iterate a deterministic transform",
+      "text": "When each term is a pure function of the previous one, repeat the transform for the required number of steps instead of searching for a formula.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Understand one step",
+      "text": "Describe a single term by its runs."
+    },
+    {
+      "name": "Iterate the rule",
+      "text": "Apply the run description repeatedly from the base term."
+    },
+    {
+      "name": "Build with a buffer",
+      "text": "Using a list builder keeps each step linear in its length."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "457",
+  "patterns": [
+    {
+      "name": "Floyd cycle detection",
+      "text": "Move a slow and a fast pointer along next-index links until they meet.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direction consistency",
+      "text": "Abort a walk when sign changes or a self-loop appears, and mark visited starts as dead.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate from each start",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Floyd cycle detection",
+      "text": "Fast and slow pointers."
+    },
+    {
+      "name": "Direction consistency",
+      "text": "Reject mixed directions and self-loops."
+    }
+  ]
+}

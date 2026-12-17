@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1528",
+  "similar": [
+    {
+      "number": 1470,
+      "title": "Shuffle the Array",
+      "relation": "similar_to",
+      "pattern": "index placement"
+    },
+    {
+      "number": 1859,
+      "title": "Sorting the Sentence",
+      "relation": "similar_to",
+      "pattern": "placement by index"
+    }
+  ]
+}

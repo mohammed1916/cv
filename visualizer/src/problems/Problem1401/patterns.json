@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1401",
+  "patterns": [
+    {
+      "name": "Clamp to rectangle",
+      "text": "The closest rectangle point to the centre is found by clamping each coordinate."
+    },
+    {
+      "name": "Distance compare",
+      "text": "Compare squared distance to squared radius."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sample points",
+      "text": "Testing many points inside the shapes is inexact."
+    },
+    {
+      "name": "Clamp centre",
+      "text": "The nearest rectangle point comes from clamping each coordinate."
+    },
+    {
+      "name": "Compare squared distance",
+      "text": "Avoid square roots by comparing squares."
+    }
+  ]
+}

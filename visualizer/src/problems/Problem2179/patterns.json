@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2179",
+  "patterns": [
+    {
+      "name": "Index remapping",
+      "text": "Map positions to nums2 order so the task becomes increasing triplets."
+    },
+    {
+      "name": "Fenwick tree",
+      "text": "Count smaller-on-left and larger-on-right for each middle."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "O(n^3)."
+    },
+    {
+      "name": "Fix middle",
+      "text": "left*right per middle."
+    },
+    {
+      "name": "BIT counting",
+      "text": "O(n log n)."
+    }
+  ]
+}

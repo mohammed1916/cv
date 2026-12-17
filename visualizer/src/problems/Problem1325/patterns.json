@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1325",
+  "patterns": [
+    {
+      "name": "Post-order delete",
+      "text": "Process children first, then check the node.",
+      "subpatterns": []
+    },
+    {
+      "name": "Return null",
+      "text": "Return null to remove a leaf.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Post-order",
+      "text": "Delete leaves."
+    },
+    {
+      "name": "Return null",
+      "text": "Remove nodes upward."
+    }
+  ]
+}

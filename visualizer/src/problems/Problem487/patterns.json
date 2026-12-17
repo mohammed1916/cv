@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "487",
+  "patterns": [
+    {
+      "name": "Sliding window",
+      "text": "Grow the window and shrink it whenever it holds more than one zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Remember last zero",
+      "text": "Track the last zero position to jump the left edge directly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flip each zero",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding window",
+      "text": "At most one zero."
+    },
+    {
+      "name": "Remember last zero",
+      "text": "Jump the start."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "401",
+  "patterns": [
+    {
+      "name": "Bit counting",
+      "text": "Count the set bits of every possible hour and minute and keep each combination whose total equals the number of lit LEDs.",
+      "subpatterns": [
+        {
+          "name": "Popcount of hour plus minute",
+          "text": "Add the bit counts of the hour and minute values and compare against the requested count."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate small space",
+      "text": "The full time domain contains only 720 valid times, so trying every one is simpler and safer than generating LED combinations.",
+      "subpatterns": [
+        {
+          "name": "Format with padding",
+          "text": "Print minutes with two digits and hours without padding while enumerating."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate the LEDs",
+      "text": "Choosing lit LED subsets combinatorially is fiddly and produces invalid times to filter out."
+    },
+    {
+      "name": "Enumerate all times",
+      "text": "Looping over all 720 hour-minute pairs covers the space directly."
+    },
+    {
+      "name": "Bit counting filter",
+      "text": "Keeping only pairs whose combined set-bit count matches gives the answer."
+    }
+  ]
+}

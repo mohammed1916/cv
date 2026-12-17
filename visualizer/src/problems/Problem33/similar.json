@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "33",
+  "similar": [
+    { "number": 81, "title": "Search in Rotated Sorted Array II", "relation": "variation_of", "pattern": "the same rotated-range search when duplicates can hide the sorted half" },
+    { "number": 153, "title": "Find Minimum in Rotated Sorted Array", "relation": "similar_to", "pattern": "binary search that identifies which half is sorted" },
+    { "number": 34, "title": "Find First and Last Position of Element in Sorted Array", "relation": "similar_to", "pattern": "binary search with a condition that narrows toward a boundary" }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "224",
+  "patterns": [
+    {
+      "name": "Sign stack",
+      "text": "Push the running result and sign at '(' and combine at ')'.",
+      "subpatterns": [
+        {
+          "name": "Push sign at bracket",
+          "text": "Save the current sign before a parenthesis."
+        }
+      ]
+    },
+    {
+      "name": "Running total",
+      "text": "Accumulate numbers with the current sign as you scan.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive parse",
+      "text": "Works but deep."
+    },
+    {
+      "name": "Stack of totals",
+      "text": "Push totals at brackets."
+    },
+    {
+      "name": "Sign stack",
+      "text": "Running total with signs."
+    }
+  ]
+}

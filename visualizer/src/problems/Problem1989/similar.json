@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1989",
+  "similar": [
+    {
+      "number": 455,
+      "title": "Assign Cookies",
+      "relation": "similar_to",
+      "pattern": "greedy matching"
+    },
+    {
+      "number": 826,
+      "title": "Most Profit Assigning Work",
+      "relation": "similar_to",
+      "pattern": "two pointers"
+    }
+  ]
+}

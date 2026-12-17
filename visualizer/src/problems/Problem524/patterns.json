@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "524",
+  "patterns": [
+    {
+      "name": "Two-pointer subsequence",
+      "text": "Advance through the source and the word together to test if the word can be formed by deletions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie-break ordering",
+      "text": "Prefer longer words, then the lexicographically smaller one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Two-pointer test",
+      "text": "Check each word."
+    },
+    {
+      "name": "Tie-break ordering",
+      "text": "Lexicographic."
+    }
+  ]
+}

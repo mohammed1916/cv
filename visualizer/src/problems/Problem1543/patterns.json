@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1543",
+  "patterns": [
+    {
+      "name": "Normalise and group",
+      "text": "Trim, lowercase, format month.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Clean",
+      "text": "Normalise names."
+    },
+    {
+      "name": "Group",
+      "text": "Count per product and month."
+    }
+  ]
+}

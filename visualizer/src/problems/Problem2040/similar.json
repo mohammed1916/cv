@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2040",
+  "similar": [
+    {
+      "number": 378,
+      "title": "Kth Smallest Element in a Sorted Matrix",
+      "relation": "similar_to",
+      "pattern": "binary search on value"
+    },
+    {
+      "number": 668,
+      "title": "Kth Smallest Number in Multiplication Table",
+      "relation": "similar_to",
+      "pattern": "binary search on value"
+    }
+  ]
+}

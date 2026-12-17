@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "number": "36",
+  "similar": [
+    { "number": 37, "title": "Sudoku Solver", "relation": "variation_of", "pattern": "the same row, column and box constraints applied to a board" },
+    { "number": 242, "title": "Valid Anagram", "relation": "similar_to", "pattern": "detecting repeats or mismatches with a count table" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1787",
+  "patterns": [
+    {
+      "name": "Group by residue",
+      "text": "Equal-XOR windows force a[i]=a[i+k], so positions split into k groups.",
+      "subpatterns": []
+    },
+    {
+      "name": "DP over groups",
+      "text": "Track the XOR so far; one group may be fully free.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all values per position",
+      "text": "Hopeless."
+    },
+    {
+      "name": "Residue groups",
+      "text": "Reduces to choosing one value per group."
+    },
+    {
+      "name": "DP with best-free fallback",
+      "text": "Keeps transitions fast."
+    }
+  ]
+}

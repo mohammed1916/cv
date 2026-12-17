@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "39",
+  "patterns": [
+    {
+      "name": "Start-index backtracking",
+      "text": "Each recursive call only considers candidates from its start index onward, so the same combination is never produced in two orders.",
+      "subpatterns": [
+        {
+          "name": "Reuse same index",
+          "text": "Recursing with the same start index allows unlimited reuse of a candidate."
+        }
+      ]
+    },
+    {
+      "name": "Prune when the remainder goes negative",
+      "text": "Sorting the candidates lets the search stop a branch as soon as the remaining target becomes negative.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All multisets",
+      "text": "Generating every multiset and checking sums explodes."
+    },
+    {
+      "name": "Start-index backtracking",
+      "text": "Never going back to earlier candidates avoids reordered duplicates."
+    },
+    {
+      "name": "Sort and prune",
+      "text": "Sorting lets the loop stop once a candidate exceeds the remainder."
+    }
+  ]
+}

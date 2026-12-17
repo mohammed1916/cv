@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2547",
+  "patterns": [
+    {
+      "name": "Partition DP",
+      "text": "dp[i] is the best cost for the first i elements, choosing the last piece."
+    },
+    {
+      "name": "Incremental trimmed length",
+      "text": "Update the repeated-element count while extending the piece."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Trying every cut recursively is exponential."
+    },
+    {
+      "name": "DP",
+      "text": "Memoising prefixes with incremental cost gives quadratic time."
+    }
+  ]
+}

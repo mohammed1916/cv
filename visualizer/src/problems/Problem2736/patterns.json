@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2736",
+  "patterns": [
+    {
+      "name": "Offline sorted processing",
+      "text": "Sort points by the first coordinate descending and queries by their first threshold, inserting points as their x qualifies.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer insertion",
+          "text": "A pointer over sorted points adds every pair satisfying the current x bound."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic stack with binary search",
+      "text": "Keep inserted points with increasing y and decreasing sum, discarding dominated ones, then binary search for the first y meeting the bound.",
+      "subpatterns": [
+        {
+          "name": "Dominance pruning",
+          "text": "A new point removes earlier points whose sum is not larger."
+        },
+        {
+          "name": "Alternative tree",
+          "text": "A segment tree or Fenwick tree over compressed y gives the same suffix maximum."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan per query",
+      "text": "Checking every pair for each query costs n times q."
+    },
+    {
+      "name": "Sort offline",
+      "text": "Processing queries in decreasing x makes the valid set only grow."
+    },
+    {
+      "name": "Maintain Pareto frontier",
+      "text": "A monotonic stack plus binary search answers each query in log time."
+    }
+  ]
+}

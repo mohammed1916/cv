@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "789",
+  "similar": [
+    {
+      "number": 1812,
+      "title": "Determine Color of a Chessboard Square",
+      "relation": "similar_to",
+      "pattern": "grid parity"
+    },
+    {
+      "number": 1823,
+      "title": "Find the Winner of the Circular Game",
+      "relation": "similar_to",
+      "pattern": "game reasoning"
+    }
+  ]
+}

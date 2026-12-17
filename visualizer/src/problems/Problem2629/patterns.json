@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2629",
+  "patterns": [
+    {
+      "name": "Right-to-left composition",
+      "text": "Apply functions from last to first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Identity base",
+      "text": "An empty list returns the input.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested calls",
+      "text": "Manual nesting is not general."
+    },
+    {
+      "name": "reduceRight",
+      "text": "Fold functions from the right."
+    }
+  ]
+}

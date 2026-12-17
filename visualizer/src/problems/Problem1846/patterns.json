@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1846",
+  "patterns": [
+    {
+      "name": "Sort and clamp",
+      "text": "Each at most previous plus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search",
+      "text": "Slow."
+    },
+    {
+      "name": "Clamp",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "3732",
+  "patterns": [
+    { "name": "Sort once per candidate", "text": "The sorted ends hold every candidate for the best triple, so one sort per candidate array is enough." },
+    { "name": "Two candidate triples", "text": "Compare the three largest with the two smallest plus the largest. Nothing else can win." },
+    { "name": "Distinct positions", "text": "Duplicates are separate positions, so a sorted index picks a valid triple even when values repeat." }
+  ]
+}

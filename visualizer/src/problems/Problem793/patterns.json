@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "793",
+  "patterns": [
+    {
+      "name": "Monotone count function",
+      "text": "Trailing zeros grows with n; answer is 0 or 5.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search",
+      "text": "Check whether some n hits exactly k zeros.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count zeros",
+      "text": "Compute zeros for each factorial."
+    },
+    {
+      "name": "Monotone count",
+      "text": "Trailing zeros grow with n."
+    },
+    {
+      "name": "Binary search",
+      "text": "The answer is always 0 or 5."
+    }
+  ]
+}

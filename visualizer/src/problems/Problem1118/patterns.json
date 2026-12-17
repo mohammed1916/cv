@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1118",
+  "patterns": [
+    {
+      "name": "Month table",
+      "text": "Store day counts per month.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leap rule",
+      "text": "Divisible by 4, except centuries not divisible by 400.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Month table",
+      "text": "Store fixed day counts."
+    },
+    {
+      "name": "Leap rule",
+      "text": "Adjust February by the leap-year rule."
+    }
+  ]
+}

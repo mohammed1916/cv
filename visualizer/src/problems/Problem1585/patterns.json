@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1585",
+  "patterns": [
+    {
+      "name": "Sorting as adjacent swaps",
+      "text": "Sorting a substring lets a digit move left only past larger digits, so feasibility reduces to pairwise passing rules.",
+      "subpatterns": [
+        {
+          "name": "Smaller-blocker rule",
+          "text": "A digit cannot move left past any smaller digit still in front of it."
+        }
+      ]
+    },
+    {
+      "name": "Per-digit position queues",
+      "text": "Keep a queue of source positions for each digit and match target characters to the earliest available occurrence.",
+      "subpatterns": [
+        {
+          "name": "Check ten smaller digits",
+          "text": "For each target digit, verify that no smaller digit's next position lies before its chosen position."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate sorts",
+      "text": "Searching over substring sort operations directly is intractable."
+    },
+    {
+      "name": "Reduce to bubble moves",
+      "text": "Any sort can be decomposed into swaps of adjacent inversions, so only passing rules matter."
+    },
+    {
+      "name": "Greedy matching with queues",
+      "text": "Pairing each target digit with its earliest source occurrence and checking smaller digits gives an O(10n) test."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "208",
+  "patterns": [
+    {
+      "name": "Prefix tree",
+      "text": "Each node holds child links per character and an end-of-word flag.",
+      "subpatterns": [
+        {
+          "name": "Child per letter",
+          "text": "Each edge is one character."
+        }
+      ]
+    },
+    {
+      "name": "Walk by character",
+      "text": "Insert and lookup descend one level per character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List of words",
+      "text": "Prefix checks are slow."
+    },
+    {
+      "name": "Hash set",
+      "text": "No prefix support."
+    },
+    {
+      "name": "Trie",
+      "text": "Walk characters."
+    }
+  ]
+}

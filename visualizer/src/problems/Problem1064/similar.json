@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1064",
+  "similar": [
+    {
+      "number": 35,
+      "title": "Search Insert Position",
+      "relation": "similar_to",
+      "pattern": "binary search on sorted array"
+    },
+    {
+      "number": 704,
+      "title": "Binary Search",
+      "relation": "similar_to",
+      "pattern": "classic binary search"
+    }
+  ]
+}

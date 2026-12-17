@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1260",
+  "similar": [
+    {
+      "number": 189,
+      "title": "Rotate Array",
+      "relation": "variation_of",
+      "pattern": "rotate flattened array"
+    },
+    {
+      "number": 1252,
+      "title": "Cells with Odd Values in a Matrix",
+      "relation": "similar_to",
+      "pattern": "grid indexing"
+    }
+  ]
+}

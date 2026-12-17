@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "615",
+  "similar": [
+    {
+      "number": 185,
+      "title": "Department Top Three Salaries",
+      "relation": "similar_to",
+      "pattern": "department-level aggregation"
+    },
+    {
+      "number": 1075,
+      "title": "Project Employees I",
+      "relation": "similar_to",
+      "pattern": "average per group"
+    }
+  ]
+}

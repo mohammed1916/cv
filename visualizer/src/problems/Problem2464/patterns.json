@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2464",
+  "patterns": [
+    {
+      "name": "Partition DP",
+      "text": "dp[i] is the fewest pieces covering the first i values, built by choosing the last piece.",
+      "subpatterns": [
+        {
+          "name": "Valid-piece check",
+          "text": "A piece is valid when its first and last values share a factor above one."
+        }
+      ]
+    },
+    {
+      "name": "GCD test",
+      "text": "Use gcd to check whether two endpoint values share a factor."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive splitting",
+      "text": "Trying all splits recursively repeats subproblems."
+    },
+    {
+      "name": "Memoise prefix answers",
+      "text": "Storing the best count per prefix makes it quadratic."
+    }
+  ]
+}

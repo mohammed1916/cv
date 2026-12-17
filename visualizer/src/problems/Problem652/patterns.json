@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "652",
+  "patterns": [
+    {
+      "name": "Postorder serialization",
+      "text": "Build a canonical string for each subtree from its children so identical shapes give identical keys.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash map counting",
+      "text": "Count each key and report a subtree the moment its count reaches two.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all subtrees",
+      "text": "Slow."
+    },
+    {
+      "name": "Serialize",
+      "text": "Signatures."
+    },
+    {
+      "name": "Count map",
+      "text": "Duplicates."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1239",
+  "patterns": [
+    {
+      "name": "Bitmask strings",
+      "text": "Represent each valid string by its letter set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Backtracking",
+      "text": "Combine masks only when they do not overlap and track the largest bit count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtrack strings",
+      "text": "Try combinations."
+    },
+    {
+      "name": "Bitmasks",
+      "text": "Use masks to check overlaps fast."
+    }
+  ]
+}

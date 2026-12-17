@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1421",
+  "patterns": [
+    {
+      "name": "Left join on key pair",
+      "text": "Join queries with NPV on id and year."
+    },
+    {
+      "name": "Default zero",
+      "text": "Coalesce missing values to zero. Queries without a matching record report zero instead of NULL."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Left join",
+      "text": "Join queries to values on both keys."
+    },
+    {
+      "name": "Default zero",
+      "text": "Coalesce missing values to zero."
+    }
+  ]
+}

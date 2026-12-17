@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "93",
+  "patterns": [
+    {
+      "name": "Fixed-count segmentation backtracking",
+      "text": "Cut the string into exactly four parts, trying one- to three-character pieces at each step. A branch is dropped as soon as a piece breaks the rules.",
+      "subpatterns": [
+        {
+          "name": "Segment rules",
+          "text": "A part is 0 to 255 without leading zeros."
+        }
+      ]
+    },
+    {
+      "name": "Prune by remaining length",
+      "text": "If the leftover characters cannot fill the remaining parts with at most three digits each, stop early. This keeps the search small.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all splits",
+      "text": "Three nested loops test every split."
+    },
+    {
+      "name": "Backtracking",
+      "text": "Grow segments and check each as it forms."
+    },
+    {
+      "name": "Prune by length",
+      "text": "Stop when remaining digits cannot fill the parts."
+    }
+  ]
+}

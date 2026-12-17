@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1091",
+  "patterns": [
+    {
+      "name": "8-direction BFS",
+      "text": "Breadth-first search gives shortest path length in unweighted grids.",
+      "subpatterns": [
+        {
+          "name": "Eight neighbours",
+          "text": "Diagonal moves count as one step."
+        }
+      ]
+    },
+    {
+      "name": "Mark on enqueue",
+      "text": "Mark cells visited when queued to avoid duplicates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS",
+      "text": "Depth-first search finds a path but not the shortest one."
+    },
+    {
+      "name": "BFS layers",
+      "text": "Breadth-first search from the start gives the shortest step count, marking cells on enqueue."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1021",
+  "similar": [
+    {
+      "number": 20,
+      "title": "Valid Parentheses",
+      "relation": "similar_to",
+      "pattern": "balanced parentheses"
+    },
+    {
+      "number": 1614,
+      "title": "Maximum Nesting Depth of the Parentheses",
+      "relation": "similar_to",
+      "pattern": "depth counter"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "656",
+  "patterns": [
+    {
+      "name": "Backward DP",
+      "text": "Compute the cheapest cost from each index to the end so ties can choose the lexicographically smallest next step.",
+      "subpatterns": []
+    },
+    {
+      "name": "Path reconstruction",
+      "text": "Store the chosen next index and follow pointers from the start.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Backward DP",
+      "text": "Cost."
+    },
+    {
+      "name": "Reconstruct",
+      "text": "Path."
+    }
+  ]
+}

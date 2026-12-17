@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "529",
+  "patterns": [
+    {
+      "name": "Eight-neighbour count",
+      "text": "Count mines around a cell to decide between a digit and an empty reveal.",
+      "subpatterns": []
+    },
+    {
+      "name": "Flood reveal",
+      "text": "Recursively reveal neighbours only from cells with zero adjacent mines.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Reveal single cell",
+      "text": "Incomplete."
+    },
+    {
+      "name": "Count neighbours",
+      "text": "Mines nearby."
+    },
+    {
+      "name": "Flood reveal",
+      "text": "Expand empties."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "611",
+  "patterns": [
+    {
+      "name": "Sort then two pointers",
+      "text": "Fix the largest side and shrink a pair window to count valid pairs in bulk.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting in bulk",
+      "text": "When the smallest works, all elements between pointers work too.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loops",
+      "text": "Cubic."
+    },
+    {
+      "name": "Sort",
+      "text": "Order."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Count bulk."
+    }
+  ]
+}

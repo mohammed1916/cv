@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1714",
+  "similar": [
+    {
+      "number": 1352,
+      "title": "Product of the Last K Numbers",
+      "relation": "similar_to",
+      "pattern": "suffix aggregates"
+    },
+    {
+      "number": 303,
+      "title": "Range Sum Query - Immutable",
+      "relation": "similar_to",
+      "pattern": "precomputed sums"
+    }
+  ]
+}

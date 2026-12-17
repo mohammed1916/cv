@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1335",
+  "patterns": [
+    {
+      "name": "Partition DP",
+      "text": "Let dp[i][d] be the least difficulty for scheduling the first i jobs in d days, trying every start of the last day.",
+      "subpatterns": [
+        {
+          "name": "Day partition",
+          "text": "dp over jobs and days with each day's maximum."
+        }
+      ]
+    },
+    {
+      "name": "Max tracking",
+      "text": "While extending the last day backwards, keep its running maximum job difficulty.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Partition DP",
+      "text": "Try split points."
+    },
+    {
+      "name": "Max tracking",
+      "text": "Update the day maximum."
+    }
+  ]
+}

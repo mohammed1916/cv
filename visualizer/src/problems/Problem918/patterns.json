@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "918",
+  "patterns": [
+    {
+      "name": "Kadane both ways",
+      "text": "Compute the best and worst subarray sums.",
+      "subpatterns": []
+    },
+    {
+      "name": "Wrap answer",
+      "text": "The wrap case is total minus minimum; fall back when all negative.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Kadane",
+      "text": "Max subarray."
+    },
+    {
+      "name": "Wrap",
+      "text": "Use total minus min."
+    }
+  ]
+}

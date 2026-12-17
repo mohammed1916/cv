@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1669",
+  "patterns": [
+    {
+      "name": "Linked list splice",
+      "text": "Find node before a and node after b, connect second list."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy into arrays",
+      "text": "Extra space."
+    },
+    {
+      "name": "Pointer splice",
+      "text": "Two walks and three link changes."
+    }
+  ]
+}

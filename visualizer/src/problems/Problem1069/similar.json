@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1069",
+  "similar": [
+    {
+      "number": 1068,
+      "title": "Product Sales Analysis I",
+      "relation": "variation_of",
+      "pattern": "same tables, join"
+    },
+    {
+      "number": 1070,
+      "title": "Product Sales Analysis III",
+      "relation": "variation_of",
+      "pattern": "same tables, first year"
+    }
+  ]
+}

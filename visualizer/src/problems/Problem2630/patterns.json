@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2630",
+  "patterns": [
+    {
+      "name": "Trie of maps",
+      "text": "Nested Maps key by each argument identity.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sentinel result key",
+      "text": "Store the result at the end of the path.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String key",
+      "text": "Fails for objects."
+    },
+    {
+      "name": "Map trie",
+      "text": "Identity-based nested Maps work."
+    }
+  ]
+}

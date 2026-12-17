@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "408",
+  "similar": [
+    {
+      "number": 411,
+      "title": "Minimum Unique Word Abbreviation",
+      "relation": "similar_to",
+      "pattern": "abbreviation matching"
+    },
+    {
+      "number": 320,
+      "title": "Generalized Abbreviation",
+      "relation": "similar_to",
+      "pattern": "abbreviation forms"
+    }
+  ]
+}

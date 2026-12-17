@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "36",
+  "patterns": [
+    {
+      "name": "Seen-set per group",
+      "text": "Keep one set for each row, column and box, and reject the board the moment a value repeats in any of them.",
+      "subpatterns": [
+        {
+          "name": "Box index from row and column",
+          "text": "Integer division of row and column picks the 3x3 box."
+        }
+      ]
+    },
+    {
+      "name": "Derived group index",
+      "text": "The box index can be computed from row and column with integer division, so one pass over the cells covers all three constraint families.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each group separately",
+      "text": "Separate scans for rows, columns and boxes repeat work."
+    },
+    {
+      "name": "One pass with sets",
+      "text": "Recording each digit in three sets checks everything in one sweep."
+    },
+    {
+      "name": "Encoded keys",
+      "text": "A single set with tagged keys keeps the code compact."
+    }
+  ]
+}

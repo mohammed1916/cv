@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "374",
+  "patterns": [
+    {
+      "name": "Binary search with oracle",
+      "text": "Each guess tells you whether the hidden number is higher or lower, so moving one bound past the midpoint halves the remaining range per call.",
+      "subpatterns": [
+        {
+          "name": "Inclusive bounds loop",
+          "text": "Keep low and high both inclusive and stop when the oracle reports an exact match."
+        }
+      ]
+    },
+    {
+      "name": "Overflow-safe midpoint",
+      "text": "Compute the midpoint as low plus half the gap instead of averaging the bounds, so the sum cannot overflow when both bounds are near the integer limit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear guessing",
+      "text": "Guessing every number in order can take as many calls as the range size."
+    },
+    {
+      "name": "Binary search with oracle",
+      "text": "Moving one bound past the midpoint after each response halves the remaining range."
+    },
+    {
+      "name": "Safe midpoint",
+      "text": "Computing the midpoint from the gap prevents overflow on very large ranges."
+    }
+  ]
+}

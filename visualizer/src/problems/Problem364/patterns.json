@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "364",
+  "patterns": [
+    {
+      "name": "Level accumulation",
+      "text": "Process level by level, carrying a running sum that is added again at each deeper level.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-pass depth",
+      "text": "Find maximum depth first, then weight each value by max depth minus its depth plus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute max depth first",
+      "text": "Two passes need the depth before weighting."
+    },
+    {
+      "name": "Level accumulation",
+      "text": "Carry an unweighted running sum and add it once per level."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1414",
+  "patterns": [
+    {
+      "name": "Greedy largest Fibonacci",
+      "text": "Repeatedly subtract the largest Fibonacci number not exceeding k."
+    },
+    {
+      "name": "Precompute sequence",
+      "text": "Generate Fibonacci numbers up to k."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search combinations",
+      "text": "Searching subsets of Fibonacci numbers is wasteful."
+    },
+    {
+      "name": "Greedy largest",
+      "text": "Subtracting the largest Fibonacci number is always optimal."
+    }
+  ]
+}

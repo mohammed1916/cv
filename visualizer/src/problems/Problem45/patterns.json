@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "45",
+  "patterns": [
+    {
+      "name": "Level-by-level greedy reach",
+      "text": "Each jump covers a range; inside that range track the farthest next reach, and only commit a jump when the current range ends.",
+      "subpatterns": [
+        {
+          "name": "Current layer end",
+          "text": "When the scan passes the current reach, one more jump is counted."
+        }
+      ]
+    },
+    {
+      "name": "Minimum steps as range layers",
+      "text": "Counting how many range boundaries are crossed gives the minimum number of jumps without a full shortest-path search.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive tries",
+      "text": "Exploring every jump choice is exponential."
+    },
+    {
+      "name": "DP on minimum jumps",
+      "text": "Updating each reachable index is quadratic."
+    },
+    {
+      "name": "Greedy layers",
+      "text": "Treating reach ranges as BFS layers gives linear time."
+    }
+  ]
+}

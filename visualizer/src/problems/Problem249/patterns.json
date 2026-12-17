@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "249",
+  "patterns": [
+    {
+      "name": "Canonical shift key",
+      "text": "Encode each string by consecutive letter differences mod 26.",
+      "subpatterns": [
+        {
+          "name": "Shift-normalised key",
+          "text": "Shift so the first letter becomes a."
+        }
+      ]
+    },
+    {
+      "name": "Hash grouping",
+      "text": "Bucket strings by their key.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise compare",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Canonical key",
+      "text": "Group by differences."
+    },
+    {
+      "name": "Hash grouping",
+      "text": "Map key to list."
+    }
+  ]
+}

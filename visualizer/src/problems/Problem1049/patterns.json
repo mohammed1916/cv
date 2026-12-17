@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1049",
+  "patterns": [
+    {
+      "name": "Two-group reduction",
+      "text": "The result is the difference between two partition groups.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subset sum DP",
+      "text": "Find the reachable sum closest to half.",
+      "subpatterns": [
+        {
+          "name": "Boolean subset table",
+          "text": "Mark reachable sums up to half the total."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Smash stones."
+    },
+    {
+      "name": "Reduce",
+      "text": "Two groups."
+    },
+    {
+      "name": "DP",
+      "text": "Subset sum."
+    }
+  ]
+}

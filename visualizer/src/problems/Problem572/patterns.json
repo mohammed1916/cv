@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "572",
+  "patterns": [
+    {
+      "name": "Same-tree check at each node",
+      "text": "Walk the main tree and, at each node, run a recursive equality check against the smaller tree, because a subtree must match in both shape and values.",
+      "subpatterns": [
+        {
+          "name": "Early value mismatch",
+          "text": "Stopping the equality check at the first differing value or missing child keeps most comparisons short."
+        },
+        {
+          "name": "Root-value filter",
+          "text": "Only starting a full comparison where the root values agree avoids pointless work."
+        }
+      ]
+    },
+    {
+      "name": "Serialisation matching",
+      "text": "Serialise both trees in preorder with explicit null markers and delimiters, then search for the small string inside the large one, which turns the tree question into substring search.",
+      "subpatterns": [
+        {
+          "name": "Delimiter guard",
+          "text": "Prefixing every value with a separator stops a value like 2 from matching inside 12."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare at every node",
+      "text": "Running a full equality check from each node is correct but costs size times size in the worst case."
+    },
+    {
+      "name": "Prune by root value",
+      "text": "Only comparing where root values match cuts many useless checks on typical inputs."
+    },
+    {
+      "name": "Serialise and search",
+      "text": "Encoding both trees with null markers and using linear substring search gives a near-linear bound."
+    }
+  ]
+}

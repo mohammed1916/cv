@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2137",
+  "similar": [
+    {
+      "number": 2064,
+      "title": "Minimized Maximum of Products Distributed to Any Store",
+      "relation": "similar_to",
+      "pattern": "binary search on an answer value"
+    }
+  ]
+}

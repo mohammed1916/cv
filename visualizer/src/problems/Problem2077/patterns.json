@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2077",
+  "patterns": [
+    {
+      "name": "Triangle counting",
+      "text": "Count length-3 cycles using adjacency sets.",
+      "subpatterns": [
+        {
+          "name": "Ordered orientation",
+          "text": "Only count u<v<w once."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Cubic."
+    },
+    {
+      "name": "Edge plus neighbor set",
+      "text": "Intersect neighbor sets per edge."
+    }
+  ]
+}

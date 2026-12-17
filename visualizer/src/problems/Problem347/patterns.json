@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "347",
+  "patterns": [
+    {
+      "name": "Frequency count",
+      "text": "Count occurrences with a hash map first.",
+      "subpatterns": [
+        {
+          "name": "Bucket by count",
+          "text": "Index buckets by frequency."
+        }
+      ]
+    },
+    {
+      "name": "Bucket by frequency",
+      "text": "Index buckets by count and read from the highest down.",
+      "subpatterns": []
+    },
+    {
+      "name": "Size-k heap",
+      "text": "Keep a min-heap of k entries, evicting the least frequent.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "n log n."
+    },
+    {
+      "name": "Heap",
+      "text": "n log k."
+    },
+    {
+      "name": "Buckets",
+      "text": "Linear."
+    }
+  ]
+}

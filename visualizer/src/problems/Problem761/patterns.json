@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "761",
+  "patterns": [
+    {
+      "name": "Primitive decomposition",
+      "text": "Split into balanced top-level pieces using a running counter.",
+      "subpatterns": []
+    },
+    {
+      "name": "Recursive sort",
+      "text": "Recursively optimize each piece's interior, then sort pieces in descending order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Swap adjacent pieces",
+      "text": "Trying all swaps is exponential."
+    },
+    {
+      "name": "Split into primitives",
+      "text": "Decompose the string into balanced mountain pieces."
+    },
+    {
+      "name": "Recursive sort",
+      "text": "Optimise inside each piece then sort pieces descending."
+    }
+  ]
+}

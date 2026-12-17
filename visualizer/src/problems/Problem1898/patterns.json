@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1898",
+  "patterns": [
+    {
+      "name": "Binary search on count",
+      "text": "Removing more never helps the subsequence, so feasibility is monotonic.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subsequence check",
+      "text": "Two pointers with removed positions marked.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try counts upward",
+      "text": "Linear search times check."
+    },
+    {
+      "name": "Binary search",
+      "text": "Log factor of checks."
+    }
+  ]
+}

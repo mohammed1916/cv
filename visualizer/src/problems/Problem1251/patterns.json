@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1251",
+  "patterns": [
+    {
+      "name": "Range join",
+      "text": "Match each sale to the price row whose date window contains it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Weighted average",
+      "text": "Sum price times units, divide by total units, guarding empty groups.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Range join",
+      "text": "Match prices to dates."
+    },
+    {
+      "name": "Weighted average",
+      "text": "Divide revenue by units."
+    }
+  ]
+}

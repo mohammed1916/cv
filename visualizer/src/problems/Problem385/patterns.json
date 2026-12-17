@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "385",
+  "patterns": [
+    {
+      "name": "Stack of containers",
+      "text": "Open brackets push a new list, closing brackets pop and attach to the parent.",
+      "subpatterns": []
+    },
+    {
+      "name": "Number accumulation",
+      "text": "Read signed digits until a delimiter, then emit an integer element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive parsing",
+      "text": "Parse nested lists recursively from the string."
+    },
+    {
+      "name": "Stack of containers",
+      "text": "Push on open bracket and pop on close."
+    },
+    {
+      "name": "Accumulate numbers",
+      "text": "Build multi-digit signed numbers before attaching them."
+    }
+  ]
+}

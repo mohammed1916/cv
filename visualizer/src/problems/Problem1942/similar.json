@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1942",
+  "similar": [
+    {
+      "number": 1882,
+      "title": "Process Tasks Using Servers",
+      "relation": "similar_to",
+      "pattern": "free resource heap"
+    },
+    {
+      "number": 253,
+      "title": "Meeting Rooms II",
+      "relation": "similar_to",
+      "pattern": "interval scheduling"
+    },
+    {
+      "number": 2402,
+      "title": "Meeting Rooms III",
+      "relation": "similar_to",
+      "pattern": "room assignment"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1475",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Find for each price the next one not larger.",
+      "subpatterns": [
+        {
+          "name": "Next smaller or equal",
+          "text": "Pop while current is at most the stack top's price."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan right per item",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Stack of waiting indices",
+      "text": "Each index pushed and popped once."
+    }
+  ]
+}

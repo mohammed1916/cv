@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "807",
+  "patterns": [
+    {
+      "name": "Row and column maxima",
+      "text": "Precompute both; each cell may rise to the smaller of its two maxima.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum increases",
+      "text": "Add the difference per cell.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Raise each building",
+      "text": "Check each height separately."
+    },
+    {
+      "name": "Row and column maxima",
+      "text": "Each cell can rise to the smaller skyline."
+    },
+    {
+      "name": "Sum gains",
+      "text": "Add the differences."
+    }
+  ]
+}

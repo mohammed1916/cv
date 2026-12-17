@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "267",
+  "patterns": [
+    {
+      "name": "Half generation",
+      "text": "Permute half of the characters and mirror around the middle.",
+      "subpatterns": [
+        {
+          "name": "Half generation",
+          "text": "Generate half and mirror it."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate-safe backtracking",
+      "text": "Use counts to avoid repeating permutations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Full permutations",
+      "text": "Wasteful."
+    },
+    {
+      "name": "Half generation",
+      "text": "Smaller search."
+    },
+    {
+      "name": "Duplicate-safe",
+      "text": "Skip repeats."
+    }
+  ]
+}

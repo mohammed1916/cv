@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2634",
+  "patterns": [
+    {
+      "name": "Predicate filtering",
+      "text": "Keep elements where fn returns truthy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index argument",
+      "text": "Pass the index to the predicate.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Built-in filter",
+      "text": "Not allowed."
+    },
+    {
+      "name": "Loop",
+      "text": "Push qualifying elements."
+    }
+  ]
+}

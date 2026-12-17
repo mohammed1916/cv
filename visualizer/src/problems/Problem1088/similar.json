@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1088",
+  "similar": [
+    {
+      "number": 1056,
+      "title": "Confusing Number",
+      "relation": "variation_of",
+      "pattern": "single-number check"
+    },
+    {
+      "number": 248,
+      "title": "Strobogrammatic Number III",
+      "relation": "similar_to",
+      "pattern": "generate rotatable numbers in range"
+    }
+  ]
+}

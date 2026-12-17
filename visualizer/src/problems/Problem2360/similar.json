@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2360",
+  "similar": [
+    {
+      "number": 2359,
+      "title": "Find Closest Node to Given Two Nodes",
+      "relation": "similar_to",
+      "pattern": "functional graph traversal"
+    },
+    {
+      "number": 2127,
+      "title": "Maximum Employees to Be Invited to a Meeting",
+      "relation": "similar_to",
+      "pattern": "cycles in a functional graph"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "28",
+  "similar": [
+    { "number": 1392, "title": "Longest Happy Prefix", "relation": "similar_to", "pattern": "prefix-function matching of a string against its own prefixes" },
+    { "number": 459, "title": "Repeated Substring Pattern", "relation": "similar_to", "pattern": "using prefix-function or doubled-string checks to find a repeating pattern" },
+    { "number": 214, "title": "Shortest Palindrome", "relation": "similar_to", "pattern": "matching a prefix against a reversed suffix to avoid rescanning" }
+  ]
+}

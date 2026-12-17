@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1691",
+  "similar": [
+    {
+      "number": 354,
+      "title": "Russian Doll Envelopes",
+      "relation": "similar_to",
+      "pattern": "nested stacking"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "LIS style DP"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1672",
+  "patterns": [
+    {
+      "name": "Row sums and max",
+      "text": "Sum each row and keep the best."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum rows",
+      "text": "Compute each total."
+    },
+    {
+      "name": "Track max",
+      "text": "Single pass maximum."
+    }
+  ]
+}

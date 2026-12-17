@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1176",
+  "patterns": [
+    {
+      "name": "Sliding window sum",
+      "text": "Maintain the total over k days by adding the new day and removing the oldest.",
+      "subpatterns": []
+    },
+    {
+      "name": "Threshold scoring",
+      "text": "Adjust points whenever the window total is below the lower or above the upper bound.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute windows",
+      "text": "Sum each window again."
+    },
+    {
+      "name": "Sliding sum",
+      "text": "Update the window and score against thresholds."
+    }
+  ]
+}

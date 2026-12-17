@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2582",
+  "patterns": [
+    {
+      "name": "Cycle period",
+      "text": "The pillow moves forward and back with period 2(n-1).",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular position",
+      "text": "Reducing time modulo the period and checking direction gives the holder.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate seconds",
+      "text": "Stepping each second is O(time)."
+    },
+    {
+      "name": "Modulo the period",
+      "text": "Arithmetic on the period answers in O(1)."
+    }
+  ]
+}

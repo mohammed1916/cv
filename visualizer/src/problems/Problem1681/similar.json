@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1681",
+  "similar": [
+    {
+      "number": 1655,
+      "title": "Distribute Repeating Integers",
+      "relation": "similar_to",
+      "pattern": "mask DP"
+    },
+    {
+      "number": 698,
+      "title": "Partition to K Equal Sum Subsets",
+      "relation": "similar_to",
+      "pattern": "equal groups via masks"
+    }
+  ]
+}

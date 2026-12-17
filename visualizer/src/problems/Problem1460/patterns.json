@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1460",
+  "patterns": [
+    {
+      "name": "Multiset equality",
+      "text": "Reversals can realise any permutation, so equal counts suffice.",
+      "subpatterns": [
+        {
+          "name": "Frequency map",
+          "text": "Compare counts of each value."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate reversals",
+      "text": "Searching for reversal sequences is unnecessary."
+    },
+    {
+      "name": "Observe permutation power",
+      "text": "Adjacent swaps are length-2 reversals, so only the contents matter."
+    },
+    {
+      "name": "Compare counts",
+      "text": "Sort or count both arrays."
+    }
+  ]
+}

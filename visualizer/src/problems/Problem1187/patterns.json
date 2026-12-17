@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1187",
+  "patterns": [
+    {
+      "name": "DP on last value",
+      "text": "Map the previous chosen value to minimum operations so far.",
+      "subpatterns": [
+        {
+          "name": "Last-value DP",
+          "text": "State maps the last value to the fewest operations."
+        }
+      ]
+    },
+    {
+      "name": "Binary search replacement",
+      "text": "Replace with the smallest value in the sorted second array greater than the previous.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP over values",
+      "text": "Keep options for every possible last value."
+    },
+    {
+      "name": "Binary search",
+      "text": "Replace with the smallest larger value from the sorted array."
+    }
+  ]
+}

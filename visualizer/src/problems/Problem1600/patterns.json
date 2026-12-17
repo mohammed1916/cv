@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1600",
+  "patterns": [
+    {
+      "name": "Tree from parent to children",
+      "text": "Store each person's children in birth order in a hash map of lists so the family forms an n-ary tree.",
+      "subpatterns": [
+        {
+          "name": "Append on birth",
+          "text": "A new child is appended to its parent's list, preserving age order."
+        }
+      ]
+    },
+    {
+      "name": "Preorder traversal",
+      "text": "The inheritance order equals a preorder DFS from the king over children in insertion order.",
+      "subpatterns": [
+        {
+          "name": "Lazy deletion",
+          "text": "Deaths are recorded in a set and skipped when outputting, without restructuring the tree."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate the successor rule",
+      "text": "Calling the recursive successor function repeatedly is slow and hard to follow."
+    },
+    {
+      "name": "Recognise preorder",
+      "text": "The rule visits a person then their children in order, which is exactly preorder traversal."
+    },
+    {
+      "name": "Mark deaths lazily",
+      "text": "A dead set keeps births and deaths constant time while the traversal filters names."
+    }
+  ]
+}

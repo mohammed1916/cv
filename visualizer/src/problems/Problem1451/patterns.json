@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1451",
+  "patterns": [
+    {
+      "name": "Stable sorting",
+      "text": "Sort words by length while keeping ties in original order.",
+      "subpatterns": [
+        {
+          "name": "Length key",
+          "text": "Use word length as the only key and rely on stability."
+        }
+      ]
+    },
+    {
+      "name": "String tokenising",
+      "text": "Split, transform case, and rejoin the sentence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split and compare",
+      "text": "Break the sentence into words so lengths can be compared."
+    },
+    {
+      "name": "Stable sort by length",
+      "text": "A stable sort keeps equal-length words in input order without extra bookkeeping."
+    },
+    {
+      "name": "Fix capitalisation",
+      "text": "Lowercase everything, then capitalise the first word of the result."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1988",
+  "patterns": [
+    {
+      "name": "Join with threshold",
+      "text": "Find min score meeting capacity.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join all",
+      "text": "Scan."
+    },
+    {
+      "name": "Aggregated min",
+      "text": "Use group by."
+    }
+  ]
+}

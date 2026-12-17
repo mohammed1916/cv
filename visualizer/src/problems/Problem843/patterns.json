@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "843",
+  "patterns": [
+    {
+      "name": "Candidate filtering",
+      "text": "Keep only words matching the feedback.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimax choice",
+      "text": "Pick guesses that shrink the worst-case group.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Random guesses",
+      "text": "Inefficient."
+    },
+    {
+      "name": "Filter candidates",
+      "text": "Keep consistent words."
+    },
+    {
+      "name": "Minimax",
+      "text": "Choose best splitting word."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1808",
+  "patterns": [
+    {
+      "name": "Split into threes",
+      "text": "Product is maximised by threes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fast modular power",
+      "text": "Exponent is huge.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Integer Break DP",
+      "text": "Too large."
+    },
+    {
+      "name": "Threes with fast power",
+      "text": "Logarithmic."
+    }
+  ]
+}

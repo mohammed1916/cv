@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1146",
+  "similar": [
+    {
+      "number": 981,
+      "title": "Time Based Key-Value Store",
+      "relation": "variation_of",
+      "pattern": "versioned lookup"
+    },
+    {
+      "number": 1352,
+      "title": "Product of the Last K Numbers",
+      "relation": "similar_to",
+      "pattern": "design with history"
+    }
+  ]
+}

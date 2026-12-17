@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1365",
+  "similar": [
+    {
+      "number": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "relation": "variation_of",
+      "pattern": "counting smaller elements"
+    }
+  ]
+}

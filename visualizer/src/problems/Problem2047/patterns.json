@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2047",
+  "patterns": [
+    {
+      "name": "Token validation",
+      "text": "Check hyphens and punctuation rules.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Regex",
+      "text": "Concise."
+    },
+    {
+      "name": "Manual check",
+      "text": "Explicit rules."
+    }
+  ]
+}

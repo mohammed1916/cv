@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "62",
+  "similar": [
+    { "number": 63, "title": "Unique Paths II", "relation": "variation_of", "pattern": "the same grid recurrence with blocked cells added" },
+    { "number": 64, "title": "Minimum Path Sum", "relation": "similar_to", "pattern": "filling a grid from top and left neighbours" },
+    { "number": 70, "title": "Climbing Stairs", "relation": "similar_to", "pattern": "a count built from smaller subproblems" }
+  ]
+}

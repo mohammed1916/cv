@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1629",
+  "similar": [
+    {
+      "number": 1446,
+      "title": "Consecutive Characters",
+      "relation": "similar_to",
+      "pattern": "single scan tracking best run with tie handling"
+    }
+  ]
+}

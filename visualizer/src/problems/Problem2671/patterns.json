@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "2671",
+  "patterns": [
+    {
+      "name": "Frequency map",
+      "text": "A hash map stores how many times each number has been added.",
+      "subpatterns": [
+        {
+          "name": "Ignore delete of absent value",
+          "text": "Deleting a value with zero count changes nothing."
+        }
+      ]
+    },
+    {
+      "name": "Counts of frequencies",
+      "text": "A second map counts how many numbers currently have each frequency, so frequency queries are constant time.",
+      "subpatterns": [
+        {
+          "name": "Move between buckets",
+          "text": "On every update decrement the old frequency's count and increment the new one."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan values on query",
+      "text": "Checking all stored numbers on each frequency query costs linear time."
+    },
+    {
+      "name": "Second-level map",
+      "text": "Keep frequency-of-frequency counts updated on add and delete so every operation is constant time."
+    }
+  ]
+}

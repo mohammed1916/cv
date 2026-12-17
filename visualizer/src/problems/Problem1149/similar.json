@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1149",
+  "similar": [
+    {
+      "number": 1148,
+      "title": "Article Views I",
+      "relation": "variation_of",
+      "pattern": "same table"
+    },
+    {
+      "number": 1142,
+      "title": "User Activity for the Past 30 Days II",
+      "relation": "similar_to",
+      "pattern": "distinct counts per user-day"
+    }
+  ]
+}

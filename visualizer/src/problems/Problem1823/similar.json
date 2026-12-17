@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1823",
+  "similar": [
+    {
+      "number": 1806,
+      "title": "Minimum Number of Operations to Reinitialize a Permutation",
+      "relation": "similar_to",
+      "pattern": "simulation"
+    },
+    {
+      "number": 1812,
+      "title": "Determine Color of a Chessboard Square",
+      "relation": "similar_to",
+      "pattern": "math"
+    }
+  ]
+}

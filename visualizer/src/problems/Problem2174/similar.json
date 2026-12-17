@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2174",
+  "similar": [
+    {
+      "number": 2128,
+      "title": "Remove All Ones With Row and Column Flips",
+      "relation": "similar_to",
+      "pattern": "flipping rows and columns"
+    },
+    {
+      "number": 1284,
+      "title": "Minimum Number of Flips to Convert Binary Matrix to Zero Matrix",
+      "relation": "similar_to",
+      "pattern": "BFS over matrix bitmask"
+    }
+  ]
+}

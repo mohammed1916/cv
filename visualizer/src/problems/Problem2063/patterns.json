@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2063",
+  "patterns": [
+    {
+      "name": "Contribution technique",
+      "text": "A vowel at i appears in (i+1)*(n-i) substrings."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate substrings",
+      "text": "Quadratic or worse."
+    },
+    {
+      "name": "Count contribution",
+      "text": "Sum each vowel's count of covering substrings."
+    }
+  ]
+}

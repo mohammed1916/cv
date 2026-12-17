@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "247",
+  "similar": [
+    {
+      "number": 246,
+      "title": "Strobogrammatic Number",
+      "relation": "variation_of",
+      "pattern": "validation"
+    },
+    {
+      "number": 248,
+      "title": "Strobogrammatic Number III",
+      "relation": "variation_of",
+      "pattern": "range counting"
+    }
+  ]
+}

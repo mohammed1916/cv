@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2231",
+  "patterns": [
+    {
+      "name": "Parity buckets",
+      "text": "Sort odd and even digits separately."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Swap greedily",
+      "text": "Complex."
+    },
+    {
+      "name": "Sort per parity",
+      "text": "Refill positions."
+    }
+  ]
+}

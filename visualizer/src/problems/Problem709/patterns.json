@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "709",
+  "patterns": [
+    {
+      "name": "Character mapping",
+      "text": "Convert each uppercase letter by its fixed code offset to lowercase.",
+      "subpatterns": []
+    },
+    {
+      "name": "Linear scan",
+      "text": "Process characters once and build the output string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Library call",
+      "text": "A built-in conversion hides the mechanics."
+    },
+    {
+      "name": "Map each character",
+      "text": "Shift uppercase codes into the lowercase range one by one."
+    }
+  ]
+}

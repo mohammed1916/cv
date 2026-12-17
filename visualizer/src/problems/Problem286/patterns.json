@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "286",
+  "patterns": [
+    {
+      "name": "Multi-source BFS",
+      "text": "Start from all gates at once so first visits give shortest distances.",
+      "subpatterns": [
+        {
+          "name": "All gates at once",
+          "text": "Start BFS from every gate."
+        }
+      ]
+    },
+    {
+      "name": "In-place distances",
+      "text": "Write distances into the grid to double as visited marks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS per room",
+      "text": "Too slow."
+    },
+    {
+      "name": "Multi-source BFS",
+      "text": "Linear."
+    },
+    {
+      "name": "In place",
+      "text": "Distances in the grid."
+    }
+  ]
+}

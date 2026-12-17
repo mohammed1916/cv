@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1194",
+  "patterns": [
+    {
+      "name": "Unpivot matches",
+      "text": "Union both players of each match with their points.",
+      "subpatterns": []
+    },
+    {
+      "name": "Top per group",
+      "text": "Rank players per group by points then lowest id.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Unpivot",
+      "text": "Combine both player columns."
+    },
+    {
+      "name": "Top per group",
+      "text": "Choose the highest scorer per group with ties by id."
+    }
+  ]
+}

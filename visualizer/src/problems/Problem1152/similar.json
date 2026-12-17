@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1152",
+  "similar": [
+    {
+      "number": 1817,
+      "title": "Finding the Users Active Minutes",
+      "relation": "similar_to",
+      "pattern": "group events per user"
+    },
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "similar_to",
+      "pattern": "hash grouping by key"
+    }
+  ]
+}

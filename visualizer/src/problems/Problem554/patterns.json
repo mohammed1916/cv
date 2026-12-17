@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "554",
+  "patterns": [
+    {
+      "name": "Edge prefix sums",
+      "text": "Record the cumulative width at each brick edge inside a row, excluding the far wall, because those positions are where a vertical line passes without cutting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Frequency map",
+      "text": "Count how many rows share each edge position, so the best line crosses the number of rows minus the most common edge count.",
+      "subpatterns": [
+        {
+          "name": "Empty map case",
+          "text": "If no inner edge exists, the line must cut every row, which the subtraction handles naturally."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every unit position",
+      "text": "Testing each column of the wall is too slow when widths are huge."
+    },
+    {
+      "name": "Compute edge positions",
+      "text": "Prefix sums over each row list only the positions that matter."
+    },
+    {
+      "name": "Count edges in a map",
+      "text": "Tallying shared edges and taking the maximum gives the minimum bricks crossed in linear time over bricks."
+    }
+  ]
+}

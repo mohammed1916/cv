@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "512",
+  "patterns": [
+    {
+      "name": "Join back to minimum",
+      "text": "Find each player's first login date, then join back to the activity table to fetch the device used on that row.",
+      "subpatterns": [
+        {
+          "name": "Composite join key",
+          "text": "Join on both player and date so only the first-login row matches."
+        }
+      ]
+    },
+    {
+      "name": "Row number filter",
+      "text": "Number rows per player by date and keep row one, which retrieves every column of the first login in one pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Aggregate the first date",
+      "text": "Grouping by player with MIN finds the date but loses the device column."
+    },
+    {
+      "name": "Join to recover device",
+      "text": "Joining that result on player and date brings back the device."
+    },
+    {
+      "name": "Window function",
+      "text": "Row numbering per player selects the full first row without a join."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "958",
+  "patterns": [
+    {
+      "name": "BFS null gap",
+      "text": "During level order, once a missing child is seen no real node may follow.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index counting",
+      "text": "Number nodes heap-style; complete iff max index equals node count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count nodes",
+      "text": "Missing gaps are hard to detect."
+    },
+    {
+      "name": "BFS null gap",
+      "text": "After the first missing child, no node may follow."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "560",
+  "patterns": [
+    {
+      "name": "Prefix sum counting",
+      "text": "Store how often each prefix sum has appeared, because a subarray ending here sums to k exactly when an earlier prefix equals the current prefix minus k.",
+      "subpatterns": [
+        {
+          "name": "Negative values",
+          "text": "Hashing prefixes works with negative numbers, unlike a sliding window that assumes positives."
+        }
+      ]
+    },
+    {
+      "name": "Seed with zero",
+      "text": "Insert prefix sum zero with count one before scanning so subarrays that start at the first index are counted.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Summing every subarray from scratch is cubic, or quadratic with running sums."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Prefix differences give each subarray sum in constant time but still quadratic pairs."
+    },
+    {
+      "name": "Hash map of prefix counts",
+      "text": "Looking up the needed earlier prefix in a map counts all matches in one linear pass."
+    },
+    {
+      "name": "Seed with zero",
+      "text": "Starting the map with zero counted once includes subarrays that begin at the start."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1103",
+  "patterns": [
+    {
+      "name": "Round simulation",
+      "text": "Give increasing amounts cyclically until supply runs out.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic shortcut",
+      "text": "Use triangular sums to jump over full rounds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Round simulation",
+      "text": "Hand out increasing amounts until candies run out."
+    },
+    {
+      "name": "Arithmetic shortcut",
+      "text": "Compute full rounds with sums to skip most steps."
+    }
+  ]
+}

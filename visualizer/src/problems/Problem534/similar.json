@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "534",
+  "similar": [
+    {
+      "number": 511,
+      "title": "Game Play Analysis I",
+      "relation": "variation_of",
+      "pattern": "player activity aggregation"
+    },
+    {
+      "number": 512,
+      "title": "Game Play Analysis II",
+      "relation": "variation_of",
+      "pattern": "per-player ordering"
+    },
+    {
+      "number": 550,
+      "title": "Game Play Analysis IV",
+      "relation": "variation_of",
+      "pattern": "per-player activity metrics"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1189",
+  "similar": [
+    {
+      "number": 1160,
+      "title": "Find Words That Can Be Formed by Characters",
+      "relation": "similar_to",
+      "pattern": "letter budget"
+    },
+    {
+      "number": 383,
+      "title": "Ransom Note",
+      "relation": "similar_to",
+      "pattern": "frequency check"
+    }
+  ]
+}

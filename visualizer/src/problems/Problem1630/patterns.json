@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1630",
+  "patterns": [
+    {
+      "name": "Per-query arithmetic check",
+      "text": "Each query range is checked independently for whether its values can be rearranged into equal steps.",
+      "subpatterns": [
+        {
+          "name": "Sort the slice",
+          "text": "Sorting the copied range lets consecutive differences be compared directly."
+        },
+        {
+          "name": "Min, max and set check",
+          "text": "Using minimum, maximum and a set verifies every expected term in linear time."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate and zero-step handling",
+      "text": "When the step is zero every value must be equal, and duplicates otherwise break the progression.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort every query range",
+      "text": "Sorting each subarray and comparing gaps is simple and fits moderate limits."
+    },
+    {
+      "name": "Linear set verification",
+      "text": "Deriving the step from min and max and checking membership avoids the sort per query."
+    }
+  ]
+}

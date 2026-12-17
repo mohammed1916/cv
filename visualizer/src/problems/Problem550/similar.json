@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "550",
+  "similar": [
+    {
+      "number": 511,
+      "title": "Game Play Analysis I",
+      "relation": "variation_of",
+      "pattern": "first login per player"
+    },
+    {
+      "number": 534,
+      "title": "Game Play Analysis III",
+      "relation": "variation_of",
+      "pattern": "per-player activity query"
+    },
+    {
+      "number": 1141,
+      "title": "User Activity for the Past 30 Days I",
+      "relation": "similar_to",
+      "pattern": "date-based activity query"
+    }
+  ]
+}

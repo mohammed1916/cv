@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "1602",
+  "patterns": [
+    {
+      "name": "Level-order BFS",
+      "text": "Processing the tree one level at a time places the target's right neighbour immediately after it in the queue.",
+      "subpatterns": [
+        {
+          "name": "Level size snapshot",
+          "text": "Record the queue length at level start so the last node of a level is known."
+        },
+        {
+          "name": "Next in queue",
+          "text": "Once the target is popped, the next node of the same level is the answer, or null if it was last."
+        }
+      ]
+    },
+    {
+      "name": "DFS with depth tracking",
+      "text": "A preorder walk visiting left before right sees same-depth nodes in left-to-right order.",
+      "subpatterns": [
+        {
+          "name": "Found-depth flag",
+          "text": "After finding the target, the next node visited at that depth is its right neighbour."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect all levels",
+      "text": "Storing every level as a list works but keeps more memory than needed."
+    },
+    {
+      "name": "Stop at the target",
+      "text": "Scanning a level only until the target and its successor ends the search early."
+    },
+    {
+      "name": "Single-pass DFS",
+      "text": "Recording the target depth lets a depth-first walk return the next node at that depth without a queue."
+    }
+  ]
+}

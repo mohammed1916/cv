@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1692",
+  "patterns": [
+    {
+      "name": "Stirling recurrence",
+      "text": "Place candy i in a new bag or an existing one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "2D DP",
+      "text": "dp[i][k] = dp[i-1][k-1] + k*dp[i-1][k]."
+    }
+  ]
+}

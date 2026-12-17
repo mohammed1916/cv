@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2129",
+  "similar": [
+    {
+      "number": 520,
+      "title": "Detect Capital",
+      "relation": "similar_to",
+      "pattern": "word case rules"
+    }
+  ]
+}

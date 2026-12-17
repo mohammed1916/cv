@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1733",
+  "patterns": [
+    {
+      "name": "Find broken pairs",
+      "text": "Pairs without a common language."
+    },
+    {
+      "name": "Count per language",
+      "text": "Teach the most-known language to the rest."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Teach per pair",
+      "text": "Overcounts."
+    },
+    {
+      "name": "Choose one language",
+      "text": "Minimise over languages."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1508",
+  "patterns": [
+    {
+      "name": "Brute subarray sums",
+      "text": "Generate and sort all sums.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search with counting",
+      "text": "Count sums at most x via two pointers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort all sums",
+      "text": "O(n^2 log n) is acceptable."
+    },
+    {
+      "name": "Value search",
+      "text": "Prefix of k-th sums without storing all."
+    }
+  ]
+}

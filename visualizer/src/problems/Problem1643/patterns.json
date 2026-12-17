@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1643",
+  "patterns": [
+    {
+      "name": "Kth lexicographic construction by counting",
+      "text": "At each step, count how many sequences start with H; if k fits, choose H, else subtract and choose V.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binomial coefficients",
+      "text": "Remaining arrangements of moves are counted with combinations, often precomputed with Pascal's triangle.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all paths",
+      "text": "Listing every arrangement is exponential."
+    },
+    {
+      "name": "Greedy choice with counts",
+      "text": "Combination counts decide each character so the answer is built in linear steps."
+    }
+  ]
+}

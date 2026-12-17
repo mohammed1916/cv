@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "357",
+  "patterns": [
+    {
+      "name": "Permutation counting",
+      "text": "For each length multiply the choices for each position as unused digits shrink.",
+      "subpatterns": [
+        {
+          "name": "Falling factorial",
+          "text": "Each extra digit has one fewer unused choice than the previous one."
+        }
+      ]
+    },
+    {
+      "name": "Leading digit rule",
+      "text": "The first digit cannot be zero, so it has nine choices and later ones draw from the rest.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate numbers",
+      "text": "Checking every number for repeated digits is exponential in the digit count."
+    },
+    {
+      "name": "Count per length",
+      "text": "Count unique-digit numbers of each length with a product of shrinking choices."
+    },
+    {
+      "name": "Sum over lengths",
+      "text": "Add all lengths, treating the first digit as non-zero."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "number": "78",
+  "similar": [
+    { "number": 90, "title": "Subsets II", "relation": "variation_of", "pattern": "same subset enumeration, but the input may contain duplicates" },
+    { "number": 77, "title": "Combinations", "relation": "similar_to", "pattern": "group building by include-or-skip backtracking" },
+    { "number": 46, "title": "Permutations", "relation": "similar_to", "pattern": "exhaustive backtracking over the same input values" },
+    { "number": 39, "title": "Combination Sum", "relation": "similar_to", "pattern": "recursive choice tree whose leaves are collected answers" }
+  ]
+}

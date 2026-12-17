@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2358",
+  "similar": [
+    {
+      "number": 441,
+      "title": "Arranging Coins",
+      "relation": "variation_of",
+      "pattern": "largest k with 1+2+...+k bounded"
+    }
+  ]
+}

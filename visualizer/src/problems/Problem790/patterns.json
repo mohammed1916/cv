@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "790",
+  "patterns": [
+    {
+      "name": "Profile DP",
+      "text": "Track full boards and boards with one cell sticking out.",
+      "subpatterns": [
+        {
+          "name": "Partial-column states",
+          "text": "Track full and half-filled columns."
+        }
+      ]
+    },
+    {
+      "name": "Linear recurrence",
+      "text": "Simplifies to f(n)=2f(n-1)+f(n-3).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate tilings",
+      "text": "Listing tilings explodes."
+    },
+    {
+      "name": "Profile DP",
+      "text": "Track full and partial column states."
+    },
+    {
+      "name": "Recurrence",
+      "text": "Simplify to a linear recurrence."
+    }
+  ]
+}

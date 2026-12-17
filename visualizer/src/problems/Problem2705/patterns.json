@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "2705",
+  "patterns": [
+    {
+      "name": "Recursive structural traversal",
+      "text": "Each nested object or array is processed by the same function so cleaning happens at every depth.",
+      "subpatterns": [
+        {
+          "name": "Array branch",
+          "text": "Arrays keep order and only retain truthy cleaned elements."
+        },
+        {
+          "name": "Object branch",
+          "text": "Objects drop keys whose cleaned value is falsy."
+        }
+      ]
+    },
+    {
+      "name": "Truthiness filtering",
+      "text": "JavaScript falsy values such as zero, empty string, null and false are removed, while empty objects and arrays remain because they are truthy.",
+      "subpatterns": [
+        {
+          "name": "Clean before testing",
+          "text": "A child is recursed into first so that the kept value is the compacted one."
+        }
+      ]
+    },
+    {
+      "name": "Primitive base case",
+      "text": "Non-object values are returned unchanged and stop the recursion.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter only the top level",
+      "text": "A shallow filter misses falsy values buried inside nested structures."
+    },
+    {
+      "name": "Recurse into children",
+      "text": "Applying the same cleaning to every child handles arbitrary depth."
+    },
+    {
+      "name": "Distinguish arrays from objects",
+      "text": "Arrays must be rebuilt as arrays to preserve indices order, while objects are rebuilt key by key."
+    }
+  ]
+}

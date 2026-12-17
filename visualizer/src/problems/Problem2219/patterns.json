@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2219",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "Score at i is max of prefix and suffix sums."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Running total",
+      "text": "O(n)."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1142",
+  "patterns": [
+    {
+      "name": "Sessions per user",
+      "text": "Count distinct sessions per user in the window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Average",
+      "text": "Average those counts, defaulting to zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sessions per user",
+      "text": "Count distinct sessions per user."
+    },
+    {
+      "name": "Average",
+      "text": "Average those counts, defaulting to zero."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1394",
+  "similar": [
+    {
+      "number": 1748,
+      "title": "Sum of Unique Elements",
+      "relation": "similar_to",
+      "pattern": "frequency counting"
+    }
+  ]
+}

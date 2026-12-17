@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1369",
+  "patterns": [
+    {
+      "name": "Window ranking",
+      "text": "Number activities per user by recency with ROW_NUMBER."
+    },
+    {
+      "name": "Fallback for single rows",
+      "text": "Use a count per user to keep the only row when there is just one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rank by recency",
+      "text": "Number each user's activities newest first."
+    },
+    {
+      "name": "Pick second or only",
+      "text": "Keep rank two, or rank one when the user has a single row."
+    }
+  ]
+}

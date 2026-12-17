@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "213",
+  "patterns": [
+    {
+      "name": "Break the circle",
+      "text": "Solve two linear cases: excluding the first or excluding the last house.",
+      "subpatterns": [
+        {
+          "name": "Exclude one end",
+          "text": "Solve without the first, then without the last."
+        }
+      ]
+    },
+    {
+      "name": "Rolling DP",
+      "text": "Keep only the best totals for the previous two positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential."
+    },
+    {
+      "name": "Two linear runs",
+      "text": "Break the circle."
+    },
+    {
+      "name": "Rolling DP",
+      "text": "Two variables per run."
+    }
+  ]
+}

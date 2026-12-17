@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1030",
+  "patterns": [
+    {
+      "name": "Sort by Manhattan distance",
+      "text": "Generate all cells and sort by distance to the centre.",
+      "subpatterns": []
+    },
+    {
+      "name": "BFS from centre",
+      "text": "Breadth-first expansion yields cells in nondecreasing distance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "By distance."
+    },
+    {
+      "name": "BFS",
+      "text": "From center."
+    }
+  ]
+}

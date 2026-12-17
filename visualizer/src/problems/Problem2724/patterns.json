@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2724",
+  "patterns": [
+    {
+      "name": "Key-based comparator",
+      "text": "Array sort takes a comparator that compares fn(a) and fn(b), returning their difference for ascending order.",
+      "subpatterns": [
+        {
+          "name": "Numeric difference",
+          "text": "Subtracting keys yields a negative, zero or positive result as required."
+        }
+      ]
+    },
+    {
+      "name": "Precomputed keys",
+      "text": "When key computation is costly, pairing each item with its key once avoids repeated calls during sorting.",
+      "subpatterns": [
+        {
+          "name": "Decorate-sort-undecorate",
+          "text": "Attach keys, sort pairs, then strip keys."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Default sort",
+      "text": "The default sort compares strings and ignores the key function."
+    },
+    {
+      "name": "Custom comparator",
+      "text": "Passing a comparator using fn orders items by the computed number."
+    },
+    {
+      "name": "Cache keys",
+      "text": "Computing each key once keeps the sort efficient for expensive key functions."
+    }
+  ]
+}

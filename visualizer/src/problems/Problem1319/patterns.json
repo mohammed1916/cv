@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1319",
+  "patterns": [
+    {
+      "name": "Component count",
+      "text": "Count connected components; joining them takes one moved cable per extra component.",
+      "subpatterns": []
+    },
+    {
+      "name": "Edge sufficiency",
+      "text": "A network of n computers needs at least n-1 cables, so fewer cables makes it impossible.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Edges",
+      "text": "Fail if fewer than n-1."
+    },
+    {
+      "name": "Components",
+      "text": "Need components minus one moves."
+    }
+  ]
+}

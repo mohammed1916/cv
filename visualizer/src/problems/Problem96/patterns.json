@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "96",
+  "patterns": [
+    {
+      "name": "Catalan recurrence",
+      "text": "The count for n nodes sums, over every root, the product of the left count and the right count. The left and right sizes always add up to n minus one.",
+      "subpatterns": [
+        {
+          "name": "Root choice sum",
+          "text": "The count adds left counts times right counts for each root."
+        }
+      ]
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "Fill counts for sizes zero to n in order, so each size only reads smaller sizes that are already known.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Repeated subcounts are exponential."
+    },
+    {
+      "name": "Table",
+      "text": "Bottom-up counts are quadratic."
+    },
+    {
+      "name": "Catalan formula",
+      "text": "A closed form gives the answer directly."
+    }
+  ]
+}

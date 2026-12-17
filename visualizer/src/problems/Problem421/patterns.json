@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "421",
+  "patterns": [
+    {
+      "name": "Binary trie",
+      "text": "Insert every number into a trie keyed by bits from the highest down, then for each number walk the trie preferring the opposite bit, which builds the best partner greedily.",
+      "subpatterns": [
+        {
+          "name": "Opposite-bit walk",
+          "text": "At each level take the child whose bit differs from the query bit when it exists, otherwise take the only child."
+        }
+      ]
+    },
+    {
+      "name": "Greedy high bits",
+      "text": "A one in a higher bit outweighs every lower bit combined, so deciding bits from the top down and never revisiting them yields the maximum XOR.",
+      "subpatterns": [
+        {
+          "name": "Prefix-set test",
+          "text": "Alternatively grow a mask bit by bit and check with a hash set whether some pair of prefixes can produce the candidate answer."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "XOR every pair and keep the largest, which is correct but quadratic."
+    },
+    {
+      "name": "Fix bits greedily",
+      "text": "Decide the answer one bit at a time from the top because a higher bit always dominates."
+    },
+    {
+      "name": "Trie query per number",
+      "text": "Store bits in a trie so each number finds its best partner in time proportional to the bit width."
+    }
+  ]
+}

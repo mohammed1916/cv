@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1650",
+  "patterns": [
+    {
+      "name": "Ancestor set via parent pointers",
+      "text": "Store all ancestors of one node, then walk up from the other until hitting the set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-pointer path switching",
+      "text": "Pointers climb and jump to the other start at the root, meeting at the LCA after equal distances.",
+      "subpatterns": [
+        {
+          "name": "Equal total length",
+          "text": "Each pointer travels both depths, so they align at the meeting point."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store one ancestor chain",
+      "text": "A hash set solves it with extra memory."
+    },
+    {
+      "name": "Two-pointer switching",
+      "text": "Treating paths as linked lists finds the meeting node in constant space."
+    }
+  ]
+}

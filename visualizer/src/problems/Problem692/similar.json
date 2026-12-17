@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "692",
+  "similar": [
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "variation_of",
+      "pattern": "top k frequent"
+    },
+    {
+      "number": 451,
+      "title": "Sort Characters By Frequency",
+      "relation": "similar_to",
+      "pattern": "frequency sort"
+    },
+    {
+      "number": 973,
+      "title": "K Closest Points to Origin",
+      "relation": "similar_to",
+      "pattern": "heap select k"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "973",
+  "patterns": [
+    {
+      "name": "Bounded max-heap",
+      "text": "Keep k nearest points, evicting the farthest when size exceeds k.",
+      "subpatterns": []
+    },
+    {
+      "name": "Quickselect",
+      "text": "Partition by squared distance in expected linear time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort all points",
+      "text": "Full sorting."
+    },
+    {
+      "name": "Bounded heap",
+      "text": "Keep k closest."
+    },
+    {
+      "name": "Quickselect",
+      "text": "Linear average."
+    }
+  ]
+}

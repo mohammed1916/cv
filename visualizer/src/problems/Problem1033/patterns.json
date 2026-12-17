@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1033",
+  "patterns": [
+    {
+      "name": "Sort positions",
+      "text": "Order three positions and reason about gaps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Gap casework",
+      "text": "Minimum is 0, 1 or 2 depending on gaps; maximum is total gap count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute",
+      "text": "Sort positions."
+    },
+    {
+      "name": "Casework",
+      "text": "Gaps."
+    }
+  ]
+}

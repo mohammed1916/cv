@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1232",
+  "similar": [
+    {
+      "number": 149,
+      "title": "Max Points on a Line",
+      "relation": "similar_to",
+      "pattern": "collinearity"
+    },
+    {
+      "number": 1037,
+      "title": "Valid Boomerang",
+      "relation": "similar_to",
+      "pattern": "cross product test"
+    }
+  ]
+}

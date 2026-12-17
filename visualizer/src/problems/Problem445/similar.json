@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "445",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "variation_of",
+      "pattern": "reversed-order version"
+    },
+    {
+      "number": 415,
+      "title": "Add Strings",
+      "relation": "similar_to",
+      "pattern": "digit addition"
+    }
+  ]
+}

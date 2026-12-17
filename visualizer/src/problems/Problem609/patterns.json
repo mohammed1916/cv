@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "609",
+  "patterns": [
+    {
+      "name": "Hash by content",
+      "text": "Map file content to the list of full paths that share it.",
+      "subpatterns": []
+    },
+    {
+      "name": "String parsing",
+      "text": "Split each entry into directory and name(content) parts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse paths",
+      "text": "Split."
+    },
+    {
+      "name": "Hash by content",
+      "text": "Group."
+    }
+  ]
+}

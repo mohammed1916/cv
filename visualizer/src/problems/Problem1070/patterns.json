@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1070",
+  "patterns": [
+    {
+      "name": "Per-group minimum",
+      "text": "Find each product's earliest year with GROUP BY and MIN.",
+      "subpatterns": []
+    },
+    {
+      "name": "Filter by matching pair",
+      "text": "Keep sale rows whose (product, year) equals that minimum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find first year",
+      "text": "Compute the minimum year per product."
+    },
+    {
+      "name": "Match back",
+      "text": "Keep only sale rows whose product and year match that minimum."
+    }
+  ]
+}

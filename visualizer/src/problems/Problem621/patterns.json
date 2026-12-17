@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "621",
+  "patterns": [
+    {
+      "name": "Frequency formula",
+      "text": "The most frequent tasks define frames of length n+1; answer is max of that and total tasks.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy with heap",
+      "text": "Always run the most frequent available task, cooling others in a queue.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Slow."
+    },
+    {
+      "name": "Greedy heap",
+      "text": "Schedule."
+    },
+    {
+      "name": "Frequency formula",
+      "text": "Closed form."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2761",
+  "patterns": [
+    {
+      "name": "Sieve of Eratosthenes",
+      "text": "Precompute primality for all numbers up to the target with a sieve so each later check is constant time.",
+      "subpatterns": [
+        {
+          "name": "Start crossing at p squared",
+          "text": "Smaller multiples were already crossed by smaller primes."
+        }
+      ]
+    },
+    {
+      "name": "Complementary pair enumeration",
+      "text": "For each x up to half the target, check that both x and target minus x are prime, which yields sorted pairs without duplicates.",
+      "subpatterns": [
+        {
+          "name": "Stop at half",
+          "text": "Limiting x to at most half avoids listing each pair twice."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Trial division per pair",
+      "text": "Testing each candidate by division repeats work for every number."
+    },
+    {
+      "name": "Sieve once",
+      "text": "A single sieve answers all primality queries in constant time."
+    },
+    {
+      "name": "Enumerate up to half",
+      "text": "Scanning x only to n/2 produces each ordered pair once in increasing order."
+    }
+  ]
+}

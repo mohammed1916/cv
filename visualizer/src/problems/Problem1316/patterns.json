@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1316",
+  "patterns": [
+    {
+      "name": "Rolling hash",
+      "text": "Hash every substring so the two halves of a candidate can be compared in constant time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct set",
+      "text": "Track found echoes in a set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rolling hash",
+      "text": "Compare halves."
+    },
+    {
+      "name": "Set",
+      "text": "Record echoes."
+    }
+  ]
+}

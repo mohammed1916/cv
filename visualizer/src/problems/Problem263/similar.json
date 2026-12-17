@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "263",
+  "similar": [
+    {
+      "number": 264,
+      "title": "Ugly Number II",
+      "relation": "variation_of",
+      "pattern": "generate ugly numbers"
+    },
+    {
+      "number": 313,
+      "title": "Super Ugly Number",
+      "relation": "similar_to",
+      "pattern": "multi-pointer merge"
+    },
+    {
+      "number": 258,
+      "title": "Add Digits",
+      "relation": "similar_to",
+      "pattern": "number properties"
+    }
+  ]
+}

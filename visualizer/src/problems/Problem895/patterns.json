@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "895",
+  "patterns": [
+    {
+      "name": "Frequency stacks",
+      "text": "Keep a stack per frequency level.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track max frequency",
+      "text": "Pop from the highest frequency stack and lower it when empty.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track counts",
+      "text": "Frequency map."
+    },
+    {
+      "name": "Stacks",
+      "text": "Per frequency."
+    }
+  ]
+}

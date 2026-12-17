@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "913",
+  "patterns": [
+    {
+      "name": "Retrograde analysis",
+      "text": "Start from known terminal states and propagate results backward.",
+      "subpatterns": []
+    },
+    {
+      "name": "Degree counting",
+      "text": "A state is losing once all its moves lead to winning states for the opponent.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search",
+      "text": "Game states."
+    },
+    {
+      "name": "Retrograde",
+      "text": "Backward analysis."
+    }
+  ]
+}

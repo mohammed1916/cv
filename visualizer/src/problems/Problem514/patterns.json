@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "514",
+  "patterns": [
+    {
+      "name": "DP over ring position",
+      "text": "The state is the next key character and the current ring index; for each ring index holding that character, cost is rotation distance plus the best continuation.",
+      "subpatterns": [
+        {
+          "name": "Memoised state",
+          "text": "Cache results per key index and ring index so each pair is solved once."
+        },
+        {
+          "name": "Character position lists",
+          "text": "Precompute where each letter occurs on the ring to try only matching indices."
+        }
+      ]
+    },
+    {
+      "name": "Circular distance",
+      "text": "Rotation between two ring positions costs the shorter of the clockwise and counter-clockwise distances, plus one press for each key character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all rotation sequences",
+      "text": "Exploring every choice of matching position per character grows exponentially."
+    },
+    {
+      "name": "Memoise key and ring index",
+      "text": "Caching by those two values makes each subproblem solved only once."
+    },
+    {
+      "name": "Bottom-up DP table",
+      "text": "Filling the table from the last key character backward avoids recursion."
+    }
+  ]
+}

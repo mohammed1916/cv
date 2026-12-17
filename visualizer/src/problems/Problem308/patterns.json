@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "308",
+  "patterns": [
+    {
+      "name": "2D Fenwick tree",
+      "text": "Nest lowbit loops over rows and columns for logarithmic updates and prefix sums.",
+      "subpatterns": [
+        {
+          "name": "2D Fenwick",
+          "text": "Update and query in two dimensions."
+        }
+      ]
+    },
+    {
+      "name": "Inclusion-exclusion",
+      "text": "Combine four prefix queries to get any rectangle sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Naive",
+      "text": "Slow."
+    },
+    {
+      "name": "Row Fenwick",
+      "text": "Linear rows."
+    },
+    {
+      "name": "2D Fenwick",
+      "text": "Log squared."
+    }
+  ]
+}

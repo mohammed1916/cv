@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "406",
+  "patterns": [
+    {
+      "name": "Sort then insert",
+      "text": "Sort people by height descending and by count ascending, then insert each into the result at the index equal to its count.",
+      "subpatterns": [
+        {
+          "name": "Linked or list insertion",
+          "text": "Inserting into a list costs linear time each, giving a simple quadratic overall solution."
+        },
+        {
+          "name": "Order-statistic tree",
+          "text": "A Fenwick or segment tree can locate the k-th free slot to reach n log n."
+        }
+      ]
+    },
+    {
+      "name": "Greedy by dominance",
+      "text": "Shorter people inserted later never change the counts of taller people already placed, so each insertion position is final when it is made.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Checking every ordering against all counts is impossibly slow."
+    },
+    {
+      "name": "Greedy by dominance",
+      "text": "Placing the tallest first works because shorter people never disturb their counts."
+    },
+    {
+      "name": "Sort then insert",
+      "text": "Inserting each person at its count index after sorting builds the queue directly."
+    }
+  ]
+}

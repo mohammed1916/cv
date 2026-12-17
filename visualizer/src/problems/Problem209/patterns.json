@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "209",
+  "patterns": [
+    {
+      "name": "Variable window",
+      "text": "Grow the right end, shrink the left while the sum stays large enough.",
+      "subpatterns": [
+        {
+          "name": "Shrink while enough",
+          "text": "Shrink the window while the sum still meets the goal."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums plus binary search",
+      "text": "Search for the earliest end meeting the target from each start.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix plus binary search",
+      "text": "n log n."
+    },
+    {
+      "name": "Variable window",
+      "text": "Linear time."
+    }
+  ]
+}

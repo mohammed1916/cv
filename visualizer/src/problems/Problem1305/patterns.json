@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1305",
+  "patterns": [
+    {
+      "name": "Inorder to sorted",
+      "text": "Inorder traversal of a BST is sorted.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-pointer merge",
+      "text": "Merge two sorted lists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "In-order",
+      "text": "Get sorted lists."
+    },
+    {
+      "name": "Merge",
+      "text": "Combine with two pointers."
+    }
+  ]
+}

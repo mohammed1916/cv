@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1029",
+  "patterns": [
+    {
+      "name": "Sort by cost difference",
+      "text": "Send to city A the people with the largest saving there.",
+      "subpatterns": []
+    },
+    {
+      "name": "Half split",
+      "text": "First half goes to A, the rest to B.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Assign",
+      "text": "Brute."
+    },
+    {
+      "name": "Sort difference",
+      "text": "Split half."
+    }
+  ]
+}

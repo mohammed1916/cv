@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2658",
+  "similar": [
+    {
+      "number": 695,
+      "title": "Max Area of Island",
+      "relation": "variation_of",
+      "pattern": "largest weighted connected component in a grid"
+    }
+  ]
+}

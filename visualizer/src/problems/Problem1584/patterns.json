@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "number": "1584",
+  "patterns": [
+    {
+      "name": "Minimum spanning tree",
+      "text": "Connecting all points with minimum total cost is an MST on the complete graph weighted by Manhattan distance.",
+      "subpatterns": [
+        {
+          "name": "Prim on dense graph",
+          "text": "An array-based Prim's algorithm runs in quadratic time without storing all edges."
+        },
+        {
+          "name": "Kruskal with union-find",
+          "text": "Sorting all pair edges and joining components also works but needs more memory."
+        }
+      ]
+    },
+    {
+      "name": "Implicit complete graph",
+      "text": "Edge weights are computed on demand from coordinates instead of building an adjacency list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all edge subsets",
+      "text": "Searching for the cheapest connected subset directly is hopeless."
+    },
+    {
+      "name": "Recognise an MST",
+      "text": "Any cheapest connection without cycles is a spanning tree, so classic MST algorithms apply."
+    },
+    {
+      "name": "Kruskal over all pairs",
+      "text": "Sorting the quadratic number of edges is correct but heavier in memory and time."
+    },
+    {
+      "name": "Dense Prim",
+      "text": "Updating a distance array from the newly added point gives O(n^2) with constant extra edges."
+    }
+  ]
+}

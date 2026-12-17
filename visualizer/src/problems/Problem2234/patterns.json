@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2234",
+  "patterns": [
+    {
+      "name": "Sorting and prefix sums",
+      "text": "Decide which gardens become full from the largest."
+    },
+    {
+      "name": "Binary search",
+      "text": "Max partial minimum achievable with leftover flowers."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all",
+      "text": "Huge."
+    },
+    {
+      "name": "Full from top",
+      "text": "Sorted greedy."
+    },
+    {
+      "name": "Two pointer/binary search",
+      "text": "Best minimum per choice."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1168",
+  "patterns": [
+    {
+      "name": "Virtual node",
+      "text": "Model wells as edges from a super source to each house.",
+      "subpatterns": [
+        {
+          "name": "Well as edge",
+          "text": "A virtual node joined by well costs turns wells into pipes."
+        }
+      ]
+    },
+    {
+      "name": "Kruskal with union-find",
+      "text": "Sort edges by cost and add those joining separate components.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Virtual node",
+      "text": "Add the extra node."
+    },
+    {
+      "name": "Kruskal",
+      "text": "Find the minimum spanning tree with union-find."
+    }
+  ]
+}

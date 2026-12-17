@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "380",
+  "patterns": [
+    {
+      "name": "Array plus index map",
+      "text": "Store values in an array and map each value to its index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Swap with last",
+      "text": "Remove by moving the last element into the hole and popping, keeping the array dense.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hash set only",
+      "text": "A set cannot return a random element uniformly."
+    },
+    {
+      "name": "Array plus index map",
+      "text": "The array supports random choice and the map finds positions."
+    },
+    {
+      "name": "Swap with last",
+      "text": "Removal swaps the target to the end before popping."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1248",
+  "patterns": [
+    {
+      "name": "Prefix odd counts",
+      "text": "Count subarrays whose odd total equals k with a prefix frequency map.",
+      "subpatterns": []
+    },
+    {
+      "name": "At most k trick",
+      "text": "Exactly k equals at most k minus at most k minus one with sliding windows.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Prefix odd counts",
+      "text": "Count prefixes."
+    },
+    {
+      "name": "At most k",
+      "text": "Subtract counts."
+    }
+  ]
+}

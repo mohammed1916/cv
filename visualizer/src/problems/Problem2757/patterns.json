@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2757",
+  "patterns": [
+    {
+      "name": "Stateful generator",
+      "text": "A generator keeps the current index between yields and updates it using the value passed into next.",
+      "subpatterns": [
+        {
+          "name": "Two-way next",
+          "text": "The argument to next arrives as the result of the previous yield expression."
+        }
+      ]
+    },
+    {
+      "name": "Circular index with modulo",
+      "text": "Moving forward or backward by any jump is normalised with a double modulo so negative steps wrap correctly.",
+      "subpatterns": [
+        {
+          "name": "Negative modulo fix",
+          "text": "Adding the length before the second modulo keeps the index non-negative."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Step one cell at a time",
+      "text": "Looping through each step is slow when jumps are huge."
+    },
+    {
+      "name": "Single modulo",
+      "text": "A plain remainder can stay negative for backward jumps."
+    },
+    {
+      "name": "Normalised modulo in a generator",
+      "text": "((i + jump) % n + n) % n lands on the correct cell in constant time per yield."
+    }
+  ]
+}

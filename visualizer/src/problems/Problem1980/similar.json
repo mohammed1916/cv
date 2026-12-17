@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1980",
+  "similar": [
+    {
+      "number": 268,
+      "title": "Missing Number",
+      "relation": "similar_to",
+      "pattern": "find a missing item"
+    },
+    {
+      "number": 1239,
+      "title": "Maximum Length of a Concatenated String with Unique Characters",
+      "relation": "similar_to",
+      "pattern": "binary strings"
+    }
+  ]
+}

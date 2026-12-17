@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2054",
+  "patterns": [
+    {
+      "name": "Sort by time",
+      "text": "Order events so compatible earlier events form a prefix.",
+      "subpatterns": [
+        {
+          "name": "Prefix best value",
+          "text": "Keep the best single value among events ending before a time."
+        }
+      ]
+    },
+    {
+      "name": "Binary search or heap",
+      "text": "Find the latest event finishing before the current one starts."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Quadratic pair check is too slow."
+    },
+    {
+      "name": "Sort and prefix max",
+      "text": "Sorting by end gives a prefix maximum of values."
+    },
+    {
+      "name": "Binary search partner",
+      "text": "For each event add its value to the best compatible prefix."
+    }
+  ]
+}

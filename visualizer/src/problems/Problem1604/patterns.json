@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "1604",
+  "patterns": [
+    {
+      "name": "Group by key",
+      "text": "Collecting each person's access times in a hash map isolates the per-person check.",
+      "subpatterns": [
+        {
+          "name": "Minutes conversion",
+          "text": "Convert HH:MM strings to integer minutes so differences are simple subtraction."
+        }
+      ]
+    },
+    {
+      "name": "Sorted fixed window",
+      "text": "After sorting one person's times, checking times i and i+2 detects three uses within sixty minutes.",
+      "subpatterns": [
+        {
+          "name": "Gap of two",
+          "text": "Only consecutive triples need comparison since sorted order minimises the span."
+        }
+      ]
+    },
+    {
+      "name": "Sorted output",
+      "text": "Names that trigger an alert are collected and sorted alphabetically for the result.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every triple",
+      "text": "Comparing all triples per person is correct but cubic."
+    },
+    {
+      "name": "Sort then slide",
+      "text": "Sorting the times means only adjacent triples can be the tightest, giving a linear scan."
+    },
+    {
+      "name": "Convert once",
+      "text": "Parsing time strings to minutes up front avoids repeated string handling in the scan."
+    }
+  ]
+}

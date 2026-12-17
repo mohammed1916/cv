@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "4",
+  "patterns": [
+    {
+      "name": "Binary search on the partition",
+      "text": "Binary search the cut position in the smaller array so that the left halves together hold half the elements and every left value is at most every right value.",
+      "subpatterns": [
+        {
+          "name": "Balanced split check",
+          "text": "A split is correct when each left maximum is at most the opposite right minimum."
+        }
+      ]
+    },
+    {
+      "name": "Logarithmic search over the shorter input",
+      "text": "Searching the smaller array keeps the cost logarithmic in the smaller length, which is the key to meeting a sublinear bound.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Merge then pick",
+      "text": "Merging both arrays gives the median in linear time and space."
+    },
+    {
+      "name": "Count to the middle",
+      "text": "Walking two pointers halfway saves space but is still linear."
+    },
+    {
+      "name": "Binary search the cut",
+      "text": "Searching the cut in the shorter array reaches logarithmic time."
+    }
+  ]
+}

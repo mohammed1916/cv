@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2086",
+  "similar": [
+    {
+      "number": 605,
+      "title": "Can Place Flowers",
+      "relation": "similar_to",
+      "pattern": "greedy placement"
+    },
+    {
+      "number": 968,
+      "title": "Binary Tree Cameras",
+      "relation": "similar_to",
+      "pattern": "greedy coverage"
+    }
+  ]
+}

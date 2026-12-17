@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2374",
+  "similar": [
+    {
+      "number": 997,
+      "title": "Find the Town Judge",
+      "relation": "similar_to",
+      "pattern": "in-degree accumulation"
+    },
+    {
+      "number": 1615,
+      "title": "Maximal Network Rank",
+      "relation": "similar_to",
+      "pattern": "degree-based node score"
+    }
+  ]
+}

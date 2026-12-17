@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "982",
+  "patterns": [
+    {
+      "name": "Pair AND table",
+      "text": "Count every pairwise AND result, then match with a third value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Submask enumeration",
+      "text": "For each value, iterate submasks of its complement to sum matching counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Pair table",
+      "text": "Count pair ANDs."
+    },
+    {
+      "name": "Submasks",
+      "text": "Match complements."
+    }
+  ]
+}

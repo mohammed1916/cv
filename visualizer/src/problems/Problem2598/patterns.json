@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2598",
+  "patterns": [
+    {
+      "name": "Remainder counting",
+      "text": "Adding or subtracting value only changes a number within its class mod value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy smallest fill",
+      "text": "Build 0,1,2,... while the needed residue class still has numbers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Searching adjustments is unbounded."
+    },
+    {
+      "name": "Count residues",
+      "text": "A count per residue tells how far each class can cover, giving O(n)."
+    }
+  ]
+}

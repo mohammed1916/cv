@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1029",
+  "similar": [
+    {
+      "number": 1005,
+      "title": "Maximize Sum Of Array After K Negations",
+      "relation": "similar_to",
+      "pattern": "greedy sorting"
+    },
+    {
+      "number": 406,
+      "title": "Queue Reconstruction by Height",
+      "relation": "similar_to",
+      "pattern": "greedy order"
+    }
+  ]
+}

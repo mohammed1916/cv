@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2150",
+  "similar": [
+    {
+      "number": 2053,
+      "title": "Kth Distinct String in an Array",
+      "relation": "similar_to",
+      "pattern": "frequency map checks"
+    }
+  ]
+}

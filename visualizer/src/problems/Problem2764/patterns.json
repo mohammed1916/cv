@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2764",
+  "patterns": [
+    {
+      "name": "Stack of the current root path",
+      "text": "A preorder walk always keeps the path from the root to the current node, which a stack models directly.",
+      "subpatterns": [
+        {
+          "name": "Pop to find parent",
+          "text": "Pop nodes until the top equals the new node's parent; failing to find it means the order is invalid."
+        }
+      ]
+    },
+    {
+      "name": "Parent-id validation",
+      "text": "Each new node must hang off a node still on the active path, otherwise the traversal would have skipped back incorrectly.",
+      "subpatterns": [
+        {
+          "name": "Root first",
+          "text": "The first pair must be the root with no parent."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild and traverse",
+      "text": "Building the tree and comparing its preorder is indirect and ignores child order ambiguity."
+    },
+    {
+      "name": "Track the active path",
+      "text": "A stack mirrors the preorder recursion so each node's parent must be on it."
+    },
+    {
+      "name": "Pop until parent",
+      "text": "Popping finished subtrees makes the whole check linear."
+    }
+  ]
+}

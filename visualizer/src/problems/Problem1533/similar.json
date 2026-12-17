@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1533",
+  "similar": [
+    {
+      "number": 278,
+      "title": "First Bad Version",
+      "relation": "similar_to",
+      "pattern": "binary search with API"
+    },
+    {
+      "number": 374,
+      "title": "Guess Number Higher or Lower",
+      "relation": "similar_to",
+      "pattern": "interactive search"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "203",
+  "patterns": [
+    {
+      "name": "Dummy head",
+      "text": "A sentinel node removes the special case of deleting the head.",
+      "subpatterns": [
+        {
+          "name": "Dummy head",
+          "text": "A dummy node handles removal at the head."
+        }
+      ]
+    },
+    {
+      "name": "Skip links",
+      "text": "Relink prev.next past unwanted nodes in one pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild list",
+      "text": "Copying uses space."
+    },
+    {
+      "name": "Skip links",
+      "text": "Bypass matching nodes."
+    },
+    {
+      "name": "Dummy head",
+      "text": "Uniform handling."
+    }
+  ]
+}

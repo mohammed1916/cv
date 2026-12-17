@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1976",
+  "patterns": [
+    {
+      "name": "Dijkstra with counts",
+      "text": "Track shortest distance and number of ways.",
+      "subpatterns": [
+        {
+          "name": "Tie counting",
+          "text": "Add ways on equal distance."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Dijkstra distances",
+      "text": "Find shortest distance."
+    },
+    {
+      "name": "Count ties",
+      "text": "Sum ways on equal distance."
+    }
+  ]
+}

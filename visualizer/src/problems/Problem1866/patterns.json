@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1866",
+  "patterns": [
+    {
+      "name": "Combinatorial DP",
+      "text": "Place the smallest stick last-in reasoning: it is visible only at the front.",
+      "subpatterns": [
+        {
+          "name": "Stirling-like recurrence",
+          "text": "dp[n][k] = dp[n-1][k-1] + (n-1)*dp[n-1][k]."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permute and count",
+      "text": "Enumerate permutations; factorial."
+    },
+    {
+      "name": "Insert smallest stick",
+      "text": "Its position decides visibility, giving a two-term recurrence."
+    }
+  ]
+}

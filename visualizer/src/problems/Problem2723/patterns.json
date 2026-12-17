@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2723",
+  "patterns": [
+    {
+      "name": "Awaiting multiple promises",
+      "text": "Both promises are awaited, ideally together with Promise.all, so total time is the longer of the two delays.",
+      "subpatterns": [
+        {
+          "name": "Parallel wait",
+          "text": "Promise.all avoids waiting for them one after the other conceptually."
+        }
+      ]
+    },
+    {
+      "name": "Async function return wrapping",
+      "text": "Returning a plain number from an async function produces a promise resolving to that number.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Then chains",
+      "text": "Nested then callbacks work but are verbose."
+    },
+    {
+      "name": "Await each",
+      "text": "Awaiting both values in an async function reads clearly."
+    },
+    {
+      "name": "Promise.all",
+      "text": "Gathering both values in one await states the parallel intent directly."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2501",
+  "patterns": [
+    {
+      "name": "Hash set lookups",
+      "text": "Store all values in a set so checking whether a square exists is constant time."
+    },
+    {
+      "name": "Chain extension",
+      "text": "From each value keep squaring while the result is present and record the longest chain.",
+      "subpatterns": [
+        {
+          "name": "Start from the smallest",
+          "text": "Processing values in sorted order avoids counting a chain from its middle."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsequences",
+      "text": "Checking subsets for the streak property is exponential."
+    },
+    {
+      "name": "Set plus chain walk",
+      "text": "Squares grow so quickly that each chain is only a few steps, making the walk nearly linear overall."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "468",
+  "patterns": [
+    {
+      "name": "Split and validate",
+      "text": "Split on the separator and check segment count, length and characters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leading zero rules",
+      "text": "Reject segments with forbidden leading zeros or out-of-range values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Regex",
+      "text": "Fragile."
+    },
+    {
+      "name": "Split and validate",
+      "text": "Check each part."
+    },
+    {
+      "name": "Leading zero rules",
+      "text": "Reject leading zeros in IPv4."
+    }
+  ]
+}

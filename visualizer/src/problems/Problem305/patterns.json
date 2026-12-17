@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "305",
+  "patterns": [
+    {
+      "name": "Online union-find",
+      "text": "Add land cells one by one and merge with land neighbours, adjusting the component count.",
+      "subpatterns": [
+        {
+          "name": "Online union-find",
+          "text": "Add land and merge neighbours."
+        }
+      ]
+    },
+    {
+      "name": "Count adjustment",
+      "text": "Each new cell adds one component and each successful union removes one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each time",
+      "text": "Slow."
+    },
+    {
+      "name": "Union-find",
+      "text": "Fast merges."
+    },
+    {
+      "name": "Count adjustment",
+      "text": "Track islands."
+    }
+  ]
+}

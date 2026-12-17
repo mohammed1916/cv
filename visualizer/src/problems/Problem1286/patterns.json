@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1286",
+  "patterns": [
+    {
+      "name": "Lexicographic next",
+      "text": "Advance the rightmost index that can still increase, then reset later ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitmask enumeration",
+      "text": "Alternatively iterate masks with the right popcount in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all",
+      "text": "Precompute combinations."
+    },
+    {
+      "name": "Next combination",
+      "text": "Advance lexicographically."
+    }
+  ]
+}

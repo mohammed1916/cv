@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "695",
+  "patterns": [
+    {
+      "name": "Flood fill area",
+      "text": "DFS or BFS from each unvisited land cell, counting cells.",
+      "subpatterns": []
+    },
+    {
+      "name": "Mark visited",
+      "text": "Sink visited land in place to avoid recounting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS",
+      "text": "Area."
+    },
+    {
+      "name": "Mark visited",
+      "text": "Avoid repeat."
+    }
+  ]
+}

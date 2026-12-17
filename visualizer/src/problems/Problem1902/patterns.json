@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1902",
+  "patterns": [
+    {
+      "name": "Ordered map of neighbours",
+      "text": "A new key's parent is its predecessor or successor; depth is one more than the deeper.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Insert naively",
+      "text": "Skewed trees make this quadratic."
+    },
+    {
+      "name": "Ordered neighbours",
+      "text": "Depth from neighbours in log time."
+    }
+  ]
+}

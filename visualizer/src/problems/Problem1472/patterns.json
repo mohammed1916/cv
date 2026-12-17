@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1472",
+  "patterns": [
+    {
+      "name": "History array with cursor",
+      "text": "Keep pages in a list plus current index and logical end.",
+      "subpatterns": [
+        {
+          "name": "Truncate on visit",
+          "text": "A new visit overwrites forward history."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two stacks",
+      "text": "Back and forward stacks work but clear on visit."
+    },
+    {
+      "name": "Array plus cursor",
+      "text": "Index arithmetic makes back and forward O(1)."
+    }
+  ]
+}

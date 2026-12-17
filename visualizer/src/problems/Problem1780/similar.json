@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1780",
+  "similar": [
+    {
+      "number": 326,
+      "title": "Power of Three",
+      "relation": "similar_to",
+      "pattern": "base three"
+    },
+    {
+      "number": 1837,
+      "title": "Sum of Digits in Base K",
+      "relation": "similar_to",
+      "pattern": "base conversion"
+    }
+  ]
+}

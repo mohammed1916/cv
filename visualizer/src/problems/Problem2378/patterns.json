@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2378",
+  "patterns": [
+    {
+      "name": "Tree DP",
+      "text": "For each node compute the best score with its parent edge chosen and not chosen.",
+      "subpatterns": [
+        {
+          "name": "Pick one child edge",
+          "text": "If the parent edge is free, at most one child edge is taken; choose the child with the best gain."
+        }
+      ]
+    },
+    {
+      "name": "Post-order traversal",
+      "text": "Children are processed before their parent so their states are ready."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all edge sets",
+      "text": "Enumerating matchings is exponential."
+    },
+    {
+      "name": "Two states per node",
+      "text": "Recording whether the parent edge is used makes subproblems independent."
+    },
+    {
+      "name": "Best single child gain",
+      "text": "Taking the child whose edge adds the most over skipping it gives the optimum in linear time."
+    }
+  ]
+}

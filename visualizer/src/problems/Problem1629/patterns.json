@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1629",
+  "patterns": [
+    {
+      "name": "Single pass difference scan",
+      "text": "Each key's duration is the gap between its release time and the previous release, computed in one left-to-right pass.",
+      "subpatterns": [
+        {
+          "name": "First key starts at zero",
+          "text": "The first press is measured from time zero rather than from a previous release."
+        }
+      ]
+    },
+    {
+      "name": "Maximum with lexicographic tie-break",
+      "text": "Track the longest duration and replace it on a tie only when the new key is lexicographically larger.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store every duration then sort",
+      "text": "Collecting and sorting works but does unnecessary extra work."
+    },
+    {
+      "name": "Running maximum",
+      "text": "Updating the best key during the scan with the tie rule gives a linear one-pass answer."
+    }
+  ]
+}

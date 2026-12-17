@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1212",
+  "patterns": [
+    {
+      "name": "Points by CASE",
+      "text": "Compute win, draw and loss points for host and guest sides.",
+      "subpatterns": []
+    },
+    {
+      "name": "Left join teams",
+      "text": "Keep teams with no matches at zero and sort by points then id.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Points",
+      "text": "Score matches with CASE."
+    },
+    {
+      "name": "Left join",
+      "text": "Include all teams."
+    }
+  ]
+}

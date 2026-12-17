@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1613",
+  "similar": [
+    {
+      "number": 1270,
+      "title": "All People Report to the Given Manager",
+      "relation": "similar_to",
+      "pattern": "recursive CTE in SQL"
+    }
+  ]
+}

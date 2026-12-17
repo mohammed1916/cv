@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "627",
+  "patterns": [
+    {
+      "name": "CASE update",
+      "text": "Flip each value in one UPDATE with CASE.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single statement",
+      "text": "Avoid temporary tables by swapping in place.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two updates",
+      "text": "Conflict."
+    },
+    {
+      "name": "CASE update",
+      "text": "One statement."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2091",
+  "patterns": [
+    {
+      "name": "Case analysis",
+      "text": "Compare removing both from the front, both from the back, or one each."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find positions",
+      "text": "Locate min and max."
+    },
+    {
+      "name": "Take best of three",
+      "text": "Min of three cost formulas."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "557",
+  "patterns": [
+    {
+      "name": "Two-pointer reversal",
+      "text": "Reverse each word in place by swapping characters from both ends toward the middle, which needs no extra string per word.",
+      "subpatterns": []
+    },
+    {
+      "name": "Word boundary scan",
+      "text": "Find each word's limits by scanning for spaces, then reverse that segment independently while leaving the spaces in place.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split, reverse, join",
+      "text": "Splitting on spaces and reversing each token is simple but allocates many temporary strings."
+    },
+    {
+      "name": "Boundary scan with two pointers",
+      "text": "Scanning for boundaries and reversing each segment in a character array does the same work in place."
+    }
+  ]
+}

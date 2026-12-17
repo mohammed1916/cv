@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "20",
+  "similar": [
+    { "number": 32, "title": "Longest Valid Parentheses", "relation": "variation_of", "pattern": "the same bracket matching, extended to measure the longest valid span" },
+    { "number": 921, "title": "Minimum Add to Make Parentheses Valid", "relation": "similar_to", "pattern": "counting unmatched brackets with a balance" },
+    { "number": 155, "title": "Min Stack", "relation": "similar_to", "pattern": "a stack that supports constant-time reads of extra state" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1951",
+  "similar": [
+    {
+      "number": 1050,
+      "title": "Actors and Directors Who Cooperated At Least Three Times",
+      "relation": "similar_to",
+      "pattern": "self-pair grouping with counts"
+    },
+    {
+      "number": 1949,
+      "title": "Strong Friendship",
+      "relation": "similar_to",
+      "pattern": "self-join on shared relationships"
+    }
+  ]
+}

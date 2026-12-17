@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "1567",
+  "patterns": [
+    {
+      "name": "Sign-state DP",
+      "text": "For each position track the longest subarray ending there with positive product and with negative product.",
+      "subpatterns": [
+        {
+          "name": "Swap on negative",
+          "text": "A negative number swaps the roles of the two lengths."
+        },
+        {
+          "name": "Reset on zero",
+          "text": "A zero resets both lengths since no product through it is positive."
+        }
+      ]
+    },
+    {
+      "name": "Segment parity",
+      "text": "Within a zero-free segment the answer depends on the count of negatives and the first and last negative positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Computing every product sign is quadratic."
+    },
+    {
+      "name": "Split by zeros",
+      "text": "Zero-free segments can be analysed independently by negative parity."
+    },
+    {
+      "name": "Two-state scan",
+      "text": "Maintaining positive and negative lengths gives a clean O(n) pass."
+    }
+  ]
+}

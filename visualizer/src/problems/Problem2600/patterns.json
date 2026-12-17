@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2600",
+  "patterns": [
+    {
+      "name": "Greedy by value",
+      "text": "Take ones first, then zeros, then negative ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic clamping",
+      "text": "Min operations compute how many of each are used.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the bag",
+      "text": "Materialising all items is unnecessary."
+    },
+    {
+      "name": "Formula",
+      "text": "Clamped counts give the sum in O(1)."
+    }
+  ]
+}

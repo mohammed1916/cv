@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2722",
+  "patterns": [
+    {
+      "name": "Hash map join",
+      "text": "Items from both arrays are stored in a map keyed by id so matching records meet in constant time.",
+      "subpatterns": [
+        {
+          "name": "Second array overrides",
+          "text": "Properties from the second array overwrite those from the first on matching ids."
+        }
+      ]
+    },
+    {
+      "name": "Sorted output",
+      "text": "The merged records are returned sorted by id ascending.",
+      "subpatterns": [
+        {
+          "name": "Spread merge",
+          "text": "Object spread combines two records with later keys winning."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested search",
+      "text": "Looking up each id in the other array is quadratic."
+    },
+    {
+      "name": "Index by id",
+      "text": "A map from id to object turns lookups into constant time."
+    },
+    {
+      "name": "Merge then sort",
+      "text": "Merging into the map and sorting its values gives the final ordered list."
+    }
+  ]
+}

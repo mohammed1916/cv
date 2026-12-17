@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1260",
+  "patterns": [
+    {
+      "name": "Flatten indices",
+      "text": "Treat the grid as one array of length m*n and shift positions modulo its length.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index mapping",
+      "text": "Convert linear index back to (row, col) with division and modulo.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Shift step by step."
+    },
+    {
+      "name": "Index map",
+      "text": "Flatten and shift by k."
+    }
+  ]
+}

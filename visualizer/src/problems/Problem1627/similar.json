@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1627",
+  "similar": [
+    {
+      "number": 952,
+      "title": "Largest Component Size by Common Factor",
+      "relation": "similar_to",
+      "pattern": "union numbers through shared divisors"
+    },
+    {
+      "number": 1998,
+      "title": "GCD Sort of an Array",
+      "relation": "similar_to",
+      "pattern": "divisor-based union-find connectivity"
+    }
+  ]
+}

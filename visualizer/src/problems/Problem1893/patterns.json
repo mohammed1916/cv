@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1893",
+  "patterns": [
+    {
+      "name": "Difference array coverage",
+      "text": "Mark interval starts and ends, prefix-sum to see covered points.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each point",
+      "text": "Loop intervals per point; fine for small ranges."
+    },
+    {
+      "name": "Difference array",
+      "text": "One sweep checks all points."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1425",
+  "similar": [
+    {
+      "number": 239,
+      "title": "Sliding Window Maximum",
+      "relation": "similar_to",
+      "pattern": "monotonic deque"
+    },
+    {
+      "number": 1696,
+      "title": "Jump Game VI",
+      "relation": "similar_to",
+      "pattern": "DP with window max"
+    }
+  ]
+}

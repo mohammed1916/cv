@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1145",
+  "patterns": [
+    {
+      "name": "Three regions",
+      "text": "Opponent's node splits the tree into left, right and parent side.",
+      "subpatterns": [
+        {
+          "name": "Region sizes",
+          "text": "The opponent's node splits the tree into three regions."
+        }
+      ]
+    },
+    {
+      "name": "Majority test",
+      "text": "Win if any region exceeds half the nodes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count regions",
+      "text": "Measure left subtree, right subtree and the rest."
+    },
+    {
+      "name": "Majority test",
+      "text": "Win if any region exceeds half the nodes."
+    }
+  ]
+}

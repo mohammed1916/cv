@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2009",
+  "patterns": [
+    {
+      "name": "Window over sorted unique",
+      "text": "Max unique values fitting in a window of length n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each start",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Linear after sort."
+    }
+  ]
+}

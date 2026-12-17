@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "816",
+  "patterns": [
+    {
+      "name": "Enumerate splits",
+      "text": "Try every split into two parts and every decimal placement.",
+      "subpatterns": []
+    },
+    {
+      "name": "Validity rules",
+      "text": "Reject leading zeros and trailing zeros after a decimal point.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try splits",
+      "text": "Split digits into two parts."
+    },
+    {
+      "name": "Validity rules",
+      "text": "Check decimals and leading zeros."
+    }
+  ]
+}

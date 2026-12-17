@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "743",
+  "patterns": [
+    {
+      "name": "Dijkstra",
+      "text": "Expand the nearest unsettled node from a min-heap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Max of distances",
+      "text": "The answer is the largest shortest distance, or failure if any node is unreachable.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated relaxation",
+      "text": "Bellman-Ford works but is slower."
+    },
+    {
+      "name": "Dijkstra",
+      "text": "Settle nodes by shortest known time."
+    },
+    {
+      "name": "Max of times",
+      "text": "The answer is the largest settled time, or -1 if any node is unreached."
+    }
+  ]
+}

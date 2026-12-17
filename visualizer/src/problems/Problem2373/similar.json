@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2373",
+  "similar": [
+    {
+      "number": 2428,
+      "title": "Maximum Sum of an Hourglass",
+      "relation": "similar_to",
+      "pattern": "fixed-size window over a grid"
+    },
+    {
+      "number": 1314,
+      "title": "Matrix Block Sum",
+      "relation": "similar_to",
+      "pattern": "neighbourhood aggregation in a grid"
+    }
+  ]
+}

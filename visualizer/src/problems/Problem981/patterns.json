@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "981",
+  "patterns": [
+    {
+      "name": "Per-key timeline",
+      "text": "Store each key as an append-only list of timestamped values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search floor",
+      "text": "Find the latest timestamp not exceeding the query.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear search",
+      "text": "Scan timeline."
+    },
+    {
+      "name": "Per-key list",
+      "text": "Store sorted values."
+    },
+    {
+      "name": "Binary search",
+      "text": "Find floor."
+    }
+  ]
+}

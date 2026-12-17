@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1918",
+  "patterns": [
+    {
+      "name": "Binary search on sum",
+      "text": "Count subarrays with sum at most x.",
+      "subpatterns": [
+        {
+          "name": "Sliding window counting",
+          "text": "Positive values make the window monotone."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate sums",
+      "text": "Quadratic memory and time."
+    },
+    {
+      "name": "Value binary search",
+      "text": "Each count is linear."
+    }
+  ]
+}

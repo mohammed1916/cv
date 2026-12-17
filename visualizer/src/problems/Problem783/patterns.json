@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "783",
+  "patterns": [
+    {
+      "name": "Inorder sorted order",
+      "text": "Inorder traversal of a BST yields sorted values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Adjacent differences",
+      "text": "The minimum gap is between consecutive inorder values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Pairwise differences are quadratic."
+    },
+    {
+      "name": "Inorder order",
+      "text": "An inorder walk lists values sorted."
+    },
+    {
+      "name": "Adjacent gaps",
+      "text": "The minimum gap is between neighbours."
+    }
+  ]
+}

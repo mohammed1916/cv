@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "528",
+  "patterns": [
+    {
+      "name": "Prefix sums of weights",
+      "text": "Build cumulative weights so each index owns an interval proportional to its weight.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search a draw",
+      "text": "Pick a random number in the total and binary search the first prefix that exceeds it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand weights",
+      "text": "Too big."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Cumulative weights."
+    },
+    {
+      "name": "Binary search draw",
+      "text": "Pick index."
+    }
+  ]
+}

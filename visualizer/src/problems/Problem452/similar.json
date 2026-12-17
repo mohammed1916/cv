@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "452",
+  "similar": [
+    {
+      "number": 435,
+      "title": "Non-overlapping Intervals",
+      "relation": "similar_to",
+      "pattern": "greedy by earliest end"
+    },
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "sort intervals then sweep"
+    },
+    {
+      "number": 253,
+      "title": "Meeting Rooms II",
+      "relation": "similar_to",
+      "pattern": "interval overlap sweep"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "937",
+  "patterns": [
+    {
+      "name": "Custom sort key",
+      "text": "Letter logs sort by content then identifier.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stable digits",
+      "text": "Digit logs keep their order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Custom key."
+    },
+    {
+      "name": "Stable",
+      "text": "Keep digits."
+    }
+  ]
+}

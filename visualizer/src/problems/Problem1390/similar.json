@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1390",
+  "similar": [
+    {
+      "number": 1492,
+      "title": "The kth Factor of n",
+      "relation": "similar_to",
+      "pattern": "divisor enumeration"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "number theory"
+    }
+  ]
+}

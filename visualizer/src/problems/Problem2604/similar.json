@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2604",
+  "similar": [
+    {
+      "number": 2594,
+      "title": "Minimum Time to Repair Cars",
+      "relation": "similar_to",
+      "pattern": "binary search with greedy check"
+    }
+  ]
+}

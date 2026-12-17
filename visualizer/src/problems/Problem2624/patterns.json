@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2624",
+  "patterns": [
+    {
+      "name": "Column snake fill",
+      "text": "Alternate down and up columns.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index mapping",
+      "text": "Compute row from index and column parity.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate pointer",
+      "text": "Walk with direction flips."
+    },
+    {
+      "name": "Direct formula",
+      "text": "Map each index to its cell in O(1)."
+    }
+  ]
+}

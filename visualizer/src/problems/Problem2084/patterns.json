@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2084",
+  "patterns": [
+    {
+      "name": "Conditional filter",
+      "text": "Keep type 0 rows, or all rows of customers who have no type 0."
+    },
+    {
+      "name": "Anti-join",
+      "text": "NOT EXISTS or MIN over type."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Union of two cases",
+      "text": "Two queries combined."
+    },
+    {
+      "name": "Window min",
+      "text": "One pass with per-customer minimum."
+    }
+  ]
+}

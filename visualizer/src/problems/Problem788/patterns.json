@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "788",
+  "patterns": [
+    {
+      "name": "Digit classification",
+      "text": "Digits are invalid, unchanged, or changed when rotated.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit DP",
+      "text": "Count numbers up to n with no invalid digits and at least one changing digit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test each number",
+      "text": "Check digits of every number."
+    },
+    {
+      "name": "Classify digits",
+      "text": "Track invalid and changing digits."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Count valid numbers by prefix states."
+    }
+  ]
+}

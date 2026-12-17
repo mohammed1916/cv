@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "259",
+  "patterns": [
+    {
+      "name": "Sort plus two pointers",
+      "text": "Fix one value and slide two pointers over the rest.",
+      "subpatterns": [
+        {
+          "name": "Count bulk pairs",
+          "text": "All pairs between pointers count at once."
+        }
+      ]
+    },
+    {
+      "name": "Bulk counting",
+      "text": "When the pair sum is small enough, every index between the pointers also works.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every triple",
+      "text": "Cubic."
+    },
+    {
+      "name": "Sort plus pointers",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Bulk counting",
+      "text": "Add many pairs together."
+    }
+  ]
+}

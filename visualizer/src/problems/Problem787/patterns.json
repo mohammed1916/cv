@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "787",
+  "patterns": [
+    {
+      "name": "Bellman-Ford limited rounds",
+      "text": "Relax edges k+1 times using a copy of last round's distances.",
+      "subpatterns": []
+    },
+    {
+      "name": "State with stops",
+      "text": "BFS or Dijkstra on (node, stops used).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain Dijkstra",
+      "text": "Ignoring stops gives invalid routes."
+    },
+    {
+      "name": "Limited Bellman-Ford",
+      "text": "Relax edges k+1 times using last round's costs."
+    },
+    {
+      "name": "State with stops",
+      "text": "Alternatively track stops in the search state."
+    }
+  ]
+}

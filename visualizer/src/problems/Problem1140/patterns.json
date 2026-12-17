@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1140",
+  "patterns": [
+    {
+      "name": "Suffix sums",
+      "text": "Score of the current player equals suffix total minus opponent's best.",
+      "subpatterns": [
+        {
+          "name": "Suffix totals",
+          "text": "Remaining stones are a suffix sum, so the best is total minus the opponent's best."
+        }
+      ]
+    },
+    {
+      "name": "Memo on (i, M)",
+      "text": "State is start index and current take limit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Game recursion",
+      "text": "Explore all choices without memo."
+    },
+    {
+      "name": "Memo on (i, M)",
+      "text": "Cache by index and M with suffix sums."
+    }
+  ]
+}

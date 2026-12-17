@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "744",
+  "patterns": [
+    {
+      "name": "Upper bound",
+      "text": "Binary search for the first element strictly greater than the target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Wraparound",
+      "text": "If none is greater, return the first element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Find the first letter greater than the target."
+    },
+    {
+      "name": "Upper bound",
+      "text": "Binary search for the first larger letter."
+    },
+    {
+      "name": "Wrap around",
+      "text": "If none is larger, return the first letter."
+    }
+  ]
+}

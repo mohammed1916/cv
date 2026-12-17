@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "538",
+  "patterns": [
+    {
+      "name": "Reverse inorder",
+      "text": "Visit right, node, left so values come in descending order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Running suffix sum",
+      "text": "Accumulate seen values and write the total into each node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect sums",
+      "text": "Extra space."
+    },
+    {
+      "name": "Reverse inorder",
+      "text": "Large to small."
+    },
+    {
+      "name": "Running suffix",
+      "text": "Add to node."
+    }
+  ]
+}

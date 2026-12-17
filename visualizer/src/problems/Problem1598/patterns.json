@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1598",
+  "patterns": [
+    {
+      "name": "Depth counter simulation",
+      "text": "Only the depth from the root matters, so maintain an integer that rises on child moves and falls on parent moves.",
+      "subpatterns": [
+        {
+          "name": "Clamp at root",
+          "text": "Moving to the parent at the root leaves the depth at zero."
+        }
+      ]
+    },
+    {
+      "name": "Operation classification",
+      "text": "Distinguish parent, stay-in-place and child operations by their string form before updating the state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Keep a full path stack",
+      "text": "Storing folder names works but is unnecessary since names never matter."
+    },
+    {
+      "name": "Reduce to a counter",
+      "text": "Replacing the stack with a depth count simplifies the logic."
+    },
+    {
+      "name": "Clamp and finish",
+      "text": "Never letting depth go negative gives the number of steps back to the root."
+    }
+  ]
+}

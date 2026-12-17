@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1041",
+  "similar": [
+    {
+      "number": 657,
+      "title": "Robot Return to Origin",
+      "relation": "variation_of",
+      "pattern": "robot simulation"
+    },
+    {
+      "number": 874,
+      "title": "Walking Robot Simulation",
+      "relation": "similar_to",
+      "pattern": "direction simulation"
+    }
+  ]
+}

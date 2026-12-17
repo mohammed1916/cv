@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "458",
+  "similar": [
+    {
+      "number": 887,
+      "title": "Super Egg Drop",
+      "relation": "similar_to",
+      "pattern": "counting distinguishable outcomes with limited tests"
+    },
+    {
+      "number": 1884,
+      "title": "Egg Drop With 2 Eggs and N Floors",
+      "relation": "similar_to",
+      "pattern": "limited-test search bound"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "7",
+  "patterns": [
+    {
+      "name": "Digit extraction by modulo",
+      "text": "Repeatedly take the last digit with a remainder and shift the accumulator by a factor of ten. The loop runs once per digit.",
+      "subpatterns": [
+        {
+          "name": "Pop and push digits",
+          "text": "Take the last digit with modulo and append it to the result."
+        }
+      ]
+    },
+    {
+      "name": "Overflow guard before multiply",
+      "text": "Check the accumulator against the bound before the next multiply-and-add, so an out-of-range result is detected rather than wrapping.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Reverse as a string",
+      "text": "String reversal works but hides the overflow check."
+    },
+    {
+      "name": "Digit arithmetic",
+      "text": "Popping and pushing digits keeps the work numeric."
+    },
+    {
+      "name": "Guard before overflow",
+      "text": "Comparing against the limit before multiplying keeps the result in range."
+    }
+  ]
+}

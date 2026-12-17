@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1197",
+  "patterns": [
+    {
+      "name": "BFS on infinite board",
+      "text": "Breadth-first search from origin gives minimum knight moves.",
+      "subpatterns": []
+    },
+    {
+      "name": "Symmetry folding",
+      "text": "Use absolute coordinates and a small negative margin to shrink the search.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Search the infinite board with bounds."
+    },
+    {
+      "name": "Symmetry",
+      "text": "Fold to the first quadrant and prune."
+    }
+  ]
+}

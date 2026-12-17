@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1134",
+  "patterns": [
+    {
+      "name": "Digit count",
+      "text": "Get number of digits first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Power sum",
+      "text": "Sum each digit raised to that count and compare.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count digits",
+      "text": "Find the number of digits."
+    },
+    {
+      "name": "Power sum",
+      "text": "Sum digits raised to that power and compare."
+    }
+  ]
+}

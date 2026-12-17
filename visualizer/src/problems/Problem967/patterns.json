@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "967",
+  "patterns": [
+    {
+      "name": "Digit DFS/BFS",
+      "text": "Extend numbers one digit at a time choosing last digit plus or minus k.",
+      "subpatterns": []
+    },
+    {
+      "name": "Deduplicate k=0",
+      "text": "When k is zero both branches coincide; avoid duplicate output.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate numbers",
+      "text": "Check every number."
+    },
+    {
+      "name": "Digit DFS",
+      "text": "Build valid digits step by step."
+    },
+    {
+      "name": "Handle k=0",
+      "text": "Avoid duplicate branches."
+    }
+  ]
+}

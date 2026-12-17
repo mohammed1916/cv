@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "257",
+  "patterns": [
+    {
+      "name": "DFS with path",
+      "text": "Carry the path so far and record it on reaching a leaf.",
+      "subpatterns": [
+        {
+          "name": "Path string",
+          "text": "Extend the path as you descend."
+        }
+      ]
+    },
+    {
+      "name": "Backtracking",
+      "text": "Append on entry and remove on exit to reuse one buffer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect then format",
+      "text": "Extra work."
+    },
+    {
+      "name": "DFS with path",
+      "text": "Build strings."
+    },
+    {
+      "name": "Backtracking",
+      "text": "One shared list."
+    }
+  ]
+}

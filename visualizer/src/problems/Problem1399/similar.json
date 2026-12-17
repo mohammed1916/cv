@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1399",
+  "similar": [
+    {
+      "number": 1742,
+      "title": "Maximum Number of Balls in a Box",
+      "relation": "variation_of",
+      "pattern": "group by digit sum"
+    }
+  ]
+}

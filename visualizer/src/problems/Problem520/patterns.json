@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "520",
+  "patterns": [
+    {
+      "name": "Count capitals",
+      "text": "Count uppercase letters and accept the word when the count is zero, equals its length, or is one with the first letter capitalised.",
+      "subpatterns": [
+        {
+          "name": "Single-letter words",
+          "text": "A one-character word always passes because every rule is satisfied."
+        }
+      ]
+    },
+    {
+      "name": "Case predicates",
+      "text": "Simple character case checks avoid regular expressions and make each rule explicit and linear.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check three rules separately",
+      "text": "Testing all-caps, all-lower, and title case with separate scans works but repeats passes."
+    },
+    {
+      "name": "Count in one pass",
+      "text": "One uppercase count plus a first-letter check decides all three rules at once."
+    }
+  ]
+}

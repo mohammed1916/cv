@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1571",
+  "similar": [
+    {
+      "number": 1068,
+      "title": "Product Sales Analysis I",
+      "relation": "similar_to",
+      "pattern": "join a fact table to product details"
+    }
+  ]
+}

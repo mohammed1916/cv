@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2704",
+  "patterns": [
+    {
+      "name": "Object of closures",
+      "text": "A factory returns an object whose methods all close over the same captured value, giving a small fluent API.",
+      "subpatterns": [
+        {
+          "name": "Shared captured value",
+          "text": "Both methods compare against the value supplied to the outer call."
+        }
+      ]
+    },
+    {
+      "name": "Strict equality and errors",
+      "text": "Comparisons use strict equality and a failed assertion throws an Error with a specific message instead of returning false.",
+      "subpatterns": [
+        {
+          "name": "Throw on mismatch",
+          "text": "toBe throws when values differ and toBe passes when they are identical."
+        },
+        {
+          "name": "Negated check",
+          "text": "notToBe throws precisely when values are identical."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Return a boolean",
+      "text": "Returning true or false is not enough because the contract expects failures to be signalled by thrown errors."
+    },
+    {
+      "name": "Throw with fixed messages",
+      "text": "Throwing distinct messages for each method matches the expected testing-library style."
+    }
+  ]
+}

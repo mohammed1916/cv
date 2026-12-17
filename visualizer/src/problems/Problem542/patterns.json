@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "542",
+  "patterns": [
+    {
+      "name": "Multi-source BFS",
+      "text": "Start BFS from all zero cells at once so each cell gets its nearest distance.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-pass DP",
+      "text": "Sweep top-left then bottom-right, taking the minimum of neighbours plus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS from each cell",
+      "text": "Slow."
+    },
+    {
+      "name": "Multi-source BFS",
+      "text": "From all zeros."
+    },
+    {
+      "name": "Two-pass DP",
+      "text": "Alternative."
+    }
+  ]
+}

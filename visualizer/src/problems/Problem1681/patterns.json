@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1681",
+  "patterns": [
+    {
+      "name": "Bitmask DP",
+      "text": "dp over used elements.",
+      "subpatterns": [
+        {
+          "name": "Valid group precompute",
+          "text": "Score each mask of group size with distinct values."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtracking",
+      "text": "Try group assignments."
+    },
+    {
+      "name": "Precompute groups",
+      "text": "Cost for valid size-n/k masks."
+    },
+    {
+      "name": "Mask DP over groups",
+      "text": "Combine with submask enumeration."
+    }
+  ]
+}

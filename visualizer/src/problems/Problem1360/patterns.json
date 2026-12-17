@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1360",
+  "patterns": [
+    {
+      "name": "Days since epoch",
+      "text": "Convert each date to a day count from a fixed origin and subtract."
+    },
+    {
+      "name": "Leap year rule",
+      "text": "Divisible by 4 except centuries not divisible by 400."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Step day by day",
+      "text": "Walking between dates one day at a time is slow and error prone."
+    },
+    {
+      "name": "Day count from epoch",
+      "text": "Converting both dates to absolute day numbers reduces the task to subtraction."
+    },
+    {
+      "name": "Correct leap years",
+      "text": "Applying the century rule makes the day counts exact."
+    }
+  ]
+}

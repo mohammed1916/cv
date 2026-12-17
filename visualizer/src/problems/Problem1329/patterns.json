@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1329",
+  "patterns": [
+    {
+      "name": "Diagonal key",
+      "text": "Cells on the same top-left to bottom-right diagonal share the same row minus column value.",
+      "subpatterns": [
+        {
+          "name": "Diagonal bucket",
+          "text": "Group values by row minus column."
+        }
+      ]
+    },
+    {
+      "name": "Sort per diagonal",
+      "text": "Gather each diagonal's values, sort them, and write them back along the same diagonal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Gather",
+      "text": "Collect diagonals."
+    },
+    {
+      "name": "Sort and write",
+      "text": "Write back sorted values."
+    }
+  ]
+}

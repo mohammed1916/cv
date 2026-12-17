@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2499",
+  "similar": [
+    {
+      "number": 1885,
+      "title": "Count Pairs in Two Arrays",
+      "relation": "similar_to",
+      "pattern": "pair-based counting over arrays"
+    }
+  ]
+}

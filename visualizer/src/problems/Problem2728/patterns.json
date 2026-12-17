@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2728",
+  "patterns": [
+    {
+      "name": "Marker walk on a ring",
+      "text": "Mark the starting position, walk around the circle until the mark is met again, and the number of steps is the cycle length.",
+      "subpatterns": [
+        {
+          "name": "Normalise first",
+          "text": "Closing every door within the known upper bound guarantees the only open door is the start mark."
+        },
+        {
+          "name": "Open-door sentinel",
+          "text": "Opening the starting door creates a unique marker that is recognised after one full lap."
+        }
+      ]
+    },
+    {
+      "name": "Interactive query budget",
+      "text": "Only movement and door operations are available, so the plan must reveal the length using a bounded number of calls.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count until something repeats",
+      "text": "Walking forward and counting fails because the doors can have arbitrary initial states that repeat early."
+    },
+    {
+      "name": "Reset all doors",
+      "text": "Spending one sweep of at most k steps to close doors makes the street state uniform."
+    },
+    {
+      "name": "Single marker lap",
+      "text": "Opening one door and walking until it is seen again yields the exact house count."
+    }
+  ]
+}

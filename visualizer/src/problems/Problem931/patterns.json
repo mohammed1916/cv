@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "931",
+  "patterns": [
+    {
+      "name": "Row DP",
+      "text": "Each cell adds the best of three above.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rolling array",
+      "text": "Keep only the previous row.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Explore paths."
+    },
+    {
+      "name": "DP",
+      "text": "Row by row."
+    }
+  ]
+}

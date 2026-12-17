@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "844",
+  "patterns": [
+    {
+      "name": "Stack build",
+      "text": "Simulate typing with a stack.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reverse two pointers",
+      "text": "Skip characters erased by backspaces from the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build strings",
+      "text": "Apply backspaces."
+    },
+    {
+      "name": "Reverse pointers",
+      "text": "Compare without extra space."
+    }
+  ]
+}

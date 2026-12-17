@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "122",
+  "similar": [
+    {
+      "number": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "relation": "variation_of",
+      "pattern": "one trade"
+    },
+    {
+      "number": 714,
+      "title": "Best Time to Buy and Sell Stock with Transaction Fee",
+      "relation": "variation_of",
+      "pattern": "fee per trade"
+    }
+  ]
+}

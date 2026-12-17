@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "3",
+  "similar": [
+    { "number": 424, "title": "Longest Repeating Character Replacement", "relation": "similar_to", "pattern": "variable-size window that shrinks when its constraint is violated" },
+    { "number": 76, "title": "Minimum Window Substring", "relation": "variation_of", "pattern": "sliding window with a frequency map to track constraint satisfaction" },
+    { "number": 438, "title": "Find All Anagrams in a String", "relation": "similar_to", "pattern": "fixed-frequency window over a string" }
+  ]
+}

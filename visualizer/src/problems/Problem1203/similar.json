@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1203",
+  "similar": [
+    {
+      "number": 210,
+      "title": "Course Schedule II",
+      "relation": "variation_of",
+      "pattern": "topological sort"
+    },
+    {
+      "number": 269,
+      "title": "Alien Dictionary",
+      "relation": "similar_to",
+      "pattern": "order from constraints"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1927",
+  "patterns": [
+    {
+      "name": "Balance argument",
+      "text": "Compare half sums and counts of unknowns.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all moves",
+      "text": "Exponential."
+    },
+    {
+      "name": "Closed-form test",
+      "text": "Parity and sums decide."
+    }
+  ]
+}

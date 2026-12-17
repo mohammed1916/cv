@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "185",
+  "patterns": [
+    {
+      "name": "Partitioned dense rank",
+      "text": "Rank salaries per department and keep ranks up to three.",
+      "subpatterns": [
+        {
+          "name": "Top three distinct",
+          "text": "Ranks one to three per department."
+        }
+      ]
+    },
+    {
+      "name": "Correlated count",
+      "text": "Count distinct higher salaries in the same department.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Correlated count",
+      "text": "Count higher distinct salaries."
+    },
+    {
+      "name": "Dense rank",
+      "text": "Partitioned ranking."
+    },
+    {
+      "name": "Filter ranks",
+      "text": "Keep ranks up to three."
+    }
+  ]
+}

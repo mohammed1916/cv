@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1381",
+  "patterns": [
+    {
+      "name": "Lazy increment array",
+      "text": "Record pending increments at an index and push them down on pop."
+    },
+    {
+      "name": "Bounded stack",
+      "text": "Ignore pushes beyond capacity. The stack never grows past its fixed maximum size."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Increment eagerly",
+      "text": "Adding to the bottom k elements is linear per call."
+    },
+    {
+      "name": "Lazy increment array",
+      "text": "Store the increment at the top index and pass it down on pop."
+    }
+  ]
+}

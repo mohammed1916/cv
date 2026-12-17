@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1411",
+  "patterns": [
+    {
+      "name": "Pattern classes",
+      "text": "Rows are either two-colour or three-colour patterns, giving a two-state recurrence.",
+      "subpatterns": [
+        {
+          "name": "Two pattern classes",
+          "text": "Rows are either two-colour or three-colour patterns."
+        }
+      ]
+    },
+    {
+      "name": "Modular DP",
+      "text": "Update class counts per row modulo a prime."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate grids",
+      "text": "Colouring all cells is exponential."
+    },
+    {
+      "name": "Row patterns DP",
+      "text": "Treat whole rows as states."
+    },
+    {
+      "name": "Class counts",
+      "text": "Two class counts with fixed transitions suffice."
+    }
+  ]
+}

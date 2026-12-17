@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1875",
+  "patterns": [
+    {
+      "name": "Filter by group size",
+      "text": "Keep salaries shared by at least two employees.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dense ranking",
+      "text": "Assign team ids by DENSE_RANK over salary.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self join",
+      "text": "Pair employees with equal salary to detect teams."
+    },
+    {
+      "name": "Window functions",
+      "text": "COUNT over salary partitions and DENSE_RANK produce ids directly."
+    }
+  ]
+}

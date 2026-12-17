@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "216",
+  "patterns": [
+    {
+      "name": "Backtracking",
+      "text": "Choose increasing digits, recursing with reduced target and count.",
+      "subpatterns": [
+        {
+          "name": "Increasing digits",
+          "text": "Choose digits in increasing order."
+        }
+      ]
+    },
+    {
+      "name": "Pruning",
+      "text": "Stop when the remaining target goes negative or digits run out.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subsets",
+      "text": "Enumerate every set."
+    },
+    {
+      "name": "Backtracking",
+      "text": "Build k-digit sets."
+    },
+    {
+      "name": "Prune",
+      "text": "Stop when sum overshoots."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1773",
+  "similar": [
+    {
+      "number": 1832,
+      "title": "Check if the Sentence Is Pangram",
+      "relation": "similar_to",
+      "pattern": "simple scan"
+    },
+    {
+      "number": 1816,
+      "title": "Truncate Sentence",
+      "relation": "similar_to",
+      "pattern": "simple linear scan"
+    }
+  ]
+}

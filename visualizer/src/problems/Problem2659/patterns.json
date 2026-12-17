@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2659",
+  "patterns": [
+    {
+      "name": "Process in sorted order",
+      "text": "Elements leave the array from smallest to largest, so sorting indices by value gives the removal order.",
+      "subpatterns": [
+        {
+          "name": "Circular distance",
+          "text": "Moving from one removal to the next wraps around when the next index lies before the current one."
+        }
+      ]
+    },
+    {
+      "name": "Fenwick tree of remaining elements",
+      "text": "A binary indexed tree counts how many elements are still present between two positions, which equals the rotations needed.",
+      "subpatterns": [
+        {
+          "name": "Range count of alive slots",
+          "text": "Query prefix sums and subtract to count remaining elements in a segment."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Literal simulation",
+      "text": "Rotating the array element by element can take quadratic time."
+    },
+    {
+      "name": "Sorted removal order",
+      "text": "Recognise that only the order of indices matters, not the rotations themselves."
+    },
+    {
+      "name": "Count with Fenwick tree",
+      "text": "Sum the alive elements skipped between consecutive removals using logarithmic range queries."
+    }
+  ]
+}

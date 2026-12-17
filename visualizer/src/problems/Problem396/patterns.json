@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "396",
+  "patterns": [
+    {
+      "name": "Rotation recurrence",
+      "text": "The next value equals the previous plus total sum minus n times the element that wraps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "Compute the first value directly, then derive the rest in constant time each.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute each rotation",
+      "text": "Recomputing the weighted sum per rotation is quadratic."
+    },
+    {
+      "name": "Rotation recurrence",
+      "text": "F(k) = F(k-1) + total - n * the element moved to the front."
+    },
+    {
+      "name": "Single pass",
+      "text": "Update the value and track the maximum."
+    }
+  ]
+}

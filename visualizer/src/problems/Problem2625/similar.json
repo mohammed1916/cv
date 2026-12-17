@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2625",
+  "similar": [
+    {
+      "number": 341,
+      "title": "Flatten Nested List Iterator",
+      "relation": "similar_to",
+      "pattern": "flatten nested structures"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "18",
+  "similar": [
+    { "number": 15, "title": "3Sum", "relation": "variation_of", "pattern": "the same sorted, fix-and-scan approach with one fewer fixed value" },
+    { "number": 454, "title": "4-Sum II", "relation": "similar_to", "pattern": "splitting four values into two pair sums matched through a map" },
+    { "number": 16, "title": "3Sum Closest", "relation": "similar_to", "pattern": "fixed prefix elements with a two-pointer tail" }
+  ]
+}

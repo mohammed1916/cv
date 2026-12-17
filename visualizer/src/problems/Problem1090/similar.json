@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1090",
+  "similar": [
+    {
+      "number": 502,
+      "title": "IPO",
+      "relation": "similar_to",
+      "pattern": "greedy picks with limits"
+    },
+    {
+      "number": 1029,
+      "title": "Two City Scheduling",
+      "relation": "similar_to",
+      "pattern": "sorted greedy selection"
+    }
+  ]
+}

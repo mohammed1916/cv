@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "399",
+  "similar": [
+    {
+      "number": 990,
+      "title": "Satisfiability of Equality Equations",
+      "relation": "similar_to",
+      "pattern": "union-find equations"
+    },
+    {
+      "number": 684,
+      "title": "Redundant Connection",
+      "relation": "similar_to",
+      "pattern": "union-find"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2099",
+  "patterns": [
+    {
+      "name": "Top-k selection",
+      "text": "Sort indices by value, keep k, restore original order."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort values",
+      "text": "Loses order."
+    },
+    {
+      "name": "Sort indices",
+      "text": "Keep order by re-sorting by index."
+    }
+  ]
+}

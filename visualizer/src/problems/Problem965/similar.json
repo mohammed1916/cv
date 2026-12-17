@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "965",
+  "similar": [
+    {
+      "number": 100,
+      "title": "Same Tree",
+      "relation": "similar_to",
+      "pattern": "tree traversal compare"
+    },
+    {
+      "number": 104,
+      "title": "Maximum Depth of Binary Tree",
+      "relation": "similar_to",
+      "pattern": "simple tree DFS"
+    }
+  ]
+}

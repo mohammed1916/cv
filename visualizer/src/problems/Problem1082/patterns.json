@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1082",
+  "patterns": [
+    {
+      "name": "Group sum",
+      "text": "Total price per seller.",
+      "subpatterns": []
+    },
+    {
+      "name": "Match maximum",
+      "text": "Keep sellers whose total equals the max total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Total per seller",
+      "text": "Group by seller and sum prices."
+    },
+    {
+      "name": "Match maximum",
+      "text": "Keep sellers whose total equals the best total."
+    }
+  ]
+}

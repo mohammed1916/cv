@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "60",
+  "patterns": [
+    {
+      "name": "Factorial number system",
+      "text": "Each block of (n-1)! arrangements starts with one fixed digit, so k divided by a factorial picks the next digit directly.",
+      "subpatterns": [
+        {
+          "name": "Block size by factorial",
+          "text": "Each leading digit covers a block of factorial-many permutations."
+        }
+      ]
+    },
+    {
+      "name": "Shrinking pool",
+      "text": "Remove each chosen digit from the available list so that the index computed for the next position refers only to remaining digits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List permutations",
+      "text": "Generating up to k permutations is factorial."
+    },
+    {
+      "name": "Next permutation k times",
+      "text": "Stepping forward is still too slow."
+    },
+    {
+      "name": "Factorial digits",
+      "text": "Division by factorials picks each digit directly."
+    }
+  ]
+}

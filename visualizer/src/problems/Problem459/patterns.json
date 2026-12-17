@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "459",
+  "patterns": [
+    {
+      "name": "Doubled string trick",
+      "text": "A string is periodic if it appears inside itself doubled with the ends trimmed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix function",
+      "text": "The longest border gives the smallest period; check it divides the length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every period",
+      "text": "Quadratic checks."
+    },
+    {
+      "name": "Doubled string trick",
+      "text": "s appears in (s+s) without ends."
+    },
+    {
+      "name": "Prefix function",
+      "text": "KMP reveals the period."
+    }
+  ]
+}

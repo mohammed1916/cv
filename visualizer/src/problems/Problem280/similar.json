@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "280",
+  "similar": [
+    {
+      "number": 324,
+      "title": "Wiggle Sort II",
+      "relation": "variation_of",
+      "pattern": "strict wiggle"
+    },
+    {
+      "number": 75,
+      "title": "Sort Colors",
+      "relation": "similar_to",
+      "pattern": "in-place rearrange"
+    }
+  ]
+}

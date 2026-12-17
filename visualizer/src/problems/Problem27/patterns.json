@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "27",
+  "patterns": [
+    {
+      "name": "In-place filter",
+      "text": "Walk the array once and copy each kept value to the write position, so the result fills the front of the same array.",
+      "subpatterns": [
+        {
+          "name": "Keep non-matching values",
+          "text": "Copy every value that differs from the target to the write position."
+        }
+      ]
+    },
+    {
+      "name": "Order-insensitive swap removal",
+      "text": "When order does not matter, swapping a matched value with the last active element removes it in one step with fewer writes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "New array",
+      "text": "Building a filtered copy uses extra space."
+    },
+    {
+      "name": "Write pointer",
+      "text": "A read and write pointer filter in place."
+    },
+    {
+      "name": "Swap from the end",
+      "text": "When order is free, swapping with the last element cuts writes."
+    }
+  ]
+}

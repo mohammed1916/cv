@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2530",
+  "patterns": [
+    {
+      "name": "Max-heap",
+      "text": "Always take the largest available value."
+    },
+    {
+      "name": "Ceiling division",
+      "text": "Push back the ceiling of a third after each pick."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for the max",
+      "text": "Finding the largest value linearly each time is slow."
+    },
+    {
+      "name": "Heap",
+      "text": "A heap makes each operation logarithmic."
+    }
+  ]
+}

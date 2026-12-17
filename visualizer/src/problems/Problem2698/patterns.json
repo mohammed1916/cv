@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2698",
+  "patterns": [
+    {
+      "name": "Backtracking partitions",
+      "text": "Try every way to split the square's digits into contiguous pieces whose sum equals the original number.",
+      "subpatterns": [
+        {
+          "name": "Running sum pruning",
+          "text": "Stop a branch as soon as the partial sum exceeds the target."
+        }
+      ]
+    },
+    {
+      "name": "Precompute qualifying numbers",
+      "text": "The set of valid i is fixed, so it can be computed once and summed with squares for any bound.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all splits",
+      "text": "Enumerating every partition per number is exponential in digit count but small here."
+    },
+    {
+      "name": "Prune by running sum",
+      "text": "Cutting branches whose sum overshoots keeps search fast."
+    },
+    {
+      "name": "Cache per i",
+      "text": "Precomputing the qualifying list answers repeated queries instantly."
+    }
+  ]
+}

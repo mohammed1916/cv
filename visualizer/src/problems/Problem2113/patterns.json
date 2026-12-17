@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2113",
+  "patterns": [
+    {
+      "name": "Periodic state",
+      "text": "The array shrinks then regrows, repeating every 2n minutes, so reduce time modulo 2n."
+    },
+    {
+      "name": "Index arithmetic",
+      "text": "Decide from the phase whether the queried index is still present and which element it holds."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate minutes",
+      "text": "Rebuilding the array each minute is far too slow for large times."
+    },
+    {
+      "name": "Reduce by period",
+      "text": "Time modulo 2n leaves one cycle to reason about."
+    },
+    {
+      "name": "Answer by formula",
+      "text": "Compute the element per query in O(1) from phase and length."
+    }
+  ]
+}

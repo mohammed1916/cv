@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2507",
+  "patterns": [
+    {
+      "name": "Trial division",
+      "text": "Split the number into prime factors, counting repeats, and sum them."
+    },
+    {
+      "name": "Fixed-point iteration",
+      "text": "Replace the number by that sum until the value stops shrinking.",
+      "subpatterns": [
+        {
+          "name": "Prime stop",
+          "text": "A prime maps to itself, which ends the loop."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Factor once",
+      "text": "One trial-division pass produces the next value."
+    },
+    {
+      "name": "Iterate to a fixed point",
+      "text": "Repeating until the sum equals the input reaches the smallest value."
+    }
+  ]
+}

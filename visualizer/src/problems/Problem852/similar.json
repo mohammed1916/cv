@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "852",
+  "similar": [
+    {
+      "number": 162,
+      "title": "Find Peak Element",
+      "relation": "variation_of",
+      "pattern": "binary search on slope"
+    },
+    {
+      "number": 1095,
+      "title": "Find in Mountain Array",
+      "relation": "similar_to",
+      "pattern": "peak then two searches"
+    },
+    {
+      "number": 941,
+      "title": "Valid Mountain Array",
+      "relation": "similar_to",
+      "pattern": "mountain shape check"
+    }
+  ]
+}

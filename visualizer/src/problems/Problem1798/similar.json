@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1798",
+  "similar": [
+    {
+      "number": 330,
+      "title": "Patching Array",
+      "relation": "variation_of",
+      "pattern": "reachable prefix"
+    },
+    {
+      "number": 2952,
+      "title": "Minimum Number of Coins to be Added",
+      "relation": "similar_to",
+      "pattern": "reachable range"
+    }
+  ]
+}

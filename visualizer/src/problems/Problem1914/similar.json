@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1914",
+  "similar": [
+    {
+      "number": 54,
+      "title": "Spiral Matrix",
+      "relation": "similar_to",
+      "pattern": "layer traversal"
+    },
+    {
+      "number": 189,
+      "title": "Rotate Array",
+      "relation": "similar_to",
+      "pattern": "cyclic rotation"
+    }
+  ]
+}

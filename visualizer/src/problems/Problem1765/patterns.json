@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1765",
+  "patterns": [
+    {
+      "name": "Multi-source BFS",
+      "text": "Start from all water cells at height zero and expand layer by layer.",
+      "subpatterns": [
+        {
+          "name": "Distance as height",
+          "text": "BFS layer equals the height."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS from each water cell",
+      "text": "Repeats work."
+    },
+    {
+      "name": "One BFS from all sources",
+      "text": "Each cell is set once."
+    }
+  ]
+}

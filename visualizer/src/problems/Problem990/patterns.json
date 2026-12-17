@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "990",
+  "patterns": [
+    {
+      "name": "Two-pass union-find",
+      "text": "First union all equalities, then check no inequality joins one set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Letters as nodes",
+      "text": "Only 26 variables, so a fixed parent array suffices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check equations",
+      "text": "Brute."
+    },
+    {
+      "name": "Union-find",
+      "text": "Process equals first."
+    }
+  ]
+}

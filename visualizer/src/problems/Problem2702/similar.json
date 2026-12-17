@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2702",
+  "similar": [
+    {
+      "number": 875,
+      "title": "Koko Eating Bananas",
+      "relation": "similar_to",
+      "pattern": "binary search on a monotone operation count"
+    },
+    {
+      "number": 2226,
+      "title": "Maximum Candies Allocated to K Children",
+      "relation": "similar_to",
+      "pattern": "feasibility check inside answer search"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "433",
+  "patterns": [
+    {
+      "name": "BFS shortest path",
+      "text": "Each gene string is a node and changing a single letter to one of the four bases is an edge, so breadth-first search finds the minimum number of mutations.",
+      "subpatterns": [
+        {
+          "name": "Generate neighbours by letters",
+          "text": "Try each of the four bases at each position to produce candidate next genes."
+        }
+      ]
+    },
+    {
+      "name": "Bank as visited filter",
+      "text": "Only genes present in the bank are valid, and removing them once visited prevents loops while an unreachable target returns minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS over mutations",
+      "text": "Explore mutation sequences depth first, which can revisit states and miss the shortest path."
+    },
+    {
+      "name": "BFS by levels",
+      "text": "Search level by level so the first time the target appears is the minimum count."
+    },
+    {
+      "name": "Prune with the bank",
+      "text": "Accept and remove only bank genes, keeping the search small and loop free."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1826",
+  "similar": [
+    {
+      "number": 1790,
+      "title": "Check if One String Swap Can Make Strings Equal",
+      "relation": "similar_to",
+      "pattern": "compare"
+    },
+    {
+      "number": 1813,
+      "title": "Sentence Similarity III",
+      "relation": "similar_to",
+      "pattern": "two pointers"
+    }
+  ]
+}

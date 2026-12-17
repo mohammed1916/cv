@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2079",
+  "patterns": [
+    {
+      "name": "Simulation",
+      "text": "Walk forward, return to refill when the can is short.",
+      "subpatterns": [
+        {
+          "name": "Round trip cost",
+          "text": "A refill adds twice the distance."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every step",
+      "text": "Count steps directly."
+    },
+    {
+      "name": "Add round trips",
+      "text": "Refill cost is 2*i in one formula."
+    }
+  ]
+}

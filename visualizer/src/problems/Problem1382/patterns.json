@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1382",
+  "patterns": [
+    {
+      "name": "Inorder flatten",
+      "text": "Collect nodes in sorted order with inorder traversal."
+    },
+    {
+      "name": "Middle as root",
+      "text": "Recursively pick the middle element to build a balanced tree."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rotate repeatedly",
+      "text": "AVL-style rotations are complex to apply after the fact."
+    },
+    {
+      "name": "Inorder flatten",
+      "text": "Sorted node order removes the need for rotations."
+    },
+    {
+      "name": "Middle as root",
+      "text": "Recursively building from midpoints gives a balanced tree."
+    }
+  ]
+}

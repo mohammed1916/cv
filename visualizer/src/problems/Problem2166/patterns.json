@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2166",
+  "patterns": [
+    {
+      "name": "Lazy flip",
+      "text": "Keep a flip flag instead of toggling every bit."
+    },
+    {
+      "name": "Maintained count",
+      "text": "Track ones count so count/all/one are O(1)."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Toggle array on flip",
+      "text": "O(n) per flip."
+    },
+    {
+      "name": "Flip flag",
+      "text": "Interpret stored bits through the flag."
+    },
+    {
+      "name": "Two strings",
+      "text": "Keep the string and its complement for O(1) toString swap."
+    }
+  ]
+}

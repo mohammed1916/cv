@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "69",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Test a midpoint against the condition and discard the half that cannot contain the largest valid value.",
+      "subpatterns": [
+        {
+          "name": "Largest square at most x",
+          "text": "Search for the greatest value whose square does not exceed x."
+        }
+      ]
+    },
+    {
+      "name": "Avoid overflow in the test",
+      "text": "Compare mid times mid with the target using a bound or division so intermediate products cannot overflow.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear count",
+      "text": "Trying each value is too slow."
+    },
+    {
+      "name": "Binary search",
+      "text": "Halving the range finds the root in logarithmic time."
+    },
+    {
+      "name": "Overflow-safe test",
+      "text": "Comparing mid with x divided by mid avoids overflow."
+    }
+  ]
+}

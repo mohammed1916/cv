@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "758",
+  "patterns": [
+    {
+      "name": "Mark coverage",
+      "text": "Flag every character covered by any keyword match.",
+      "subpatterns": []
+    },
+    {
+      "name": "Merge spans",
+      "text": "Wrap maximal runs of flagged characters with tags.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bold each match",
+      "text": "Wrapping each match separately overlaps tags."
+    },
+    {
+      "name": "Coverage marks",
+      "text": "Mark every covered character."
+    },
+    {
+      "name": "Merge spans",
+      "text": "Wrap consecutive marked runs once."
+    }
+  ]
+}

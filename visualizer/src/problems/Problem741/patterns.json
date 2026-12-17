@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "741",
+  "patterns": [
+    {
+      "name": "Two simultaneous walkers",
+      "text": "Model the round trip as two paths moving together from the start.",
+      "subpatterns": []
+    },
+    {
+      "name": "Shared-step DP",
+      "text": "Index by step and both rows; count a shared cell only once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two separate trips",
+      "text": "Greedy best path then best return fails."
+    },
+    {
+      "name": "Two walkers",
+      "text": "Move both walkers together one step at a time."
+    },
+    {
+      "name": "Shared-step DP",
+      "text": "Index state by step and both rows, counting a shared cell once."
+    }
+  ]
+}

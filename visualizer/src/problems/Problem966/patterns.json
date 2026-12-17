@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "966",
+  "patterns": [
+    {
+      "name": "Layered hash maps",
+      "text": "Try exact, then case-insensitive, then vowel-masked keys in priority order.",
+      "subpatterns": []
+    },
+    {
+      "name": "First-occurrence keep",
+      "text": "Store only the earliest word for each normalized key.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan words",
+      "text": "Repeated scans are slow."
+    },
+    {
+      "name": "Layered maps",
+      "text": "Use exact, case and vowel-normalised maps."
+    },
+    {
+      "name": "First occurrence",
+      "text": "Store the first match for each key."
+    }
+  ]
+}

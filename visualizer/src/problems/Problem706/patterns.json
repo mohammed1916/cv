@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "706",
+  "patterns": [
+    {
+      "name": "Bucket hashing",
+      "text": "Hash a key to a bucket and keep key-value pairs in that bucket.",
+      "subpatterns": []
+    },
+    {
+      "name": "Update or insert",
+      "text": "Scan the bucket for the key; overwrite if found, append otherwise.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direct table",
+      "text": "A full-size array is simple but memory heavy."
+    },
+    {
+      "name": "Bucket by hash",
+      "text": "Spread keys across buckets with a hash function."
+    },
+    {
+      "name": "Update or append",
+      "text": "Scan the bucket chain to overwrite an existing key or add a new pair."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "380",
+  "similar": [
+    {
+      "number": 381,
+      "title": "Insert Delete GetRandom O(1) - Duplicates allowed",
+      "relation": "variation_of",
+      "pattern": "multiset version"
+    },
+    {
+      "number": 146,
+      "title": "LRU Cache",
+      "relation": "similar_to",
+      "pattern": "hash plus list design"
+    }
+  ]
+}

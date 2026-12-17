@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1232",
+  "patterns": [
+    {
+      "name": "Cross product",
+      "text": "Compare slopes by cross multiplication to avoid division.",
+      "subpatterns": []
+    },
+    {
+      "name": "Anchor on first two points",
+      "text": "Fix the direction from the first two points and test every other point against it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Slopes",
+      "text": "Division risks zero."
+    },
+    {
+      "name": "Cross product",
+      "text": "Compare against the first two points."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1979",
+  "patterns": [
+    {
+      "name": "Euclid gcd",
+      "text": "Compute gcd of the min and max.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Trial divisors",
+      "text": "Slow."
+    },
+    {
+      "name": "Euclid",
+      "text": "Logarithmic."
+    }
+  ]
+}

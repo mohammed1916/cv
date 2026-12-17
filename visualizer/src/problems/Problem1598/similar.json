@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1598",
+  "similar": [
+    {
+      "number": 71,
+      "title": "Simplify Path",
+      "relation": "similar_to",
+      "pattern": "tracking directory depth through path operations"
+    }
+  ]
+}

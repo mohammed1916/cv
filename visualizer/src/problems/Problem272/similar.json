@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "272",
+  "similar": [
+    {
+      "number": 270,
+      "title": "Closest Binary Search Tree Value",
+      "relation": "variation_of",
+      "pattern": "single closest"
+    },
+    {
+      "number": 658,
+      "title": "Find K Closest Elements",
+      "relation": "similar_to",
+      "pattern": "window over sorted"
+    },
+    {
+      "number": 94,
+      "title": "Binary Tree Inorder Traversal",
+      "relation": "similar_to",
+      "pattern": "sorted order"
+    }
+  ]
+}

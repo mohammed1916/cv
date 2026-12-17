@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "326",
+  "patterns": [
+    {
+      "name": "Repeated division",
+      "text": "Divide by three while divisible and check the remainder is one.",
+      "subpatterns": [
+        {
+          "name": "Divide by three",
+          "text": "Repeatedly divide."
+        }
+      ]
+    },
+    {
+      "name": "Largest power divisibility",
+      "text": "A positive number is a power of three iff it divides the largest such power in range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Loop",
+      "text": "Logarithmic."
+    },
+    {
+      "name": "Repeated division",
+      "text": "Simple."
+    },
+    {
+      "name": "Largest power",
+      "text": "Constant."
+    }
+  ]
+}

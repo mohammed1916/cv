@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "132",
+  "similar": [
+    {
+      "number": 131,
+      "title": "Palindrome Partitioning",
+      "relation": "variation_of",
+      "pattern": "enumerate partitions"
+    },
+    {
+      "number": 5,
+      "title": "Longest Palindromic Substring",
+      "relation": "similar_to",
+      "pattern": "palindrome expansion"
+    }
+  ]
+}

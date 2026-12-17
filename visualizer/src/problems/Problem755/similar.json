@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "755",
+  "similar": [
+    {
+      "number": 42,
+      "title": "Trapping Rain Water",
+      "relation": "similar_to",
+      "pattern": "water level simulation"
+    },
+    {
+      "number": 407,
+      "title": "Trapping Rain Water II",
+      "relation": "similar_to",
+      "pattern": "water over terrain"
+    }
+  ]
+}

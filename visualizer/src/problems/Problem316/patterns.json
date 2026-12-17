@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "316",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "Pop larger characters from the stack when they appear again later.",
+      "subpatterns": [
+        {
+          "name": "Pop if later",
+          "text": "Remove a larger letter that appears later."
+        }
+      ]
+    },
+    {
+      "name": "Last occurrence table",
+      "text": "Know each character's final index to decide if popping is safe.",
+      "subpatterns": []
+    },
+    {
+      "name": "Seen set",
+      "text": "Skip characters already in the stack to keep each exactly once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Exponential."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Greedy."
+    },
+    {
+      "name": "Last occurrence",
+      "text": "Safe pops."
+    }
+  ]
+}

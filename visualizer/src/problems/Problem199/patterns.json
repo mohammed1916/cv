@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "199",
+  "patterns": [
+    {
+      "name": "Level-order last node",
+      "text": "BFS each level and keep its final node.",
+      "subpatterns": [
+        {
+          "name": "Last in level",
+          "text": "The rightmost node of each level."
+        }
+      ]
+    },
+    {
+      "name": "Right-first DFS",
+      "text": "DFS visiting right first; record the first node at each new depth.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect levels",
+      "text": "Store every level."
+    },
+    {
+      "name": "BFS last node",
+      "text": "Keep the last per level."
+    },
+    {
+      "name": "Right-first DFS",
+      "text": "First visit at each depth."
+    }
+  ]
+}

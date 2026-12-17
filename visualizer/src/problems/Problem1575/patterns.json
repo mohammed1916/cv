@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "1575",
+  "patterns": [
+    {
+      "name": "DP on position and fuel",
+      "text": "The number of routes from a city with given fuel depends only on that pair, so it is memoised.",
+      "subpatterns": [
+        {
+          "name": "Count finish on arrival",
+          "text": "Each visit to the finish city adds one route even when travel continues."
+        }
+      ]
+    },
+    {
+      "name": "Pruning by distance",
+      "text": "If the remaining fuel cannot even reach the finish directly, the state contributes zero.",
+      "subpatterns": [
+        {
+          "name": "Absolute-difference cost",
+          "text": "Travel cost between cities is the difference of their positions."
+        }
+      ]
+    },
+    {
+      "name": "Modular counting",
+      "text": "Counts grow huge, so every addition is reduced modulo 1e9+7.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate routes",
+      "text": "Exploring every route recursively is exponential."
+    },
+    {
+      "name": "Memoise city and fuel",
+      "text": "Caching (city, fuel) yields O(n^2 * fuel)."
+    },
+    {
+      "name": "Prune unreachable states",
+      "text": "Skipping states that cannot reach the finish speeds up the search."
+    },
+    {
+      "name": "Bottom-up fuel table",
+      "text": "Filling the table by increasing fuel avoids recursion depth issues."
+    }
+  ]
+}

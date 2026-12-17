@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "515",
+  "patterns": [
+    {
+      "name": "Level-order BFS",
+      "text": "Use the queue size to process exactly one level at a time and track that level's maximum value.",
+      "subpatterns": [
+        {
+          "name": "Initialise with negative infinity",
+          "text": "Start each level's maximum below any value so negative nodes are handled."
+        }
+      ]
+    },
+    {
+      "name": "DFS with depth index",
+      "text": "Pass depth down recursive calls and update the result entry for that depth, appending when a depth is reached for the first time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect levels then scan",
+      "text": "Storing every level in lists and taking maxima afterward works but uses extra memory."
+    },
+    {
+      "name": "Running max per level",
+      "text": "Updating the maximum while processing each level produces the answer in one pass."
+    }
+  ]
+}

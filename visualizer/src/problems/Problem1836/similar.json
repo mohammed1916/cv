@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1836",
+  "similar": [
+    {
+      "number": 83,
+      "title": "Remove Duplicates from Sorted List",
+      "relation": "variation_of",
+      "pattern": "list"
+    },
+    {
+      "number": 82,
+      "title": "Remove Duplicates from Sorted List II",
+      "relation": "similar_to",
+      "pattern": "list"
+    }
+  ]
+}

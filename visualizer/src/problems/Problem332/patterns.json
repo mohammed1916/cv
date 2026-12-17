@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "332",
+  "patterns": [
+    {
+      "name": "Hierholzer's algorithm",
+      "text": "Walk edges greedily and append nodes on backtrack, then reverse.",
+      "subpatterns": [
+        {
+          "name": "Euler path",
+          "text": "Use every ticket once."
+        }
+      ]
+    },
+    {
+      "name": "Lexical order",
+      "text": "Keep destinations sorted so the smallest valid route is found first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtracking",
+      "text": "Slow."
+    },
+    {
+      "name": "Hierholzer",
+      "text": "Linear."
+    },
+    {
+      "name": "Lexical order",
+      "text": "Sorted adjacency."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "838",
+  "patterns": [
+    {
+      "name": "Nearest force",
+      "text": "Compute distance to nearest R on left and L on right.",
+      "subpatterns": []
+    },
+    {
+      "name": "Segment analysis",
+      "text": "Handle between-force segments by end types.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Step forces repeatedly."
+    },
+    {
+      "name": "Nearest force",
+      "text": "Use nearest pushes."
+    },
+    {
+      "name": "Segment rules",
+      "text": "Resolve between forces."
+    }
+  ]
+}

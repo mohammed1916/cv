@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1249",
+  "patterns": [
+    {
+      "name": "Index stack",
+      "text": "Push open indices, pop on close, and mark unmatched closes for removal.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rebuild string",
+      "text": "Skip all marked indices when forming the result.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Index stack",
+      "text": "Match parentheses."
+    },
+    {
+      "name": "Rebuild",
+      "text": "Skip unmatched ones."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2128",
+  "similar": [
+    {
+      "number": 861,
+      "title": "Score After Flipping Matrix",
+      "relation": "similar_to",
+      "pattern": "reason about row and column flips"
+    }
+  ]
+}

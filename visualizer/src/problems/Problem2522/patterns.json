@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2522",
+  "patterns": [
+    {
+      "name": "Greedy cuts",
+      "text": "Extend the current piece digit by digit while its value stays within k."
+    },
+    {
+      "name": "Impossibility check",
+      "text": "If any single digit exceeds k, no partition exists."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP over partitions",
+      "text": "A prefix DP works but is heavier than needed."
+    },
+    {
+      "name": "Greedy longest pieces",
+      "text": "Taking each piece as long as possible minimises the count."
+    }
+  ]
+}

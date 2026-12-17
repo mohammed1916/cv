@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "987",
+  "patterns": [
+    {
+      "name": "Coordinate tagging",
+      "text": "Record column, row and value for each node during traversal.",
+      "subpatterns": []
+    },
+    {
+      "name": "Multi-key sort",
+      "text": "Sort by column, then row, then value before grouping.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Traverse",
+      "text": "Collect coordinates."
+    },
+    {
+      "name": "Sort",
+      "text": "By column, row, value."
+    }
+  ]
+}

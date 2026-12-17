@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1837",
+  "patterns": [
+    {
+      "name": "Base conversion",
+      "text": "Repeated division.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String",
+      "text": "Extra."
+    },
+    {
+      "name": "Divide",
+      "text": "Direct."
+    }
+  ]
+}

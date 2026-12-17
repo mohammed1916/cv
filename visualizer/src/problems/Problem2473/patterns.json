@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2473",
+  "patterns": [
+    {
+      "name": "Dijkstra",
+      "text": "Shortest distances from each city on a weighted graph.",
+      "subpatterns": [
+        {
+          "name": "Multi-source trick",
+          "text": "Seed every city with its apple cost and run one Dijkstra with scaled return edges."
+        }
+      ]
+    },
+    {
+      "name": "Round-trip scaling",
+      "text": "The return trip costs k times the forward road, so edges weigh (k+1) times their cost."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Dijkstra from each city",
+      "text": "Running Dijkstra per start city is correct but repeats work."
+    },
+    {
+      "name": "Single multi-source pass",
+      "text": "Starting every node at its apple price answers all cities in one run."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1822",
+  "similar": [
+    {
+      "number": 1827,
+      "title": "Minimum Operations to Make the Array Increasing",
+      "relation": "similar_to",
+      "pattern": "easy scan"
+    },
+    {
+      "number": 152,
+      "title": "Maximum Product Subarray",
+      "relation": "similar_to",
+      "pattern": "product sign"
+    }
+  ]
+}

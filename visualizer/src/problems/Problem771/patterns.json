@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "771",
+  "patterns": [
+    {
+      "name": "Hash set lookup",
+      "text": "Put the jewel types in a set and count stones that belong.",
+      "subpatterns": []
+    },
+    {
+      "name": "Linear scan",
+      "text": "One pass over stones gives the total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested loops",
+      "text": "Compare each stone with each jewel."
+    },
+    {
+      "name": "Hash set",
+      "text": "Look up each stone in a jewel set."
+    }
+  ]
+}

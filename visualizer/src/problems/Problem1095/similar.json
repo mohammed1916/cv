@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1095",
+  "similar": [
+    {
+      "number": 852,
+      "title": "Peak Index in a Mountain Array",
+      "relation": "variation_of",
+      "pattern": "peak search"
+    },
+    {
+      "number": 33,
+      "title": "Search in Rotated Sorted Array",
+      "relation": "similar_to",
+      "pattern": "binary search on split order"
+    }
+  ]
+}

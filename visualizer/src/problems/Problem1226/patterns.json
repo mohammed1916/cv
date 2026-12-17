@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1226",
+  "patterns": [
+    {
+      "name": "Resource ordering",
+      "text": "Acquire forks in a fixed global order to prevent deadlock.",
+      "subpatterns": []
+    },
+    {
+      "name": "Limit diners",
+      "text": "Allow at most four philosophers to try at once with a semaphore.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Resource ordering",
+      "text": "Pick forks in a fixed order."
+    },
+    {
+      "name": "Limit",
+      "text": "Allow at most four diners."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "number": "65",
+  "similar": [
+    { "number": 8, "title": "String to Integer (atoi)", "relation": "similar_to", "pattern": "reading a string through a sequence of allowed states" },
+    { "number": 67, "title": "Add Binary", "relation": "similar_to", "pattern": "a left-to-right character scan that checks each symbol's role" }
+  ]
+}

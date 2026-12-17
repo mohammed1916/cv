@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "740",
+  "patterns": [
+    {
+      "name": "Value bucketing",
+      "text": "Sum points per value so taking a value means taking all its copies.",
+      "subpatterns": []
+    },
+    {
+      "name": "Take or skip",
+      "text": "Adjacent values exclude each other, giving the house-robber recurrence.",
+      "subpatterns": [
+        {
+          "name": "House-robber recurrence",
+          "text": "Neighbour values cannot both be taken."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Choosing values by brute force is exponential."
+    },
+    {
+      "name": "Bucket by value",
+      "text": "Sum the points for each value."
+    },
+    {
+      "name": "House robber",
+      "text": "Taking a value forbids its neighbours, which is the take-or-skip DP."
+    }
+  ]
+}

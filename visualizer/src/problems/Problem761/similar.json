@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "761",
+  "similar": [
+    {
+      "number": 20,
+      "title": "Valid Parentheses",
+      "relation": "similar_to",
+      "pattern": "balanced string structure"
+    },
+    {
+      "number": 32,
+      "title": "Longest Valid Parentheses",
+      "relation": "similar_to",
+      "pattern": "balance counting"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2193",
+  "patterns": [
+    {
+      "name": "Greedy two pointers",
+      "text": "Match the outer char with its partner and count swaps.",
+      "subpatterns": [
+        {
+          "name": "Middle odd char",
+          "text": "Defer the unpaired letter."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Swap search",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy matching",
+      "text": "Fix ends one at a time."
+    },
+    {
+      "name": "Fenwick speed-up",
+      "text": "Count displacements faster."
+    }
+  ]
+}

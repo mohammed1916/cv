@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2153",
+  "similar": [
+    {
+      "number": 2142,
+      "title": "The Number of Passengers in Each Bus I",
+      "relation": "variation_of",
+      "pattern": "assign passengers to buses by time"
+    }
+  ]
+}

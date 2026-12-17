@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1999",
+  "patterns": [
+    {
+      "name": "Breadth enumeration",
+      "text": "Generate numbers of two digits in increasing length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan multiples",
+      "text": "May never end."
+    },
+    {
+      "name": "Generate by length",
+      "text": "Stop once beyond 32-bit range."
+    }
+  ]
+}

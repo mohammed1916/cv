@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "980",
+  "patterns": [
+    {
+      "name": "Backtracking with visited",
+      "text": "Walk the grid marking cells and unmark on return.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count remaining cells",
+      "text": "Accept a path only if it reaches the end after covering every free cell.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS",
+      "text": "Explore paths."
+    },
+    {
+      "name": "Count cells",
+      "text": "Require all visited."
+    }
+  ]
+}

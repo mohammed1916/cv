@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1161",
+  "similar": [
+    {
+      "number": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "relation": "similar_to",
+      "pattern": "BFS by level"
+    },
+    {
+      "number": 637,
+      "title": "Average of Levels in Binary Tree",
+      "relation": "variation_of",
+      "pattern": "per-level aggregate"
+    }
+  ]
+}

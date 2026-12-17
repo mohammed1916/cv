@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "62",
+  "patterns": [
+    {
+      "name": "Grid DP from neighbours",
+      "text": "Each cell's count is the sum of the cell above and the cell to its left, with the first row and column set to one.",
+      "subpatterns": [
+        {
+          "name": "Sum of top and left",
+          "text": "Paths to a cell equal paths from above plus from the left."
+        }
+      ]
+    },
+    {
+      "name": "Rolling array",
+      "text": "Only the previous row is needed, so one array of the grid width can be updated in place to save memory.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Recursing on moves repeats subproblems."
+    },
+    {
+      "name": "Grid table",
+      "text": "A filled table is quadratic."
+    },
+    {
+      "name": "Rolling row or formula",
+      "text": "One row of memory or a binomial gives the count quickly."
+    }
+  ]
+}

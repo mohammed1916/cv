@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "336",
+  "patterns": [
+    {
+      "name": "Reversed word map",
+      "text": "Store reversed words so complementary partners can be looked up.",
+      "subpatterns": [
+        {
+          "name": "Reverse map",
+          "text": "Look up reversed pieces."
+        }
+      ]
+    },
+    {
+      "name": "Split each word",
+      "text": "For every split, if one side is a palindrome look up the reverse of the other side.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Reverse map",
+      "text": "Faster."
+    },
+    {
+      "name": "Split words",
+      "text": "Check splits."
+    }
+  ]
+}

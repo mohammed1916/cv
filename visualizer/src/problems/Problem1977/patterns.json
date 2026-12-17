@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1977",
+  "patterns": [
+    {
+      "name": "Partition DP",
+      "text": "dp over end index and last length.",
+      "subpatterns": []
+    },
+    {
+      "name": "LCP comparisons",
+      "text": "Compare equal-length numbers with a longest common prefix table.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential."
+    },
+    {
+      "name": "DP with string compare",
+      "text": "Cubic."
+    },
+    {
+      "name": "LCP plus prefix sums",
+      "text": "Quadratic."
+    }
+  ]
+}

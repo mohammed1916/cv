@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2463",
+  "similar": [
+    {
+      "number": 1478,
+      "title": "Allocate Mailboxes",
+      "relation": "similar_to",
+      "pattern": "sorted positions with interval DP"
+    }
+  ]
+}

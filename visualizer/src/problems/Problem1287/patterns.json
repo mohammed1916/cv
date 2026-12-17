@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1287",
+  "patterns": [
+    {
+      "name": "Offset comparison",
+      "text": "In a sorted array, arr[i]==arr[i+n/4] reveals the frequent value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Candidate binary search",
+      "text": "Check candidates at quarter points with bound searches.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Offset check",
+      "text": "Compare i and i+n/4."
+    },
+    {
+      "name": "Binary search",
+      "text": "Check candidates."
+    }
+  ]
+}

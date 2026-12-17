@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2368",
+  "patterns": [
+    {
+      "name": "Graph traversal",
+      "text": "Run BFS or DFS from node 0 over the tree while never entering restricted nodes.",
+      "subpatterns": [
+        {
+          "name": "Blocked set",
+          "text": "Marking restricted nodes as visited before the search removes them cleanly."
+        }
+      ]
+    },
+    {
+      "name": "Union-find alternative",
+      "text": "Union only edges whose endpoints are both unrestricted and read the size of node 0's set."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search the whole tree",
+      "text": "An unrestricted traversal counts nodes behind blocked ones."
+    },
+    {
+      "name": "Pre-mark restricted nodes",
+      "text": "Treating them as already visited stops the search at their boundary in linear time."
+    }
+  ]
+}

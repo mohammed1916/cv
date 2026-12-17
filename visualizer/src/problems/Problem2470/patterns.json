@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2470",
+  "patterns": [
+    {
+      "name": "Subarray enumeration",
+      "text": "Fix a start and extend right, updating a running LCM.",
+      "subpatterns": [
+        {
+          "name": "Early break",
+          "text": "Stop once the LCM no longer divides k."
+        }
+      ]
+    },
+    {
+      "name": "LCM via GCD",
+      "text": "Combine values with lcm = a*b/gcd(a,b)."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute LCM per subarray",
+      "text": "Rebuilding each subarray's LCM is cubic."
+    },
+    {
+      "name": "Running LCM",
+      "text": "Extending from each start keeps the LCM incrementally for quadratic time."
+    },
+    {
+      "name": "Prune by divisibility",
+      "text": "Breaking once k is not a multiple of the LCM cuts most work."
+    }
+  ]
+}

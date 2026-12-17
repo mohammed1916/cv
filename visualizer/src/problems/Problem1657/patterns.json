@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1657",
+  "patterns": [
+    {
+      "name": "Frequency multiset",
+      "text": "Swaps allow any order and relabels permute counts.",
+      "subpatterns": [
+        {
+          "name": "Same letter set",
+          "text": "Both strings must use the same letters."
+        }
+      ]
+    },
+    {
+      "name": "Sorted counts compare",
+      "text": "Compare sorted frequency lists."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Search over swaps and relabels, infeasible."
+    },
+    {
+      "name": "Invariants",
+      "text": "Notice only letter set and count multiset matter."
+    }
+  ]
+}

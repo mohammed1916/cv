@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1303",
+  "patterns": [
+    {
+      "name": "Window count",
+      "text": "COUNT over PARTITION BY team gives size per row.",
+      "subpatterns": []
+    },
+    {
+      "name": "Join to group counts",
+      "text": "Alternatively join to an aggregated team table.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Team counts",
+      "text": "Count per team."
+    },
+    {
+      "name": "Join back",
+      "text": "Attach to employees."
+    }
+  ]
+}

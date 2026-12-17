@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "661",
+  "patterns": [
+    {
+      "name": "Neighbour averaging",
+      "text": "For each cell sum valid neighbours inside bounds and divide by their count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounds clipping",
+      "text": "Skip offsets that fall outside the grid rather than padding.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direct average",
+      "text": "Neighbours."
+    },
+    {
+      "name": "Bounds",
+      "text": "Clip."
+    }
+  ]
+}

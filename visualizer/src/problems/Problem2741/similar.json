@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2741",
+  "similar": [
+    {
+      "number": 526,
+      "title": "Beautiful Arrangement",
+      "relation": "similar_to",
+      "pattern": "count permutations with a pairwise rule using bitmasks"
+    },
+    {
+      "number": 996,
+      "title": "Number of Squareful Arrays",
+      "relation": "similar_to",
+      "pattern": "adjacent-pair constraint on permutations"
+    }
+  ]
+}

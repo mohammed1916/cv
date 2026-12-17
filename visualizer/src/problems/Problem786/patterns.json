@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "786",
+  "patterns": [
+    {
+      "name": "Heap over rows",
+      "text": "Push the smallest fraction per numerator and pop k times.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search on value",
+      "text": "Count fractions below a threshold with two pointers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All fractions",
+      "text": "Sort every fraction."
+    },
+    {
+      "name": "Heap over rows",
+      "text": "Pop the smallest fraction k times."
+    },
+    {
+      "name": "Binary search value",
+      "text": "Count fractions below a value with two pointers."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "777",
+  "patterns": [
+    {
+      "name": "Order invariant",
+      "text": "Non-X characters must appear in the same order in both strings.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two pointers with direction",
+      "text": "L can only move left and R only right, so compare indices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate moves",
+      "text": "BFS on strings is huge."
+    },
+    {
+      "name": "Same order",
+      "text": "Without X the letters must match in order."
+    },
+    {
+      "name": "Direction rule",
+      "text": "L can only move left and R only right, checked with two pointers."
+    }
+  ]
+}

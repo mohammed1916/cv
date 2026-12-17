@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "573",
+  "similar": [
+    {
+      "number": 1094,
+      "title": "Car Pooling",
+      "relation": "similar_to",
+      "pattern": "distance sums"
+    },
+    {
+      "number": 462,
+      "title": "Minimum Moves to Equal Array Elements II",
+      "relation": "similar_to",
+      "pattern": "manhattan distance cost"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "382",
+  "patterns": [
+    {
+      "name": "Reservoir sampling",
+      "text": "Keep the i-th item with probability one over i while streaming, giving a uniform pick.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "No length is needed in advance, so the list is traversed once per query.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy to array",
+      "text": "Storing every node costs extra memory."
+    },
+    {
+      "name": "Count then pick",
+      "text": "Two passes use the length but need a second walk."
+    },
+    {
+      "name": "Reservoir sampling",
+      "text": "Replace the choice with probability 1/i in one pass."
+    }
+  ]
+}

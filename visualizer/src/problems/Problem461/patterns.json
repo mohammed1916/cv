@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "461",
+  "patterns": [
+    {
+      "name": "XOR differences",
+      "text": "XOR exposes exactly the bit positions that differ.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count set bits",
+      "text": "Clear the lowest set bit repeatedly to count ones.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare bits one by one",
+      "text": "Works but verbose."
+    },
+    {
+      "name": "XOR differences",
+      "text": "Set bits mark differences."
+    },
+    {
+      "name": "Count set bits",
+      "text": "Popcount the result."
+    }
+  ]
+}

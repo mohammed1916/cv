@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "780",
+  "patterns": [
+    {
+      "name": "Work backward",
+      "text": "From the target, the larger coordinate must have come from subtracting the smaller.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modulo speedup",
+      "text": "Use modulo to skip many repeated subtractions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search forward",
+      "text": "Exploring forward moves branches heavily."
+    },
+    {
+      "name": "Work backward",
+      "text": "Only one reverse move is possible from each state."
+    },
+    {
+      "name": "Modulo jumps",
+      "text": "Replace repeated subtraction with a modulo."
+    }
+  ]
+}

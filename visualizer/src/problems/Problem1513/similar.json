@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1513",
+  "similar": [
+    {
+      "number": 1759,
+      "title": "Count Number of Homogenous Substrings",
+      "relation": "similar_to",
+      "pattern": "run counting"
+    },
+    {
+      "number": 413,
+      "title": "Arithmetic Slices",
+      "relation": "similar_to",
+      "pattern": "run contributions"
+    }
+  ]
+}

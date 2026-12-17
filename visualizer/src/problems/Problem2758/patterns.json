@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2758",
+  "patterns": [
+    {
+      "name": "Prototype extension",
+      "text": "Add a method to a built-in prototype so every instance can call it with this as the receiver.",
+      "subpatterns": [
+        {
+          "name": "Use this as the date",
+          "text": "The method reads the current Date through this rather than an argument."
+        }
+      ]
+    },
+    {
+      "name": "Date arithmetic with rollover",
+      "text": "Let the Date object handle month and year boundaries by adding one to the day-of-month field.",
+      "subpatterns": [
+        {
+          "name": "Copy before mutating",
+          "text": "Clone the date so the original instance is not changed."
+        },
+        {
+          "name": "Format as YYYY-MM-DD",
+          "text": "Pad month and day to two digits when building the output string."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Manual month-length table",
+      "text": "Hand-coding month lengths and leap years is error-prone."
+    },
+    {
+      "name": "Let Date roll over",
+      "text": "Setting the day to day plus one makes the engine handle month and year boundaries."
+    },
+    {
+      "name": "Clone and format",
+      "text": "Copying the date and zero-padding the parts gives a safe, correctly formatted result."
+    }
+  ]
+}

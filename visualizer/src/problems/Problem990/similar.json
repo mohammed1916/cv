@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "990",
+  "similar": [
+    {
+      "number": 547,
+      "title": "Number of Provinces",
+      "relation": "similar_to",
+      "pattern": "union-find"
+    },
+    {
+      "number": 399,
+      "title": "Evaluate Division",
+      "relation": "similar_to",
+      "pattern": "equation graph"
+    }
+  ]
+}

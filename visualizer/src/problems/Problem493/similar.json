@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "493",
+  "similar": [
+    {
+      "number": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "relation": "similar_to",
+      "pattern": "merge sort counting"
+    },
+    {
+      "number": 327,
+      "title": "Count of Range Sum",
+      "relation": "similar_to",
+      "pattern": "merge sort pair counting"
+    }
+  ]
+}

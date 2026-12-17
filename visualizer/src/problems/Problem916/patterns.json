@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "916",
+  "patterns": [
+    {
+      "name": "Merged requirement",
+      "text": "Combine all required words into a per-letter maximum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count cover",
+      "text": "A word is universal if its counts dominate the requirement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Merge",
+      "text": "Combine requirements."
+    }
+  ]
+}

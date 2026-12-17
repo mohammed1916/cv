@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1028",
+  "patterns": [
+    {
+      "name": "Depth-tagged stack",
+      "text": "Parse dash count as depth; pop the stack until its size equals depth.",
+      "subpatterns": []
+    },
+    {
+      "name": "Attach left first",
+      "text": "Attach a new node as left child if empty, otherwise right.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse",
+      "text": "Build tree."
+    },
+    {
+      "name": "Stack",
+      "text": "Track depth."
+    }
+  ]
+}

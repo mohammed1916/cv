@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "128",
+  "patterns": [
+    {
+      "name": "Set with run starts",
+      "text": "Only begin counting at values whose predecessor is absent.",
+      "subpatterns": [
+        {
+          "name": "Start only at run heads",
+          "text": "Begin counting only when the previous value is absent."
+        }
+      ]
+    },
+    {
+      "name": "Union-find",
+      "text": "Union each value with its neighbour value and track component sizes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Sorting finds runs in n log n."
+    },
+    {
+      "name": "Set lookup",
+      "text": "Extending every value repeats work."
+    },
+    {
+      "name": "Run starts",
+      "text": "Starting only at run heads gives linear time."
+    }
+  ]
+}

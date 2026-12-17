@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "number": "2194",
+  "patterns": [
+    {
+      "name": "Nested enumeration",
+      "text": "Loop columns then rows."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate cells",
+      "text": "Simple double loop."
+    }
+  ]
+}

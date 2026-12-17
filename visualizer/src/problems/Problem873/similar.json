@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "873",
+  "similar": [
+    {
+      "number": 1027,
+      "title": "Longest Arithmetic Subsequence",
+      "relation": "similar_to",
+      "pattern": "pair-ending DP"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "subsequence DP"
+    },
+    {
+      "number": 509,
+      "title": "Fibonacci Number",
+      "relation": "similar_to",
+      "pattern": "fibonacci relation"
+    }
+  ]
+}

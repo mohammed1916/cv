@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "455",
+  "patterns": [
+    {
+      "name": "Sort both sides",
+      "text": "Sorting greed factors and sizes makes smallest-sufficient matching easy.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-pointer greedy",
+      "text": "Advance the size pointer always and the child pointer only on a successful match.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try assignments",
+      "text": "Combinatorial."
+    },
+    {
+      "name": "Sort both sides",
+      "text": "Smallest cookie for smallest greed."
+    },
+    {
+      "name": "Two-pointer greedy",
+      "text": "Advance on satisfaction."
+    }
+  ]
+}

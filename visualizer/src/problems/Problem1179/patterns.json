@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1179",
+  "patterns": [
+    {
+      "name": "Pivot with conditional sums",
+      "text": "Turn month rows into columns using a CASE expression per month.",
+      "subpatterns": []
+    },
+    {
+      "name": "Group by id",
+      "text": "Aggregate one row per department.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pivot",
+      "text": "Use conditional sums per month."
+    },
+    {
+      "name": "Group",
+      "text": "Produce one row per department."
+    }
+  ]
+}

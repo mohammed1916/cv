@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "53",
+  "similar": [
+    { "number": 918, "title": "Maximum Sum Circular Subarray", "relation": "variation_of", "pattern": "the same best-sum-ending-here idea extended to a circular array" },
+    { "number": 152, "title": "Maximum Product Subarray", "relation": "similar_to", "pattern": "a contiguous-segment scan that restarts or extends at each index" },
+    { "number": 121, "title": "Best Time to Buy and Sell Stock", "relation": "similar_to", "pattern": "keeping a running best value while scanning once" }
+  ]
+}

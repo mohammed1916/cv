@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "352",
+  "patterns": [
+    {
+      "name": "Ordered map of intervals",
+      "text": "Keep disjoint intervals keyed by start so neighbours of a new value are found in logarithmic time.",
+      "subpatterns": [
+        {
+          "name": "Floor and ceiling lookup",
+          "text": "Find the intervals just before and after a new value in logarithmic time."
+        }
+      ]
+    },
+    {
+      "name": "Neighbour merge",
+      "text": "A new value may extend the left interval, the right one, or bridge both into one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Store sorted values",
+      "text": "Rebuilding intervals from all values on each query is correct but slow."
+    },
+    {
+      "name": "Keep merged intervals",
+      "text": "Maintain disjoint intervals so queries just read them out."
+    },
+    {
+      "name": "Merge with neighbours only",
+      "text": "A new value can only touch the intervals immediately left and right of it."
+    }
+  ]
+}

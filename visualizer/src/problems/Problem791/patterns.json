@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "791",
+  "patterns": [
+    {
+      "name": "Counting by order",
+      "text": "Count characters, emit in the given order, then append the rest.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rank-key sort",
+      "text": "Alternatively sort by each character's rank.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Custom comparator",
+      "text": "Sort by order rank."
+    },
+    {
+      "name": "Count and emit",
+      "text": "Count letters and output them in the given order."
+    }
+  ]
+}

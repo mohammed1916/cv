@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2202",
+  "patterns": [
+    {
+      "name": "Case analysis",
+      "text": "Answer is max of first k-1 or element k."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Exponential choices."
+    },
+    {
+      "name": "Cases",
+      "text": "Handle n=1 parity and k vs n."
+    }
+  ]
+}

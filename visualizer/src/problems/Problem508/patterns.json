@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "508",
+  "patterns": [
+    {
+      "name": "Post-order subtree sum",
+      "text": "Compute each subtree's sum after both children return, because a node's sum is its value plus the two child sums.",
+      "subpatterns": [
+        {
+          "name": "Return sum upward",
+          "text": "The recursive call returns the subtree total so parents reuse it without recomputation."
+        }
+      ]
+    },
+    {
+      "name": "Frequency map with max",
+      "text": "Count each sum in a hash map and track the highest frequency, then return every sum tied at that frequency.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each subtree",
+      "text": "Summing every subtree separately revisits nodes and costs quadratic time."
+    },
+    {
+      "name": "Post-order reuse",
+      "text": "Returning child sums upward computes all subtree sums in one traversal."
+    },
+    {
+      "name": "Count and collect ties",
+      "text": "A frequency map with a running maximum returns all most frequent sums."
+    }
+  ]
+}

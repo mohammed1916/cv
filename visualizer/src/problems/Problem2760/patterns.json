@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2760",
+  "patterns": [
+    {
+      "name": "Run extension scan",
+      "text": "Walk the array keeping the length of the current valid subarray and reset it whenever a condition breaks.",
+      "subpatterns": [
+        {
+          "name": "Valid start",
+          "text": "A run may only begin at an even value within the threshold."
+        },
+        {
+          "name": "Parity alternation",
+          "text": "Each next element must have opposite parity to its predecessor."
+        }
+      ]
+    },
+    {
+      "name": "Threshold filter",
+      "text": "Any element above the threshold ends the run immediately and cannot start a new one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Trying every start and end costs cubic or quadratic time."
+    },
+    {
+      "name": "Extend from each valid start",
+      "text": "Growing from each even start is simpler but still revisits elements."
+    },
+    {
+      "name": "Single pass with reset",
+      "text": "Restarting the run at the breaking element gives a linear scan."
+    }
+  ]
+}

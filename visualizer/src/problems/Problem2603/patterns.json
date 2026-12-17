@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2603",
+  "patterns": [
+    {
+      "name": "Leaf pruning",
+      "text": "Remove leaves with no coins repeatedly since they never need visiting.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-layer trim",
+      "text": "Then remove two more leaf layers since coins within distance two are collected without walking there.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search starting nodes",
+      "text": "Trying every start is O(n^2)."
+    },
+    {
+      "name": "Prune empty leaves",
+      "text": "Topological peeling removes useless branches."
+    },
+    {
+      "name": "Trim two layers",
+      "text": "Counting remaining edges times two gives the answer in O(n)."
+    }
+  ]
+}

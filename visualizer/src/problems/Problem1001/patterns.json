@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1001",
+  "patterns": [
+    {
+      "name": "Line counters",
+      "text": "Count lamps per row, column, diagonal and anti-diagonal in hash maps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Neighborhood turn-off",
+      "text": "After each query remove lamps in the 3x3 block and decrement counters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all lamps",
+      "text": "Brute."
+    },
+    {
+      "name": "Line counters",
+      "text": "Track rows and diagonals."
+    },
+    {
+      "name": "Turn off",
+      "text": "Neighbours."
+    }
+  ]
+}

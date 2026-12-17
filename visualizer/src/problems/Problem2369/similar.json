@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2369",
+  "similar": [
+    {
+      "number": 91,
+      "title": "Decode Ways",
+      "relation": "similar_to",
+      "pattern": "prefix DP with one- and two-step back transitions"
+    },
+    {
+      "number": 139,
+      "title": "Word Break",
+      "relation": "similar_to",
+      "pattern": "prefix boolean DP over valid pieces"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2043",
+  "patterns": [
+    {
+      "name": "Array state",
+      "text": "Validate accounts and balances.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Validate index",
+      "text": "Reject invalid account numbers."
+    },
+    {
+      "name": "Direct array",
+      "text": "Constant time per operation."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1243",
+  "patterns": [
+    {
+      "name": "Simulate until stable",
+      "text": "Apply local smoothing using a copy of the previous day until nothing changes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Double buffering",
+      "text": "Compute the next state from an unchanged snapshot so updates do not interfere.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Update until stable."
+    },
+    {
+      "name": "Double buffer",
+      "text": "Use a copy per step."
+    }
+  ]
+}

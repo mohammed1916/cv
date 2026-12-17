@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1163",
+  "patterns": [
+    {
+      "name": "Best answer is a suffix",
+      "text": "The maximal substring always extends to the end, so compare suffixes.",
+      "subpatterns": [
+        {
+          "name": "Suffix answer",
+          "text": "The largest substring is always a suffix."
+        }
+      ]
+    },
+    {
+      "name": "Two-candidate pointers",
+      "text": "Compare candidates i and j with offset k and skip whole losing ranges for linear time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all suffixes",
+      "text": "Sorting suffixes is slow."
+    },
+    {
+      "name": "Two candidates",
+      "text": "Advance two pointers, skipping losing ranges in linear time."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1616",
+  "patterns": [
+    {
+      "name": "Two-pointer outer match",
+      "text": "Match a's prefix with b's suffix from both ends for as long as characters agree.",
+      "subpatterns": [
+        {
+          "name": "Middle palindrome check",
+          "text": "Once they differ, the remaining middle of either a or b must itself be a palindrome."
+        }
+      ]
+    },
+    {
+      "name": "Symmetric attempt",
+      "text": "The same check is repeated with the roles of a and b swapped, since either combination may work.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every split",
+      "text": "Building and testing each split is quadratic."
+    },
+    {
+      "name": "Greedy outer match",
+      "text": "Matching from the ends fixes the only useful split region."
+    },
+    {
+      "name": "Check either middle",
+      "text": "Testing both possible middles after the mismatch gives a linear solution."
+    }
+  ]
+}

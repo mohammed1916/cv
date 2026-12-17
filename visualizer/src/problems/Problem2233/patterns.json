@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2233",
+  "patterns": [
+    {
+      "name": "Min-heap greedy",
+      "text": "Always increment the smallest."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Heap per step."
+    },
+    {
+      "name": "Modular product",
+      "text": "Take mod at the end."
+    }
+  ]
+}

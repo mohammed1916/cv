@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "73",
+  "patterns": [
+    {
+      "name": "Mark then apply",
+      "text": "Record which rows and columns must be cleared before changing any cell, so earlier writes do not create false zeros.",
+      "subpatterns": [
+        {
+          "name": "First row and column as markers",
+          "text": "Reuse the first row and column to remember which lines are zeroed."
+        }
+      ]
+    },
+    {
+      "name": "Constant extra space",
+      "text": "The first row and column can serve as the flags for the rest of the grid, avoiding separate boolean arrays.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy the matrix",
+      "text": "A copy uses full extra space."
+    },
+    {
+      "name": "Row and column sets",
+      "text": "Two marker arrays cost linear space."
+    },
+    {
+      "name": "In-place markers",
+      "text": "Using the first row and column achieves constant space."
+    }
+  ]
+}

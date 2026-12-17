@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1571",
+  "patterns": [
+    {
+      "name": "Join then aggregate",
+      "text": "Each stock row is joined to its product dimensions and the per-row volume times units is summed per warehouse.",
+      "subpatterns": [
+        {
+          "name": "Computed volume",
+          "text": "Width times length times height times units gives the space used."
+        }
+      ]
+    },
+    {
+      "name": "Group by warehouse name",
+      "text": "Grouping by name merges multiple products stored in the same warehouse.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-product volumes",
+      "text": "Computing volume per product alone does not account for units or warehouses."
+    },
+    {
+      "name": "Join and multiply",
+      "text": "Joining on product id gives units times volume for each stock row."
+    },
+    {
+      "name": "Sum per warehouse",
+      "text": "Grouping by name produces the total cubic space."
+    }
+  ]
+}

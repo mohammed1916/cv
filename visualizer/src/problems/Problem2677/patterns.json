@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2677",
+  "patterns": [
+    {
+      "name": "Fixed-size slicing",
+      "text": "Walk the array in steps of the chunk size and copy each window into a new subarray.",
+      "subpatterns": [
+        {
+          "name": "Short final chunk",
+          "text": "The last slice simply takes whatever elements remain, which may be fewer than the size."
+        }
+      ]
+    },
+    {
+      "name": "Index arithmetic",
+      "text": "Each element belongs to chunk floor(i / size), so the output can also be built by pushing into the bucket for that index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Push one by one",
+      "text": "Appending elements to a current chunk and starting a new one when full is correct but verbose."
+    },
+    {
+      "name": "Slice in strides",
+      "text": "Using slice(i, i + size) for i stepping by size expresses the same idea in a single loop."
+    }
+  ]
+}

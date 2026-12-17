@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "116",
+  "patterns": [
+    {
+      "name": "Use built links",
+      "text": "Walk the current level via next pointers to wire the level below.",
+      "subpatterns": [
+        {
+          "name": "Use parent links",
+          "text": "Already linked parents connect children."
+        }
+      ]
+    },
+    {
+      "name": "Perfect-tree shortcut",
+      "text": "Left child points to right child; right child points to the neighbour's left child.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Level BFS",
+      "text": "A queue links each level."
+    },
+    {
+      "name": "Use next pointers",
+      "text": "Walking linked levels avoids the queue."
+    },
+    {
+      "name": "Perfect-tree rule",
+      "text": "Children links follow directly in a perfect tree."
+    }
+  ]
+}

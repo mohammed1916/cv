@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "200",
+  "patterns": [
+    {
+      "name": "Flood fill",
+      "text": "DFS or BFS from each unvisited land cell marks a whole component.",
+      "subpatterns": [
+        {
+          "name": "Sink an island",
+          "text": "Mark connected land when first found."
+        }
+      ]
+    },
+    {
+      "name": "Union-find",
+      "text": "Union adjacent land cells and count roots.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute neighbour checks",
+      "text": "Repeated scans."
+    },
+    {
+      "name": "Flood fill",
+      "text": "DFS or BFS counts islands."
+    },
+    {
+      "name": "Union-find",
+      "text": "Merge neighbours."
+    }
+  ]
+}

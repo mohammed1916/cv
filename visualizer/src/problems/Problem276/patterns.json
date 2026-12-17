@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "276",
+  "patterns": [
+    {
+      "name": "Same/different states",
+      "text": "Track ways ending with two same colors versus a new color.",
+      "subpatterns": [
+        {
+          "name": "Same and different states",
+          "text": "Track whether the last two posts match."
+        }
+      ]
+    },
+    {
+      "name": "Recurrence",
+      "text": "Total(i) = (k-1)(Total(i-1) + Total(i-2)).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Exponential."
+    },
+    {
+      "name": "Two states",
+      "text": "Linear."
+    },
+    {
+      "name": "Recurrence",
+      "text": "One formula."
+    }
+  ]
+}

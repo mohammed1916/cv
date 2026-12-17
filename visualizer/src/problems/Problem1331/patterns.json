@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1331",
+  "patterns": [
+    {
+      "name": "Sort unique",
+      "text": "Sort the distinct values so their positions give ranks starting at one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rank map",
+      "text": "Map each value to its rank and replace every array element through the map.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort unique",
+      "text": "Order distinct values."
+    },
+    {
+      "name": "Rank map",
+      "text": "Map values to ranks."
+    }
+  ]
+}

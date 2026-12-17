@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "866",
+  "similar": [
+    {
+      "number": 9,
+      "title": "Palindrome Number",
+      "relation": "similar_to",
+      "pattern": "palindrome check"
+    },
+    {
+      "number": 906,
+      "title": "Super Palindromes",
+      "relation": "similar_to",
+      "pattern": "generate palindromes"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "prime testing"
+    }
+  ]
+}

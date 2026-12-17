@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "201",
+  "patterns": [
+    {
+      "name": "Common prefix",
+      "text": "The AND of a range keeps only the shared high-bit prefix of its endpoints.",
+      "subpatterns": [
+        {
+          "name": "Shared prefix",
+          "text": "The answer keeps only the common high bits."
+        }
+      ]
+    },
+    {
+      "name": "Shift until equal",
+      "text": "Right-shift both ends until they match, then shift back.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "AND every number",
+      "text": "Too slow for big ranges."
+    },
+    {
+      "name": "Shift both",
+      "text": "Drop bits until equal."
+    },
+    {
+      "name": "Clear lowest bits",
+      "text": "Reduce the larger end."
+    }
+  ]
+}

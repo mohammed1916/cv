@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2084",
+  "similar": [
+    {
+      "number": 1607,
+      "title": "Sellers With No Sales",
+      "relation": "similar_to",
+      "pattern": "exclude rows based on other rows"
+    },
+    {
+      "number": 183,
+      "title": "Customers Who Never Order",
+      "relation": "similar_to",
+      "pattern": "anti-join filtering"
+    }
+  ]
+}

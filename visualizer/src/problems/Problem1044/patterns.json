@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1044",
+  "patterns": [
+    {
+      "name": "Binary search on length",
+      "text": "If a length repeats, all shorter lengths do too.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rolling hash",
+      "text": "Detect repeated substrings of a fixed length with hashes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search",
+      "text": "Brute substrings."
+    },
+    {
+      "name": "Binary search",
+      "text": "Length."
+    },
+    {
+      "name": "Hash",
+      "text": "Rolling."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2522",
+  "similar": [
+    {
+      "number": 1221,
+      "title": "Split a String in Balanced Strings",
+      "relation": "similar_to",
+      "pattern": "greedy partition"
+    }
+  ]
+}

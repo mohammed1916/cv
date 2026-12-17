@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2754",
+  "patterns": [
+    {
+      "name": "Context through method invocation",
+      "text": "A function called as a property of an object receives that object as its this value, which can be exploited to set context manually.",
+      "subpatterns": [
+        {
+          "name": "Temporary unique key",
+          "text": "Attach the function under a Symbol key so no existing property is overwritten."
+        }
+      ]
+    },
+    {
+      "name": "Returning a closure",
+      "text": "The bound function is a closure that remembers the target context and forwards any later arguments.",
+      "subpatterns": [
+        {
+          "name": "Argument forwarding",
+          "text": "Rest parameters pass every call argument through unchanged."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Use built-in bind",
+      "text": "Calling the native bind skips the point of learning how context is attached."
+    },
+    {
+      "name": "Call through an object property",
+      "text": "Temporarily storing the function on the context object makes this refer to that object."
+    },
+    {
+      "name": "Symbol key and cleanup",
+      "text": "A Symbol property avoids name clashes and is deleted after the call to leave the object untouched."
+    }
+  ]
+}

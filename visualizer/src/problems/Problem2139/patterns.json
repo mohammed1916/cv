@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2139",
+  "patterns": [
+    {
+      "name": "Reverse greedy",
+      "text": "From the target, halve when even and doublings remain, otherwise subtract one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Forward search",
+      "text": "BFS from 1 explodes for large targets."
+    },
+    {
+      "name": "Work backwards",
+      "text": "Halving early saves the most steps."
+    },
+    {
+      "name": "Finish with subtraction",
+      "text": "When doublings run out, the rest is a single subtraction."
+    }
+  ]
+}

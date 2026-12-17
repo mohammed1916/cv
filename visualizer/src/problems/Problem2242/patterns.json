@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2242",
+  "patterns": [
+    {
+      "name": "Top neighbours",
+      "text": "Keep 3 best neighbours per node."
+    },
+    {
+      "name": "Edge as middle",
+      "text": "Pick each edge as the center pair."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Too many."
+    },
+    {
+      "name": "Middle edge",
+      "text": "Fix the center."
+    },
+    {
+      "name": "Top-3 lists",
+      "text": "Constant checks per edge."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2626",
+  "patterns": [
+    {
+      "name": "Fold accumulation",
+      "text": "Thread an accumulator through every element.",
+      "subpatterns": []
+    },
+    {
+      "name": "Initial value",
+      "text": "Start from the provided initial value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Built-in reduce",
+      "text": "Using reduce violates the exercise."
+    },
+    {
+      "name": "Manual loop",
+      "text": "A for loop implements reduce."
+    }
+  ]
+}

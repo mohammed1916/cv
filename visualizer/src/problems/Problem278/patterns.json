@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "278",
+  "patterns": [
+    {
+      "name": "Lower-bound search",
+      "text": "Find the first index where the predicate becomes true.",
+      "subpatterns": [
+        {
+          "name": "Lower bound",
+          "text": "The first bad version is a boundary."
+        }
+      ]
+    },
+    {
+      "name": "Overflow-safe midpoint",
+      "text": "Compute lo + (hi - lo) / 2.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear check",
+      "text": "Too many calls."
+    },
+    {
+      "name": "Binary search",
+      "text": "Logarithmic."
+    },
+    {
+      "name": "Safe midpoint",
+      "text": "Avoid overflow."
+    }
+  ]
+}

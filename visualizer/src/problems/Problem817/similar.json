@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "817",
+  "similar": [
+    {
+      "number": 141,
+      "title": "Linked List Cycle",
+      "relation": "similar_to",
+      "pattern": "list traversal"
+    },
+    {
+      "number": 128,
+      "title": "Longest Consecutive Sequence",
+      "relation": "similar_to",
+      "pattern": "set membership runs"
+    }
+  ]
+}

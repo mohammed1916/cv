@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1523",
+  "patterns": [
+    {
+      "name": "Parity math",
+      "text": "Count odds with integer arithmetic.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Loop",
+      "text": "Linear."
+    },
+    {
+      "name": "Formula",
+      "text": "(high+1)/2 - low/2."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1297",
+  "similar": [
+    {
+      "number": 424,
+      "title": "Longest Repeating Character Replacement",
+      "relation": "similar_to",
+      "pattern": "window distinct count"
+    },
+    {
+      "number": 187,
+      "title": "Repeated DNA Sequences",
+      "relation": "similar_to",
+      "pattern": "count fixed-length substrings"
+    }
+  ]
+}

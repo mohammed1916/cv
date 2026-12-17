@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "2663",
+  "patterns": [
+    {
+      "name": "Palindrome-free by local checks",
+      "text": "A string has no palindromic substring of length two or more exactly when no character equals either of the two before it.",
+      "subpatterns": [
+        {
+          "name": "Check i-1 and i-2",
+          "text": "Validity of a new character only depends on its two left neighbours."
+        }
+      ]
+    },
+    {
+      "name": "Lexicographic increment from the right",
+      "text": "The next larger string changes the rightmost possible position and keeps the prefix as long as possible.",
+      "subpatterns": [
+        {
+          "name": "Carry leftwards",
+          "text": "If no letter fits at a position, move one place left and try again."
+        }
+      ]
+    },
+    {
+      "name": "Greedy smallest suffix fill",
+      "text": "After the increment, every later position takes the smallest letter that differs from its two left neighbours.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate larger strings",
+      "text": "Checking every following string is exponential."
+    },
+    {
+      "name": "Increment with carry",
+      "text": "Bump the rightmost character that can grow to a valid letter within the first k letters."
+    },
+    {
+      "name": "Greedy refill",
+      "text": "Fill the remainder with the smallest valid letters, which always exist when k is at least three."
+    }
+  ]
+}

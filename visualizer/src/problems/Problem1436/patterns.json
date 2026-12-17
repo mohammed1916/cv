@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1436",
+  "patterns": [
+    {
+      "name": "Out-degree set",
+      "text": "Collect cities with outgoing paths. Any city in this set cannot be the final destination."
+    },
+    {
+      "name": "Find sink",
+      "text": "The destination is the city never seen as a source."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Out-degree set",
+      "text": "Collect cities with outgoing paths."
+    },
+    {
+      "name": "Find sink",
+      "text": "The destination never appears as a start."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "753",
+  "patterns": [
+    {
+      "name": "De Bruijn sequence",
+      "text": "Each window of length n appears once; build via Eulerian circuit on (n-1)-length prefixes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hierholzer DFS",
+      "text": "Post-order DFS over unused edges yields an Euler circuit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all strings",
+      "text": "Checking every candidate sequence is infeasible."
+    },
+    {
+      "name": "De Bruijn view",
+      "text": "Each password is an edge in a graph of shorter prefixes."
+    },
+    {
+      "name": "Euler circuit",
+      "text": "Hierholzer's DFS visits every edge once, giving the shortest string."
+    }
+  ]
+}

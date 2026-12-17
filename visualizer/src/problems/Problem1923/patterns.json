@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1923",
+  "patterns": [
+    {
+      "name": "Binary search on length",
+      "text": "If a length works, shorter ones do.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rolling hash sets",
+      "text": "Intersect hash sets of all paths at a length.",
+      "subpatterns": [
+        {
+          "name": "Double hashing",
+          "text": "Reduce collisions."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all subpaths",
+      "text": "Huge."
+    },
+    {
+      "name": "Hash per length",
+      "text": "Linear per check."
+    }
+  ]
+}

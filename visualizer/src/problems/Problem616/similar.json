@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "616",
+  "similar": [
+    {
+      "number": 758,
+      "title": "Bold Words in String",
+      "relation": "variation_of",
+      "pattern": "bold keywords in string"
+    },
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "merge intervals"
+    }
+  ]
+}

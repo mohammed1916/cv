@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "282",
+  "similar": [
+    {
+      "number": 224,
+      "title": "Basic Calculator",
+      "relation": "similar_to",
+      "pattern": "expression evaluation"
+    },
+    {
+      "number": 227,
+      "title": "Basic Calculator II",
+      "relation": "similar_to",
+      "pattern": "precedence"
+    },
+    {
+      "number": 494,
+      "title": "Target Sum",
+      "relation": "similar_to",
+      "pattern": "operator choices"
+    }
+  ]
+}

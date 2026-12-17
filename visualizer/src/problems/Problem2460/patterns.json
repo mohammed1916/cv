@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2460",
+  "patterns": [
+    {
+      "name": "Simulation",
+      "text": "Apply the pairwise doubling rule left to right exactly as defined."
+    },
+    {
+      "name": "Two-pointer compaction",
+      "text": "Move non-zero values forward and fill the tail with zeros.",
+      "subpatterns": [
+        {
+          "name": "Write pointer",
+          "text": "A separate index marks where the next non-zero belongs."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate then build new array",
+      "text": "Copying non-zeros into a fresh array works but uses extra space."
+    },
+    {
+      "name": "Compact in place",
+      "text": "A write pointer shifts values forward without extra memory."
+    }
+  ]
+}

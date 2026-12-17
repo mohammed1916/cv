@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "471",
+  "patterns": [
+    {
+      "name": "Interval DP",
+      "text": "Best encoding of a substring combines best encodings of its split parts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Period detection",
+      "text": "Check whether a substring is a repetition of a shorter unit to encode it compactly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all encodings",
+      "text": "Exponential."
+    },
+    {
+      "name": "Interval DP",
+      "text": "Best encoding of each substring."
+    },
+    {
+      "name": "Period detection",
+      "text": "Encode repetitions."
+    }
+  ]
+}

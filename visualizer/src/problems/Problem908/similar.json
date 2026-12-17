@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "908",
+  "similar": [
+    {
+      "number": 910,
+      "title": "Smallest Range II",
+      "relation": "variation_of",
+      "pattern": "adjust values to shrink range"
+    }
+  ]
+}

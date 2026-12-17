@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1388",
+  "patterns": [
+    {
+      "name": "Circular non-adjacent DP",
+      "text": "Choose n/3 non-adjacent slices on a ring, splitting into two linear cases.",
+      "subpatterns": [
+        {
+          "name": "Break the circle",
+          "text": "Solve twice, once excluding the first slice and once the last."
+        }
+      ]
+    },
+    {
+      "name": "Count-limited DP",
+      "text": "State includes index and slices taken."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Choose any subset",
+      "text": "Enumerating slice subsets is exponential."
+    },
+    {
+      "name": "Non-adjacent pick DP",
+      "text": "Reframe as choosing n/3 non-adjacent slices on a ring."
+    },
+    {
+      "name": "Count-limited DP",
+      "text": "Track index and slices taken on two linear cases."
+    }
+  ]
+}

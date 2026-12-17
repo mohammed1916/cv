@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1241",
+  "patterns": [
+    {
+      "name": "Self join",
+      "text": "Join posts to their replies by parent id.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct counting",
+      "text": "Count distinct comments per distinct post, keeping posts with zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self join",
+      "text": "Link comments to posts."
+    },
+    {
+      "name": "Distinct count",
+      "text": "Count distinct comments."
+    }
+  ]
+}

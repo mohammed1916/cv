@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1702",
+  "patterns": [
+    {
+      "name": "Invariant construction",
+      "text": "All zeros merge, leaving one zero at a computed spot."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Slow."
+    },
+    {
+      "name": "Count zeros",
+      "text": "Place a single 0 at firstZero+zeros-1."
+    }
+  ]
+}

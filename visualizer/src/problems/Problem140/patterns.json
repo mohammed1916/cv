@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "140",
+  "patterns": [
+    {
+      "name": "Memoized suffix lists",
+      "text": "Cache the sentences for each starting index.",
+      "subpatterns": [
+        {
+          "name": "Suffix sentence lists",
+          "text": "Cache all sentences for each start index."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility pruning",
+      "text": "Skip branches whose remainder cannot be segmented at all.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain backtracking",
+      "text": "Rebuilds the same suffixes repeatedly."
+    },
+    {
+      "name": "Feasibility check",
+      "text": "Prune using a word-break table."
+    },
+    {
+      "name": "Memoised suffix lists",
+      "text": "Reuse sentences for each start."
+    }
+  ]
+}

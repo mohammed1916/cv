@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2694",
+  "patterns": [
+    {
+      "name": "Map of listener lists",
+      "text": "Store an ordered list of callbacks per event name so emission calls them in subscription order.",
+      "subpatterns": [
+        {
+          "name": "Collect results",
+          "text": "Emitting returns an array of each callback's return value."
+        }
+      ]
+    },
+    {
+      "name": "Unsubscribe handle",
+      "text": "Subscribing returns an object whose method removes exactly that callback.",
+      "subpatterns": [
+        {
+          "name": "Remove by identity",
+          "text": "Removal finds the stored callback reference rather than an index that may shift."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Single callback per event",
+      "text": "One slot per event cannot support multiple subscribers."
+    },
+    {
+      "name": "Array per event",
+      "text": "Lists allow multiple listeners in order."
+    },
+    {
+      "name": "Closure-based unsubscribe",
+      "text": "Returning a closure that removes its own callback completes the API."
+    }
+  ]
+}

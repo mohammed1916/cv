@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "911",
+  "patterns": [
+    {
+      "name": "Precompute leaders",
+      "text": "Store the leader after each vote.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search time",
+      "text": "Find the last vote time not after the query.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count votes",
+      "text": "Per query."
+    },
+    {
+      "name": "Precompute",
+      "text": "Track leaders."
+    },
+    {
+      "name": "Binary search",
+      "text": "Lookup time."
+    }
+  ]
+}

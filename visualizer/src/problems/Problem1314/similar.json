@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1314",
+  "similar": [
+    {
+      "number": 304,
+      "title": "Range Sum Query 2D - Immutable",
+      "relation": "variation_of",
+      "pattern": "2D prefix sums"
+    },
+    {
+      "number": 1292,
+      "title": "Maximum Side Length of a Square with Sum Less than or Equal to Threshold",
+      "relation": "similar_to",
+      "pattern": "2D prefix"
+    }
+  ]
+}

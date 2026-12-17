@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1196",
+  "patterns": [
+    {
+      "name": "Lightest first",
+      "text": "Sort weights and add apples until the capacity would be exceeded.",
+      "subpatterns": []
+    },
+    {
+      "name": "Capacity as budget",
+      "text": "Treat the basket limit as a budget spent on the cheapest items first to maximise count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort weights",
+      "text": "Take lightest apples first."
+    },
+    {
+      "name": "Budget",
+      "text": "Stop when capacity runs out."
+    }
+  ]
+}

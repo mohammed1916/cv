@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "826",
+  "patterns": [
+    {
+      "name": "Sort and sweep",
+      "text": "Sort jobs and workers; keep best profit up to current ability.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two pointers",
+      "text": "Advance through jobs as ability increases.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each job",
+      "text": "Check all jobs per worker."
+    },
+    {
+      "name": "Sort and sweep",
+      "text": "Sort jobs and workers."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Carry best profit forward."
+    }
+  ]
+}

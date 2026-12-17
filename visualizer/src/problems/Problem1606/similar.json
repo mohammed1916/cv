@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1606",
+  "similar": [
+    {
+      "number": 1834,
+      "title": "Single-Threaded CPU",
+      "relation": "similar_to",
+      "pattern": "heap-based scheduling of timed tasks"
+    },
+    {
+      "number": 253,
+      "title": "Meeting Rooms II",
+      "relation": "similar_to",
+      "pattern": "free resources when intervals end"
+    }
+  ]
+}

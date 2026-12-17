@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "823",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "DP over sorted values"
+    },
+    {
+      "number": 96,
+      "title": "Unique Binary Search Trees",
+      "relation": "similar_to",
+      "pattern": "counting trees"
+    }
+  ]
+}

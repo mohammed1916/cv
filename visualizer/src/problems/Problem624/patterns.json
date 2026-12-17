@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "624",
+  "patterns": [
+    {
+      "name": "Running extremes",
+      "text": "Keep the global min and max seen from previous arrays only.",
+      "subpatterns": []
+    },
+    {
+      "name": "Exclude same array",
+      "text": "Compare current array ends against earlier extremes before updating.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairs of arrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Running extremes",
+      "text": "Linear."
+    },
+    {
+      "name": "Exclude same",
+      "text": "Order."
+    }
+  ]
+}

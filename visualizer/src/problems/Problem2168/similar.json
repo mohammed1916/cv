@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2168",
+  "similar": [
+    {
+      "number": 1044,
+      "title": "Longest Duplicate Substring",
+      "relation": "similar_to",
+      "pattern": "distinct substrings via hashing"
+    }
+  ]
+}

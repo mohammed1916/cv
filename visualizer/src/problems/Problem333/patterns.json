@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "333",
+  "patterns": [
+    {
+      "name": "Post-order summary",
+      "text": "Each subtree reports whether it is a BST, its size, min, and max.",
+      "subpatterns": [
+        {
+          "name": "Post-order summary",
+          "text": "Return size and bounds."
+        }
+      ]
+    },
+    {
+      "name": "Bound propagation",
+      "text": "A node forms a BST if left max is below it and right min is above it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each subtree",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Summary",
+      "text": "Linear."
+    },
+    {
+      "name": "Bounds",
+      "text": "Validate."
+    }
+  ]
+}

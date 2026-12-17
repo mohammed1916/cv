@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1439",
+  "patterns": [
+    {
+      "name": "Row-by-row merge",
+      "text": "Fold rows together keeping only the k smallest sums."
+    },
+    {
+      "name": "Binary search on sum",
+      "text": "Count sums at most a value with pruned DFS."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All combinations",
+      "text": "Enumerating every row choice is exponential."
+    },
+    {
+      "name": "Row-by-row merge",
+      "text": "Keep only the k smallest sums after each row."
+    },
+    {
+      "name": "Binary search on sum",
+      "text": "Count sums below a value with pruning."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1300",
+  "similar": [
+    {
+      "number": 1283,
+      "title": "Find the Smallest Divisor Given a Threshold",
+      "relation": "similar_to",
+      "pattern": "binary search on value"
+    },
+    {
+      "number": 875,
+      "title": "Koko Eating Bananas",
+      "relation": "similar_to",
+      "pattern": "answer search"
+    }
+  ]
+}

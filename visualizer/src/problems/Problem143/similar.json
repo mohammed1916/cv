@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "143",
+  "similar": [
+    {
+      "number": 206,
+      "title": "Reverse Linked List",
+      "relation": "similar_to",
+      "pattern": "reverse second half"
+    },
+    {
+      "number": 21,
+      "title": "Merge Two Sorted Lists",
+      "relation": "similar_to",
+      "pattern": "interleave lists"
+    },
+    {
+      "number": 234,
+      "title": "Palindrome Linked List",
+      "relation": "similar_to",
+      "pattern": "split and reverse"
+    }
+  ]
+}

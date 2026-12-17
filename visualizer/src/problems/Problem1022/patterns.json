@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1022",
+  "patterns": [
+    {
+      "name": "Shift and add",
+      "text": "Carry value*2+bit down each path.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leaf sum",
+      "text": "Add the accumulated value when reaching a leaf.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Traverse",
+      "text": "Accumulate value."
+    },
+    {
+      "name": "Shift",
+      "text": "Build binary numbers."
+    }
+  ]
+}

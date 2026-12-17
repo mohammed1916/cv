@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "34",
+  "patterns": [
+    {
+      "name": "Two boundary searches",
+      "text": "Run one binary search that keeps going left after a match to find the first index, and a mirrored one that keeps going right to find the last.",
+      "subpatterns": [
+        {
+          "name": "First index not less",
+          "text": "The lower bound gives the start; the bound for the next value gives the end."
+        }
+      ]
+    },
+    {
+      "name": "Lower and upper bound",
+      "text": "Bounds defined as the first index with value at least the target, and the first index with value greater than it, give the run directly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Scanning finds both ends in linear time."
+    },
+    {
+      "name": "Find one then expand",
+      "text": "Expanding from a hit degrades on long runs."
+    },
+    {
+      "name": "Two boundary searches",
+      "text": "Two logarithmic searches find both ends exactly."
+    }
+  ]
+}

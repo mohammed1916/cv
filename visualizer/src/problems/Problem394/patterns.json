@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "394",
+  "patterns": [
+    {
+      "name": "Stack of frames",
+      "text": "On an opening bracket push the current string and repeat count, and on a closing bracket pop them and append the repeated inner piece to the saved string.",
+      "subpatterns": [
+        {
+          "name": "Two parallel stacks",
+          "text": "Keep one stack for counts and one for partial strings so each frame restores cleanly."
+        },
+        {
+          "name": "Recursive descent",
+          "text": "A recursive parser returns at each closing bracket, letting the call stack hold the frames."
+        }
+      ]
+    },
+    {
+      "name": "Multi-digit counts",
+      "text": "Accumulate consecutive digits into a single number before the bracket, because repeat counts can have more than one digit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive decoding",
+      "text": "Recursion handles nesting directly by decoding each bracketed group as a sub-problem."
+    },
+    {
+      "name": "Stack of frames",
+      "text": "Saving the current string and count on a stack makes the decoding iterative."
+    },
+    {
+      "name": "Multi-digit counts",
+      "text": "Building counts digit by digit correctly handles repeat numbers larger than nine."
+    }
+  ]
+}

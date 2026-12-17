@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "639",
+  "patterns": [
+    {
+      "name": "Linear DP with wildcard",
+      "text": "Count options for single and pair decodings including star cases.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Keep only last two DP values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Exponential."
+    },
+    {
+      "name": "Linear DP",
+      "text": "Ways."
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Constant space."
+    }
+  ]
+}

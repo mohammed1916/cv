@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "928",
+  "similar": [
+    {
+      "number": 924,
+      "title": "Minimize Malware Spread",
+      "relation": "variation_of",
+      "pattern": "node removal"
+    }
+  ]
+}

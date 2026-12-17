@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1986",
+  "patterns": [
+    {
+      "name": "Bitmask DP",
+      "text": "State is the set of tasks done.",
+      "subpatterns": [
+        {
+          "name": "Remaining time pair",
+          "text": "Store sessions and time left."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtracking",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Polynomial in 2^n."
+    }
+  ]
+}

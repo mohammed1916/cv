@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "50",
+  "patterns": [
+    {
+      "name": "Fast exponentiation by squaring",
+      "text": "Halve the exponent each step: square the base, and multiply it into the result when the current bit is set, giving logarithmic multiplications.",
+      "subpatterns": [
+        {
+          "name": "Halve the exponent",
+          "text": "Square the base and halve the exponent each step."
+        }
+      ]
+    },
+    {
+      "name": "Handle negative exponents by reciprocal",
+      "text": "Compute the positive power first and then invert it, taking care with the smallest negative exponent so it does not overflow.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Multiply n times",
+      "text": "Linear multiplication is too slow for large exponents."
+    },
+    {
+      "name": "Recursive halving",
+      "text": "Using the half power twice gives logarithmic time."
+    },
+    {
+      "name": "Iterative with negatives",
+      "text": "Bit-driven squaring and a reciprocal handle all signs."
+    }
+  ]
+}

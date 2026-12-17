@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "194",
+  "patterns": [
+    {
+      "name": "Column accumulation in awk",
+      "text": "Append each field to a per-column string.",
+      "subpatterns": [
+        {
+          "name": "Accumulate columns",
+          "text": "Build each column across lines."
+        }
+      ]
+    },
+    {
+      "name": "Emit after reading",
+      "text": "Print accumulated columns at the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-column passes",
+      "text": "Repeated reads."
+    },
+    {
+      "name": "Accumulate in awk",
+      "text": "Store columns."
+    },
+    {
+      "name": "Emit at end",
+      "text": "Print after reading."
+    }
+  ]
+}

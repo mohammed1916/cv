@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2510",
+  "patterns": [
+    {
+      "name": "Grid DP",
+      "text": "For each cell track the reachable range of zero-minus-one balances from the top-left."
+    },
+    {
+      "name": "Min and max balance",
+      "text": "Balances change by one per step, so every value between the min and max with the right parity is reachable."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS all paths",
+      "text": "Exploring every right-down path is exponential."
+    },
+    {
+      "name": "Set of balances per cell",
+      "text": "Storing each reachable balance is correct but heavy."
+    },
+    {
+      "name": "Min and max only",
+      "text": "Continuity lets two numbers summarise each cell, giving linear time in the grid size."
+    }
+  ]
+}

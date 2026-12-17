@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1221",
+  "patterns": [
+    {
+      "name": "Balance counter",
+      "text": "Add for one letter, subtract for the other, and cut whenever it returns to zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy earliest cut",
+      "text": "Cutting at every zero-balance point maximises the number of pieces.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Balance",
+      "text": "Track count difference."
+    },
+    {
+      "name": "Greedy cut",
+      "text": "Split whenever balance reaches zero."
+    }
+  ]
+}

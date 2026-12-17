@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1851",
+  "patterns": [
+    {
+      "name": "Offline query processing",
+      "text": "Answer queries in sorted order so intervals can be activated once as the sweep advances.",
+      "subpatterns": [
+        {
+          "name": "Sorted query sweep",
+          "text": "Visit query points from small to large while keeping original indices."
+        }
+      ]
+    },
+    {
+      "name": "Heap of active intervals",
+      "text": "Keep candidate intervals in a min-heap keyed by length and discard those that end too early.",
+      "subpatterns": [
+        {
+          "name": "Lazy deletion",
+          "text": "Pop stale intervals only when they reach the heap top."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every interval",
+      "text": "For each query scan all intervals; correct but quadratic."
+    },
+    {
+      "name": "Sort both lists",
+      "text": "Sorting lets each interval start matter only once as queries grow."
+    },
+    {
+      "name": "Heap with lazy removal",
+      "text": "A length-keyed heap gives the smallest live interval after popping expired ones."
+    }
+  ]
+}

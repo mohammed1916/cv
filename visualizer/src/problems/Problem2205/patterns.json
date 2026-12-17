@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2205",
+  "patterns": [
+    {
+      "name": "Filtered aggregation",
+      "text": "Filter by date range and amount then count distinct."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter",
+      "text": "Bounds inclusive."
+    },
+    {
+      "name": "Count distinct",
+      "text": "Users not purchases."
+    }
+  ]
+}

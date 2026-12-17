@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1225",
+  "patterns": [
+    {
+      "name": "Gaps and islands",
+      "text": "Date minus row number is constant within a run of consecutive dates.",
+      "subpatterns": []
+    },
+    {
+      "name": "Union states",
+      "text": "Tag success and failure rows, then group by state and island key.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Gaps and islands",
+      "text": "Group consecutive dates."
+    },
+    {
+      "name": "Union",
+      "text": "Combine both states and order."
+    }
+  ]
+}

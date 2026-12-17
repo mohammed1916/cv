@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "206",
+  "patterns": [
+    {
+      "name": "Three-pointer reversal",
+      "text": "Track prev, cur and next to flip each link in place.",
+      "subpatterns": [
+        {
+          "name": "Flip one link",
+          "text": "Point each node back to its predecessor."
+        }
+      ]
+    },
+    {
+      "name": "Recursive reversal",
+      "text": "Reverse the tail, then hook the current node onto its end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Stack copy",
+      "text": "Extra space."
+    },
+    {
+      "name": "Recursion",
+      "text": "Elegant but deep."
+    },
+    {
+      "name": "Three pointers",
+      "text": "Iterative constant space."
+    }
+  ]
+}

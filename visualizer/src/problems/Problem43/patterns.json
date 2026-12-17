@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "43",
+  "patterns": [
+    {
+      "name": "Positional product accumulation",
+      "text": "Digit i times digit j contributes to position i plus j, so accumulate all products into a single array and normalise carries once at the end.",
+      "subpatterns": [
+        {
+          "name": "Product lands at i+j",
+          "text": "The digit product at positions i and j adds into slot i plus j plus one."
+        }
+      ]
+    },
+    {
+      "name": "Carry normalisation pass",
+      "text": "After accumulating, one right-to-left pass divides each slot by ten to move the carry and leaves the digits of the final product.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert to numbers",
+      "text": "Built-in conversion overflows."
+    },
+    {
+      "name": "Repeated addition",
+      "text": "Adding shifted partial products works but is wasteful."
+    },
+    {
+      "name": "Position array",
+      "text": "Accumulating into one array then normalising carries is clean and quadratic."
+    }
+  ]
+}

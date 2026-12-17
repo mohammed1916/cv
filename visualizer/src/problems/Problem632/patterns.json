@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "632",
+  "patterns": [
+    {
+      "name": "K-way min-heap",
+      "text": "Keep one pointer per list and track current max.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sliding window over merged",
+      "text": "Alternatively merge with labels and find min window covering all lists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all ranges",
+      "text": "Slow."
+    },
+    {
+      "name": "K-way heap",
+      "text": "Merge."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Cover."
+    }
+  ]
+}

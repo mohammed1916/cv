@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "540",
+  "patterns": [
+    {
+      "name": "Pair parity binary search",
+      "text": "Before the single element pairs start at even indices; after it, at odd ones, so binary search on that.",
+      "subpatterns": []
+    },
+    {
+      "name": "XOR fallback",
+      "text": "XOR of all values also finds it, though in linear time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "XOR all",
+      "text": "Linear."
+    },
+    {
+      "name": "Pair parity",
+      "text": "Index parity shifts."
+    },
+    {
+      "name": "Binary search",
+      "text": "Logarithmic."
+    }
+  ]
+}

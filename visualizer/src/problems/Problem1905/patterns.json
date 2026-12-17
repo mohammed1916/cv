@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1905",
+  "patterns": [
+    {
+      "name": "Flood fill with validation",
+      "text": "DFS each island in grid two and check all cells are land in grid one.",
+      "subpatterns": [
+        {
+          "name": "Do not stop early",
+          "text": "Finish the fill even after a failure to mark all cells."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect then compare",
+      "text": "Store each island and check."
+    },
+    {
+      "name": "Fill and test together",
+      "text": "Single DFS returns validity."
+    }
+  ]
+}

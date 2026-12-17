@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2046",
+  "patterns": [
+    {
+      "name": "Head insertion",
+      "text": "Move negatives to the front.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort list",
+      "text": "O(n log n)."
+    },
+    {
+      "name": "Move negatives",
+      "text": "Linear."
+    }
+  ]
+}

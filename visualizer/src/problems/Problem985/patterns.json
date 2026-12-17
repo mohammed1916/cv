@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "985",
+  "patterns": [
+    {
+      "name": "Incremental sum",
+      "text": "Remove the old value from the even total before update, add the new one if even.",
+      "subpatterns": []
+    },
+    {
+      "name": "Avoid recompute",
+      "text": "Each query touches one element, so update in O(1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute",
+      "text": "Sum each time."
+    },
+    {
+      "name": "Incremental",
+      "text": "Update only changes."
+    }
+  ]
+}

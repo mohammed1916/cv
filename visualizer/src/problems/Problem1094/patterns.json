@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1094",
+  "patterns": [
+    {
+      "name": "Difference array",
+      "text": "Add at pickup and subtract at dropoff, then prefix-sum.",
+      "subpatterns": [
+        {
+          "name": "Boundary events",
+          "text": "Add passengers at pickup and subtract at drop-off."
+        }
+      ]
+    },
+    {
+      "name": "Capacity check",
+      "text": "Fail if any running load exceeds capacity.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every mile",
+      "text": "Adding each trip to every location is slow."
+    },
+    {
+      "name": "Difference array",
+      "text": "Record only start and end changes, then prefix sum and compare with capacity."
+    }
+  ]
+}

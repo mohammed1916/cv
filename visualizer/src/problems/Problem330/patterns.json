@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "330",
+  "patterns": [
+    {
+      "name": "Reachable range",
+      "text": "Track the smallest sum not yet coverable; any value up to it extends the range.",
+      "subpatterns": [
+        {
+          "name": "Reachable range",
+          "text": "Track sums covered so far."
+        }
+      ]
+    },
+    {
+      "name": "Greedy patch",
+      "text": "When stuck, add the missing value itself, doubling the covered range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Exponential."
+    },
+    {
+      "name": "Reachable range",
+      "text": "Greedy."
+    },
+    {
+      "name": "Patch",
+      "text": "Add the gap value."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1229",
+  "similar": [
+    {
+      "number": 986,
+      "title": "Interval List Intersections",
+      "relation": "variation_of",
+      "pattern": "two-pointer interval overlap"
+    },
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "sorted intervals"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1962",
+  "patterns": [
+    {
+      "name": "Greedy max heap",
+      "text": "Always halve the current largest pile.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for max each time",
+      "text": "O(nk)."
+    },
+    {
+      "name": "Max heap",
+      "text": "O(k log n)."
+    }
+  ]
+}

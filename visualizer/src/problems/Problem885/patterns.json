@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "885",
+  "patterns": [
+    {
+      "name": "Growing step lengths",
+      "text": "Walk the spiral with lengths 1,1,2,2,3,3 and so on.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounds filter",
+      "text": "Walk outside the grid but record only in-bounds cells.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Spiral walk."
+    },
+    {
+      "name": "Steps",
+      "text": "Increase lengths."
+    },
+    {
+      "name": "Filter",
+      "text": "Stay in bounds."
+    }
+  ]
+}

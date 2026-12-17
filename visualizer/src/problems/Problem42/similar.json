@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "42",
+  "similar": [
+    { "number": 11, "title": "Container With Most Water", "relation": "similar_to", "pattern": "two pointers moving inward based on the shorter side" },
+    { "number": 84, "title": "Largest Rectangle in Histogram", "relation": "similar_to", "pattern": "bar heights bounded by nearest taller neighbours with a stack" },
+    { "number": 407, "title": "Trapping Rain Water II", "relation": "variation_of", "pattern": "the same water-level idea extended to a two-dimensional elevation grid" }
+  ]
+}

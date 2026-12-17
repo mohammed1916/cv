@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "367",
+  "patterns": [
+    {
+      "name": "Binary search on answer",
+      "text": "Search the integer range for a root whose square equals the target, because squares grow monotonically and each comparison discards half of the remaining candidates.",
+      "subpatterns": [
+        {
+          "name": "Overflow-safe square comparison",
+          "text": "Compare mid against target divided by mid, or use wide integers, so that squaring a large midpoint never overflows."
+        },
+        {
+          "name": "Shrink the upper bound",
+          "text": "Start the high end at roughly half the target since no root above that can square to it, except for tiny inputs."
+        }
+      ]
+    },
+    {
+      "name": "Newton iteration",
+      "text": "Refine a guess by averaging it with the target divided by the guess, which converges to the integer root in very few steps for large values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Odd-number sum identity",
+      "text": "Every perfect square is a sum of consecutive odd numbers, so subtracting 1, 3, 5 and so on reaches exactly zero only for squares.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Squaring every candidate from one upward works but takes time proportional to the square root of the target."
+    },
+    {
+      "name": "Binary search on root",
+      "text": "Halving the candidate range on each comparison cuts the work to logarithmic time."
+    },
+    {
+      "name": "Overflow-safe comparison",
+      "text": "Comparing via division or a wider type keeps the midpoint square from overflowing on large inputs."
+    },
+    {
+      "name": "Newton refinement",
+      "text": "Newton's update converges quadratically and gives the root in a handful of iterations."
+    }
+  ]
+}

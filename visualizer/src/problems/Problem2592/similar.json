@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2592",
+  "similar": [
+    {
+      "number": 870,
+      "title": "Advantage Shuffle",
+      "relation": "variation_of",
+      "pattern": "match each value with a slightly larger one"
+    }
+  ]
+}

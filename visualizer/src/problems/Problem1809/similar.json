@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1809",
+  "similar": [
+    {
+      "number": 1789,
+      "title": "Primary Department for Each Employee",
+      "relation": "similar_to",
+      "pattern": "SQL"
+    },
+    {
+      "number": 1241,
+      "title": "Number of Comments per Post",
+      "relation": "similar_to",
+      "pattern": "left join"
+    }
+  ]
+}

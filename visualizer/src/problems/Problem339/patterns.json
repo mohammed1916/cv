@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "339",
+  "patterns": [
+    {
+      "name": "Depth-carrying DFS",
+      "text": "Recurse with the current depth and multiply integers by it.",
+      "subpatterns": [
+        {
+          "name": "Depth DFS",
+          "text": "Multiply by depth."
+        }
+      ]
+    },
+    {
+      "name": "Level BFS",
+      "text": "Process one nesting level at a time, adding values times the level.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flatten",
+      "text": "Lose depth."
+    },
+    {
+      "name": "DFS",
+      "text": "Carry depth."
+    },
+    {
+      "name": "BFS",
+      "text": "Level by level."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1907",
+  "patterns": [
+    {
+      "name": "Conditional counting per category",
+      "text": "Sum conditions per bucket so empty buckets still appear.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group by computed bucket",
+      "text": "Missing categories vanish."
+    },
+    {
+      "name": "Union of fixed rows",
+      "text": "Each category counted explicitly."
+    }
+  ]
+}

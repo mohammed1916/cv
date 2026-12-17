@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "number": "2176",
+  "patterns": [
+    {
+      "name": "Pair enumeration",
+      "text": "Small n allows checking every pair."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check pairs",
+      "text": "Value and divisibility condition per pair."
+    }
+  ]
+}

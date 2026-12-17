@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1099",
+  "patterns": [
+    {
+      "name": "Sort and squeeze",
+      "text": "Move left up when sum is below bound, otherwise move right down.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track best below limit",
+      "text": "Record the largest valid sum seen.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Quadratic search for the best sum under the limit."
+    },
+    {
+      "name": "Sort and squeeze",
+      "text": "Two pointers move inward, recording the largest valid sum."
+    }
+  ]
+}

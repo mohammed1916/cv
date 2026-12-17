@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2558",
+  "patterns": [
+    {
+      "name": "Max-heap simulation",
+      "text": "A max-heap always exposes the current richest pile for the next operation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Repeated reduction",
+      "text": "Each step replaces the top value with its reduced version and repeats k times.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear max each round",
+      "text": "Scanning for the maximum every second costs O(nk)."
+    },
+    {
+      "name": "Use a heap",
+      "text": "A heap reduces each round to O(log n)."
+    }
+  ]
+}

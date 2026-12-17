@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2117",
+  "similar": [
+    {
+      "number": 172,
+      "title": "Factorial Trailing Zeroes",
+      "relation": "similar_to",
+      "pattern": "count factors of 2 and 5"
+    }
+  ]
+}

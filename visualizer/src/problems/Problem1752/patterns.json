@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1752",
+  "patterns": [
+    {
+      "name": "Counting descents",
+      "text": "A rotated sorted array has at most one place where a value drops, counting the wrap-around.",
+      "subpatterns": [
+        {
+          "name": "Circular comparison",
+          "text": "Compare the last element with the first too."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every rotation",
+      "text": "Sorts each rotation check in quadratic time."
+    },
+    {
+      "name": "Count drops circularly",
+      "text": "One pass: valid when drops are at most one."
+    }
+  ]
+}

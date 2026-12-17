@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "897",
+  "patterns": [
+    {
+      "name": "Inorder relinking",
+      "text": "Visit nodes in order and attach each to the previous node's right.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dummy head",
+      "text": "Start with a sentinel to simplify the first link.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Inorder",
+      "text": "Traverse."
+    },
+    {
+      "name": "Relink",
+      "text": "Build chain."
+    }
+  ]
+}

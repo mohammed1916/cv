@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "65",
+  "patterns": [
+    {
+      "name": "Finite state machine",
+      "text": "Model the accepted format as states such as sign, digits, decimal point and exponent, and reject any character with no transition.",
+      "subpatterns": [
+        {
+          "name": "Transition table",
+          "text": "Each character moves the machine to a named state or rejects."
+        }
+      ]
+    },
+    {
+      "name": "Require digits around markers",
+      "text": "Track whether a digit has been seen so a decimal point or exponent is only valid with digits on the right places.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Ad-hoc checks",
+      "text": "Scattered conditions miss edge cases."
+    },
+    {
+      "name": "Grammar segments",
+      "text": "Split into sign, digits, dot and exponent parts."
+    },
+    {
+      "name": "State machine",
+      "text": "Explicit states make every case clear."
+    }
+  ]
+}

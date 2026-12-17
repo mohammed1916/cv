@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1720",
+  "similar": [
+    {
+      "number": 1734,
+      "title": "Decode XORed Permutation",
+      "relation": "variation_of",
+      "pattern": "XOR decoding"
+    },
+    {
+      "number": 136,
+      "title": "Single Number",
+      "relation": "similar_to",
+      "pattern": "XOR properties"
+    }
+  ]
+}

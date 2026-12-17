@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2502",
+  "patterns": [
+    {
+      "name": "Array simulation",
+      "text": "Store which id owns each memory unit, since the sizes are small enough to scan directly."
+    },
+    {
+      "name": "First-fit allocation",
+      "text": "Scan left to right for the first run of free units long enough for the request.",
+      "subpatterns": [
+        {
+          "name": "Run length counter",
+          "text": "Reset a counter on each occupied unit and stop when it reaches the size."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan per call",
+      "text": "Scanning the unit array for allocation and freeing is simple and fits the limits."
+    },
+    {
+      "name": "Interval bookkeeping",
+      "text": "Keeping sorted free intervals would avoid rescanning when memory is much larger."
+    }
+  ]
+}

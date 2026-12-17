@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1165",
+  "patterns": [
+    {
+      "name": "Position table",
+      "text": "Map each key to its index once.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum of moves",
+      "text": "Accumulate absolute differences between consecutive positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Key positions",
+      "text": "Map keys to indices."
+    },
+    {
+      "name": "Sum moves",
+      "text": "Add distances between consecutive letters."
+    }
+  ]
+}

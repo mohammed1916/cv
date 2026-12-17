@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "586",
+  "similar": [
+    {
+      "number": 574,
+      "title": "Winning Candidate",
+      "relation": "similar_to",
+      "pattern": "group then take top"
+    },
+    {
+      "number": 596,
+      "title": "Classes With at Least 5 Students",
+      "relation": "similar_to",
+      "pattern": "group by count"
+    }
+  ]
+}

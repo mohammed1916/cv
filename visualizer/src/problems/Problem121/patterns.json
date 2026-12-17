@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "121",
+  "patterns": [
+    {
+      "name": "Running minimum",
+      "text": "Track the cheapest price so far and the best profit against it.",
+      "subpatterns": [
+        {
+          "name": "Min price so far",
+          "text": "Track the cheapest earlier price."
+        }
+      ]
+    },
+    {
+      "name": "Single pass",
+      "text": "One scan is enough because the buy must come before the sell.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every pair",
+      "text": "Quadratic search for best pair."
+    },
+    {
+      "name": "Running min",
+      "text": "Profit is price minus the lowest seen."
+    },
+    {
+      "name": "Single pass",
+      "text": "One sweep updates min and best."
+    }
+  ]
+}

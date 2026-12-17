@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1206",
+  "similar": [
+    {
+      "number": 705,
+      "title": "Design HashSet",
+      "relation": "similar_to",
+      "pattern": "set design"
+    },
+    {
+      "number": 146,
+      "title": "LRU Cache",
+      "relation": "similar_to",
+      "pattern": "linked structure design"
+    }
+  ]
+}

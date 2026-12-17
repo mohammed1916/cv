@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "240",
+  "patterns": [
+    {
+      "name": "Staircase search",
+      "text": "Start at the top-right; move left if too big, down if too small.",
+      "subpatterns": [
+        {
+          "name": "Start at a corner",
+          "text": "Begin at top-right to eliminate a row or column."
+        }
+      ]
+    },
+    {
+      "name": "Eliminate a row or column",
+      "text": "Each comparison discards a whole line.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Check everything."
+    },
+    {
+      "name": "Binary search per row",
+      "text": "m log n."
+    },
+    {
+      "name": "Staircase",
+      "text": "Linear in rows plus columns."
+    }
+  ]
+}

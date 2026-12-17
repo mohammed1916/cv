@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1963",
+  "patterns": [
+    {
+      "name": "Balance tracking",
+      "text": "Count unmatched closings after removing matched pairs.",
+      "subpatterns": [
+        {
+          "name": "Swap fixes two",
+          "text": "Each swap repairs two unmatched pairs."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate swaps",
+      "text": "Slow search."
+    },
+    {
+      "name": "Stack matching",
+      "text": "Find unmatched count m."
+    },
+    {
+      "name": "Formula",
+      "text": "Answer is ceil(m/2)."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "219",
+  "patterns": [
+    {
+      "name": "Last index map",
+      "text": "Remember the latest index of each value and compare distances.",
+      "subpatterns": [
+        {
+          "name": "Last index map",
+          "text": "Compare with the previous occurrence."
+        }
+      ]
+    },
+    {
+      "name": "Fixed-size window set",
+      "text": "Keep only the last k values in a set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Every pair within distance",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Last index map",
+      "text": "Linear."
+    },
+    {
+      "name": "Sliding set",
+      "text": "Fixed-size window."
+    }
+  ]
+}

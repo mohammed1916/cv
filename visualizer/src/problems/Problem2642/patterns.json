@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2642",
+  "patterns": [
+    {
+      "name": "Dijkstra",
+      "text": "Answer each query with a heap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic edges",
+      "text": "Edges are appended over time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Floyd per add",
+      "text": "Too slow if many adds."
+    },
+    {
+      "name": "Dijkstra per query",
+      "text": "Efficient for sparse graphs."
+    }
+  ]
+}

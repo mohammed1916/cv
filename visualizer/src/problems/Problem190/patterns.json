@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "190",
+  "patterns": [
+    {
+      "name": "Bit-by-bit shift",
+      "text": "Pop the low bit and push it onto the result 32 times.",
+      "subpatterns": [
+        {
+          "name": "Bit shift",
+          "text": "Move each bit to the mirror position."
+        }
+      ]
+    },
+    {
+      "name": "Divide and conquer swaps",
+      "text": "Swap halves, quarters, and so on with masks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String reverse",
+      "text": "Slow conversion."
+    },
+    {
+      "name": "Bit loop",
+      "text": "Shift bits one by one."
+    },
+    {
+      "name": "Divide and conquer",
+      "text": "Swap halves with masks."
+    }
+  ]
+}

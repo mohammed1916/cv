@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2000",
+  "similar": [
+    {
+      "number": 344,
+      "title": "Reverse String",
+      "relation": "similar_to",
+      "pattern": "two pointer reversal"
+    },
+    {
+      "number": 541,
+      "title": "Reverse String II",
+      "relation": "variation_of",
+      "pattern": "partial reversal"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "812",
+  "patterns": [
+    {
+      "name": "Brute force triples",
+      "text": "With few points, check every triple.",
+      "subpatterns": []
+    },
+    {
+      "name": "Shoelace formula",
+      "text": "Area from half the absolute cross product.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All triples",
+      "text": "Check every triangle."
+    },
+    {
+      "name": "Shoelace",
+      "text": "Compute each area with the formula."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "774",
+  "patterns": [
+    {
+      "name": "Binary search on real answer",
+      "text": "Search the max gap value and check how many stations it needs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ceil division per gap",
+      "text": "Each gap needs ceil(gap/d)-1 extra stations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Greedy placement",
+      "text": "Adding to the largest gap one at a time is slow."
+    },
+    {
+      "name": "Binary search distance",
+      "text": "Guess the max gap as a real number."
+    },
+    {
+      "name": "Count stations",
+      "text": "Each gap needs a ceiling division of stations."
+    }
+  ]
+}

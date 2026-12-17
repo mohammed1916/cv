@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1365",
+  "patterns": [
+    {
+      "name": "Counting prefix sums",
+      "text": "Bucket counts of values then prefix-sum them to answer each element.",
+      "subpatterns": [
+        {
+          "name": "Value buckets",
+          "text": "Count each value in a small fixed range of buckets."
+        }
+      ]
+    },
+    {
+      "name": "Sort with index",
+      "text": "Sorting reveals how many values precede each one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Counting smaller values per element is quadratic."
+    },
+    {
+      "name": "Sort with indices",
+      "text": "Sorted position reveals the count of strictly smaller values."
+    },
+    {
+      "name": "Counting prefix sums",
+      "text": "Bucket counts with prefix sums answer each element in constant time."
+    }
+  ]
+}

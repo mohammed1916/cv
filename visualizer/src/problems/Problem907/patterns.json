@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "907",
+  "patterns": [
+    {
+      "name": "Contribution counting",
+      "text": "Each element adds its value times the number of subarrays where it is the minimum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotonic stack bounds",
+      "text": "Find previous and next smaller elements, breaking ties on one side.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All subarrays."
+    },
+    {
+      "name": "Contribution",
+      "text": "Count mins."
+    },
+    {
+      "name": "Stack",
+      "text": "Find bounds."
+    }
+  ]
+}

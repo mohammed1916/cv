@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1586",
+  "patterns": [
+    {
+      "name": "Iterative in-order traversal",
+      "text": "Use a stack of left spine nodes to produce the next larger value lazily instead of flattening the tree upfront.",
+      "subpatterns": [
+        {
+          "name": "Left spine push",
+          "text": "After visiting a node, push the left chain of its right child."
+        }
+      ]
+    },
+    {
+      "name": "History buffer with pointer",
+      "text": "Store every visited value in a list and keep an index so that moving back and forward over seen values is constant time.",
+      "subpatterns": [
+        {
+          "name": "Replay before advance",
+          "text": "next first replays from the buffer and only consults the stack when the pointer reaches the end."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Flatten the tree",
+      "text": "Precomputing the entire in-order list works but uses memory and time before any call."
+    },
+    {
+      "name": "Lazy stack iterator",
+      "text": "Generating values on demand bounds the stack by tree height."
+    },
+    {
+      "name": "Add a history list",
+      "text": "Recording produced values with a pointer supports prev and repeated next without re-traversal."
+    }
+  ]
+}

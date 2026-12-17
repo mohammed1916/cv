@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "235",
+  "patterns": [
+    {
+      "name": "BST split point",
+      "text": "Descend while both targets are on the same side; the split node is the LCA.",
+      "subpatterns": [
+        {
+          "name": "Split point",
+          "text": "The first node between both values is the answer."
+        }
+      ]
+    },
+    {
+      "name": "Iterative descent",
+      "text": "No recursion needed, just compare values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Path lists",
+      "text": "Store both paths."
+    },
+    {
+      "name": "Recursive descent",
+      "text": "Use BST order."
+    },
+    {
+      "name": "Iterative",
+      "text": "Constant space."
+    }
+  ]
+}

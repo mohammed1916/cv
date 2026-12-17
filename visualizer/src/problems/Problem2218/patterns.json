@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2218",
+  "patterns": [
+    {
+      "name": "Group knapsack",
+      "text": "From each pile take a prefix.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums",
+          "text": "Value of taking t coins."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all",
+      "text": "Exponential."
+    },
+    {
+      "name": "DP by pile and coins",
+      "text": "Iterate prefix sizes."
+    }
+  ]
+}

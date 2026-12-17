@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1184",
+  "similar": [
+    {
+      "number": 1185,
+      "title": "Day of the Week",
+      "relation": "similar_to",
+      "pattern": "simple modular arithmetic"
+    },
+    {
+      "number": 134,
+      "title": "Gas Station",
+      "relation": "similar_to",
+      "pattern": "circular route"
+    }
+  ]
+}

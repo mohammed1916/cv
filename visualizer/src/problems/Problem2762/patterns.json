@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2762",
+  "patterns": [
+    {
+      "name": "Sliding window counting",
+      "text": "For each right end, shrink the left end until the window is valid and add the window length to the count.",
+      "subpatterns": [
+        {
+          "name": "Count by right end",
+          "text": "Every valid window ending at r contributes r - l + 1 subarrays."
+        }
+      ]
+    },
+    {
+      "name": "Window min and max maintenance",
+      "text": "Track the window minimum and maximum so the spread condition can be checked in amortised constant time.",
+      "subpatterns": [
+        {
+          "name": "Monotonic deques",
+          "text": "One increasing and one decreasing deque keep the extreme values."
+        },
+        {
+          "name": "Ordered map alternative",
+          "text": "A sorted multiset of window values gives the same extremes in logarithmic time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Enumerating all subarrays and their spread is quadratic or worse."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Validity is monotone, so the left end never needs to move back."
+    },
+    {
+      "name": "Deques for extremes",
+      "text": "Monotonic deques give the current min and max without rescanning the window."
+    }
+  ]
+}

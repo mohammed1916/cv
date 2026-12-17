@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "415",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "digit addition with carry"
+    },
+    {
+      "number": 43,
+      "title": "Multiply Strings",
+      "relation": "similar_to",
+      "pattern": "big number arithmetic"
+    },
+    {
+      "number": 67,
+      "title": "Add Binary",
+      "relation": "similar_to",
+      "pattern": "string addition"
+    }
+  ]
+}

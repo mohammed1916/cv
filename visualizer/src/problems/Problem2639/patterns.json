@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2639",
+  "patterns": [
+    {
+      "name": "Column scan",
+      "text": "Inspect each column independently.",
+      "subpatterns": []
+    },
+    {
+      "name": "String length",
+      "text": "Width is the length of the string form.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert all",
+      "text": "String conversion per cell is simple."
+    },
+    {
+      "name": "Digit count",
+      "text": "Count digits arithmetically."
+    }
+  ]
+}

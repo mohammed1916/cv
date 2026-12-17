@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "533",
+  "patterns": [
+    {
+      "name": "Row signature",
+      "text": "Rows can be compared as strings so identical rows are counted quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Column count check",
+      "text": "A column qualifies when its black count equals the target and all its black rows share one signature.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each pixel",
+      "text": "Slow."
+    },
+    {
+      "name": "Column count",
+      "text": "Must equal N."
+    },
+    {
+      "name": "Row signature",
+      "text": "Rows must match."
+    }
+  ]
+}

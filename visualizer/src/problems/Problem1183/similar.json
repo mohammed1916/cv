@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1183",
+  "similar": [
+    {
+      "number": 2271,
+      "title": "Maximum White Tiles Covered by a Carpet",
+      "relation": "similar_to",
+      "pattern": "periodic placement counting"
+    },
+    {
+      "number": 1151,
+      "title": "Minimum Swaps to Group All 1's Together",
+      "relation": "similar_to",
+      "pattern": "window counting"
+    }
+  ]
+}

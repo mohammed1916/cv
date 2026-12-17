@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1831",
+  "patterns": [
+    {
+      "name": "Window max",
+      "text": "Max per day.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subquery",
+      "text": "Works."
+    },
+    {
+      "name": "RANK",
+      "text": "Clean."
+    }
+  ]
+}

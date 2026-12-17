@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2768",
+  "patterns": [
+    {
+      "name": "Contribution of each black cell",
+      "text": "Each black cell lies in up to four 2x2 blocks, so increment a counter for each block it touches.",
+      "subpatterns": [
+        {
+          "name": "Top-left key",
+          "text": "Identify each block by its top-left corner and encode it as one hash key."
+        }
+      ]
+    },
+    {
+      "name": "Counting by complement",
+      "text": "Blocks with zero black cells are the total block count minus all blocks seen in the map.",
+      "subpatterns": [
+        {
+          "name": "Large grid",
+          "text": "The grid is too large to scan, so only blocks near black cells are stored."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan every block",
+      "text": "Iterating all blocks of a huge grid is impossible."
+    },
+    {
+      "name": "Hash touched blocks",
+      "text": "Counting only blocks around black cells keeps work proportional to the black cell count."
+    },
+    {
+      "name": "Fill the zero bucket",
+      "text": "Subtracting the counted blocks from the total gives the empty-block count."
+    }
+  ]
+}

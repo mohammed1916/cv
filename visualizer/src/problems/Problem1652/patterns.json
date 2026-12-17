@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1652",
+  "patterns": [
+    {
+      "name": "Circular array",
+      "text": "Wrap indices with modulo to treat the end as joined to the start."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Keep a running window sum instead of re-adding k items.",
+      "subpatterns": [
+        {
+          "name": "Signed direction window",
+          "text": "Window sits after or before i depending on sign of k."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direct sum per index",
+      "text": "Add k neighbours for each position, O(nk)."
+    },
+    {
+      "name": "Slide the window",
+      "text": "Move one step by adding the entering item and removing the leaving one."
+    }
+  ]
+}

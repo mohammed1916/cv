@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "182",
+  "patterns": [
+    {
+      "name": "Group and count",
+      "text": "Group by value and keep groups with count above one.",
+      "subpatterns": [
+        {
+          "name": "Count per email",
+          "text": "Group by email."
+        }
+      ]
+    },
+    {
+      "name": "HAVING filter",
+      "text": "Filter aggregates after grouping.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self-join",
+      "text": "Find duplicates pairwise."
+    },
+    {
+      "name": "Group and count",
+      "text": "Aggregate counts."
+    },
+    {
+      "name": "Having filter",
+      "text": "Keep counts above one."
+    }
+  ]
+}

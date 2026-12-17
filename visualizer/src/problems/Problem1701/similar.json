@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1701",
+  "similar": [
+    {
+      "number": 1834,
+      "title": "Single-Threaded CPU",
+      "relation": "similar_to",
+      "pattern": "CPU timeline"
+    },
+    {
+      "number": 253,
+      "title": "Meeting Rooms II",
+      "relation": "similar_to",
+      "pattern": "time simulation"
+    }
+  ]
+}

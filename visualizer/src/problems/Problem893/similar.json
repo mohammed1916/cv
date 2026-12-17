@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "893",
+  "similar": [
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "variation_of",
+      "pattern": "canonical key grouping"
+    }
+  ]
+}

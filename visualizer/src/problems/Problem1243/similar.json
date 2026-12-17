@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1243",
+  "similar": [
+    {
+      "number": 1217,
+      "title": "Minimum Cost to Move Chips to The Same Position",
+      "relation": "similar_to",
+      "pattern": "simple simulation"
+    },
+    {
+      "number": 1909,
+      "title": "Remove One Element to Make the Array Strictly Increasing",
+      "relation": "similar_to",
+      "pattern": "neighbour comparison"
+    }
+  ]
+}

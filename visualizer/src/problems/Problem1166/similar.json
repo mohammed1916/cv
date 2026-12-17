@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1166",
+  "similar": [
+    {
+      "number": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "relation": "similar_to",
+      "pattern": "path-based tree"
+    },
+    {
+      "number": 588,
+      "title": "Design In-Memory File System",
+      "relation": "similar_to",
+      "pattern": "file path design"
+    }
+  ]
+}

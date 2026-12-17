@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2553",
+  "patterns": [
+    {
+      "name": "Digit extraction",
+      "text": "Repeated division by ten or string conversion exposes the digits of each number.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered flattening",
+      "text": "Appending each number's digits in order builds one flat output list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert to strings",
+      "text": "Turning each number into text and splitting characters is the simplest correct approach."
+    },
+    {
+      "name": "Arithmetic digits",
+      "text": "Extracting digits by modulo and reversing avoids string allocation while keeping order."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1468",
+  "similar": [
+    {
+      "number": 184,
+      "title": "Department Highest Salary",
+      "relation": "similar_to",
+      "pattern": "per-group aggregate"
+    },
+    {
+      "number": 176,
+      "title": "Second Highest Salary",
+      "relation": "similar_to",
+      "pattern": "salary queries"
+    }
+  ]
+}

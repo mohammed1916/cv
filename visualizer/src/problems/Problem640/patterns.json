@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "640",
+  "patterns": [
+    {
+      "name": "Coefficient accumulation",
+      "text": "Collect x coefficient and constant on each side.",
+      "subpatterns": []
+    },
+    {
+      "name": "Token parsing",
+      "text": "Split into signed terms and handle bare x.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse equation",
+      "text": "Tokens."
+    },
+    {
+      "name": "Coefficients",
+      "text": "Sides."
+    },
+    {
+      "name": "Solve",
+      "text": "Result."
+    }
+  ]
+}

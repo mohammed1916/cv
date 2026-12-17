@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "408",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Walk the word and abbreviation together, matching letters directly and jumping the word pointer forward by each parsed count.",
+      "subpatterns": [
+        {
+          "name": "Final position check",
+          "text": "Both pointers must land exactly at their ends for the abbreviation to be valid."
+        }
+      ]
+    },
+    {
+      "name": "Parse numbers carefully",
+      "text": "Accumulate multi-digit skip counts, and reject any number that starts with a zero since that is not a valid abbreviation.",
+      "subpatterns": [
+        {
+          "name": "Leading zero rejection",
+          "text": "A digit run beginning with zero is invalid even if its value would fit."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand abbreviation",
+      "text": "Building the full expanded form is unnecessary and awkward with skipped letters."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Walking word and abbreviation together checks the match in one linear pass."
+    },
+    {
+      "name": "Careful number parsing",
+      "text": "Parsing multi-digit counts and rejecting leading zeros handles the tricky inputs."
+    }
+  ]
+}

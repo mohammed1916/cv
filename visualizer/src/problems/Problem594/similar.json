@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "594",
+  "similar": [
+    {
+      "number": 128,
+      "title": "Longest Consecutive Sequence",
+      "relation": "similar_to",
+      "pattern": "hash map of neighbouring values"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "hash lookup for complement"
+    }
+  ]
+}

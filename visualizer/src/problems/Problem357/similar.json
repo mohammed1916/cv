@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "357",
+  "similar": [
+    {
+      "number": 1012,
+      "title": "Numbers With Repeated Digits",
+      "relation": "variation_of",
+      "pattern": "digit counting complement"
+    },
+    {
+      "number": 2376,
+      "title": "Count Special Integers",
+      "relation": "variation_of",
+      "pattern": "distinct-digit counting"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "197",
+  "similar": [
+    {
+      "number": 180,
+      "title": "Consecutive Numbers",
+      "relation": "similar_to",
+      "pattern": "adjacent row comparison"
+    },
+    {
+      "number": 181,
+      "title": "Employees Earning More Than Their Managers",
+      "relation": "similar_to",
+      "pattern": "self-join comparison"
+    }
+  ]
+}

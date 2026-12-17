@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1483",
+  "similar": [
+    {
+      "number": 236,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "ancestor queries"
+    },
+    {
+      "number": 2836,
+      "title": "Maximize Value of Function in a Ball Passing Game",
+      "relation": "similar_to",
+      "pattern": "binary lifting"
+    }
+  ]
+}

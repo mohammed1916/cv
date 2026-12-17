@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2739",
+  "patterns": [
+    {
+      "name": "Step simulation",
+      "text": "Consume fuel in blocks of five litres, and after each block transfer one litre from the additional tank if available.",
+      "subpatterns": [
+        {
+          "name": "Block of five",
+          "text": "Each block consumes five litres and earns at most one refill."
+        }
+      ]
+    },
+    {
+      "name": "Closed form count",
+      "text": "The number of transfers equals the smaller of the extra tank and the number of full refill opportunities, found by arithmetic.",
+      "subpatterns": [
+        {
+          "name": "Distance scaling",
+          "text": "Each litre gives ten kilometres, so the final answer multiplies total litres by ten."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Litre-by-litre loop",
+      "text": "Simulating each litre is simple but slower than needed."
+    },
+    {
+      "name": "Five-litre blocks",
+      "text": "Jumping five litres at a time with a refill check keeps the loop short."
+    },
+    {
+      "name": "Arithmetic formula",
+      "text": "Computing the number of transfers directly gives a constant-time answer."
+    }
+  ]
+}

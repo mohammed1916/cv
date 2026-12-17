@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1650",
+  "similar": [
+    {
+      "number": 160,
+      "title": "Intersection of Two Linked Lists",
+      "relation": "variation_of",
+      "pattern": "two pointers meeting at an intersection"
+    },
+    {
+      "number": 236,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "LCA without parent pointers"
+    }
+  ]
+}

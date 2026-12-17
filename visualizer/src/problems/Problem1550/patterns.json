@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1550",
+  "patterns": [
+    {
+      "name": "Streak counter",
+      "text": "Count consecutive odds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple check",
+      "text": "Check windows."
+    },
+    {
+      "name": "Counter",
+      "text": "Stop at three."
+    }
+  ]
+}

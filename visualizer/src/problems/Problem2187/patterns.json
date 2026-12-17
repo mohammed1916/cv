@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2187",
+  "patterns": [
+    {
+      "name": "Binary search on answer",
+      "text": "Trips completed is monotone in time."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate time",
+      "text": "Too slow."
+    },
+    {
+      "name": "Monotone check",
+      "text": "Sum t//time[i]."
+    },
+    {
+      "name": "Binary search",
+      "text": "Log range iterations."
+    }
+  ]
+}

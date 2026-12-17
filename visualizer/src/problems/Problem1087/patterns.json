@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1087",
+  "patterns": [
+    {
+      "name": "Parse option groups",
+      "text": "Split the pattern into fixed letters and sorted option lists.",
+      "subpatterns": [
+        {
+          "name": "Option groups",
+          "text": "Each brace group is a set of choices at one position."
+        }
+      ]
+    },
+    {
+      "name": "Cartesian backtracking",
+      "text": "Build every combination in lexicographic order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Parse groups",
+      "text": "Split the pattern into fixed letters and sorted option lists."
+    },
+    {
+      "name": "Backtrack",
+      "text": "Choose one option per group to produce words in sorted order."
+    }
+  ]
+}

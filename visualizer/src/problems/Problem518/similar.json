@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "518",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "unbounded knapsack over coins"
+    },
+    {
+      "number": 377,
+      "title": "Combination Sum IV",
+      "relation": "similar_to",
+      "pattern": "counting DP (ordered)"
+    },
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "similar_to",
+      "pattern": "knapsack DP"
+    }
+  ]
+}

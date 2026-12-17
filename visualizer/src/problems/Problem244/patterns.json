@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "244",
+  "patterns": [
+    {
+      "name": "Precomputed index lists",
+      "text": "Map each word to its sorted positions once.",
+      "subpatterns": [
+        {
+          "name": "Index lists",
+          "text": "Store positions per word once."
+        }
+      ]
+    },
+    {
+      "name": "Two-pointer merge",
+      "text": "Advance the smaller index of the two lists to find the minimum gap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan per query",
+      "text": "Linear each time."
+    },
+    {
+      "name": "Precomputed lists",
+      "text": "Fast lookup."
+    },
+    {
+      "name": "Two-pointer merge",
+      "text": "Linear in list sizes."
+    }
+  ]
+}

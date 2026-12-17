@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "133",
+  "patterns": [
+    {
+      "name": "Old-to-new map",
+      "text": "Map each original node to its copy to avoid duplicates and cycles.",
+      "subpatterns": [
+        {
+          "name": "Map before recursing",
+          "text": "Store a node's clone before visiting neighbours."
+        }
+      ]
+    },
+    {
+      "name": "Traversal clone",
+      "text": "DFS or BFS creating copies on first visit and wiring neighbours.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy blindly",
+      "text": "Recursing without a map loops forever."
+    },
+    {
+      "name": "DFS with map",
+      "text": "A map handles cycles."
+    },
+    {
+      "name": "BFS with map",
+      "text": "An iterative version avoids deep recursion."
+    }
+  ]
+}

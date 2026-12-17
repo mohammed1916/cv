@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "957",
+  "patterns": [
+    {
+      "name": "Cycle detection",
+      "text": "Remember seen states to find the period and skip ahead with modulo.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitmask state",
+      "text": "Encode the row as an integer so states hash cheaply.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every day",
+      "text": "Large day counts are too slow."
+    },
+    {
+      "name": "Bitmask states",
+      "text": "Encode the eight cells compactly."
+    },
+    {
+      "name": "Cycle detection",
+      "text": "Skip ahead using the repeated state period."
+    }
+  ]
+}

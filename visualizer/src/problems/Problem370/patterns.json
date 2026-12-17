@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "370",
+  "patterns": [
+    {
+      "name": "Difference array",
+      "text": "Add at the range start and subtract after its end, then prefix-sum once.",
+      "subpatterns": []
+    },
+    {
+      "name": "Deferred updates",
+      "text": "Record cheap boundary marks and resolve all updates in a single pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Apply each update",
+      "text": "Adding to every index in each range is quadratic."
+    },
+    {
+      "name": "Difference array",
+      "text": "Mark only the start and the position after the end."
+    },
+    {
+      "name": "Prefix sum once",
+      "text": "One final pass materialises all deferred updates."
+    }
+  ]
+}

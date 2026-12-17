@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2629",
+  "similar": [
+    {
+      "number": 2626,
+      "title": "Array Reduce Transformation",
+      "relation": "similar_to",
+      "pattern": "function folding"
+    }
+  ]
+}

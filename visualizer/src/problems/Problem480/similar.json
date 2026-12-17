@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "480",
+  "similar": [
+    {
+      "number": 295,
+      "title": "Find Median from Data Stream",
+      "relation": "variation_of",
+      "pattern": "two heaps median"
+    },
+    {
+      "number": 239,
+      "title": "Sliding Window Maximum",
+      "relation": "similar_to",
+      "pattern": "sliding window statistic"
+    }
+  ]
+}

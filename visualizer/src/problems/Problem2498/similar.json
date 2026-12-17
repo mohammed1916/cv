@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2498",
+  "similar": [
+    {
+      "number": 403,
+      "title": "Frog Jump",
+      "relation": "similar_to",
+      "pattern": "jumping along stones"
+    }
+  ]
+}

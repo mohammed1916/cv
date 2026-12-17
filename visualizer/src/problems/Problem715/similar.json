@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "715",
+  "similar": [
+    {
+      "number": 57,
+      "title": "Insert Interval",
+      "relation": "similar_to",
+      "pattern": "interval merging"
+    },
+    {
+      "number": 731,
+      "title": "My Calendar II",
+      "relation": "similar_to",
+      "pattern": "interval bookkeeping"
+    },
+    {
+      "number": 352,
+      "title": "Data Stream as Disjoint Intervals",
+      "relation": "similar_to",
+      "pattern": "maintaining disjoint intervals"
+    }
+  ]
+}

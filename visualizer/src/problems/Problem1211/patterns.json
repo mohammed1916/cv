@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1211",
+  "patterns": [
+    {
+      "name": "Average of ratio",
+      "text": "Average rating over position per query name.",
+      "subpatterns": []
+    },
+    {
+      "name": "Conditional percentage",
+      "text": "Share of rows with low rating, rounded to two places.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quality",
+      "text": "Average rating ratio."
+    },
+    {
+      "name": "Poor share",
+      "text": "Percentage of low ratings."
+    }
+  ]
+}

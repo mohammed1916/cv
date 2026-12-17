@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1871",
+  "similar": [
+    {
+      "number": 55,
+      "title": "Jump Game",
+      "relation": "similar_to",
+      "pattern": "reachability along an array"
+    },
+    {
+      "number": 1696,
+      "title": "Jump Game VI",
+      "relation": "similar_to",
+      "pattern": "windowed reachability"
+    },
+    {
+      "number": 1345,
+      "title": "Jump Game IV",
+      "relation": "similar_to",
+      "pattern": "BFS over positions"
+    }
+  ]
+}

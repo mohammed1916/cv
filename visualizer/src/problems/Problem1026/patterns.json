@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1026",
+  "patterns": [
+    {
+      "name": "Carry min and max",
+      "text": "Pass the path minimum and maximum down to each node.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leaf difference",
+      "text": "Best answer is max minus min at any leaf.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare",
+      "text": "All pairs."
+    },
+    {
+      "name": "Carry min max",
+      "text": "Track range."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "486",
+  "patterns": [
+    {
+      "name": "Score difference DP",
+      "text": "Store the best margin the current player can achieve on each subarray.",
+      "subpatterns": []
+    },
+    {
+      "name": "Interval recurrence",
+      "text": "Choosing an end gives that value minus the opponent's best margin on the rest.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Minimax recursion",
+      "text": "Exponential."
+    },
+    {
+      "name": "Score difference DP",
+      "text": "Track lead."
+    },
+    {
+      "name": "Interval recurrence",
+      "text": "Fill by length."
+    }
+  ]
+}

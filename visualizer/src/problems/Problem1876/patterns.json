@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1876",
+  "patterns": [
+    {
+      "name": "Fixed window of three",
+      "text": "Check each length-three window for all-distinct characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Set per window",
+      "text": "Build a set for each window; fine for width three."
+    },
+    {
+      "name": "Direct comparisons",
+      "text": "Three inequality checks per window, no extra memory."
+    }
+  ]
+}

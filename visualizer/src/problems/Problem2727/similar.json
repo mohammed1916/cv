@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2727",
+  "similar": [
+    {
+      "number": 2633,
+      "title": "Convert Object to JSON",
+      "relation": "similar_to",
+      "pattern": "walk the own keys of an object or array"
+    }
+  ]
+}

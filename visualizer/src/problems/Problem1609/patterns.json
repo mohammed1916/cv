@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1609",
+  "patterns": [
+    {
+      "name": "Level-order BFS",
+      "text": "Visiting nodes level by level exposes each level's left-to-right sequence for validation.",
+      "subpatterns": [
+        {
+          "name": "Previous value tracker",
+          "text": "Compare each node with the previous one on the same level."
+        }
+      ]
+    },
+    {
+      "name": "Parity-based rules",
+      "text": "Even levels need odd strictly increasing values, odd levels need even strictly decreasing values.",
+      "subpatterns": [
+        {
+          "name": "Sentinel start",
+          "text": "Reset the previous value to minus or plus infinity at each level start."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect then check",
+      "text": "Gathering each level into a list then validating it is clear but uses extra memory."
+    },
+    {
+      "name": "Check while popping",
+      "text": "Validating against the previous node during BFS removes the list."
+    },
+    {
+      "name": "DFS with per-depth last",
+      "text": "A preorder walk storing the last value per depth gives the same check recursively."
+    }
+  ]
+}

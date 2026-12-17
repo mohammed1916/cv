@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "818",
+  "similar": [
+    {
+      "number": 752,
+      "title": "Open the Lock",
+      "relation": "similar_to",
+      "pattern": "BFS over states"
+    },
+    {
+      "number": 991,
+      "title": "Broken Calculator",
+      "relation": "similar_to",
+      "pattern": "operation sequences"
+    }
+  ]
+}

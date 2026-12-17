@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1108",
+  "similar": [
+    {
+      "number": 1119,
+      "title": "Remove Vowels from a String",
+      "relation": "similar_to",
+      "pattern": "character rewrite"
+    },
+    {
+      "number": 1678,
+      "title": "Goal Parser Interpretation",
+      "relation": "similar_to",
+      "pattern": "token replacement"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1411",
+  "similar": [
+    {
+      "number": 1931,
+      "title": "Painting a Grid With Three Different Colors",
+      "relation": "variation_of",
+      "pattern": "row-pattern DP"
+    }
+  ]
+}

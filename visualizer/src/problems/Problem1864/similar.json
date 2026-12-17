@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1864",
+  "similar": [
+    {
+      "number": 1888,
+      "title": "Minimum Number of Flips to Make the Binary String Alternating",
+      "relation": "similar_to",
+      "pattern": "compare to alternating targets"
+    },
+    {
+      "number": 1758,
+      "title": "Minimum Changes To Make Alternating Binary String",
+      "relation": "similar_to",
+      "pattern": "mismatch counting against two patterns"
+    }
+  ]
+}

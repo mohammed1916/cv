@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1072",
+  "similar": [
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "similar_to",
+      "pattern": "canonical key grouping"
+    },
+    {
+      "number": 1128,
+      "title": "Number of Equivalent Domino Pairs",
+      "relation": "similar_to",
+      "pattern": "normalize then count"
+    }
+  ]
+}

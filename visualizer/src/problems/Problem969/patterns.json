@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "969",
+  "patterns": [
+    {
+      "name": "Bring max to place",
+      "text": "Flip the maximum to the front, then flip it to its final slot.",
+      "subpatterns": []
+    },
+    {
+      "name": "Shrinking unsorted prefix",
+      "text": "After each pair of flips the suffix is final, shrink by one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search flips",
+      "text": "Exponential."
+    },
+    {
+      "name": "Move the maximum",
+      "text": "Flip the largest to the front, then into place."
+    },
+    {
+      "name": "Shrink prefix",
+      "text": "Repeat on smaller prefixes."
+    }
+  ]
+}

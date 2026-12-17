@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2038",
+  "similar": [
+    {
+      "number": 2027,
+      "title": "Minimum Moves to Convert String",
+      "relation": "similar_to",
+      "pattern": "scan"
+    },
+    {
+      "number": 877,
+      "title": "Stone Game",
+      "relation": "similar_to",
+      "pattern": "game"
+    }
+  ]
+}

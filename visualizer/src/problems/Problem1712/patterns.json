@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1712",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "Segment sums in O(1)."
+    },
+    {
+      "name": "Binary search bounds",
+      "text": "For each first cut find valid range of second cut."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all cut pairs",
+      "text": "O(n^2)."
+    },
+    {
+      "name": "Binary search",
+      "text": "O(n log n)."
+    },
+    {
+      "name": "Two pointers",
+      "text": "O(n)."
+    }
+  ]
+}

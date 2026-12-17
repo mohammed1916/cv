@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1337",
+  "patterns": [
+    {
+      "name": "Count soldiers",
+      "text": "Because soldiers come first in each row, binary search finds the soldier count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Heap or sort",
+      "text": "Order rows by soldier count then index and take the first k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count soldiers",
+      "text": "Binary search each row."
+    },
+    {
+      "name": "Pick k",
+      "text": "Heap or sort."
+    }
+  ]
+}

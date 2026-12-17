@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "654",
+  "similar": [
+    {
+      "number": 998,
+      "title": "Maximum Binary Tree II",
+      "relation": "variation_of",
+      "pattern": "insert into a maximum tree"
+    },
+    {
+      "number": 105,
+      "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+      "relation": "similar_to",
+      "pattern": "recursive tree construction from an array"
+    },
+    {
+      "number": 84,
+      "title": "Largest Rectangle in Histogram",
+      "relation": "similar_to",
+      "pattern": "monotonic stack for nearest larger"
+    }
+  ]
+}

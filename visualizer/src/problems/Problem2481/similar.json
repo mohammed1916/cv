@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2481",
+  "similar": [
+    {
+      "number": 2413,
+      "title": "Smallest Even Multiple",
+      "relation": "similar_to",
+      "pattern": "case-based math"
+    }
+  ]
+}

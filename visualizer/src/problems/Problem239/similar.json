@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "239",
+  "similar": [
+    {
+      "number": 76,
+      "title": "Minimum Window Substring",
+      "relation": "similar_to",
+      "pattern": "windows"
+    },
+    {
+      "number": 1438,
+      "title": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+      "relation": "similar_to",
+      "pattern": "monotonic deques"
+    }
+  ]
+}

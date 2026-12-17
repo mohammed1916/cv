@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1119",
+  "patterns": [
+    {
+      "name": "Membership filter",
+      "text": "Keep characters not in the vowel set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass build",
+      "text": "Append survivors to a builder.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Vowel set",
+      "text": "Test membership for each character."
+    },
+    {
+      "name": "Build output",
+      "text": "Append non-vowels in one pass."
+    }
+  ]
+}

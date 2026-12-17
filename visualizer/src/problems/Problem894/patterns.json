@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "894",
+  "patterns": [
+    {
+      "name": "Split recursion",
+      "text": "Choose a size for the left subtree and combine all left and right options.",
+      "subpatterns": []
+    },
+    {
+      "name": "Memoize by size",
+      "text": "Cache lists of trees for each node count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate",
+      "text": "Recursive."
+    },
+    {
+      "name": "Memo",
+      "text": "Cache sizes."
+    }
+  ]
+}

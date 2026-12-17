@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1085",
+  "similar": [
+    {
+      "number": 258,
+      "title": "Add Digits",
+      "relation": "similar_to",
+      "pattern": "digit sum"
+    },
+    {
+      "number": 1281,
+      "title": "Subtract the Product and Sum of Digits of an Integer",
+      "relation": "similar_to",
+      "pattern": "digit extraction"
+    }
+  ]
+}

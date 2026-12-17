@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "295",
+  "patterns": [
+    {
+      "name": "Two heaps",
+      "text": "A max-heap holds the lower half and a min-heap the upper half.",
+      "subpatterns": [
+        {
+          "name": "Two heaps",
+          "text": "Lower max-heap and upper min-heap."
+        }
+      ]
+    },
+    {
+      "name": "Rebalance",
+      "text": "Keep sizes within one so the median sits at the heap tops.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort each time",
+      "text": "Slow."
+    },
+    {
+      "name": "Insertion list",
+      "text": "Linear inserts."
+    },
+    {
+      "name": "Two heaps",
+      "text": "Log time."
+    }
+  ]
+}

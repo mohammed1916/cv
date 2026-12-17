@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "729",
+  "similar": [
+    {
+      "number": 731,
+      "title": "My Calendar II",
+      "relation": "variation_of",
+      "pattern": "booking intervals"
+    },
+    {
+      "number": 732,
+      "title": "My Calendar III",
+      "relation": "similar_to",
+      "pattern": "overlap counting"
+    },
+    {
+      "number": 57,
+      "title": "Insert Interval",
+      "relation": "similar_to",
+      "pattern": "interval overlap"
+    }
+  ]
+}

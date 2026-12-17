@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "647",
+  "similar": [
+    {
+      "number": 5,
+      "title": "Longest Palindromic Substring",
+      "relation": "similar_to",
+      "pattern": "expand around center"
+    },
+    {
+      "number": 516,
+      "title": "Longest Palindromic Subsequence",
+      "relation": "similar_to",
+      "pattern": "palindrome DP"
+    }
+  ]
+}

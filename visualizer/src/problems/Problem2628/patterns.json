@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2628",
+  "patterns": [
+    {
+      "name": "Recursive comparison",
+      "text": "Compare types, keys and values recursively.",
+      "subpatterns": []
+    },
+    {
+      "name": "Array vs object check",
+      "text": "Arrays and objects must not compare equal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "JSON.stringify",
+      "text": "Key order breaks string comparison."
+    },
+    {
+      "name": "Recursive check",
+      "text": "Type-aware recursion compares correctly."
+    }
+  ]
+}

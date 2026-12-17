@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1306",
+  "patterns": [
+    {
+      "name": "Graph BFS/DFS",
+      "text": "Each index has two neighbors, i±arr[i].",
+      "subpatterns": []
+    },
+    {
+      "name": "Visited marking",
+      "text": "Avoid cycles by marking visited.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Graph",
+      "text": "Neighbours i plus or minus arr[i]."
+    },
+    {
+      "name": "Visited",
+      "text": "Avoid cycles."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1678",
+  "patterns": [
+    {
+      "name": "Token scan",
+      "text": "Read characters and map tokens to output."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String replace",
+      "text": "Replace tokens in order."
+    },
+    {
+      "name": "Single pass",
+      "text": "Inspect next char to decide output."
+    }
+  ]
+}

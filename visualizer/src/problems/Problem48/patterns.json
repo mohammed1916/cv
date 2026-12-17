@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "48",
+  "patterns": [
+    {
+      "name": "Four-way cycle rotation",
+      "text": "Each group of four cells mapped to each other under rotation can be rotated in one loop by holding one value while the others move in turn.",
+      "subpatterns": [
+        {
+          "name": "Layer cycles",
+          "text": "Each ring rotates by moving four cells at a time."
+        }
+      ]
+    },
+    {
+      "name": "Transpose then reverse",
+      "text": "A clockwise turn equals transposing the matrix and then reversing each row, which is an equivalent in-place route.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy into a new grid",
+      "text": "A second matrix is easy but not in place."
+    },
+    {
+      "name": "Four-way swap",
+      "text": "Rotating rings cell by cell works in place."
+    },
+    {
+      "name": "Transpose and reverse",
+      "text": "Two simple passes give the same rotation clearly."
+    }
+  ]
+}

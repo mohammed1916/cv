@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1612",
+  "patterns": [
+    {
+      "name": "Leaf variable counting",
+      "text": "With only addition, two expressions are equal when every variable appears the same number of times.",
+      "subpatterns": [
+        {
+          "name": "Count array",
+          "text": "Traverse each tree adding plus one or minus one per leaf letter into a 26-slot array."
+        }
+      ]
+    },
+    {
+      "name": "Tree traversal",
+      "text": "Any DFS order visits all leaves, since the operator nodes do not change the multiset of variables.",
+      "subpatterns": [
+        {
+          "name": "Subtraction extension",
+          "text": "With minus, pass a sign down so right subtrees of minus nodes flip their counts."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Evaluate on samples",
+      "text": "Plugging in random values works probabilistically but is not exact."
+    },
+    {
+      "name": "Count variables",
+      "text": "Comparing leaf letter counts is exact for addition-only trees."
+    },
+    {
+      "name": "Signed counts",
+      "text": "Propagating a sign through subtraction nodes handles the follow-up case."
+    }
+  ]
+}

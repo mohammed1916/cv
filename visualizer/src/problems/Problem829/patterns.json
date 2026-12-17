@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "829",
+  "patterns": [
+    {
+      "name": "Arithmetic constraint",
+      "text": "n = k*x + k(k-1)/2; check x positive integer.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounded k",
+      "text": "Only k up to sqrt(2n) need checking.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all k",
+      "text": "Test every count."
+    },
+    {
+      "name": "Arithmetic constraint",
+      "text": "Use sum formulas."
+    },
+    {
+      "name": "Bounded k",
+      "text": "Stop when k grows too large."
+    }
+  ]
+}

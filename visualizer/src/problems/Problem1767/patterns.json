@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1767",
+  "patterns": [
+    {
+      "name": "Recursive CTE",
+      "text": "Generate subtask numbers 1..n per task.",
+      "subpatterns": []
+    },
+    {
+      "name": "Anti-join",
+      "text": "Remove executed subtasks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all subtasks",
+      "text": "Recursive expansion."
+    },
+    {
+      "name": "Subtract executed",
+      "text": "LEFT JOIN or EXCEPT leaves missing ones."
+    }
+  ]
+}

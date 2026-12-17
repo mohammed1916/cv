@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2612",
+  "patterns": [
+    {
+      "name": "BFS over positions",
+      "text": "Shortest operations to each index come from BFS.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordered set for unvisited",
+      "text": "Sorted sets per parity let each index be removed once.",
+      "subpatterns": [
+        {
+          "name": "Parity split",
+          "text": "Reachable positions from a window share parity."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Checking every reachable index each step is O(nk)."
+    },
+    {
+      "name": "Compute reach range",
+      "text": "Each reversal yields a contiguous same-parity range."
+    },
+    {
+      "name": "Remove visited",
+      "text": "Sorted sets ensure each index is visited once, giving O(n log n)."
+    }
+  ]
+}

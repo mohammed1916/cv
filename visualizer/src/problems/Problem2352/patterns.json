@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2352",
+  "patterns": [
+    {
+      "name": "Hash rows as keys",
+      "text": "Store each row as a tuple in a frequency map, then look up every column tuple in that map.",
+      "subpatterns": [
+        {
+          "name": "Tuple keys",
+          "text": "Converting a row to an immutable tuple lets it be hashed and compared in one step."
+        }
+      ]
+    },
+    {
+      "name": "Matrix transposition",
+      "text": "Columns can be read by indexing grid[i][j] with i varying, which is the transpose of the row view."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every row with every column",
+      "text": "Element-by-element comparison of all pairs costs cubic time."
+    },
+    {
+      "name": "Count rows in a map",
+      "text": "Hashing rows once lets each column be matched in linear time, giving quadratic total work."
+    },
+    {
+      "name": "Add counts, not booleans",
+      "text": "Duplicate rows must each pair with a matching column, so multiplying by the stored frequency is required."
+    }
+  ]
+}

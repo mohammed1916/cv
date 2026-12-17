@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2731",
+  "similar": [
+    {
+      "number": 1503,
+      "title": "Last Moment Before All Ants Fall Out of a Plank",
+      "relation": "similar_to",
+      "pattern": "collisions are equivalent to passing through"
+    },
+    {
+      "number": 1685,
+      "title": "Sum of Absolute Differences in a Sorted Array",
+      "relation": "similar_to",
+      "pattern": "pairwise distances from sorted prefix sums"
+    }
+  ]
+}

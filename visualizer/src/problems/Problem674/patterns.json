@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "674",
+  "patterns": [
+    {
+      "name": "Run length scan",
+      "text": "Extend the current run while values increase, otherwise reset to one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track maximum",
+      "text": "Keep the best run length seen.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Run scan",
+      "text": "Length."
+    },
+    {
+      "name": "Track max",
+      "text": "Best."
+    }
+  ]
+}

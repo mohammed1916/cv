@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1347",
+  "patterns": [
+    {
+      "name": "Count diff",
+      "text": "Count letters in both strings and subtract per letter.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum positive diffs",
+      "text": "The positive differences are letters that must be replaced, and their sum is the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count",
+      "text": "Tally letters."
+    },
+    {
+      "name": "Sum diffs",
+      "text": "Add surplus counts."
+    }
+  ]
+}

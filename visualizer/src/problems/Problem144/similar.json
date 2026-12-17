@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "144",
+  "similar": [
+    {
+      "number": 94,
+      "title": "Binary Tree Inorder Traversal",
+      "relation": "similar_to",
+      "pattern": "iterative traversal"
+    },
+    {
+      "number": 145,
+      "title": "Binary Tree Postorder Traversal",
+      "relation": "similar_to",
+      "pattern": "iterative traversal"
+    }
+  ]
+}

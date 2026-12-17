@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1324",
+  "patterns": [
+    {
+      "name": "Column read",
+      "text": "Read the i-th char of each word.",
+      "subpatterns": []
+    },
+    {
+      "name": "Trailing trim",
+      "text": "Pad short words with spaces while reading columns, then strip spaces from the end of each line.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Columns",
+      "text": "Read the i-th letters."
+    },
+    {
+      "name": "Trim",
+      "text": "Remove trailing spaces."
+    }
+  ]
+}

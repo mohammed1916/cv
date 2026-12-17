@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1180",
+  "patterns": [
+    {
+      "name": "Run lengths",
+      "text": "Split the string into runs of equal letters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Triangular count",
+      "text": "A run of length L contributes L(L+1)/2 substrings.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Run lengths",
+      "text": "Split into same-letter runs."
+    },
+    {
+      "name": "Triangular count",
+      "text": "Add L*(L+1)/2 per run."
+    }
+  ]
+}

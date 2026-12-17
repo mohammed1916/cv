@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "236",
+  "patterns": [
+    {
+      "name": "Postorder return",
+      "text": "Return a found node upward; the node receiving hits from both sides is the LCA.",
+      "subpatterns": [
+        {
+          "name": "Return found node",
+          "text": "A node with hits on both sides is the answer."
+        }
+      ]
+    },
+    {
+      "name": "Parent map",
+      "text": "Record parents, collect ancestors of one node, walk up the other.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Path lists",
+      "text": "Store both paths."
+    },
+    {
+      "name": "Parent map",
+      "text": "Climb from one node."
+    },
+    {
+      "name": "Postorder return",
+      "text": "One traversal."
+    }
+  ]
+}

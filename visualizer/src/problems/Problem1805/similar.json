@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1805",
+  "similar": [
+    {
+      "number": 1796,
+      "title": "Second Largest Digit in a String",
+      "relation": "similar_to",
+      "pattern": "digit parsing"
+    },
+    {
+      "number": 1832,
+      "title": "Check if the Sentence Is Pangram",
+      "relation": "similar_to",
+      "pattern": "set"
+    }
+  ]
+}

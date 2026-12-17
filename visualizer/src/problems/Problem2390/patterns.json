@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2390",
+  "patterns": [
+    {
+      "name": "Stack simulation",
+      "text": "Push letters and pop on each star; the remaining stack is the result.",
+      "subpatterns": [
+        {
+          "name": "String builder as stack",
+          "text": "A mutable buffer acts as the stack with efficient appends and pops."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove characters in place",
+      "text": "Deleting from a string repeatedly costs quadratic time."
+    },
+    {
+      "name": "Use a stack",
+      "text": "Each character is pushed and popped at most once, giving linear time."
+    }
+  ]
+}

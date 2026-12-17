@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1949",
+  "similar": [
+    {
+      "number": 1919,
+      "title": "Leetcodify Similar Friends",
+      "relation": "similar_to",
+      "pattern": "friend pair joins"
+    },
+    {
+      "number": 1917,
+      "title": "Leetcodify Friends Recommendations",
+      "relation": "similar_to",
+      "pattern": "friend recommendation joins"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1487",
+  "patterns": [
+    {
+      "name": "Hash map of next suffix",
+      "text": "Remember the next k to try for each base name.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Increment k from 1",
+      "text": "Repeats scans for popular names."
+    },
+    {
+      "name": "Cache next k",
+      "text": "Start from stored k per name."
+    }
+  ]
+}

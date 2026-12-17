@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "905",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Swap an odd value at the front with an even one at the back.",
+      "subpatterns": []
+    },
+    {
+      "name": "In place",
+      "text": "No extra array is needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Separate parity."
+    },
+    {
+      "name": "Two pointers",
+      "text": "In place."
+    }
+  ]
+}

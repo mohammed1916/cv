@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1488",
+  "patterns": [
+    {
+      "name": "Greedy with sorted dry days",
+      "text": "When a lake would flood, use the earliest dry day after its last fill.",
+      "subpatterns": [
+        {
+          "name": "Ordered set lookup",
+          "text": "Binary search the next dry day."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate guesses",
+      "text": "Backtracking on dry-day choices."
+    },
+    {
+      "name": "Delay decisions",
+      "text": "Assign dry days only when needed."
+    },
+    {
+      "name": "Ordered set",
+      "text": "Find the right dry day quickly."
+    }
+  ]
+}

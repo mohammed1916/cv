@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "47",
+  "patterns": [
+    {
+      "name": "Sort and skip repeats at one depth",
+      "text": "After sorting, a value equal to its predecessor is skipped unless the predecessor is already in use on the current path.",
+      "subpatterns": [
+        {
+          "name": "Skip same value at one depth",
+          "text": "Use a duplicate value only if its earlier copy is already in use."
+        }
+      ]
+    },
+    {
+      "name": "Multiset counting",
+      "text": "Counting each distinct value and choosing from the counts is an alternative way to enumerate arrangements without duplicates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate then dedupe",
+      "text": "A result set hides wasted work."
+    },
+    {
+      "name": "Sort plus skip rule",
+      "text": "Sorting lets repeated values be skipped at each depth."
+    },
+    {
+      "name": "Count-based choices",
+      "text": "Choosing from a value-count map avoids duplicates naturally."
+    }
+  ]
+}

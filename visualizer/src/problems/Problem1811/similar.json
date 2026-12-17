@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1811",
+  "similar": [
+    {
+      "number": 1767,
+      "title": "Find the Subtasks That Did Not Execute",
+      "relation": "similar_to",
+      "pattern": "SQL"
+    },
+    {
+      "number": 180,
+      "title": "Consecutive Numbers",
+      "relation": "similar_to",
+      "pattern": "consecutive rows"
+    }
+  ]
+}

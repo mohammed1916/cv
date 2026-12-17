@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1847",
+  "patterns": [
+    {
+      "name": "Offline sorted queries",
+      "text": "Insert rooms by size.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan per query",
+      "text": "Slow."
+    },
+    {
+      "name": "Offline",
+      "text": "Log."
+    }
+  ]
+}

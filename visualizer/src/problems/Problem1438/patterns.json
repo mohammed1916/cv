@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1438",
+  "patterns": [
+    {
+      "name": "Two monotonic deques",
+      "text": "Keep window max and min in deques.",
+      "subpatterns": [
+        {
+          "name": "Max and min deques",
+          "text": "Two deques track window extremes."
+        }
+      ]
+    },
+    {
+      "name": "Shrinking window",
+      "text": "Move the left edge while max minus min exceeds the limit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Checking every subarray is quadratic or worse."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Shrink while max minus min exceeds the limit."
+    },
+    {
+      "name": "Monotonic deques",
+      "text": "Get extremes in amortised constant time."
+    }
+  ]
+}

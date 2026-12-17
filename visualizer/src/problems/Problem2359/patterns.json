@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2359",
+  "patterns": [
+    {
+      "name": "Functional graph walk",
+      "text": "Each node has at most one outgoing edge, so the distances from a start are found by following edges until repetition.",
+      "subpatterns": [
+        {
+          "name": "Visited stop",
+          "text": "Stop walking when a node repeats to avoid looping in a cycle."
+        }
+      ]
+    },
+    {
+      "name": "Two-source distance merge",
+      "text": "Compute distances from both starts and pick the node minimising the larger of the two, breaking ties by index."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "General BFS from each start",
+      "text": "Using a generic search works but ignores the single-edge structure."
+    },
+    {
+      "name": "Follow the pointer chain",
+      "text": "Walking next pointers gives each distance array in linear time."
+    },
+    {
+      "name": "Combine with min of max",
+      "text": "Scanning nodes for the smallest max-distance picks the meeting node correctly."
+    }
+  ]
+}

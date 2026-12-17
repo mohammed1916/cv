@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "96",
+  "similar": [
+    { "number": 95, "title": "Unique Binary Search Trees II", "relation": "variation_of", "pattern": "same root-choice recurrence, but building the trees instead of counting them" },
+    { "number": 62, "title": "Unique Paths", "relation": "similar_to", "pattern": "counting with a table filled from smaller subproblems" },
+    { "number": 91, "title": "Decode Ways", "relation": "similar_to", "pattern": "counting structures with a one-dimensional recurrence" }
+  ]
+}

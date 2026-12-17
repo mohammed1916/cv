@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "679",
+  "patterns": [
+    {
+      "name": "Pairwise reduction",
+      "text": "Pick two numbers, combine with each operator, and recurse on the smaller list.",
+      "subpatterns": []
+    },
+    {
+      "name": "Float tolerance",
+      "text": "Compare with a small epsilon because division gives fractions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permutations",
+      "text": "All."
+    },
+    {
+      "name": "Pairwise reduction",
+      "text": "Combine."
+    },
+    {
+      "name": "Float tolerance",
+      "text": "Division."
+    }
+  ]
+}

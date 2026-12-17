@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2121",
+  "patterns": [
+    {
+      "name": "Group indices",
+      "text": "Collect positions per value."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Sum distances using counts and sums before and after."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix formulas",
+      "text": "Linear per group."
+    }
+  ]
+}

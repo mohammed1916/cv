@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1018",
+  "patterns": [
+    {
+      "name": "Rolling modulo",
+      "text": "Update the prefix value modulo 5 for each new bit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Avoid big numbers",
+      "text": "Keeping only the remainder prevents overflow.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute values",
+      "text": "Overflow."
+    },
+    {
+      "name": "Rolling modulo",
+      "text": "Track remainder."
+    }
+  ]
+}

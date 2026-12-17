@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2042",
+  "similar": [
+    {
+      "number": 2047,
+      "title": "Number of Valid Words in a Sentence",
+      "relation": "similar_to",
+      "pattern": "token parsing"
+    },
+    {
+      "number": 1832,
+      "title": "Check if the Sentence Is Pangram",
+      "relation": "similar_to",
+      "pattern": "scan"
+    }
+  ]
+}

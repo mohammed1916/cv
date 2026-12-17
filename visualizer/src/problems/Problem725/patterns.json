@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "725",
+  "patterns": [
+    {
+      "name": "Length then divide",
+      "text": "Count nodes, then give each part a base size plus one for the first remainder parts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cut and detach",
+      "text": "Walk each part's size and break the next pointer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count length",
+      "text": "First measure the list."
+    },
+    {
+      "name": "Divide evenly",
+      "text": "Each part gets the quotient, the first few get one extra."
+    },
+    {
+      "name": "Cut links",
+      "text": "Detach each part from the next as you go."
+    }
+  ]
+}

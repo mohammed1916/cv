@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1950",
+  "patterns": [
+    {
+      "name": "Monotonic stack spans",
+      "text": "Width where each element is minimum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Suffix maximum fill",
+      "text": "Propagate answers for smaller widths.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Spans",
+      "text": "Linear."
+    }
+  ]
+}

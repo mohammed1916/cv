@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2114",
+  "patterns": [
+    {
+      "name": "Space counting",
+      "text": "Words equal spaces plus one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split",
+      "text": "Simple."
+    },
+    {
+      "name": "Count spaces",
+      "text": "No allocation."
+    }
+  ]
+}

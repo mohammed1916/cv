@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "90",
+  "similar": [
+    { "number": 78, "title": "Subsets", "relation": "variation_of", "pattern": "same subset enumeration without the duplicate-value complication" },
+    { "number": 40, "title": "Combination Sum II", "relation": "similar_to", "pattern": "skip repeated values at the same recursion depth after sorting" },
+    { "number": 47, "title": "Permutations II", "relation": "similar_to", "pattern": "duplicate-aware backtracking over sorted input" }
+  ]
+}

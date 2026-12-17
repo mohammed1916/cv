@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "number": "1919",
+  "patterns": [
+    {
+      "name": "Join friends with listens",
+      "text": "Keep pairs sharing at least three songs on a day.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join and count",
+      "text": "Group by pair and day."
+    }
+  ]
+}

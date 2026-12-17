@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2455",
+  "patterns": [
+    {
+      "name": "Filter and aggregate",
+      "text": "Keep values meeting a divisibility rule, then compute their sum and count.",
+      "subpatterns": [
+        {
+          "name": "Divisible by six",
+          "text": "Even and divisible by three together means divisible by six."
+        }
+      ]
+    },
+    {
+      "name": "Integer division",
+      "text": "Return the floor of sum over count, guarding the empty case."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check two conditions",
+      "text": "Testing even and multiple-of-three separately is correct but slightly verbose."
+    },
+    {
+      "name": "Combine into one test",
+      "text": "Using a single modulo-six check simplifies the filter and the empty-case handling."
+    }
+  ]
+}

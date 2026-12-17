@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "782",
+  "patterns": [
+    {
+      "name": "Row/column patterns",
+      "text": "Only two row types may exist and they must be complements.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count mismatches",
+      "text": "Compare to alternating targets and halve mismatches, respecting parity.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try swaps",
+      "text": "Exploring swap sequences is impossible."
+    },
+    {
+      "name": "Pattern check",
+      "text": "Only two row patterns may exist, complementary and balanced."
+    },
+    {
+      "name": "Count mismatches",
+      "text": "Pick the cheaper alignment for rows and columns."
+    }
+  ]
+}

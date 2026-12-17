@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1754",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Advance through both strings while building the merge.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy by suffix comparison",
+      "text": "Take from the string whose remaining suffix is larger, which breaks ties correctly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare single characters",
+      "text": "Fails when the current characters tie."
+    },
+    {
+      "name": "Compare remaining suffixes",
+      "text": "Resolves ties by looking ahead."
+    }
+  ]
+}

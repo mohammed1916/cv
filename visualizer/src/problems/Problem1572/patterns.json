@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1572",
+  "patterns": [
+    {
+      "name": "Diagonal indexing",
+      "text": "The primary diagonal uses (i, i) and the secondary uses (i, n-1-i), so one loop covers both.",
+      "subpatterns": [
+        {
+          "name": "Shared centre",
+          "text": "When n is odd the middle cell appears on both diagonals and must be counted once."
+        }
+      ]
+    },
+    {
+      "name": "Single pass summation",
+      "text": "Adding both diagonal cells per row gives linear time without touching other cells.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan whole matrix",
+      "text": "Checking each cell for diagonal membership is quadratic."
+    },
+    {
+      "name": "Index the diagonals",
+      "text": "Visiting only the 2n diagonal cells and subtracting the double-counted centre is linear."
+    }
+  ]
+}

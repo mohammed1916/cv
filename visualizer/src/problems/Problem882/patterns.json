@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "882",
+  "patterns": [
+    {
+      "name": "Dijkstra",
+      "text": "Compute the remaining moves budget at every original node.",
+      "subpatterns": []
+    },
+    {
+      "name": "Edge coverage",
+      "text": "Count new nodes on each edge as the min of edge size and leftover moves from both ends.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Dijkstra",
+      "text": "Find distances."
+    },
+    {
+      "name": "Edge cover",
+      "text": "Count nodes on edges."
+    }
+  ]
+}

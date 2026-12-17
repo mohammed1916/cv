@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1561",
+  "similar": [
+    {
+      "number": 2144,
+      "title": "Minimum Cost of Buying Candies With Discount",
+      "relation": "similar_to",
+      "pattern": "sort then take items in a fixed stride"
+    }
+  ]
+}

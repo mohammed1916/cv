@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1710",
+  "patterns": [
+    {
+      "name": "Greedy by value",
+      "text": "Take highest units per box first."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try combinations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sort and fill",
+      "text": "O(n log n)."
+    }
+  ]
+}

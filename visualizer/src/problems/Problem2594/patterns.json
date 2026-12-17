@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2594",
+  "patterns": [
+    {
+      "name": "Binary search on time",
+      "text": "More time repairs more cars, so the minimal sufficient time is searchable.",
+      "subpatterns": []
+    },
+    {
+      "name": "Feasibility count",
+      "text": "With time t, a mechanic of rank r repairs floor(sqrt(t/r)) cars.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Assigning cars one by one is slow for large counts."
+    },
+    {
+      "name": "Binary search plus formula",
+      "text": "Summing per-mechanic capacity in O(n) per check gives O(n log T)."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "617",
+  "patterns": [
+    {
+      "name": "Paired recursion",
+      "text": "Recurse on both trees at once, summing overlapping nodes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reuse subtrees",
+      "text": "When one side is missing, return the other subtree directly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "New tree",
+      "text": "Copy."
+    },
+    {
+      "name": "Paired recursion",
+      "text": "Merge."
+    },
+    {
+      "name": "Reuse subtrees",
+      "text": "Save work."
+    }
+  ]
+}

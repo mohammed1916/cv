@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2671",
+  "similar": [
+    {
+      "number": 432,
+      "title": "All O`one Data Structure",
+      "relation": "similar_to",
+      "pattern": "maintain counts of counts for constant-time queries"
+    },
+    {
+      "number": 895,
+      "title": "Maximum Frequency Stack",
+      "relation": "similar_to",
+      "pattern": "map value to frequency and frequency to group"
+    }
+  ]
+}

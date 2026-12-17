@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1053",
+  "patterns": [
+    {
+      "name": "Rightmost descent",
+      "text": "Scan from the right for the first position larger than its successor.",
+      "subpatterns": [
+        {
+          "name": "Leftmost larger-than-next",
+          "text": "The swap position is the last index where the value drops afterwards."
+        }
+      ]
+    },
+    {
+      "name": "Best swap partner",
+      "text": "Swap with the largest smaller value to its right, taking the leftmost among duplicates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all swaps",
+      "text": "Checking every pair and keeping the best smaller result is quadratic."
+    },
+    {
+      "name": "Fix the descent",
+      "text": "Only the rightmost descent can give the largest smaller permutation."
+    },
+    {
+      "name": "Pick the partner",
+      "text": "Swap with the largest smaller value to its right, taking the leftmost copy of it."
+    }
+  ]
+}

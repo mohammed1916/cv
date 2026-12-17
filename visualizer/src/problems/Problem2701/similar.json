@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2701",
+  "similar": [
+    {
+      "number": 2752,
+      "title": "Customers with Maximum Number of Transactions on Consecutive Days",
+      "relation": "similar_to",
+      "pattern": "runs of consecutive dates per customer"
+    },
+    {
+      "number": 180,
+      "title": "Consecutive Numbers",
+      "relation": "similar_to",
+      "pattern": "detecting consecutive rows by offset"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1706",
+  "patterns": [
+    {
+      "name": "Per-ball simulation",
+      "text": "Follow slanted boards row by row.",
+      "subpatterns": [
+        {
+          "name": "Stuck check",
+          "text": "V-shape or wall stops the ball."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each ball",
+      "text": "O(mn)."
+    },
+    {
+      "name": "Row DP",
+      "text": "Process all balls per row."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2524",
+  "patterns": [
+    {
+      "name": "Fixed sliding window",
+      "text": "Keep a length-k window with a frequency map."
+    },
+    {
+      "name": "Incremental power updates",
+      "text": "Adjust the score by removing old power terms and adding new ones under the modulus."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per window",
+      "text": "Rebuilding the score each window is quadratic."
+    },
+    {
+      "name": "Update changed counts",
+      "text": "Only the entering and leaving values change, so each slide is cheap."
+    }
+  ]
+}

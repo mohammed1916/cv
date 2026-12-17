@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "2710",
+  "patterns": [
+    {
+      "name": "Backward scan",
+      "text": "Walking from the last character while it is the digit zero finds where the kept prefix ends.",
+      "subpatterns": [
+        {
+          "name": "Stop at first non-zero",
+          "text": "The scan halts at the first character that is not zero."
+        }
+      ]
+    },
+    {
+      "name": "Prefix slicing",
+      "text": "The result is a substring from the start up to the last non-zero digit, avoiding numeric conversion of a long string.",
+      "subpatterns": [
+        {
+          "name": "No numeric parse",
+          "text": "Treating the input as text avoids overflow for very long numbers."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert to number",
+      "text": "Parsing to a number fails for huge inputs that exceed numeric limits."
+    },
+    {
+      "name": "Scan from the end",
+      "text": "A backward pointer over characters finds the cut in linear time without conversion."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "218",
+  "patterns": [
+    {
+      "name": "Sweep line events",
+      "text": "Process start and end edges ordered by x.",
+      "subpatterns": [
+        {
+          "name": "Start and end events",
+          "text": "Each building adds and removes a height."
+        }
+      ]
+    },
+    {
+      "name": "Max-heap of heights",
+      "text": "Track active heights; emit a point when the maximum changes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-x scan",
+      "text": "Too slow."
+    },
+    {
+      "name": "Sweep events",
+      "text": "Sort edges."
+    },
+    {
+      "name": "Max-heap",
+      "text": "Track the tallest active height."
+    }
+  ]
+}

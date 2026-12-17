@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "242",
+  "similar": [
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "variation_of",
+      "pattern": "anagram grouping"
+    },
+    {
+      "number": 438,
+      "title": "Find All Anagrams in a String",
+      "relation": "variation_of",
+      "pattern": "anagram windows"
+    }
+  ]
+}

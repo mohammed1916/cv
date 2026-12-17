@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1597",
+  "similar": [
+    {
+      "number": 224,
+      "title": "Basic Calculator",
+      "relation": "similar_to",
+      "pattern": "parsing infix with precedence and parentheses"
+    },
+    {
+      "number": 1628,
+      "title": "Design an Expression Tree With Evaluate Function",
+      "relation": "similar_to",
+      "pattern": "building expression tree nodes"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2454",
+  "patterns": [
+    {
+      "name": "Monotonic stack",
+      "text": "A decreasing stack holds indices still waiting for their first larger value.",
+      "subpatterns": [
+        {
+          "name": "Two-stage stacks",
+          "text": "Indices that found one larger value move to a second stack waiting for another."
+        }
+      ]
+    },
+    {
+      "name": "Order-preserving transfer",
+      "text": "Popped indices must be moved to the second stack in their original order to keep it decreasing."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan right for each index",
+      "text": "Looking ahead from every index for the second larger value costs quadratic time."
+    },
+    {
+      "name": "One stack for first greater",
+      "text": "A single monotonic stack finds the first larger value but not the second."
+    },
+    {
+      "name": "Hand off to a second stack",
+      "text": "Moving indices into a second stack once they meet one larger value finds the second in linear time."
+    }
+  ]
+}

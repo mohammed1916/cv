@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "688",
+  "patterns": [
+    {
+      "name": "Probability DP by step",
+      "text": "Spread each cell probability to eight knight moves, divided by eight.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rolling grids",
+      "text": "Keep only the current and next board.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Exponential."
+    },
+    {
+      "name": "Probability DP",
+      "text": "Steps."
+    },
+    {
+      "name": "Rolling grids",
+      "text": "Memory."
+    }
+  ]
+}

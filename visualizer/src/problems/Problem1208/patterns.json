@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1208",
+  "patterns": [
+    {
+      "name": "Variable sliding window",
+      "text": "Expand right; shrink left when the cost sum exceeds budget.",
+      "subpatterns": []
+    },
+    {
+      "name": "Per-index cost",
+      "text": "Cost of position i is the absolute difference of the two characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cost per index",
+      "text": "Compute differences."
+    },
+    {
+      "name": "Variable window",
+      "text": "Shrink when cost exceeds budget."
+    }
+  ]
+}

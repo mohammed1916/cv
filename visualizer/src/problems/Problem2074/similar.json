@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2074",
+  "similar": [
+    {
+      "number": 25,
+      "title": "Reverse Nodes in k-Group",
+      "relation": "variation_of",
+      "pattern": "reverse grouped segments"
+    },
+    {
+      "number": 92,
+      "title": "Reverse Linked List II",
+      "relation": "similar_to",
+      "pattern": "reverse a sublist"
+    }
+  ]
+}

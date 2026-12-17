@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1349",
+  "similar": [
+    {
+      "number": 1255,
+      "title": "Maximum Score Words Formed by Letters",
+      "relation": "similar_to",
+      "pattern": "search"
+    },
+    {
+      "number": 1284,
+      "title": "Minimum Number of Flips to Convert Binary Matrix to Zero Matrix",
+      "relation": "similar_to",
+      "pattern": "bitmask"
+    }
+  ]
+}

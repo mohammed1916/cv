@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2013",
+  "patterns": [
+    {
+      "name": "Hash point counts",
+      "text": "Store counts and find squares by diagonal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all points",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Diagonal lookup",
+      "text": "Linear per query."
+    }
+  ]
+}

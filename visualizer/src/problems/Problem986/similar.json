@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "986",
+  "similar": [
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "interval processing"
+    },
+    {
+      "number": 88,
+      "title": "Merge Sorted Array",
+      "relation": "similar_to",
+      "pattern": "two pointers over sorted lists"
+    }
+  ]
+}

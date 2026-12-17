@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1317",
+  "similar": [
+    {
+      "number": 1304,
+      "title": "Find N Unique Integers Sum up to Zero",
+      "relation": "similar_to",
+      "pattern": "construction"
+    },
+    {
+      "number": 1276,
+      "title": "Number of Burgers with No Waste of Ingredients",
+      "relation": "similar_to",
+      "pattern": "simple math"
+    }
+  ]
+}

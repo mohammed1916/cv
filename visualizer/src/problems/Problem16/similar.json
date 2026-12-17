@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "16",
+  "similar": [
+    { "number": 15, "title": "3Sum", "relation": "variation_of", "pattern": "the same fix-one-and-scan structure, but matching an exact target" },
+    { "number": 18, "title": "4Sum", "relation": "similar_to", "pattern": "one more fixed element on top of the same two-pointer core" },
+    { "number": 167, "title": "Two Sum II - Input Array Is Sorted", "relation": "similar_to", "pattern": "converging pointers over a sorted array to approach a target" }
+  ]
+}

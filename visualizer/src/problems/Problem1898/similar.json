@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1898",
+  "similar": [
+    {
+      "number": 392,
+      "title": "Is Subsequence",
+      "relation": "similar_to",
+      "pattern": "subsequence check"
+    },
+    {
+      "number": 1870,
+      "title": "Minimum Speed to Arrive on Time",
+      "relation": "similar_to",
+      "pattern": "binary search on the answer"
+    }
+  ]
+}

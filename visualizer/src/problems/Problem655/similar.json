@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "655",
+  "similar": [
+    {
+      "number": 104,
+      "title": "Maximum Depth of Binary Tree",
+      "relation": "similar_to",
+      "pattern": "tree height drives layout"
+    },
+    {
+      "number": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "relation": "similar_to",
+      "pattern": "level by level placement"
+    },
+    {
+      "number": 662,
+      "title": "Maximum Width of Binary Tree",
+      "relation": "similar_to",
+      "pattern": "position indexing per level"
+    }
+  ]
+}

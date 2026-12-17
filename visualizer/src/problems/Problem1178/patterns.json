@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1178",
+  "patterns": [
+    {
+      "name": "Bitmask words",
+      "text": "Encode each word's letter set as a mask and count masks.",
+      "subpatterns": [
+        {
+          "name": "Submask lookup",
+          "text": "Enumerate submasks of the puzzle that contain its first letter."
+        }
+      ]
+    },
+    {
+      "name": "Submask enumeration",
+      "text": "For each puzzle, enumerate submasks that include the first letter and sum their counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check pairs",
+      "text": "Comparing every word with every puzzle is slow."
+    },
+    {
+      "name": "Mask counts",
+      "text": "Count word masks and enumerate puzzle submasks."
+    }
+  ]
+}

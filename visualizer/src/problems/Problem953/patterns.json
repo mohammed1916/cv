@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "953",
+  "patterns": [
+    {
+      "name": "Rank lookup table",
+      "text": "Map each letter to its position in the custom order for O(1) comparisons.",
+      "subpatterns": []
+    },
+    {
+      "name": "Adjacent pair check",
+      "text": "A list is sorted if every neighbouring pair is in order; compare at the first differing letter, handling prefixes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare pairs",
+      "text": "Check adjacent words with the custom alphabet."
+    },
+    {
+      "name": "Rank table",
+      "text": "Map letters to ranks for fast comparison."
+    }
+  ]
+}

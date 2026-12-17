@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "751",
+  "similar": [
+    {
+      "number": 93,
+      "title": "Restore IP Addresses",
+      "relation": "similar_to",
+      "pattern": "IP address string handling"
+    },
+    {
+      "number": 190,
+      "title": "Reverse Bits",
+      "relation": "similar_to",
+      "pattern": "bit-level address math"
+    }
+  ]
+}

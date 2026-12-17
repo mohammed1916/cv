@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "418",
+  "similar": [
+    {
+      "number": 68,
+      "title": "Text Justification",
+      "relation": "similar_to",
+      "pattern": "word layout"
+    },
+    {
+      "number": 2075,
+      "title": "Decode the Slanted Ciphertext",
+      "relation": "similar_to",
+      "pattern": "text layout"
+    }
+  ]
+}

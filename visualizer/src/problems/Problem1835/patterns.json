@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1835",
+  "patterns": [
+    {
+      "name": "Distributivity",
+      "text": "AND distributes over XOR.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Factor",
+      "text": "Linear."
+    }
+  ]
+}

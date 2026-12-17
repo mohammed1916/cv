@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2168",
+  "patterns": [
+    {
+      "name": "Substring enumeration",
+      "text": "Grow each start and update digit counts incrementally."
+    },
+    {
+      "name": "Distinctness",
+      "text": "Use a hash set or rolling hash for unique substrings."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per substring",
+      "text": "O(n^3)."
+    },
+    {
+      "name": "Incremental counts",
+      "text": "Keep frequency and max/distinct counters."
+    },
+    {
+      "name": "Rolling hash set",
+      "text": "Avoid storing full strings."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2593",
+  "patterns": [
+    {
+      "name": "Order by value",
+      "text": "Process elements by increasing value and index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Marking neighbours",
+      "text": "A marked array skips elements adjacent to chosen ones.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated scan",
+      "text": "Finding the minimum unmarked each time is O(n^2)."
+    },
+    {
+      "name": "Sort indices",
+      "text": "Sorting once and skipping marked indices gives O(n log n)."
+    }
+  ]
+}

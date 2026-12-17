@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "548",
+  "similar": [
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "prefix sums"
+    },
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "similar_to",
+      "pattern": "equal-sum splitting"
+    }
+  ]
+}

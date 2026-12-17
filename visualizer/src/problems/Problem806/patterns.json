@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "806",
+  "patterns": [
+    {
+      "name": "Greedy line fill",
+      "text": "Add widths until the line would exceed 100, then start a new line.",
+      "subpatterns": []
+    },
+    {
+      "name": "Simulation",
+      "text": "Track lines and the width of the last one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate lines",
+      "text": "Add widths line by line."
+    },
+    {
+      "name": "Greedy fill",
+      "text": "Start a new line when the width overflows."
+    }
+  ]
+}

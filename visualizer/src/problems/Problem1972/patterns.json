@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1972",
+  "patterns": [
+    {
+      "name": "Window ranking",
+      "text": "Rank calls per user per day ascending and descending.",
+      "subpatterns": [
+        {
+          "name": "Unify directions",
+          "text": "Union both caller and recipient views."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Union both sides",
+      "text": "Normalise each call for both users."
+    },
+    {
+      "name": "Rank first and last",
+      "text": "Compare the partners of earliest and latest calls."
+    }
+  ]
+}

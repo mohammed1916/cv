@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2105",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Alice from left, Bob from right."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Track both cans."
+    },
+    {
+      "name": "Middle tie",
+      "text": "Larger can waters the middle."
+    }
+  ]
+}

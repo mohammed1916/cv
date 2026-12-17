@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1671",
+  "patterns": [
+    {
+      "name": "Bidirectional LIS",
+      "text": "LIS ending at i from left and from right.",
+      "subpatterns": [
+        {
+          "name": "Binary search LIS",
+          "text": "Patience method for O(n log n)."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "O(n^2) LIS both ways",
+      "text": "Combine at each peak."
+    },
+    {
+      "name": "O(n log n) LIS",
+      "text": "Faster per-side computation."
+    }
+  ]
+}

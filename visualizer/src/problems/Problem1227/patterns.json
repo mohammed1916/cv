@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1227",
+  "patterns": [
+    {
+      "name": "Symmetry argument",
+      "text": "Displaced passengers eventually take seat one or seat n with equal chance.",
+      "subpatterns": []
+    },
+    {
+      "name": "Closed form",
+      "text": "Answer is one for a single passenger and one half otherwise.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulation",
+      "text": "Reason about small cases."
+    },
+    {
+      "name": "Closed form",
+      "text": "Symmetry gives 1 or 0.5."
+    }
+  ]
+}

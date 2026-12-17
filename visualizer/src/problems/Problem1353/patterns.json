@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1353",
+  "patterns": [
+    {
+      "name": "Earliest deadline first",
+      "text": "Each day attend the open event that ends soonest, kept in a min-heap.",
+      "subpatterns": [
+        {
+          "name": "Min-heap of end days",
+          "text": "Keep open events keyed by their last day and drop expired ones."
+        }
+      ]
+    },
+    {
+      "name": "Sweep over days",
+      "text": "Add events as their start day arrives and drop those already expired."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every schedule",
+      "text": "Assigning events to days by search explodes combinatorially."
+    },
+    {
+      "name": "Greedy by end day",
+      "text": "Attending the soonest-ending open event never hurts later choices."
+    },
+    {
+      "name": "Day sweep with heap",
+      "text": "Adding events by start day and popping by end makes the greedy efficient."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1661",
+  "similar": [
+    {
+      "number": 197,
+      "title": "Rising Temperature",
+      "relation": "similar_to",
+      "pattern": "self join"
+    },
+    {
+      "number": 1050,
+      "title": "Actors and Directors Who Cooperated At Least Three Times",
+      "relation": "similar_to",
+      "pattern": "group by pair"
+    }
+  ]
+}

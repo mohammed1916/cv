@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2716",
+  "patterns": [
+    {
+      "name": "Invariant reasoning",
+      "text": "The allowed deletion can remove every duplicate copy of a character but never its last copy, so only the number of distinct characters matters.",
+      "subpatterns": [
+        {
+          "name": "Reduce to distinct count",
+          "text": "The final length equals how many different letters appear."
+        }
+      ]
+    },
+    {
+      "name": "Hash set counting",
+      "text": "Inserting each character into a set gives the distinct count in one pass.",
+      "subpatterns": [
+        {
+          "name": "Fixed alphabet array",
+          "text": "A 26-entry boolean array works as a faster set for lowercase letters."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate deletions",
+      "text": "Repeatedly applying operations is error-prone and slow."
+    },
+    {
+      "name": "Notice what stays",
+      "text": "Every letter keeps at least one copy and duplicates can all go, revealing the invariant."
+    },
+    {
+      "name": "Count distinct letters",
+      "text": "A set size gives the answer directly."
+    }
+  ]
+}

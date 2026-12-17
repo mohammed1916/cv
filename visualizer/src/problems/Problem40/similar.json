@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "40",
+  "similar": [
+    { "number": 39, "title": "Combination Sum", "relation": "variation_of", "pattern": "the same target-sum search where candidates may be reused" },
+    { "number": 90, "title": "Subsets II", "relation": "similar_to", "pattern": "skipping equal neighbours after sorting to avoid duplicate results" },
+    { "number": 216, "title": "Combination Sum III", "relation": "similar_to", "pattern": "target-sum backtracking with a limit on the number of picks" }
+  ]
+}

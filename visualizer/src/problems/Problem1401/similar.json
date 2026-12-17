@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1401",
+  "similar": [
+    {
+      "number": 836,
+      "title": "Rectangle Overlap",
+      "relation": "similar_to",
+      "pattern": "axis-aligned geometry"
+    }
+  ]
+}

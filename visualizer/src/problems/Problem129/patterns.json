@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "129",
+  "patterns": [
+    {
+      "name": "Carry prefix value",
+      "text": "Pass current*10 + digit down the recursion.",
+      "subpatterns": [
+        {
+          "name": "Shift and add",
+          "text": "The value doubles by ten and adds the digit."
+        }
+      ]
+    },
+    {
+      "name": "Sum at leaves",
+      "text": "Only leaf nodes contribute their accumulated number.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect paths",
+      "text": "Gathering strings then parsing is wasteful."
+    },
+    {
+      "name": "DFS with prefix",
+      "text": "Carry the number downward."
+    },
+    {
+      "name": "Sum at leaves",
+      "text": "Add only complete numbers."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "464",
+  "patterns": [
+    {
+      "name": "Bitmask state",
+      "text": "Encode which numbers are used as a bitmask to identify game states.",
+      "subpatterns": []
+    },
+    {
+      "name": "Memoized minimax",
+      "text": "A state wins if some move leads to a losing state for the opponent.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Game tree search",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bitmask state",
+      "text": "Used numbers define the state."
+    },
+    {
+      "name": "Memoized minimax",
+      "text": "Cache wins per mask."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2147",
+  "patterns": [
+    {
+      "name": "Counting gaps",
+      "text": "Group seats into pairs; each gap between pairs offers plants plus one places to cut."
+    },
+    {
+      "name": "Modular product",
+      "text": "Multiply all choices modulo the prime."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try divider placements",
+      "text": "Exponential."
+    },
+    {
+      "name": "Pair seats",
+      "text": "Odd or zero seats means no way."
+    },
+    {
+      "name": "Multiply gaps",
+      "text": "Product of plant gaps plus one."
+    }
+  ]
+}

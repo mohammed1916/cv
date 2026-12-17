@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "315",
+  "similar": [
+    {
+      "number": 493,
+      "title": "Reverse Pairs",
+      "relation": "similar_to",
+      "pattern": "merge sort counting"
+    },
+    {
+      "number": 327,
+      "title": "Count of Range Sum",
+      "relation": "similar_to",
+      "pattern": "merge sort counting"
+    },
+    {
+      "number": 307,
+      "title": "Range Sum Query - Mutable",
+      "relation": "similar_to",
+      "pattern": "Fenwick tree"
+    }
+  ]
+}
+

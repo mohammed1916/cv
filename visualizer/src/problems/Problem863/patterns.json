@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "863",
+  "patterns": [
+    {
+      "name": "Parent pointers",
+      "text": "Record each node's parent so the tree can be walked in every direction.",
+      "subpatterns": []
+    },
+    {
+      "name": "BFS by layers",
+      "text": "Expand outward from the target and stop at the requested distance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS",
+      "text": "Search down only."
+    },
+    {
+      "name": "Parent links",
+      "text": "Allow upward."
+    },
+    {
+      "name": "BFS",
+      "text": "Collect distance k."
+    }
+  ]
+}

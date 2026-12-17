@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1804",
+  "patterns": [
+    {
+      "name": "Trie with counters",
+      "text": "Store pass and end counts at each node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain trie",
+      "text": "No counts."
+    },
+    {
+      "name": "Counters",
+      "text": "Supports erase and counts."
+    }
+  ]
+}

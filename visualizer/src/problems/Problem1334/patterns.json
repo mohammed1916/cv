@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1334",
+  "patterns": [
+    {
+      "name": "All-pairs shortest",
+      "text": "Floyd-Warshall relaxes every pair through each intermediate city to get all shortest distances.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count reachable",
+      "text": "Count within threshold; tie to larger id.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Floyd-Warshall",
+      "text": "All-pairs distances."
+    },
+    {
+      "name": "Count reachable",
+      "text": "Pick the city."
+    }
+  ]
+}

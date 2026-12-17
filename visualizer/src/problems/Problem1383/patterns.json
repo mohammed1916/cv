@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1383",
+  "patterns": [
+    {
+      "name": "Sort by efficiency",
+      "text": "Process engineers by decreasing efficiency so the current one is the minimum.",
+      "subpatterns": [
+        {
+          "name": "Heap of speeds",
+          "text": "A min-heap of size k keeps the largest speeds and their sum."
+        }
+      ]
+    },
+    {
+      "name": "Bounded min-heap",
+      "text": "Keep the k largest speeds and their sum."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all teams",
+      "text": "Enumerating subsets of size up to k is exponential."
+    },
+    {
+      "name": "Fix minimum efficiency",
+      "text": "Sorting by efficiency lets each engineer act as the team minimum."
+    },
+    {
+      "name": "Bounded min-heap",
+      "text": "Maintaining the top speeds makes each step logarithmic."
+    }
+  ]
+}

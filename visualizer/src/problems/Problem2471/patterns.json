@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2471",
+  "patterns": [
+    {
+      "name": "Level BFS",
+      "text": "Collect the values of each level in order."
+    },
+    {
+      "name": "Minimum swaps to sort",
+      "text": "The swaps needed equal elements minus cycles in the sorting permutation.",
+      "subpatterns": [
+        {
+          "name": "Index map",
+          "text": "Map each value to its target position after sorting."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate selection sort",
+      "text": "Swapping greedily per level is correct but needs careful counting."
+    },
+    {
+      "name": "Cycle counting",
+      "text": "Counting permutation cycles gives the minimum swaps directly per level."
+    }
+  ]
+}

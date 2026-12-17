@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2012",
+  "patterns": [
+    {
+      "name": "Prefix max and suffix min",
+      "text": "Beauty two needs both bounds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan per index",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two arrays",
+      "text": "Linear."
+    }
+  ]
+}

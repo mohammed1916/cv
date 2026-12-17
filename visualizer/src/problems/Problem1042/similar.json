@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1042",
+  "similar": [
+    {
+      "number": 785,
+      "title": "Is Graph Bipartite?",
+      "relation": "similar_to",
+      "pattern": "graph colouring"
+    },
+    {
+      "number": 886,
+      "title": "Possible Bipartition",
+      "relation": "similar_to",
+      "pattern": "neighbour colour constraints"
+    }
+  ]
+}

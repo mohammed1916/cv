@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1815",
+  "similar": [
+    {
+      "number": 1681,
+      "title": "Minimum Incompatibility",
+      "relation": "similar_to",
+      "pattern": "bitmask grouping"
+    },
+    {
+      "number": 1799,
+      "title": "Maximize Score After N Operations",
+      "relation": "similar_to",
+      "pattern": "bitmask DP"
+    }
+  ]
+}

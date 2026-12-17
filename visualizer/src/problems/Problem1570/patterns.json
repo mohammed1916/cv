@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "1570",
+  "patterns": [
+    {
+      "name": "Sparse representation",
+      "text": "Storing only nonzero index-value pairs saves space and skips useless multiplications.",
+      "subpatterns": [
+        {
+          "name": "Hash map storage",
+          "text": "A map from index to value gives easy lookup."
+        },
+        {
+          "name": "Sorted pair list",
+          "text": "A sorted list allows a merge-style walk."
+        }
+      ]
+    },
+    {
+      "name": "Two-pointer merge product",
+      "text": "Walking both sorted pair lists advances the smaller index and multiplies on equal indices.",
+      "subpatterns": [
+        {
+          "name": "Iterate smaller vector",
+          "text": "With hash maps, loop over the sparser vector and look up the other."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Dense dot product",
+      "text": "Multiplying every position wastes work on zeros."
+    },
+    {
+      "name": "Hash map of nonzeros",
+      "text": "Looking up shared indices processes only nonzero entries."
+    },
+    {
+      "name": "Sorted pairs with two pointers",
+      "text": "A merge walk is cache-friendly and needs no hashing."
+    }
+  ]
+}

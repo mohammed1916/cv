@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "890",
+  "patterns": [
+    {
+      "name": "Two-way mapping",
+      "text": "Keep maps in both directions to enforce a bijection.",
+      "subpatterns": []
+    },
+    {
+      "name": "Normalized signature",
+      "text": "Encode each word by first-occurrence indices and compare with the pattern.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare",
+      "text": "Map patterns."
+    },
+    {
+      "name": "Signature",
+      "text": "Normalise."
+    }
+  ]
+}

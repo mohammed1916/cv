@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2654",
+  "similar": [
+    {
+      "number": 1250,
+      "title": "Check If It Is a \"Good Array\"",
+      "relation": "similar_to",
+      "pattern": "gcd of elements reaching one"
+    }
+  ]
+}

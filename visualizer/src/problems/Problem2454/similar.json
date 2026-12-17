@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2454",
+  "similar": [
+    {
+      "number": 496,
+      "title": "Next Greater Element I",
+      "relation": "variation_of",
+      "pattern": "find later larger values with a stack"
+    },
+    {
+      "number": 503,
+      "title": "Next Greater Element II",
+      "relation": "similar_to",
+      "pattern": "monotonic stack over an array"
+    }
+  ]
+}

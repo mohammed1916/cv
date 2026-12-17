@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2093",
+  "patterns": [
+    {
+      "name": "Dijkstra on layered graph",
+      "text": "State is (city, discounts used).",
+      "subpatterns": [
+        {
+          "name": "Half cost edge",
+          "text": "Using a discount halves the toll."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain Dijkstra",
+      "text": "Ignores discounts."
+    },
+    {
+      "name": "Layered states",
+      "text": "Each discount count is a layer."
+    }
+  ]
+}

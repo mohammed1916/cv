@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2477",
+  "patterns": [
+    {
+      "name": "Subtree sizes",
+      "text": "Post-order DFS counts representatives in each subtree."
+    },
+    {
+      "name": "Per-edge cost",
+      "text": "Each edge toward the root needs ceil(size / seats) cars."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every car",
+      "text": "Tracking cars moving separately is complicated."
+    },
+    {
+      "name": "Count per edge",
+      "text": "Summing ceil of subtree size over seats along each edge gives the total."
+    }
+  ]
+}

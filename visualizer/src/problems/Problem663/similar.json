@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "663",
+  "similar": [
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "similar_to",
+      "pattern": "split into equal sums"
+    },
+    {
+      "number": 1339,
+      "title": "Maximum Product of Splitted Binary Tree",
+      "relation": "similar_to",
+      "pattern": "cut one edge to split subtree sums"
+    },
+    {
+      "number": 508,
+      "title": "Most Frequent Subtree Sum",
+      "relation": "similar_to",
+      "pattern": "collect subtree sums"
+    }
+  ]
+}

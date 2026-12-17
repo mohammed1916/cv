@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1832",
+  "patterns": [
+    {
+      "name": "Letter set",
+      "text": "26 letters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per letter scan",
+      "text": "26n."
+    },
+    {
+      "name": "Set",
+      "text": "n."
+    }
+  ]
+}

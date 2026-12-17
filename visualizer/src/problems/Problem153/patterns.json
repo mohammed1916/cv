@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "153",
+  "patterns": [
+    {
+      "name": "Compare with right end",
+      "text": "Compare mid to the right boundary to decide which half holds the drop point.",
+      "subpatterns": [
+        {
+          "name": "Compare with right end",
+          "text": "Mid above the right end means the minimum is right."
+        }
+      ]
+    },
+    {
+      "name": "Shrinking binary search",
+      "text": "Keep the candidate inside the window until left meets right.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Finding the drop is linear."
+    },
+    {
+      "name": "Binary search",
+      "text": "Compare mid with the right end."
+    },
+    {
+      "name": "Shrinking range",
+      "text": "Keep mid as candidate when it is smaller."
+    }
+  ]
+}

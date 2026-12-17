@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "948",
+  "patterns": [
+    {
+      "name": "Sort tokens",
+      "text": "Use cheapest to gain score.",
+      "subpatterns": []
+    },
+    {
+      "name": "Trade expensive",
+      "text": "Spend score on biggest token when stuck.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Tokens."
+    },
+    {
+      "name": "Trade",
+      "text": "Greedy."
+    }
+  ]
+}

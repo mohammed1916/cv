@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1858",
+  "patterns": [
+    {
+      "name": "Trie",
+      "text": "Insert all words, marking ends, so prefix checks share work.",
+      "subpatterns": [
+        {
+          "name": "Walk only through word-ending nodes",
+          "text": "A DFS continues only into children that end a word."
+        }
+      ]
+    },
+    {
+      "name": "Tie-breaking",
+      "text": "Prefer longer words and then lexicographically smaller ones.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check prefixes with a set",
+      "text": "For each word test every prefix in a hash set; fine but repeats work."
+    },
+    {
+      "name": "Trie DFS",
+      "text": "Traverse only valid nodes so each character is visited once."
+    }
+  ]
+}

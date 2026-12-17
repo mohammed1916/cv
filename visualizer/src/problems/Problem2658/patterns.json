@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2658",
+  "patterns": [
+    {
+      "name": "Grid flood fill",
+      "text": "Depth-first or breadth-first search visits every water cell connected to a start through four directions.",
+      "subpatterns": [
+        {
+          "name": "In-place visited marking",
+          "text": "Set a cell's fish count to zero after collecting it so it is never revisited."
+        }
+      ]
+    },
+    {
+      "name": "Component aggregate maximum",
+      "text": "Each connected component's fish total is computed and the largest total is kept as the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search from every cell",
+      "text": "Starting a fresh search from each cell repeats work across the same component."
+    },
+    {
+      "name": "Mark visited",
+      "text": "Mark cells as consumed so each component is explored exactly once in linear time."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1051",
+  "patterns": [
+    {
+      "name": "Counting sort",
+      "text": "Tally each height then rebuild sorted order in linear time.",
+      "subpatterns": [
+        {
+          "name": "Value-indexed buckets",
+          "text": "Heights fall in a small range, so a count array stands in for a comparison sort."
+        }
+      ]
+    },
+    {
+      "name": "Positional compare",
+      "text": "Compare original and sorted sequences index by index and count mismatches.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort a copy",
+      "text": "Sorting a copy and comparing positions works but costs n log n."
+    },
+    {
+      "name": "Counting rebuild",
+      "text": "A tally over the small height range produces the sorted order in linear time."
+    }
+  ]
+}

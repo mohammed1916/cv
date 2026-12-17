@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2624",
+  "similar": [
+    {
+      "number": 54,
+      "title": "Spiral Matrix",
+      "relation": "similar_to",
+      "pattern": "traversal ordering of a grid"
+    }
+  ]
+}

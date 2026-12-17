@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1248",
+  "similar": [
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "variation_of",
+      "pattern": "prefix count hashing"
+    },
+    {
+      "number": 930,
+      "title": "Binary Subarrays With Sum",
+      "relation": "variation_of",
+      "pattern": "exact-count subarrays"
+    }
+  ]
+}

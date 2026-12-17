@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "467",
+  "similar": [
+    {
+      "number": 940,
+      "title": "Distinct Subsequences II",
+      "relation": "similar_to",
+      "pattern": "counting distinct substrings by ending char"
+    },
+    {
+      "number": 413,
+      "title": "Arithmetic Slices",
+      "relation": "similar_to",
+      "pattern": "length of consecutive run DP"
+    }
+  ]
+}

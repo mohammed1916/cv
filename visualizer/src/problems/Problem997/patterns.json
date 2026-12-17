@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "997",
+  "patterns": [
+    {
+      "name": "Degree balance",
+      "text": "Judge has in-degree n-1 and out-degree 0; use trust-in minus trust-out.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass counting",
+      "text": "One array of net scores identifies the judge.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check",
+      "text": "Find judge."
+    },
+    {
+      "name": "Degree",
+      "text": "Count trust balance."
+    }
+  ]
+}

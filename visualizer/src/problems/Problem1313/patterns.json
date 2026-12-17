@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1313",
+  "patterns": [
+    {
+      "name": "Pair expansion",
+      "text": "Read the list two numbers at a time as a frequency and a value to repeat.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output building",
+      "text": "Append each value to the result as many times as its frequency says.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairs",
+      "text": "Expand each pair."
+    },
+    {
+      "name": "Build",
+      "text": "Append values."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "885",
+  "similar": [
+    {
+      "number": 54,
+      "title": "Spiral Matrix",
+      "relation": "variation_of",
+      "pattern": "spiral traversal"
+    },
+    {
+      "number": 59,
+      "title": "Spiral Matrix II",
+      "relation": "variation_of",
+      "pattern": "spiral fill"
+    }
+  ]
+}

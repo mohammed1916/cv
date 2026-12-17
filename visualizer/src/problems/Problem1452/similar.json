@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1452",
+  "similar": [
+    {
+      "number": 349,
+      "title": "Intersection of Two Arrays",
+      "relation": "similar_to",
+      "pattern": "set containment"
+    },
+    {
+      "number": 1436,
+      "title": "Destination City",
+      "relation": "similar_to",
+      "pattern": "set lookups"
+    }
+  ]
+}

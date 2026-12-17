@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2688",
+  "similar": [
+    {
+      "number": 1454,
+      "title": "Active Users",
+      "relation": "similar_to",
+      "pattern": "detecting repeated activity within a time window"
+    }
+  ]
+}

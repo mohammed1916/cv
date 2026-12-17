@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "879",
+  "patterns": [
+    {
+      "name": "2D knapsack counting",
+      "text": "Track members used and profit reached, capping profit at the goal.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reverse iteration",
+      "text": "Iterate capacity downward to reuse one table per crime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Knapsack",
+      "text": "Track profit."
+    },
+    {
+      "name": "Reverse",
+      "text": "Avoid reuse."
+    }
+  ]
+}

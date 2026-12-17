@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2381",
+  "similar": [
+    {
+      "number": 370,
+      "title": "Range Addition",
+      "relation": "variation_of",
+      "pattern": "difference array for range updates"
+    },
+    {
+      "number": 1094,
+      "title": "Car Pooling",
+      "relation": "similar_to",
+      "pattern": "difference array over positions"
+    }
+  ]
+}

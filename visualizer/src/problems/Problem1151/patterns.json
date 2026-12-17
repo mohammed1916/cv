@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1151",
+  "patterns": [
+    {
+      "name": "Fixed-size window",
+      "text": "Window length equals the total count of ones; slide it and track how many ones it already holds.",
+      "subpatterns": []
+    },
+    {
+      "name": "Complement counting",
+      "text": "Swaps needed equal the zeros inside the window, so maximise ones inside.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Window size",
+      "text": "The window length equals the number of ones."
+    },
+    {
+      "name": "Slide",
+      "text": "Track ones in the window and minimise zeros inside it."
+    }
+  ]
+}

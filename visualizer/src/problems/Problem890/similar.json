@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "890",
+  "similar": [
+    {
+      "number": 205,
+      "title": "Isomorphic Strings",
+      "relation": "variation_of",
+      "pattern": "bijective letter mapping"
+    },
+    {
+      "number": 290,
+      "title": "Word Pattern",
+      "relation": "variation_of",
+      "pattern": "pattern bijection"
+    }
+  ]
+}

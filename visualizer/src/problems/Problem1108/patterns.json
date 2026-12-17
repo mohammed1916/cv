@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1108",
+  "patterns": [
+    {
+      "name": "Character map",
+      "text": "Emit a replacement for each dot and copy others.",
+      "subpatterns": []
+    },
+    {
+      "name": "Builder output",
+      "text": "Append to a buffer rather than repeated string concatenation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Replace characters",
+      "text": "Map each dot to its bracketed form."
+    },
+    {
+      "name": "Build output",
+      "text": "Append into a builder in one pass."
+    }
+  ]
+}

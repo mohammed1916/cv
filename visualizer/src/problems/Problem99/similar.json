@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "99",
+  "similar": [
+    { "number": 98, "title": "Validate Binary Search Tree", "relation": "variation_of", "pattern": "the same ordering invariant, used to find the broken spots" },
+    { "number": 94, "title": "Binary Tree Inorder Traversal", "relation": "similar_to", "pattern": "inorder walk that exposes out-of-order values" },
+    { "number": 230, "title": "Kth Smallest Element in a BST", "relation": "similar_to", "pattern": "inorder walk over a binary search tree" }
+  ]
+}

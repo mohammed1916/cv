@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "688",
+  "similar": [
+    {
+      "number": 576,
+      "title": "Out of Boundary Paths",
+      "relation": "variation_of",
+      "pattern": "probability-like move counting off grid"
+    },
+    {
+      "number": 935,
+      "title": "Knight Dialer",
+      "relation": "similar_to",
+      "pattern": "knight move DP"
+    },
+    {
+      "number": 808,
+      "title": "Soup Servings",
+      "relation": "similar_to",
+      "pattern": "probability DP"
+    }
+  ]
+}

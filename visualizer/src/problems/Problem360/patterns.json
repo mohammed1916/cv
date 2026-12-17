@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "360",
+  "patterns": [
+    {
+      "name": "Parabola endpoints",
+      "text": "A quadratic over sorted input has its extreme values at the ends, so compare both ends.",
+      "subpatterns": []
+    },
+    {
+      "name": "Directional fill",
+      "text": "Fill output from the back when the parabola opens upward and from the front otherwise.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Transform then sort",
+      "text": "Applying the function and sorting costs an extra log factor."
+    },
+    {
+      "name": "Use parabola shape",
+      "text": "The largest or smallest values lie at the two ends of the sorted input."
+    },
+    {
+      "name": "Two pointers fill",
+      "text": "Fill the output from the correct end based on the leading coefficient's sign."
+    }
+  ]
+}

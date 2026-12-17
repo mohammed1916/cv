@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1880",
+  "similar": [
+    {
+      "number": 415,
+      "title": "Add Strings",
+      "relation": "similar_to",
+      "pattern": "digit strings as numbers"
+    },
+    {
+      "number": 171,
+      "title": "Excel Sheet Column Number",
+      "relation": "similar_to",
+      "pattern": "letters mapped to digits"
+    }
+  ]
+}

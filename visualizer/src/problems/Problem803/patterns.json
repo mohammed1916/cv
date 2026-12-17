@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "803",
+  "patterns": [
+    {
+      "name": "Reverse time",
+      "text": "Remove all hits, then add bricks back in reverse order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Union-find with roof",
+      "text": "Count how many bricks join the roof component per addition.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Re-check each hit",
+      "text": "Recomputing stability per hit is slow."
+    },
+    {
+      "name": "Reverse time",
+      "text": "Add bricks back in reverse order."
+    },
+    {
+      "name": "Union with roof",
+      "text": "Measure roof component growth to count fallen bricks."
+    }
+  ]
+}

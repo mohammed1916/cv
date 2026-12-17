@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "183",
+  "patterns": [
+    {
+      "name": "Anti-join",
+      "text": "Find rows with no match via NOT IN or a left join with null check.",
+      "subpatterns": [
+        {
+          "name": "Missing match",
+          "text": "Customers with no order row."
+        }
+      ]
+    },
+    {
+      "name": "Null-safe membership",
+      "text": "Beware NOT IN with null values in the subquery.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Not in",
+      "text": "Fails with nulls."
+    },
+    {
+      "name": "Left join null",
+      "text": "Anti-join pattern."
+    },
+    {
+      "name": "Not exists",
+      "text": "Null-safe membership."
+    }
+  ]
+}

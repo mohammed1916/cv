@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "526",
+  "similar": [
+    {
+      "number": 667,
+      "title": "Beautiful Arrangement II",
+      "relation": "similar_to",
+      "pattern": "constructing permutations"
+    },
+    {
+      "number": 46,
+      "title": "Permutations",
+      "relation": "similar_to",
+      "pattern": "permutation backtracking"
+    },
+    {
+      "number": 51,
+      "title": "N-Queens",
+      "relation": "similar_to",
+      "pattern": "placement backtracking"
+    }
+  ]
+}

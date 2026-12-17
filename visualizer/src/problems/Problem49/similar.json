@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "49",
+  "similar": [
+    { "number": 242, "title": "Valid Anagram", "relation": "similar_to", "pattern": "comparing letter counts as a signature" },
+    { "number": 438, "title": "Find All Anagrams in a String", "relation": "similar_to", "pattern": "matching a fixed letter-count signature" },
+    { "number": 249, "title": "Group Shifted Strings", "relation": "similar_to", "pattern": "grouping strings under a canonical key" }
+  ]
+}

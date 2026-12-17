@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "254",
+  "similar": [
+    {
+      "number": 39,
+      "title": "Combination Sum",
+      "relation": "similar_to",
+      "pattern": "backtracking combos"
+    },
+    {
+      "number": 77,
+      "title": "Combinations",
+      "relation": "similar_to",
+      "pattern": "non-decreasing choices"
+    },
+    {
+      "number": 279,
+      "title": "Perfect Squares",
+      "relation": "similar_to",
+      "pattern": "decomposition"
+    }
+  ]
+}

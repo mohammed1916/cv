@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1848",
+  "similar": [
+    {
+      "number": 1779,
+      "title": "Find Nearest Point That Has the Same X or Y Coordinate",
+      "relation": "similar_to",
+      "pattern": "nearest"
+    },
+    {
+      "number": 1816,
+      "title": "Truncate Sentence",
+      "relation": "similar_to",
+      "pattern": "easy"
+    }
+  ]
+}

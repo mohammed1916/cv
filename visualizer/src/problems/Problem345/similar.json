@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "number": "345",
+  "similar": [
+    {
+      "number": 344,
+      "title": "Reverse String",
+      "relation": "variation_of",
+      "pattern": "full reversal"
+    },
+    {
+      "number": 125,
+      "title": "Valid Palindrome",
+      "relation": "similar_to",
+      "pattern": "filtered two pointers"
+    }
+  ]
+}
+

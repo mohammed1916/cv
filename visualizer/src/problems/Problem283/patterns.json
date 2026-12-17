@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "283",
+  "patterns": [
+    {
+      "name": "Write pointer",
+      "text": "Copy nonzero values forward, then fill zeros.",
+      "subpatterns": [
+        {
+          "name": "Write pointer",
+          "text": "Write nonzero values forward."
+        }
+      ]
+    },
+    {
+      "name": "Swap partition",
+      "text": "Swap nonzeros into place to keep relative order in one pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Extra array",
+      "text": "Space."
+    },
+    {
+      "name": "Write pointer",
+      "text": "Then fill zeros."
+    },
+    {
+      "name": "Swap partition",
+      "text": "One pass."
+    }
+  ]
+}

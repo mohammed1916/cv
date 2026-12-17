@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1384",
+  "similar": [
+    {
+      "number": 1479,
+      "title": "Sales by Day of the Week",
+      "relation": "similar_to",
+      "pattern": "date-based aggregation"
+    }
+  ]
+}

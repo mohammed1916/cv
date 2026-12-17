@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "567",
+  "patterns": [
+    {
+      "name": "Fixed-size sliding window",
+      "text": "Slide a window exactly as long as the pattern across the text and update letter counts by one entry in and one out, since any permutation must fit that window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Match counter",
+      "text": "Track how many of the alphabet's letters currently have equal counts in the window and pattern, so a full match is detected in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate permutations",
+      "text": "Listing every rearrangement of the pattern and searching for each is factorial."
+    },
+    {
+      "name": "Sort each window",
+      "text": "Comparing sorted windows to the sorted pattern is polynomial but repeats work."
+    },
+    {
+      "name": "Sliding window counts",
+      "text": "Updating counts incrementally makes each shift constant work over a fixed alphabet."
+    },
+    {
+      "name": "Match counter",
+      "text": "Counting matching letters avoids rescanning the whole count array per shift."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2500",
+  "similar": [
+    {
+      "number": 1051,
+      "title": "Height Checker",
+      "relation": "similar_to",
+      "pattern": "sort then compare positions"
+    }
+  ]
+}

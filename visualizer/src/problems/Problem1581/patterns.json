@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1581",
+  "patterns": [
+    {
+      "name": "Anti-join",
+      "text": "Find visits with no related transaction using a LEFT JOIN and filtering for a NULL on the right side, or a NOT IN subquery.",
+      "subpatterns": [
+        {
+          "name": "Null-based filter",
+          "text": "The IS NULL check on the joined key keeps only unmatched visits."
+        }
+      ]
+    },
+    {
+      "name": "Grouped counting",
+      "text": "Group the unmatched visits by customer and count them to report how many empty visits each customer had.",
+      "subpatterns": [
+        {
+          "name": "Count per group",
+          "text": "COUNT over the grouped rows gives each customer's number of visits without transactions."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Inner join attempt",
+      "text": "An inner join keeps only visits that had transactions, which is exactly the opposite of what is needed."
+    },
+    {
+      "name": "Left join and filter nulls",
+      "text": "Switching to a left join and keeping rows with a missing transaction isolates empty visits."
+    },
+    {
+      "name": "Group and count",
+      "text": "Aggregating by customer turns the filtered visits into per-customer counts."
+    }
+  ]
+}

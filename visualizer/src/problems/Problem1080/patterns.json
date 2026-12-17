@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1080",
+  "patterns": [
+    {
+      "name": "Pass remaining budget down",
+      "text": "Subtract node values on the way down to test leaves.",
+      "subpatterns": [
+        {
+          "name": "Path budget",
+          "text": "Pass the remaining limit down so leaves know if their root path is sufficient."
+        }
+      ]
+    },
+    {
+      "name": "Post-order delete",
+      "text": "Remove a child if all its leaf paths fall short; drop a node if both children vanish.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every path",
+      "text": "Enumerating root-to-leaf paths per node is repetitive."
+    },
+    {
+      "name": "Post-order pruning",
+      "text": "Remove a node when no child survives, deciding bottom-up in one traversal."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1952",
+  "patterns": [
+    {
+      "name": "Divisor pairs",
+      "text": "Divisors come in pairs around the square root, so scanning to the root counts them all.",
+      "subpatterns": [
+        {
+          "name": "Square root midpoint",
+          "text": "A perfect square contributes its root once."
+        }
+      ]
+    },
+    {
+      "name": "Number structure",
+      "text": "Exactly three divisors happens only for the square of a prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count every divisor up to n",
+      "text": "Correct but linear in n."
+    },
+    {
+      "name": "Stop at the square root",
+      "text": "Count pairs to cut work to root n."
+    },
+    {
+      "name": "Square of a prime test",
+      "text": "Check that n is a perfect square whose root is prime."
+    }
+  ]
+}

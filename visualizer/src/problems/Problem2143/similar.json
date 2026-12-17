@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2143",
+  "similar": [
+    {
+      "number": 494,
+      "title": "Target Sum",
+      "relation": "similar_to",
+      "pattern": "signed choices DP over balance"
+    }
+  ]
+}

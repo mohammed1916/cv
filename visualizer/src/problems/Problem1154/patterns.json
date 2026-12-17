@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1154",
+  "patterns": [
+    {
+      "name": "Prefix of month lengths",
+      "text": "Sum lengths of earlier months and add the day.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leap year rule",
+      "text": "Divisible by 4, except centuries not divisible by 400.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Month prefix",
+      "text": "Sum lengths of earlier months."
+    },
+    {
+      "name": "Leap rule",
+      "text": "Add one for February in leap years."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2540",
+  "patterns": [
+    {
+      "name": "Two pointers",
+      "text": "Advance the pointer at the smaller value."
+    },
+    {
+      "name": "Early exit",
+      "text": "Return the first common value found."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hash set",
+      "text": "Using a set works but needs extra space."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Sorted order allows constant extra space."
+    }
+  ]
+}

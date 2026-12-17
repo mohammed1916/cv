@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "835",
+  "similar": [
+    {
+      "number": 1914,
+      "title": "Cyclically Rotating a Grid",
+      "relation": "similar_to",
+      "pattern": "grid shifts"
+    },
+    {
+      "number": 498,
+      "title": "Diagonal Traverse",
+      "relation": "similar_to",
+      "pattern": "grid coordinates"
+    }
+  ]
+}

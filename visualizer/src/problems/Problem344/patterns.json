@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "344",
+  "patterns": [
+    {
+      "name": "Two-pointer swap",
+      "text": "Swap ends and move both pointers inward until they meet.",
+      "subpatterns": [
+        {
+          "name": "Swap ends",
+          "text": "Swap and move inward."
+        }
+      ]
+    },
+    {
+      "name": "In place",
+      "text": "Work directly on the array with constant extra space.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy",
+      "text": "Extra space."
+    },
+    {
+      "name": "Two pointers",
+      "text": "In place."
+    },
+    {
+      "name": "In place",
+      "text": "Constant."
+    }
+  ]
+}

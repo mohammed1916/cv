@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "1589",
+  "patterns": [
+    {
+      "name": "Difference array",
+      "text": "Mark each request with +1 at its start and -1 after its end, then a prefix sum gives how many requests cover each index.",
+      "subpatterns": [
+        {
+          "name": "Coverage frequency",
+          "text": "The resulting counts measure how important each position is."
+        }
+      ]
+    },
+    {
+      "name": "Rearrangement inequality",
+      "text": "Pair the largest values with the most frequently requested positions by sorting both arrays.",
+      "subpatterns": [
+        {
+          "name": "Sort both and pair",
+          "text": "Multiply sorted counts and sorted values index by index and sum modulo the given prime."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Evaluating every permutation is factorial."
+    },
+    {
+      "name": "Count coverage per index",
+      "text": "Realising the total is sum of value times coverage turns the task into assigning values to weights."
+    },
+    {
+      "name": "Difference array counts",
+      "text": "Range updates in constant time each replace a per-request loop."
+    },
+    {
+      "name": "Sort and pair greedily",
+      "text": "Matching large values with large coverage maximises the sum."
+    }
+  ]
+}

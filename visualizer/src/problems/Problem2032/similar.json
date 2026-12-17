@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2032",
+  "similar": [
+    {
+      "number": 349,
+      "title": "Intersection of Two Arrays",
+      "relation": "similar_to",
+      "pattern": "set intersection"
+    },
+    {
+      "number": 1002,
+      "title": "Find Common Characters",
+      "relation": "similar_to",
+      "pattern": "counting presence"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1495",
+  "patterns": [
+    {
+      "name": "Join with date and flag filters",
+      "text": "Filter kids content in a month window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join tables",
+      "text": "Program with content."
+    },
+    {
+      "name": "Filter",
+      "text": "Month, kids flag, type, distinct titles."
+    }
+  ]
+}

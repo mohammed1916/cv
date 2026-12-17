@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1292",
+  "patterns": [
+    {
+      "name": "2D prefix sums",
+      "text": "Get any square sum in O(1).",
+      "subpatterns": []
+    },
+    {
+      "name": "Grow or binary search",
+      "text": "Search on side length, or only try growing the best size by one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Prefix sums",
+      "text": "Square sums in O(1)."
+    },
+    {
+      "name": "Grow side",
+      "text": "Increase when possible."
+    }
+  ]
+}

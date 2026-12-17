@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "614",
+  "patterns": [
+    {
+      "name": "Two-hop join",
+      "text": "Join the follow table to itself to find users who both follow and are followed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Group count",
+      "text": "Count followers for each qualifying user.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join twice",
+      "text": "Two hops."
+    },
+    {
+      "name": "Group count",
+      "text": "Followers."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "420",
+  "patterns": [
+    {
+      "name": "Case analysis by length",
+      "text": "Short passwords need insertions, normal-length ones need replacements, and long ones need deletions, so each length range uses a different repair budget.",
+      "subpatterns": [
+        {
+          "name": "Missing character types",
+          "text": "Count missing lowercase, uppercase and digit types, since insertions or replacements can fix them at the same time."
+        }
+      ]
+    },
+    {
+      "name": "Prioritise deletions by run mod 3",
+      "text": "For long passwords spend deletions first on runs whose length mod three is zero, then one, since those deletions each save a replacement.",
+      "subpatterns": [
+        {
+          "name": "Replacements per run",
+          "text": "A run of length L needs L divided by three replacements to break it up."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force edits",
+      "text": "Searching over all edit sequences is infeasible."
+    },
+    {
+      "name": "Case analysis by length",
+      "text": "Handling short, normal and long passwords separately bounds each repair."
+    },
+    {
+      "name": "Combine with missing types",
+      "text": "Taking the maximum of missing types and required repairs avoids double counting."
+    },
+    {
+      "name": "Prioritise deletions by run mod 3",
+      "text": "Spending deletions where they save replacements gives the minimum total for long passwords."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "411",
+  "patterns": [
+    {
+      "name": "Bitmask differences",
+      "text": "Encode each dictionary word of equal length as a mask of the positions where it differs from the target, since only those words can conflict.",
+      "subpatterns": [
+        {
+          "name": "Filter by length",
+          "text": "Words of a different length can never match the abbreviation and are ignored."
+        }
+      ]
+    },
+    {
+      "name": "Search shortest masks",
+      "text": "Enumerate which target positions to keep as letters, and accept a choice whose mask intersects every difference mask.",
+      "subpatterns": [
+        {
+          "name": "Abbreviation length of a mask",
+          "text": "Compute the abbreviation length by counting kept letters plus runs of skipped positions."
+        },
+        {
+          "name": "Prune by best length",
+          "text": "Skip masks whose abbreviation cannot beat the best found so far."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all abbreviations",
+      "text": "Generating every abbreviation and testing each word is exponential and slow."
+    },
+    {
+      "name": "Bitmask differences",
+      "text": "Reducing each relevant word to a difference mask makes conflict checks a single AND."
+    },
+    {
+      "name": "Search shortest masks",
+      "text": "Enumerating kept-position masks with pruning finds the shortest unique abbreviation."
+    }
+  ]
+}

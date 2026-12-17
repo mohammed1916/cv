@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1466",
+  "similar": [
+    {
+      "number": 2858,
+      "title": "Minimum Edge Reversals So Every Node Is Reachable",
+      "relation": "variation_of",
+      "pattern": "directed edge costs on a tree"
+    },
+    {
+      "number": 797,
+      "title": "All Paths From Source to Target",
+      "relation": "similar_to",
+      "pattern": "graph traversal"
+    }
+  ]
+}

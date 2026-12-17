@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "151",
+  "patterns": [
+    {
+      "name": "Reverse twice",
+      "text": "Reverse the whole string, then reverse each word to restore letter order.",
+      "subpatterns": [
+        {
+          "name": "Reverse each word",
+          "text": "After reversing all, flip each word back."
+        }
+      ]
+    },
+    {
+      "name": "Whitespace normalisation",
+      "text": "Skip runs of spaces while copying so only single separators remain.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split and join",
+      "text": "Library split is easy but extra space."
+    },
+    {
+      "name": "Manual scan",
+      "text": "Collect words from the end."
+    },
+    {
+      "name": "In-place reversal",
+      "text": "Reverse the whole then each word after trimming."
+    }
+  ]
+}

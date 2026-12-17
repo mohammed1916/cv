@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "1687",
+  "patterns": [
+    {
+      "name": "Partition DP",
+      "text": "dp[i] best trips for first i boxes.",
+      "subpatterns": [
+        {
+          "name": "Monotonic deque",
+          "text": "Keep best window start."
+        }
+      ]
+    },
+    {
+      "name": "Two pointers on limits",
+      "text": "Window bounded by count and weight."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "O(n^2) DP",
+      "text": "Try every previous cut."
+    },
+    {
+      "name": "Prefix port changes",
+      "text": "Cost of a segment in O(1)."
+    },
+    {
+      "name": "Deque optimisation",
+      "text": "Sliding minimum over valid starts."
+    }
+  ]
+}

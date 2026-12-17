@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "808",
+  "patterns": [
+    {
+      "name": "Probability DP",
+      "text": "Memoize probability over remaining amounts.",
+      "subpatterns": [
+        {
+          "name": "Memoised remaining soup",
+          "text": "Cache probability by the two remaining amounts."
+        }
+      ]
+    },
+    {
+      "name": "Scale and cap",
+      "text": "Divide by 25 and return 1 once n is large.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate servings",
+      "text": "Recursion branches four ways."
+    },
+    {
+      "name": "Probability DP",
+      "text": "Memoise by remaining soup."
+    },
+    {
+      "name": "Scale and cap",
+      "text": "Divide by 25 and return 1 for large n."
+    }
+  ]
+}

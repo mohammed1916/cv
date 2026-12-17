@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1349",
+  "patterns": [
+    {
+      "name": "Row mask DP",
+      "text": "Represent each row's seated students as a bitmask over that row's good seats.",
+      "subpatterns": [
+        {
+          "name": "Row mask",
+          "text": "Seat choices per row form a mask."
+        }
+      ]
+    },
+    {
+      "name": "Compatibility",
+      "text": "A mask is valid if no two students sit side by side and none sits diagonally ahead of another.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Row DP",
+      "text": "Track masks."
+    },
+    {
+      "name": "Compatibility",
+      "text": "Check adjacency and diagonals."
+    }
+  ]
+}

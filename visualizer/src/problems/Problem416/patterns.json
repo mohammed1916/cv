@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "416",
+  "patterns": [
+    {
+      "name": "Subset-sum DP",
+      "text": "Ask whether some subset reaches exactly half the total, tracking reachable sums in a boolean table as each number is considered.",
+      "subpatterns": [
+        {
+          "name": "Half-sum target",
+          "text": "If the total is odd the answer is false, otherwise the problem reduces to reaching half."
+        },
+        {
+          "name": "Bitset shifting",
+          "text": "A bitset of reachable sums can be OR-ed with itself shifted by each number."
+        }
+      ]
+    },
+    {
+      "name": "Reverse 0/1 knapsack loop",
+      "text": "Iterate sums downward when updating the one-dimensional table, so each number is used at most once.",
+      "subpatterns": []
+    },
+    {
+      "name": "Memoised recursion",
+      "text": "A recursion over index and remaining sum with a cache explores the same choices top-down.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Enumerating every subset is exponential."
+    },
+    {
+      "name": "Half-sum reduction",
+      "text": "Reducing to reaching half the total gives a single clear target."
+    },
+    {
+      "name": "Subset-sum DP",
+      "text": "A table of reachable sums answers the question in pseudo-polynomial time."
+    },
+    {
+      "name": "Reverse 0/1 loop",
+      "text": "Updating a single array from high to low sums uses linear space."
+    }
+  ]
+}

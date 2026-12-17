@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2698",
+  "similar": [
+    {
+      "number": 282,
+      "title": "Expression Add Operators",
+      "relation": "similar_to",
+      "pattern": "splitting a digit string into summed parts"
+    }
+  ]
+}

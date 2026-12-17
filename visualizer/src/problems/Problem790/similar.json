@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "790",
+  "similar": [
+    {
+      "number": 70,
+      "title": "Climbing Stairs",
+      "relation": "similar_to",
+      "pattern": "tiling recurrence"
+    },
+    {
+      "number": 1137,
+      "title": "N-th Tribonacci Number",
+      "relation": "similar_to",
+      "pattern": "linear recurrence"
+    }
+  ]
+}

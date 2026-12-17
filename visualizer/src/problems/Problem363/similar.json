@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "363",
+  "similar": [
+    {
+      "number": 85,
+      "title": "Maximal Rectangle",
+      "relation": "similar_to",
+      "pattern": "2D submatrix search"
+    },
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "prefix sums with lookup"
+    },
+    {
+      "number": 1074,
+      "title": "Number of Submatrices That Sum to Target",
+      "relation": "variation_of",
+      "pattern": "collapse rows to 1D"
+    }
+  ]
+}

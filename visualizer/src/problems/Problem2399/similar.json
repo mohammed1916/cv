@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2399",
+  "similar": [
+    {
+      "number": 1624,
+      "title": "Largest Substring Between Two Equal Characters",
+      "relation": "similar_to",
+      "pattern": "first-occurrence index per letter"
+    }
+  ]
+}

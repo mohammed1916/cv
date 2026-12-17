@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2085",
+  "similar": [
+    {
+      "number": 349,
+      "title": "Intersection of Two Arrays",
+      "relation": "similar_to",
+      "pattern": "set intersection"
+    },
+    {
+      "number": 2053,
+      "title": "Kth Distinct String in an Array",
+      "relation": "similar_to",
+      "pattern": "count occurrences"
+    }
+  ]
+}

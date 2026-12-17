@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1971",
+  "similar": [
+    {
+      "number": 547,
+      "title": "Number of Provinces",
+      "relation": "similar_to",
+      "pattern": "connectivity"
+    },
+    {
+      "number": 323,
+      "title": "Number of Connected Components in an Undirected Graph",
+      "relation": "similar_to",
+      "pattern": "union-find components"
+    }
+  ]
+}

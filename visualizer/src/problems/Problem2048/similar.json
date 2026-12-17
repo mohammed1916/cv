@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2048",
+  "similar": [
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "similar_to",
+      "pattern": "next larger number"
+    },
+    {
+      "number": 556,
+      "title": "Next Greater Element III",
+      "relation": "similar_to",
+      "pattern": "next larger number"
+    }
+  ]
+}

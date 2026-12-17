@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "15",
+  "patterns": [
+    {
+      "name": "Sort, fix one, two-pointer",
+      "text": "After sorting, fix one element and run converging pointers over the remainder, which reduces the cubic search to quadratic time.",
+      "subpatterns": [
+        {
+          "name": "Inner two-pointer sweep",
+          "text": "After fixing one value, the rest becomes a sorted two-sum."
+        }
+      ]
+    },
+    {
+      "name": "Skip duplicates after each match",
+      "text": "Advance past equal neighbours after a result is recorded so that each distinct triple is produced once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Checking every triple is cubic and duplicates appear."
+    },
+    {
+      "name": "Hash set per anchor",
+      "text": "A set finds the third value but deduplication is messy."
+    },
+    {
+      "name": "Sort plus two pointers",
+      "text": "Sorting enables both the sweep and clean duplicate skipping."
+    }
+  ]
+}

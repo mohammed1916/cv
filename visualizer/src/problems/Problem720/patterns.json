@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "720",
+  "patterns": [
+    {
+      "name": "Trie of words",
+      "text": "Insert all words and mark terminal nodes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Buildable chain",
+      "text": "Explore only through terminal nodes so every prefix is itself a word.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every prefix",
+      "text": "For each word, test all its prefixes in a set."
+    },
+    {
+      "name": "Sort first",
+      "text": "Processing shorter words first lets each word extend a known chain."
+    },
+    {
+      "name": "Trie walk",
+      "text": "Only traverse nodes that end a word to find the longest buildable word."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1717",
+  "patterns": [
+    {
+      "name": "Greedy higher pair first",
+      "text": "Remove the more valuable pair first.",
+      "subpatterns": [
+        {
+          "name": "Stack pass",
+          "text": "Two stack passes over the string."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try orders",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy two passes",
+      "text": "O(n)."
+    }
+  ]
+}

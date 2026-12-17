@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "1576",
+  "patterns": [
+    {
+      "name": "Greedy local choice",
+      "text": "Each unknown slot only interacts with its immediate left and right characters, so a locally safe letter is always globally safe.",
+      "subpatterns": [
+        {
+          "name": "Three-letter pool",
+          "text": "Trying only a, b and c is enough because at most two neighbours can block a choice."
+        }
+      ]
+    },
+    {
+      "name": "Left-to-right in-place fill",
+      "text": "Scan once, replacing each unknown using the already-fixed left neighbour and the original right neighbour.",
+      "subpatterns": [
+        {
+          "name": "Boundary handling",
+          "text": "At the first and last positions a missing neighbour simply imposes no restriction."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every assignment",
+      "text": "Brute force over all letters for every unknown explodes exponentially and ignores how local the constraint is."
+    },
+    {
+      "name": "Notice only neighbours matter",
+      "text": "Since a conflict can only happen between adjacent positions, each slot can be decided independently of distant ones."
+    },
+    {
+      "name": "Single greedy pass",
+      "text": "Picking any of three letters that differs from both neighbours fills the string in one linear sweep."
+    }
+  ]
+}

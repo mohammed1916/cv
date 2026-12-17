@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1240",
+  "similar": [
+    {
+      "number": 279,
+      "title": "Perfect Squares",
+      "relation": "similar_to",
+      "pattern": "fewest squares"
+    },
+    {
+      "number": 1659,
+      "title": "Maximize Grid Happiness",
+      "relation": "similar_to",
+      "pattern": "grid state search"
+    }
+  ]
+}

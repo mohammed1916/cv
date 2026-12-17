@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "179",
+  "patterns": [
+    {
+      "name": "Custom concatenation order",
+      "text": "Order a before b when a+b beats b+a.",
+      "subpatterns": [
+        {
+          "name": "Pairwise concat compare",
+          "text": "Order a before b when ab is larger than ba."
+        }
+      ]
+    },
+    {
+      "name": "Leading zero cleanup",
+      "text": "If the top item is zero the whole result is zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Lexical sort",
+      "text": "Fails on prefixes."
+    },
+    {
+      "name": "Custom comparator",
+      "text": "Concatenation order plus zero cleanup."
+    }
+  ]
+}

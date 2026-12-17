@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1391",
+  "patterns": [
+    {
+      "name": "Directional connections",
+      "text": "Each street type opens certain sides; moves need matching openings in both cells."
+    },
+    {
+      "name": "BFS or union-find",
+      "text": "Check whether start and end become connected."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Model connections",
+      "text": "Each street type opens certain sides."
+    },
+    {
+      "name": "Two-way check",
+      "text": "A move is valid only if the neighbour opens back toward you."
+    },
+    {
+      "name": "Traverse",
+      "text": "BFS or union-find decides whether the corners connect."
+    }
+  ]
+}

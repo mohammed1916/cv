@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2041",
+  "similar": [
+    {
+      "number": 1965,
+      "title": "Employees With Missing Information",
+      "relation": "similar_to",
+      "pattern": "SQL"
+    },
+    {
+      "number": 1988,
+      "title": "Find Cutoff Score for Each School",
+      "relation": "similar_to",
+      "pattern": "SQL"
+    }
+  ]
+}

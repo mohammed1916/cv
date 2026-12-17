@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "558",
+  "patterns": [
+    {
+      "name": "Divide and conquer on quadrants",
+      "text": "When neither node is a leaf, recursively combine the four matching children, because the OR of two grids is the OR of each quadrant pair.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leaf short-circuit",
+      "text": "If one node is a leaf of ones the result is that leaf, and if it is a leaf of zeros the result is the other tree, so no deeper recursion is needed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Merge identical children",
+      "text": "After combining, if all four children are leaves with the same value, collapse them into a single leaf to keep the tree minimal.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand both grids",
+      "text": "Rebuilding full grids, ORing cells and re-encoding the tree works but wastes time on uniform regions."
+    },
+    {
+      "name": "Recurse on quadrants",
+      "text": "Combining matching children recursively works directly on the trees."
+    },
+    {
+      "name": "Short-circuit leaves",
+      "text": "Returning early when one side is a leaf avoids visiting the other subtree."
+    },
+    {
+      "name": "Collapse equal children",
+      "text": "Merging four equal leaves restores the compact quad-tree form."
+    }
+  ]
+}

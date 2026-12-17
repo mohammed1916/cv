@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1432",
+  "patterns": [
+    {
+      "name": "Greedy max replace",
+      "text": "Replace the first non-9 digit everywhere with 9."
+    },
+    {
+      "name": "Greedy min replace",
+      "text": "Make the first digit 1, or later the first digit not 0/1 into 0."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all digit swaps",
+      "text": "Testing every replacement pair works but is wasteful."
+    },
+    {
+      "name": "Greedy max and min",
+      "text": "Replace the first suitable digit for each target."
+    }
+  ]
+}

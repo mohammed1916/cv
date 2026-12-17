@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1853",
+  "similar": [
+    {
+      "number": 1484,
+      "title": "Group Sold Products By The Date",
+      "relation": "similar_to",
+      "pattern": "date formatting and grouping in SQL"
+    },
+    {
+      "number": 1543,
+      "title": "Fix Product Name Format",
+      "relation": "similar_to",
+      "pattern": "reformatting column values in SQL"
+    }
+  ]
+}

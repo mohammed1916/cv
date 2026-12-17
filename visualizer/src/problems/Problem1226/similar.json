@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1226",
+  "similar": [
+    {
+      "number": 1188,
+      "title": "Design Bounded Blocking Queue",
+      "relation": "similar_to",
+      "pattern": "concurrency primitives"
+    },
+    {
+      "number": 1195,
+      "title": "Fizz Buzz Multithreaded",
+      "relation": "similar_to",
+      "pattern": "thread coordination"
+    }
+  ]
+}

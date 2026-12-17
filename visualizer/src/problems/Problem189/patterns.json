@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "189",
+  "patterns": [
+    {
+      "name": "Triple reversal",
+      "text": "Reverse all, then reverse the first k and the rest.",
+      "subpatterns": [
+        {
+          "name": "Reverse three times",
+          "text": "Reverse all, then both parts."
+        }
+      ]
+    },
+    {
+      "name": "Modulo shift",
+      "text": "Reduce k by the length first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Shift one at a time",
+      "text": "Too slow."
+    },
+    {
+      "name": "Extra array",
+      "text": "Linear space."
+    },
+    {
+      "name": "Triple reversal",
+      "text": "Constant space."
+    }
+  ]
+}

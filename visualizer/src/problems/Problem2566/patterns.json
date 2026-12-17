@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2566",
+  "patterns": [
+    {
+      "name": "Greedy digit remap",
+      "text": "The first non-nine digit should become nine for the maximum, and the first digit should become zero for the minimum.",
+      "subpatterns": []
+    },
+    {
+      "name": "String replacement",
+      "text": "Replacing all occurrences of one chosen digit is a simple string operation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all remaps",
+      "text": "Trying all 100 digit pairs is cheap and correct."
+    },
+    {
+      "name": "Greedy choice",
+      "text": "Picking the leading-most useful digit gives each extreme directly."
+    }
+  ]
+}

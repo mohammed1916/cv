@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2669",
+  "patterns": [
+    {
+      "name": "Group and count",
+      "text": "Grouping ranking rows by artist and counting them gives how often each artist appears.",
+      "subpatterns": [
+        {
+          "name": "Count rows not distinct tracks",
+          "text": "Every row is one occurrence, so a plain row count is used."
+        }
+      ]
+    },
+    {
+      "name": "Multi-key ordering with ties",
+      "text": "Results are sorted by count descending, and equal counts fall back to artist name ascending.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per artist",
+      "text": "Aggregate rows by artist to get occurrence totals."
+    },
+    {
+      "name": "Add tie-breaking sort",
+      "text": "Without the secondary name key, artists with equal counts appear in an undefined order."
+    }
+  ]
+}

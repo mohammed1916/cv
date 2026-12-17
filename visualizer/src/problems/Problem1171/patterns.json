@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1171",
+  "patterns": [
+    {
+      "name": "Prefix sum map",
+      "text": "A repeated prefix sum means the nodes between sum to zero.",
+      "subpatterns": [
+        {
+          "name": "Repeated prefix sum",
+          "text": "Equal prefix sums enclose a zero-sum run."
+        }
+      ]
+    },
+    {
+      "name": "Two-pass relinking",
+      "text": "Record the last node per prefix sum, then link each node to that node's next.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated scanning",
+      "text": "Remove zero sums one at a time."
+    },
+    {
+      "name": "Two passes",
+      "text": "Record the last node per prefix sum, then relink."
+    }
+  ]
+}

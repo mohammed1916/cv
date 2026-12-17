@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "697",
+  "patterns": [
+    {
+      "name": "First, last and count",
+      "text": "Record first index, last index and count for each value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Span of most frequent",
+      "text": "Answer is the smallest span among values with maximal count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check subarrays",
+      "text": "Slow."
+    },
+    {
+      "name": "First/last count",
+      "text": "Track."
+    },
+    {
+      "name": "Span",
+      "text": "Min."
+    }
+  ]
+}

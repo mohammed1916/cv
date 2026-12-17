@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1195",
+  "patterns": [
+    {
+      "name": "Turn-based semaphores",
+      "text": "Each thread waits on its own signal and the controller hands off turns.",
+      "subpatterns": []
+    },
+    {
+      "name": "Shared counter",
+      "text": "A single counter decides which thread acts for each number.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Turn control",
+      "text": "Semaphores choose which thread prints next."
+    },
+    {
+      "name": "Shared counter",
+      "text": "Advance the counter under coordination."
+    }
+  ]
+}

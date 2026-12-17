@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2372",
+  "similar": [
+    {
+      "number": 1084,
+      "title": "Sales Analysis III",
+      "relation": "similar_to",
+      "pattern": "joining sales tables"
+    }
+  ]
+}

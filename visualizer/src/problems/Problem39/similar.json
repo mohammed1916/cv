@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "39",
+  "similar": [
+    { "number": 40, "title": "Combination Sum II", "relation": "variation_of", "pattern": "the same target-sum backtracking with each candidate used at most once" },
+    { "number": 216, "title": "Combination Sum III", "relation": "variation_of", "pattern": "target-sum combinations restricted by a fixed count of picks" },
+    { "number": 77, "title": "Combinations", "relation": "similar_to", "pattern": "choosing elements in a non-decreasing index order to avoid duplicate sets" }
+  ]
+}

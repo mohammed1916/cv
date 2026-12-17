@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2076",
+  "patterns": [
+    {
+      "name": "Union-find",
+      "text": "Groups of friends are components.",
+      "subpatterns": [
+        {
+          "name": "Tentative union check",
+          "text": "Before merging, check every restriction's roots."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild graph per request",
+      "text": "Too slow."
+    },
+    {
+      "name": "Union-find",
+      "text": "Fast root lookups."
+    },
+    {
+      "name": "Restriction scan",
+      "text": "Reject if merge would join a restricted pair."
+    }
+  ]
+}

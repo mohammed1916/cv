@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1318",
+  "similar": [
+    {
+      "number": 461,
+      "title": "Hamming Distance",
+      "relation": "similar_to",
+      "pattern": "bitwise"
+    },
+    {
+      "number": 191,
+      "title": "Number of 1 Bits",
+      "relation": "similar_to",
+      "pattern": "bit counting"
+    }
+  ]
+}

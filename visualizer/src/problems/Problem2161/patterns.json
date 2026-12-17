@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2161",
+  "patterns": [
+    {
+      "name": "Stable partition",
+      "text": "Collect less, equal and greater groups in order."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "In-place swap partition",
+      "text": "Loses relative order."
+    },
+    {
+      "name": "Three passes or buckets",
+      "text": "Keeps order stable in O(n)."
+    }
+  ]
+}

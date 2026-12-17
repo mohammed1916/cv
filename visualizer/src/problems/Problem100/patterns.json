@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "100",
+  "patterns": [
+    {
+      "name": "Parallel recursion on two trees",
+      "text": "Walk both trees together. Two trees match when their values agree and both left pairs match and both right pairs match. A missing node on only one side fails at once.",
+      "subpatterns": [
+        {
+          "name": "Mismatch exits early",
+          "text": "Any value or shape difference ends the comparison."
+        }
+      ]
+    },
+    {
+      "name": "Base cases decide early",
+      "text": "Two empty subtrees match, and an empty against a non-empty subtree fails. Checking these first stops the recursion before it reaches deeper nodes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Serialise both",
+      "text": "Comparing serialised strings uses extra space."
+    },
+    {
+      "name": "Parallel recursion",
+      "text": "Compare node by node."
+    },
+    {
+      "name": "Iterative pairs",
+      "text": "A stack or queue of pairs avoids recursion."
+    }
+  ]
+}

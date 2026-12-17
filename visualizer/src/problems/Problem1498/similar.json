@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1498",
+  "similar": [
+    {
+      "number": 881,
+      "title": "Boats to Save People",
+      "relation": "similar_to",
+      "pattern": "two pointers on sorted"
+    },
+    {
+      "number": 1099,
+      "title": "Two Sum Less Than K",
+      "relation": "similar_to",
+      "pattern": "sorted pair bound"
+    }
+  ]
+}

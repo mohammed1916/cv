@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2472",
+  "patterns": [
+    {
+      "name": "Palindrome detection",
+      "text": "Expand around every centre to find palindromes of length k or k+1.",
+      "subpatterns": [
+        {
+          "name": "Short candidates only",
+          "text": "Longer palindromes contain a shorter valid one, so only k and k+1 matter."
+        }
+      ]
+    },
+    {
+      "name": "Greedy or DP selection",
+      "text": "Pick non-overlapping pieces maximizing count, choosing the earliest-ending each time."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All palindromes plus interval DP",
+      "text": "Listing all palindromes and running DP is heavier than needed."
+    },
+    {
+      "name": "Limit lengths",
+      "text": "Only checking lengths k and k+1 keeps candidates small."
+    },
+    {
+      "name": "Greedy scan",
+      "text": "Taking the earliest valid piece and jumping past it maximizes the count."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "82",
+  "similar": [
+    { "number": 83, "title": "Remove Duplicates from Sorted List", "relation": "variation_of", "pattern": "same sorted linked list scan, keeping one copy instead of removing all" },
+    { "number": 203, "title": "Remove Linked List Elements", "relation": "similar_to", "pattern": "unlinking nodes with a dummy head" },
+    { "number": 19, "title": "Remove Nth Node From End of List", "relation": "similar_to", "pattern": "relinking around a node found by pointer manipulation" }
+  ]
+}

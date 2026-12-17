@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "920",
+  "patterns": [
+    {
+      "name": "Distinct-songs DP",
+      "text": "State is length and number of distinct songs used.",
+      "subpatterns": [
+        {
+          "name": "Distinct-songs table",
+          "text": "Rows by length, columns by distinct songs used."
+        }
+      ]
+    },
+    {
+      "name": "Cooldown factor",
+      "text": "Replaying is allowed only from songs older than k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All playlists."
+    },
+    {
+      "name": "DP",
+      "text": "Track songs."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "number": "321",
+  "similar": [
+    {
+      "number": 402,
+      "title": "Remove K Digits",
+      "relation": "similar_to",
+      "pattern": "monotonic stack digits"
+    },
+    {
+      "number": 316,
+      "title": "Remove Duplicate Letters",
+      "relation": "similar_to",
+      "pattern": "greedy stack"
+    }
+  ]
+}
+

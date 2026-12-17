@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "581",
+  "patterns": [
+    {
+      "name": "Compare with sorted copy",
+      "text": "Sort a copy of the array and find the first and last positions where it differs from the original, since everything outside those bounds is already in place.",
+      "subpatterns": []
+    },
+    {
+      "name": "Running max/min scan",
+      "text": "Scan left to right tracking the maximum, marking any element smaller than it as the right bound, and scan right to left tracking the minimum for the left bound, which finds the window in linear time.",
+      "subpatterns": [
+        {
+          "name": "Two-pass bounds",
+          "text": "Separate forward and backward passes each fix one end of the window."
+        },
+        {
+          "name": "Already sorted case",
+          "text": "If no element is ever out of place the bounds stay unset and the answer is zero."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every subarray",
+      "text": "Sorting each candidate window and checking the whole array is far too slow."
+    },
+    {
+      "name": "Sorted copy comparison",
+      "text": "Comparing with a sorted copy finds the bounds in n log n time."
+    },
+    {
+      "name": "Max/min scans",
+      "text": "Tracking a running maximum and minimum finds the same bounds in linear time with no copy."
+    }
+  ]
+}

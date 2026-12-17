@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1868",
+  "patterns": [
+    {
+      "name": "Two pointers over runs",
+      "text": "Consume the shorter remaining run from both lists each step.",
+      "subpatterns": [
+        {
+          "name": "Merge equal products",
+          "text": "Extend the last output run when the product repeats."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand both arrays",
+      "text": "Decoding first may blow up memory."
+    },
+    {
+      "name": "Walk runs together",
+      "text": "Process overlapping lengths directly without expanding."
+    }
+  ]
+}

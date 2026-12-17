@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2127",
+  "patterns": [
+    {
+      "name": "Functional graph",
+      "text": "Each employee has one favourite, so every component is a cycle with trees feeding in.",
+      "subpatterns": [
+        {
+          "name": "Mutual pairs plus tails",
+          "text": "Two-cycles can be extended by the longest chain into each end, and all such groups combine."
+        },
+        {
+          "name": "Large cycle",
+          "text": "A cycle longer than two must sit alone at the table."
+        }
+      ]
+    },
+    {
+      "name": "Topological peeling",
+      "text": "Remove indegree-zero nodes repeatedly to leave only cycles and record chain depths."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try seatings",
+      "text": "Permutations are hopeless."
+    },
+    {
+      "name": "Peel trees",
+      "text": "Kahn style removal leaves cycles and gives chain lengths."
+    },
+    {
+      "name": "Combine cases",
+      "text": "Answer is max of the biggest cycle and the sum over all mutual pairs with tails."
+    }
+  ]
+}

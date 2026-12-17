@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1034",
+  "patterns": [
+    {
+      "name": "Component DFS",
+      "text": "Explore the connected same-colour component.",
+      "subpatterns": []
+    },
+    {
+      "name": "Border test",
+      "text": "A cell is border if on the edge or next to a different cell; recolour after DFS.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS",
+      "text": "Component."
+    },
+    {
+      "name": "Border",
+      "text": "Colour edges."
+    }
+  ]
+}

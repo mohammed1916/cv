@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1415",
+  "patterns": [
+    {
+      "name": "Backtracking enumeration",
+      "text": "Generate strings in order avoiding equal neighbours and stop at the k-th."
+    },
+    {
+      "name": "Counting skip",
+      "text": "Each block size is a power of two, so the k-th can be built directly."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Backtracking",
+      "text": "Generate happy strings in order until the k-th."
+    },
+    {
+      "name": "Counting skip",
+      "text": "Block sizes let you choose each letter directly."
+    }
+  ]
+}

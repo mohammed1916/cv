@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2361",
+  "similar": [
+    {
+      "number": 256,
+      "title": "Paint House",
+      "relation": "similar_to",
+      "pattern": "small-state DP per position"
+    },
+    {
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "relation": "similar_to",
+      "pattern": "linear DP choice per step"
+    }
+  ]
+}

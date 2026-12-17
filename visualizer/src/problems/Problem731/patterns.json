@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "731",
+  "patterns": [
+    {
+      "name": "Overlap list",
+      "text": "Store pairwise overlaps; a new booking fails if it hits any of them.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sweep line",
+      "text": "Alternatively add +1/-1 events and check the running maximum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List of bookings",
+      "text": "Store bookings and overlaps separately."
+    },
+    {
+      "name": "Reject double overlaps",
+      "text": "A booking fails if it hits a stored overlap."
+    },
+    {
+      "name": "Sweep line view",
+      "text": "A difference map with a running count generalises the check."
+    }
+  ]
+}

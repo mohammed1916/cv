@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "792",
+  "patterns": [
+    {
+      "name": "Bucket by next char",
+      "text": "Group words by the next character they wait for and advance them while scanning.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index lists plus binary search",
+      "text": "Jump to the next occurrence of each character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each word",
+      "text": "Scanning the string per word is slow."
+    },
+    {
+      "name": "Index lists",
+      "text": "Binary search the next position of each letter."
+    },
+    {
+      "name": "Bucket by next char",
+      "text": "Advance all words together in one pass."
+    }
+  ]
+}

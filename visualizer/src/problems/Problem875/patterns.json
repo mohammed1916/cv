@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "875",
+  "patterns": [
+    {
+      "name": "Binary search on answer",
+      "text": "Search the eating speed since feasibility is monotone in it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ceiling division check",
+      "text": "Sum hours per pile using rounded-up division and compare with the limit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try speeds",
+      "text": "Linear."
+    },
+    {
+      "name": "Binary search",
+      "text": "Find minimum."
+    },
+    {
+      "name": "Check",
+      "text": "Use ceiling sums."
+    }
+  ]
+}

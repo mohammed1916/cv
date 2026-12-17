@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1060",
+  "patterns": [
+    {
+      "name": "Missing count formula",
+      "text": "At index i the count of missing values is nums[i]-nums[0]-i.",
+      "subpatterns": [
+        {
+          "name": "Gap count",
+          "text": "The numbers missing before index i equal nums[i] - nums[0] - i."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on derived value",
+      "text": "Search the first index whose missing count reaches k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear walk",
+      "text": "Accumulate gaps between neighbours until k missing values are passed."
+    },
+    {
+      "name": "Binary search the gap",
+      "text": "Because the missing count grows with index, binary search finds the bracket directly."
+    }
+  ]
+}

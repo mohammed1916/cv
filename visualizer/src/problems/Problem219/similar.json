@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "219",
+  "similar": [
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "variation_of",
+      "pattern": "duplicate check"
+    },
+    {
+      "number": 220,
+      "title": "Contains Duplicate III",
+      "relation": "variation_of",
+      "pattern": "bucketed window"
+    }
+  ]
+}

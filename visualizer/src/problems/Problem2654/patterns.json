@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "2654",
+  "patterns": [
+    {
+      "name": "GCD propagation",
+      "text": "Replacing a neighbour by the gcd of a pair can spread a value of one across the whole array, one operation per element.",
+      "subpatterns": [
+        {
+          "name": "Existing ones",
+          "text": "If ones already exist, each remaining element needs exactly one operation."
+        }
+      ]
+    },
+    {
+      "name": "Shortest subarray with gcd one",
+      "text": "The first one must be created from the shortest contiguous segment whose gcd is one, costing its length minus one operations.",
+      "subpatterns": [
+        {
+          "name": "Running gcd from each start",
+          "text": "Extend from every left end while tracking the gcd until it becomes one."
+        }
+      ]
+    },
+    {
+      "name": "Impossibility check",
+      "text": "If the gcd of the entire array exceeds one, no sequence of operations can ever produce a one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count ones",
+      "text": "Handle the easy case where ones exist and the answer is the number of non-ones."
+    },
+    {
+      "name": "Global gcd test",
+      "text": "Return minus one when the whole array shares a factor above one."
+    },
+    {
+      "name": "Shortest gcd-one window",
+      "text": "Find the minimal segment to create the first one, then add n minus one operations to spread it."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2111",
+  "patterns": [
+    {
+      "name": "Split by residue",
+      "text": "Each index class mod k is independent."
+    },
+    {
+      "name": "Longest non-decreasing subsequence",
+      "text": "Keep the longest, change the rest.",
+      "subpatterns": [
+        {
+          "name": "Upper bound binary search",
+          "text": "Use upper bound for non-decreasing."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split chains",
+      "text": "k independent lists."
+    },
+    {
+      "name": "LIS per chain",
+      "text": "Changes = length minus LNDS."
+    }
+  ]
+}

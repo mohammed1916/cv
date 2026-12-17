@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "701",
+  "patterns": [
+    {
+      "name": "BST descent",
+      "text": "Compare the key with each node and go left or right until reaching an empty child slot.",
+      "subpatterns": []
+    },
+    {
+      "name": "Attach at leaf",
+      "text": "A new key can always be placed as a fresh leaf, so no rebalancing is needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild the tree",
+      "text": "Collecting values and rebuilding works but wastes the existing structure."
+    },
+    {
+      "name": "Descend by comparison",
+      "text": "Each comparison discards one subtree, so walk down to the empty slot."
+    },
+    {
+      "name": "Attach at the leaf",
+      "text": "The new node always fits as a leaf, so no rebalancing is needed."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "290",
+  "patterns": [
+    {
+      "name": "Bijection maps",
+      "text": "Keep forward and reverse maps and reject conflicts.",
+      "subpatterns": [
+        {
+          "name": "Two-way maps",
+          "text": "Pattern and words both map one-to-one."
+        }
+      ]
+    },
+    {
+      "name": "Length guard",
+      "text": "Different token counts fail immediately.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "One map",
+      "text": "Misses collisions."
+    },
+    {
+      "name": "Two maps",
+      "text": "Bijection."
+    },
+    {
+      "name": "Length guard",
+      "text": "Reject mismatched counts."
+    }
+  ]
+}

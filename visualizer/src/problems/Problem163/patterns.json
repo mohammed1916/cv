@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "163",
+  "patterns": [
+    {
+      "name": "Gap scanning",
+      "text": "Compare each value with the previous one plus one to find missing spans.",
+      "subpatterns": [
+        {
+          "name": "Gap between neighbours",
+          "text": "Each gap between values forms a missing range."
+        }
+      ]
+    },
+    {
+      "name": "Sentinel bounds",
+      "text": "Pad with lower-1 and upper+1 so edge gaps use the same rule.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Full enumeration",
+      "text": "Listing all numbers is slow."
+    },
+    {
+      "name": "Gap scan",
+      "text": "Compare neighbours."
+    },
+    {
+      "name": "Sentinel bounds",
+      "text": "Add bounds to handle edges."
+    }
+  ]
+}

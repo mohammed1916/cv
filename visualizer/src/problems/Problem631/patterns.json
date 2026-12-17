@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "631",
+  "patterns": [
+    {
+      "name": "Dependency graph",
+      "text": "Store formulas as references and recompute on read or propagate.",
+      "subpatterns": []
+    },
+    {
+      "name": "Range expansion",
+      "text": "Expand A1:B2 ranges into weighted cell counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute all",
+      "text": "Slow."
+    },
+    {
+      "name": "Dependency graph",
+      "text": "Track."
+    },
+    {
+      "name": "Range expansion",
+      "text": "Cells."
+    }
+  ]
+}

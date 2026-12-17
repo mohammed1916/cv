@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "13",
+  "patterns": [
+    {
+      "name": "Lookahead comparison",
+      "text": "If a symbol is smaller than the one after it, subtract it; otherwise add it. One pass with a single comparison per character is enough.",
+      "subpatterns": [
+        {
+          "name": "Smaller before larger subtracts",
+          "text": "A symbol worth less than its right neighbour is subtracted."
+        }
+      ]
+    },
+    {
+      "name": "Hash map of symbol values",
+      "text": "A lookup table from symbols to values keeps the per-character step constant and easy to verify.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum every symbol",
+      "text": "Plain addition miscounts subtractive pairs."
+    },
+    {
+      "name": "Pattern replacement",
+      "text": "Replacing known pairs first works but is clumsy."
+    },
+    {
+      "name": "Compare with the next symbol",
+      "text": "One left-to-right pass decides add or subtract."
+    }
+  ]
+}

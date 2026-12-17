@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "577",
+  "patterns": [
+    {
+      "name": "Left join",
+      "text": "Join employees to the bonus table with a left join so that employees with no bonus row stay in the result with a null bonus.",
+      "subpatterns": [
+        {
+          "name": "Join from employees side",
+          "text": "Starting from the employee table guarantees every person is considered once."
+        }
+      ]
+    },
+    {
+      "name": "Null-aware filter",
+      "text": "Filter with bonus below the threshold OR bonus IS NULL, because a plain comparison against null is unknown and would silently drop those employees.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Inner join",
+      "text": "An inner join drops employees without any bonus row, which loses valid answers."
+    },
+    {
+      "name": "Left join",
+      "text": "Switching to a left join keeps every employee with a possible null bonus."
+    },
+    {
+      "name": "Add null check",
+      "text": "Adding an explicit IS NULL condition returns the missing-bonus employees correctly."
+    }
+  ]
+}

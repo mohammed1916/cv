@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1141",
+  "similar": [
+    {
+      "number": 1142,
+      "title": "User Activity for the Past 30 Days II",
+      "relation": "variation_of",
+      "pattern": "same table"
+    },
+    {
+      "number": 1107,
+      "title": "New Users Daily Count",
+      "relation": "similar_to",
+      "pattern": "date window grouping"
+    }
+  ]
+}

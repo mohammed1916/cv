@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1761",
+  "patterns": [
+    {
+      "name": "Graph enumeration",
+      "text": "Check every edge and a third node to find triangles.",
+      "subpatterns": [
+        {
+          "name": "Adjacency matrix",
+          "text": "Constant-time edge tests."
+        }
+      ]
+    },
+    {
+      "name": "Degree arithmetic",
+      "text": "Trio degree is the degree sum minus six.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop over nodes",
+      "text": "Cubic but simple."
+    },
+    {
+      "name": "Loop over edges",
+      "text": "Only extend pairs that are connected."
+    }
+  ]
+}

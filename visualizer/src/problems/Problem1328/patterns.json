@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1328",
+  "patterns": [
+    {
+      "name": "First half change",
+      "text": "Change first non-'a' in first half.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fallback",
+      "text": "Otherwise set last char to 'b'.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "First half",
+      "text": "Change the first non-a."
+    },
+    {
+      "name": "Fallback",
+      "text": "Set the last letter to b."
+    }
+  ]
+}

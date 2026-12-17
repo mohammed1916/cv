@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "304",
+  "similar": [
+    {
+      "number": 303,
+      "title": "Range Sum Query - Immutable",
+      "relation": "variation_of",
+      "pattern": "1D prefix sums"
+    },
+    {
+      "number": 308,
+      "title": "Range Sum Query 2D - Mutable",
+      "relation": "variation_of",
+      "pattern": "2D sums with updates"
+    },
+    {
+      "number": 221,
+      "title": "Maximal Square",
+      "relation": "similar_to",
+      "pattern": "2D grid DP table"
+    }
+  ]
+}

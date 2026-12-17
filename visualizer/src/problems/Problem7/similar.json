@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "7",
+  "similar": [
+    { "number": 9, "title": "Palindrome Number", "relation": "similar_to", "pattern": "peeling decimal digits with division and remainder" },
+    { "number": 190, "title": "Reverse Bits", "relation": "similar_to", "pattern": "reversing a fixed-width value digit by digit" },
+    { "number": 29, "title": "Divide Two Integers", "relation": "similar_to", "pattern": "integer arithmetic that must stay inside a 32-bit range" }
+  ]
+}

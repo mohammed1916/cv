@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1813",
+  "patterns": [
+    {
+      "name": "Common prefix and suffix",
+      "text": "Match words from both ends.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try inserts",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Linear."
+    }
+  ]
+}

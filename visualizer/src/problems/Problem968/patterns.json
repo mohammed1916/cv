@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "968",
+  "patterns": [
+    {
+      "name": "Postorder state machine",
+      "text": "Each node reports covered, has camera, or needs coverage to its parent.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy at leaves parent",
+      "text": "Place cameras at parents of uncovered leaves, never on leaves.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Place cameras greedily",
+      "text": "Top-down choices are hard."
+    },
+    {
+      "name": "Postorder states",
+      "text": "Return covered, camera or needs-cover."
+    },
+    {
+      "name": "Greedy at parents",
+      "text": "Place a camera when a child needs one."
+    }
+  ]
+}

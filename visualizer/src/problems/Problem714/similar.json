@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "714",
+  "similar": [
+    {
+      "number": 122,
+      "title": "Best Time to Buy and Sell Stock II",
+      "relation": "variation_of",
+      "pattern": "unlimited trades state DP"
+    },
+    {
+      "number": 309,
+      "title": "Best Time to Buy and Sell Stock with Cooldown",
+      "relation": "similar_to",
+      "pattern": "holding/not-holding states"
+    }
+  ]
+}

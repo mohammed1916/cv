@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2745",
+  "patterns": [
+    {
+      "name": "Greedy alternation",
+      "text": "Alternate AA and BB blocks, using all of the smaller count plus one extra of the larger, then place every AB anywhere.",
+      "subpatterns": [
+        {
+          "name": "Balance rule",
+          "text": "If counts differ, the extra block can sit at one end only once."
+        }
+      ]
+    },
+    {
+      "name": "Closed-form length",
+      "text": "The answer is two times the sum of the chosen blocks, computed directly from the three counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all orderings",
+      "text": "Recursion over remaining blocks with memo works but is unnecessary."
+    },
+    {
+      "name": "Observe AB is free",
+      "text": "AB blocks never break the rule and can always be inserted."
+    },
+    {
+      "name": "Formula",
+      "text": "Using min of x and y, plus one when they differ, gives a constant-time answer."
+    }
+  ]
+}

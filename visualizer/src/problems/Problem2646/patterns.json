@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2646",
+  "patterns": [
+    {
+      "name": "Path frequency counting",
+      "text": "Count how often each node is used by trips.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tree DP halving",
+      "text": "Choose non-adjacent nodes to halve.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Count usage",
+      "text": "DFS each trip path."
+    },
+    {
+      "name": "Tree DP",
+      "text": "Take or skip node halving."
+    }
+  ]
+}

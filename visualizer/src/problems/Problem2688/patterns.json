@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "2688",
+  "patterns": [
+    {
+      "name": "Self-join or window lookahead",
+      "text": "Compare each purchase with the user's next purchase using LEAD or a self-join on the same user.",
+      "subpatterns": [
+        {
+          "name": "Next-row comparison",
+          "text": "LEAD over purchases ordered by date fetches the following purchase for each row."
+        }
+      ]
+    },
+    {
+      "name": "Within-window filter",
+      "text": "Keep users with any pair of purchases whose date gap is at most the allowed number of days.",
+      "subpatterns": [
+        {
+          "name": "Distinct users",
+          "text": "DISTINCT removes users who qualify through several pairs."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "A full self-join on user is correct but quadratic per user."
+    },
+    {
+      "name": "Only adjacent purchases",
+      "text": "Sorting by date means the smallest gap is always between neighbours, so LEAD suffices."
+    }
+  ]
+}

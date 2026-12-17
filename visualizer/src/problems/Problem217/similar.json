@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "217",
+  "similar": [
+    {
+      "number": 219,
+      "title": "Contains Duplicate II",
+      "relation": "variation_of",
+      "pattern": "distance-bounded"
+    },
+    {
+      "number": 220,
+      "title": "Contains Duplicate III",
+      "relation": "variation_of",
+      "pattern": "value and distance bounds"
+    }
+  ]
+}

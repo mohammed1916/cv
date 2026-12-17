@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2484",
+  "patterns": [
+    {
+      "name": "Fix the centre",
+      "text": "Choose the middle position and count matching digit pairs on both sides.",
+      "subpatterns": [
+        {
+          "name": "Pair counts",
+          "text": "Track counts of ordered digit pairs on the left and right."
+        }
+      ]
+    },
+    {
+      "name": "Prefix and suffix tables",
+      "text": "Precompute left pair counts and right pair counts per index."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Choosing five indices is far too slow."
+    },
+    {
+      "name": "Centre plus pairs",
+      "text": "Fixing the middle reduces it to matching 100 digit pairs."
+    },
+    {
+      "name": "Incremental tables",
+      "text": "Updating pair counts as the centre moves keeps it linear times 100."
+    }
+  ]
+}

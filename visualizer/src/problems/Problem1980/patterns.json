@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "number": "1980",
+  "patterns": [
+    {
+      "name": "Diagonal argument",
+      "text": "Flip the i-th bit of the i-th string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all strings",
+      "text": "Exponential."
+    },
+    {
+      "name": "Hash set search",
+      "text": "Check up to n+1 candidates."
+    },
+    {
+      "name": "Cantor diagonal",
+      "text": "Linear and guaranteed."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2736",
+  "similar": [
+    {
+      "number": 1847,
+      "title": "Closest Room",
+      "relation": "similar_to",
+      "pattern": "sort queries and items offline by one threshold"
+    },
+    {
+      "number": 1707,
+      "title": "Maximum XOR With an Element From Array",
+      "relation": "similar_to",
+      "pattern": "answer threshold queries in sorted order"
+    }
+  ]
+}

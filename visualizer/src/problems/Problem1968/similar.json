@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1968",
+  "similar": [
+    {
+      "number": 280,
+      "title": "Wiggle Sort",
+      "relation": "variation_of",
+      "pattern": "alternate small and large"
+    },
+    {
+      "number": 324,
+      "title": "Wiggle Sort II",
+      "relation": "similar_to",
+      "pattern": "interleave halves"
+    }
+  ]
+}

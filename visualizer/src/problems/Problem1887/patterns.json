@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1887",
+  "patterns": [
+    {
+      "name": "Sort and count levels",
+      "text": "Each element moves down once per distinct smaller value.",
+      "subpatterns": [
+        {
+          "name": "Rank accumulation",
+          "text": "Add the number of distinct value steps above the minimum."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate reductions",
+      "text": "Repeatedly reduce the max; slow."
+    },
+    {
+      "name": "Sorted rank sum",
+      "text": "Sum distinct-level indices in one pass."
+    }
+  ]
+}

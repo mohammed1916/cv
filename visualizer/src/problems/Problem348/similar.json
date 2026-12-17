@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "number": "348",
+  "similar": [
+    {
+      "number": 794,
+      "title": "Valid Tic-Tac-Toe State",
+      "relation": "similar_to",
+      "pattern": "tic-tac-toe rules"
+    },
+    {
+      "number": 1275,
+      "title": "Find Winner on a Tic Tac Toe Game",
+      "relation": "variation_of",
+      "pattern": "winner detection"
+    }
+  ]
+}
+

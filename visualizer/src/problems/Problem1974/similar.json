@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1974",
+  "similar": [
+    {
+      "number": 1320,
+      "title": "Minimum Distance to Type a Word Using Two Fingers",
+      "relation": "similar_to",
+      "pattern": "keyboard movement cost"
+    },
+    {
+      "number": 1662,
+      "title": "Check If Two String Arrays are Equivalent",
+      "relation": "similar_to",
+      "pattern": "character walk"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1053",
+  "similar": [
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "variation_of",
+      "pattern": "rightmost descent and swap"
+    },
+    {
+      "number": 556,
+      "title": "Next Greater Element III",
+      "relation": "similar_to",
+      "pattern": "permutation step on digits"
+    }
+  ]
+}

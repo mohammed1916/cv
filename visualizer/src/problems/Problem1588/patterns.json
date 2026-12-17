@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "1588",
+  "patterns": [
+    {
+      "name": "Contribution technique",
+      "text": "Instead of enumerating subarrays, count how many odd-length subarrays include each element and add value times count.",
+      "subpatterns": [
+        {
+          "name": "Left and right choices",
+          "text": "An element at index i has i+1 possible starts and n-i possible ends."
+        },
+        {
+          "name": "Odd-length half",
+          "text": "Roughly half of those start-end pairs give odd length, computed as (count+1)/2."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Prefix sums let each subarray sum be read in constant time, giving a simpler quadratic alternative.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Summing every odd-length subarray element by element is cubic."
+    },
+    {
+      "name": "Prefix-sum subarrays",
+      "text": "Prefix sums reduce each subarray to a constant-time difference, giving quadratic time."
+    },
+    {
+      "name": "Per-element contribution",
+      "text": "Counting odd-length subarrays covering each index produces a linear-time formula."
+    }
+  ]
+}

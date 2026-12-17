@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1813",
+  "similar": [
+    {
+      "number": 14,
+      "title": "Longest Common Prefix",
+      "relation": "similar_to",
+      "pattern": "prefix"
+    },
+    {
+      "number": 1790,
+      "title": "Check if One String Swap Can Make Strings Equal",
+      "relation": "similar_to",
+      "pattern": "string comparison"
+    }
+  ]
+}

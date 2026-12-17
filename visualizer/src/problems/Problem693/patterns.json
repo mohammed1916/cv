@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "693",
+  "patterns": [
+    {
+      "name": "Shift xor trick",
+      "text": "n xor (n>>1) is all ones exactly for alternating bits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Power of two test",
+      "text": "Check x & (x+1) == 0 for an all-ones value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check bits",
+      "text": "Loop."
+    },
+    {
+      "name": "Shift xor",
+      "text": "Trick."
+    },
+    {
+      "name": "Power test",
+      "text": "All ones."
+    }
+  ]
+}

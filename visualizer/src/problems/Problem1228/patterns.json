@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1228",
+  "patterns": [
+    {
+      "name": "Expected step",
+      "text": "Common difference is (last minus first) over the length.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search",
+      "text": "Find the first index whose value differs from the expected term.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Step",
+      "text": "Compute the expected difference."
+    },
+    {
+      "name": "Binary search",
+      "text": "Locate the missing term."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2537",
+  "patterns": [
+    {
+      "name": "Sliding window",
+      "text": "Expand right and shrink while the window has enough pairs."
+    },
+    {
+      "name": "Pair count update",
+      "text": "Adding a value adds as many pairs as its current count."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Counting pairs for each subarray is quadratic."
+    },
+    {
+      "name": "Window with counts",
+      "text": "Monotonic pair counts give linear time."
+    }
+  ]
+}

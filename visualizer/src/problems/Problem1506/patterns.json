@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1506",
+  "patterns": [
+    {
+      "name": "Value cancellation",
+      "text": "Sum of all values minus sum of children values leaves the root.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Set of children",
+      "text": "Root is not a child; O(n) space."
+    },
+    {
+      "name": "Sum trick",
+      "text": "O(1) space."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1384",
+  "patterns": [
+    {
+      "name": "Split ranges by year",
+      "text": "Intersect each sale period with each calendar year."
+    },
+    {
+      "name": "Day count multiply",
+      "text": "Multiply overlapping days by the daily average."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split by year",
+      "text": "Intersect each sale period with each calendar year."
+    },
+    {
+      "name": "Multiply days",
+      "text": "Overlapping days times the daily amount gives that year's total."
+    }
+  ]
+}

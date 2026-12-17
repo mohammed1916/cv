@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "779",
+  "similar": [
+    {
+      "number": 1545,
+      "title": "Find Kth Bit in Nth Binary String",
+      "relation": "similar_to",
+      "pattern": "recursive string structure"
+    },
+    {
+      "number": 191,
+      "title": "Number of 1 Bits",
+      "relation": "similar_to",
+      "pattern": "popcount trick"
+    }
+  ]
+}

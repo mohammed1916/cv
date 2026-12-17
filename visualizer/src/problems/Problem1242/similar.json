@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1242",
+  "similar": [
+    {
+      "number": 1236,
+      "title": "Web Crawler",
+      "relation": "variation_of",
+      "pattern": "single-threaded crawl"
+    },
+    {
+      "number": 1188,
+      "title": "Design Bounded Blocking Queue",
+      "relation": "similar_to",
+      "pattern": "thread-safe structures"
+    }
+  ]
+}

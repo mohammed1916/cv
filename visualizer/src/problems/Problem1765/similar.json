@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1765",
+  "similar": [
+    {
+      "number": 542,
+      "title": "01 Matrix",
+      "relation": "variation_of",
+      "pattern": "multi-source BFS distances"
+    },
+    {
+      "number": 994,
+      "title": "Rotting Oranges",
+      "relation": "similar_to",
+      "pattern": "multi-source BFS"
+    }
+  ]
+}

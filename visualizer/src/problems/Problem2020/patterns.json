@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "2020",
+  "patterns": [
+    {
+      "name": "Join on date range",
+      "text": "Find active subscriptions without streams.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Date filter",
+      "text": "Keep subscriptions active in 2021."
+    },
+    {
+      "name": "Anti-join",
+      "text": "Left join streams and keep nulls."
+    }
+  ]
+}

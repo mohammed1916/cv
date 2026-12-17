@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1793",
+  "similar": [
+    {
+      "number": 84,
+      "title": "Largest Rectangle in Histogram",
+      "relation": "variation_of",
+      "pattern": "min times width"
+    },
+    {
+      "number": 1856,
+      "title": "Maximum Subarray Min-Product",
+      "relation": "similar_to",
+      "pattern": "minimum based score"
+    }
+  ]
+}

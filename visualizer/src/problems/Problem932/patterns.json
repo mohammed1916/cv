@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "932",
+  "patterns": [
+    {
+      "name": "Divide and conquer",
+      "text": "Odd half then even half avoids middle averages.",
+      "subpatterns": []
+    },
+    {
+      "name": "Affine mapping",
+      "text": "Map a smaller solution through 2x-1 and 2x.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Permutations."
+    },
+    {
+      "name": "Divide",
+      "text": "Construct recursively."
+    }
+  ]
+}

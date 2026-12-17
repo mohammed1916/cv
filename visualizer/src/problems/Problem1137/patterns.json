@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1137",
+  "patterns": [
+    {
+      "name": "Rolling variables",
+      "text": "Keep the last three terms only.",
+      "subpatterns": []
+    },
+    {
+      "name": "Iterative recurrence",
+      "text": "Build upward from base cases.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion",
+      "text": "Plain recursion repeats subproblems."
+    },
+    {
+      "name": "Rolling variables",
+      "text": "Build upward keeping only the last three terms."
+    }
+  ]
+}

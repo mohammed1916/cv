@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1112",
+  "patterns": [
+    {
+      "name": "Window row number",
+      "text": "Rank by grade desc, course asc per student and keep rank 1.",
+      "subpatterns": []
+    },
+    {
+      "name": "Max then min tie-break",
+      "text": "Alternatively join to per-student max grade and take min course.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rank grades",
+      "text": "Order each student's grades by value then course id."
+    },
+    {
+      "name": "Take first",
+      "text": "Keep the top row per student."
+    }
+  ]
+}

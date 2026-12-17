@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1380",
+  "patterns": [
+    {
+      "name": "Row min and column max",
+      "text": "Precompute each row's minimum and each column's maximum."
+    },
+    {
+      "name": "Intersection test",
+      "text": "A cell qualifies if it equals both. Its value must be the minimum of its row and the maximum of its column."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each cell fully",
+      "text": "Scanning row and column per cell repeats work."
+    },
+    {
+      "name": "Precompute row min and column max",
+      "text": "Store extremes once so each cell is tested in constant time."
+    }
+  ]
+}

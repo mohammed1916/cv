@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "923",
+  "patterns": [
+    {
+      "name": "Value counting",
+      "text": "Count each value and enumerate value triples.",
+      "subpatterns": []
+    },
+    {
+      "name": "Combinatorics",
+      "text": "Use binomial counts when values repeat.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "All triples."
+    },
+    {
+      "name": "Count",
+      "text": "Use combinatorics."
+    }
+  ]
+}

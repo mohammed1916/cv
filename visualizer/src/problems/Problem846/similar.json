@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "846",
+  "similar": [
+    {
+      "number": 1296,
+      "title": "Divide Array in Sets of K Consecutive Numbers",
+      "relation": "variation_of",
+      "pattern": "same problem"
+    },
+    {
+      "number": 659,
+      "title": "Split Array into Consecutive Subsequences",
+      "relation": "similar_to",
+      "pattern": "consecutive grouping"
+    }
+  ]
+}

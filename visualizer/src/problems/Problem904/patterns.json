@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "904",
+  "patterns": [
+    {
+      "name": "Sliding window",
+      "text": "Grow the right edge and shrink when more than two types appear.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count map",
+      "text": "Track counts per type to know when one leaves the window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Check all."
+    },
+    {
+      "name": "Window",
+      "text": "Track two types."
+    }
+  ]
+}

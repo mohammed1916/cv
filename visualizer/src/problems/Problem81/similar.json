@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "number": "81",
+  "similar": [
+    { "number": 33, "title": "Search in Rotated Sorted Array", "relation": "variation_of", "pattern": "binary search that first finds which half is sorted" },
+    { "number": 154, "title": "Find Minimum in Rotated Sorted Array II", "relation": "similar_to", "pattern": "rotated array with duplicates, where equal ends need shrinking" },
+    { "number": 153, "title": "Find Minimum in Rotated Sorted Array", "relation": "similar_to", "pattern": "binary search on a rotated sorted array" }
+  ]
+}

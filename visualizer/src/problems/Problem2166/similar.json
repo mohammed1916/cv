@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2166",
+  "similar": [
+    {
+      "number": 705,
+      "title": "Design HashSet",
+      "relation": "similar_to",
+      "pattern": "data structure design"
+    }
+  ]
+}

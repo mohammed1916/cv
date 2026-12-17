@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2456",
+  "patterns": [
+    {
+      "name": "Hash aggregation",
+      "text": "Accumulate total views per creator and remember each creator's best video.",
+      "subpatterns": [
+        {
+          "name": "Best item per group",
+          "text": "Keep the video with most views, breaking ties by smaller id."
+        }
+      ]
+    },
+    {
+      "name": "Max selection with ties",
+      "text": "Find the highest total and return every creator reaching it."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group then rescan",
+      "text": "Collecting all videos per creator before analysing them uses extra passes and memory."
+    },
+    {
+      "name": "Single-pass aggregates",
+      "text": "Updating totals and best video while reading each record gives the answer in one pass."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2534",
+  "patterns": [
+    {
+      "name": "Two queues",
+      "text": "Keep separate queues for people entering and exiting."
+    },
+    {
+      "name": "Priority simulation",
+      "text": "Apply the rule that depends on how the door was used in the previous second."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate second by second",
+      "text": "Following the rules each second is correct."
+    },
+    {
+      "name": "Skip idle time",
+      "text": "Jumping to the next arrival avoids wasted iterations."
+    }
+  ]
+}

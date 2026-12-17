@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "2124",
+  "patterns": [
+    {
+      "name": "Order check",
+      "text": "The string is valid exactly when no b is ever followed by an a."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track seen b",
+      "text": "Remember whether a b appeared, fail on any later a."
+    },
+    {
+      "name": "Adjacent shortcut",
+      "text": "Searching for the pair 'ba' gives the same answer."
+    }
+  ]
+}

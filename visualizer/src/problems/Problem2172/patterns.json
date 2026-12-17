@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2172",
+  "patterns": [
+    {
+      "name": "Bitmask DP",
+      "text": "Slots duplicated twice; mask marks taken positions.",
+      "subpatterns": [
+        {
+          "name": "Base-3 alternative",
+          "text": "Encode each slot's fill count."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Mask over 2*slots",
+      "text": "Assign numbers in order to free positions."
+    },
+    {
+      "name": "Memoise",
+      "text": "Each mask solved once."
+    }
+  ]
+}

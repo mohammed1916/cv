@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": "1745",
+  "patterns": [
+    {
+      "name": "Palindrome table",
+      "text": "isPal[i][j] precomputed."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each split",
+      "text": "O(n^3)."
+    },
+    {
+      "name": "Table + two cuts",
+      "text": "O(n^2)."
+    }
+  ]
+}

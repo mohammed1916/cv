@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1856",
+  "similar": [
+    {
+      "number": 84,
+      "title": "Largest Rectangle in Histogram",
+      "relation": "variation_of",
+      "pattern": "each bar as the minimum of its widest span"
+    },
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "similar_to",
+      "pattern": "monotonic stack spans for minimums"
+    },
+    {
+      "number": 1950,
+      "title": "Maximum of Minimum Values in All Subarrays",
+      "relation": "similar_to",
+      "pattern": "span where an element is the minimum"
+    }
+  ]
+}

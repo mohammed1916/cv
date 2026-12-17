@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "649",
+  "patterns": [
+    {
+      "name": "Two queues of indices",
+      "text": "Compare front indices; the winner re-enters with index plus n.",
+      "subpatterns": []
+    },
+    {
+      "name": "Round simulation",
+      "text": "Continue until one party queue empties.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Slow."
+    },
+    {
+      "name": "Index queues",
+      "text": "Two sides."
+    },
+    {
+      "name": "Rounds",
+      "text": "Re-enqueue."
+    }
+  ]
+}

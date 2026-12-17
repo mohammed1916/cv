@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "712",
+  "patterns": [
+    {
+      "name": "Two-string DP",
+      "text": "dp[i][j] holds the cheapest cost to equalise prefixes of both strings.",
+      "subpatterns": [
+        {
+          "name": "Memoised prefix recursion",
+          "text": "Cache cost by the pair of prefix lengths."
+        },
+        {
+          "name": "Rolling DP rows",
+          "text": "Keep only the previous row of the table."
+        }
+      ]
+    },
+    {
+      "name": "Weighted deletion",
+      "text": "Deleting a character costs its code value instead of one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all deletions",
+      "text": "Exploring every deletion subset is exponential."
+    },
+    {
+      "name": "Prefix-pair recursion",
+      "text": "The cost depends only on the two prefix lengths, so memoise that pair."
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "Fill the 2D table, adding character codes for deletions."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "833",
+  "patterns": [
+    {
+      "name": "Mark valid replacements",
+      "text": "Record matches by original index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Build left to right",
+      "text": "Copy or replace while scanning.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Replace while scanning",
+      "text": "Shifts break indices."
+    },
+    {
+      "name": "Mark matches",
+      "text": "Record valid replacements."
+    },
+    {
+      "name": "Build output",
+      "text": "Assemble left to right."
+    }
+  ]
+}

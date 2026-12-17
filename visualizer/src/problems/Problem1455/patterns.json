@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1455",
+  "patterns": [
+    {
+      "name": "Word scan",
+      "text": "Split the sentence and test each word in order.",
+      "subpatterns": [
+        {
+          "name": "Prefix check",
+          "text": "Compare the first characters of the word to the search word."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split into words",
+      "text": "Words are the unit we test and index."
+    },
+    {
+      "name": "First prefix match",
+      "text": "Return the 1-based index of the first word starting with the search word."
+    }
+  ]
+}

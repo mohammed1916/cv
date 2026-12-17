@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2115",
+  "patterns": [
+    {
+      "name": "Topological sort",
+      "text": "Ingredients are dependencies of recipes.",
+      "subpatterns": [
+        {
+          "name": "Kahn's queue",
+          "text": "Start from supplies."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeat scanning",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Indegree queue",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2542",
+  "similar": [
+    {
+      "number": 1383,
+      "title": "Maximum Performance of a Team",
+      "relation": "variation_of",
+      "pattern": "sort by one key, heap the other"
+    }
+  ]
+}

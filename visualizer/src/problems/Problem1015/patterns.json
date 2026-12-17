@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "1015",
+  "patterns": [
+    {
+      "name": "Remainder recurrence",
+      "text": "Track only the remainder of the all-ones number as it grows.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pigeonhole bound",
+      "text": "If no zero remainder within k steps, it never appears.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build numbers",
+      "text": "Overflow."
+    },
+    {
+      "name": "Remainder",
+      "text": "Track modulo."
+    },
+    {
+      "name": "Pigeonhole",
+      "text": "Limit length."
+    }
+  ]
+}

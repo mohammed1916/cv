@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1131",
+  "patterns": [
+    {
+      "name": "Sign expansion",
+      "text": "Rewrite absolute values as max over sign combinations.",
+      "subpatterns": [
+        {
+          "name": "Sign cases",
+          "text": "Expanding absolute values gives four sign combinations."
+        }
+      ]
+    },
+    {
+      "name": "Max minus min",
+      "text": "For each sign pattern answer is max minus min of a linear form.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic enumeration of index pairs."
+    },
+    {
+      "name": "Max minus min",
+      "text": "For each sign case, the best pair is max minus min of a linear form."
+    }
+  ]
+}

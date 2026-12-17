@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1328",
+  "similar": [
+    {
+      "number": 680,
+      "title": "Valid Palindrome II",
+      "relation": "similar_to",
+      "pattern": "palindrome change"
+    },
+    {
+      "number": 1323,
+      "title": "Maximum 69 Number",
+      "relation": "similar_to",
+      "pattern": "greedy change"
+    }
+  ]
+}

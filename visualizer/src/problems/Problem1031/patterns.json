@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1031",
+  "patterns": [
+    {
+      "name": "Prefix sums",
+      "text": "Window sums are O(1) from prefix sums.",
+      "subpatterns": []
+    },
+    {
+      "name": "Best-left tracking",
+      "text": "For both orders, combine the current window with the best earlier window of the other length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Try splits."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Track best."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1073",
+  "similar": [
+    {
+      "number": 1017,
+      "title": "Convert to Base -2",
+      "relation": "variation_of",
+      "pattern": "negabinary arithmetic"
+    },
+    {
+      "number": 67,
+      "title": "Add Binary",
+      "relation": "similar_to",
+      "pattern": "digit-wise addition with carry"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "983",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "min cost DP"
+    },
+    {
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "relation": "similar_to",
+      "pattern": "interval coverage DP"
+    }
+  ]
+}

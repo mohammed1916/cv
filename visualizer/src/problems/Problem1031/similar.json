@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1031",
+  "similar": [
+    {
+      "number": 689,
+      "title": "Maximum Sum of 3 Non-Overlapping Subarrays",
+      "relation": "variation_of",
+      "pattern": "non-overlapping windows"
+    },
+    {
+      "number": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "relation": "similar_to",
+      "pattern": "best earlier value"
+    }
+  ]
+}

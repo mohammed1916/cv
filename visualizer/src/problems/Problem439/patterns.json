@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "439",
+  "patterns": [
+    {
+      "name": "Right-to-left stack",
+      "text": "Scanning the expression backwards and pushing values means that whenever a condition and question mark appear, its two branch results are already on top of the stack.",
+      "subpatterns": [
+        {
+          "name": "Resolve on question mark",
+          "text": "Pop the true and false values and push the one selected by the condition."
+        }
+      ]
+    },
+    {
+      "name": "Recursive descent",
+      "text": "The expression can also be parsed recursively by reading a condition, then the true branch up to its matching colon, then the false branch, because ternaries group to the right.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive descent",
+      "text": "Parse condition and branches recursively, carefully matching nested question marks and colons."
+    },
+    {
+      "name": "Find matching colon",
+      "text": "Count nested question marks to split branches correctly."
+    },
+    {
+      "name": "Backward stack scan",
+      "text": "Evaluate in one right-to-left pass with a stack, avoiding explicit matching."
+    }
+  ]
+}

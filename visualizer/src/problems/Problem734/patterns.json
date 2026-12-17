@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "734",
+  "patterns": [
+    {
+      "name": "Pair set",
+      "text": "Store each similar pair in a hash set in both directions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Positionwise check",
+      "text": "Compare words index by index after checking lengths match.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search pairs",
+      "text": "Scanning the pair list per word is slow."
+    },
+    {
+      "name": "Pair set",
+      "text": "Store pairs both ways in a set for constant checks."
+    },
+    {
+      "name": "Positionwise compare",
+      "text": "Require equal lengths then test each aligned word."
+    }
+  ]
+}

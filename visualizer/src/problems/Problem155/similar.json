@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "155",
+  "similar": [
+    {
+      "number": 716,
+      "title": "Max Stack",
+      "relation": "similar_to",
+      "pattern": "stack with extremum query"
+    },
+    {
+      "number": 232,
+      "title": "Implement Queue using Stacks",
+      "relation": "similar_to",
+      "pattern": "augmented stack design"
+    }
+  ]
+}

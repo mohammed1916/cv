@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "641",
+  "patterns": [
+    {
+      "name": "Ring buffer both ends",
+      "text": "Move front and rear indices with modulo on both sides.",
+      "subpatterns": []
+    },
+    {
+      "name": "Size tracking",
+      "text": "Keep a count for full and empty checks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List",
+      "text": "Shifts."
+    },
+    {
+      "name": "Ring buffer",
+      "text": "Ends."
+    },
+    {
+      "name": "Size tracking",
+      "text": "Simple."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "124",
+  "similar": [
+    {
+      "number": 543,
+      "title": "Diameter of Binary Tree",
+      "relation": "similar_to",
+      "pattern": "path through node"
+    },
+    {
+      "number": 687,
+      "title": "Longest Univalue Path",
+      "relation": "similar_to",
+      "pattern": "bent path via node"
+    }
+  ]
+}

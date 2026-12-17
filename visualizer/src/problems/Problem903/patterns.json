@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "903",
+  "patterns": [
+    {
+      "name": "Relative rank DP",
+      "text": "State tracks length and the rank of the last element among those placed.",
+      "subpatterns": [
+        {
+          "name": "Rank-indexed table",
+          "text": "State is the relative rank of the last element."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sum speedup",
+      "text": "Transitions sum a range, so prefix sums keep it quadratic.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Permute",
+      "text": "Exponential."
+    },
+    {
+      "name": "Rank DP",
+      "text": "Use relative order."
+    },
+    {
+      "name": "Prefix",
+      "text": "Speed up sums."
+    }
+  ]
+}

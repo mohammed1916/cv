@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "176",
+  "patterns": [
+    {
+      "name": "Distinct then offset",
+      "text": "Order distinct values descending and skip the first.",
+      "subpatterns": [
+        {
+          "name": "Second distinct value",
+          "text": "Skip one distinct value."
+        }
+      ]
+    },
+    {
+      "name": "Subquery to force null",
+      "text": "Wrap in a scalar subquery so an empty result returns null.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Order and limit",
+      "text": "Fails with duplicates."
+    },
+    {
+      "name": "Distinct offset",
+      "text": "Removes duplicates."
+    },
+    {
+      "name": "Wrap in subquery",
+      "text": "Returns null when missing."
+    }
+  ]
+}

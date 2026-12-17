@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "504",
+  "patterns": [
+    {
+      "name": "Repeated division",
+      "text": "Divide the number by seven repeatedly and collect the remainders, which are the base-seven digits from least to most significant, then reverse them.",
+      "subpatterns": [
+        {
+          "name": "Zero special case",
+          "text": "Zero produces no remainders in the loop, so it must return the digit zero directly."
+        }
+      ]
+    },
+    {
+      "name": "Sign handling",
+      "text": "Convert the absolute value and prefix a minus sign for negative inputs, since remainders of negative numbers behave inconsistently across languages.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect remainders",
+      "text": "Dividing by seven and storing remainders yields the digits in reverse order."
+    },
+    {
+      "name": "Reverse and handle sign",
+      "text": "Reversing the digits and adding a minus sign for negatives gives the final string."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1735",
+  "similar": [
+    {
+      "number": 1492,
+      "title": "The kth Factor of n",
+      "relation": "similar_to",
+      "pattern": "factorisation"
+    },
+    {
+      "number": 62,
+      "title": "Unique Paths",
+      "relation": "similar_to",
+      "pattern": "combinations"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "117",
+  "similar": [
+    {
+      "number": 116,
+      "title": "Populating Next Right Pointers in Each Node",
+      "relation": "variation_of",
+      "pattern": "perfect tree"
+    },
+    {
+      "number": 199,
+      "title": "Binary Tree Right Side View",
+      "relation": "similar_to",
+      "pattern": "per-level processing"
+    }
+  ]
+}

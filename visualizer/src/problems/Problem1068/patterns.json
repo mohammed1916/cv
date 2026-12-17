@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1068",
+  "patterns": [
+    {
+      "name": "Inner join on key",
+      "text": "Join sales to products to attach names to each sale row.",
+      "subpatterns": []
+    },
+    {
+      "name": "Projection",
+      "text": "Select only the columns needed after the join.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join rows",
+      "text": "Match each sale to its product record by key."
+    },
+    {
+      "name": "Project columns",
+      "text": "Return only the name, year and price fields."
+    }
+  ]
+}

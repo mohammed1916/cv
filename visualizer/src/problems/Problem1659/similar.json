@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1659",
+  "similar": [
+    {
+      "number": 1349,
+      "title": "Maximum Students Taking Exam",
+      "relation": "similar_to",
+      "pattern": "row-profile DP"
+    },
+    {
+      "number": 1411,
+      "title": "Number of Ways to Paint N × 3 Grid",
+      "relation": "similar_to",
+      "pattern": "row by row state DP"
+    }
+  ]
+}

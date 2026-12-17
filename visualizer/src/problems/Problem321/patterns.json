@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "321",
+  "patterns": [
+    {
+      "name": "Best subsequence of length k",
+      "text": "Use a monotonic stack that drops smaller digits while enough remain.",
+      "subpatterns": [
+        {
+          "name": "Best subsequence",
+          "text": "Pick k digits greedily."
+        }
+      ]
+    },
+    {
+      "name": "Greedy merge",
+      "text": "Merge two sequences by comparing remaining suffixes lexicographically.",
+      "subpatterns": []
+    },
+    {
+      "name": "Split enumeration",
+      "text": "Try every split of k between the two arrays and keep the largest result.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute",
+      "text": "Huge."
+    },
+    {
+      "name": "Per-array best",
+      "text": "Stack greedy."
+    },
+    {
+      "name": "Merge",
+      "text": "Split enumeration."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1179",
+  "similar": [
+    {
+      "number": 1193,
+      "title": "Monthly Transactions I",
+      "relation": "similar_to",
+      "pattern": "group by month"
+    },
+    {
+      "number": 1777,
+      "title": "Product's Price for Each Store",
+      "relation": "similar_to",
+      "pattern": "pivot rows to columns"
+    }
+  ]
+}

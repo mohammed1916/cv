@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "157",
+  "similar": [
+    {
+      "number": 158,
+      "title": "Read N Characters Given Read4 II - Call multiple times",
+      "relation": "variation_of",
+      "pattern": "buffered reads"
+    },
+    {
+      "number": 68,
+      "title": "Text Justification",
+      "relation": "similar_to",
+      "pattern": "fixed-width text handling"
+    }
+  ]
+}

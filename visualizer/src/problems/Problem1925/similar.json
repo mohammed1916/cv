@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1925",
+  "similar": [
+    {
+      "number": 633,
+      "title": "Sum of Square Numbers",
+      "relation": "similar_to",
+      "pattern": "square sums"
+    },
+    {
+      "number": 1577,
+      "title": "Number of Ways Where Square of Number Is Equal to Product of Two Numbers",
+      "relation": "similar_to",
+      "pattern": "counting square relations"
+    }
+  ]
+}

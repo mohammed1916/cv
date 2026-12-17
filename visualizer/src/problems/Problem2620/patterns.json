@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "2620",
+  "patterns": [
+    {
+      "name": "Closures",
+      "text": "An inner function captures a variable that persists between calls.",
+      "subpatterns": []
+    },
+    {
+      "name": "Post-increment",
+      "text": "Return the current value then increase it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Global variable",
+      "text": "Shared state leaks across counters."
+    },
+    {
+      "name": "Closure",
+      "text": "Each counter owns its own state."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "637",
+  "patterns": [
+    {
+      "name": "BFS by level",
+      "text": "Process one queue level at a time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Level aggregation",
+      "text": "Sum each level and divide by its size.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS sums",
+      "text": "Depth."
+    },
+    {
+      "name": "BFS levels",
+      "text": "Average."
+    }
+  ]
+}

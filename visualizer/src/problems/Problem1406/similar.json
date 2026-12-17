@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1406",
+  "similar": [
+    {
+      "number": 877,
+      "title": "Stone Game",
+      "relation": "similar_to",
+      "pattern": "two-player optimal play"
+    },
+    {
+      "number": 1140,
+      "title": "Stone Game II",
+      "relation": "similar_to",
+      "pattern": "game DP"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "1477",
+  "patterns": [
+    {
+      "name": "Sliding window on positives",
+      "text": "Find every subarray with sum target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Best-so-far prefix array",
+      "text": "best[i] stores the shortest valid subarray ending by i.",
+      "subpatterns": [
+        {
+          "name": "Combine at right start",
+          "text": "When a window ends, pair it with best before its start."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs of subarrays",
+      "text": "Too slow."
+    },
+    {
+      "name": "Find candidates",
+      "text": "Window gives all target subarrays."
+    },
+    {
+      "name": "Prefix best",
+      "text": "Combine each with the best non-overlapping one to its left."
+    }
+  ]
+}

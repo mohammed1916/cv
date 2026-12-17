@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "1829",
+  "similar": [
+    {
+      "number": 1803,
+      "title": "Count Pairs With XOR in a Range",
+      "relation": "similar_to",
+      "pattern": "XOR"
+    },
+    {
+      "number": 421,
+      "title": "Maximum XOR of Two Numbers in an Array",
+      "relation": "similar_to",
+      "pattern": "XOR"
+    }
+  ]
+}

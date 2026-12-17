@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1516",
+  "patterns": [
+    {
+      "name": "Tree re-linking",
+      "text": "Detach and reattach subtrees.",
+      "subpatterns": [
+        {
+          "name": "Descendant case",
+          "text": "If new parent is in subtree, reattach it first."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find parents",
+      "text": "Locate both nodes."
+    },
+    {
+      "name": "Handle cases",
+      "text": "Direct move or descendant fix."
+    }
+  ]
+}

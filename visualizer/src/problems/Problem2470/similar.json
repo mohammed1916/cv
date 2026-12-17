@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2470",
+  "similar": [
+    {
+      "number": 2447,
+      "title": "Number of Subarrays With GCD Equal to K",
+      "relation": "variation_of",
+      "pattern": "enumerate subarrays with a running aggregate"
+    }
+  ]
+}

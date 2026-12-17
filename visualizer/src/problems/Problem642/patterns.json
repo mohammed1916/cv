@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "642",
+  "patterns": [
+    {
+      "name": "Trie with counts",
+      "text": "Insert sentences into a trie and walk it as characters arrive.",
+      "subpatterns": []
+    },
+    {
+      "name": "Top-k ranking",
+      "text": "Sort candidates by frequency then lexicographic order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all",
+      "text": "Slow."
+    },
+    {
+      "name": "Trie with counts",
+      "text": "Prefix."
+    },
+    {
+      "name": "Top-k",
+      "text": "Rank."
+    }
+  ]
+}

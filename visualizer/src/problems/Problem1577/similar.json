@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1577",
+  "similar": [
+    {
+      "number": 1726,
+      "title": "Tuple with Same Product",
+      "relation": "similar_to",
+      "pattern": "counting pairs by product with a hash map"
+    }
+  ]
+}

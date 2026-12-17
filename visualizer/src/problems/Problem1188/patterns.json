@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1188",
+  "patterns": [
+    {
+      "name": "Condition variables",
+      "text": "Producers wait while full and consumers wait while empty.",
+      "subpatterns": []
+    },
+    {
+      "name": "Semaphores pair",
+      "text": "Use counting semaphores for free slots and filled slots plus a mutex.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Lock and conditions",
+      "text": "Wait when full or empty."
+    },
+    {
+      "name": "Semaphores",
+      "text": "Use permits for capacity and items."
+    }
+  ]
+}

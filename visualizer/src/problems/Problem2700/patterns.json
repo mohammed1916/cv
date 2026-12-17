@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2700",
+  "patterns": [
+    {
+      "name": "Recursive structural diff",
+      "text": "Walk both objects together, recursing into shared keys whose values are both objects or arrays.",
+      "subpatterns": [
+        {
+          "name": "Shared keys only",
+          "text": "Keys present in only one object are ignored."
+        },
+        {
+          "name": "Leaf pair output",
+          "text": "Differing primitives are recorded as a two-element array of old and new values."
+        }
+      ]
+    },
+    {
+      "name": "Type checks",
+      "text": "Values of different types, or arrays versus objects, are treated as leaf differences rather than recursed into.",
+      "subpatterns": [
+        {
+          "name": "Prune empty results",
+          "text": "Subtrees with no differences are omitted from the output."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare stringified values",
+      "text": "JSON string comparison detects difference but not where it is."
+    },
+    {
+      "name": "Recurse on shared keys",
+      "text": "Descending into common keys locates differing leaves."
+    },
+    {
+      "name": "Prune and type-guard",
+      "text": "Dropping empty subdiffs and treating type mismatches as leaves gives the exact required shape."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2384",
+  "similar": [
+    {
+      "number": 409,
+      "title": "Longest Palindrome",
+      "relation": "variation_of",
+      "pattern": "build a palindrome from letter counts"
+    },
+    {
+      "number": 179,
+      "title": "Largest Number",
+      "relation": "similar_to",
+      "pattern": "arranging digits for the largest value"
+    }
+  ]
+}

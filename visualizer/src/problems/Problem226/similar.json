@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "226",
+  "similar": [
+    {
+      "number": 101,
+      "title": "Symmetric Tree",
+      "relation": "similar_to",
+      "pattern": "mirror trees"
+    },
+    {
+      "number": 100,
+      "title": "Same Tree",
+      "relation": "similar_to",
+      "pattern": "tree recursion"
+    }
+  ]
+}

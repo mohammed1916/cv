@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2131",
+  "patterns": [
+    {
+      "name": "Counting pairs",
+      "text": "Each word pairs with its reversed form, using min of the two counts."
+    },
+    {
+      "name": "Centre word",
+      "text": "One leftover word with equal letters can sit in the middle."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count words",
+      "text": "Hash map of two-letter words."
+    },
+    {
+      "name": "Pair reverses",
+      "text": "Add four letters per matched pair."
+    },
+    {
+      "name": "Add centre",
+      "text": "Use one unpaired doubled word if any."
+    }
+  ]
+}

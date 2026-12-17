@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "598",
+  "similar": [
+    {
+      "number": 370,
+      "title": "Range Addition",
+      "relation": "similar_to",
+      "pattern": "range updates"
+    },
+    {
+      "number": 1109,
+      "title": "Corporate Flight Bookings",
+      "relation": "similar_to",
+      "pattern": "range update reasoning"
+    }
+  ]
+}

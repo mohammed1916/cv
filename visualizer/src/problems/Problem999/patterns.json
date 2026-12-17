@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "999",
+  "patterns": [
+    {
+      "name": "Directional ray scan",
+      "text": "Walk four directions from the rook, stopping at the first piece.",
+      "subpatterns": []
+    },
+    {
+      "name": "Locate start",
+      "text": "Find the rook cell first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan board",
+      "text": "Find rook."
+    },
+    {
+      "name": "Rays",
+      "text": "Check four directions."
+    }
+  ]
+}

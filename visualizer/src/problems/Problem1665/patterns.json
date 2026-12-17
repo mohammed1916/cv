@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "1665",
+  "patterns": [
+    {
+      "name": "Sort by slack",
+      "text": "Do tasks with large minimum-minus-cost first."
+    },
+    {
+      "name": "Binary search on answer",
+      "text": "Feasibility check alternative."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Exchange argument",
+      "text": "Order by minimum-actual descending."
+    },
+    {
+      "name": "Accumulate requirement",
+      "text": "Single pass computing needed start energy."
+    }
+  ]
+}

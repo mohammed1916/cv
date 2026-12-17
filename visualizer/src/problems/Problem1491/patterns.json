@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "number": "1491",
+  "patterns": [
+    {
+      "name": "Single-pass extremes",
+      "text": "Track sum, min and max together.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort",
+      "text": "Drop ends."
+    },
+    {
+      "name": "One pass",
+      "text": "Subtract min and max from total."
+    }
+  ]
+}

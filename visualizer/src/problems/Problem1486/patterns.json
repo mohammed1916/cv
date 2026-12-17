@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "number": "1486",
+  "patterns": [
+    {
+      "name": "XOR accumulation",
+      "text": "XOR each generated term.",
+      "subpatterns": [
+        {
+          "name": "Closed form",
+          "text": "Use XOR prefix patterns for O(1)."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate",
+      "text": "Generate and XOR terms."
+    },
+    {
+      "name": "Formula",
+      "text": "Use the periodic XOR of 0..n."
+    }
+  ]
+}

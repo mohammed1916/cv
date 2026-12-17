@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "441",
+  "patterns": [
+    {
+      "name": "Triangular numbers",
+      "text": "Completing k rows needs k times k plus one over two coins, so the answer is the largest k whose triangular number does not exceed the total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search or formula",
+      "text": "The triangular condition is monotone in k, so binary search works, and solving the quadratic gives a closed form when overflow and rounding are handled carefully.",
+      "subpatterns": [
+        {
+          "name": "Integer square root",
+          "text": "Compute the formula with an exact integer square root to avoid floating-point error."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate rows",
+      "text": "Subtract one, two, three coins and so on until the remainder is too small, which is order square root of n."
+    },
+    {
+      "name": "Binary search the rows",
+      "text": "Search k over the monotone triangular sums in logarithmic time."
+    },
+    {
+      "name": "Closed formula",
+      "text": "Solve the quadratic directly for constant time with careful rounding."
+    }
+  ]
+}

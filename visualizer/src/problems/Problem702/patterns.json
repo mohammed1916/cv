@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "702",
+  "patterns": [
+    {
+      "name": "Exponential bound search",
+      "text": "Double the right boundary until it passes the target, giving a finite range.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search",
+      "text": "Halve the bracketed range by comparing the middle value with the target.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear probe",
+      "text": "Reading cells one by one finds the target but ignores sortedness."
+    },
+    {
+      "name": "Double the bound",
+      "text": "Grow the right edge exponentially until it passes the target."
+    },
+    {
+      "name": "Binary search inside",
+      "text": "Within the found bracket a normal binary search finishes in logarithmic time."
+    }
+  ]
+}

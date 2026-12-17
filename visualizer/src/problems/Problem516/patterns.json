@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "number": "516",
+  "patterns": [
+    {
+      "name": "Interval DP",
+      "text": "Define dp over substring ranges: matching ends add two to the inner answer, otherwise take the better of dropping either end.",
+      "subpatterns": [
+        {
+          "name": "Fill by length",
+          "text": "Process shorter ranges before longer ones so inner answers are ready."
+        },
+        {
+          "name": "Single row rolling",
+          "text": "Iterate the left index downward and keep one row to cut memory to linear."
+        }
+      ]
+    },
+    {
+      "name": "LCS with reverse",
+      "text": "The longest palindromic subsequence equals the longest common subsequence of the string and its reverse, reusing a familiar table.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Checking every subsequence for being a palindrome takes exponential time."
+    },
+    {
+      "name": "Memoise on range",
+      "text": "Recursion on left and right indices with caching solves each range once."
+    },
+    {
+      "name": "Bottom-up interval table",
+      "text": "Filling by increasing length gives quadratic time without recursion."
+    },
+    {
+      "name": "Rolling one dimension",
+      "text": "Keeping only the previous row reduces space to linear."
+    }
+  ]
+}

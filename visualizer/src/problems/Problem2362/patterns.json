@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2362",
+  "patterns": [
+    {
+      "name": "Aggregate then rank",
+      "text": "Compute each invoice total by joining purchases with prices, then pick the highest total with the smallest id.",
+      "subpatterns": [
+        {
+          "name": "Order and limit",
+          "text": "Sorting by total descending and id ascending isolates one invoice."
+        }
+      ]
+    },
+    {
+      "name": "Join for detail rows",
+      "text": "Join the chosen invoice back to its purchases to list each product line and cost."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Print all invoices",
+      "text": "Listing all lines does not identify the required invoice."
+    },
+    {
+      "name": "Total per invoice",
+      "text": "Summing quantity times price per invoice exposes the ranking value."
+    },
+    {
+      "name": "Filter to the best invoice",
+      "text": "A subquery or CTE picks the winner, and a final join outputs its lines."
+    }
+  ]
+}

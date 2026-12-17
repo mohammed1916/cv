@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "1092",
+  "patterns": [
+    {
+      "name": "LCS table",
+      "text": "Compute longest common subsequence lengths.",
+      "subpatterns": [
+        {
+          "name": "LCS table",
+          "text": "The common subsequence is written once in the supersequence."
+        }
+      ]
+    },
+    {
+      "name": "Backtrack merge",
+      "text": "Walk the table backward, emitting shared chars once and others individually.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute LCS",
+      "text": "Fill a longest-common-subsequence table."
+    },
+    {
+      "name": "Backtrack merge",
+      "text": "Walk the table backward, emitting shared letters once and others individually."
+    }
+  ]
+}

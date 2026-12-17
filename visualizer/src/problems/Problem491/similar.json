@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "491",
+  "similar": [
+    {
+      "number": 90,
+      "title": "Subsets II",
+      "relation": "similar_to",
+      "pattern": "duplicate-free subset generation"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "non-decreasing ordering"
+    }
+  ]
+}
