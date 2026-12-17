@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /Volumes/S/Development/a/competitive_programming_visualisations/visualizer; sed -n 70,110p src/problems/Problem3880/algorithm.js; sed -n 50,120p src/problems/Problem3880/algorithm.test.mjs; cat src/problems/Problem3880/meta.js; cat src/components/shared/AlgorithmWorkspace.jsx | head -120; grep -n 'Constraints' -A12 solution/3300-3399/3369*/README_EN.md; cat src/components/shared/SvgViewport.jsx | head -30; cat src/components/shared/RootedTreeDiagram.css; grep -n 'is-active\\\\|data-role' -r src/components/shared/AlgorithmWorkspace.css | head -20; grep -n 'export' src/components/shared/treeLayout.js; sed -n 120,200p solution/3900-3999/3973*/README_EN.md | grep -n 'Example 3' )",
+      "Bash(/Users/MohammedIbrahim/.nvm/versions/node/v24.22.1/bin/node /private/tmp/claude-502/-Volumes-S-Development-a-competitive-programming-visualisations-visualizer/6986ac26-827a-43c7-bd01-b0f1290980ea/scratchpad/jsx-syntax-check.cjs)",
+      "Bash(python3 \"/private/tmp/claude-502/-Volumes-S-Development-a-competitive-programming-visualisations-visualizer/6986ac26-827a-43c7-bd01-b0f1290980ea/scratchpad/refs.py\" 1152 1166 1244 1429 1500 1586 3086 3207 3225 3277 3311 3348 3357 3414 3424 3435)",
+      "Bash(python3 \"/private/tmp/claude-502/-Volumes-S-Development-a-competitive-programming-visualisations-visualizer/6986ac26-827a-43c7-bd01-b0f1290980ea/scratchpad/refs.py\" 3441 3449 3458 3478 3480 3486 3489 3494 3495 3499 3500 3501 3644 3645 3649 3654)",
+      "Bash(python3 \"/private/tmp/claude-502/-Volumes-S-Development-a-competitive-programming-visualisations-visualizer/6986ac26-827a-43c7-bd01-b0f1290980ea/scratchpad/refs.py\" 3680 3690 3691 3710 3716 3771 3777 3779 3810 3847 3848 3853 3861 3863 3871)"
+    ],
+    "additionalDirectories": [
+      "/Volumes/S/Development/a/competitive_programming_visualisations/visualizer/solution/3900-3999/3973*"
+    ]
+  }
+}
