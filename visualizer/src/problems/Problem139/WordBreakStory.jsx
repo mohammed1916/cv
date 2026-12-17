@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import StoryPanel from "../../components/shared/StoryPanel";
 import "./WordBreakStory.css";
 
@@ -324,6 +325,7 @@ export default function WordBreakStory({ story, step }) {
         </header>
 
         <div className="wb-story__dp-grid" role="table" aria-label="DP Table">
+          <DpTrueLine dp={dp} />
           {dp.map((val, idx) => {
             const isTarget = idx === i;
             const isSplitPoint = idx === j;
@@ -436,5 +438,32 @@ export default function WordBreakStory({ story, step }) {
         </section>
       )}
     </StoryPanel>
+  );
+}
+
+// Arcs above the row join each pair of consecutive True slots. Heights grow with the span, so neighbouring arcs meet at endpoints and never cross.
+function DpTrueLine({ dp }) {
+  const ref = useRef(null);
+  const [arcs, setArcs] = useState({ paths: [], width: 0, height: 0 });
+  useLayoutEffect(() => {
+    const grid = ref.current?.parentElement;
+    if (!grid) return;
+    const trues = [...grid.querySelectorAll(".dp-slot.is-true")];
+    const paths = [];
+    for (let k = 0; k + 1 < trues.length; k++) {
+      const a = trues[k];
+      const b = trues[k + 1];
+      const x1 = a.offsetLeft + a.offsetWidth / 2;
+      const x2 = b.offsetLeft + b.offsetWidth / 2;
+      const y = a.offsetTop;
+      const rise = Math.min(44, 12 + (x2 - x1) * 0.2);
+      paths.push(`M ${x1} ${y} C ${x1} ${y - rise}, ${x2} ${y - rise}, ${x2} ${y}`);
+    }
+    setArcs({ paths, width: grid.scrollWidth, height: grid.scrollHeight });
+  }, [dp]);
+  return (
+    <svg ref={ref} className="dp-true-arcs" aria-hidden="true" width={arcs.width} height={arcs.height}>
+      {arcs.paths.map(d => <path key={d} d={d} />)}
+    </svg>
   );
 }

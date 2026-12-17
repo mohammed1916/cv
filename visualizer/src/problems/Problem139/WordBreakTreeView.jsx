@@ -5,7 +5,7 @@ import "./WordBreakTreeView.css";
 const NODE_CAP = 400;
 
 // Own sample (not from the statement): with memo, the repeated start positions become pruned leaves.
-export const DEMO_SAMPLE = { s: "aaaaaab", wordDict: ["a", "aa", "aaa"] };
+export const DEMO_SAMPLE = { s: "aaaaab", wordDict: ["a", "aa", "aaa", "b"] };
 
 // Every way to split s from position `start`: a node is a position, a child is a dictionary word that starts there.
 // With memo, each position is expanded once; the repeats become pruned leaves.
@@ -83,6 +83,10 @@ export default function WordBreakTreeView({ s = DEMO_SAMPLE.s, wordDict = DEMO_S
   const tree = memo ? withMemo : withoutMemo;
   const current = tree.nodes[Math.min(selected, tree.nodes.length - 1)];
   const remaining = s.slice(current.start);
+  // Walk from the base case back to the root: these are the True nodes, in order.
+  const chain = [];
+  const base = tree.nodes.find(node => node.memo === "base");
+  for (let node = base; node && node.parent !== null; node = tree.nodes[node.parent]) chain.unshift(node);
   const stateText = current.status === "solved" ? "True" : current.status === "cut" ? "not computed" : "False";
   return (
     <section className="wb-tree" aria-label="Why not just a tree">
@@ -101,6 +105,17 @@ export default function WordBreakTreeView({ s = DEMO_SAMPLE.s, wordDict = DEMO_S
         <span><b>Answer here</b> {stateText}</span>
         <p>{MEMO_TEXT[current.memo]}</p>
       </div>
+      {showPath && tree.answer && (
+        <ol className="wb-tree__chain" aria-label="Valid path through True nodes">
+          <li className="wb-tree__chip">start</li>
+          {chain.map(node => (
+            <li key={node.id} className="wb-tree__chip-wrap">
+              <span className="wb-tree__link" aria-hidden="true" />
+              <span className="wb-tree__chip">"{node.word}" <small>to {node.start}</small></span>
+            </li>
+          ))}
+        </ol>
+      )}
       {tree.truncated && <p className="wb-tree__note">Showing the first {NODE_CAP} calls; the rest of the tree is cut off.</p>}
       <ul className="wb-tree__root">
         <TreeNode tree={tree} id={0} selected={selected} onSelect={setSelected} showPath={showPath} />
