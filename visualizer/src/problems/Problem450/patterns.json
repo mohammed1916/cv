@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Search then splice",
-      "text": "Find the node by comparisons; handle 0 or 1 child directly.",
-      "subpatterns": []
+      "text": "Walk down by key comparisons to the target node, then replace it with its only child or nothing when it has at most one child.",
+      "subpatterns": [
+        {
+          "name": "Recursive relink",
+          "text": "Return the new subtree root from each call so the parent link is updated automatically."
+        }
+      ]
     },
     {
       "name": "Successor replacement",
-      "text": "With two children, copy the in-order successor and delete it.",
-      "subpatterns": []
+      "text": "When the node has two children, copy the smallest key from its right subtree into it and delete that successor instead.",
+      "subpatterns": [
+        {
+          "name": "Leftmost walk",
+          "text": "The in-order successor is found by stepping right once and then left as far as possible."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Rebuild tree",
-      "text": "Too much work."
+      "text": "Collecting all keys and rebuilding the tree without the target works but costs linear time and memory."
     },
     {
       "name": "Search then splice",
-      "text": "Find the node and handle child cases."
+      "text": "Following the BST order reaches the node in height time and handles the leaf and one-child cases directly."
     },
     {
       "name": "Successor replacement",
-      "text": "Two children use the inorder successor."
+      "text": "Swapping in the in-order successor reduces the two-child case to a simpler deletion while keeping BST order."
     }
   ]
 }

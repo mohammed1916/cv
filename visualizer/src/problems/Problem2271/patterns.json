@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2271",
+  "patterns": [
+    {
+      "name": "Sliding window over sorted tiles",
+      "text": "Sort tile intervals and place the carpet's left edge at each interval start, moving a right pointer over fully covered intervals.",
+      "subpatterns": [
+        {
+          "name": "Partial last interval",
+          "text": "Add the covered part of the interval where the carpet ends, which is the only one that may be cut."
+        },
+        {
+          "name": "Start at interval starts",
+          "text": "An optimal carpet can always begin at some interval start."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums with binary search",
+      "text": "Prefix sums of interval lengths plus a binary search for the carpet end give each placement's coverage.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count cells per placement",
+      "text": "Trying every position and counting tiles is too slow for large coordinates."
+    },
+    {
+      "name": "Anchor at interval starts",
+      "text": "Restricting starts to interval beginnings reduces the candidates."
+    },
+    {
+      "name": "Two pointers",
+      "text": "A moving full-coverage sum with a partial tail gives linear time after sorting."
+    }
+  ]
+}

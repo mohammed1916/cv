@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Bucketing",
-      "text": "Buckets of width t+1 put close values in the same or adjacent bucket.",
+      "text": "Place each value into a bucket of width valueDiff plus one, so any two values in the same bucket are close enough to qualify.",
       "subpatterns": [
         {
           "name": "Bucket width",
-          "text": "Buckets sized to the value gap."
+          "text": "Use a bucket width of valueDiff plus one so any two values sharing a bucket are guaranteed close enough."
+        },
+        {
+          "name": "Floor division for negatives",
+          "text": "Use floor division so negative values land in the correct bucket."
         }
       ]
     },
     {
       "name": "Ordered window",
-      "text": "Keep a sorted set of the last k values and query the nearest neighbour.",
-      "subpatterns": []
+      "text": "Keep only the last indexDiff values in a structure and evict the oldest as the window moves forward.",
+      "subpatterns": [
+        {
+          "name": "Ordered set lookup",
+          "text": "A balanced ordered set finds the nearest value above and below the current one in logarithmic time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Pairwise checks",
-      "text": "Quadratic."
+      "text": "Comparing every pair within the index window is quadratic and too slow for large inputs."
     },
     {
       "name": "Ordered window",
-      "text": "Log-time lookups."
+      "text": "A sorted window structure finds the closest neighbouring values with logarithmic lookups."
     },
     {
       "name": "Bucketing",
-      "text": "Constant time per element."
+      "text": "Bucketing by value range checks only three buckets per element, giving constant time per step."
     }
   ]
 }

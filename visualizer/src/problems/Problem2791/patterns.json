@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2791",
+  "patterns": [
+    {
+      "name": "Parity bitmask prefix",
+      "text": "Store for each node the XOR mask of letter parities from the root, so any path's mask is the XOR of its endpoints.",
+      "subpatterns": [
+        {
+          "name": "Root-path XOR",
+          "text": "The shared ancestor cancels out because its prefix appears in both endpoints."
+        }
+      ]
+    },
+    {
+      "name": "Hash map of mask counts",
+      "text": "For each node count earlier masks equal to its own or differing in one bit, which allow a palindrome.",
+      "subpatterns": [
+        {
+          "name": "Twenty-six single flips",
+          "text": "Check the same mask plus each one-bit flip."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every path",
+      "text": "Building each path's letters and testing palindrome is cubic."
+    },
+    {
+      "name": "Use parity masks",
+      "text": "A palindrome needs at most one odd letter count, which a bitmask encodes."
+    },
+    {
+      "name": "Count with a map",
+      "text": "DFS with a frequency map over masks counts valid pairs in linear times alphabet time."
+    }
+  ]
+}

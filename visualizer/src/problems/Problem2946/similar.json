@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2946",
+  "similar": [
+    {
+      "number": 796,
+      "title": "Rotate String",
+      "relation": "similar_to",
+      "pattern": "cyclic shift equality"
+    }
+  ]
+}

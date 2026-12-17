@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Self-join delete",
-      "text": "Delete rows that have a matching row with a smaller id.",
+      "text": "Join the table with itself on equal email and delete the row whose id is larger, leaving the smallest id for every address.",
       "subpatterns": [
         {
           "name": "Keep smallest id",
-          "text": "Delete rows that have a smaller-id twin."
+          "text": "A row is removed whenever another row shares its email with a smaller id."
         }
       ]
     },
     {
       "name": "Keep minimum per group",
-      "text": "Keep the smallest id per value.",
-      "subpatterns": []
+      "text": "Compute the minimum id per email with GROUP BY and delete every row whose id is not in that set.",
+      "subpatterns": [
+        {
+          "name": "Derived table wrapper",
+          "text": "Wrapping the subquery avoids MySQL's restriction on selecting from the table being deleted."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Manual review",
-      "text": "Not scalable."
+      "text": "Inspecting duplicates by hand does not scale beyond tiny tables."
     },
     {
       "name": "Self-join delete",
-      "text": "Remove larger ids."
+      "text": "A self-join identifies larger-id duplicates and removes them in one statement."
     },
     {
       "name": "Group minimum",
-      "text": "Keep the minimum per email."
+      "text": "Keeping the minimum id per email expresses the rule directly and is easy to read."
     }
   ]
 }

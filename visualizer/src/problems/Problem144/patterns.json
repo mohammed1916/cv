@@ -4,32 +4,45 @@
   "patterns": [
     {
       "name": "Explicit stack",
-      "text": "Pop a node, record it, push right then left.",
+      "text": "Pop a node, record its value, then push its right child followed by its left child so the left is processed next.",
       "subpatterns": [
         {
           "name": "Push right then left",
-          "text": "The left child is popped first."
+          "text": "Pushing the right child first means the left child sits on top and is popped first."
+        },
+        {
+          "name": "Skip null children",
+          "text": "Only push existing children so the stack never holds empty entries."
         }
       ]
     },
     {
       "name": "Morris traversal",
-      "text": "Temporarily thread predecessors for O(1) extra space.",
-      "subpatterns": []
+      "text": "Temporarily thread each node's inorder predecessor back to it, giving a traversal with constant extra space.",
+      "subpatterns": [
+        {
+          "name": "Record on first visit",
+          "text": "In preorder, output a node when its thread is created rather than when it is removed."
+        },
+        {
+          "name": "Remove threads",
+          "text": "Each temporary link is cleared on the second visit so the tree is restored."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Simple recursive preorder."
+      "text": "Recursive preorder is the clearest form but uses call-stack space proportional to the tree height."
     },
     {
       "name": "Explicit stack",
-      "text": "Iterative traversal."
+      "text": "An explicit stack avoids recursion limits while keeping the same visiting order."
     },
     {
-      "name": "Morris",
-      "text": "Constant-space threading."
+      "name": "Morris threading",
+      "text": "Temporary predecessor threads remove the stack entirely, reaching constant extra space."
     }
   ]
 }

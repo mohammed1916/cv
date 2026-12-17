@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3027",
+  "patterns": [
+    {
+      "name": "Sort to fix one dimension",
+      "text": "Sort points by x ascending and by y descending on ties so that every candidate lower-right partner comes after the upper-left point.",
+      "subpatterns": [
+        {
+          "name": "Tie-break ordering",
+          "text": "Breaking ties by descending y keeps vertically aligned points in the correct order."
+        }
+      ]
+    },
+    {
+      "name": "Running maximum blocker",
+      "text": "While scanning partners for a fixed upper-left point, accept a partner only when its y exceeds the highest y already accepted, because any earlier accepted point would lie inside the rectangle.",
+      "subpatterns": [
+        {
+          "name": "Bounded y window",
+          "text": "Only partners whose y is at most the anchor's y are considered at all."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs against all points",
+      "text": "Testing each pair by scanning every other point for intrusion is cubic and too slow here."
+    },
+    {
+      "name": "Sort the points",
+      "text": "Ordering by x then reverse y means only later points can serve as the lower-right corner."
+    },
+    {
+      "name": "Track the best accepted y",
+      "text": "A single running value replaces the inner emptiness check, leaving a quadratic scan."
+    }
+  ]
+}

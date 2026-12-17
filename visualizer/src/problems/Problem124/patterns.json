@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Gain vs answer",
-      "text": "Return the best single-branch gain upward, but update the global answer with both branches.",
+      "text": "Return the best single-branch gain upward, but update the global answer with a path that bends through both branches.",
       "subpatterns": [
         {
           "name": "Clamp negatives",
-          "text": "Ignore a negative branch by treating it as zero."
+          "text": "Treat a negative branch gain as zero, because dropping that branch never lowers the path sum."
         }
       ]
     },
     {
       "name": "Clamp negatives",
-      "text": "Drop a child branch whose gain is negative.",
-      "subpatterns": []
+      "text": "Drop a child branch whose gain is negative, so each node only extends paths that help.",
+      "subpatterns": [
+        {
+          "name": "All-negative tree",
+          "text": "The global answer starts at the lowest value so a tree of only negative values still returns its largest node."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Every path",
-      "text": "Enumerating all paths is too slow."
+      "text": "Enumerating all paths between pairs of nodes is far too slow for large trees."
     },
     {
       "name": "Gain recursion",
-      "text": "Return one-sided gains upward."
+      "text": "Returning one-sided gains upward lets each parent extend the best downward path from each child."
     },
     {
       "name": "Global answer",
-      "text": "Combine both sides at each node for the result."
+      "text": "Combining both sides at each node captures paths that bend there, giving the result in one traversal."
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2285",
+  "patterns": [
+    {
+      "name": "Degree counting",
+      "text": "Compute how many roads touch each city because each city's value is multiplied by its degree in the total."
+    },
+    {
+      "name": "Greedy rearrangement",
+      "text": "Sort degrees and assign larger values to higher-degree cities, which maximises a sum of products.",
+      "subpatterns": [
+        {
+          "name": "Rearrangement inequality",
+          "text": "Pairing sorted sequences in the same order yields the largest sum of products."
+        }
+      ]
+    },
+    {
+      "name": "Large sums",
+      "text": "Use 64-bit integers because the products can exceed 32-bit range."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try value permutations",
+      "text": "Testing every assignment is factorial and infeasible."
+    },
+    {
+      "name": "Reduce to degrees",
+      "text": "Rewriting the total as value times degree removes the edges from the decision."
+    },
+    {
+      "name": "Sort and pair",
+      "text": "Sorting degrees and multiplying by their rank gives the optimal total directly."
+    }
+  ]
+}

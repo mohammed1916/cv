@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2421",
+  "patterns": [
+    {
+      "name": "Union-find by increasing value",
+      "text": "Process nodes in increasing value and union each with neighbours whose value is not larger, so every component only contains values up to the current one.",
+      "subpatterns": [
+        {
+          "name": "Count per component",
+          "text": "For each component root keep how many nodes have the current maximum value."
+        },
+        {
+          "name": "Combine counts",
+          "text": "When merging two components whose counts are for the current value, add count products to the answer."
+        }
+      ]
+    },
+    {
+      "name": "Path validity",
+      "text": "A path is good when its endpoints share the maximum value on the path, which the incremental union guarantees.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DFS from every node",
+      "text": "Exploring paths from each node is quadratic or worse."
+    },
+    {
+      "name": "Sort nodes by value",
+      "text": "Adding nodes from small to large makes the current value the path maximum."
+    },
+    {
+      "name": "Union-find with counts",
+      "text": "Tracking counts of the max value per component counts good pairs in near-linear time."
+    }
+  ]
+}

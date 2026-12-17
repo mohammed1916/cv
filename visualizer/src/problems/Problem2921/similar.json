@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2921",
+  "similar": [
+    {
+      "number": 2907,
+      "title": "Maximum Profitable Triplets With Increasing Prices I",
+      "relation": "variation_of",
+      "pattern": "same triplet search with small limits"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "Fenwick tree queries over price order"
+    }
+  ]
+}

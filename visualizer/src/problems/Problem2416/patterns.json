@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2416",
+  "patterns": [
+    {
+      "name": "Trie with counters",
+      "text": "Insert all words into a trie and store at each node how many words pass through it.",
+      "subpatterns": [
+        {
+          "name": "Pass-through count",
+          "text": "Incrementing the counter on every node along an insertion records the prefix frequency."
+        }
+      ]
+    },
+    {
+      "name": "Prefix score sum",
+      "text": "For each word walk its path again and add the counters of every node visited.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every prefix to every word",
+      "text": "Checking each prefix against all words is quadratic in total length times words."
+    },
+    {
+      "name": "Hash all prefixes",
+      "text": "Counting prefix strings in a map works but builds many string copies."
+    },
+    {
+      "name": "Trie counters",
+      "text": "A counting trie shares prefixes so total work is linear in the input size."
+    }
+  ]
+}

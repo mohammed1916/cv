@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2860",
+  "patterns": [
+    {
+      "name": "Sort then test each group size",
+      "text": "After sorting, choosing the first k students is the only candidate for size k, so each split is checked once.",
+      "subpatterns": [
+        {
+          "name": "Strict boundary check",
+          "text": "Selected students need values below k and the next unselected student needs a value above k."
+        }
+      ]
+    },
+    {
+      "name": "Edge cases for empty and full selection",
+      "text": "Selecting nobody or everybody are checked separately using only the smallest or largest value."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every subset",
+      "text": "Enumerating subsets is exponential."
+    },
+    {
+      "name": "Observe prefix structure",
+      "text": "Any valid selection must be a sorted prefix, reducing candidates to n plus one sizes."
+    },
+    {
+      "name": "Linear check after sort",
+      "text": "Checking each boundary after sorting gives an n log n solution."
+    }
+  ]
+}

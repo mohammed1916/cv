@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2897",
+  "patterns": [
+    {
+      "name": "Bit counting across the array",
+      "text": "The operation moves bits between numbers without changing how many times each bit appears in total, so only per-bit counts matter.",
+      "subpatterns": [
+        {
+          "name": "Per-bit frequency",
+          "text": "Count how many numbers have each of the thirty bits set."
+        }
+      ]
+    },
+    {
+      "name": "Greedy concentration for squares",
+      "text": "Because squares reward large values, build the largest possible numbers one at a time by taking one available unit of every bit.",
+      "subpatterns": [
+        {
+          "name": "Construct k numbers",
+          "text": "For each of k rounds, assemble a number from every bit whose count is still positive and decrement those counts."
+        },
+        {
+          "name": "Modular accumulation",
+          "text": "Add each constructed square modulo the given prime to avoid overflow."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Trying sequences of operations cannot clearly reach the optimum and is slow."
+    },
+    {
+      "name": "Notice bit conservation",
+      "text": "The operation keeps each bit's count fixed, so the array can be rebuilt from counts."
+    },
+    {
+      "name": "Greedy largest numbers",
+      "text": "Forming k numbers by taking each available bit maximises the sum of squares."
+    }
+  ]
+}

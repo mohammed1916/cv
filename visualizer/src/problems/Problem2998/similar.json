@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2998",
+  "similar": [
+    {
+      "number": 991,
+      "title": "Broken Calculator",
+      "relation": "similar_to",
+      "pattern": "minimum operations with divide and step moves"
+    }
+  ]
+}

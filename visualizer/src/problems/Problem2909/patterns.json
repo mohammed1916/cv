@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2909",
+  "patterns": [
+    {
+      "name": "Prefix and suffix minima",
+      "text": "Build arrays of the smallest value strictly before and strictly after each index, then evaluate every index as the peak.",
+      "subpatterns": [
+        {
+          "name": "Single right-to-left pass",
+          "text": "The suffix minimum can be built once and the prefix minimum carried during the forward pass."
+        }
+      ]
+    },
+    {
+      "name": "Validity check",
+      "text": "A peak only counts when both neighbouring minima are smaller than it; otherwise it is skipped and minus one is returned if none qualify.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cubic triple loop",
+      "text": "Enumerating triplets is far too slow at this input size."
+    },
+    {
+      "name": "Best partners only",
+      "text": "For each peak the optimal partners are the side minima, so other values can be ignored."
+    },
+    {
+      "name": "Linear sweep",
+      "text": "Precomputing side minima yields a single linear pass over candidate peaks."
+    }
+  ]
+}

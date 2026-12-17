@@ -4,32 +4,32 @@
   "patterns": [
     {
       "name": "Median minimizes L1",
-      "text": "Sum of absolute differences is smallest at a median value.",
+      "text": "The sum of absolute differences to a target is smallest when the target is a median value.",
       "subpatterns": [
         {
-          "name": "Median target",
-          "text": "The sum of absolute moves is minimised at the median."
+          "name": "Pairing argument",
+          "text": "Pairing the smallest with the largest shows each pair costs their gap whenever the target lies between them."
         }
       ]
     },
     {
       "name": "Quickselect",
-      "text": "Find the median in expected linear time without full sorting.",
+      "text": "Find the median in expected linear time by partitioning around a pivot instead of fully sorting.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try every target",
-      "text": "Quadratic."
+      "text": "Computing the cost for every candidate target is correct but quadratic."
     },
     {
       "name": "Median minimizes L1",
-      "text": "Sort and use the middle."
+      "text": "Sorting and choosing the middle element gives the optimal target directly."
     },
     {
       "name": "Quickselect",
-      "text": "Find the median in linear time."
+      "text": "Selecting the median without full sorting lowers the expected time to linear."
     }
   ]
 }

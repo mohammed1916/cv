@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2408",
+  "similar": [
+    {
+      "number": 1146,
+      "title": "Snapshot Array",
+      "relation": "similar_to",
+      "pattern": "design class over stored rows"
+    }
+  ]
+}

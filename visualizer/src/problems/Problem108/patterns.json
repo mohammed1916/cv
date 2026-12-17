@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Middle as root",
-      "text": "Choosing the middle element keeps both halves equal in size.",
+      "text": "Choosing the middle element of the sorted range as the root keeps both halves equal in size, so heights differ by at most one.",
       "subpatterns": [
         {
           "name": "Middle element root",
-          "text": "Choosing the middle keeps heights balanced."
+          "text": "When the range has even length, either middle index works because both still give halves whose sizes differ by at most one."
         }
       ]
     },
     {
       "name": "Divide and conquer",
-      "text": "Recurse on the left and right halves to build subtrees.",
-      "subpatterns": []
+      "text": "Recurse on the left and right halves of the range to build the left and right subtrees independently, then attach them to the root.",
+      "subpatterns": [
+        {
+          "name": "Index bounds instead of slices",
+          "text": "Pass low and high indices so each call reads the shared array without copying subarrays."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Insert sequentially",
-      "text": "Inserting in order makes a chain."
+      "text": "Inserting sorted values one by one into a plain BST produces a chain whose height grows linearly."
     },
     {
       "name": "Middle root",
-      "text": "Picking the middle balances the tree."
+      "text": "Picking the middle value as the root splits the remaining values evenly, which keeps the tree height balanced."
     },
     {
       "name": "Index ranges",
-      "text": "Recursing on bounds avoids copying."
+      "text": "Recursing on index bounds instead of sliced copies keeps the whole build linear in time and extra memory."
     }
   ]
 }

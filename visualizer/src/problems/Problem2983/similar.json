@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2983",
+  "similar": [
+    {
+      "number": 1177,
+      "title": "Can Make Palindrome from Substring",
+      "relation": "similar_to",
+      "pattern": "prefix letter counts for palindrome queries"
+    }
+  ]
+}

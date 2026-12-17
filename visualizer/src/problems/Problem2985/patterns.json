@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2985",
+  "patterns": [
+    {
+      "name": "Weighted average",
+      "text": "Multiply each item value by its frequency, sum, and divide by the total frequency to get the mean of the expanded list."
+    },
+    {
+      "name": "Rounding and division",
+      "text": "Cast to decimal before division so integer arithmetic does not truncate, then round to the requested precision."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Average the compressed rows",
+      "text": "A plain AVG treats every row equally and ignores frequencies."
+    },
+    {
+      "name": "Weight by frequency",
+      "text": "Sum value times count over sum of counts for the true mean."
+    },
+    {
+      "name": "Round correctly",
+      "text": "Apply ROUND to a decimal result to match the expected precision."
+    }
+  ]
+}

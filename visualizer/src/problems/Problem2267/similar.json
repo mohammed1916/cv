@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2267",
+  "similar": [
+    {
+      "number": 20,
+      "title": "Valid Parentheses",
+      "relation": "similar_to",
+      "pattern": "balance counting"
+    },
+    {
+      "number": 62,
+      "title": "Unique Paths",
+      "relation": "similar_to",
+      "pattern": "monotone grid path DP"
+    }
+  ]
+}

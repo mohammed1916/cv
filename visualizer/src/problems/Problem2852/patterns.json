@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2852",
+  "patterns": [
+    {
+      "name": "Connected components by flood fill",
+      "text": "Each region of open cells is explored with BFS or DFS to collect its size and total value.",
+      "subpatterns": [
+        {
+          "name": "Component sum and size",
+          "text": "While flooding, accumulate both the cell count and the sum of values in that region."
+        }
+      ]
+    },
+    {
+      "name": "Complement counting",
+      "text": "A cell's contribution is the total of all values outside its own component, computed as grand total minus component sum.",
+      "subpatterns": [
+        {
+          "name": "Per-component multiplication",
+          "text": "Every cell in a component contributes the same outside sum, so multiply it by the component size."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-cell reachability",
+      "text": "Running a search from every cell to find unreachable cells repeats work and is quadratic in the grid size."
+    },
+    {
+      "name": "Label components once",
+      "text": "A single flood fill labels each region and records its sum, eliminating repeated searches."
+    },
+    {
+      "name": "Use totals arithmetically",
+      "text": "Subtracting each component sum from the global sum yields every cell's answer in constant time."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2326",
+  "patterns": [
+    {
+      "name": "Spiral boundary walk",
+      "text": "Move through the grid in a fixed right, down, left, up cycle and turn whenever the next cell is outside the grid or already filled.",
+      "subpatterns": [
+        {
+          "name": "Direction vector cycle",
+          "text": "Store the four moves in an array and advance an index modulo four to turn."
+        },
+        {
+          "name": "Shrinking bounds",
+          "text": "Keep top, bottom, left and right limits and tighten one after finishing each side."
+        }
+      ]
+    },
+    {
+      "name": "Linked list consumption",
+      "text": "Read one node per step while walking the spiral, so the list drives how many cells receive real values.",
+      "subpatterns": [
+        {
+          "name": "Default fill",
+          "text": "Initialise every cell to -1 so cells left over after the list ends already hold the required value."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect then place",
+      "text": "Copying the list into an array first works but spends extra memory that the walk does not need."
+    },
+    {
+      "name": "Walk with visited check",
+      "text": "Turning when the next cell is out of range or already written avoids precomputing side lengths."
+    },
+    {
+      "name": "Stop at list end",
+      "text": "Ending the walk when the list runs out leaves the pre-filled -1 cells untouched and saves time."
+    }
+  ]
+}

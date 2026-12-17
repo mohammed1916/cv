@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2262",
+  "similar": [
+    {
+      "number": 828,
+      "title": "Count Unique Characters of All Substrings of a Given String",
+      "relation": "similar_to",
+      "pattern": "contribution of each character by last position"
+    }
+  ]
+}

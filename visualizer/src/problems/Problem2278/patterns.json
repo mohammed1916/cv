@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2278",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Count how many characters in the string equal the target letter with a single linear pass."
+    },
+    {
+      "name": "Integer percentage flooring",
+      "text": "Multiply the count by one hundred before dividing so integer division floors the percentage without floating-point error.",
+      "subpatterns": [
+        {
+          "name": "Multiply before divide",
+          "text": "Scaling first preserves precision that dividing first would truncate away."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Float percentage",
+      "text": "Dividing as floating point and then flooring works but risks rounding surprises."
+    },
+    {
+      "name": "Integer scaled division",
+      "text": "Computing count times one hundred divided by length gives the exact floored answer with integers only."
+    }
+  ]
+}

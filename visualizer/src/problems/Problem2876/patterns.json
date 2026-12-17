@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2876",
+  "patterns": [
+    {
+      "name": "Functional graph decomposition",
+      "text": "Every node has exactly one outgoing edge, so the graph splits into cycles with trees of chains feeding into them. Each node's answer is its chain length to the cycle plus the cycle length.",
+      "subpatterns": [
+        {
+          "name": "Cycle marking by path stack",
+          "text": "Walk from an unvisited node, record positions on the current path, and when a node repeats the slice after it is a cycle."
+        },
+        {
+          "name": "Topological peeling",
+          "text": "Remove in-degree-zero nodes repeatedly so that only cycle nodes remain, then measure each cycle."
+        }
+      ]
+    },
+    {
+      "name": "Memoised answers along chains",
+      "text": "Once a node's count is known, every node pointing into it gets that count plus one. Filling answers backwards along the recorded path keeps the total work linear.",
+      "subpatterns": [
+        {
+          "name": "Reverse fill of the walked path",
+          "text": "After the cycle is resolved, assign tail nodes from the end of the path toward its start."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate from every node",
+      "text": "Walking from each start until a repeat is correct but repeats long walks and can be quadratic."
+    },
+    {
+      "name": "Detect cycles once",
+      "text": "Recording the current path lets each cycle be found once and every cycle node gets the cycle length directly."
+    },
+    {
+      "name": "Reuse known answers",
+      "text": "A walk that reaches an already solved node stops there and adds its stored count, so each node is processed once."
+    }
+  ]
+}

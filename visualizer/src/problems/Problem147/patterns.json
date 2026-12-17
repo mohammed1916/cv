@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Dummy-headed sorted list",
-      "text": "Insert each node into a growing sorted list after a dummy head.",
+      "text": "Detach nodes from the input one at a time and insert each into a growing sorted list that begins at a dummy head.",
       "subpatterns": [
         {
           "name": "Insert from dummy",
-          "text": "Find each insert spot from the sorted list's start."
+          "text": "Scan from the dummy to find the last node smaller than the incoming value, then splice it in."
+        },
+        {
+          "name": "Save next first",
+          "text": "Store the input's next pointer before relinking so the remaining nodes are not lost."
         }
       ]
     },
     {
       "name": "Tail shortcut",
-      "text": "Skip the scan when the node is not smaller than the current sorted tail.",
-      "subpatterns": []
+      "text": "If the incoming node is not smaller than the current sorted tail, append it directly without scanning.",
+      "subpatterns": [
+        {
+          "name": "Already sorted runs",
+          "text": "Nearly sorted input becomes linear time because most nodes take the shortcut."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Array sort",
-      "text": "Copying values breaks the list task."
+      "text": "Copying values into an array and sorting avoids the list mechanics the problem is asking to practise."
     },
     {
       "name": "Dummy-headed insertion",
-      "text": "Insert nodes one by one."
+      "text": "Splicing each node into a sorted list after a dummy head performs true insertion sort in quadratic time."
     },
     {
       "name": "Tail shortcut",
-      "text": "Skip the scan when a node belongs at the end."
+      "text": "Checking the sorted tail first skips the scan for in-order nodes, speeding up nearly sorted input."
     }
   ]
 }

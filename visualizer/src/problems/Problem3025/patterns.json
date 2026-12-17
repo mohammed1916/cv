@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3025",
+  "patterns": [
+    {
+      "name": "Sort points for pair scanning",
+      "text": "Order points by x ascending and y descending so each candidate partner to the right is examined in order.",
+      "subpatterns": [
+        {
+          "name": "Track best y below",
+          "text": "While scanning partners, keep the highest y seen that is not above the upper-left point."
+        }
+      ]
+    },
+    {
+      "name": "Empty rectangle check",
+      "text": "A pair is valid only if no other point lies within the rectangle they define.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair and point",
+      "text": "Testing each pair against all other points is cubic."
+    },
+    {
+      "name": "Sort by coordinates",
+      "text": "Sorting lets later points be considered in an order that matches the rectangle rule."
+    },
+    {
+      "name": "Running threshold",
+      "text": "A running maximum y turns the emptiness test into constant time per pair."
+    }
+  ]
+}

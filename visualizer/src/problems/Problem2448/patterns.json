@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2448",
+  "patterns": [
+    {
+      "name": "Weighted median",
+      "text": "The total cost is convex in the target, and it is minimised at a value where cumulative cost weights reach half of the total weight.",
+      "subpatterns": [
+        {
+          "name": "Sort by value",
+          "text": "Pair each number with its cost and sort by number before accumulating weights."
+        }
+      ]
+    },
+    {
+      "name": "Convex search alternative",
+      "text": "Because the cost function is convex, a binary or ternary search over targets also finds the minimum.",
+      "subpatterns": [
+        {
+          "name": "Slope comparison",
+          "text": "Compare cost at x and x+1 to decide which half holds the minimum."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every value",
+      "text": "Evaluating cost at each candidate target is quadratic."
+    },
+    {
+      "name": "Binary search slope",
+      "text": "Convexity lets a logarithmic number of evaluations find the minimum."
+    },
+    {
+      "name": "Weighted median",
+      "text": "Sorting and stopping at half the weight gives the target directly."
+    }
+  ]
+}

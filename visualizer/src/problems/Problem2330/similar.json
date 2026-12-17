@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2330",
+  "similar": [
+    {
+      "number": 680,
+      "title": "Valid Palindrome II",
+      "relation": "similar_to",
+      "pattern": "two pointers allowing limited mismatches"
+    },
+    {
+      "number": 1216,
+      "title": "Valid Palindrome III",
+      "relation": "similar_to",
+      "pattern": "palindrome within an edit budget"
+    }
+  ]
+}

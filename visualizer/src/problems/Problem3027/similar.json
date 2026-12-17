@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3027",
+  "similar": [
+    {
+      "number": 3025,
+      "title": "Find the Number of Ways to Place People I",
+      "relation": "variation_of",
+      "pattern": "same rule with smaller limits"
+    }
+  ]
+}

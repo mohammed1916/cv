@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2342",
+  "patterns": [
+    {
+      "name": "Group by digit sum",
+      "text": "Bucket numbers by their digit sum because only numbers in the same bucket may pair.",
+      "subpatterns": [
+        {
+          "name": "Track best so far",
+          "text": "Store the largest value seen per key and update the answer when a new value arrives."
+        }
+      ]
+    },
+    {
+      "name": "No-pair handling",
+      "text": "Return -1 when no bucket ever holds two values."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Comparing every pair is quadratic."
+    },
+    {
+      "name": "Bucket by key",
+      "text": "Grouping by digit sum restricts pairing to same-key numbers."
+    },
+    {
+      "name": "Keep one maximum per key",
+      "text": "Remembering only the best previous value gives the best pair in one pass."
+    }
+  ]
+}

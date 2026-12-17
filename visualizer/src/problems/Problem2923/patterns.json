@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2923",
+  "patterns": [
+    {
+      "name": "Row scan for dominance",
+      "text": "A team is champion when its row shows it beats every other team, so scan rows for the one with all others marked.",
+      "subpatterns": [
+        {
+          "name": "Column check alternative",
+          "text": "Equivalently, the champion's column has no team marked as beating it."
+        }
+      ]
+    },
+    {
+      "name": "Candidate elimination",
+      "text": "Keep a candidate and replace it whenever another team beats it, giving a linear pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every row fully",
+      "text": "Scanning each team's row for complete dominance is quadratic and fine for the small grid."
+    },
+    {
+      "name": "Single candidate pass",
+      "text": "Because the relation is a tournament, eliminating losers leaves one candidate in a linear scan."
+    }
+  ]
+}

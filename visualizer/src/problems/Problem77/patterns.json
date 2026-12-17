@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "All subsets then filter",
-      "text": "Generating every subset wastes work."
+      "text": "Generating every subset and keeping those of size k wastes work on far too many branches."
     },
     {
       "name": "Backtracking",
-      "text": "Build combinations of exactly k values."
+      "text": "Backtracking builds only groups of exactly k values by choosing increasing numbers and undoing each choice."
     },
     {
       "name": "Prune by remaining",
-      "text": "Stop when too few numbers remain."
+      "text": "Stopping a branch when too few numbers remain to fill the group removes hopeless recursion."
     }
   ]
 }

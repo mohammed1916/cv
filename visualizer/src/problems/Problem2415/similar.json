@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2415",
+  "similar": [
+    {
+      "number": 102,
+      "title": "Binary Tree Level Order Traversal",
+      "relation": "similar_to",
+      "pattern": "process a perfect tree level by level"
+    },
+    {
+      "number": 101,
+      "title": "Symmetric Tree",
+      "relation": "similar_to",
+      "pattern": "mirror pair recursion"
+    }
+  ]
+}

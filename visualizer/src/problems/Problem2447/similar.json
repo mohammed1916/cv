@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2447",
+  "similar": [
+    {
+      "number": 2470,
+      "title": "Number of Subarrays With LCM Equal to K",
+      "relation": "variation_of",
+      "pattern": "extend subarrays with a running aggregate"
+    },
+    {
+      "number": 1521,
+      "title": "Find a Value of a Mysterious Function Closest to Target",
+      "relation": "similar_to",
+      "pattern": "few distinct values of running aggregates"
+    }
+  ]
+}

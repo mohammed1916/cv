@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Group max then join",
-      "text": "Compute each group's maximum and join back to find matching rows.",
+      "text": "Compute the maximum salary per department, then join it back to employees to return everyone earning that maximum.",
       "subpatterns": [
         {
           "name": "Max per department",
-          "text": "Group to find each maximum."
+          "text": "Grouping by department id gives one maximum per department."
+        },
+        {
+          "name": "Keep ties",
+          "text": "Joining on both department and salary returns every employee who shares the top salary."
         }
       ]
     },
     {
       "name": "Window rank per partition",
-      "text": "Rank within partitions and keep rank one.",
+      "text": "Rank salaries within each department in descending order and keep rows with rank one, which also preserves ties.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Correlated subquery",
-      "text": "Per-row max lookup."
+      "name": "Per-row max lookup",
+      "text": "Computing the department maximum separately for each employee repeats the same aggregate many times."
     },
     {
-      "name": "Group then join",
-      "text": "Join back to the maxima."
+      "name": "Join back to maxima",
+      "text": "Computing each maximum once and joining back returns all top earners including ties."
     },
     {
-      "name": "Window rank",
-      "text": "Rank within departments."
+      "name": "Rank within departments",
+      "text": "A partitioned rank does the same in one pass and generalises to top-k queries."
     }
   ]
 }

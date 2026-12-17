@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2331",
+  "patterns": [
+    {
+      "name": "Post-order evaluation",
+      "text": "Evaluate both children first and then combine them with the parent operator.",
+      "subpatterns": [
+        {
+          "name": "Leaf as value",
+          "text": "A leaf returns its own boolean value directly."
+        },
+        {
+          "name": "Short-circuit",
+          "text": "An OR node can stop once one child is true and an AND node once one child is false."
+        }
+      ]
+    },
+    {
+      "name": "Operator dispatch",
+      "text": "Map the node value to either OR or AND so the combine step is a single lookup."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive definition",
+      "text": "Writing the evaluation as a recursive function mirrors the tree structure directly."
+    },
+    {
+      "name": "Short-circuit children",
+      "text": "Skipping the second child when the result is already decided saves work on large trees."
+    },
+    {
+      "name": "Iterative stack",
+      "text": "An explicit post-order stack avoids recursion depth limits on very deep trees."
+    }
+  ]
+}

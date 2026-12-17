@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Copy into arrays",
-      "text": "Arrays use extra space."
+      "text": "Copying values into two arrays and rebuilding the list is correct but uses extra space."
     },
     {
       "name": "Two dummy heads",
-      "text": "Separate chains keep relative order."
+      "text": "Routing nodes into two chains with dummy heads keeps each group's original relative order."
     },
     {
       "name": "Join chains",
-      "text": "Linking the small chain to the large one finishes."
+      "text": "Linking the end of the small chain to the large chain and cutting the final tail finishes in one pass."
     }
   ]
 }

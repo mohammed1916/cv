@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Staircase search",
-      "text": "Start at the top-right; move left if too big, down if too small.",
+      "text": "Start at the top-right corner; move left when the value is too large and down when it is too small, until the target is found or the grid is exited.",
       "subpatterns": [
         {
           "name": "Start at a corner",
-          "text": "Begin at top-right to eliminate a row or column."
+          "text": "The top-right or bottom-left corner is where one direction increases and the other decreases."
+        },
+        {
+          "name": "Monotone path",
+          "text": "The walk only moves left or down, so it takes at most rows plus columns steps."
         }
       ]
     },
     {
       "name": "Eliminate a row or column",
-      "text": "Each comparison discards a whole line.",
-      "subpatterns": []
+      "text": "Each comparison at the corner discards an entire row or column because the sorted order guarantees the target cannot lie there.",
+      "subpatterns": [
+        {
+          "name": "Pruning argument",
+          "text": "A too-large corner value means everything below it in that column is also too large."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Linear scan",
-      "text": "Check everything."
+      "text": "Checking every cell ignores the sorted structure and costs rows times columns."
     },
     {
       "name": "Binary search per row",
-      "text": "m log n."
+      "text": "Using row sortedness alone gives rows times log columns, still ignoring column order."
     },
     {
       "name": "Staircase",
-      "text": "Linear in rows plus columns."
+      "text": "Exploiting both orders at a corner removes a full line per step for linear time in rows plus columns."
     }
   ]
 }

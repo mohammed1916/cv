@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2257",
+  "similar": [
+    {
+      "number": 1001,
+      "title": "Grid Illumination",
+      "relation": "similar_to",
+      "pattern": "line-of-sight coverage on a grid"
+    },
+    {
+      "number": 2061,
+      "title": "Number of Spaces Cleaning Robot Cleaned",
+      "relation": "similar_to",
+      "pattern": "grid walk marking cells"
+    }
+  ]
+}

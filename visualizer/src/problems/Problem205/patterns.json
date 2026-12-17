@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Two-way map",
-      "text": "Keep forward and backward maps to enforce a one-to-one pairing.",
+      "text": "Keep a forward map from the first string's characters to the second and a backward map in reverse, so the pairing stays one to one.",
       "subpatterns": [
         {
           "name": "Forward and back maps",
-          "text": "Both directions must be consistent."
+          "text": "A conflict in either direction means the strings are not isomorphic."
         }
       ]
     },
     {
       "name": "First-seen index",
-      "text": "Compare the first-occurrence index of each paired character.",
-      "subpatterns": []
+      "text": "Compare the index where each character first appeared in its own string; isomorphic strings produce the same index pattern.",
+      "subpatterns": [
+        {
+          "name": "Last-seen arrays",
+          "text": "Two arrays storing the last position of each character can be compared at every step."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "One map",
-      "text": "Misses many-to-one."
+      "text": "A single forward map misses cases where two letters map onto the same target."
     },
     {
       "name": "Two maps",
-      "text": "Check both ways."
+      "text": "Checking both directions enforces a true one-to-one correspondence."
     },
     {
       "name": "First-seen index",
-      "text": "Compare first positions."
+      "text": "Comparing occurrence-index patterns replaces two maps with one uniform check."
     }
   ]
 }

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Sweep line events",
-      "text": "Process start and end edges ordered by x.",
+      "text": "Turn each building into a start event and an end event, sort them by x, and process them left to right while tracking active heights.",
       "subpatterns": [
         {
           "name": "Start and end events",
-          "text": "Each building adds and removes a height."
+          "text": "At equal x, process starts before ends and taller starts first so no false key points appear."
+        },
+        {
+          "name": "Emit on height change",
+          "text": "Record a key point only when the tallest active height differs from the previous output."
         }
       ]
     },
     {
       "name": "Max-heap of heights",
-      "text": "Track active heights; emit a point when the maximum changes.",
-      "subpatterns": []
+      "text": "A max-heap or ordered multiset of active heights gives the current skyline height at every event.",
+      "subpatterns": [
+        {
+          "name": "Lazy deletion",
+          "text": "Leave expired buildings in the heap and discard them only when they surface at the top."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Per-x scan",
-      "text": "Too slow."
+      "text": "Painting every x coordinate with the tallest covering building is far too slow for wide coordinates."
     },
     {
       "name": "Sweep events",
-      "text": "Sort edges."
+      "text": "Sorting building edges into events means the skyline can only change at those positions."
     },
     {
       "name": "Max-heap",
-      "text": "Track the tallest active height."
+      "text": "Keeping active heights in a max-heap gives the current tallest building at each event in logarithmic time."
     }
   ]
 }

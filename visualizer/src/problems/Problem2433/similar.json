@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2433",
+  "similar": [
+    {
+      "number": 1720,
+      "title": "Decode XORed Array",
+      "relation": "variation_of",
+      "pattern": "undo XOR relations between neighbours"
+    }
+  ]
+}

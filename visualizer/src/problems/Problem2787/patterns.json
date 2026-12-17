@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2787",
+  "patterns": [
+    {
+      "name": "0/1 knapsack counting",
+      "text": "Each power can be used at most once, so count subsets of powers that reach the target with a sum-indexed table.",
+      "subpatterns": [
+        {
+          "name": "Reverse sum loop",
+          "text": "Iterating sums downward ensures every base is used at most once."
+        },
+        {
+          "name": "Memoised recursion",
+          "text": "A recursion on next base and remaining sum with memo gives the same counts top-down."
+        }
+      ]
+    },
+    {
+      "name": "Bounded candidate generation",
+      "text": "Only bases whose power does not exceed the target need to be considered.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Trying every subset of candidate powers is exponential."
+    },
+    {
+      "name": "Memoise base and remainder",
+      "text": "Caching by next base and remaining sum removes repeated subproblems."
+    },
+    {
+      "name": "Bottom-up 1D table",
+      "text": "A sum-indexed array updated in reverse counts ways in compact space under the modulus."
+    }
+  ]
+}

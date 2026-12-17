@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Two-pointer cursor",
-      "text": "Track an outer row index and inner column index, skipping empty rows before each read.",
+      "text": "Track an outer row index and an inner column index, skipping empty rows before each read so the cursor always points at a real element.",
       "subpatterns": [
         {
           "name": "Lazy advance",
-          "text": "Skip empty rows only when needed."
+          "text": "Skip empty rows only when hasNext or next is called."
+        },
+        {
+          "name": "Row exhaustion",
+          "text": "When the column index passes a row's end, move to the next row and reset the column."
         }
       ]
     },
     {
       "name": "Lazy advance",
-      "text": "Normalize the cursor in hasNext so next can stay simple.",
-      "subpatterns": []
+      "text": "Normalise the cursor inside hasNext so next can simply return the current element and step forward.",
+      "subpatterns": [
+        {
+          "name": "Idempotent hasNext",
+          "text": "Calling hasNext repeatedly must not move past any element."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Flatten upfront",
-      "text": "Extra memory."
+      "text": "Copying every element into one list is simple but uses memory proportional to the input."
     },
     {
       "name": "Two indices",
-      "text": "Row and column."
+      "text": "Row and column pointers iterate in place without a copy."
     },
     {
       "name": "Lazy advance",
-      "text": "Handle empty rows."
+      "text": "Skipping empty rows on demand makes the iterator correct for sparse or empty inner vectors."
     }
   ]
 }

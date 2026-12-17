@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Trie storage",
-      "text": "Store words in a prefix tree for shared-prefix lookups.",
+      "text": "Insert every added word into a prefix tree so lookups walk one node per character instead of scanning the whole word list.",
       "subpatterns": [
         {
           "name": "Branch on dot",
-          "text": "A dot tries every child."
+          "text": "When the query holds a dot, the search must try every child at that depth because any letter may match."
+        },
+        {
+          "name": "End-of-word flag",
+          "text": "A match counts only when the walk finishes on a node marked as the end of a stored word."
         }
       ]
     },
     {
       "name": "Wildcard branching",
-      "text": "On a dot, recurse into every child at that level.",
-      "subpatterns": []
+      "text": "A wildcard turns a single trie walk into a depth-first search that fans out across all children at that level and succeeds if any branch matches.",
+      "subpatterns": [
+        {
+          "name": "Early success return",
+          "text": "Stop exploring sibling branches as soon as one recursive call reports a full match."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Word list scan",
-      "text": "Slow per query."
+      "text": "Comparing the query against every stored word costs the total length of all words on each search, which is too slow for many queries."
     },
     {
       "name": "Trie storage",
-      "text": "Fast exact search."
+      "text": "A trie makes exact searches cost only the length of the query because shared prefixes are stored once."
     },
     {
       "name": "Wildcard branching",
-      "text": "DFS for dots."
+      "text": "Handling dots with a depth-first branch over all children keeps exact characters fast while still supporting wildcards."
     }
   ]
 }

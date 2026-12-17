@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Merge sort counting",
-      "text": "Count qualifying cross pairs between sorted halves before merging.",
-      "subpatterns": []
+      "text": "While merge sorting, count pairs where a left-half value exceeds twice a right-half value using a second pointer over the sorted halves.",
+      "subpatterns": [
+        {
+          "name": "Count before merging",
+          "text": "Run the counting pointer pass separately before merging since the condition differs from the merge comparison."
+        },
+        {
+          "name": "Wide arithmetic",
+          "text": "Doubling a value can overflow 32-bit integers, so compare using wider types."
+        }
+      ]
     },
     {
       "name": "Binary indexed tree",
-      "text": "Insert values in order and query counts above a threshold using compressed ranks.",
-      "subpatterns": []
+      "text": "Process values left to right, querying how many earlier values exceed twice the current one using compressed ranks.",
+      "subpatterns": [
+        {
+          "name": "Coordinate compression",
+          "text": "Compress both the values and their doubles into ranks so the tree stays small."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check pairs",
-      "text": "Quadratic."
+      "text": "Comparing every pair of indices is quadratic."
+    },
+    {
+      "name": "Divide and conquer",
+      "text": "Splitting the array lets cross pairs be counted between two sorted halves."
     },
     {
       "name": "Merge sort counting",
-      "text": "Count across halves."
+      "text": "A two-pointer pass on sorted halves counts all cross pairs in linear time per level."
     },
     {
       "name": "Fenwick tree",
-      "text": "Count by value."
+      "text": "A rank-indexed tree gives an alternative online count in logarithmic time per element."
     }
   ]
 }

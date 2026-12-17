@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Sliding window",
-      "text": "Grow the window and shrink it whenever it holds more than one zero.",
-      "subpatterns": []
+      "text": "Grow the right edge and shrink the left edge whenever the window holds more than one zero, recording the longest valid window.",
+      "subpatterns": [
+        {
+          "name": "Zero counter",
+          "text": "Keep a count of zeros inside the window and move the left edge until it drops back to one."
+        }
+      ]
     },
     {
       "name": "Remember last zero",
-      "text": "Track the last zero position to jump the left edge directly.",
-      "subpatterns": []
+      "text": "Store the index of the most recent zero so the left edge can jump just past it when a new zero arrives.",
+      "subpatterns": [
+        {
+          "name": "Streaming friendly",
+          "text": "This uses constant memory and works when the input arrives as a stream that cannot be revisited."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Flip each zero",
-      "text": "Quadratic."
+      "text": "Trying each zero as the flip and measuring the resulting run is quadratic."
+    },
+    {
+      "name": "Left and right run lengths",
+      "text": "Precomputing ones before and after each zero gives a linear solution with extra arrays."
     },
     {
       "name": "Sliding window",
-      "text": "At most one zero."
+      "text": "A window with at most one zero finds the answer in one pass without extra arrays."
     },
     {
       "name": "Remember last zero",
-      "text": "Jump the start."
+      "text": "Jumping the left edge to after the previous zero removes the inner shrinking loop."
     }
   ]
 }

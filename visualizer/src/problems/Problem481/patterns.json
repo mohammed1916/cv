@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Self-generating sequence",
-      "text": "Use a read pointer that dictates how many copies the write end appends.",
-      "subpatterns": []
+      "text": "The string describes its own run lengths, so a read pointer reports how many copies of the alternating next digit the write end must append.",
+      "subpatterns": [
+        {
+          "name": "Alternating digit",
+          "text": "Each new group uses the opposite digit of the previous group, switching between one and two."
+        }
+      ]
     },
     {
       "name": "Two pointers on one buffer",
-      "text": "Generation and reading advance along the same array.",
-      "subpatterns": []
+      "text": "A slow read pointer and a fast write end advance over the same array, and ones are counted as they are written within the first n positions.",
+      "subpatterns": [
+        {
+          "name": "Stop at n",
+          "text": "Generation can overshoot n by one character, so only count ones at indices below n."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Generate naively",
-      "text": "Track counts."
+      "text": "Building the string by repeatedly recomputing run lengths from scratch wastes work."
+    },
+    {
+      "name": "Seed the start",
+      "text": "Starting from the fixed first few characters gives the read pointer something to read."
     },
     {
       "name": "Self-generating sequence",
-      "text": "Reads its own groups."
+      "text": "Reading the next run length from the string itself drives generation forward deterministically."
     },
     {
       "name": "Two pointers",
-      "text": "One reads, one writes."
+      "text": "Sharing one buffer between reader and writer produces the sequence and the count in a single linear pass."
     }
   ]
 }

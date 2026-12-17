@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2325",
+  "patterns": [
+    {
+      "name": "First-occurrence substitution table",
+      "text": "Scan the key and assign the next alphabet letter to each new letter seen, building a 26-entry mapping.",
+      "subpatterns": [
+        {
+          "name": "Skip spaces and repeats",
+          "text": "Only unseen non-space characters receive a new mapping."
+        }
+      ]
+    },
+    {
+      "name": "Character-wise decode",
+      "text": "Translate each message character through the table and leave spaces unchanged."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search key per character",
+      "text": "Looking up position in the key for every message character repeats scans."
+    },
+    {
+      "name": "Build the table once",
+      "text": "A precomputed array makes decoding linear."
+    }
+  ]
+}

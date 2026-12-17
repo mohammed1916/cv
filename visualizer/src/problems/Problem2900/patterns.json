@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2900",
+  "patterns": [
+    {
+      "name": "Greedy alternation",
+      "text": "Taking every index whose group differs from the last taken group gives a longest alternating subsequence, since each switch can always be taken.",
+      "subpatterns": [
+        {
+          "name": "Compare with last chosen",
+          "text": "Keep the group of the last picked word and pick the next word whenever its group differs."
+        }
+      ]
+    },
+    {
+      "name": "Run compression",
+      "text": "Consecutive equal groups form runs, and the answer takes exactly one word from each run.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsequences",
+      "text": "Enumerating subsequences is exponential."
+    },
+    {
+      "name": "DP over indices",
+      "text": "A quadratic DP finding the longest valid chain works but is unnecessary here."
+    },
+    {
+      "name": "Greedy one per run",
+      "text": "Picking the first word of each run of equal groups is optimal and linear."
+    }
+  ]
+}

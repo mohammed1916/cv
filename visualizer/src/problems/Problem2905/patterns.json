@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2905",
+  "patterns": [
+    {
+      "name": "Delayed prefix extremes",
+      "text": "Walk j forward and maintain the indices of the minimum and maximum among all positions at least the index gap behind j.",
+      "subpatterns": [
+        {
+          "name": "Lagged update",
+          "text": "At step j, fold position j minus the gap into the running min and max before comparing."
+        },
+        {
+          "name": "Check both directions",
+          "text": "Compare the current value against both the smallest and the largest earlier value, since the absolute difference can come from either side."
+        }
+      ]
+    },
+    {
+      "name": "No-answer sentinel",
+      "text": "If no position ever reaches the required value difference, return minus one for both indices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Double loop",
+      "text": "Testing every pair is quadratic and too slow for the larger limits."
+    },
+    {
+      "name": "Only extremes matter",
+      "text": "For a fixed j the best partner is always the earlier minimum or maximum, so other values can be forgotten."
+    },
+    {
+      "name": "Single pass with lag",
+      "text": "Updating the extremes with the element exactly the gap behind gives a linear algorithm."
+    }
+  ]
+}

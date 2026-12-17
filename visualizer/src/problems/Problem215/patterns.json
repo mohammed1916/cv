@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Size-k min-heap",
-      "text": "Keep the k largest seen; the heap root is the answer.",
+      "text": "Keep a min-heap holding the k largest values seen so far; its root is the kth largest once all elements are processed.",
       "subpatterns": [
         {
           "name": "Keep k largest",
-          "text": "A min-heap of size k."
+          "text": "Whenever the heap grows past k, pop the root because it cannot be among the k largest."
         }
       ]
     },
     {
       "name": "Quickselect",
-      "text": "Partition around a pivot and recurse only into the side holding k.",
-      "subpatterns": []
+      "text": "Partition around a pivot like quicksort but recurse only into the side containing the target rank, giving average linear time.",
+      "subpatterns": [
+        {
+          "name": "Random pivot",
+          "text": "Choosing the pivot randomly avoids the quadratic worst case on sorted or crafted input."
+        },
+        {
+          "name": "Three-way partition",
+          "text": "Grouping values equal to the pivot keeps duplicate-heavy arrays from slowing the search."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort",
-      "text": "n log n."
+      "text": "Sorting the whole array and indexing from the end works but spends n log n time ordering elements that do not matter."
     },
     {
       "name": "Heap",
-      "text": "n log k."
+      "text": "A size-k heap reduces the cost to n log k by only tracking candidates for the top k."
     },
     {
       "name": "Quickselect",
-      "text": "Average linear time."
+      "text": "Quickselect discards half of the remaining range on average and reaches expected linear time."
     }
   ]
 }

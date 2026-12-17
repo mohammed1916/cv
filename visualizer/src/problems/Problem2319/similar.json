@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2319",
+  "similar": [
+    {
+      "number": 1572,
+      "title": "Matrix Diagonal Sum",
+      "relation": "similar_to",
+      "pattern": "Diagonal index tests in a square matrix"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2404",
+  "patterns": [
+    {
+      "name": "Frequency map",
+      "text": "Count only even values in a hash map, then pick the value with the highest count.",
+      "subpatterns": [
+        {
+          "name": "Filter before counting",
+          "text": "Skip odd values so they never compete for the answer."
+        }
+      ]
+    },
+    {
+      "name": "Tie-break and empty case",
+      "text": "Among equal counts choose the smaller value, and return minus one when no even value appears at all.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count by rescanning",
+      "text": "Counting each candidate by scanning the whole array is quadratic."
+    },
+    {
+      "name": "Single-pass hash map",
+      "text": "One pass with a dictionary gives every even frequency in linear time."
+    },
+    {
+      "name": "Deterministic tie-break",
+      "text": "Comparing count first and then smaller value makes the result unique and handles the empty case."
+    }
+  ]
+}

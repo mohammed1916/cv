@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2303",
+  "patterns": [
+    {
+      "name": "Piecewise bracket accumulation",
+      "text": "Walk through brackets in order and tax only the slice of income lying between the previous upper bound and the current one.",
+      "subpatterns": [
+        {
+          "name": "Clamp to income",
+          "text": "Use the minimum of income and the bracket bound so partial brackets are taxed correctly."
+        }
+      ]
+    },
+    {
+      "name": "Early termination",
+      "text": "Stop once the previous bound already exceeds income because later brackets contribute nothing."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Tax whole income at one rate",
+      "text": "Applying a single rate is wrong because each bracket taxes only its own slice."
+    },
+    {
+      "name": "Slice per bracket",
+      "text": "Subtracting the previous bound from the clamped current bound yields the exact taxed portion."
+    },
+    {
+      "name": "Stop early",
+      "text": "Breaking when income is exhausted avoids needless iterations."
+    }
+  ]
+}

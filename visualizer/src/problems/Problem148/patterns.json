@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Top-down merge sort",
-      "text": "Split at the middle with slow/fast pointers, sort halves, merge.",
+      "text": "Split the list at its middle using slow and fast pointers, sort each half recursively, then merge them.",
       "subpatterns": [
         {
           "name": "Split at middle",
-          "text": "Fast and slow pointers split the list."
+          "text": "Stop the fast pointer one step early so the slow pointer ends at the left half's last node."
+        },
+        {
+          "name": "Merge with dummy",
+          "text": "A dummy head makes merging two sorted lists a simple tail-append loop."
         }
       ]
     },
     {
       "name": "Bottom-up merge",
-      "text": "Merge runs of size 1, 2, 4 ... for constant extra space.",
-      "subpatterns": []
+      "text": "Merge sublists of size one, two, four and so on in repeated passes, needing only constant extra space.",
+      "subpatterns": [
+        {
+          "name": "Cut fixed-size runs",
+          "text": "A helper detaches the next run of a given length and returns the remainder."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Array sort",
-      "text": "Extra space needed."
+      "text": "Copying values into an array sorts in n log n time but needs linear extra space."
     },
     {
       "name": "Top-down merge sort",
-      "text": "Recursion uses log space."
+      "text": "Recursive merge sort on the list itself avoids the array but uses logarithmic recursion depth."
     },
     {
       "name": "Bottom-up merge",
-      "text": "Iterative passes use constant space."
+      "text": "Iterative passes with doubling run sizes keep n log n time while using constant extra space."
     }
   ]
 }

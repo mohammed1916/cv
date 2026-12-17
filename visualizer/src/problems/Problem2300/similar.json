@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2300",
+  "similar": [
+    {
+      "number": 2389,
+      "title": "Longest Subsequence With Limited Sum",
+      "relation": "similar_to",
+      "pattern": "sort then binary search per query"
+    },
+    {
+      "number": 35,
+      "title": "Search Insert Position",
+      "relation": "similar_to",
+      "pattern": "lower-bound binary search"
+    }
+  ]
+}

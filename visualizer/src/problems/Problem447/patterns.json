@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Distance counting per pivot",
-      "text": "Group other points by squared distance from each pivot.",
-      "subpatterns": []
+      "text": "Treat each point as the middle of a boomerang and group all other points by their squared distance from it.",
+      "subpatterns": [
+        {
+          "name": "Squared distances",
+          "text": "Comparing squared distances avoids square roots and keeps every key an exact integer."
+        },
+        {
+          "name": "Fresh map per pivot",
+          "text": "Clear the distance map for each pivot so counts never mix between different centres."
+        }
+      ]
     },
     {
       "name": "Ordered pairs",
-      "text": "A group of size m adds m*(m-1).",
+      "text": "A group of m points at the same distance yields m*(m-1) boomerangs, because the two outer points are ordered.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check triples",
-      "text": "Cubic."
+      "text": "Testing every ordered triple of points is correct but takes cubic time."
     },
     {
       "name": "Distance counts per pivot",
-      "text": "Group points by distance from each pivot."
+      "text": "Fixing the middle point turns the search into counting equal distances with a hash map."
     },
     {
       "name": "Ordered pairs",
-      "text": "Add c*(c-1) per group."
+      "text": "Adding c*(c-1) for each distance group counts all ordered choices without listing them."
     }
   ]
 }

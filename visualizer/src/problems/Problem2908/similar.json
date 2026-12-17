@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2908",
+  "similar": [
+    {
+      "number": 2909,
+      "title": "Minimum Sum of Mountain Triplets II",
+      "relation": "variation_of",
+      "pattern": "same mountain triplet with larger input"
+    },
+    {
+      "number": 334,
+      "title": "Increasing Triplet Subsequence",
+      "relation": "similar_to",
+      "pattern": "middle element compared with prefix and suffix extremes"
+    }
+  ]
+}

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Gap scanning",
-      "text": "Compare each value with the previous one plus one to find missing spans.",
+      "text": "Walk the sorted values and compare each one with the previous value plus one, so every jump reveals a range of numbers that are missing.",
       "subpatterns": [
         {
           "name": "Gap between neighbours",
-          "text": "Each gap between values forms a missing range."
+          "text": "When the next value exceeds the previous by more than one, the numbers strictly between them form one missing range."
+        },
+        {
+          "name": "Single versus span",
+          "text": "A gap of one number is reported as that number, while a longer gap is reported with its two endpoints."
         }
       ]
     },
     {
       "name": "Sentinel bounds",
-      "text": "Pad with lower-1 and upper+1 so edge gaps use the same rule.",
-      "subpatterns": []
+      "text": "Pretend there is a value just below the lower bound and just above the upper bound so the gaps at both edges follow the same rule as interior gaps.",
+      "subpatterns": [
+        {
+          "name": "Empty input",
+          "text": "With no values at all, the sentinels alone produce the full range from lower to upper."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Full enumeration",
-      "text": "Listing all numbers is slow."
+      "name": "Enumerate every number",
+      "text": "Checking every number from lower to upper is simple but can be enormous when the bounds are far apart."
     },
     {
-      "name": "Gap scan",
-      "text": "Compare neighbours."
+      "name": "Compare neighbours",
+      "text": "Looking only at consecutive values finds each missing range in time proportional to the array length."
     },
     {
-      "name": "Sentinel bounds",
-      "text": "Add bounds to handle edges."
+      "name": "Add sentinels for edges",
+      "text": "Adding virtual values outside the bounds removes special cases for the start and end of the range."
     }
   ]
 }

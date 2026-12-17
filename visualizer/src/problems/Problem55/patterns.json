@@ -15,21 +15,26 @@
     {
       "name": "Early exit on success",
       "text": "Once the farthest reach covers the last index, the answer is known and the rest of the scan can be skipped.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Stop when reach covers the end",
+          "text": "Return success as soon as the farthest reach is at least the last index."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursive tries",
-      "text": "Exploring each jump is exponential."
+      "text": "Recursively trying every jump length from every index explores an exponential number of paths."
     },
     {
       "name": "Reachability DP",
-      "text": "Marking reachable indices is quadratic."
+      "text": "Marking each reachable index from earlier reachable ones works but takes quadratic time in the worst case."
     },
     {
       "name": "Greedy reach",
-      "text": "One pass keeps the reach and fails when an index lies beyond it."
+      "text": "Keeping only the farthest reachable index in one pass decides reachability in linear time and constant space."
     }
   ]
 }

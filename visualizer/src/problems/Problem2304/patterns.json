@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2304",
+  "patterns": [
+    {
+      "name": "Layered dynamic programming",
+      "text": "Treat each grid row as a layer and compute the cheapest cost to reach every cell from all cells in the previous row.",
+      "subpatterns": [
+        {
+          "name": "Full transition matrix",
+          "text": "Each cell can jump to any column of the next row, so the transition tries every source column with its move cost."
+        },
+        {
+          "name": "Rolling row array",
+          "text": "Only the previous row of costs is needed, so memory shrinks to one row."
+        }
+      ]
+    },
+    {
+      "name": "Cost composition",
+      "text": "Each path cost adds both the cell values visited and the per-edge move costs, which must be included in the same transition."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive path search",
+      "text": "Trying every path explodes exponentially with the number of rows."
+    },
+    {
+      "name": "Memoise each cell",
+      "text": "Caching the best cost from each cell turns repeats into lookups."
+    },
+    {
+      "name": "Bottom-up rows",
+      "text": "Iterating row by row with a rolling array gives a simple quadratic-per-row solution."
+    }
+  ]
+}

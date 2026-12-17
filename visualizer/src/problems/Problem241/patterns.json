@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Divide at operators",
-      "text": "Split at every operator and combine all left and right results.",
+      "text": "Treat every operator as the last one evaluated, recursively compute all results for its left and right sides, and combine each pair with that operator.",
       "subpatterns": [
         {
           "name": "Split at operators",
-          "text": "Combine results from both sides."
+          "text": "Each operator splits the expression into two independent subproblems."
+        },
+        {
+          "name": "Base number",
+          "text": "A substring without operators simply returns its own integer value."
         }
       ]
     },
     {
       "name": "Memoised substrings",
-      "text": "Cache results per substring to avoid repeated work.",
-      "subpatterns": []
+      "text": "Cache the list of results for each substring because the same pieces reappear under many different split choices.",
+      "subpatterns": [
+        {
+          "name": "Substring key",
+          "text": "Key the cache by start and end positions or by the substring itself."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Plain recursion",
-      "text": "Repeated substrings."
+      "text": "Splitting at every operator is correct but recomputes identical substrings many times."
     },
     {
       "name": "Memoised substrings",
-      "text": "Reuse results."
+      "text": "Caching each substring's result list avoids repeated work across splits."
     },
     {
       "name": "Bottom-up table",
-      "text": "Range DP."
+      "text": "Filling results for increasing token ranges turns the memo into an interval DP."
     }
   ]
 }

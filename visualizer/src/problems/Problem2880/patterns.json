@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2880",
+  "patterns": [
+    {
+      "name": "Boolean row filtering with column projection",
+      "text": "A boolean condition on one column selects matching rows, and a column list keeps only the requested fields.",
+      "subpatterns": [
+        {
+          "name": "loc with mask and columns",
+          "text": "A single loc call applies the row mask and the column list together."
+        }
+      ]
+    },
+    {
+      "name": "No matching rows",
+      "text": "If nothing matches, the result is an empty frame with the requested columns, which is still a valid answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter then project",
+      "text": "Filtering rows and selecting columns in two steps is correct but creates an intermediate frame."
+    },
+    {
+      "name": "Combined loc selection",
+      "text": "Doing both in one loc expression is concise and avoids the intermediate copy."
+    }
+  ]
+}

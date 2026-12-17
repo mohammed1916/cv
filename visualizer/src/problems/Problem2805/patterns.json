@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2805",
+  "patterns": [
+    {
+      "name": "Recursive setTimeout scheduling",
+      "text": "Each run schedules the next one with its own delay, which allows a delay that grows linearly with the call count.",
+      "subpatterns": [
+        {
+          "name": "Linear delay formula",
+          "text": "The k-th call waits delay plus period times k, so the timeout must be recomputed each time."
+        }
+      ]
+    },
+    {
+      "name": "Cancel by stored id",
+      "text": "Store the latest timer id in a shared registry so a later cancel call can clear exactly the pending timer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Use setInterval",
+      "text": "A fixed interval cannot express a delay that grows with each repetition."
+    },
+    {
+      "name": "Chain timeouts with a counter",
+      "text": "Scheduling the next timeout inside the callback with an increasing counter produces the growing gaps."
+    },
+    {
+      "name": "Return a cancel id",
+      "text": "Mapping a returned id to the current timer handle lets customClearInterval stop the chain."
+    }
+  ]
+}

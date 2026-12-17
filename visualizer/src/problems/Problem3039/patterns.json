@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3039",
+  "patterns": [
+    {
+      "name": "Maximum frequency survivors",
+      "text": "Each round removes one occurrence of every present letter, so the last non-empty string consists of the letters with the highest frequency.",
+      "subpatterns": [
+        {
+          "name": "Order by last occurrence",
+          "text": "Keep those letters in the order of their final occurrences in the original string."
+        }
+      ]
+    },
+    {
+      "name": "Frequency counting",
+      "text": "Count letters in one pass and find the maximum count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate rounds",
+      "text": "Repeatedly deleting first occurrences is quadratic in the worst case."
+    },
+    {
+      "name": "Reason about counts",
+      "text": "Recognising that only max-frequency letters survive the last round removes simulation."
+    },
+    {
+      "name": "Collect by last index",
+      "text": "Scanning once more and keeping each max letter at its last index builds the answer in linear time."
+    }
+  ]
+}

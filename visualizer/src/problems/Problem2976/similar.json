@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2976",
+  "similar": [
+    {
+      "number": 2977,
+      "title": "Minimum Cost to Convert String II",
+      "relation": "variation_of",
+      "pattern": "substring conversions with shortest paths"
+    },
+    {
+      "number": 1334,
+      "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+      "relation": "similar_to",
+      "pattern": "Floyd-Warshall all-pairs distances"
+    }
+  ]
+}

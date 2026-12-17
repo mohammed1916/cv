@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2283",
+  "patterns": [
+    {
+      "name": "Digit frequency table",
+      "text": "Count how often each digit appears in the string using a ten-slot array."
+    },
+    {
+      "name": "Position versus count check",
+      "text": "For each index, verify that the digit stored there equals the count of the index digit, failing on the first mismatch."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per position",
+      "text": "Counting the index digit afresh for each position is quadratic but still small."
+    },
+    {
+      "name": "Single counting pass",
+      "text": "Building the frequency array once makes each position check constant time."
+    }
+  ]
+}

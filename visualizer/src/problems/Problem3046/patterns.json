@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3046",
+  "patterns": [
+    {
+      "name": "Frequency cap",
+      "text": "Each half must have distinct values, so the split is possible only when no value appears more than twice.",
+      "subpatterns": [
+        {
+          "name": "Count with a map",
+          "text": "Tally occurrences and fail as soon as any count exceeds two."
+        }
+      ]
+    },
+    {
+      "name": "Even length guarantee",
+      "text": "Because the array length is even, any value appearing at most twice can be placed into the two halves.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try splits",
+      "text": "Searching over partitions is exponential."
+    },
+    {
+      "name": "Count frequencies",
+      "text": "Observing the at-most-two rule reduces the check to a linear pass."
+    }
+  ]
+}

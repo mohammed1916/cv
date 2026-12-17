@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2825",
+  "patterns": [
+    {
+      "name": "Greedy two pointers",
+      "text": "Advance through the first string and move the second pointer whenever the current character can match the needed one.",
+      "subpatterns": [
+        {
+          "name": "Match or increment",
+          "text": "A character matches if it equals the target or becomes the target after one cyclic increment."
+        }
+      ]
+    },
+    {
+      "name": "Cyclic character arithmetic",
+      "text": "Incrementing z wraps to a, so compute the next letter with modulo twenty-six.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all increment sets",
+      "text": "Choosing which indices to increment is exponential."
+    },
+    {
+      "name": "Greedy match",
+      "text": "Matching each target character at the earliest possible position, allowing one increment, decides it in one pass."
+    }
+  ]
+}

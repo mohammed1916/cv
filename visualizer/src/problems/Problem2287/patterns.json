@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2287",
+  "patterns": [
+    {
+      "name": "Letter frequency ratio",
+      "text": "Count letters in both strings and, for every letter the target needs, divide the available count by the needed count."
+    },
+    {
+      "name": "Bottleneck minimum",
+      "text": "The answer is the minimum ratio across needed letters because the scarcest one limits the copies."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate removals",
+      "text": "Repeatedly building the target from the pool works but costs time per copy."
+    },
+    {
+      "name": "Count and divide",
+      "text": "Taking the minimum of available over needed counts gives the answer in one pass."
+    }
+  ]
+}

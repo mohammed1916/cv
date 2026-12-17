@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2343",
+  "patterns": [
+    {
+      "name": "Trimmed string comparison",
+      "text": "Equal-length suffixes of digit strings compare correctly as strings, so no numeric conversion is needed.",
+      "subpatterns": [
+        {
+          "name": "Stable index tie-break",
+          "text": "Equal trimmed values are ordered by their original index."
+        }
+      ]
+    },
+    {
+      "name": "Per-query selection",
+      "text": "Sort index pairs by trimmed value for each query and pick the kth.",
+      "subpatterns": [
+        {
+          "name": "Radix sort reuse",
+          "text": "Sorting by digits right to left builds each trim length incrementally for all queries."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort per query",
+      "text": "Sorting trimmed strings for each query is simple and correct."
+    },
+    {
+      "name": "Cache by trim length",
+      "text": "Queries with the same trim length can reuse one sorted order."
+    },
+    {
+      "name": "Radix by digit",
+      "text": "A stable digit-by-digit sort produces every trim order in sequence."
+    }
+  ]
+}

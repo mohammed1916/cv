@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2444",
+  "patterns": [
+    {
+      "name": "Last position tracking",
+      "text": "For each right end, remember the last positions of minK, maxK, and any out-of-range value; valid starts lie between the bad index and the earlier of the two bound positions.",
+      "subpatterns": [
+        {
+          "name": "Contribution per end",
+          "text": "Add max(0, min(lastMin, lastMax) - lastBad) for each index."
+        },
+        {
+          "name": "Equal bounds",
+          "text": "When minK equals maxK, one element updates both positions and the formula still works."
+        }
+      ]
+    },
+    {
+      "name": "Reset on invalid values",
+      "text": "Any element outside the range breaks every subarray through it, so it becomes the new left barrier.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Scanning each subarray for min and max is quadratic or worse."
+    },
+    {
+      "name": "Split by bad values",
+      "text": "Segments without out-of-range values can be handled independently."
+    },
+    {
+      "name": "Track last positions",
+      "text": "Three indexes give each right end's count in constant time for a linear answer."
+    }
+  ]
+}

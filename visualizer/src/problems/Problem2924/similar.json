@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2924",
+  "similar": [
+    {
+      "number": 2923,
+      "title": "Find Champion I",
+      "relation": "variation_of",
+      "pattern": "the same question on a complete tournament matrix"
+    },
+    {
+      "number": 997,
+      "title": "Find the Town Judge",
+      "relation": "similar_to",
+      "pattern": "in-degree counting to find a unique node"
+    }
+  ]
+}

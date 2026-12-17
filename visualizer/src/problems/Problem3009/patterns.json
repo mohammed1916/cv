@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3009",
+  "patterns": [
+    {
+      "name": "Sweep line with events",
+      "text": "Each segment between consecutive points spans a y-range, and a horizontal line crosses it; adding range events and sweeping finds the maximum overlap.",
+      "subpatterns": [
+        {
+          "name": "Half-coordinate events",
+          "text": "Doubling coordinates handles the line passing exactly through a vertex without double counting."
+        },
+        {
+          "name": "Direction changes",
+          "text": "Shared vertices count once, so segment ranges are treated half-open according to direction."
+        }
+      ]
+    },
+    {
+      "name": "Difference map",
+      "text": "Store +1 and -1 at range ends in a sorted map and take the running maximum prefix sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test each height",
+      "text": "Checking many horizontal lines against every segment is quadratic."
+    },
+    {
+      "name": "Range events",
+      "text": "Turning each segment into an interval event reduces the task to maximum overlap."
+    },
+    {
+      "name": "Careful endpoints",
+      "text": "Handling vertex endpoints half-open makes the sweep count exact."
+    }
+  ]
+}

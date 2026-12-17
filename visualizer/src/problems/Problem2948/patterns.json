@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2948",
+  "patterns": [
+    {
+      "name": "Groups by value gaps",
+      "text": "After sorting values, consecutive values within the limit belong to one group, since swaps are transitive.",
+      "subpatterns": [
+        {
+          "name": "Sorted adjacency",
+          "text": "Only adjacent sorted values need checking to form groups."
+        }
+      ]
+    },
+    {
+      "name": "Assign sorted values to sorted positions",
+      "text": "Within each group, the smallest values go to the smallest indices that group occupies.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated swaps",
+      "text": "Swapping greedily until nothing improves is slow and hard to justify."
+    },
+    {
+      "name": "Connected components",
+      "text": "Viewing swappable pairs as edges shows each component can be freely permuted."
+    },
+    {
+      "name": "Sort-based grouping",
+      "text": "Sorting values and splitting at large gaps finds components in n log n."
+    }
+  ]
+}

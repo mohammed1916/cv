@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Monotonic stack",
-      "text": "Pop smaller values when going right; the last popped value becomes a lower bound.",
+      "text": "Keep a decreasing stack while reading the preorder; a larger value pops smaller ones because the traversal has moved into a right subtree.",
       "subpatterns": [
         {
           "name": "Popped lower bound",
-          "text": "A popped value sets a floor for later values."
+          "text": "The last popped value becomes a floor that every later value must exceed."
+        },
+        {
+          "name": "Push current",
+          "text": "After popping, push the current value as the newest node on the path."
         }
       ]
     },
     {
       "name": "Lower bound check",
-      "text": "Any later value below the current lower bound breaks the BST property.",
-      "subpatterns": []
+      "text": "Any later value below the current lower bound would belong in an already-closed left region, which breaks the search-tree property.",
+      "subpatterns": [
+        {
+          "name": "Early exit",
+          "text": "Return false as soon as a value falls below the bound."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Build tree",
-      "text": "Extra space."
+      "text": "Reconstructing the tree with recursion and range checks works but uses extra structure."
     },
     {
       "name": "Monotonic stack",
-      "text": "Track the bound."
+      "text": "A stack of the current left spine plus a lower bound validates in linear time."
     },
     {
       "name": "Constant space",
-      "text": "Reuse the array as stack."
+      "text": "Reusing the input array as the stack removes the extra memory."
     }
   ]
 }

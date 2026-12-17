@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2925",
+  "patterns": [
+    {
+      "name": "Complement thinking",
+      "text": "Instead of maximising what is taken, minimise the values left behind so every root-to-leaf path still keeps a positive node.",
+      "subpatterns": [
+        {
+          "name": "Keep self or children",
+          "text": "A node either stays untouched, covering its whole subtree, or is taken while each child subtree pays its own minimum."
+        }
+      ]
+    },
+    {
+      "name": "Post-order tree DP",
+      "text": "Compute each subtree's minimum kept cost from its children upward, treating leaves as forced to stay.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every subset",
+      "text": "Choosing which nodes to take by brute force is exponential."
+    },
+    {
+      "name": "Minimise the leftover",
+      "text": "Reframing as total minus the smallest kept set exposes a clean per-subtree recurrence."
+    },
+    {
+      "name": "Single DFS",
+      "text": "One post-order traversal computes all subtree minima in linear time."
+    }
+  ]
+}

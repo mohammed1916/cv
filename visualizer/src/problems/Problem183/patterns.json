@@ -4,32 +4,32 @@
   "patterns": [
     {
       "name": "Anti-join",
-      "text": "Find rows with no match via NOT IN or a left join with null check.",
+      "text": "Return customers with no matching order row, using NOT EXISTS, NOT IN, or a left join followed by a null check.",
       "subpatterns": [
         {
           "name": "Missing match",
-          "text": "Customers with no order row."
+          "text": "A left join leaves the order columns null exactly when a customer has never ordered."
         }
       ]
     },
     {
       "name": "Null-safe membership",
-      "text": "Beware NOT IN with null values in the subquery.",
+      "text": "NOT IN returns no rows if the subquery contains a null, so NOT EXISTS or a left-join null check is the safer form.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Not in",
-      "text": "Fails with nulls."
+      "name": "NOT IN subquery",
+      "text": "Filtering with NOT IN is concise but breaks silently when the subquery includes nulls."
     },
     {
-      "name": "Left join null",
-      "text": "Anti-join pattern."
+      "name": "Left join with null check",
+      "text": "A left join that keeps rows where the order id is null expresses the anti-join safely."
     },
     {
-      "name": "Not exists",
-      "text": "Null-safe membership."
+      "name": "NOT EXISTS",
+      "text": "A correlated NOT EXISTS gives the same result and lets the optimiser stop at the first match."
     }
   ]
 }

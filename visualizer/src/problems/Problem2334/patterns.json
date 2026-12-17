@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2334",
+  "patterns": [
+    {
+      "name": "Element as subarray minimum",
+      "text": "For each element, find the widest subarray where it is the minimum and test whether that minimum beats threshold divided by length.",
+      "subpatterns": [
+        {
+          "name": "Monotonic stack boundaries",
+          "text": "Previous and next smaller indices from a monotonic stack give the maximal span in linear time."
+        }
+      ]
+    },
+    {
+      "name": "Alternative union-find growth",
+      "text": "Process values from largest to smallest and merge neighbouring segments, checking each merged segment as it forms."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Testing all subarrays with their minimum is cubic or quadratic and too slow."
+    },
+    {
+      "name": "Fix the minimum",
+      "text": "The best subarray for a given minimum is the widest one where it stays smallest."
+    },
+    {
+      "name": "Monotonic stack spans",
+      "text": "Computing both smaller boundaries for every index makes the check linear overall."
+    }
+  ]
+}

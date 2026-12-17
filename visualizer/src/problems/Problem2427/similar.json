@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2427",
+  "similar": [
+    {
+      "number": 1979,
+      "title": "Find Greatest Common Divisor of Array",
+      "relation": "similar_to",
+      "pattern": "gcd of two numbers"
+    },
+    {
+      "number": 1952,
+      "title": "Three Divisors",
+      "relation": "similar_to",
+      "pattern": "enumerate divisors"
+    }
+  ]
+}

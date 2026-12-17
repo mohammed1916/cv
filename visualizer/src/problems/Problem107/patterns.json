@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Level BFS",
-      "text": "Collect each level by queue size.",
+      "text": "Collect each level's values by reading the queue size and popping exactly that many nodes.",
       "subpatterns": [
         {
           "name": "Collect top-down",
@@ -14,22 +14,22 @@
     },
     {
       "name": "Reverse at end",
-      "text": "Build levels top-down, then reverse the outer list.",
+      "text": "Build the levels top-down as usual, then reverse the outer list once to get bottom-up order.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Insert at front",
-      "text": "Prepending each level is costly."
+      "text": "Inserting each finished level at the front of the result list costs extra shifting work."
     },
     {
       "name": "Normal BFS",
-      "text": "Standard level order gathers lists."
+      "text": "Standard breadth-first level order gathers each level's values from top to bottom."
     },
     {
       "name": "Reverse at end",
-      "text": "One reversal gives bottom-up order."
+      "text": "Reversing the outer list once at the end produces the bottom-up order cheaply."
     }
   ]
 }

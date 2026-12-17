@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2913",
+  "patterns": [
+    {
+      "name": "Enumerate subarrays",
+      "text": "Fix each start, extend the end, and maintain a set of seen values so the distinct count is updated in constant time.",
+      "subpatterns": [
+        {
+          "name": "Incremental distinct set",
+          "text": "Adding one element only raises the distinct count when the value is new to the current subarray."
+        }
+      ]
+    },
+    {
+      "name": "Square and accumulate",
+      "text": "Square each subarray's distinct count and add it to the running total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount every subarray",
+      "text": "Rebuilding a set for each subarray from scratch is cubic."
+    },
+    {
+      "name": "Extend from each start",
+      "text": "Growing the subarray one element at a time keeps the set incremental and the work quadratic."
+    }
+  ]
+}

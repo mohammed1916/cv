@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2884",
+  "patterns": [
+    {
+      "name": "In-place column update",
+      "text": "An existing column is overwritten with a vectorised expression, leaving the other columns untouched.",
+      "subpatterns": [
+        {
+          "name": "Scalar multiplication",
+          "text": "Multiplying the whole column by a constant updates every row at once."
+        }
+      ]
+    },
+    {
+      "name": "Return the modified table",
+      "text": "The function must return the full DataFrame after the update, not just the changed column.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Loop over rows",
+      "text": "Updating each row in a loop is correct but slow and error-prone."
+    },
+    {
+      "name": "Vectorised reassignment",
+      "text": "Reassigning the column to the scaled values updates all rows in one statement."
+    }
+  ]
+}

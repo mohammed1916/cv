@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2324",
+  "similar": [
+    {
+      "number": 1068,
+      "title": "Product Sales Analysis I",
+      "relation": "similar_to",
+      "pattern": "Join sales with product prices"
+    },
+    {
+      "number": 1070,
+      "title": "Product Sales Analysis III",
+      "relation": "similar_to",
+      "pattern": "Per-group selection over sales"
+    }
+  ]
+}

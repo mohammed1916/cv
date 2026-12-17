@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2984",
+  "patterns": [
+    {
+      "name": "Group and count per hour",
+      "text": "Extract the hour from each call time and count calls per city and hour with GROUP BY.",
+      "subpatterns": [
+        {
+          "name": "Hour extraction",
+          "text": "Use a date function to pull the hour component from the timestamp."
+        }
+      ]
+    },
+    {
+      "name": "Ties with window ranking",
+      "text": "Rank hours within each city by count using RANK so every tied peak hour is kept, then order the output."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count calls per city",
+      "text": "Grouping by city alone loses which hour is busiest."
+    },
+    {
+      "name": "Add the hour key",
+      "text": "Group by city and extracted hour to get per-hour counts."
+    },
+    {
+      "name": "Keep all maxima",
+      "text": "Rank within city and keep rank one so ties survive."
+    }
+  ]
+}

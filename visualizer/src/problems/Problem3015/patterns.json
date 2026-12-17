@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3015",
+  "patterns": [
+    {
+      "name": "All-pairs shortest paths",
+      "text": "Small input allows computing every pair's distance, either with BFS from each house or Floyd-Warshall.",
+      "subpatterns": [
+        {
+          "name": "Three-route minimum",
+          "text": "Distance is the minimum of the direct path and the two routes using the extra edge."
+        }
+      ]
+    },
+    {
+      "name": "Distance histogram",
+      "text": "Count ordered pairs into a result array indexed by distance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Floyd-Warshall",
+      "text": "Running all-pairs relaxation is simple and fits the small bound."
+    },
+    {
+      "name": "Closed-form distance",
+      "text": "Using the min of direct and shortcut routes avoids the graph algorithm entirely."
+    }
+  ]
+}

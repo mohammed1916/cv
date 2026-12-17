@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2788",
+  "patterns": [
+    {
+      "name": "String splitting",
+      "text": "Split each string on the separator character and append the pieces to one output list.",
+      "subpatterns": [
+        {
+          "name": "Filter empty pieces",
+          "text": "Consecutive or edge separators create empty pieces that must be dropped."
+        }
+      ]
+    },
+    {
+      "name": "Flattening results",
+      "text": "Pieces from all words are concatenated in original order into a single flat list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split each word",
+      "text": "Using the built-in split gives the raw pieces for every word."
+    },
+    {
+      "name": "Drop empties",
+      "text": "Filtering out empty strings handles separators at the ends or side by side."
+    },
+    {
+      "name": "Flatten in order",
+      "text": "Appending pieces in sequence preserves the required output order."
+    }
+  ]
+}

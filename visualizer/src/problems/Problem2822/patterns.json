@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2822",
+  "patterns": [
+    {
+      "name": "Key-value inversion",
+      "text": "Build a new object where each original value becomes a key and the original key becomes its value.",
+      "subpatterns": [
+        {
+          "name": "Collision to array",
+          "text": "When several keys share a value, the inverted entry becomes an array of those keys."
+        }
+      ]
+    },
+    {
+      "name": "Array as object",
+      "text": "Arrays are treated like objects whose keys are index strings, so the same loop handles both.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direct assignment",
+      "text": "Assigning inverted[value] = key loses keys when values repeat."
+    },
+    {
+      "name": "Promote to array on collision",
+      "text": "Turning an existing entry into an array and appending preserves every original key."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2302",
+  "patterns": [
+    {
+      "name": "Monotone sliding window",
+      "text": "Because the score grows when a window is extended with positive numbers, a two-pointer window can be shrunk from the left until the score falls below the limit.",
+      "subpatterns": [
+        {
+          "name": "Count by right endpoint",
+          "text": "Each valid window ending at the right pointer contributes its length to the answer."
+        },
+        {
+          "name": "Running sum times length",
+          "text": "Maintain the window sum so the score is recomputed in constant time."
+        }
+      ]
+    },
+    {
+      "name": "Overflow-aware arithmetic",
+      "text": "Scores can exceed 32-bit range, so the product of sum and length must be held in a 64-bit or big integer."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all subarrays",
+      "text": "Checking every subarray works but is quadratic and too slow for large input."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Prefix sums give each score instantly yet still leave a quadratic number of pairs."
+    },
+    {
+      "name": "Two-pointer window",
+      "text": "Monotonicity lets the left edge only move forward, making the whole count linear."
+    }
+  ]
+}

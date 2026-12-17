@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Linear search split",
-      "text": "Searching is quadratic."
+      "text": "Searching the inorder array linearly for each root becomes quadratic on skewed trees."
     },
     {
       "name": "Index map",
-      "text": "A map finds splits quickly."
+      "text": "A hash map from value to inorder position finds every split point in constant time."
     },
     {
       "name": "Build right first",
-      "text": "Consuming postorder from the back requires right then left."
+      "text": "Consuming postorder from the back requires building the right subtree before the left one."
     }
   ]
 }

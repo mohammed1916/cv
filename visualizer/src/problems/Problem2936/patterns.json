@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2936",
+  "patterns": [
+    {
+      "name": "Galloping block boundaries",
+      "text": "Because equal values are contiguous, each block's end can be found by doubling steps and then binary search.",
+      "subpatterns": [
+        {
+          "name": "Exponential search",
+          "text": "Doubling the step size finds a range containing the boundary in logarithmic probes."
+        }
+      ]
+    },
+    {
+      "name": "Divide and conquer counting",
+      "text": "If both ends of a range hold the same value it is one block; otherwise split and merge counts, subtracting a shared block at the seam.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan",
+      "text": "Calling the API on every index counts value changes but may be too many calls."
+    },
+    {
+      "name": "Binary search block end",
+      "text": "Searching each block's last index costs logarithmic calls per block."
+    },
+    {
+      "name": "Galloping or recursion",
+      "text": "Exponential search or range splitting keeps calls proportional to blocks times log length."
+    }
+  ]
+}

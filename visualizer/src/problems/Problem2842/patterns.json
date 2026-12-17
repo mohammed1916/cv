@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2842",
+  "patterns": [
+    {
+      "name": "Greedy top frequencies",
+      "text": "The best beauty uses the k most frequent distinct letters, so sort frequencies in descending order.",
+      "subpatterns": [
+        {
+          "name": "Tie at the boundary",
+          "text": "When several letters share the k-th frequency, choose how many of them to include with a binomial coefficient."
+        }
+      ]
+    },
+    {
+      "name": "Counting with products",
+      "text": "Each chosen letter contributes its frequency as the number of ways to pick one occurrence, so multiply them modulo the prime.",
+      "subpatterns": [
+        {
+          "name": "Impossible case",
+          "text": "If fewer than k distinct letters exist, the answer is zero."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Listing all k-subsequences is exponential."
+    },
+    {
+      "name": "Pick top k letters",
+      "text": "Sorting frequencies shows which letters maximise beauty."
+    },
+    {
+      "name": "Handle ties combinatorially",
+      "text": "Multiplying fixed letters' counts with a combination for tied ones counts all optimal choices."
+    }
+  ]
+}

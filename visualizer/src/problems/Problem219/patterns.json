@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Last index map",
-      "text": "Remember the latest index of each value and compare distances.",
+      "text": "Map each value to the most recent index where it appeared, and check whether the current index is within k of that position.",
       "subpatterns": [
         {
           "name": "Last index map",
-          "text": "Compare with the previous occurrence."
+          "text": "Always store the newest index because it gives the smallest possible distance for future matches."
         }
       ]
     },
     {
       "name": "Fixed-size window set",
-      "text": "Keep only the last k values in a set.",
-      "subpatterns": []
+      "text": "Maintain a set of the last k values; a duplicate exists when a new value is already in the window.",
+      "subpatterns": [
+        {
+          "name": "Slide by removing oldest",
+          "text": "When the window exceeds k elements, remove the value that just fell out of range."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Every pair within distance",
-      "text": "Quadratic."
+      "text": "Checking every pair within distance k takes quadratic time in the worst case."
     },
     {
       "name": "Last index map",
-      "text": "Linear."
+      "text": "A map of last indices answers each check in constant time, giving one linear pass."
     },
     {
       "name": "Sliding set",
-      "text": "Fixed-size window."
+      "text": "A fixed-size window set achieves the same linear time while bounding memory by k."
     }
   ]
 }

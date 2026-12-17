@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3001",
+  "patterns": [
+    {
+      "name": "Case analysis on geometry",
+      "text": "The answer is at most two moves, so the task reduces to checking whether either attacker reaches the queen in one move.",
+      "subpatterns": [
+        {
+          "name": "Blocked line check",
+          "text": "A rook or bishop line is only open if the other piece does not sit strictly between attacker and queen."
+        }
+      ]
+    },
+    {
+      "name": "Collinearity tests",
+      "text": "Same row, same column or equal coordinate sum or difference identifies a shared line on a board.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate moves",
+      "text": "Trying every move sequence works but is far more machinery than a tiny fixed board needs."
+    },
+    {
+      "name": "Bound the answer",
+      "text": "Noticing the rook can always capture in two moves limits the question to one-move captures."
+    },
+    {
+      "name": "Check blockers",
+      "text": "Adding the between-test for the other piece makes the one-move check correct."
+    }
+  ]
+}

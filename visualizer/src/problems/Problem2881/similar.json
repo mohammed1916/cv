@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2881",
+  "similar": [
+    {
+      "number": 2884,
+      "title": "Modify Columns",
+      "relation": "similar_to",
+      "pattern": "vectorised column arithmetic"
+    }
+  ]
+}

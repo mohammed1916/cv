@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2264",
+  "patterns": [
+    {
+      "name": "Fixed window of three",
+      "text": "Slide a length-three window and keep the largest window whose characters are all equal.",
+      "subpatterns": [
+        {
+          "name": "Compare as strings",
+          "text": "Equal-length digit strings compare correctly lexicographically, so no numeric conversion is needed."
+        }
+      ]
+    },
+    {
+      "name": "Empty result default",
+      "text": "Return an empty string when no triple exists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each window",
+      "text": "Testing every start index for three equal digits is already linear."
+    },
+    {
+      "name": "Pick from 999 downwards",
+      "text": "Checking candidates from nine down to zero for containment stops at the first match."
+    }
+  ]
+}

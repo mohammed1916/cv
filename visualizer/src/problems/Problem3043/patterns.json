@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3043",
+  "patterns": [
+    {
+      "name": "Prefix set or trie",
+      "text": "Insert every prefix of every number from the first array, then for each number in the second find its longest prefix present.",
+      "subpatterns": [
+        {
+          "name": "Numeric prefixes by division",
+          "text": "Generate prefixes by repeatedly dividing by ten."
+        },
+        {
+          "name": "Digit trie",
+          "text": "Walk a trie digit by digit to find the deepest shared node."
+        }
+      ]
+    },
+    {
+      "name": "Track maximum length",
+      "text": "Convert the longest found prefix to its digit count and keep the global maximum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Comparing every pair of numbers digit by digit is quadratic."
+    },
+    {
+      "name": "Store prefixes of one array",
+      "text": "A hash set of prefixes lets each query check at most nine prefixes."
+    },
+    {
+      "name": "Report digit length",
+      "text": "Take the length of the longest hit across all queries."
+    }
+  ]
+}

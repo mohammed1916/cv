@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2412",
+  "patterns": [
+    {
+      "name": "Worst-case ordering",
+      "text": "Assume the adversary does all losing transactions first, then the hardest final transaction, so the required money is total loss plus the worst extra need.",
+      "subpatterns": [
+        {
+          "name": "Total loss",
+          "text": "Sum cost minus cashback over transactions where cost exceeds cashback."
+        },
+        {
+          "name": "Final transaction choice",
+          "text": "For a losing transaction the extra need is its cashback, for a gaining one it is its cost; take the maximum."
+        }
+      ]
+    },
+    {
+      "name": "Greedy case split",
+      "text": "Splitting transactions into losing and non-losing groups makes the worst order easy to reason about without permutations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all orders",
+      "text": "Simulating every permutation is factorial."
+    },
+    {
+      "name": "Losses first",
+      "text": "Recognising that all net losses happen before the critical step bounds the money drop."
+    },
+    {
+      "name": "Max over last step",
+      "text": "Adding the largest remaining requirement gives the answer in a single pass."
+    }
+  ]
+}

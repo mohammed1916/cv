@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2899",
+  "patterns": [
+    {
+      "name": "History list with lookback",
+      "text": "Integers are appended to a history list, and each previous command looks back a growing number of steps from the end of that list.",
+      "subpatterns": [
+        {
+          "name": "Consecutive counter",
+          "text": "Count how many previous commands have appeared in a row and reset it when an integer arrives."
+        }
+      ]
+    },
+    {
+      "name": "Out-of-range lookback",
+      "text": "When the lookback distance exceeds the history length the answer for that command is minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan the input",
+      "text": "Searching backwards through the raw input for each command works but repeats work."
+    },
+    {
+      "name": "Keep a history list",
+      "text": "Storing seen integers lets each lookup be an index from the end."
+    },
+    {
+      "name": "Track consecutive count",
+      "text": "A counter reset on integers gives the lookback distance in constant time."
+    }
+  ]
+}

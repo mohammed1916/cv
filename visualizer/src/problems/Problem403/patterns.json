@@ -35,7 +35,7 @@
     },
     {
       "name": "State as position and jump",
-      "text": "Memoising each stone-and-jump pair removes repeated exploration."
+      "text": "Memoising each stone and incoming jump pair means every reachable state is explored only once."
     },
     {
       "name": "Forward DP propagation",

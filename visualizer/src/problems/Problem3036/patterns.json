@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3036",
+  "patterns": [
+    {
+      "name": "Encode then string-match",
+      "text": "Convert adjacent comparisons into a symbol sequence and count pattern occurrences with a linear matcher.",
+      "subpatterns": [
+        {
+          "name": "KMP failure function",
+          "text": "Build the prefix function of the pattern and run it across the encoded sequence."
+        },
+        {
+          "name": "Z on concatenation",
+          "text": "Run the Z-function on pattern plus separator plus text and count full-length matches."
+        }
+      ]
+    },
+    {
+      "name": "Overlapping occurrence counting",
+      "text": "Count every occurrence including overlapping ones by continuing from the failure link after each full match.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute-force windows",
+      "text": "Comparing every window is quadratic and too slow for large inputs."
+    },
+    {
+      "name": "Encode comparisons",
+      "text": "Reducing to a symbol sequence makes standard string matching applicable."
+    },
+    {
+      "name": "Linear matcher",
+      "text": "KMP or Z counts all matches in linear time."
+    }
+  ]
+}

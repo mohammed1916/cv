@@ -30,7 +30,7 @@
   "mastery": [
     {
       "name": "Try all subsets",
-      "text": "Enumerating every subset is exponential."
+      "text": "Enumerating every subset and checking its sum takes exponential time in the array length."
     },
     {
       "name": "Half-sum reduction",

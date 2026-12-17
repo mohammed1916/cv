@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2949",
+  "similar": [
+    {
+      "number": 2947,
+      "title": "Count Beautiful Substrings I",
+      "relation": "variation_of",
+      "pattern": "small-bound version solvable by enumeration"
+    },
+    {
+      "number": 525,
+      "title": "Contiguous Array",
+      "relation": "similar_to",
+      "pattern": "equal counts via prefix balance hashing"
+    }
+  ]
+}

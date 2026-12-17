@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2420",
+  "similar": [
+    {
+      "number": 2100,
+      "title": "Find Good Days to Rob the Bank",
+      "relation": "variation_of",
+      "pattern": "prefix and suffix monotone run lengths"
+    },
+    {
+      "number": 238,
+      "title": "Product of Array Except Self",
+      "relation": "similar_to",
+      "pattern": "prefix and suffix precomputation"
+    }
+  ]
+}

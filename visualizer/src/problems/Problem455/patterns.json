@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Sort both sides",
-      "text": "Sorting greed factors and sizes makes smallest-sufficient matching easy.",
+      "text": "Sorting greed factors and cookie sizes makes it easy to give each child the smallest cookie that satisfies it.",
       "subpatterns": []
     },
     {
       "name": "Two-pointer greedy",
-      "text": "Advance the size pointer always and the child pointer only on a successful match.",
-      "subpatterns": []
+      "text": "Advance the cookie pointer on every step and the child pointer only when the current cookie satisfies the current child.",
+      "subpatterns": [
+        {
+          "name": "Smallest sufficient match",
+          "text": "Giving the least greedy child the smallest workable cookie keeps larger cookies for greedier children."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try assignments",
-      "text": "Combinatorial."
+      "text": "Searching all assignments of cookies to children is correct but combinatorial."
     },
     {
       "name": "Sort both sides",
-      "text": "Smallest cookie for smallest greed."
+      "text": "Sorting exposes the order in which cookies should be matched to children."
     },
     {
       "name": "Two-pointer greedy",
-      "text": "Advance on satisfaction."
+      "text": "A single merge-like pass counts satisfied children in linear time after sorting."
     }
   ]
 }

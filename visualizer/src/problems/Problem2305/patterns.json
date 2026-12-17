@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2305",
+  "patterns": [
+    {
+      "name": "Backtracking assignment",
+      "text": "Assign each bag to one of the children recursively and track every child's total so the maximum can be evaluated at the end.",
+      "subpatterns": [
+        {
+          "name": "Prune by current best",
+          "text": "Abandon a branch once any child's total reaches the best unfairness already found."
+        },
+        {
+          "name": "Skip symmetric empty children",
+          "text": "Placing an item into only one empty child avoids exploring identical permutations."
+        }
+      ]
+    },
+    {
+      "name": "Subset-mask DP alternative",
+      "text": "Precompute the sum of every subset and run DP over children and masks where each child takes a submask of the remaining items."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every assignment",
+      "text": "All k to the power n assignments are correct but wasteful."
+    },
+    {
+      "name": "Prune and break symmetry",
+      "text": "Bounding by the best answer and skipping duplicate empty children cuts the search dramatically."
+    },
+    {
+      "name": "Submask DP",
+      "text": "Enumerating submasks per child gives a deterministic bound independent of pruning luck."
+    }
+  ]
+}

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Take or skip DP",
-      "text": "Best at i is max of skipping i or taking i plus best at i-2.",
+      "text": "The best total up to house i is the larger of skipping it and keeping the best up to i-1, or robbing it and adding the best up to i-2.",
       "subpatterns": [
         {
           "name": "Take or skip",
-          "text": "Rob the house or keep the previous best."
+          "text": "Each house either joins the plan with the i-2 best or is skipped."
+        },
+        {
+          "name": "Memoised recursion tree",
+          "text": "Caching the best result per index collapses the exponential recursion to linear."
         }
       ]
     },
     {
       "name": "Rolling variables",
-      "text": "Only two previous values are needed.",
-      "subpatterns": []
+      "text": "Because each step only reads the previous two answers, two variables replace the whole table.",
+      "subpatterns": [
+        {
+          "name": "Shift pair",
+          "text": "After computing the new best, the pair slides forward by one house."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Exponential branching."
+      "text": "Trying both choices at every house branches exponentially with repeated subproblems."
     },
     {
       "name": "Memo table",
-      "text": "Linear time."
+      "text": "Storing the best per index makes each subproblem solved once in linear time."
     },
     {
       "name": "Rolling variables",
-      "text": "Two values suffice."
+      "text": "Keeping only two previous values gives the same answer in constant space."
     }
   ]
 }

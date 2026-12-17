@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "2328",
+  "patterns": [
+    {
+      "name": "Memoised DFS on a DAG",
+      "text": "Strictly increasing moves form a directed acyclic graph, so the number of paths starting at each cell can be cached and reused.",
+      "subpatterns": [
+        {
+          "name": "Paths from a cell",
+          "text": "The count for a cell is one for itself plus the counts of every larger neighbour."
+        },
+        {
+          "name": "Topological order by value",
+          "text": "Processing cells in sorted order of value gives a bottom-up alternative to recursion."
+        }
+      ]
+    },
+    {
+      "name": "Grid neighbour enumeration",
+      "text": "Check the four orthogonal neighbours with bounds checks to find valid next steps."
+    },
+    {
+      "name": "Modular summation",
+      "text": "Add all per-cell counts under the modulus because the total number of paths can be huge."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate every path",
+      "text": "Running a DFS from each cell without caching revisits the same suffixes exponentially many times."
+    },
+    {
+      "name": "Cache count per cell",
+      "text": "Since the graph has no cycles, the count from a cell never changes and can be memoised."
+    },
+    {
+      "name": "Sum over all starts",
+      "text": "Adding every cell count, modulo the prime, gives the answer in time proportional to the grid size."
+    }
+  ]
+}

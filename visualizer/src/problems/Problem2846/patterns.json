@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2846",
+  "patterns": [
+    {
+      "name": "Path weight counts via LCA",
+      "text": "Store for each node how many edges of each weight lie on its root path, then combine three of these counts with the lowest common ancestor.",
+      "subpatterns": [
+        {
+          "name": "Binary lifting LCA",
+          "text": "Precompute 2^j ancestors to find the LCA in logarithmic time."
+        },
+        {
+          "name": "Weight count arrays",
+          "text": "With at most 26 weights, root-path counts per weight are small arrays."
+        }
+      ]
+    },
+    {
+      "name": "Keep the most common weight",
+      "text": "The minimum changes equals path length minus the largest single weight count on the path.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk each path",
+      "text": "Collecting path edges per query is linear per query."
+    },
+    {
+      "name": "Root prefix counts",
+      "text": "Prefix weight counts from the root allow any path count once the LCA is known."
+    },
+    {
+      "name": "Lifting for LCA",
+      "text": "Binary lifting answers each query in about 26 plus logarithmic work."
+    }
+  ]
+}

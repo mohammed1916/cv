@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Parameterised offset",
-      "text": "Use LIMIT with OFFSET n-1 on distinct values.",
+      "text": "Select distinct salaries in descending order and use an offset of N minus one, computing that value before it enters the limit clause.",
       "subpatterns": [
         {
           "name": "Nth distinct",
-          "text": "Offset N minus one."
+          "text": "Offsetting by N minus one after removing duplicates lands on the Nth highest distinct salary."
         }
       ]
     },
     {
       "name": "Dense ranking",
-      "text": "Alternatively rank with DENSE_RANK and filter.",
-      "subpatterns": []
+      "text": "Alternatively assign DENSE_RANK over salaries in descending order and keep the rows whose rank equals N.",
+      "subpatterns": [
+        {
+          "name": "Null when absent",
+          "text": "Returning the maximum of the filtered salaries produces null when there is no Nth value."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Hardcoded offset",
-      "text": "Not parameterised."
+      "name": "Hard-coded second highest",
+      "text": "The second-highest query cannot be reused because its offset is a fixed literal."
     },
     {
-      "name": "Variable offset",
-      "text": "Use a declared value."
+      "name": "Declared offset variable",
+      "text": "Setting a variable to N minus one lets the limit clause use the function parameter."
     },
     {
-      "name": "Dense ranking",
-      "text": "Rank-based selection."
+      "name": "Rank-based selection",
+      "text": "Filtering on dense rank equal to N handles duplicates and missing values cleanly."
     }
   ]
 }

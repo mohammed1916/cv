@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Flood fill",
-      "text": "DFS or BFS from each unvisited land cell marks a whole component.",
+      "text": "Scan the grid and, at each unvisited land cell, run DFS or BFS to mark the entire connected island, counting one island per start.",
       "subpatterns": [
         {
           "name": "Sink an island",
-          "text": "Mark connected land when first found."
+          "text": "Marking land as visited when first reached prevents counting it again."
+        },
+        {
+          "name": "Four-direction neighbours",
+          "text": "Only up, down, left and right connections join cells into one island."
         }
       ]
     },
     {
       "name": "Union-find",
-      "text": "Union adjacent land cells and count roots.",
-      "subpatterns": []
+      "text": "Treat each land cell as a set, union it with adjacent land, and count the remaining distinct roots.",
+      "subpatterns": [
+        {
+          "name": "Count decrements",
+          "text": "Start with the land count and subtract one for every successful union."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Brute neighbour checks",
-      "text": "Repeated scans."
+      "text": "Repeatedly rescanning to merge regions wastes time on cells already resolved."
     },
     {
       "name": "Flood fill",
-      "text": "DFS or BFS counts islands."
+      "text": "One DFS or BFS per island visits each cell a constant number of times."
     },
     {
       "name": "Union-find",
-      "text": "Merge neighbours."
+      "text": "Disjoint sets give the same count and extend to grids that gain land over time."
     }
   ]
 }

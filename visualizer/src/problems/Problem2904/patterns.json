@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2904",
+  "patterns": [
+    {
+      "name": "Sliding window on ones count",
+      "text": "Expand the right edge, and whenever the window holds exactly k ones shrink the left edge past leading zeros to get the shortest candidate.",
+      "subpatterns": [
+        {
+          "name": "Trim leading zeros",
+          "text": "A minimal window always starts and ends with a one, so extra zeros on the left are dropped."
+        },
+        {
+          "name": "Fixed-count window",
+          "text": "Once the count exceeds k, move the left edge past the first one to restore it."
+        }
+      ]
+    },
+    {
+      "name": "Tie-break by lexicographic order",
+      "text": "Among equal-length windows keep the lexicographically smallest substring, and return an empty string if no window qualifies.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Generating all substrings and counting ones works but is cubic."
+    },
+    {
+      "name": "Two pointers",
+      "text": "A sliding window keeps the ones count and finds each shortest candidate in linear time."
+    },
+    {
+      "name": "Compare equal lengths",
+      "text": "Comparing equal-length candidates as strings settles which one wins without extra structures."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2979",
+  "patterns": [
+    {
+      "name": "Reachable sums DP",
+      "text": "Mark which totals can be formed from the two prices and scan for the largest unreachable total below their product.",
+      "subpatterns": [
+        {
+          "name": "Boolean reachability table",
+          "text": "A total is reachable if subtracting either price leaves a reachable total."
+        }
+      ]
+    },
+    {
+      "name": "Chicken McNugget formula",
+      "text": "For two coprime values the largest non-representable amount is their product minus their sum, giving a constant-time answer."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every combination",
+      "text": "Enumerating counts of each item is correct but slow and does not reveal where to stop."
+    },
+    {
+      "name": "Reachability up to the product",
+      "text": "A dp table up to p times q shows every amount beyond some point is reachable."
+    },
+    {
+      "name": "Closed-form formula",
+      "text": "Use p*q - p - q directly once the coprime structure is recognised."
+    }
+  ]
+}

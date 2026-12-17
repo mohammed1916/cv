@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2992",
+  "similar": [
+    {
+      "number": 526,
+      "title": "Beautiful Arrangement",
+      "relation": "variation_of",
+      "pattern": "bitmask permutation counting with a position rule"
+    }
+  ]
+}

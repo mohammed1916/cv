@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2283",
+  "similar": [
+    {
+      "number": 1394,
+      "title": "Find Lucky Integer in an Array",
+      "relation": "similar_to",
+      "pattern": "comparing counts with values"
+    }
+  ]
+}

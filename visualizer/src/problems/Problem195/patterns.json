@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Line-number filter",
-      "text": "Select a line by its number with sed or awk.",
+      "text": "Select a single line by its number using sed -n '10p' or awk with NR == 10, printing nothing else.",
       "subpatterns": [
         {
           "name": "Line filter",
-          "text": "Print only line ten."
+          "text": "Only the record whose line number equals ten is printed."
+        },
+        {
+          "name": "Early exit",
+          "text": "Quitting after line ten avoids scanning the rest of a long file."
         }
       ]
     },
     {
       "name": "Short-file safety",
-      "text": "Produce nothing when the file is shorter.",
-      "subpatterns": []
+      "text": "Handle files with fewer than ten lines by producing no output rather than an error or a wrong line.",
+      "subpatterns": [
+        {
+          "name": "No fallback line",
+          "text": "The filter naturally prints nothing when line ten does not exist."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Read all lines",
-      "text": "Uses memory."
+      "text": "Loading the file into an array works but uses memory proportional to the file."
     },
     {
       "name": "Counter",
-      "text": "Track line numbers."
+      "text": "Counting lines while streaming prints the tenth without storing others."
     },
     {
       "name": "Short-file safety",
-      "text": "No output for short files."
+      "text": "Checking that short files print nothing confirms the edge case is handled."
     }
   ]
 }

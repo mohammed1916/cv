@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Last-seen indices",
-      "text": "Track the latest positions of both words and update the minimum gap.",
+      "text": "Track the most recent index of each of the two words while scanning, and update the minimum gap whenever either one appears.",
       "subpatterns": [
         {
           "name": "Last seen positions",
-          "text": "Update distance when either word appears."
+          "text": "Only the latest occurrence of the other word can give the closest distance from the current one."
         }
       ]
     },
     {
       "name": "Single pass",
-      "text": "One scan suffices without storing all positions.",
-      "subpatterns": []
+      "text": "One left-to-right scan is enough because the nearest partner of any occurrence is always the last one seen so far or a later one handled symmetrically.",
+      "subpatterns": [
+        {
+          "name": "Constant space",
+          "text": "No position lists need to be stored, only two integers and the running minimum."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Index lists",
-      "text": "Extra space."
+      "name": "Pairwise compare",
+      "text": "Comparing every occurrence of one word with every occurrence of the other is quadratic."
     },
     {
-      "name": "Pairwise compare",
-      "text": "Quadratic."
+      "name": "Index lists",
+      "text": "Collecting sorted position lists and merging them is linear but uses extra space."
     },
     {
       "name": "Single pass",
-      "text": "Constant space."
+      "text": "Keeping just the last-seen index of each word finds the answer in one scan with constant space."
     }
   ]
 }

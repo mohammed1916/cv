@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2834",
+  "patterns": [
+    {
+      "name": "Greedy with pair blocking",
+      "text": "Pick the smallest values while never taking both members of a pair summing to target.",
+      "subpatterns": [
+        {
+          "name": "Lower half first",
+          "text": "Use the numbers below half of target, which block their larger partners."
+        }
+      ]
+    },
+    {
+      "name": "Closed-form modular sum",
+      "text": "Sum the two consecutive runs with arithmetic series formulas and reduce modulo the prime since n can be huge.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate with a set",
+      "text": "Adding values one by one is correct but far too slow for n near a billion."
+    },
+    {
+      "name": "Two consecutive runs",
+      "text": "Recognise the chosen set is one prefix run plus a run starting at target."
+    },
+    {
+      "name": "Arithmetic series modulo",
+      "text": "Compute each run with formulas and take the modulus to stay within limits."
+    }
+  ]
+}

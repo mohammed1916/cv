@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Self-join on consecutive ids",
-      "text": "Join the table to itself on id+1 and id+2.",
+      "text": "Join three copies of the table on id, id plus one and id plus two, and keep rows where all three numbers match.",
       "subpatterns": [
         {
           "name": "Three in a row",
-          "text": "Matching three consecutive ids."
+          "text": "Requiring the same number across three consecutive ids detects a run of at least three."
+        },
+        {
+          "name": "Distinct result",
+          "text": "Use distinct because a longer run matches several starting positions."
         }
       ]
     },
     {
       "name": "LAG/LEAD window",
-      "text": "Compare each row with its neighbours via window functions.",
+      "text": "Compare each row's number with the previous and next rows using window functions, keeping values equal to both neighbours.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Group logic",
-      "text": "Hard to express."
+      "name": "Scan procedurally",
+      "text": "Tracking a running streak is easy procedurally but awkward to express in a single SQL query."
     },
     {
-      "name": "Self-join",
-      "text": "Join three copies by id."
+      "name": "Triple self-join",
+      "text": "Joining three copies of the table by consecutive ids expresses the run check declaratively."
     },
     {
       "name": "Window functions",
-      "text": "LAG and LEAD compare neighbours."
+      "text": "LAG and LEAD compare neighbouring rows directly without extra joins."
     }
   ]
 }

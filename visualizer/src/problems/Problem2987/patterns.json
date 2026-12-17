@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2987",
+  "patterns": [
+    {
+      "name": "Compare group average to global",
+      "text": "Compute each city's average listing price and keep cities whose average exceeds the overall average.",
+      "subpatterns": [
+        {
+          "name": "Scalar subquery threshold",
+          "text": "Compute the national average once in a subquery used inside HAVING."
+        }
+      ]
+    },
+    {
+      "name": "Ordered output",
+      "text": "Sort qualifying cities alphabetically so the result is deterministic."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter rows by global average",
+      "text": "Filtering individual listings answers the wrong question."
+    },
+    {
+      "name": "Group then HAVING",
+      "text": "Aggregate per city and compare against the subquery average."
+    },
+    {
+      "name": "Sort",
+      "text": "Order the cities to match the expected output format."
+    }
+  ]
+}

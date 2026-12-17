@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Bottom-up DP",
-      "text": "Start from the last row and fold minimum choices upward.",
+      "text": "Start from the last row and fold the cheaper of the two choices upward until the apex holds the minimum path total.",
       "subpatterns": [
         {
           "name": "Min of two below",
-          "text": "Each cell adds the smaller of its two children."
+          "text": "Each cell adds the smaller of its two adjacent cells in the row beneath it."
         }
       ]
     },
     {
       "name": "1D rolling array",
-      "text": "Reuse one array sized to the bottom row.",
-      "subpatterns": []
+      "text": "Reuse one array sized to the bottom row, overwriting it row by row as the computation moves up.",
+      "subpatterns": [
+        {
+          "name": "Left-to-right overwrite",
+          "text": "Moving upward, position j reads j and j+1 before j is overwritten, so a forward loop is safe."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "All paths",
-      "text": "Enumeration is exponential."
+      "text": "Enumerating every top-to-bottom path is exponential in the number of rows."
     },
     {
       "name": "Top-down memo",
-      "text": "Caching cells is quadratic."
+      "text": "Caching the best total from each cell reduces the work to one computation per cell."
     },
     {
       "name": "Bottom-up row",
-      "text": "Rolling up from the base needs one row."
+      "text": "Rolling minimums up from the base needs only one row of memory and no recursion."
     }
   ]
 }

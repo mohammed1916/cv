@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3040",
+  "similar": [
+    {
+      "number": 3038,
+      "title": "Maximum Number of Operations With the Same Score I",
+      "relation": "variation_of",
+      "pattern": "fixed first-pair version"
+    },
+    {
+      "number": 877,
+      "title": "Stone Game",
+      "relation": "similar_to",
+      "pattern": "interval DP over array ends"
+    }
+  ]
+}

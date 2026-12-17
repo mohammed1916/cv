@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2838",
+  "patterns": [
+    {
+      "name": "Sort and prefix sums",
+      "text": "Sort monsters by power with their coins and build prefix coin sums so beatable totals are a prefix.",
+      "subpatterns": [
+        {
+          "name": "Binary search per hero",
+          "text": "Find how many monsters have power at most the hero's power with an upper-bound search."
+        }
+      ]
+    },
+    {
+      "name": "Offline two-pointer",
+      "text": "Alternatively sort heroes too and sweep a pointer through monsters to reuse work across heroes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hero times monster scan",
+      "text": "Checking every pair is quadratic."
+    },
+    {
+      "name": "Sort monsters with prefix",
+      "text": "Sorting plus prefix sums makes each hero one binary search."
+    },
+    {
+      "name": "Optional sorted sweep",
+      "text": "Sorting heroes allows a single merge-like sweep while restoring original order."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2272",
+  "patterns": [
+    {
+      "name": "Kadane per letter pair",
+      "text": "For each ordered pair of letters, map one to plus one and the other to minus one and run a modified Kadane.",
+      "subpatterns": [
+        {
+          "name": "Require the minor letter",
+          "text": "Track whether the minus letter has appeared, since variance needs both present."
+        },
+        {
+          "name": "Reset rule",
+          "text": "Restart only when the running sum goes negative and a later minus letter can still occur."
+        }
+      ]
+    },
+    {
+      "name": "Restrict to present letters",
+      "text": "Only pairs of letters that occur in the string need processing, bounding work by 26 squared times length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All substrings",
+      "text": "Counting frequencies in every substring is quadratic or worse."
+    },
+    {
+      "name": "Fix a pair",
+      "text": "Choosing the max and min letters reduces the problem to a signed sum."
+    },
+    {
+      "name": "Constrained Kadane",
+      "text": "Adding the must-contain-minus flag makes Kadane correct for each pair."
+    }
+  ]
+}

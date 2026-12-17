@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Build palindromes from the top half",
-      "text": "Generate candidates in descending order by mirroring a left half.",
-      "subpatterns": []
+      "text": "Generate palindromes in descending order by taking a left half from the largest n-digit number downward and mirroring it.",
+      "subpatterns": [
+        {
+          "name": "Even-length candidates",
+          "text": "The product of two n-digit numbers usually has 2n digits, so mirroring an n-digit half covers the likely answers."
+        }
+      ]
     },
     {
       "name": "Factor check",
-      "text": "Test divisors from the largest n-digit value downward until one fits.",
-      "subpatterns": []
+      "text": "For each candidate palindrome, test divisors from the largest n-digit value downward and stop once the divisor squared drops below the candidate.",
+      "subpatterns": [
+        {
+          "name": "Square-root stop",
+          "text": "Once the divisor is smaller than the square root, the cofactor would exceed n digits, so the search can stop."
+        },
+        {
+          "name": "Single-digit special case",
+          "text": "When n is one the answer is handled directly since the general construction does not apply."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Multiply all pairs",
-      "text": "Too slow."
+      "text": "Multiplying every pair of n-digit numbers and checking palindromes is far too slow for larger n."
     },
     {
       "name": "Build palindromes from the top",
-      "text": "Try largest first."
+      "text": "Enumerating palindromes in descending order means the first valid one is the answer."
     },
     {
       "name": "Factor check",
-      "text": "Find a valid factor."
+      "text": "Each candidate needs only a short divisor search to confirm it splits into two n-digit factors."
+    },
+    {
+      "name": "Return modulo",
+      "text": "The found palindrome is reduced by the required modulus before returning."
     }
   ]
 }

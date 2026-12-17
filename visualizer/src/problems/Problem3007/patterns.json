@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3007",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "The total price grows with the bound, so the largest valid number can be found by binary search.",
+      "subpatterns": [
+        {
+          "name": "Monotone predicate",
+          "text": "The check asks whether the accumulated price up to a value stays within the budget."
+        }
+      ]
+    },
+    {
+      "name": "Counting bits per position",
+      "text": "The count of numbers up to n with bit i set follows a periodic block pattern of length 2^(i+1).",
+      "subpatterns": [
+        {
+          "name": "Every x-th bit",
+          "text": "Only bit positions that are multiples of x contribute to the price."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum prices one by one",
+      "text": "Adding prices number by number is far too slow for large budgets."
+    },
+    {
+      "name": "Closed-form bit counts",
+      "text": "Counting set bits per position via full blocks and a remainder gives the prefix price quickly."
+    },
+    {
+      "name": "Binary search",
+      "text": "Wrapping that count in a binary search finds the largest number within budget."
+    }
+  ]
+}

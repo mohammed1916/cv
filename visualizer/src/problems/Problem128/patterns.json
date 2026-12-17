@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Set with run starts",
-      "text": "Only begin counting at values whose predecessor is absent.",
+      "text": "Put all values in a hash set and only begin counting at values whose predecessor is absent.",
       "subpatterns": [
         {
           "name": "Start only at run heads",
-          "text": "Begin counting only when the previous value is absent."
+          "text": "Counting only from run heads means every value is stepped over at most once overall."
         }
       ]
     },
     {
       "name": "Union-find",
-      "text": "Union each value with its neighbour value and track component sizes.",
-      "subpatterns": []
+      "text": "Union each value with its next value when present and track the size of each component.",
+      "subpatterns": [
+        {
+          "name": "Duplicates ignored",
+          "text": "Inserting each distinct value once prevents duplicates from inflating component sizes."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort",
-      "text": "Sorting finds runs in n log n."
+      "text": "Sorting and scanning for consecutive runs works but costs n log n time."
     },
     {
       "name": "Set lookup",
-      "text": "Extending every value repeats work."
+      "text": "Extending a run from every value with set lookups repeats work on long runs."
     },
     {
       "name": "Run starts",
-      "text": "Starting only at run heads gives linear time."
+      "text": "Starting only at values with no predecessor gives linear total work."
     }
   ]
 }

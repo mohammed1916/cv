@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2886",
+  "patterns": [
+    {
+      "name": "Cast a column's type",
+      "text": "One column is converted to a new type with astype, which rewrites every value in that column.",
+      "subpatterns": [
+        {
+          "name": "Float to integer truncation",
+          "text": "Casting floats to integers drops the fractional part rather than rounding."
+        }
+      ]
+    },
+    {
+      "name": "Casting failures",
+      "text": "A cast to integer fails when the column holds missing values, so the input must be clean before casting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert values one by one",
+      "text": "Mapping int over each value works but is slow and verbose."
+    },
+    {
+      "name": "astype on the column",
+      "text": "The vectorised cast converts the whole column in a single call."
+    }
+  ]
+}

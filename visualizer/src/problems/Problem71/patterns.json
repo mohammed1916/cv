@@ -15,21 +15,26 @@
     {
       "name": "Normalise by rule",
       "text": "Apply each separator and dot rule as a separate case so the final stack gives the canonical form.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Parent at root",
+          "text": "A parent marker at the root is ignored because there is nothing to pop."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Split by slash",
-      "text": "Splitting exposes components."
+      "text": "Splitting the path on slashes exposes its components but does not yet resolve dots or parents."
     },
     {
       "name": "Stack of directories",
-      "text": "Push names, pop on parent, ignore dots."
+      "text": "Pushing names on a stack, popping on a parent marker and ignoring single dots resolves every component."
     },
     {
       "name": "Join the result",
-      "text": "Rebuilding with slashes gives the canonical path."
+      "text": "Joining the stack contents with single slashes and a leading root gives the canonical path."
     }
   ]
 }

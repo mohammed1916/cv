@@ -4,37 +4,41 @@
   "patterns": [
     {
       "name": "Pigeonhole buckets",
-      "text": "Size buckets so the largest gap must cross between buckets, not inside one.",
+      "text": "Split the value range into buckets slightly narrower than the average gap, so the maximum gap can never fit inside a single bucket.",
       "subpatterns": [
         {
           "name": "Bucket min and max",
-          "text": "Only per-bucket extremes matter."
+          "text": "Each bucket needs only its smallest and largest value because the answer always crosses a bucket boundary."
+        },
+        {
+          "name": "Skip empty buckets",
+          "text": "Compare each non-empty bucket's minimum with the maximum of the previous non-empty bucket."
         }
       ]
     },
     {
       "name": "Track bucket min and max",
-      "text": "Only each bucket's extremes matter for neighbour gaps.",
+      "text": "Storing only each bucket's extremes keeps memory linear while preserving every gap that could be the largest.",
       "subpatterns": []
     },
     {
       "name": "Radix sort alternative",
-      "text": "Linear-time sort then scan adjacent differences.",
+      "text": "A linear-time radix sort followed by a scan of adjacent differences is another way to beat comparison sorting.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "Sorting is n log n."
+      "name": "Sort and scan",
+      "text": "Sorting and checking adjacent differences is correct but takes n log n time, which the problem asks to avoid."
     },
     {
-      "name": "Radix sort",
-      "text": "Linear sorting then scan."
+      "name": "Linear-time sorting",
+      "text": "Radix sort reaches linear time but still sorts more than the answer needs."
     },
     {
-      "name": "Pigeonhole buckets",
-      "text": "Gaps lie between buckets."
+      "name": "Buckets by pigeonhole",
+      "text": "Placing values into buckets narrower than the average gap means only boundaries between buckets need checking, giving linear time."
     }
   ]
 }

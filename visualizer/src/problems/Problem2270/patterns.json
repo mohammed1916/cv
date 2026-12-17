@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2270",
+  "patterns": [
+    {
+      "name": "Prefix against remainder",
+      "text": "Keep a running left sum and compare it with the total minus that sum at each split point.",
+      "subpatterns": [
+        {
+          "name": "Non-empty right side",
+          "text": "Only splits before the last index count, so the right part always has an element."
+        }
+      ]
+    },
+    {
+      "name": "Wide integers",
+      "text": "Sums can exceed 32 bits, so use a 64-bit type for the running total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute both sides",
+      "text": "Summing both halves per split is quadratic."
+    },
+    {
+      "name": "Running prefix",
+      "text": "One total plus a running sum makes each split constant time."
+    }
+  ]
+}

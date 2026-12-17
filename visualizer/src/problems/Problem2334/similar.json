@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2334",
+  "similar": [
+    {
+      "number": 84,
+      "title": "Largest Rectangle in Histogram",
+      "relation": "similar_to",
+      "pattern": "span where each element is the minimum"
+    },
+    {
+      "number": 1856,
+      "title": "Maximum Subarray Min-Product",
+      "relation": "similar_to",
+      "pattern": "monotonic stack boundaries around a minimum"
+    }
+  ]
+}

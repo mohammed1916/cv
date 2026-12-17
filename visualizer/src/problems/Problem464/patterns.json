@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Bitmask state",
-      "text": "Encode which numbers are used as a bitmask to identify game states.",
-      "subpatterns": []
+      "text": "Encode which numbers have been used as a bitmask, since the running total follows from that set.",
+      "subpatterns": [
+        {
+          "name": "Derived total",
+          "text": "The remaining target is fixed by the used set, so it need not be part of the key."
+        }
+      ]
     },
     {
       "name": "Memoized minimax",
-      "text": "A state wins if some move leads to a losing state for the opponent.",
-      "subpatterns": []
+      "text": "A state is winning if some available move reaches the target or leads to a losing state for the opponent.",
+      "subpatterns": [
+        {
+          "name": "Impossible check",
+          "text": "If the sum of all numbers is below the target, nobody can win, so return false early."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Game tree search",
-      "text": "Exponential."
+      "text": "Exploring every order of moves is correct but exponential in factorial terms."
     },
     {
       "name": "Bitmask state",
-      "text": "Used numbers define the state."
+      "text": "Noticing that only the used set matters collapses orderings into two to the n states."
     },
     {
       "name": "Memoized minimax",
-      "text": "Cache wins per mask."
+      "text": "Caching the result per mask evaluates each state once."
     }
   ]
 }

@@ -5,7 +5,12 @@
     {
       "name": "Sort starts with indices",
       "text": "Pairing each start value with its original index and sorting them allows searching by value while still reporting the right position.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Index-tagged pairs",
+          "text": "Store each start together with its interval index so sorting keeps the mapping back to the answer slot."
+        }
+      ]
     },
     {
       "name": "Binary search lower bound",
@@ -25,7 +30,7 @@
     },
     {
       "name": "Sort the starts",
-      "text": "Sort start points once while remembering indices."
+      "text": "Sort the start points once while remembering each original index, so lookups no longer need a full scan."
     },
     {
       "name": "Binary search each end",

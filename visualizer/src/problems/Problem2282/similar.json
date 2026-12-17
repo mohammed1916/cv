@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2282",
+  "similar": [
+    {
+      "number": 1944,
+      "title": "Number of Visible People in a Queue",
+      "relation": "variation_of",
+      "pattern": "monotonic stack counting visible people"
+    }
+  ]
+}

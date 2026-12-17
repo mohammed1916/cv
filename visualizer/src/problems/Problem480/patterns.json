@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Two heaps",
-      "text": "Keep a lower max-heap and upper min-heap balanced to read the median.",
-      "subpatterns": []
+      "text": "Keep a max-heap for the lower half and a min-heap for the upper half, balanced so the median is read from the tops.",
+      "subpatterns": [
+        {
+          "name": "Balance rule",
+          "text": "Keep the lower heap equal in size or one larger than the upper heap after every change."
+        },
+        {
+          "name": "Even window median",
+          "text": "Average the two tops using wide arithmetic to avoid integer overflow."
+        }
+      ]
     },
     {
       "name": "Lazy deletion",
-      "text": "Mark outgoing elements and drop them when they reach a heap top.",
-      "subpatterns": []
+      "text": "Record outgoing values in a pending-removal map and discard them only when they surface at a heap top.",
+      "subpatterns": [
+        {
+          "name": "Track valid sizes",
+          "text": "Maintain logical sizes separately from physical heap lengths so balancing ignores stale entries."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort each window",
-      "text": "Slow."
+      "text": "Sorting every window costs k log k per position, which is too slow for large inputs."
+    },
+    {
+      "name": "Sorted container insert and remove",
+      "text": "Maintaining one sorted list with binary insertion works but removals shift elements linearly."
     },
     {
       "name": "Two heaps",
-      "text": "Balance halves."
+      "text": "Splitting the window into two balanced heaps exposes the median at the tops in logarithmic updates."
     },
     {
       "name": "Lazy deletion",
-      "text": "Remove outgoing elements later."
+      "text": "Heaps cannot remove arbitrary items cheaply, so deferring removals until they reach a top keeps updates logarithmic."
     }
   ]
 }

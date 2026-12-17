@@ -15,21 +15,26 @@
     {
       "name": "Binary search on a virtual array",
       "text": "Apply the standard halving search to the virtual index range without copying the matrix.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Bounds of the virtual range",
+          "text": "The search runs from zero to rows times columns minus one."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Linear scan",
-      "text": "Checking every cell ignores ordering."
+      "text": "Checking every cell finds the target but ignores that the whole grid is sorted."
     },
     {
       "name": "Two searches",
-      "text": "Find the row then the column."
+      "text": "Binary searching the first column for the row and then the row for the column needs two searches."
     },
     {
       "name": "Virtual array",
-      "text": "One binary search over the flattened range."
+      "text": "Treating the grid as one virtual sorted array allows a single binary search with index mapping."
     }
   ]
 }

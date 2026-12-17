@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "XOR cancellation",
-      "text": "Pairs cancel, leaving the XOR of the two unique values.",
+      "text": "XOR all numbers so every duplicated value cancels, leaving the XOR of the two values that appear once.",
       "subpatterns": [
         {
-          "name": "Split on a bit",
-          "text": "A differing bit separates the two singles."
+          "name": "Total XOR",
+          "text": "The combined XOR is nonzero because the two singles differ."
         }
       ]
     },
     {
       "name": "Split by lowest set bit",
-      "text": "A differing bit partitions numbers into two groups, each with one unique.",
-      "subpatterns": []
+      "text": "Any set bit in the combined XOR marks a position where the two singles differ, so partitioning by that bit puts them in different groups with pairs intact.",
+      "subpatterns": [
+        {
+          "name": "Split on a bit",
+          "text": "Isolate the lowest set bit with x and negative x."
+        },
+        {
+          "name": "XOR each group",
+          "text": "XOR within each group yields one of the two singles."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Counting map",
-      "text": "Linear space."
+      "text": "A hash map of counts finds both singles but needs linear extra space."
     },
     {
       "name": "Total XOR",
-      "text": "Gives combined difference."
+      "text": "XOR of everything removes pairs but mixes the two answers together."
     },
     {
       "name": "Split by bit",
-      "text": "XOR each group."
+      "text": "Partitioning by a differing bit separates the two answers in constant space."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2848",
+  "patterns": [
+    {
+      "name": "Mark covered points",
+      "text": "Since coordinates are small, mark each integer covered by any car and count the marks.",
+      "subpatterns": [
+        {
+          "name": "Difference array",
+          "text": "Add one at start and subtract after end, then prefix-sum to find covered points."
+        }
+      ]
+    },
+    {
+      "name": "Merge sorted intervals",
+      "text": "Sorting by start and merging overlaps gives the union length for larger coordinates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Mark each point",
+      "text": "Filling a boolean array per car is fine for small ranges."
+    },
+    {
+      "name": "Difference array",
+      "text": "Range updates in constant time with one prefix pass avoid inner loops."
+    },
+    {
+      "name": "Interval merge",
+      "text": "Sorting and merging works even when coordinates are too large to mark."
+    }
+  ]
+}

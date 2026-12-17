@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2939",
+  "patterns": [
+    {
+      "name": "Per-bit greedy",
+      "text": "For each bit below n, choosing x's bit sets that bit in exactly one or both of a xor x and b xor x, so decide to keep the product large.",
+      "subpatterns": [
+        {
+          "name": "Balance the factors",
+          "text": "When the bits differ, give the bit to the currently smaller factor because a balanced pair has a bigger product."
+        }
+      ]
+    },
+    {
+      "name": "High bits fixed",
+      "text": "Bits at or above n cannot be changed, so start from those parts of a and b and only optimise the low bits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular product",
+      "text": "The final product is taken modulo a prime after both factors are built exactly with 64-bit integers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every x",
+      "text": "Enumerating all 2^n values of x works only for small n."
+    },
+    {
+      "name": "Independent bits",
+      "text": "Equal bits in a and b should simply be made one in both results."
+    },
+    {
+      "name": "Balance differing bits",
+      "text": "Giving each differing bit, highest first, to the smaller factor maximises the product in linear bits."
+    }
+  ]
+}

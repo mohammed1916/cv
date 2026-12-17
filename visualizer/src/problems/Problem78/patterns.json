@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Iterative doubling",
-      "text": "Add each element to all existing subsets."
+      "text": "Start from the empty set and copy every existing subset with the new element appended to double the list."
     },
     {
       "name": "Backtracking tree",
-      "text": "Recurse on include and skip."
+      "text": "A recursive include-or-skip tree reaches the same subsets and shows each decision explicitly."
     },
     {
       "name": "Bitmasks",
-      "text": "Each mask names one subset directly."
+      "text": "Counting through bitmasks from zero to two to the n names each subset directly without recursion."
     }
   ]
 }

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Split and compare segments",
-      "text": "Compare numeric parts one by one, treating missing parts as zero.",
+      "text": "Break each version at the dots and compare the parts as integers from left to right, treating any missing part as zero.",
       "subpatterns": [
         {
           "name": "Compare numeric parts",
-          "text": "Compare each part as an integer."
+          "text": "Converting each part to an integer makes leading zeros irrelevant."
+        },
+        {
+          "name": "Pad with zeros",
+          "text": "A shorter version behaves as if it had extra zero parts, so trailing zeros do not change the result."
         }
       ]
     },
     {
       "name": "Two-pointer parsing",
-      "text": "Parse each part on the fly without building arrays.",
-      "subpatterns": []
+      "text": "Read one numeric part at a time from each string with its own pointer, avoiding the extra arrays created by splitting.",
+      "subpatterns": [
+        {
+          "name": "Accumulate digits",
+          "text": "Build each part's value digit by digit until reaching a dot or the end of the string."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "String compare",
-      "text": "Lexical comparison fails."
+      "name": "Plain string comparison",
+      "text": "Comparing the strings lexically fails because parts like 10 and 9 or 01 and 1 compare incorrectly."
     },
     {
-      "name": "Split and compare",
-      "text": "Pad missing parts with zero."
+      "name": "Numeric parts with padding",
+      "text": "Splitting into integer parts and padding the shorter list with zeros gives correct comparisons."
     },
     {
-      "name": "Two-pointer parse",
-      "text": "Parse parts without splitting."
+      "name": "Parse in place",
+      "text": "Reading parts with two pointers gives the same answer with constant extra space."
     }
   ]
 }

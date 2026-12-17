@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2919",
+  "patterns": [
+    {
+      "name": "Window DP",
+      "text": "Every window of three must contain one element raised to k, so the cost of choosing index i depends on the cheapest choice among the previous three positions.",
+      "subpatterns": [
+        {
+          "name": "Rolling three values",
+          "text": "Only the last three DP values are needed, giving constant extra space."
+        }
+      ]
+    },
+    {
+      "name": "Increment cost",
+      "text": "Raising an element costs the gap to k when it is smaller, and zero when it already meets k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Choosing which elements to raise by brute force is exponential."
+    },
+    {
+      "name": "Last raised index DP",
+      "text": "Defining the cost when index i is the last raised position limits transitions to three predecessors."
+    },
+    {
+      "name": "Constant space",
+      "text": "Rolling the three previous values keeps the final solution linear time and constant space."
+    }
+  ]
+}

@@ -4,27 +4,40 @@
   "patterns": [
     {
       "name": "DFS with backtracking",
-      "text": "Explore relative to a starting cell and physically step back after each branch.",
-      "subpatterns": []
+      "text": "Explore each direction from the current cell, and after finishing a branch physically return the robot to the previous cell and facing.",
+      "subpatterns": [
+        {
+          "name": "Go back routine",
+          "text": "Turn around twice, move once, then turn around twice again to restore position and orientation."
+        },
+        {
+          "name": "Fixed turn order",
+          "text": "Always turn right after each attempt so the current facing is known without asking the robot."
+        }
+      ]
     },
     {
       "name": "Relative coordinates",
-      "text": "Track visited cells using coordinates relative to the unknown start.",
+      "text": "Since the true position is unknown, treat the start as the origin and record visited cells by offsets from it.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Random walk",
-      "text": "Incomplete."
+      "text": "Wandering randomly may never visit every reachable cell and gives no stopping rule."
     },
     {
       "name": "Relative coordinates",
-      "text": "Track visited cells."
+      "text": "Tracking positions relative to the start allows a visited set even without a map."
     },
     {
-      "name": "DFS with backtracking",
-      "text": "Return to previous cell."
+      "name": "DFS with explicit direction",
+      "text": "Keeping the current direction index lets each move update coordinates consistently."
+    },
+    {
+      "name": "Physical backtracking",
+      "text": "Moving back after each branch keeps the robot's real position matching the recursion stack."
     }
   ]
 }

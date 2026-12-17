@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2837",
+  "patterns": [
+    {
+      "name": "Left join and aggregate",
+      "text": "Join users to their rides and sum distance per user so users without rides still appear.",
+      "subpatterns": [
+        {
+          "name": "Null to zero",
+          "text": "Wrap the sum with a null-replacing function so riders with no trips show zero."
+        }
+      ]
+    },
+    {
+      "name": "Deterministic ordering",
+      "text": "Group by user id and name, then order the output by user id as required.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Inner join sum",
+      "text": "An inner join drops users with no rides, which loses required rows."
+    },
+    {
+      "name": "Left join with coalesce",
+      "text": "Switching to a left join and coalescing nulls keeps every user with a correct total."
+    }
+  ]
+}

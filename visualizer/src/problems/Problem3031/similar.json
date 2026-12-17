@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3031",
+  "similar": [
+    {
+      "number": 3029,
+      "title": "Minimum Time to Revert Word to Initial State I",
+      "relation": "variation_of",
+      "pattern": "small-limit version with direct comparison"
+    },
+    {
+      "number": 2223,
+      "title": "Sum of Scores of Built Strings",
+      "relation": "similar_to",
+      "pattern": "Z-function prefix matches"
+    }
+  ]
+}

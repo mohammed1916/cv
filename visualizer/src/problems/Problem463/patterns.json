@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Edge counting",
-      "text": "Each land cell adds four sides minus shared sides with land neighbours.",
+      "text": "Each land cell adds four sides, and every shared side with another land cell removes two from the total.",
       "subpatterns": []
     },
     {
       "name": "Grid scan",
-      "text": "Visit each cell once and check only up and left neighbours to avoid double counting.",
-      "subpatterns": []
+      "text": "Visit every cell once and check only the up and left neighbours so each shared edge is counted once.",
+      "subpatterns": [
+        {
+          "name": "Boundary guard",
+          "text": "Skip neighbour checks that fall outside the grid."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Flood fill",
-      "text": "Unneeded."
+      "text": "Exploring the island by search works but is more machinery than needed."
     },
     {
       "name": "Edge counting",
-      "text": "Each land cell adds 4."
+      "text": "Counting sides per land cell shows the perimeter depends only on local adjacency."
     },
     {
       "name": "Grid scan",
-      "text": "Subtract 2 per adjacent pair."
+      "text": "One pass subtracting two per adjacent land pair gives the perimeter in linear time."
     }
   ]
 }

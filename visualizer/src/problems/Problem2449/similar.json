@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2449",
+  "similar": [
+    {
+      "number": 2541,
+      "title": "Minimum Operations to Make Array Equal II",
+      "relation": "similar_to",
+      "pattern": "count paired plus/minus steps"
+    }
+  ]
+}

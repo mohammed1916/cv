@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Run scanning",
-      "text": "Extend a run while values stay consecutive, then emit it.",
+      "text": "Walk the sorted array once and extend the current run while each value is exactly one more than the previous.",
       "subpatterns": [
         {
           "name": "Run detection",
-          "text": "Each run of consecutive values becomes one range."
+          "text": "Remember where the current run began so it can be emitted when the run breaks."
         }
       ]
     },
     {
       "name": "Range formatting",
-      "text": "Single values print alone; longer runs print as start->end.",
-      "subpatterns": []
+      "text": "When a run ends, emit a single value if start equals end, otherwise an arrow between the endpoints.",
+      "subpatterns": [
+        {
+          "name": "Flush the final run",
+          "text": "The last run must be written after the loop because no break triggers it."
+        },
+        {
+          "name": "Empty input",
+          "text": "An empty array produces an empty list of ranges."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Enumerate values",
-      "text": "Simple scan."
+      "text": "Checking membership of every integer between minimum and maximum wastes time on large gaps."
     },
     {
       "name": "Run scanning",
-      "text": "Track run starts."
+      "text": "Scanning the sorted array and tracking where each run starts finds all ranges in one pass."
     },
     {
       "name": "Formatting",
-      "text": "Single values versus ranges."
+      "text": "Formatting single values and longer ranges differently produces the required output strings."
     }
   ]
 }

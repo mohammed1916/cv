@@ -15,21 +15,26 @@
     {
       "name": "Extend the current block",
       "text": "While the next start is within the current end, extend the end to the maximum of the two; otherwise close the block and open a new one.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Touching endpoints",
+          "text": "Decide explicitly that an interval starting exactly at the current end still merges."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Pairwise merging",
-      "text": "Repeatedly merging any overlapping pair is slow."
+      "text": "Repeatedly scanning for any overlapping pair and merging it is quadratic or worse on many intervals."
     },
     {
       "name": "Sort by start",
-      "text": "Sorting makes overlaps adjacent."
+      "text": "Sorting the intervals by start brings every possible overlap next to the block it should join."
     },
     {
       "name": "Single sweep",
-      "text": "One pass after sorting builds all merged blocks."
+      "text": "A single sweep after sorting extends or closes the current block and builds every merged interval."
     }
   ]
 }

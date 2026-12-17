@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2253",
+  "patterns": [
+    {
+      "name": "Unpivot with UNION ALL",
+      "text": "Each column becomes its own SELECT that emits the key, the column name as a literal and the cell value, and the pieces are stacked together.",
+      "subpatterns": [
+        {
+          "name": "Drop NULL cells",
+          "text": "Filter each branch with IS NOT NULL so absent combinations do not produce output rows."
+        }
+      ]
+    },
+    {
+      "name": "Schema-driven dynamic SQL",
+      "text": "The set of columns is read from information_schema, and the UNION query text is concatenated from it before being executed.",
+      "subpatterns": [
+        {
+          "name": "Exclude the key column",
+          "text": "Skip the identifier column when listing columns so only value columns are unpivoted."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Static UNION per column",
+      "text": "A hand-written branch per column works only for a fixed schema."
+    },
+    {
+      "name": "Read columns from metadata",
+      "text": "Listing columns from information_schema makes the transform follow whatever columns exist."
+    },
+    {
+      "name": "Execute the generated query",
+      "text": "Concatenating branches with GROUP_CONCAT and running a prepared statement completes the dynamic unpivot."
+    }
+  ]
+}

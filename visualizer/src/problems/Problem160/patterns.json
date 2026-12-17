@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Pointer switching",
-      "text": "Each pointer jumps to the other list's head at its end so both cover equal total length.",
+      "text": "Each pointer walks its list and then jumps to the other list's head, so both travel the same total distance.",
       "subpatterns": [
         {
           "name": "Switch heads",
-          "text": "Each pointer moves to the other list after finishing."
+          "text": "After switching, both pointers are aligned the same distance from the shared tail."
+        },
+        {
+          "name": "Meet at null",
+          "text": "If the lists never intersect, both pointers reach null together and the loop ends."
         }
       ]
     },
     {
       "name": "Length alignment",
-      "text": "Alternatively advance the longer list by the length difference first.",
-      "subpatterns": []
+      "text": "Measure both lengths and advance the longer list by the difference, then step both pointers together.",
+      "subpatterns": [
+        {
+          "name": "Compare by identity",
+          "text": "The intersection is the first shared node object, not the first equal value."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Set of nodes",
-      "text": "Storing one list uses space."
+      "text": "Storing one list's nodes in a set finds the intersection but uses linear extra space."
     },
     {
       "name": "Length alignment",
-      "text": "Advance the longer list first."
+      "text": "Advancing the longer list by the length difference gives constant space with an extra counting pass."
     },
     {
       "name": "Pointer switching",
-      "text": "Equal total distances meet at the intersection."
+      "text": "Switching heads aligns the pointers automatically, finding the intersection in constant space without counting."
     }
   ]
 }

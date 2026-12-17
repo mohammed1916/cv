@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "number": "2286",
+  "patterns": [
+    {
+      "name": "Segment tree with max and sum",
+      "text": "Store for each row range the maximum free seats and the total free seats so both booking types are answered quickly.",
+      "subpatterns": [
+        {
+          "name": "Leftmost row with enough seats",
+          "text": "Descend the tree toward the left child whenever its maximum is large enough."
+        },
+        {
+          "name": "Prefix sum check",
+          "text": "Query the sum of free seats over the first allowed rows to decide scattered bookings."
+        }
+      ]
+    },
+    {
+      "name": "Pointer to first non-full row",
+      "text": "Remember the first row that still has seats so scattered bookings skip completely filled rows in amortised time."
+    },
+    {
+      "name": "Point updates",
+      "text": "After seating people, update the affected rows and recompute max and sum up the tree."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear row scan",
+      "text": "Checking rows one by one per request is too slow for many requests."
+    },
+    {
+      "name": "Segment tree of maxima",
+      "text": "A max tree finds the first row fitting a group booking in logarithmic time."
+    },
+    {
+      "name": "Add sums for scattered",
+      "text": "Storing sums too answers whether enough seats exist across allowed rows."
+    },
+    {
+      "name": "Amortised fill pointer",
+      "text": "Advancing a pointer past full rows keeps scattered seating efficient overall."
+    }
+  ]
+}

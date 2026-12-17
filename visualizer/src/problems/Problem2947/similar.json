@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2947",
+  "similar": [
+    {
+      "number": 2949,
+      "title": "Count Beautiful Substrings II",
+      "relation": "variation_of",
+      "pattern": "same count with larger bounds needing hashing"
+    }
+  ]
+}

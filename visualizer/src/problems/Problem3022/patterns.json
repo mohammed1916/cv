@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3022",
+  "patterns": [
+    {
+      "name": "Greedy bit by bit",
+      "text": "Decide from the highest bit down whether the answer can keep that bit off, fixing a mask of committed zero bits.",
+      "subpatterns": [
+        {
+          "name": "Count needed merges",
+          "text": "Scanning left to right, AND-merge until masked bits become zero and count the operations used."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility check",
+      "text": "A bit can be cleared if the merges required stay within the allowed operations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try merge sets",
+      "text": "Choosing which neighbours to merge directly is exponential."
+    },
+    {
+      "name": "Fix bits greedily",
+      "text": "High bits matter most, so commit each bit to zero when feasible."
+    },
+    {
+      "name": "Greedy merge count",
+      "text": "A linear scan counting merges validates each bit decision."
+    }
+  ]
+}

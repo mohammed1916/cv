@@ -4,37 +4,46 @@
   "patterns": [
     {
       "name": "Long division",
-      "text": "Produce digits by multiplying the remainder by ten and dividing.",
+      "text": "Produce the decimal digits one at a time by multiplying the current remainder by ten and dividing by the denominator, just as in schoolbook division.",
       "subpatterns": [
         {
           "name": "Remainder positions",
-          "text": "A repeated remainder marks a repeating cycle."
+          "text": "Recording the output position of each remainder shows exactly where a repeating block begins."
+        },
+        {
+          "name": "Integer part first",
+          "text": "Emit the whole-number quotient and the decimal point before starting the fractional loop."
         }
       ]
     },
     {
       "name": "Remainder memo",
-      "text": "Record where each remainder first appeared; a repeat marks the cycle start.",
-      "subpatterns": []
+      "text": "Store the index where each remainder first appeared; when a remainder repeats, the digits since that index repeat forever.",
+      "subpatterns": [
+        {
+          "name": "Insert parentheses",
+          "text": "Wrap the digits from the stored index to the end in parentheses when the repeat is found."
+        }
+      ]
     },
     {
       "name": "Sign and overflow care",
-      "text": "Handle the sign separately and use wide integers.",
+      "text": "Decide the sign from the original inputs, then work with absolute values in a wide integer type so extreme values do not overflow.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Float division",
-      "text": "Floating point loses digits."
+      "name": "Floating-point division",
+      "text": "Using floating-point division loses precision and cannot reveal where a repeating cycle starts."
     },
     {
-      "name": "Long division",
-      "text": "Digit by digit."
+      "name": "Digit-by-digit division",
+      "text": "Simulating long division produces exact digits but loops forever on repeating fractions without detection."
     },
     {
-      "name": "Remainder memo",
-      "text": "Insert parentheses at the first repeat."
+      "name": "Detect repeated remainders",
+      "text": "Remembering the first position of each remainder stops at the first repeat and places the parentheses correctly."
     }
   ]
 }

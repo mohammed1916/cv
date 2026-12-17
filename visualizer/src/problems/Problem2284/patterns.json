@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2284",
+  "patterns": [
+    {
+      "name": "Accumulate per key",
+      "text": "Add each message's word count to its sender in a hash map.",
+      "subpatterns": [
+        {
+          "name": "Word count by spaces",
+          "text": "Words equal the number of spaces plus one when words are single-space separated."
+        }
+      ]
+    },
+    {
+      "name": "Max with lexicographic tie-break",
+      "text": "Pick the sender with the largest total, breaking ties by the lexicographically larger name."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split every message",
+      "text": "Splitting strings into word lists works but allocates extra memory."
+    },
+    {
+      "name": "Count spaces",
+      "text": "Counting spaces gives word totals directly while aggregating per sender."
+    },
+    {
+      "name": "Single comparison pass",
+      "text": "Comparing (total, name) pairs in one scan selects the winner with the correct tie rule."
+    }
+  ]
+}

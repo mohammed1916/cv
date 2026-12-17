@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2443",
+  "patterns": [
+    {
+      "name": "Bounded search",
+      "text": "Any valid k lies between zero and num itself, so try each candidate and check k plus its reversal.",
+      "subpatterns": [
+        {
+          "name": "Reverse helper",
+          "text": "Reuse a digit reversal function where trailing zeros vanish."
+        }
+      ]
+    },
+    {
+      "name": "Zero and edge inputs",
+      "text": "Zero is reachable as 0 plus 0, so the search must include zero as a candidate.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute-force candidates",
+      "text": "Checking every k up to num is fast enough for the given limits."
+    },
+    {
+      "name": "Narrow the range",
+      "text": "Starting from num divided by two halves the search because k must be at least half of num."
+    }
+  ]
+}

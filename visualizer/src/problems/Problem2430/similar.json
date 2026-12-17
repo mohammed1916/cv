@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2430",
+  "similar": [
+    {
+      "number": 1392,
+      "title": "Longest Happy Prefix",
+      "relation": "similar_to",
+      "pattern": "compare prefixes with LCP or hashing"
+    }
+  ]
+}

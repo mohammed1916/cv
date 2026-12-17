@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2864",
+  "similar": [
+    {
+      "number": 1903,
+      "title": "Largest Odd Number in String",
+      "relation": "similar_to",
+      "pattern": "oddness decided by the last digit"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2302",
+  "similar": [
+    {
+      "number": 713,
+      "title": "Subarray Product Less Than K",
+      "relation": "similar_to",
+      "pattern": "Shrinking window counts subarrays under a monotone bound"
+    }
+  ]
+}

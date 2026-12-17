@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2918",
+  "patterns": [
+    {
+      "name": "Minimum achievable sums",
+      "text": "Each zero must become at least one, so each array's lowest possible sum is its current sum plus its zero count.",
+      "subpatterns": [
+        {
+          "name": "Feasibility check",
+          "text": "An array with no zeros cannot grow, so the other side's minimum must not exceed its fixed sum."
+        }
+      ]
+    },
+    {
+      "name": "Answer the larger minimum",
+      "text": "When both sides can grow, the answer is the larger of the two minimum sums, and otherwise it is minus one unless the fixed side is large enough.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try target sums",
+      "text": "Searching values upward and testing each one is unnecessary."
+    },
+    {
+      "name": "Minimum per side",
+      "text": "Raising every zero to one gives a lower bound that settles the answer with a few comparisons."
+    }
+  ]
+}

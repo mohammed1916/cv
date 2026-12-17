@@ -4,27 +4,40 @@
   "patterns": [
     {
       "name": "Sort and binary search",
-      "text": "For each house find the nearest heater on either side.",
-      "subpatterns": []
+      "text": "Sort the heaters, then for each house binary search the insertion point to find its nearest heater on the left and on the right.",
+      "subpatterns": [
+        {
+          "name": "Boundary handling",
+          "text": "When a house lies before the first heater or after the last, only one neighbour exists and the other side counts as infinite."
+        },
+        {
+          "name": "Two-pointer alternative",
+          "text": "If houses are also sorted, a single heater pointer can advance monotonically instead of binary searching."
+        }
+      ]
     },
     {
       "name": "Max of mins",
-      "text": "The radius is the largest distance among each house's nearest heater.",
+      "text": "Every house needs its nearest heater within range, so the required radius is the maximum over houses of that nearest distance.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check every heater per house",
-      "text": "Quadratic."
+      "text": "Computing distances from every house to every heater costs the product of their counts."
     },
     {
-      "name": "Sort and binary search",
-      "text": "Nearest heater per house."
+      "name": "Sort heaters",
+      "text": "Sorting heaters means the nearest heater is always adjacent to the house's position in the sorted list."
+    },
+    {
+      "name": "Binary search",
+      "text": "Locating that position by binary search makes each house cost only logarithmic time."
     },
     {
       "name": "Max of mins",
-      "text": "Radius is the largest nearest distance."
+      "text": "Taking the maximum of the per-house nearest distances gives the minimal radius in one pass."
     }
   ]
 }

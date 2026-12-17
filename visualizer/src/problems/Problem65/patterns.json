@@ -15,21 +15,26 @@
     {
       "name": "Require digits around markers",
       "text": "Track whether a digit has been seen so a decimal point or exponent is only valid with digits on the right places.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Digit seen flags",
+          "text": "Separate flags for digits before and after the exponent catch inputs like a bare dot or trailing e."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Ad-hoc checks",
-      "text": "Scattered conditions miss edge cases."
+      "text": "Scattered ad-hoc conditions on signs, dots and exponents tend to miss unusual edge cases."
     },
     {
       "name": "Grammar segments",
-      "text": "Split into sign, digits, dot and exponent parts."
+      "text": "Splitting the input into sign, digits, dot and exponent segments gives the checks a clear structure."
     },
     {
       "name": "State machine",
-      "text": "Explicit states make every case clear."
+      "text": "An explicit state machine makes every accepted and rejected transition visible and easy to verify."
     }
   ]
 }

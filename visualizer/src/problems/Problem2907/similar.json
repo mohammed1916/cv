@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2907",
+  "similar": [
+    {
+      "number": 2921,
+      "title": "Maximum Profitable Triplets With Increasing Prices II",
+      "relation": "variation_of",
+      "pattern": "same triplet search with larger limits"
+    },
+    {
+      "number": 2908,
+      "title": "Minimum Sum of Mountain Triplets I",
+      "relation": "similar_to",
+      "pattern": "fixing the middle element of a triplet"
+    }
+  ]
+}

@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Controlled inorder stack",
-      "text": "Push the left chain and expand lazily on each next call.",
+      "text": "Simulate an inorder traversal with an explicit stack, pushing a left chain at the start and again after each returned node's right child.",
       "subpatterns": [
         {
           "name": "Push left spine",
-          "text": "Push the left path before each next."
+          "text": "After popping a node, push the left chain of its right subtree so the next smallest is on top."
+        },
+        {
+          "name": "Has-next check",
+          "text": "The iterator has more values exactly when the stack is not empty."
         }
       ]
     },
     {
       "name": "Amortised constant time",
-      "text": "Each node is pushed and popped once.",
+      "text": "Each node is pushed and popped exactly once over the whole traversal, so next takes constant time on average with stack space equal to the tree height.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Full inorder list",
-      "text": "Stores every node."
+      "name": "Flatten the tree first",
+      "text": "Storing a full inorder list makes each call constant time but uses memory for every node."
     },
     {
-      "name": "Controlled stack",
-      "text": "Lazily push."
+      "name": "Lazy stack pushes",
+      "text": "Pushing only left chains as needed keeps memory proportional to the tree height."
     },
     {
-      "name": "Amortised constant",
-      "text": "Each node is pushed once."
+      "name": "Amortised analysis",
+      "text": "Counting one push and one pop per node shows each next call costs constant time on average."
     }
   ]
 }

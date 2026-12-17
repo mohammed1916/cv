@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2824",
+  "patterns": [
+    {
+      "name": "Sort and two pointers",
+      "text": "After sorting, if the left and right values sum below target, every index between them pairs with left too.",
+      "subpatterns": [
+        {
+          "name": "Bulk counting",
+          "text": "Adding right minus left at once counts all those pairs without listing them."
+        }
+      ]
+    },
+    {
+      "name": "Brute-force pair check",
+      "text": "With small input, checking every pair directly is also acceptable and easy to verify.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair",
+      "text": "Comparing all pairs works but is quadratic."
+    },
+    {
+      "name": "Sort and move pointers",
+      "text": "Sorting enables counting a whole block of pairs each step in linear time after the sort."
+    }
+  ]
+}

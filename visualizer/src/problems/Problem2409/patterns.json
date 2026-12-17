@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2409",
+  "patterns": [
+    {
+      "name": "Day-of-year conversion",
+      "text": "Turn each month-day string into a day number using cumulative month lengths of a non-leap year.",
+      "subpatterns": [
+        {
+          "name": "Prefix of month lengths",
+          "text": "A prefix sum over the twelve month lengths maps a month to its starting day."
+        }
+      ]
+    },
+    {
+      "name": "Interval intersection",
+      "text": "The shared days are the overlap of two closed intervals, which is max(0, min of ends minus max of starts plus one).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each day",
+      "text": "Walking every calendar day and checking both stays works but is clumsy."
+    },
+    {
+      "name": "Convert to integers",
+      "text": "Mapping dates to day numbers turns the question into comparing numbers."
+    },
+    {
+      "name": "Closed-interval overlap",
+      "text": "Applying the overlap formula with a zero floor gives the answer in constant time."
+    }
+  ]
+}

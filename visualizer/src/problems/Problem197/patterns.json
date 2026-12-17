@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Date-offset self-join",
-      "text": "Join each row with the row one day earlier.",
+      "text": "Join each weather row with the row whose date is exactly one day earlier, then keep rows whose temperature is higher.",
       "subpatterns": [
         {
           "name": "Previous date join",
-          "text": "Join on yesterday's date."
+          "text": "The join condition matches yesterday's date rather than the neighbouring id."
         }
       ]
     },
     {
       "name": "Date arithmetic",
-      "text": "Use date functions rather than id order.",
-      "subpatterns": []
+      "text": "Use database date functions such as DATEDIFF or DATE_SUB so month and year boundaries are handled correctly.",
+      "subpatterns": [
+        {
+          "name": "Missing days",
+          "text": "If yesterday has no row, the join produces no match and the day is not reported."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Id join",
-      "text": "Ids may not be consecutive."
+      "text": "Joining on id minus one fails because ids need not follow date order."
     },
     {
       "name": "Date offset",
-      "text": "Use date difference."
+      "text": "Joining on a one-day date difference compares the correct pair of days."
     },
     {
       "name": "Date arithmetic",
-      "text": "Database date functions."
+      "text": "Built-in date functions make the comparison correct across month and year changes."
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3014",
+  "patterns": [
+    {
+      "name": "Greedy key assignment",
+      "text": "With eight keys, the first eight letters cost one push, the next eight two, and so on.",
+      "subpatterns": [
+        {
+          "name": "Distinct letters only",
+          "text": "Because letters are distinct, only the count matters, not which letter goes where."
+        }
+      ]
+    },
+    {
+      "name": "Arithmetic grouping",
+      "text": "The total is computed by summing full groups of eight and the remainder group.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Assign arbitrarily",
+      "text": "Any mapping must be compared, which is pointless when all letters appear once."
+    },
+    {
+      "name": "Group by eight",
+      "text": "Filling each push level eight letters at a time is optimal and gives a formula."
+    }
+  ]
+}

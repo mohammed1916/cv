@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2779",
+  "patterns": [
+    {
+      "name": "Sort then sliding window",
+      "text": "After sorting, elements that can meet at a common value form a window whose largest minus smallest is at most twice k.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer shrink",
+          "text": "Advance the left pointer whenever the window's value gap exceeds the allowed range."
+        },
+        {
+          "name": "Interval overlap view",
+          "text": "Each element becomes an interval of reachable values and the answer is the deepest overlap."
+        }
+      ]
+    },
+    {
+      "name": "Sweep over interval endpoints",
+      "text": "Counting interval starts and ends with a difference array gives the maximum overlap without a window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every target",
+      "text": "Checking each candidate target value against all elements is quadratic in the value range."
+    },
+    {
+      "name": "Reframe as intervals",
+      "text": "Seeing each element as a reachable range turns the task into a maximum-overlap question."
+    },
+    {
+      "name": "Sort and slide",
+      "text": "Sorting lets a two-pointer window find the largest group within twice k in linear time after sorting."
+    }
+  ]
+}

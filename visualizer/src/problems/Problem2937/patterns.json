@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2937",
+  "patterns": [
+    {
+      "name": "Longest common prefix",
+      "text": "Only deletions from the right are allowed, so what remains must be a shared prefix of all three strings.",
+      "subpatterns": [
+        {
+          "name": "Character-by-character scan",
+          "text": "Compare positions until a mismatch or the shortest string ends."
+        }
+      ]
+    },
+    {
+      "name": "Empty prefix rejection",
+      "text": "If the first characters differ no nonempty common string exists, so the answer is -1 rather than deleting everything.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate deletions",
+      "text": "Trying deletions in every combination is wasteful and obscures the structure."
+    },
+    {
+      "name": "Prefix observation",
+      "text": "Recognising the survivors are prefixes reduces the task to their longest common prefix."
+    },
+    {
+      "name": "Count deletions",
+      "text": "Total length minus three times the prefix length gives the operation count in linear time."
+    }
+  ]
+}

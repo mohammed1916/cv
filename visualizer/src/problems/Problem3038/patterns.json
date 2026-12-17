@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3038",
+  "patterns": [
+    {
+      "name": "Fixed-score prefix scan",
+      "text": "The first two elements define the score, so walk the array in pairs and count until a pair sum differs.",
+      "subpatterns": [
+        {
+          "name": "Stop at first mismatch",
+          "text": "Operations must be consecutive, so the first differing pair ends the count."
+        }
+      ]
+    },
+    {
+      "name": "Odd leftover handling",
+      "text": "Ignore a trailing single element since an operation needs two values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate deletions",
+      "text": "Removing elements from the array literally is correct but wasteful."
+    },
+    {
+      "name": "Index in steps of two",
+      "text": "Comparing pair sums by index gives the same count in linear time without mutation."
+    }
+  ]
+}

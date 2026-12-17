@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2867",
+  "patterns": [
+    {
+      "name": "Sieve of Eratosthenes",
+      "text": "Primality of every node label is precomputed with a sieve."
+    },
+    {
+      "name": "Components of non-prime nodes",
+      "text": "Removing prime nodes splits the tree into non-prime components whose sizes are found by DFS or union-find.",
+      "subpatterns": [
+        {
+          "name": "Union-find on composite edges",
+          "text": "Uniting only edges between two non-prime nodes gives component sizes."
+        }
+      ]
+    },
+    {
+      "name": "Counting paths through a prime",
+      "text": "For each prime node, combine sizes of adjacent components to count paths that contain exactly one prime.",
+      "subpatterns": [
+        {
+          "name": "Pairwise product accumulation",
+          "text": "A running sum of earlier component sizes counts pairs across different neighbours."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all paths",
+      "text": "Checking every pair of nodes for prime counts is quadratic."
+    },
+    {
+      "name": "Group composite nodes",
+      "text": "Union-find components let each prime see its neighbouring composite regions."
+    },
+    {
+      "name": "Combine sizes per prime",
+      "text": "Counting single-end and cross-neighbour pairs gives a near-linear answer."
+    }
+  ]
+}

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Backtracking cuts",
-      "text": "Try each end position whose prefix is a palindrome and recurse on the rest.",
+      "text": "Try each end position whose prefix is a palindrome, then recurse on the remaining suffix.",
       "subpatterns": [
         {
           "name": "Palindrome cuts",
-          "text": "Cut only after a palindromic piece."
+          "text": "Only cut after a piece that reads the same both ways, pruning invalid branches early."
         }
       ]
     },
     {
       "name": "Palindrome table",
-      "text": "Precompute which substrings are palindromes with DP.",
-      "subpatterns": []
+      "text": "Precompute which substrings are palindromes with a DP table so each check is constant time.",
+      "subpatterns": [
+        {
+          "name": "Inner range rule",
+          "text": "A substring is a palindrome when its ends match and its inner part is a palindrome."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "All partitions",
-      "text": "Testing every split is exponential."
+      "text": "Generating every split and testing each piece afterward wastes work on invalid partitions."
     },
     {
       "name": "Backtracking",
-      "text": "Grow pieces that are palindromes."
+      "text": "Growing only palindromic pieces prunes branches as soon as a piece fails."
     },
     {
       "name": "Precomputed table",
-      "text": "A palindrome table removes rechecks."
+      "text": "A palindrome table removes repeated substring checks during the backtracking search."
     }
   ]
 }

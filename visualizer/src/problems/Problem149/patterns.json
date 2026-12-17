@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Slope hashing per anchor",
-      "text": "For each point, count others by reduced slope fraction.",
+      "text": "Fix each point as an anchor and group every other point by the slope it makes with that anchor.",
       "subpatterns": [
         {
           "name": "Reduced slope keys",
-          "text": "Divide slope parts by their gcd."
+          "text": "Represent a slope as the pair of differences divided by their greatest common divisor."
+        },
+        {
+          "name": "Reset per anchor",
+          "text": "Clear the slope map for each anchor so counts only describe lines through that point."
         }
       ]
     },
     {
       "name": "GCD normalization",
-      "text": "Divide dx and dy by their gcd and fix sign to avoid floating error.",
-      "subpatterns": []
+      "text": "Divide both differences by their gcd and fix the sign so equal slopes always produce the identical key without floating error.",
+      "subpatterns": [
+        {
+          "name": "Vertical and horizontal lines",
+          "text": "Zero differences normalise to fixed keys such as (0,1) and (1,0)."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Every triple",
-      "text": "Cubic checking is slow."
+      "text": "Checking every pair of points against every third point is cubic and too slow."
     },
     {
       "name": "Float slopes",
-      "text": "Doubles lose precision."
+      "text": "Hashing slopes as doubles is quadratic but can merge or split slopes through rounding error."
     },
     {
       "name": "Gcd-normalised keys",
-      "text": "Exact keys per anchor are quadratic."
+      "text": "Exact reduced integer pairs per anchor give a correct quadratic solution."
     }
   ]
 }

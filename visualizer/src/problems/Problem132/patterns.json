@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Min-cut DP",
-      "text": "cuts[i] is the fewest cuts for the prefix ending at i.",
+      "text": "Keep the fewest cuts needed for each prefix ending at position i, using any palindrome that ends there.",
       "subpatterns": [
         {
           "name": "Cuts ending here",
-          "text": "Minimum cuts for each prefix end."
+          "text": "For each palindrome ending at i, the cuts are one more than the best for the prefix before it."
         }
       ]
     },
     {
       "name": "Center expansion",
-      "text": "Expand around each center to update cut counts without a full table.",
-      "subpatterns": []
+      "text": "Expand around every center and update cut counts for each palindrome found, avoiding a full table.",
+      "subpatterns": [
+        {
+          "name": "Odd and even centers",
+          "text": "Both single-character and between-character centers are expanded to cover all palindromes."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Backtracking",
-      "text": "Exploring partitions is exponential."
+      "text": "Exploring every palindrome partition to find the fewest cuts is exponential."
     },
     {
       "name": "Table with palindrome table",
-      "text": "Quadratic DP with a lookup table."
+      "text": "A quadratic DP over prefixes with a palindrome lookup table finds the minimum efficiently."
     },
     {
       "name": "Centre expansion",
-      "text": "Updating cuts while expanding saves space."
+      "text": "Updating cuts while expanding centres keeps quadratic time with only linear memory."
     }
   ]
 }

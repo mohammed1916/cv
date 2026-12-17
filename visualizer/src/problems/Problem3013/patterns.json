@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3013",
+  "patterns": [
+    {
+      "name": "Sliding window k-smallest sum",
+      "text": "Keep the sum of the k-1 smallest values in a window of allowed start positions as it slides.",
+      "subpatterns": [
+        {
+          "name": "Two ordered multisets",
+          "text": "A selected set and a reserve set are rebalanced on every insert and removal."
+        },
+        {
+          "name": "Lazy deletion heaps",
+          "text": "Heaps with delayed removal can replace ordered sets."
+        }
+      ]
+    },
+    {
+      "name": "Fixed first cost",
+      "text": "The first element is always included, so only the remaining starts within the distance window vary.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per window",
+      "text": "Sorting each window is too slow for large inputs."
+    },
+    {
+      "name": "Maintain two sets",
+      "text": "Balancing chosen and spare elements updates the sum in logarithmic time."
+    },
+    {
+      "name": "Slide and minimise",
+      "text": "Recording the minimum sum across windows gives the final cost."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2883",
+  "patterns": [
+    {
+      "name": "Remove rows with nulls in one column",
+      "text": "Rows whose value in the target column is missing are dropped while nulls in other columns are ignored.",
+      "subpatterns": [
+        {
+          "name": "subset on dropna",
+          "text": "Restricting dropna to the target column avoids deleting rows for unrelated missing values."
+        }
+      ]
+    },
+    {
+      "name": "What counts as missing",
+      "text": "Both None and NaN are treated as missing, so a single check covers both forms.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Boolean mask with notna",
+      "text": "Filtering with a notna mask on the column works and is explicit."
+    },
+    {
+      "name": "dropna with subset",
+      "text": "The dedicated method states the intent directly and handles every missing marker."
+    }
+  ]
+}

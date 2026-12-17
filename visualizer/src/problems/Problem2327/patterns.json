@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "number": "2327",
+  "patterns": [
+    {
+      "name": "Day-indexed dynamic programming",
+      "text": "Let each day hold the number of people who learn the secret that day, computed from earlier days inside the sharing window.",
+      "subpatterns": [
+        {
+          "name": "Sliding window sum",
+          "text": "Maintain a running count of people who are currently allowed to share, adding those whose delay just passed and removing those who just forgot."
+        },
+        {
+          "name": "Difference array",
+          "text": "Record additions and removals at future days so each day is updated in constant time."
+        }
+      ]
+    },
+    {
+      "name": "Modular counting",
+      "text": "Keep every count reduced modulo the large prime because the totals grow exponentially over the days."
+    },
+    {
+      "name": "Final aggregation",
+      "text": "Sum only the people who learned recently enough that they have not yet forgotten by the last day."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each person",
+      "text": "Tracking every individual explodes because the number of people grows exponentially."
+    },
+    {
+      "name": "Count per learning day",
+      "text": "Grouping people by the day they learned compresses the state to one number per day."
+    },
+    {
+      "name": "Double loop over window",
+      "text": "Summing the sharing window for each day is quadratic but already correct."
+    },
+    {
+      "name": "Running sharer count",
+      "text": "Updating a single running total as people enter and leave the window makes the whole pass linear."
+    }
+  ]
+}

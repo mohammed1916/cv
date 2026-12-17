@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Prefix tree",
-      "text": "Each node holds child links per character and an end-of-word flag.",
+      "text": "Each trie node stores links to children by character plus a flag marking whether a complete word ends there.",
       "subpatterns": [
         {
           "name": "Child per letter",
-          "text": "Each edge is one character."
+          "text": "Each edge represents one character so shared prefixes share nodes."
+        },
+        {
+          "name": "End-of-word flag",
+          "text": "The flag separates a stored word from a mere prefix of a longer word."
         }
       ]
     },
     {
       "name": "Walk by character",
-      "text": "Insert and lookup descend one level per character.",
-      "subpatterns": []
+      "text": "Insert, search and prefix queries all descend one level per character, creating nodes on insert and failing on a missing link otherwise.",
+      "subpatterns": [
+        {
+          "name": "Search versus startsWith",
+          "text": "Both walk the same path but only search requires the end flag at the final node."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "List of words",
-      "text": "Prefix checks are slow."
+      "text": "Scanning a list for each query makes prefix checks slow as the dictionary grows."
     },
     {
       "name": "Hash set",
-      "text": "No prefix support."
+      "text": "A set answers whole-word lookups fast but cannot answer prefix queries."
     },
     {
       "name": "Trie",
-      "text": "Walk characters."
+      "text": "Walking characters in a prefix tree answers both queries in time proportional to word length."
     }
   ]
 }

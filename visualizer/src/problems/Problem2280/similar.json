@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2280",
+  "similar": [
+    {
+      "number": 149,
+      "title": "Max Points on a Line",
+      "relation": "similar_to",
+      "pattern": "exact slope comparison between point pairs"
+    },
+    {
+      "number": 1232,
+      "title": "Check If It Is a Straight Line",
+      "relation": "similar_to",
+      "pattern": "collinearity test with cross products"
+    }
+  ]
+}

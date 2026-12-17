@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Dense rank window",
-      "text": "Rank values so ties share a rank and no gaps appear.",
+      "text": "Rank scores in descending order so equal scores share a rank and the next distinct score gets the very next number.",
       "subpatterns": [
         {
           "name": "Dense rank",
-          "text": "Ties share rank without gaps."
+          "text": "Using DENSE_RANK rather than RANK prevents gaps after ties."
         }
       ]
     },
     {
       "name": "Count distinct higher",
-      "text": "Rank equals distinct values greater or equal.",
-      "subpatterns": []
+      "text": "Without window functions, a score's rank equals the number of distinct scores greater than or equal to it.",
+      "subpatterns": [
+        {
+          "name": "Correlated subquery",
+          "text": "For each row, count distinct scores at least as large as the row's score."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Correlated count",
-      "text": "Count distinct higher scores."
+      "name": "Correlated distinct count",
+      "text": "Counting distinct higher-or-equal scores per row is correct but recomputes work for every row."
     },
     {
-      "name": "Window function",
-      "text": "DENSE_RANK computes directly."
+      "name": "Dense rank window",
+      "text": "DENSE_RANK computes all ranks in one sorted pass without gaps after ties."
     },
     {
-      "name": "Ordering",
-      "text": "Sort by score descending."
+      "name": "Order the output",
+      "text": "Sorting by score descending presents the ranked rows in the required order."
     }
   ]
 }

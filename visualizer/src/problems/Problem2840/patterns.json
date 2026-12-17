@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2840",
+  "patterns": [
+    {
+      "name": "Parity-class invariants",
+      "text": "Swaps between indices of equal parity let letters move freely within their class but never across classes.",
+      "subpatterns": [
+        {
+          "name": "Counting arrays",
+          "text": "Keep a 26-count per class for each string and compare them."
+        }
+      ]
+    },
+    {
+      "name": "Reachability as equivalence",
+      "text": "Any permutation within a class is reachable through adjacent same-parity swaps, so equal counts suffice.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate swaps",
+      "text": "Trying swap sequences is exponential."
+    },
+    {
+      "name": "Sort each class",
+      "text": "Sorting even and odd letters of both strings and comparing is correct."
+    },
+    {
+      "name": "Count per class",
+      "text": "Letter counts per parity give a linear-time check."
+    }
+  ]
+}

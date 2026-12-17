@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2421",
+  "similar": [
+    {
+      "number": 1697,
+      "title": "Checking Existence of Edge Length Limited Paths",
+      "relation": "similar_to",
+      "pattern": "offline union-find in sorted order"
+    },
+    {
+      "number": 1584,
+      "title": "Min Cost to Connect All Points",
+      "relation": "similar_to",
+      "pattern": "union-find with sorted processing"
+    }
+  ]
+}

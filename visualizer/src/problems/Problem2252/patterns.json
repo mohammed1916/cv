@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2252",
+  "patterns": [
+    {
+      "name": "Conditional aggregation pivot",
+      "text": "Each new column is a MAX or SUM over a CASE expression that keeps only rows of one category, grouped by the row key.",
+      "subpatterns": [
+        {
+          "name": "NULL for missing pairs",
+          "text": "When a product has no row for a store, the CASE yields NULL so the pivoted cell stays empty."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic SQL generation",
+      "text": "Because the column set depends on data, the query text is assembled from the distinct categories and executed as a prepared statement.",
+      "subpatterns": [
+        {
+          "name": "Sorted column list",
+          "text": "Gather distinct store names in order with GROUP_CONCAT so the generated columns appear in a stable order."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hard-coded CASE columns",
+      "text": "Writing one CASE per known category works only while the categories never change."
+    },
+    {
+      "name": "Build the column list from data",
+      "text": "Querying distinct categories and concatenating CASE fragments removes the hard-coded assumption."
+    },
+    {
+      "name": "Prepare and execute",
+      "text": "Running the assembled string through a prepared statement inside the procedure produces the final dynamic pivot."
+    }
+  ]
+}

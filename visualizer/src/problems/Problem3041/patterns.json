@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3041",
+  "patterns": [
+    {
+      "name": "Sort then DP on values",
+      "text": "Sort the array and keep dp[v], the longest consecutive run ending at value v, updating with each element either kept or incremented.",
+      "subpatterns": [
+        {
+          "name": "Update v+1 before v",
+          "text": "Process the incremented value first so the same element is not counted twice."
+        }
+      ]
+    },
+    {
+      "name": "Hash map of run lengths",
+      "text": "Store run lengths in a map keyed by value so lookups of v-1 are constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all increment choices",
+      "text": "Enumerating which elements to increase is exponential."
+    },
+    {
+      "name": "Sort the array",
+      "text": "Sorted order lets each element extend runs ending just below it."
+    },
+    {
+      "name": "Value-keyed DP",
+      "text": "Updating dp[x+1] from dp[x] and dp[x] from dp[x-1] gives the best run in near-linear time."
+    }
+  ]
+}

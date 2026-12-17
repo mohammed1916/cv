@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2948",
+  "similar": [
+    {
+      "number": 1202,
+      "title": "Smallest String With Swaps",
+      "relation": "similar_to",
+      "pattern": "sort values within connected swap groups"
+    }
+  ]
+}

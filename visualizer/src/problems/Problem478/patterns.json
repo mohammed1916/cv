@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Rejection sampling",
-      "text": "Sample the bounding square and retry points outside the circle.",
-      "subpatterns": []
+      "text": "Sample uniformly in the bounding square and retry any point that falls outside the circle, which leaves accepted points uniform over the disc.",
+      "subpatterns": [
+        {
+          "name": "Expected attempts",
+          "text": "The acceptance rate is the circle-to-square area ratio, so on average fewer than two tries are needed."
+        }
+      ]
     },
     {
       "name": "Square-root radius",
-      "text": "Taking sqrt of a uniform value makes polar samples uniform by area.",
-      "subpatterns": []
+      "text": "Choose a uniform angle and take the radius as the square root of a uniform value times the radius, which makes polar samples uniform by area.",
+      "subpatterns": [
+        {
+          "name": "Why the square root",
+          "text": "Area inside radius r grows with r squared, so inverting that cumulative distribution needs a square root."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Uniform radius",
-      "text": "Clusters in the centre."
+      "text": "Picking the radius uniformly in polar form clusters points near the centre because inner rings have less area."
     },
     {
       "name": "Rejection sampling",
-      "text": "Pick in the square and reject outside."
+      "text": "Sampling in the square and discarding outside points fixes the density with a simple loop."
     },
     {
       "name": "Square-root radius",
-      "text": "Corrects the area density."
+      "text": "Applying a square root to the uniform radius gives a direct, loop-free uniform sample."
+    },
+    {
+      "name": "Translate to centre",
+      "text": "Both methods produce an offset that is finally added to the circle's centre coordinates."
     }
   ]
 }

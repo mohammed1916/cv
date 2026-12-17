@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3003",
+  "patterns": [
+    {
+      "name": "Prefix and suffix partition counts",
+      "text": "Precompute partition counts and character masks for every prefix and suffix so a single changed character can be evaluated quickly.",
+      "subpatterns": [
+        {
+          "name": "Greedy partition masks",
+          "text": "Greedy partitioning keeps a bitmask of distinct letters and starts a new part when the limit is exceeded."
+        },
+        {
+          "name": "Combine around the change",
+          "text": "The changed position merges the left state and right state, adding one, two or three parts depending on masks."
+        }
+      ]
+    },
+    {
+      "name": "Memoised DFS with change flag",
+      "text": "A state of index, current mask and whether the change is used can be memoised to try every replacement.",
+      "subpatterns": [
+        {
+          "name": "State compression",
+          "text": "Bitmasks of 26 letters keep the state small enough to cache."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every change",
+      "text": "Changing each position to each letter and re-partitioning costs too much time."
+    },
+    {
+      "name": "Memoise the state",
+      "text": "Caching index, mask and used-change avoids repeated greedy scans."
+    },
+    {
+      "name": "Prefix-suffix combination",
+      "text": "Precomputed prefix and suffix information evaluates each change position in constant time."
+    }
+  ]
+}

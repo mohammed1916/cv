@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2870",
+  "similar": [
+    {
+      "number": 2244,
+      "title": "Minimum Rounds to Complete All Tasks",
+      "relation": "variation_of",
+      "pattern": "remove groups of two or three"
+    }
+  ]
+}

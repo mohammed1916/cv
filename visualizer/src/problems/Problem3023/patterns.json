@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3023",
+  "patterns": [
+    {
+      "name": "Streaming pattern match",
+      "text": "Read bits one at a time and maintain enough recent state to detect the pattern ending at the current position.",
+      "subpatterns": [
+        {
+          "name": "Rolling window",
+          "text": "Keeping the last m bits, as a deque or bitmask, allows comparison after each read."
+        },
+        {
+          "name": "KMP automaton",
+          "text": "The prefix function advances a match state without storing the stream."
+        }
+      ]
+    },
+    {
+      "name": "Answer from end position",
+      "text": "Once a match ends at index i, the start index is i minus the pattern length plus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Buffer and search",
+      "text": "Storing the stream and rechecking is wasteful."
+    },
+    {
+      "name": "Rolling window",
+      "text": "Comparing the last m bits after each read finds the first match."
+    },
+    {
+      "name": "KMP state",
+      "text": "Tracking matched prefix length makes each read constant amortised work."
+    }
+  ]
+}

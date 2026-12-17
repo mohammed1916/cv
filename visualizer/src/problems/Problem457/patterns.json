@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Floyd cycle detection",
-      "text": "Move a slow and a fast pointer along next-index links until they meet.",
-      "subpatterns": []
+      "text": "Move a slow and a fast pointer along next-index links until they meet, which proves a cycle exists.",
+      "subpatterns": [
+        {
+          "name": "Circular index",
+          "text": "Compute the next index with a double modulo so negative steps wrap correctly."
+        }
+      ]
     },
     {
       "name": "Direction consistency",
-      "text": "Abort a walk when sign changes or a self-loop appears, and mark visited starts as dead.",
-      "subpatterns": []
+      "text": "Abort a walk when the step sign changes or a single-element loop appears, and mark every index on a failed walk as dead.",
+      "subpatterns": [
+        {
+          "name": "Dead marking",
+          "text": "Zeroing visited indices after a failure keeps the total work linear."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate from each start",
-      "text": "Quadratic."
+      "text": "Walking from each start for n steps detects loops but takes quadratic time."
     },
     {
       "name": "Floyd cycle detection",
-      "text": "Fast and slow pointers."
+      "text": "Fast and slow pointers find a cycle with constant extra memory."
     },
     {
       "name": "Direction consistency",
-      "text": "Reject mixed directions and self-loops."
+      "text": "Rejecting mixed directions and self-loops, and marking dead starts, makes the whole check linear."
     }
   ]
 }

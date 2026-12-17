@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2437",
+  "patterns": [
+    {
+      "name": "Independent hour and minute",
+      "text": "Hours and minutes do not constrain each other, so count matching hours and matching minutes separately and multiply.",
+      "subpatterns": [
+        {
+          "name": "Pattern matching count",
+          "text": "For each of the 24 hours and 60 minutes, check whether known digits agree."
+        }
+      ]
+    },
+    {
+      "name": "Wildcard handling",
+      "text": "A question mark matches any digit, but limits like hours below 24 make the tens and units digits interdependent, which enumeration handles naturally.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all times",
+      "text": "Checking all 1,440 times against the pattern is simple and fast."
+    },
+    {
+      "name": "Split and multiply",
+      "text": "Counting hours and minutes independently needs only 84 checks and makes the independence explicit."
+    }
+  ]
+}

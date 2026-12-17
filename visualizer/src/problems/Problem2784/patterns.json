@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2784",
+  "patterns": [
+    {
+      "name": "Frequency count over a fixed range",
+      "text": "Count each value and confirm the maximum occurs exactly twice while every smaller value occurs once.",
+      "subpatterns": [
+        {
+          "name": "Length implies maximum",
+          "text": "The array length determines what the largest value must be, so check that first."
+        }
+      ]
+    },
+    {
+      "name": "Sort and compare to template",
+      "text": "Sorting lets each position be compared directly against the expected permutation-with-duplicate.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the expected array",
+      "text": "Constructing the reference array and comparing after sorting is simple and correct."
+    },
+    {
+      "name": "Count instead of sort",
+      "text": "A frequency array checks the condition in linear time without sorting."
+    },
+    {
+      "name": "Reject early",
+      "text": "Stopping on the first out-of-range value or wrong count avoids needless work."
+    }
+  ]
+}

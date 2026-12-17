@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Height comparison",
-      "text": "Equal left and right spine heights mean a perfect subtree of 2^h-1 nodes.",
+      "text": "Compare the height along the leftmost path with the height along the rightmost path to detect whether a subtree is perfect.",
       "subpatterns": [
         {
           "name": "Compare heights",
-          "text": "Equal left and right heights mean a perfect subtree."
+          "text": "Walk the leftmost and rightmost paths; equal lengths mean the subtree is perfect and can be counted by formula."
         }
       ]
     },
     {
       "name": "Recursive split",
-      "text": "Otherwise count recursively; only one side is not perfect.",
-      "subpatterns": []
+      "text": "If a subtree is not perfect, recurse into both children and add one; at least one child will be perfect, limiting the depth of work.",
+      "subpatterns": [
+        {
+          "name": "Binary search on last level",
+          "text": "An alternative checks which last-level positions exist by binary search with root-to-leaf walks."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Count all nodes",
-      "text": "Linear."
+      "text": "Visiting every node counts them correctly but ignores the completeness property and takes linear time."
     },
     {
       "name": "Height comparison",
-      "text": "Skip perfect parts."
+      "text": "Recognising perfect subtrees lets entire subtrees be counted by formula without visiting them."
     },
     {
       "name": "Recursive split",
-      "text": "Log squared time."
+      "text": "Combining height checks with recursion gives logarithm-squared time overall."
     }
   ]
 }

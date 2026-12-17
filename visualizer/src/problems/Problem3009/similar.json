@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3009",
+  "similar": [
+    {
+      "number": 218,
+      "title": "The Skyline Problem",
+      "relation": "similar_to",
+      "pattern": "event sweep over coordinates"
+    }
+  ]
+}

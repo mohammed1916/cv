@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2850",
+  "patterns": [
+    {
+      "name": "Match surplus to empty cells",
+      "text": "List extra stones as sources and empty cells as targets, and the cost of a pairing is the sum of Manhattan distances.",
+      "subpatterns": [
+        {
+          "name": "Permutation brute force",
+          "text": "With at most eight targets, trying every ordering is cheap."
+        },
+        {
+          "name": "Backtracking assignment",
+          "text": "Recursively place each extra stone into an empty cell and keep the minimum."
+        }
+      ]
+    },
+    {
+      "name": "Small fixed grid",
+      "text": "The three by three grid bounds the search so exhaustive enumeration is the intended approach.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate single moves",
+      "text": "Searching over individual stone moves explodes in states."
+    },
+    {
+      "name": "Assignment view",
+      "text": "Seeing the answer as matching sources to empty cells reduces it to Manhattan costs."
+    },
+    {
+      "name": "Enumerate matchings",
+      "text": "Trying all permutations or backtracking finds the cheapest matching."
+    }
+  ]
+}

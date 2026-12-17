@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Rejection sampling",
-      "text": "Combine two calls into a uniform larger range and reject outcomes past a multiple of ten.",
-      "subpatterns": []
+      "text": "Combine two rand7 calls into a uniform range of 49 values and reject outcomes past the largest multiple of ten.",
+      "subpatterns": [
+        {
+          "name": "Uniform index",
+          "text": "Compute (a-1)*7+b so every pair maps to a distinct value from 1 to 49."
+        }
+      ]
     },
     {
       "name": "Reuse leftovers",
-      "text": "Leftover rejected values can seed another uniform range to reduce calls.",
+      "text": "Rejected values are still uniform over a smaller range and can seed the next attempt to reduce expected calls.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Scale rand7",
-      "text": "Biased."
+      "text": "Scaling or adding rand7 results directly produces a biased distribution."
     },
     {
       "name": "Rejection sampling",
-      "text": "Use 49 outcomes and reject the top."
+      "text": "Building a larger uniform range and rejecting the excess keeps every outcome equally likely."
     },
     {
       "name": "Reuse leftovers",
-      "text": "Recycle rejected values."
+      "text": "Recycling rejected values lowers the expected number of rand7 calls."
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2871",
+  "patterns": [
+    {
+      "name": "Greedy splitting on zero AND",
+      "text": "Cut a subarray as soon as its running AND becomes zero, maximising the number of zero-score pieces.",
+      "subpatterns": [
+        {
+          "name": "Reset running AND",
+          "text": "After each cut, the running mask restarts with all bits set."
+        }
+      ]
+    },
+    {
+      "name": "Global AND check",
+      "text": "If the AND of the whole array is nonzero, the minimum score forces one subarray only."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every split",
+      "text": "Enumerating all partitions is exponential."
+    },
+    {
+      "name": "Minimum score insight",
+      "text": "The total score is minimised at the global AND, which is zero only if pieces can each reach zero."
+    },
+    {
+      "name": "Greedy cuts",
+      "text": "Cutting whenever the running AND hits zero maximises pieces, with at least one piece returned."
+    }
+  ]
+}

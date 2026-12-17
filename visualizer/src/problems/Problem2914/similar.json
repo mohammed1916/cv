@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2914",
+  "similar": [
+    {
+      "number": 1758,
+      "title": "Minimum Changes To Make Alternating Binary String",
+      "relation": "similar_to",
+      "pattern": "fixing a binary string by local pair rules"
+    }
+  ]
+}

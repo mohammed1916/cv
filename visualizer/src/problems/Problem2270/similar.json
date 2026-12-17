@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2270",
+  "similar": [
+    {
+      "number": 2256,
+      "title": "Minimum Average Difference",
+      "relation": "similar_to",
+      "pattern": "prefix versus suffix at each split"
+    },
+    {
+      "number": 724,
+      "title": "Find Pivot Index",
+      "relation": "similar_to",
+      "pattern": "left sum versus right sum"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2895",
+  "patterns": [
+    {
+      "name": "Sort and pair extremes",
+      "text": "The earliest available processor should receive the longest tasks, so sort processors ascending and tasks descending and match them in blocks of four.",
+      "subpatterns": [
+        {
+          "name": "Block assignment",
+          "text": "Each processor takes the next four tasks, and only the largest of those determines its finish time."
+        }
+      ]
+    },
+    {
+      "name": "Exchange argument",
+      "text": "Swapping a long task from an early processor with a shorter one from a late processor can never lower the maximum finish time, which justifies the greedy order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all assignments",
+      "text": "Distributing tasks in every possible way is far too slow."
+    },
+    {
+      "name": "Sort both lists",
+      "text": "Sorting reveals that late processors should get short tasks and early ones long tasks."
+    },
+    {
+      "name": "Take max per block",
+      "text": "Each processor's finish is its start plus the largest task in its block of four, and the answer is the maximum of these."
+    }
+  ]
+}

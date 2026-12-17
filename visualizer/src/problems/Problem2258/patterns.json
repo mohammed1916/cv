@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2258",
+  "patterns": [
+    {
+      "name": "Multi-source fire BFS",
+      "text": "Run a BFS from every fire cell at once to record when fire reaches each grass cell.",
+      "subpatterns": [
+        {
+          "name": "Infinite for unreachable",
+          "text": "Cells the fire never reaches keep an infinite arrival time."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on waiting time",
+      "text": "Waiting longer is monotone harder, so binary search the delay and test each with a person BFS that must stay ahead of fire.",
+      "subpatterns": [
+        {
+          "name": "Safehouse tie rule",
+          "text": "Arriving at the safehouse at the same moment as fire is allowed, while other cells require strictly earlier arrival."
+        },
+        {
+          "name": "Direct formula",
+          "text": "The delay can also be computed from arrival-time gaps at the safehouse and its two neighbours without searching."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every delay",
+      "text": "Trying each waiting time with full simulation is correct but slow."
+    },
+    {
+      "name": "Precompute fire times",
+      "text": "One multi-source BFS replaces repeated fire simulation."
+    },
+    {
+      "name": "Binary search the delay",
+      "text": "Monotonic feasibility lets logarithmically many person BFS runs find the maximum wait."
+    }
+  ]
+}

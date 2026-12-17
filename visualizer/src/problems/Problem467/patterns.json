@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Longest run per ending",
-      "text": "Store the longest valid run ending at each letter; its length counts unique substrings.",
-      "subpatterns": []
+      "text": "Store the longest valid run that ends at each letter, because that length counts the distinct substrings ending there.",
+      "subpatterns": [
+        {
+          "name": "Deduplicate by max",
+          "text": "Keeping only the maximum per letter avoids counting the same substring twice."
+        }
+      ]
     },
     {
       "name": "Consecutive run tracking",
-      "text": "Extend the run while each letter follows the previous cyclically.",
-      "subpatterns": []
+      "text": "Extend the current run while each letter follows the previous one in cyclic alphabet order, otherwise reset to one.",
+      "subpatterns": [
+        {
+          "name": "Wrap check",
+          "text": "Treat z followed by a as consecutive by comparing differences modulo 26."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all substrings",
-      "text": "Quadratic."
+      "text": "Listing every substring and storing it in a set is correct but quadratic."
     },
     {
       "name": "Consecutive runs",
-      "text": "Track run length of wrapping letters."
+      "text": "Tracking run length shows how many valid substrings end at each position."
     },
     {
       "name": "Longest per ending",
-      "text": "Sum max run per letter."
+      "text": "Summing the maximum run per ending letter counts each unique substring exactly once."
     }
   ]
 }

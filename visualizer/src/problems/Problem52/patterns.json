@@ -15,21 +15,26 @@
     {
       "name": "Bitmask constraint tracking",
       "text": "Represent used columns and diagonals as bit sets so each row's safe squares can be found with bitwise operations.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Lowest set bit extraction",
+          "text": "Taking the lowest free bit repeatedly enumerates each safe column without scanning."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "List all boards",
-      "text": "Storing full boards wastes memory when only the count is needed."
+      "text": "Storing every full board when only the count is required wastes memory and copying time."
     },
     {
       "name": "Count with sets",
-      "text": "Backtracking with conflict sets counts solutions."
+      "text": "Backtracking with column and diagonal sets and incrementing a counter at each full placement gives the count directly."
     },
     {
       "name": "Bitmasks",
-      "text": "Masks give fast free-slot enumeration."
+      "text": "Encoding the free columns and diagonals as bitmasks lets each row enumerate safe squares with fast bitwise operations."
     }
   ]
 }

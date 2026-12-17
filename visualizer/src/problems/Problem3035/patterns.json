@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3035",
+  "patterns": [
+    {
+      "name": "Global character pool",
+      "text": "Since swaps can move any character anywhere, only the total counts of pairs and singles across all words matter.",
+      "subpatterns": [
+        {
+          "name": "Count pairs",
+          "text": "The number of available pairs is the sum of floor(count/2) over all letters."
+        }
+      ]
+    },
+    {
+      "name": "Greedy by shortest word",
+      "text": "Sort words by length and fill the shortest first with needed pairs, since each word needs floor(len/2) pairs and odd centres come for free from leftovers.",
+      "subpatterns": [
+        {
+          "name": "Odd centre handling",
+          "text": "The middle character of odd-length words can use any leftover single."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try to form palindromes in place",
+      "text": "Reasoning per word ignores that swaps work across words."
+    },
+    {
+      "name": "Pool all characters",
+      "text": "Counting total pairs turns the task into a resource allocation."
+    },
+    {
+      "name": "Greedily satisfy short words first",
+      "text": "Spending pairs on the cheapest words maximises the number of palindromes."
+    }
+  ]
+}

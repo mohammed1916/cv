@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2849",
+  "similar": [
+    {
+      "number": 1266,
+      "title": "Minimum Time Visiting All Points",
+      "relation": "similar_to",
+      "pattern": "Chebyshev distance with diagonal moves"
+    }
+  ]
+}

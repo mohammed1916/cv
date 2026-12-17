@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2442",
+  "similar": [
+    {
+      "number": 7,
+      "title": "Reverse Integer",
+      "relation": "similar_to",
+      "pattern": "reverse decimal digits"
+    },
+    {
+      "number": 1814,
+      "title": "Count Nice Pairs in an Array",
+      "relation": "similar_to",
+      "pattern": "combine values with their reversals"
+    }
+  ]
+}

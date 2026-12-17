@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2815",
+  "similar": [
+    {
+      "number": 2342,
+      "title": "Max Sum of a Pair With Equal Sum of Digits",
+      "relation": "similar_to",
+      "pattern": "best pair within a key bucket"
+    }
+  ]
+}

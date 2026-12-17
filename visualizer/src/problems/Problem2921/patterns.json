@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2921",
+  "patterns": [
+    {
+      "name": "Fix the middle with Fenwick trees",
+      "text": "For each middle item query the best profit among earlier smaller prices and among later larger prices.",
+      "subpatterns": [
+        {
+          "name": "Prefix max tree",
+          "text": "A Fenwick tree indexed by price stores the best profit seen so far for prices up to a value."
+        },
+        {
+          "name": "Reverse scan for right side",
+          "text": "Scanning right to left with prices flipped lets the same prefix-max structure answer larger-price queries."
+        }
+      ]
+    },
+    {
+      "name": "Missing partner sentinel",
+      "text": "When either side has no valid item the middle is skipped, and minus one is returned if no triplet exists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cubic enumeration",
+      "text": "Testing every triplet is infeasible at this size."
+    },
+    {
+      "name": "Fix the middle",
+      "text": "Separating the left and right choices reduces the problem to two best-partner queries."
+    },
+    {
+      "name": "Logarithmic queries",
+      "text": "Fenwick trees over prices make each query logarithmic for an overall n log n solution."
+    }
+  ]
+}

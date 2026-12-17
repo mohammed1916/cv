@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Rotate on push",
-      "text": "After enqueueing, rotate older elements behind the new one.",
+      "text": "After pushing onto a single queue, rotate all older elements behind the new one so the newest element sits at the front.",
       "subpatterns": [
         {
           "name": "Rotate after push",
-          "text": "Rotate the queue so the newest is in front."
+          "text": "Dequeue and re-enqueue exactly the elements that were present before the push."
         }
       ]
     },
     {
       "name": "Two-queue transfer",
-      "text": "Move all but the last element to a helper queue to pop.",
-      "subpatterns": []
+      "text": "With two queues, move all but the last element into the helper queue on pop so the last-inserted element can be removed.",
+      "subpatterns": [
+        {
+          "name": "Swap queue roles",
+          "text": "After transferring, exchange the two queue references so the main queue stays full."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Two queues",
-      "text": "Transfer on each pop."
+      "text": "Transferring elements between two queues on each pop makes pop linear while push stays cheap."
     },
     {
       "name": "Rotate on push",
-      "text": "One queue."
+      "text": "A single queue can play both roles by rotating its contents after each push."
     },
     {
       "name": "Constant top",
-      "text": "Front is the top."
+      "text": "Keeping the front of the queue as the stack top makes pop and top constant time."
     }
   ]
 }

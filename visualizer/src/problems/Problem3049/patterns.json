@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "number": "3049",
+  "patterns": [
+    {
+      "name": "Binary search on time",
+      "text": "Feasibility grows with time, so search for the earliest second that permits marking every index.",
+      "subpatterns": [
+        {
+          "name": "Monotone check",
+          "text": "More seconds never hurt, enabling binary search."
+        }
+      ]
+    },
+    {
+      "name": "Reverse greedy with heap",
+      "text": "Scan backwards using the first occurrence of each index as a reset chance, keeping chosen resets in a min-heap and dropping the cheapest when not enough marking seconds remain.",
+      "subpatterns": [
+        {
+          "name": "First occurrence as reset",
+          "text": "Using each index's earliest appearance leaves the most time to mark it."
+        },
+        {
+          "name": "Heap replacement",
+          "text": "Evict the smallest saved value when the schedule runs short."
+        }
+      ]
+    },
+    {
+      "name": "Cost accounting",
+      "text": "Indices not reset must be decremented fully, so compare total remaining cost against spare seconds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate choices",
+      "text": "Deciding reset, decrement or mark at every second is exponential."
+    },
+    {
+      "name": "Fix t and think backwards",
+      "text": "Reverse scanning shows when a reset can still be followed by a marking second."
+    },
+    {
+      "name": "Heap to keep best resets",
+      "text": "A min-heap keeps the most valuable resets within the available slots."
+    },
+    {
+      "name": "Binary search on t",
+      "text": "Wrapping the check in binary search finds the earliest second."
+    }
+  ]
+}

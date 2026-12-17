@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Dummy head",
-      "text": "A sentinel node removes the special case of deleting the head.",
+      "text": "Place a sentinel node before the head so deleting the first node is handled the same way as any other deletion.",
       "subpatterns": [
         {
           "name": "Dummy head",
-          "text": "A dummy node handles removal at the head."
+          "text": "Returning dummy.next gives the correct head even if the original head was removed."
         }
       ]
     },
     {
       "name": "Skip links",
-      "text": "Relink prev.next past unwanted nodes in one pass.",
-      "subpatterns": []
+      "text": "Walk with a previous pointer and, whenever the next node matches the value, relink previous.next past it in a single pass.",
+      "subpatterns": [
+        {
+          "name": "Do not advance after skip",
+          "text": "After removing a node, stay put so consecutive matches are also removed."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Rebuild list",
-      "text": "Copying uses space."
+      "text": "Copying non-matching values into a new list works but uses extra space."
     },
     {
       "name": "Skip links",
-      "text": "Bypass matching nodes."
+      "text": "Bypassing matching nodes in place removes them without allocation."
     },
     {
       "name": "Dummy head",
-      "text": "Uniform handling."
+      "text": "A sentinel node removes the special case for deletions at the head."
     }
   ]
 }

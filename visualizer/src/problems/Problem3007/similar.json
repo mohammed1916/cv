@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3007",
+  "similar": [
+    {
+      "number": 233,
+      "title": "Number of Digit One",
+      "relation": "similar_to",
+      "pattern": "counting set bits over a range"
+    }
+  ]
+}

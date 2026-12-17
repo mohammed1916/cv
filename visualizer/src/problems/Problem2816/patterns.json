@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2816",
+  "patterns": [
+    {
+      "name": "Carry propagation",
+      "text": "Doubling a digit produces a carry of one exactly when the digit is at least five.",
+      "subpatterns": [
+        {
+          "name": "Look ahead at next digit",
+          "text": "Each node's new value is its doubled digit mod ten plus one if the next digit is at least five."
+        }
+      ]
+    },
+    {
+      "name": "Head overflow",
+      "text": "If the first digit is at least five, a new head node with value one must be added.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Reverse, double, reverse",
+      "text": "Reversing the list lets carries flow naturally, but needs two extra passes."
+    },
+    {
+      "name": "Recursion or stack",
+      "text": "Processing from the tail via recursion avoids explicit reversal but uses stack memory."
+    },
+    {
+      "name": "Single forward pass with look-ahead",
+      "text": "Peeking at the next digit to decide the carry updates each node in one pass with constant memory."
+    }
+  ]
+}

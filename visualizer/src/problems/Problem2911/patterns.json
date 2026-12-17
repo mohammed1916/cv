@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2911",
+  "patterns": [
+    {
+      "name": "Partition DP",
+      "text": "Let dp of i and j be the minimum changes for the first i characters split into j pieces, trying every last piece ending at i.",
+      "subpatterns": [
+        {
+          "name": "Precomputed piece cost",
+          "text": "Compute the change cost of every substring once so the partition DP only looks it up."
+        }
+      ]
+    },
+    {
+      "name": "Semi-palindrome cost via divisors",
+      "text": "For each substring try every proper divisor d of its length, compare characters in each residue class mod d as a palindrome, and keep the cheapest.",
+      "subpatterns": [
+        {
+          "name": "Residue class pairing",
+          "text": "Positions with the same remainder form a subsequence whose mirrored pairs must match."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all splits",
+      "text": "Exploring every partition into k parts recursively without memoisation is exponential."
+    },
+    {
+      "name": "Cost per substring",
+      "text": "Computing a substring's semi-palindrome cost by checking every divisor separates the cost from the split choice."
+    },
+    {
+      "name": "Partition table",
+      "text": "A DP over prefix length and part count combines those costs in polynomial time."
+    }
+  ]
+}

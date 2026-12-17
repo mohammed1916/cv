@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Deferred addition",
-      "text": "Push signed terms; apply * and / immediately to the stack top.",
+      "text": "Delay adding a term until the next plus or minus arrives, so multiplication and division can still adjust it first.",
       "subpatterns": [
         {
           "name": "Defer additions",
-          "text": "Keep the last term for multiplication or division."
+          "text": "Push each signed term and sum the stack at the end."
+        },
+        {
+          "name": "Truncating division",
+          "text": "Integer division must truncate toward zero, including for negative terms."
         }
       ]
     },
     {
       "name": "Last-term tracking",
-      "text": "Keep the last term to reach O(1) space.",
-      "subpatterns": []
+      "text": "Instead of a stack, keep only the most recent term and a running sum, folding the last term in when a new additive operator appears.",
+      "subpatterns": [
+        {
+          "name": "Apply high precedence immediately",
+          "text": "Multiply or divide the last term in place as soon as the next number is read."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Two passes",
-      "text": "Handle operators by precedence."
+      "text": "A general parser handles precedence but is heavy for an expression with only four operators and no brackets."
     },
     {
       "name": "Stack of terms",
-      "text": "Push terms."
+      "text": "Pushing signed terms on a stack lets multiplication and division modify the top before summing."
     },
     {
       "name": "Last-term tracking",
-      "text": "Constant space."
+      "text": "Tracking just the last term and a running sum keeps the same logic in constant extra space."
     }
   ]
 }

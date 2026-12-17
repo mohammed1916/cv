@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2886",
+  "similar": [
+    {
+      "number": 2885,
+      "title": "Rename Columns",
+      "relation": "similar_to",
+      "pattern": "column schema adjustments"
+    },
+    {
+      "number": 2887,
+      "title": "Fill Missing Data",
+      "relation": "similar_to",
+      "pattern": "per-column transformations"
+    }
+  ]
+}

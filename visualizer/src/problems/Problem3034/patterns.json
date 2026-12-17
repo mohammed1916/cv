@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3034",
+  "patterns": [
+    {
+      "name": "Encode differences as symbols",
+      "text": "Turn the array into a sequence of -1, 0 and 1 comparing each element with the next, reducing the task to matching a pattern string.",
+      "subpatterns": [
+        {
+          "name": "Sign of consecutive difference",
+          "text": "Each adjacent pair maps to its comparison result."
+        }
+      ]
+    },
+    {
+      "name": "Window matching",
+      "text": "Slide a window of the pattern length over the encoded sequence and count positions where all symbols agree.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare raw windows",
+      "text": "Checking each window against the pattern directly from the numbers works for small sizes."
+    },
+    {
+      "name": "Precompute the sign sequence",
+      "text": "Encoding comparisons once avoids recomputing them per window."
+    },
+    {
+      "name": "Count matching windows",
+      "text": "Brute-force window comparison on the encoded sequence is sufficient within these limits."
+    }
+  ]
+}

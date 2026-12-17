@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2989",
+  "patterns": [
+    {
+      "name": "Per-student total score",
+      "text": "Add each student's assignment scores to obtain a single total per row."
+    },
+    {
+      "name": "Range of totals",
+      "text": "Subtract the minimum total from the maximum total across all students to report the class spread."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Look at one assignment",
+      "text": "A single column's spread ignores the combined performance."
+    },
+    {
+      "name": "Sum assignments",
+      "text": "Compute totals per student first."
+    },
+    {
+      "name": "Max minus min",
+      "text": "Take the difference of the extremes of those totals."
+    }
+  ]
+}

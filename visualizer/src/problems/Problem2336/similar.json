@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2336",
+  "similar": [
+    {
+      "number": 1845,
+      "title": "Seat Reservation Manager",
+      "relation": "similar_to",
+      "pattern": "min-heap of returned numbers"
+    },
+    {
+      "number": 379,
+      "title": "Design Phone Directory",
+      "relation": "similar_to",
+      "pattern": "allocate and release numbers"
+    }
+  ]
+}

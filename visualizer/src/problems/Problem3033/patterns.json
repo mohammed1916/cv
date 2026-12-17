@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3033",
+  "patterns": [
+    {
+      "name": "Column maximum precompute",
+      "text": "Compute each column's maximum in one pass before modifying any cell so replacements do not affect the maxima.",
+      "subpatterns": [
+        {
+          "name": "Separate passes",
+          "text": "Reading and writing in different passes avoids using already-replaced values."
+        }
+      ]
+    },
+    {
+      "name": "Sentinel replacement",
+      "text": "Replace every -1 entry with its column maximum while leaving other cells unchanged.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan column per -1",
+      "text": "Computing the column maximum again for every -1 repeats work."
+    },
+    {
+      "name": "Precompute all column maxima",
+      "text": "One pass for maxima and one for replacement gives linear time in the grid size."
+    }
+  ]
+}

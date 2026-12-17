@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2860",
+  "similar": [
+    {
+      "number": 1608,
+      "title": "Special Array With X Elements Greater Than or Equal X",
+      "relation": "similar_to",
+      "pattern": "sorted threshold on group size"
+    }
+  ]
+}

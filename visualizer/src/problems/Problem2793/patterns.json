@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2793",
+  "patterns": [
+    {
+      "name": "Ranking by booking time",
+      "text": "Order passengers on each flight by booking time to decide who gets a seat.",
+      "subpatterns": [
+        {
+          "name": "Window ROW_NUMBER",
+          "text": "A row number partitioned by flight and ordered by booking time gives each passenger's place."
+        }
+      ]
+    },
+    {
+      "name": "Capacity comparison",
+      "text": "A passenger is confirmed when their rank is within capacity and waitlisted otherwise.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join flights",
+      "text": "Joining passengers to flights brings each capacity alongside the booking."
+    },
+    {
+      "name": "Rank per flight",
+      "text": "A window function assigns order within each flight."
+    },
+    {
+      "name": "Label status",
+      "text": "A CASE on rank against capacity produces the final status ordered by passenger."
+    }
+  ]
+}

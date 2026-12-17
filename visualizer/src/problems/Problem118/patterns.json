@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Row from previous row",
-      "text": "Each inner value is the sum of the two above it.",
+      "text": "Each inner value of a row is the sum of the two adjacent values directly above it in the previous row.",
       "subpatterns": [
         {
           "name": "Adjacent sums",
-          "text": "Each inner value sums two values above."
+          "text": "Inner position j adds positions j-1 and j of the previous row."
         }
       ]
     },
     {
       "name": "Fixed edges",
-      "text": "Every row starts and ends with one.",
-      "subpatterns": []
+      "text": "Every row starts and ends with one, so only the inner positions need computing from the previous row.",
+      "subpatterns": [
+        {
+          "name": "Small rows",
+          "text": "The first row is a single one and the second row is two ones, with no inner values."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Formula per value",
-      "text": "Computing binomials individually is slow."
+      "text": "Computing every entry as a separate binomial coefficient repeats factorial work and risks overflow."
     },
     {
       "name": "Row from previous",
-      "text": "Building each row from the last is natural."
+      "text": "Building each row from the previous one uses only additions and reuses work already done."
     },
     {
       "name": "Fixed edges",
-      "text": "Ones on both ends complete each row."
+      "text": "Placing ones at both ends and filling the middle completes each row in linear time per row."
     }
   ]
 }

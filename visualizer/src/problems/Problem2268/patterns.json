@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2268",
+  "patterns": [
+    {
+      "name": "Frequency greedy",
+      "text": "Sort letter counts descending and assign them to keys so the nine most frequent cost one press, the next nine two, and so on.",
+      "subpatterns": [
+        {
+          "name": "Rank-based cost",
+          "text": "Cost for the letter at sorted rank r is r divided by nine plus one."
+        }
+      ]
+    },
+    {
+      "name": "Ignore zero counts",
+      "text": "Letters that do not appear add nothing and can be skipped.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count letters",
+      "text": "A frequency table captures all the information needed."
+    },
+    {
+      "name": "Sort and assign by rank",
+      "text": "Giving cheapest slots to the most frequent letters minimises the total."
+    }
+  ]
+}

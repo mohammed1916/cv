@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2297",
+  "patterns": [
+    {
+      "name": "DP on minimum cost",
+      "text": "dp[i] is the cheapest cost to reach index i, relaxed from every valid source.",
+      "subpatterns": [
+        {
+          "name": "Forward relaxation",
+          "text": "Push dp[i] plus target cost to each index reachable from i."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic stacks for valid jumps",
+      "text": "Valid jumps go to the next greater-or-equal or next smaller element, found with two monotonic stacks.",
+      "subpatterns": [
+        {
+          "name": "Pop to find targets",
+          "text": "When a later element pops an earlier one, that earlier element can jump to it."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Testing every pair for jump validity is quadratic."
+    },
+    {
+      "name": "Identify jump edges",
+      "text": "Recognising valid jumps as next-greater and next-smaller relations limits each index to few edges."
+    },
+    {
+      "name": "Stack-driven DP",
+      "text": "Relaxing dp while popping two stacks gives a linear solution."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2425",
+  "patterns": [
+    {
+      "name": "XOR parity",
+      "text": "Each element of one array appears in as many pairs as the other array has elements, and a value XORed an even number of times cancels.",
+      "subpatterns": [
+        {
+          "name": "Length parity",
+          "text": "Include XOR of nums1 if nums2 has odd length, and XOR of nums2 if nums1 has odd length."
+        }
+      ]
+    },
+    {
+      "name": "XOR algebra",
+      "text": "XOR is associative and commutative, so the pair XORs can be regrouped by element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build all pairs",
+      "text": "Computing every pair XOR is quadratic."
+    },
+    {
+      "name": "Regroup by element",
+      "text": "Counting how many times each element is used shows only parity matters."
+    },
+    {
+      "name": "Parity formula",
+      "text": "Combining two array XORs by length parity gives a linear answer."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2933",
+  "patterns": [
+    {
+      "name": "Group and sort times",
+      "text": "Bucketing access times per employee and converting them to minutes makes window checks simple.",
+      "subpatterns": [
+        {
+          "name": "Minutes conversion",
+          "text": "Turning hhmm strings into minutes since midnight makes differences exact integers."
+        }
+      ]
+    },
+    {
+      "name": "Fixed-size window check",
+      "text": "In sorted times, three accesses within an hour exist exactly when some times[i+2]-times[i] is under sixty.",
+      "subpatterns": [
+        {
+          "name": "Strict boundary",
+          "text": "Accesses exactly sixty minutes apart do not count, so the comparison must be strict."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all triples",
+      "text": "Testing every triple per employee works but is cubic in their accesses."
+    },
+    {
+      "name": "Sort per employee",
+      "text": "Sorting each person's times means only consecutive triples need checking."
+    },
+    {
+      "name": "Index-gap test",
+      "text": "Comparing times[i] with times[i+2] gives a linear scan after sorting."
+    }
+  ]
+}

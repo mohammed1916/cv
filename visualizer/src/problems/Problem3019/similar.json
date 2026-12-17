@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3019",
+  "similar": [
+    {
+      "number": 709,
+      "title": "To Lower Case",
+      "relation": "similar_to",
+      "pattern": "case normalisation"
+    }
+  ]
+}

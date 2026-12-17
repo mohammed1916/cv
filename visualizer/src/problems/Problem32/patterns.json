@@ -15,21 +15,26 @@
     {
       "name": "Two-pass counting",
       "text": "Scanning left to right and right to left with two counters finds the longest balanced run without storing any positions.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Reset when closers exceed openers",
+          "text": "Zero both counters whenever closers outnumber openers, and repeat from the right to catch excess openers."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check every substring",
-      "text": "Validating all substrings is cubic."
+      "text": "Checking every substring for balance needs cubic time and is far too slow for long strings."
     },
     {
       "name": "DP on ending index",
-      "text": "Lengths ending at each closer build on earlier ones."
+      "text": "A table storing the longest valid length ending at each closing bracket reuses earlier answers in linear time."
     },
     {
       "name": "Stack or two-way counting",
-      "text": "A stack of indices or two counter passes finds the answer in linear time."
+      "text": "A stack of unmatched indices or two counter passes in opposite directions reaches linear time with simpler bookkeeping."
     }
   ]
 }

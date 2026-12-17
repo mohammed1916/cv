@@ -4,27 +4,40 @@
   "patterns": [
     {
       "name": "All-ones mask",
-      "text": "Build a mask covering bits up to the highest set bit.",
-      "subpatterns": []
+      "text": "Build a mask whose bits are all ones exactly up to the highest set bit of the number, ignoring leading zeros.",
+      "subpatterns": [
+        {
+          "name": "Highest bit length",
+          "text": "Use the bit length of the number to shift one left and subtract one to get the mask."
+        },
+        {
+          "name": "Mask by smearing",
+          "text": "Alternatively, OR the number with its right shifts until every bit below the top is set."
+        }
+      ]
     },
     {
       "name": "XOR flip",
-      "text": "XOR with the mask inverts exactly the significant bits.",
+      "text": "XOR the number with the mask so each significant bit is inverted while higher zero bits stay zero.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Bit by bit",
-      "text": "Flip each bit."
+      "text": "Walk the bits from least significant up, flipping each one and rebuilding the result, which works but is verbose."
+    },
+    {
+      "name": "Find the bit length",
+      "text": "Knowing how many significant bits exist tells exactly which bits should be flipped."
     },
     {
       "name": "All-ones mask",
-      "text": "Build a mask of the length."
+      "text": "A mask of that length captures every significant position at once."
     },
     {
       "name": "XOR flip",
-      "text": "XOR with the mask."
+      "text": "A single XOR with the mask produces the complement without any loop over bits."
     }
   ]
 }

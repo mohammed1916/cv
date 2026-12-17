@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2345",
+  "patterns": [
+    {
+      "name": "Mountains as intervals",
+      "text": "Each peak becomes the base interval from x minus y to x plus y, and a peak is hidden when its interval lies inside another.",
+      "subpatterns": [
+        {
+          "name": "Duplicate intervals",
+          "text": "Identical mountains hide each other, so none of them count as visible."
+        }
+      ]
+    },
+    {
+      "name": "Sort and sweep maximum end",
+      "text": "Sort by left end ascending and right end descending, then a mountain is visible only if its right end exceeds the running maximum."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Checking containment for every pair is quadratic."
+    },
+    {
+      "name": "Convert to intervals",
+      "text": "The triangle shape reduces visibility to interval containment."
+    },
+    {
+      "name": "Sweep with max end",
+      "text": "Sorting cleverly lets one scan detect covered intervals."
+    },
+    {
+      "name": "Handle duplicates",
+      "text": "Counting equal intervals excludes mountains that exactly overlap."
+    }
+  ]
+}

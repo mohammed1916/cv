@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2807",
+  "patterns": [
+    {
+      "name": "Linked list insertion",
+      "text": "Walk adjacent node pairs and splice a new node between them, then jump past the inserted node.",
+      "subpatterns": [
+        {
+          "name": "Advance two steps",
+          "text": "After inserting, moving to the original next node avoids processing the new node as a pair start."
+        }
+      ]
+    },
+    {
+      "name": "Euclidean gcd",
+      "text": "Compute the greatest common divisor of two values by repeatedly replacing the pair with the smaller value and the remainder.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy to array and rebuild",
+      "text": "Collecting values into an array and rebuilding the list works but uses extra memory."
+    },
+    {
+      "name": "Splice in place",
+      "text": "Inserting a gcd node between each pair while walking once keeps memory constant beyond new nodes."
+    }
+  ]
+}

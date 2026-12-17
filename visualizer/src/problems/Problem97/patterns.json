@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Plain recursion",
-      "text": "Branching on each choice repeats work."
+      "text": "Branching on which source supplies each next character repeats the same states many times."
     },
     {
       "name": "Memoised pairs",
-      "text": "Caching index pairs makes it quadratic."
+      "text": "Caching results by the pair of source indices makes the search quadratic in time and space."
     },
     {
       "name": "Rolling row",
-      "text": "A one-row table reduces space."
+      "text": "A single rolling row of the boolean table keeps quadratic time but reduces space to linear."
     }
   ]
 }

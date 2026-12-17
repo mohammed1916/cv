@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2935",
+  "patterns": [
+    {
+      "name": "Bitwise trie for max XOR",
+      "text": "Inserting numbers into a binary trie and greedily choosing the opposite bit at each level finds the best XOR partner.",
+      "subpatterns": [
+        {
+          "name": "Trie with counts",
+          "text": "Storing counts on nodes allows deletions, so the trie can hold a sliding window of values."
+        }
+      ]
+    },
+    {
+      "name": "Sorted sliding window",
+      "text": "After sorting, a strong pair condition |x-y| <= min(x,y) means y <= 2x, so valid partners form a window.",
+      "subpatterns": [
+        {
+          "name": "Two pointers with removals",
+          "text": "The left pointer removes values from the trie once they are less than half of the current value."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic pair checks are too slow for the larger bounds."
+    },
+    {
+      "name": "Sort and restrict",
+      "text": "Sorting shows valid partners of y are values in the range from y/2 to y."
+    },
+    {
+      "name": "Counting trie window",
+      "text": "Adding each value and removing ones below half keeps the trie exactly the window, giving n times bit-width."
+    }
+  ]
+}

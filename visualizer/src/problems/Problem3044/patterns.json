@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3044",
+  "patterns": [
+    {
+      "name": "Grid direction walks",
+      "text": "From every cell walk in each of the eight directions, building a number digit by digit.",
+      "subpatterns": [
+        {
+          "name": "Eight direction vectors",
+          "text": "Use the standard eight offsets and stop at the grid edge."
+        }
+      ]
+    },
+    {
+      "name": "Prime frequency counting",
+      "text": "Count numbers greater than ten that are prime, then return the most frequent, breaking ties by larger value or -1 if none.",
+      "subpatterns": [
+        {
+          "name": "Trial division",
+          "text": "Check primality by testing divisors up to the square root."
+        },
+        {
+          "name": "Tie-break to larger",
+          "text": "When counts tie, prefer the larger prime."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect all numbers",
+      "text": "Enumerating every directional number from every start covers the candidates."
+    },
+    {
+      "name": "Filter primes above ten",
+      "text": "Testing each with trial division and counting in a map finds frequencies."
+    },
+    {
+      "name": "Select with tie rule",
+      "text": "Choose the highest frequency, larger value on ties, else -1."
+    }
+  ]
+}

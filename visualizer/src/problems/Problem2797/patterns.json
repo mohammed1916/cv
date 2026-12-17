@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2797",
+  "patterns": [
+    {
+      "name": "Closure over preset arguments",
+      "text": "Return a function that remembers the preset array and fills it when called.",
+      "subpatterns": [
+        {
+          "name": "Placeholder substitution",
+          "text": "Each underscore slot is replaced by the next incoming argument from left to right."
+        }
+      ]
+    },
+    {
+      "name": "Leftover argument append",
+      "text": "Arguments not consumed by placeholders are appended after the filled preset list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Call with presets only",
+      "text": "Ignoring later arguments fails whenever placeholders exist."
+    },
+    {
+      "name": "Fill placeholders",
+      "text": "Replacing underscores in order with new arguments handles the gaps."
+    },
+    {
+      "name": "Append extras",
+      "text": "Adding unused arguments at the end completes the final call list."
+    }
+  ]
+}

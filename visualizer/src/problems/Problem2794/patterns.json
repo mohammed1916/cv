@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2794",
+  "patterns": [
+    {
+      "name": "Key-value zipping",
+      "text": "Walk both arrays in parallel and assign each value under the matching key.",
+      "subpatterns": [
+        {
+          "name": "String key coercion",
+          "text": "Keys are converted to strings since object keys are strings."
+        }
+      ]
+    },
+    {
+      "name": "First occurrence wins",
+      "text": "If a key repeats, skip later assignments so the earliest value is kept.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Assign blindly",
+      "text": "Writing every pair overwrites earlier values for duplicate keys."
+    },
+    {
+      "name": "Check existence",
+      "text": "Testing whether a key is already present preserves the first value."
+    },
+    {
+      "name": "Return the object",
+      "text": "The final object holds each distinct key with its first value."
+    }
+  ]
+}

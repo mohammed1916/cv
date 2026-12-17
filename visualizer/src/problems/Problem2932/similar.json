@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2932",
+  "similar": [
+    {
+      "number": 2935,
+      "title": "Maximum Strong Pair XOR II",
+      "relation": "variation_of",
+      "pattern": "same task with larger bounds needing a trie window"
+    },
+    {
+      "number": 421,
+      "title": "Maximum XOR of Two Numbers in an Array",
+      "relation": "similar_to",
+      "pattern": "bitwise trie max XOR"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2947",
+  "patterns": [
+    {
+      "name": "Enumerate substrings with running counts",
+      "text": "For each start, extending the end and updating counts checks every substring in quadratic time.",
+      "subpatterns": [
+        {
+          "name": "Product check",
+          "text": "Check that counts are equal and their product is divisible by k."
+        }
+      ]
+    },
+    {
+      "name": "Vowel-consonant balance",
+      "text": "Tracking the difference between vowel and consonant counts identifies substrings where they are equal.",
+      "subpatterns": [
+        {
+          "name": "Prefix difference",
+          "text": "A substring is balanced when two prefix differences are equal."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each substring",
+      "text": "Recounting vowels for every substring is cubic."
+    },
+    {
+      "name": "Running counts",
+      "text": "Extending from each start updates counts in constant time, giving quadratic total."
+    },
+    {
+      "name": "Prefix hashing",
+      "text": "Hashing prefix balances with length residues leads to the linear method of the harder version."
+    }
+  ]
+}

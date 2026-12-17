@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Frequency counting",
-      "text": "Tally each character once with a hash map or fixed array.",
+      "text": "Tally each character once with a hash map or fixed-size array so every later step works with counts instead of the raw string.",
       "subpatterns": []
     },
     {
       "name": "Bucket sort by count",
-      "text": "Place items into buckets indexed by their count to avoid a comparison sort.",
-      "subpatterns": []
+      "text": "Place characters into buckets indexed by their count, then read buckets from highest to lowest to build the output.",
+      "subpatterns": [
+        {
+          "name": "Repeat on output",
+          "text": "Append each character as many times as its count when emitting it from its bucket."
+        },
+        {
+          "name": "Tie order",
+          "text": "Characters with equal counts may appear in any order, so a bucket needs no internal sorting."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort by comparator",
-      "text": "Log factor."
+      "text": "Sorting the string by a frequency comparator works but adds a log factor over the length."
     },
     {
       "name": "Frequency counting",
-      "text": "Count letters."
+      "text": "Counting once reduces the problem to ordering at most the distinct characters."
     },
     {
       "name": "Bucket by count",
-      "text": "Output from the highest bucket."
+      "text": "Bucketing by count avoids comparison sorting and outputs the result in linear time."
     }
   ]
 }

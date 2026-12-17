@@ -26,7 +26,7 @@
   "mastery": [
     {
       "name": "Brute force edits",
-      "text": "Searching over all edit sequences is infeasible."
+      "text": "Searching over all sequences of insertions, deletions and replacements is far too large to explore."
     },
     {
       "name": "Case analysis by length",

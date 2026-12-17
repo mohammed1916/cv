@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2865",
+  "patterns": [
+    {
+      "name": "Try every peak",
+      "text": "Each index is tried as the peak and heights spread outward capped by the running minimum.",
+      "subpatterns": [
+        {
+          "name": "Running minimum outward",
+          "text": "Moving away from the peak, each height becomes the minimum of its limit and the previous height."
+        }
+      ]
+    },
+    {
+      "name": "Sum of capped heights",
+      "text": "For each peak the total is the sum of capped heights on both sides, and the best total wins."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force per peak",
+      "text": "Expanding from every peak with a running minimum costs quadratic time, acceptable for small inputs."
+    },
+    {
+      "name": "Note the repeated work",
+      "text": "Neighbouring peaks recompute similar caps, suggesting a monotonic stack for larger inputs."
+    }
+  ]
+}

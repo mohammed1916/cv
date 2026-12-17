@@ -4,32 +4,32 @@
   "patterns": [
     {
       "name": "Group and count",
-      "text": "Group by value and keep groups with count above one.",
+      "text": "Group the rows by email and count how many rows share each address.",
       "subpatterns": [
         {
           "name": "Count per email",
-          "text": "Group by email."
+          "text": "Each group corresponds to one distinct email with its occurrence count."
         }
       ]
     },
     {
       "name": "HAVING filter",
-      "text": "Filter aggregates after grouping.",
+      "text": "Use HAVING rather than WHERE to keep only groups whose count exceeds one, since the condition depends on an aggregate.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Self-join",
-      "text": "Find duplicates pairwise."
+      "name": "Pairwise self-join",
+      "text": "Joining the table to itself on email with different ids finds duplicates but needs distinct and compares many pairs."
     },
     {
-      "name": "Group and count",
-      "text": "Aggregate counts."
+      "name": "Aggregate counts",
+      "text": "Grouping by email computes each address's frequency in one pass."
     },
     {
-      "name": "Having filter",
-      "text": "Keep counts above one."
+      "name": "Filter groups",
+      "text": "Keeping groups with a count above one returns each duplicated email once."
     }
   ]
 }

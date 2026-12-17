@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2945",
+  "patterns": [
+    {
+      "name": "Greedy DP on segment sums",
+      "text": "Each prefix keeps the maximum number of segments and, among those, the smallest last segment sum.",
+      "subpatterns": [
+        {
+          "name": "Smallest last sum",
+          "text": "A smaller final sum leaves more room for later segments to stay non-decreasing."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic queue transition",
+      "text": "The condition prefix[i] >= 2*prefix[j]-last[j] lets a monotonic deque find the best j for each i.",
+      "subpatterns": [
+        {
+          "name": "Pop dominated candidates",
+          "text": "Candidates with a larger key and earlier index are never better, so they are removed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all merges",
+      "text": "Enumerating partitions is exponential."
+    },
+    {
+      "name": "Quadratic DP",
+      "text": "Checking every earlier split for each prefix with segment sums is correct but slow."
+    },
+    {
+      "name": "Key rewrite",
+      "text": "Expressing the validity condition through prefix sums gives a monotone key."
+    },
+    {
+      "name": "Monotonic deque",
+      "text": "Maintaining candidates in a deque finds the latest valid split in linear time."
+    }
+  ]
+}

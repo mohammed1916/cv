@@ -15,21 +15,26 @@
     {
       "name": "Edge initialisation stops early",
       "text": "Once a blocked cell appears in the first row or column, every later cell on that edge has no route.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "First blocked edge cell",
+          "text": "Every edge cell after the first obstacle on that edge keeps a count of zero."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion with blocks",
-      "text": "Plain recursion repeats work."
+      "text": "Plain recursion that stops at blocked cells still repeats the same subproblems exponentially often."
     },
     {
       "name": "Grid table",
-      "text": "A table with zeroed obstacles counts correctly."
+      "text": "A grid table that sets blocked cells to zero counts paths correctly in quadratic time."
     },
     {
       "name": "Rolling row",
-      "text": "One row of state is enough."
+      "text": "A single rolling row that zeroes blocked positions keeps the same answer with linear memory."
     }
   ]
 }

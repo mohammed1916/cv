@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2950",
+  "patterns": [
+    {
+      "name": "Letter-to-digit mapping",
+      "text": "Each letter maps to a phone-keypad digit so substring sums become ordinary integer sums.",
+      "subpatterns": [
+        {
+          "name": "Keypad table",
+          "text": "A fixed table built once converts letters in constant time."
+        }
+      ]
+    },
+    {
+      "name": "Fixed average enumeration",
+      "text": "Since digits are 1 to 9, the average must be an integer from 1 to 9, and for each value prefix sums of digit minus average find zero-sum substrings.",
+      "subpatterns": [
+        {
+          "name": "Shifted prefix hashing",
+          "text": "Subtracting the average turns divisibility into equal prefix sums counted in a hash map."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Testing each substring's sum and length is quadratic but straightforward."
+    },
+    {
+      "name": "Bounded average",
+      "text": "Observing that averages lie between 1 and 9 limits candidate averages to nine."
+    },
+    {
+      "name": "Prefix hash per average",
+      "text": "Counting equal shifted prefixes for each average gives a linear-time solution."
+    }
+  ]
+}

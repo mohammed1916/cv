@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3005",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Count each value, find the highest count, then add up the counts that equal it.",
+      "subpatterns": [
+        {
+          "name": "Running max sum",
+          "text": "A single pass can maintain the best frequency and the total of elements tied with it."
+        }
+      ]
+    },
+    {
+      "name": "Tie handling",
+      "text": "All values sharing the maximum frequency contribute, so ties must be summed rather than one chosen.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count then scan",
+      "text": "Building a frequency map and then scanning it twice is simple and already linear."
+    },
+    {
+      "name": "One-pass tally",
+      "text": "Updating max and total as counts grow removes the second scan."
+    }
+  ]
+}

@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Interval DP",
-      "text": "Best encoding of a substring combines best encodings of its split parts.",
-      "subpatterns": []
+      "text": "The best encoding of any substring is either the substring itself, the best encodings of two split halves joined, or a repeat encoding of a shorter unit, so fill a table over substrings by increasing length.",
+      "subpatterns": [
+        {
+          "name": "Split point enumeration",
+          "text": "For each substring try every split position and keep the shortest concatenation of the two stored answers."
+        },
+        {
+          "name": "Shortest-length tie handling",
+          "text": "Only replace the stored string when a candidate is strictly shorter, so plain text wins ties."
+        }
+      ]
     },
     {
       "name": "Period detection",
-      "text": "Check whether a substring is a repetition of a shorter unit to encode it compactly.",
-      "subpatterns": []
+      "text": "Check whether a substring is a repetition of a shorter unit so it can be written as a count followed by the bracketed encoding of that unit.",
+      "subpatterns": [
+        {
+          "name": "Doubled-string search",
+          "text": "Search for the substring inside itself doubled, skipping the first character; the first hit position gives the smallest repeating unit."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all encodings",
-      "text": "Exponential."
+      "text": "Recursively trying every split and every repeat choice is correct but recomputes the same substrings exponentially many times."
     },
     {
-      "name": "Interval DP",
-      "text": "Best encoding of each substring."
+      "name": "Memoise substrings",
+      "text": "Caching the best encoding per start and end pair turns the recursion into a polynomial interval DP."
     },
     {
-      "name": "Period detection",
-      "text": "Encode repetitions."
+      "name": "Bottom-up by length",
+      "text": "Filling the table from short substrings to long ones guarantees each split's parts are already solved."
+    },
+    {
+      "name": "Add period detection",
+      "text": "Splitting alone cannot compress repetitions, so each substring also tries its smallest repeating unit encoded recursively."
     }
   ]
 }

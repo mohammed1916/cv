@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2836",
+  "patterns": [
+    {
+      "name": "Binary lifting",
+      "text": "Precompute where 2^j passes lead from each player along with the sum of receiver ids collected on the way.",
+      "subpatterns": [
+        {
+          "name": "Jump plus sum tables",
+          "text": "Store the destination and accumulated value for every power of two."
+        },
+        {
+          "name": "Decompose k into bits",
+          "text": "Combine the tables for the set bits of k to get the total in logarithmic time."
+        }
+      ]
+    },
+    {
+      "name": "Functional graph walk",
+      "text": "Each player has exactly one receiver, so the passes follow a functional graph that eventually cycles.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate k passes",
+      "text": "Walking k steps from every start is far too slow for large k."
+    },
+    {
+      "name": "Cycle detection",
+      "text": "Finding the cycle and using prefix sums works but is fiddly to implement."
+    },
+    {
+      "name": "Doubling tables",
+      "text": "Binary lifting answers each start in logarithmic steps with simple code."
+    }
+  ]
+}

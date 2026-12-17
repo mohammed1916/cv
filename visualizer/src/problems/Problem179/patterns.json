@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Custom concatenation order",
-      "text": "Order a before b when a+b beats b+a.",
+      "text": "Sort the numbers as strings so that a comes before b whenever a followed by b forms a larger string than b followed by a.",
       "subpatterns": [
         {
           "name": "Pairwise concat compare",
-          "text": "Order a before b when ab is larger than ba."
+          "text": "Comparing the two possible concatenations decides order correctly even when one number is a prefix of the other."
+        },
+        {
+          "name": "Transitive comparator",
+          "text": "This ordering is consistent, so any standard sort produces the optimal arrangement."
         }
       ]
     },
     {
       "name": "Leading zero cleanup",
-      "text": "If the top item is zero the whole result is zero.",
+      "text": "If the first element after sorting is zero, every element is zero, so the answer is a single zero rather than a string of zeros.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Try all orders",
-      "text": "Factorial."
+      "name": "Try every permutation",
+      "text": "Trying every ordering finds the largest number but takes factorial time."
     },
     {
-      "name": "Lexical sort",
-      "text": "Fails on prefixes."
+      "name": "Plain string sort",
+      "text": "Sorting strings in reverse lexical order fails when one number is a prefix of another."
     },
     {
-      "name": "Custom comparator",
-      "text": "Concatenation order plus zero cleanup."
+      "name": "Concatenation comparator",
+      "text": "Sorting by comparing both concatenations, then fixing the all-zero case, gives the answer in n log n time."
     }
   ]
 }

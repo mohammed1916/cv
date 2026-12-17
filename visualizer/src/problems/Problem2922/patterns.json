@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2922",
+  "patterns": [
+    {
+      "name": "Join and filter",
+      "text": "Join orders to items and users, keeping only orders whose item brand differs from the seller's favourite.",
+      "subpatterns": [
+        {
+          "name": "Distinct item count",
+          "text": "Count distinct items per seller among those qualifying orders."
+        }
+      ]
+    },
+    {
+      "name": "Keep all top sellers",
+      "text": "Compare each seller's count with the maximum count so that ties are all returned in seller order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per seller",
+      "text": "Grouping the filtered orders by seller gives each seller's distinct item count."
+    },
+    {
+      "name": "Rank against the maximum",
+      "text": "Comparing to a max subquery or a rank window keeps every tied seller rather than an arbitrary one."
+    }
+  ]
+}

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Distinct then offset",
-      "text": "Order distinct values descending and skip the first.",
+      "text": "Sort the distinct salaries in descending order and skip the first one to reach the second highest value.",
       "subpatterns": [
         {
           "name": "Second distinct value",
-          "text": "Skip one distinct value."
+          "text": "Removing duplicates first ensures repeated top salaries do not hide the second value."
         }
       ]
     },
     {
       "name": "Subquery to force null",
-      "text": "Wrap in a scalar subquery so an empty result returns null.",
-      "subpatterns": []
+      "text": "Wrap the selection in a scalar subquery so that an empty result becomes a single null row instead of no rows.",
+      "subpatterns": [
+        {
+          "name": "Max below max alternative",
+          "text": "Taking the maximum salary below the overall maximum also yields null automatically when none exists."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Order and limit",
-      "text": "Fails with duplicates."
+      "name": "Order and skip one",
+      "text": "Skipping the first row of sorted salaries fails when the top salary is duplicated."
     },
     {
-      "name": "Distinct offset",
-      "text": "Removes duplicates."
+      "name": "Distinct values",
+      "text": "Applying distinct before the offset makes duplicates harmless."
     },
     {
-      "name": "Wrap in subquery",
-      "text": "Returns null when missing."
+      "name": "Null for missing",
+      "text": "Wrapping the query in a subquery returns null when fewer than two distinct salaries exist."
     }
   ]
 }

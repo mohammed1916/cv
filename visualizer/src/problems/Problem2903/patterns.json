@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2903",
+  "patterns": [
+    {
+      "name": "Pair search with index gap",
+      "text": "Check index pairs at least the required distance apart and return the first whose values differ enough.",
+      "subpatterns": [
+        {
+          "name": "Brute-force double loop",
+          "text": "With small input, testing every qualifying pair directly is simple and fast enough."
+        }
+      ]
+    },
+    {
+      "name": "No-answer sentinel",
+      "text": "Return the pair of minus ones when no pair satisfies both gaps, including when the index gap exceeds the array length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Double loop",
+      "text": "Checking every pair with the required index distance directly finds a valid answer."
+    },
+    {
+      "name": "Track running extremes",
+      "text": "Remembering the min and max seen far enough back gives a linear solution that scales to the harder version."
+    }
+  ]
+}

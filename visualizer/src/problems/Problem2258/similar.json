@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2258",
+  "similar": [
+    {
+      "number": 994,
+      "title": "Rotting Oranges",
+      "relation": "similar_to",
+      "pattern": "multi-source BFS spreading timestamps"
+    },
+    {
+      "number": 1036,
+      "title": "Escape a Large Maze",
+      "relation": "similar_to",
+      "pattern": "grid escape with blocked cells"
+    }
+  ]
+}

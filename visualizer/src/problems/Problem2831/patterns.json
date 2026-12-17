@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2831",
+  "patterns": [
+    {
+      "name": "Per-value index lists",
+      "text": "Group positions by value so each candidate equal subarray only involves one value's occurrences.",
+      "subpatterns": [
+        {
+          "name": "Gap cost",
+          "text": "Elements between occurrences j and i of a value cost index difference minus count deletions."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window on occurrences",
+      "text": "Within one value's list, slide two pointers so the deletions needed stay at most k and record the widest kept count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every subarray",
+      "text": "Checking the most frequent value in every subarray is quadratic or worse."
+    },
+    {
+      "name": "Window on whole array",
+      "text": "A global window with a max frequency works but needs care when the frequency drops."
+    },
+    {
+      "name": "Two pointers per value",
+      "text": "Running a window over each value's positions is linear overall and easy to reason about."
+    }
+  ]
+}

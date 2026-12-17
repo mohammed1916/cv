@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2865",
+  "similar": [
+    {
+      "number": 2866,
+      "title": "Beautiful Towers II",
+      "relation": "variation_of",
+      "pattern": "same mountain with large input"
+    },
+    {
+      "number": 845,
+      "title": "Longest Mountain in Array",
+      "relation": "similar_to",
+      "pattern": "mountain-shaped array"
+    }
+  ]
+}

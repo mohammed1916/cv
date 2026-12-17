@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2878",
+  "patterns": [
+    {
+      "name": "Read the shape attribute",
+      "text": "A DataFrame stores its row and column counts together, so one attribute yields both numbers without iterating.",
+      "subpatterns": [
+        {
+          "name": "Tuple to list",
+          "text": "The shape comes back as a tuple, which is converted to a list for the expected output."
+        }
+      ]
+    },
+    {
+      "name": "Empty tables",
+      "text": "A table with zero rows still reports its column count, so the attribute handles empty input without special cases.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count rows and columns separately",
+      "text": "Using len on the frame and on its columns gives the two values but takes two expressions."
+    },
+    {
+      "name": "Use the shape attribute",
+      "text": "Reading shape returns both dimensions at once and works for empty frames too."
+    }
+  ]
+}

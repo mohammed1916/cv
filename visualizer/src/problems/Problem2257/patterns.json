@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2257",
+  "patterns": [
+    {
+      "name": "Ray marking from each guard",
+      "text": "From every guard walk in four directions, marking cells as guarded until a wall or another guard blocks the ray.",
+      "subpatterns": [
+        {
+          "name": "Stop at blockers",
+          "text": "Both walls and guards end a ray, which also bounds total work."
+        },
+        {
+          "name": "Directional sweeps",
+          "text": "Alternatively sweep each row and column in both directions carrying a seen-guard flag that walls reset."
+        }
+      ]
+    },
+    {
+      "name": "Count remaining free cells",
+      "text": "After marking, the answer is the number of cells that are neither guards, walls nor marked.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every cell against every guard",
+      "text": "Testing visibility from each cell to each guard is far too slow."
+    },
+    {
+      "name": "Walk rays from guards",
+      "text": "Projecting rays from guards marks only reachable cells."
+    },
+    {
+      "name": "Linear sweeps",
+      "text": "Four directional passes with a carry flag guarantee linear total time regardless of guard density."
+    }
+  ]
+}

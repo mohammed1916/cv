@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2450",
+  "patterns": [
+    {
+      "name": "Independent window flips",
+      "text": "Each window of length k can be flipped or not, and different flip sets give different strings, so the answer is 2 to the number of windows.",
+      "subpatterns": [
+        {
+          "name": "Window count",
+          "text": "There are n minus k plus one possible starting positions."
+        }
+      ]
+    },
+    {
+      "name": "Modular exponentiation",
+      "text": "Raise two to that count under the given modulus using repeated squaring or a simple loop.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate reachable strings",
+      "text": "Breadth-first search over strings is exponential in length."
+    },
+    {
+      "name": "Prove independence",
+      "text": "Showing that the leftmost differing position determines a unique flip makes each subset distinct."
+    },
+    {
+      "name": "Closed form",
+      "text": "The count reduces to a modular power of two computed directly."
+    }
+  ]
+}

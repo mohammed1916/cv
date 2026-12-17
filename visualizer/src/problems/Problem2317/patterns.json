@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2317",
+  "patterns": [
+    {
+      "name": "Bitwise reachability of OR",
+      "text": "The operation can only clear bits from an element, so the best XOR sets every bit present in some element, which is the OR of all values.",
+      "subpatterns": [
+        {
+          "name": "Bit set if any holds it",
+          "text": "Keep one element with that bit and clear it in others to make the XOR bit one."
+        }
+      ]
+    },
+    {
+      "name": "Operation simplification",
+      "text": "Rewriting the allowed operation as an arbitrary bit-clearing step reveals the problem is far simpler than it looks."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Searching over operation choices is hopeless."
+    },
+    {
+      "name": "Analyse what one operation can do",
+      "text": "Seeing that it only removes bits bounds the answer by the OR."
+    },
+    {
+      "name": "Show OR is achievable",
+      "text": "Clearing duplicates of each bit attains the bound, giving a one-pass answer."
+    }
+  ]
+}

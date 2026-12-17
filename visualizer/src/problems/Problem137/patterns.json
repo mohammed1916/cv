@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Bit counting mod 3",
-      "text": "Count each bit position across all numbers and take the remainder by three.",
+      "text": "Count how many numbers have each bit set; any count not divisible by three reveals a bit of the unique number.",
       "subpatterns": [
         {
           "name": "Per-bit counts",
-          "text": "Count set bits per position modulo three."
+          "text": "For each of the 32 positions, sum the set bits across the array and take the remainder by three."
+        },
+        {
+          "name": "Sign bit care",
+          "text": "Rebuild the answer as a signed 32-bit value so negative results come out correctly."
         }
       ]
     },
     {
       "name": "Two-mask state machine",
-      "text": "Track bits seen once and twice with ones/twos masks.",
-      "subpatterns": []
+      "text": "Two bitmasks record which bits have been seen once and twice, cycling each bit through states zero, one, two and back to zero.",
+      "subpatterns": [
+        {
+          "name": "Ones and twos update",
+          "text": "Update the ones mask first, then the twos mask, each excluding bits already held by the other."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Counting map",
-      "text": "A map uses linear space."
+      "text": "A frequency map finds the value seen once but uses linear extra space."
     },
     {
-      "name": "Bit counting",
-      "text": "Thirty-two counters find the value."
+      "name": "Per-bit counting",
+      "text": "Thirty-two counters taken modulo three rebuild the answer in constant space with a 32 times slower inner loop."
     },
     {
-      "name": "Two masks",
-      "text": "A two-mask state machine is constant time per value."
+      "name": "Two-mask state machine",
+      "text": "Ones and twos masks process all bits at once, giving one constant-time update per number."
     }
   ]
 }

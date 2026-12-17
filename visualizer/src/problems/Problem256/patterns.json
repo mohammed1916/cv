@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Per-color DP",
-      "text": "Cost of painting house i a color equals its cost plus the cheapest different color before.",
+      "text": "The cheapest cost to paint house i a given colour equals its own cost plus the cheapest total for the previous house in a different colour.",
       "subpatterns": [
         {
           "name": "Different colour before",
-          "text": "Each house takes the cheapest different colour previously."
+          "text": "Each colour state reads the minimum of the other two colours from the previous row."
+        },
+        {
+          "name": "Final minimum",
+          "text": "The answer is the smallest of the three states after the last house."
         }
       ]
     },
     {
       "name": "Rolling state",
-      "text": "Keep only the previous row of costs.",
-      "subpatterns": []
+      "text": "Only the previous house's three totals are needed, so keep three variables instead of a full table.",
+      "subpatterns": [
+        {
+          "name": "Simultaneous update",
+          "text": "Compute all three new values from old ones before overwriting."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all",
-      "text": "Exponential."
+      "text": "Trying every colour assignment is exponential in the number of houses."
     },
     {
       "name": "DP table",
-      "text": "Three states."
+      "text": "Storing the best total per house and colour gives linear time with three states per row."
     },
     {
       "name": "Rolling",
-      "text": "Constant space."
+      "text": "Keeping only the previous row reduces memory to constant."
     }
   ]
 }

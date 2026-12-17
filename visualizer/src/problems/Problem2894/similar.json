@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2894",
+  "similar": [
+    {
+      "number": 2652,
+      "title": "Sum Multiples",
+      "relation": "similar_to",
+      "pattern": "summing numbers by divisibility"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2882",
+  "patterns": [
+    {
+      "name": "Deduplicate on a key column",
+      "text": "Rows are compared only on the chosen column, and the first occurrence of each value is kept.",
+      "subpatterns": [
+        {
+          "name": "subset and keep first",
+          "text": "Passing the key column as the subset and keeping the first occurrence matches the required rule."
+        }
+      ]
+    },
+    {
+      "name": "Order preservation",
+      "text": "Dropping duplicates keeps the original order of the surviving rows, so no re-sorting is needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track seen keys manually",
+      "text": "A loop with a set of seen keys keeps first rows but is verbose."
+    },
+    {
+      "name": "drop_duplicates on the key",
+      "text": "The built-in method with a subset does the same work in one vectorised call."
+    }
+  ]
+}

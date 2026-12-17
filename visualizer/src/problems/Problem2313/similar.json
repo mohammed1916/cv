@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2313",
+  "similar": [
+    {
+      "number": 1896,
+      "title": "Minimum Cost to Change the Final Value of Expression",
+      "relation": "similar_to",
+      "pattern": "Min flips to reach each boolean value"
+    },
+    {
+      "number": 2331,
+      "title": "Evaluate Boolean Binary Tree",
+      "relation": "similar_to",
+      "pattern": "Boolean operator tree evaluation"
+    }
+  ]
+}

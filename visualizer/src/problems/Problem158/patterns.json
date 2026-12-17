@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Persistent buffer",
-      "text": "Keep leftover characters between calls so nothing read is lost.",
+      "text": "Keep characters read from the source but not yet returned so a later call can consume them.",
       "subpatterns": [
         {
           "name": "Leftover buffer",
-          "text": "Keep unused characters between calls."
+          "text": "Unused characters from the last block stay in an internal four-character buffer."
+        },
+        {
+          "name": "Drain before reading",
+          "text": "Each call first serves leftover characters before requesting a new block."
         }
       ]
     },
     {
       "name": "Pointer and count state",
-      "text": "Track the read position and valid length of the internal buffer.",
-      "subpatterns": []
+      "text": "Track the current read position and the number of valid characters in the internal buffer across calls.",
+      "subpatterns": [
+        {
+          "name": "Refill when empty",
+          "text": "When the position reaches the valid count, call the source again and reset the position."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Fresh read per call",
-      "text": "Leftover characters get lost."
+      "text": "Treating each call independently loses characters that were read but not returned."
     },
     {
       "name": "Persistent buffer",
-      "text": "Store them for the next call."
+      "text": "Storing the leftover block between calls preserves every character for the next request."
     },
     {
       "name": "Index and count",
-      "text": "Track read position and size."
+      "text": "Tracking both the buffer position and its valid length makes refills and partial reads correct."
     }
   ]
 }

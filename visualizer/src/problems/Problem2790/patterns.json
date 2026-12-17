@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2790",
+  "patterns": [
+    {
+      "name": "Greedy on sorted limits",
+      "text": "Sort usage limits ascending and track the total available; k groups fit once the total reaches the triangular number for k.",
+      "subpatterns": [
+        {
+          "name": "Triangular threshold",
+          "text": "Building groups of sizes one to k needs k(k+1)/2 elements in total."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on the answer",
+      "text": "Feasibility of k groups is monotone, so a binary search over k with a check also works.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build groups explicitly",
+      "text": "Assigning numbers to groups one by one is slow and error-prone."
+    },
+    {
+      "name": "Sort the limits",
+      "text": "Processing smaller limits first makes the cumulative-sum test valid."
+    },
+    {
+      "name": "Compare with triangular sums",
+      "text": "Incrementing k whenever the running total covers the next triangular number gives a linear greedy."
+    }
+  ]
+}

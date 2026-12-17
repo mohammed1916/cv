@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2923",
+  "similar": [
+    {
+      "number": 2924,
+      "title": "Find Champion II",
+      "relation": "variation_of",
+      "pattern": "the same champion idea on a general DAG"
+    },
+    {
+      "number": 997,
+      "title": "Find the Town Judge",
+      "relation": "similar_to",
+      "pattern": "finding the node nobody beats"
+    }
+  ]
+}

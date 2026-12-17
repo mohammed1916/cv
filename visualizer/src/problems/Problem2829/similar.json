@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2829",
+  "similar": [
+    {
+      "number": 2834,
+      "title": "Find the Minimum Possible Sum of a Beautiful Array",
+      "relation": "variation_of",
+      "pattern": "same greedy with large n and a modulus"
+    }
+  ]
+}

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Precomputed index lists",
-      "text": "Map each word to its sorted positions once.",
+      "text": "Map each word to the sorted list of its positions once in the constructor so each query starts with ready-made lists.",
       "subpatterns": [
         {
           "name": "Index lists",
-          "text": "Store positions per word once."
+          "text": "Positions are appended in scan order, so each list is already sorted."
         }
       ]
     },
     {
       "name": "Two-pointer merge",
-      "text": "Advance the smaller index of the two lists to find the minimum gap.",
-      "subpatterns": []
+      "text": "For a query, walk both position lists together, advancing the pointer at the smaller index, and track the smallest difference seen.",
+      "subpatterns": [
+        {
+          "name": "Advance the smaller",
+          "text": "Moving the smaller index is the only move that can shrink the gap."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Scan per query",
-      "text": "Linear each time."
+      "text": "Rescanning the entire word list for each query repeats linear work many times."
     },
     {
       "name": "Precomputed lists",
-      "text": "Fast lookup."
+      "text": "Building position lists once makes each query depend only on the two words' occurrences."
     },
     {
       "name": "Two-pointer merge",
-      "text": "Linear in list sizes."
+      "text": "Merging the two sorted lists answers each query in time linear in their sizes."
     }
   ]
 }

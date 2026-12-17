@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2262",
+  "patterns": [
+    {
+      "name": "Contribution by last occurrence",
+      "text": "Each character adds to the appeal of every substring ending here that starts after its previous occurrence.",
+      "subpatterns": [
+        {
+          "name": "Last index table",
+          "text": "Track the last position of each letter to know how many new starts it contributes to."
+        }
+      ]
+    },
+    {
+      "name": "Running ending-here sum",
+      "text": "Keep the total appeal of substrings ending at the current index and update it from the previous one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate substrings",
+      "text": "Computing each substring's distinct count is cubic or quadratic."
+    },
+    {
+      "name": "Count per character",
+      "text": "Attributing appeal to the first occurrence inside each substring turns it into contribution counting."
+    },
+    {
+      "name": "Single pass DP",
+      "text": "A running sum updated by the gap since the last occurrence gives linear time."
+    }
+  ]
+}

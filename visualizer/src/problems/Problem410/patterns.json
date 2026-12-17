@@ -31,7 +31,7 @@
   "mastery": [
     {
       "name": "Try all splits",
-      "text": "Enumerating every partition into pieces is exponential."
+      "text": "Enumerating every way to cut the array into the allowed number of pieces grows exponentially."
     },
     {
       "name": "Partition DP",

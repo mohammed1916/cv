@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Search from square root",
-      "text": "Start near the square root so the first divisor gives the closest pair.",
-      "subpatterns": []
+      "text": "Start the width at the integer square root of the area and move downward so the first divisor found gives the closest dimensions.",
+      "subpatterns": [
+        {
+          "name": "Length not less than width",
+          "text": "The paired length is area divided by width, which is automatically at least the width."
+        }
+      ]
     },
     {
       "name": "Divisor pairing",
-      "text": "Each divisor below the root pairs with one above it.",
+      "text": "Every divisor at or below the square root pairs with one at or above it, so scanning one side is enough.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try all widths",
-      "text": "Slow."
-    },
-    {
-      "name": "From square root",
-      "text": "Search downward."
+      "text": "Checking every width from one to the area is linear in the area."
     },
     {
       "name": "Divisor pairing",
-      "text": "First divisor gives best pair."
+      "text": "Only widths up to the square root need checking because divisors come in pairs."
+    },
+    {
+      "name": "From square root",
+      "text": "Scanning downward from the root stops at the closest pair immediately."
     }
   ]
 }

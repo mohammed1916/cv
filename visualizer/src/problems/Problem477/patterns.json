@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Per-bit counting",
-      "text": "Count ones and zeros at each bit position independently.",
-      "subpatterns": []
+      "text": "Count, for each bit position, how many numbers have a one there, since Hamming distance decomposes into independent bit positions.",
+      "subpatterns": [
+        {
+          "name": "Fixed bit width",
+          "text": "Loop over a fixed number of bit positions so the cost is linear in the array size."
+        }
+      ]
     },
     {
       "name": "Pair contribution",
-      "text": "Each bit adds ones times zeros differing pairs to the total.",
+      "text": "At each bit, every pairing of a number with a one and a number with a zero differs there, so that bit contributes ones times zeros to the total.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Pairwise Hamming",
-      "text": "Quadratic."
+      "text": "Summing the distance for every pair of numbers takes quadratic time."
+    },
+    {
+      "name": "Decompose by bit",
+      "text": "Realising that total distance is a sum over bit positions lets each bit be handled independently."
     },
     {
       "name": "Per-bit counting",
-      "text": "Count ones per bit."
+      "text": "Counting ones at each position takes one pass over the array per bit."
     },
     {
       "name": "Pair contribution",
-      "text": "ones*zeros per bit."
+      "text": "Multiplying ones by zeros at each bit counts all differing pairs without enumerating them."
     }
   ]
 }

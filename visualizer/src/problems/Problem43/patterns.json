@@ -15,21 +15,26 @@
     {
       "name": "Carry normalisation pass",
       "text": "After accumulating, one right-to-left pass divides each slot by ten to move the carry and leaves the digits of the final product.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Strip leading zeros",
+          "text": "Skip leading zero slots at the end, but keep a single zero when the product is zero."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Convert to numbers",
-      "text": "Built-in conversion overflows."
+      "text": "Converting both strings to built-in integers overflows fixed-size types and defeats the purpose of the task."
     },
     {
       "name": "Repeated addition",
-      "text": "Adding shifted partial products works but is wasteful."
+      "text": "Adding shifted partial products like long multiplication on paper works but creates many intermediate strings."
     },
     {
       "name": "Position array",
-      "text": "Accumulating into one array then normalising carries is clean and quadratic."
+      "text": "Accumulating every digit product into one position array and normalising carries once gives a clean quadratic solution."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2314",
+  "similar": [
+    {
+      "number": 184,
+      "title": "Department Highest Salary",
+      "relation": "similar_to",
+      "pattern": "Top row per group with ties"
+    }
+  ]
+}

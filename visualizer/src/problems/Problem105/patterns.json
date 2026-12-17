@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Linear search split",
-      "text": "Searching the inorder root each time is quadratic."
+      "text": "Searching the inorder array linearly for each root works but becomes quadratic on skewed trees."
     },
     {
       "name": "Index map",
-      "text": "A map finds splits in constant time."
+      "text": "A hash map from value to inorder position finds every split point in constant time."
     },
     {
       "name": "Shared pointer",
-      "text": "Consuming preorder globally avoids slicing."
+      "text": "Consuming preorder with one shared pointer and passing index ranges avoids slicing arrays."
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2339",
+  "patterns": [
+    {
+      "name": "Self cross join",
+      "text": "Join the teams table with itself to produce every ordered pair of teams.",
+      "subpatterns": [
+        {
+          "name": "Exclude self pairs",
+          "text": "Filter out rows where both sides are the same team."
+        }
+      ]
+    },
+    {
+      "name": "Ordered pairs for home and away",
+      "text": "Keep both orders because each team plays the other once at home and once away."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Write all pairs",
+      "text": "Generating pairs by hand does not scale with the table."
+    },
+    {
+      "name": "Cross join",
+      "text": "Joining the table with itself yields every combination automatically."
+    },
+    {
+      "name": "Filter identical teams",
+      "text": "Removing matching names leaves exactly the required home and away fixtures."
+    }
+  ]
+}

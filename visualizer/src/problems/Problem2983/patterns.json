@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2983",
+  "patterns": [
+    {
+      "name": "Mirror the second half",
+      "text": "Reverse the right half so each query compares two aligned ranges, one per half, against fixed mirrored positions.",
+      "subpatterns": [
+        {
+          "name": "Mismatch prefix sums",
+          "text": "Count positions where the halves differ so untouched regions can be checked quickly."
+        }
+      ]
+    },
+    {
+      "name": "Prefix letter frequencies",
+      "text": "Prefix counts per letter tell how many of each character each rearrangeable range holds, verifying they can cover required letters.",
+      "subpatterns": [
+        {
+          "name": "Overlap case analysis",
+          "text": "Treat disjoint, overlapping and nested ranges separately when subtracting fixed demands."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each query",
+      "text": "Rearranging and checking per query is linear per query and too slow overall."
+    },
+    {
+      "name": "Precompute mismatches",
+      "text": "Prefix mismatch counts confirm positions outside both ranges already match."
+    },
+    {
+      "name": "Frequency balance per range",
+      "text": "Prefix letter counts with interval case analysis decide feasibility in constant time per query."
+    }
+  ]
+}

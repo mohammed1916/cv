@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2337",
+  "similar": [
+    {
+      "number": 777,
+      "title": "Swap Adjacent in LR String",
+      "relation": "variation_of",
+      "pattern": "pieces move one way and cannot cross"
+    }
+  ]
+}

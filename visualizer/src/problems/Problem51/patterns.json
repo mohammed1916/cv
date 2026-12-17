@@ -15,21 +15,26 @@
     {
       "name": "Constraint sets for pruning",
       "text": "Track occupied columns and diagonals in sets or boolean arrays so each safety check is constant time.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Diagonal identifiers",
+          "text": "Row minus column and row plus column uniquely name the two diagonals through a square."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all boards",
-      "text": "Placing queens anywhere is astronomically large."
+      "text": "Placing queens anywhere on the board and checking afterwards explores an astronomically large number of layouts."
     },
     {
       "name": "One queen per row",
-      "text": "Row-by-row placement removes row conflicts."
+      "text": "Placing exactly one queen per row removes row conflicts and leaves only columns and diagonals to check."
     },
     {
       "name": "Constant-time conflict checks",
-      "text": "Sets for columns and diagonals prune each placement instantly."
+      "text": "Keeping column and diagonal sets makes every safety check constant time, so pruning happens instantly."
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2446",
+  "similar": [
+    {
+      "number": 252,
+      "title": "Meeting Rooms",
+      "relation": "similar_to",
+      "pattern": "detect interval overlap"
+    },
+    {
+      "number": 729,
+      "title": "My Calendar I",
+      "relation": "similar_to",
+      "pattern": "test closed interval intersection"
+    }
+  ]
+}

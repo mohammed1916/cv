@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Sieve of Eratosthenes",
-      "text": "Cross out multiples of each prime starting at its square.",
+      "text": "Keep a boolean array for numbers below n and, for each number still marked prime, cross out its multiples as composite.",
       "subpatterns": [
         {
           "name": "Cross out multiples",
-          "text": "Each prime marks its multiples."
+          "text": "Each prime marks its multiples so they are never tested again."
+        },
+        {
+          "name": "Start at square",
+          "text": "Multiples below p squared were already crossed out by smaller primes."
         }
       ]
     },
     {
       "name": "Bound at sqrt",
-      "text": "Only primes up to the square root need to sieve.",
-      "subpatterns": []
+      "text": "Only primes up to the square root of n need to sieve, because any composite below n has a factor in that range.",
+      "subpatterns": [
+        {
+          "name": "Count remaining",
+          "text": "After sieving, the count of entries still marked prime is the answer."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Trial division",
-      "text": "Slow per number."
+      "text": "Testing every number by division up to its root costs roughly n times root n."
     },
     {
       "name": "Sieve",
-      "text": "Mark composites."
+      "text": "Marking composites from each prime reduces total work to n log log n."
     },
     {
       "name": "Start at square",
-      "text": "Begin at p times p."
+      "text": "Beginning each prime's crossing at p squared skips redundant marks."
     }
   ]
 }

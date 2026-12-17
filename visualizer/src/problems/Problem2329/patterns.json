@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2329",
+  "patterns": [
+    {
+      "name": "Join then aggregate",
+      "text": "Join each sale to its product price and sum quantity times price per user to get total spending.",
+      "subpatterns": [
+        {
+          "name": "Group by user",
+          "text": "Grouping on the user identifier collapses all of that user's sales into one row."
+        }
+      ]
+    },
+    {
+      "name": "Ordered result with ties",
+      "text": "Sort by spending descending and break ties by user identifier ascending so the output order is deterministic."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join rows",
+      "text": "Attaching the price to each sale is required before any money can be computed."
+    },
+    {
+      "name": "Sum per user",
+      "text": "Aggregating the product of price and quantity yields one total per user."
+    },
+    {
+      "name": "Order with tie-break",
+      "text": "Adding the secondary key ensures users with equal spending appear in a stable order."
+    }
+  ]
+}

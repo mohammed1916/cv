@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2802",
+  "patterns": [
+    {
+      "name": "Binary encoding of positions",
+      "text": "Lucky numbers of a fixed length map one to one onto binary strings, with 4 playing the role of 0 and 7 the role of 1.",
+      "subpatterns": [
+        {
+          "name": "Use k plus one",
+          "text": "Writing k+1 in binary and dropping its leading one gives both the length and the digit pattern directly."
+        }
+      ]
+    },
+    {
+      "name": "Group-by-length counting",
+      "text": "There are 2^L lucky numbers of length L, so subtract group sizes from k until the remaining rank falls inside one length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate in order",
+      "text": "Producing lucky numbers one by one with a queue works but takes time proportional to k."
+    },
+    {
+      "name": "Skip whole length groups",
+      "text": "Subtracting 2, 4, 8 and so on finds the result length in logarithmic steps."
+    },
+    {
+      "name": "Read rank as bits",
+      "text": "Converting the remaining rank to binary of that length and mapping 0 to 4 and 1 to 7 yields the answer directly."
+    }
+  ]
+}

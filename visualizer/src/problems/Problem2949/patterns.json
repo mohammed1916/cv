@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "2949",
+  "patterns": [
+    {
+      "name": "Vowel-consonant balance",
+      "text": "Tracking the difference between vowel and consonant counts identifies substrings where they are equal.",
+      "subpatterns": [
+        {
+          "name": "Prefix difference",
+          "text": "A substring is balanced when two prefix differences are equal."
+        }
+      ]
+    },
+    {
+      "name": "Divisibility of square",
+      "text": "The product condition reduces to the substring length being a multiple of a smallest L whose square is divisible by k.",
+      "subpatterns": [
+        {
+          "name": "Compute L",
+          "text": "The smallest L with L*L divisible by k is found from k's prime factorisation or a short loop."
+        }
+      ]
+    },
+    {
+      "name": "Hash on composite key",
+      "text": "Counting earlier prefixes keyed by balance and index mod L counts all valid substrings ending at each position.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate substrings",
+      "text": "Quadratic enumeration is too slow for the larger bounds."
+    },
+    {
+      "name": "Prefix balance",
+      "text": "Equal prefix balances give equal vowel and consonant counts."
+    },
+    {
+      "name": "Length modulus",
+      "text": "Reducing the product condition to length divisible by L adds an index-mod-L key to the hash."
+    },
+    {
+      "name": "Single pass hashing",
+      "text": "Counting matching keys while scanning gives a linear solution."
+    }
+  ]
+}

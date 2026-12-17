@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2871",
+  "similar": [
+    {
+      "number": 2419,
+      "title": "Longest Subarray With Maximum Bitwise AND",
+      "relation": "similar_to",
+      "pattern": "AND only shrinks as more elements join"
+    }
+  ]
+}

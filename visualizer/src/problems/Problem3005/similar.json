@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3005",
+  "similar": [
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "similar_to",
+      "pattern": "frequency counting"
+    }
+  ]
+}

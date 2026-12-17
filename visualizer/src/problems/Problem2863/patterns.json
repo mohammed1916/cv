@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2863",
+  "patterns": [
+    {
+      "name": "Monotonic stack of candidates",
+      "text": "Left endpoints that could start the longest subarray form a strictly increasing stack of values.",
+      "subpatterns": [
+        {
+          "name": "Right-to-left matching",
+          "text": "Scanning from the right, pop stack entries with larger values to measure the longest window."
+        }
+      ]
+    },
+    {
+      "name": "Pair with endpoint ordering",
+      "text": "The goal is the widest pair where the first element is larger than the last."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Testing every pair of endpoints is quadratic."
+    },
+    {
+      "name": "Sort indices by value",
+      "text": "Sorting and tracking the minimum index works in n log n."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "A stack of candidate left ends plus a right-to-left scan finds the widest pair in linear time."
+    }
+  ]
+}

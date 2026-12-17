@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2343",
+  "similar": [
+    {
+      "number": 1985,
+      "title": "Find the Kth Largest Integer in the Array",
+      "relation": "similar_to",
+      "pattern": "order numeric strings"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "patterns": [
     {
       "name": "Level BFS",
-      "text": "Group nodes per level using the queue size.",
+      "text": "Group nodes level by level by reading the queue size before processing each level.",
       "subpatterns": [
         {
           "name": "Alternate insertion side",
@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Plain levels",
-      "text": "Collect normal level order first."
+      "text": "Collecting ordinary level-order lists is the starting point for the zigzag output."
     },
     {
       "name": "Reverse odd levels",
-      "text": "Reversing alternate lists works."
+      "text": "Reversing every other level list afterwards produces the zigzag order correctly."
     },
     {
       "name": "Deque insertion",
-      "text": "Inserting at the right end avoids reversal."
+      "text": "Filling each level list from the appropriate end with a deque avoids the separate reversal step."
     }
   ]
 }

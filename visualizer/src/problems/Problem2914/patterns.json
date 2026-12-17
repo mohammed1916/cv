@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2914",
+  "patterns": [
+    {
+      "name": "Fixed pair blocks",
+      "text": "Any valid split can be refined into pieces of length two, so check each aligned pair independently.",
+      "subpatterns": [
+        {
+          "name": "Mismatched pair costs one",
+          "text": "A pair with two different characters needs exactly one change to become uniform."
+        }
+      ]
+    },
+    {
+      "name": "Greedy local decision",
+      "text": "Because pairs are independent, counting mismatched aligned pairs gives the minimum with no further interaction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all partitions",
+      "text": "Searching over every split into even-length uniform pieces is needlessly broad."
+    },
+    {
+      "name": "Reduce to pairs",
+      "text": "Every even uniform block is made of uniform pairs, so only aligned pairs need checking."
+    }
+  ]
+}

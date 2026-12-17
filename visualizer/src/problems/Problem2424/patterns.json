@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2424",
+  "patterns": [
+    {
+      "name": "Monotonic pointer",
+      "text": "Keep a set or boolean array of uploaded videos and a pointer to the longest prefix, advancing it while the next id is present.",
+      "subpatterns": [
+        {
+          "name": "Amortised advance",
+          "text": "Each id moves the pointer at most once, so total work across calls is linear."
+        }
+      ]
+    },
+    {
+      "name": "Design trade-offs",
+      "text": "A boolean array is fastest when the id range is known, while a hash set works for sparse ids.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute prefix each query",
+      "text": "Scanning from one on every query is linear per call."
+    },
+    {
+      "name": "Store uploaded ids",
+      "text": "A set marks presence in constant time."
+    },
+    {
+      "name": "Advance a pointer",
+      "text": "Moving the pointer only forward gives amortised constant time per operation."
+    }
+  ]
+}

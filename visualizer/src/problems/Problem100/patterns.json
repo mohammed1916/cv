@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Serialise both",
-      "text": "Comparing serialised strings uses extra space."
+      "text": "Serialising both trees with null markers and comparing strings works but uses extra memory."
     },
     {
       "name": "Parallel recursion",
-      "text": "Compare node by node."
+      "text": "Recursing on both trees together compares values and shapes and exits at the first difference."
     },
     {
       "name": "Iterative pairs",
-      "text": "A stack or queue of pairs avoids recursion."
+      "text": "Processing node pairs from a stack or queue performs the same check without recursion."
     }
   ]
 }

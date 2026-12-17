@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "number": "2902",
+  "patterns": [
+    {
+      "name": "Bounded knapsack counting",
+      "text": "Group equal values and count multisets by choosing how many copies of each distinct value to take, accumulating ways per total sum.",
+      "subpatterns": [
+        {
+          "name": "Sliding window over residues",
+          "text": "For value v with c copies, ways[s] adds ways[s-v] up to ways[s-c*v], which a running sum per step of v computes in constant time."
+        },
+        {
+          "name": "Zero handled separately",
+          "text": "Zeros never change the sum, so the final count is multiplied by the number of zeros plus one."
+        }
+      ]
+    },
+    {
+      "name": "Range sum of counts",
+      "text": "Once all sums are counted, add the ways for every total inside the requested bounds, taking the result modulo the large prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate sub-multisets",
+      "text": "Listing every combination of copies explodes even for moderate input sizes."
+    },
+    {
+      "name": "Plain bounded knapsack",
+      "text": "Looping over each possible copy count per value is correct but costs sum times copies."
+    },
+    {
+      "name": "Prefix-sum transition",
+      "text": "A sliding window over sums spaced by the value removes the copy-count loop."
+    },
+    {
+      "name": "Distinct values are few",
+      "text": "Because the total is bounded, only about square-root many distinct values exist, keeping the DP fast."
+    }
+  ]
+}

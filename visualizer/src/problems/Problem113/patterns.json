@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Backtracking path",
-      "text": "Push a node on entry and pop it on exit to reuse one path list.",
+      "text": "Push a node onto one shared path list on entry and pop it on exit, so the list always mirrors the current recursion path.",
       "subpatterns": [
         {
           "name": "Copy at leaf",
-          "text": "Store a copy of the path when a leaf matches."
+          "text": "Store a copy of the path only when a leaf meets the target, because the shared list keeps changing afterward."
         }
       ]
     },
     {
       "name": "Copy at leaf",
-      "text": "Snapshot the path when a leaf hits the target.",
-      "subpatterns": []
+      "text": "Snapshot the current path into the results when a leaf brings the remaining sum to exactly zero.",
+      "subpatterns": [
+        {
+          "name": "Defensive copy",
+          "text": "Appending the live list itself would leave every stored answer mutated into the final empty path."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Copy per call",
-      "text": "Passing new lists each call is costly."
+      "text": "Passing a freshly copied list into every recursive call costs extra time and memory proportional to depth at each node."
     },
     {
       "name": "Shared path",
-      "text": "Push and pop one list."
+      "text": "Pushing and popping on one list shares the path between calls and copies only on successful leaves."
     },
     {
       "name": "Backtracking",
-      "text": "Undo after each child keeps memory small."
+      "text": "Undoing each push after both children finish keeps memory proportional to tree height while collecting all matching paths."
     }
   ]
 }

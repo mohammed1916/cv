@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2273",
+  "patterns": [
+    {
+      "name": "Compare with last kept word",
+      "text": "Keep a word only when its signature differs from the most recently kept word.",
+      "subpatterns": [
+        {
+          "name": "Sorted signature",
+          "text": "Sorting each word's letters gives a canonical key for anagram equality."
+        }
+      ]
+    },
+    {
+      "name": "Stack-like result",
+      "text": "Building the result list incrementally and checking its tail mirrors the repeated removal process.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeat removal passes",
+      "text": "Deleting adjacent anagrams and rescanning until stable is slow."
+    },
+    {
+      "name": "Single pass with tail check",
+      "text": "Since removals never create new adjacencies beyond the tail, one pass suffices."
+    }
+  ]
+}

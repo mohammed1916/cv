@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2992",
+  "patterns": [
+    {
+      "name": "Bitmask DP over used numbers",
+      "text": "Track which numbers are already placed in a mask; the next position equals the count of set bits, so the state is just the mask.",
+      "subpatterns": [
+        {
+          "name": "Position from popcount",
+          "text": "The number of set bits identifies the index being filled, avoiding an extra dimension."
+        },
+        {
+          "name": "Memoised recursion",
+          "text": "Cache the count of completions for each mask."
+        }
+      ]
+    },
+    {
+      "name": "Gcd placement rule",
+      "text": "Only place a number at a position when their greatest common divisor is one, pruning invalid branches."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all permutations",
+      "text": "Enumerating n factorial orders and checking each is feasible only for tiny n."
+    },
+    {
+      "name": "Backtrack with the gcd rule",
+      "text": "Prune while building so invalid prefixes are abandoned early."
+    },
+    {
+      "name": "Memoise on the used mask",
+      "text": "Bitmask DP collapses repeated subproblems for 2^n times n work."
+    }
+  ]
+}

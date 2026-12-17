@@ -15,21 +15,26 @@
     {
       "name": "In-place grid DP",
       "text": "The grid itself can hold the running minimums, which removes the need for a second table.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Edges have one predecessor",
+          "text": "First-row and first-column cells can only be reached from one direction."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Explore all paths",
-      "text": "Enumerating paths is exponential."
+      "text": "Enumerating every right and down path to sum its cost grows exponentially with the grid size."
     },
     {
       "name": "Memoised recursion",
-      "text": "Caching each cell cost is quadratic."
+      "text": "Memoised recursion caches the cheapest cost to each cell and brings the work down to quadratic."
     },
     {
       "name": "In-place table",
-      "text": "Overwriting the grid needs no extra memory."
+      "text": "Overwriting the grid with running minimums bottom-up gives the same answer with no extra memory."
     }
   ]
 }

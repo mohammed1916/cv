@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2848",
+  "similar": [
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "union of covered intervals"
+    },
+    {
+      "number": 1893,
+      "title": "Check if All the Integers in a Range Are Covered",
+      "relation": "similar_to",
+      "pattern": "mark covered integer points"
+    }
+  ]
+}

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Bit-by-bit shift",
-      "text": "Pop the low bit and push it onto the result 32 times.",
+      "text": "Pop the lowest bit of the input and push it onto the result, repeating exactly thirty-two times so leading zeros are also mirrored.",
       "subpatterns": [
         {
           "name": "Bit shift",
-          "text": "Move each bit to the mirror position."
+          "text": "Each step shifts the result left and ORs in the input's current low bit."
+        },
+        {
+          "name": "Fixed iteration count",
+          "text": "Looping all 32 times matters because zeros at the top must land at the bottom."
         }
       ]
     },
     {
       "name": "Divide and conquer swaps",
-      "text": "Swap halves, quarters, and so on with masks.",
-      "subpatterns": []
+      "text": "Swap the two 16-bit halves, then 8-bit blocks, then 4, 2 and 1 using masks, reversing the word in five steps.",
+      "subpatterns": [
+        {
+          "name": "Mask pairs",
+          "text": "Masks like 0xAAAAAAAA and 0x55555555 select alternating bits to swap."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "String reverse",
-      "text": "Slow conversion."
+      "text": "Converting to a padded binary string and reversing it works but is slow and allocation heavy."
     },
     {
       "name": "Bit loop",
-      "text": "Shift bits one by one."
+      "text": "Shifting bits one at a time does the job in 32 constant operations with no strings."
     },
     {
       "name": "Divide and conquer",
-      "text": "Swap halves with masks."
+      "text": "Mask swaps finish in five steps, which pays off when the function is called many times."
     }
   ]
 }

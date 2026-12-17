@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "2312",
+  "patterns": [
+    {
+      "name": "2D cutting DP",
+      "text": "The best value of an h by w piece is its direct sale price or the best split into two smaller pieces by one straight cut.",
+      "subpatterns": [
+        {
+          "name": "Try all horizontal cuts",
+          "text": "Split height at every position and add the two sub-results."
+        },
+        {
+          "name": "Try all vertical cuts",
+          "text": "Split width at every position the same way."
+        },
+        {
+          "name": "Half-range symmetry",
+          "text": "Only cuts up to the midpoint need checking since the two sides are interchangeable."
+        }
+      ]
+    },
+    {
+      "name": "Price lookup table",
+      "text": "Store prices in an array indexed by dimensions so the base case is a direct read."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive cut tree",
+      "text": "Exploring every cutting sequence repeats identical sub-rectangles many times."
+    },
+    {
+      "name": "Memoise by dimensions",
+      "text": "Since only the shape matters, caching by height and width collapses repeats."
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "Filling sizes in increasing order removes recursion overhead."
+    }
+  ]
+}

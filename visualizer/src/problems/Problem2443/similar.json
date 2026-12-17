@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2443",
+  "similar": [
+    {
+      "number": 2442,
+      "title": "Count Number of Distinct Integers After Reverse Operations",
+      "relation": "similar_to",
+      "pattern": "reverse decimal digits"
+    },
+    {
+      "number": 7,
+      "title": "Reverse Integer",
+      "relation": "similar_to",
+      "pattern": "digit reversal arithmetic"
+    }
+  ]
+}

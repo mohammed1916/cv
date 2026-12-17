@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2313",
+  "patterns": [
+    {
+      "name": "Tree DP with two states",
+      "text": "For each node compute the minimum flips to make it evaluate to true and to false, combining children's pairs by the operator.",
+      "subpatterns": [
+        {
+          "name": "Operator combine table",
+          "text": "AND, OR, XOR and NOT each map children's costs to parent costs by trying the child value combinations."
+        },
+        {
+          "name": "Leaf flip cost",
+          "text": "A leaf costs zero for its own value and one for the opposite."
+        }
+      ]
+    },
+    {
+      "name": "Post-order evaluation",
+      "text": "Children must be processed before parents, so a post-order traversal fills the DP."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all flip sets",
+      "text": "Enumerating leaf flips is exponential."
+    },
+    {
+      "name": "Memoised node-value cost",
+      "text": "Two states per node captures everything parents need."
+    },
+    {
+      "name": "Single post-order pass",
+      "text": "Combining children's costs bottom-up gives linear time."
+    }
+  ]
+}

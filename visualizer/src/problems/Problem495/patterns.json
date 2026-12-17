@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Overlap clipping",
-      "text": "Each event adds the smaller of the duration and the gap to the next event.",
-      "subpatterns": []
+      "text": "Each attack contributes the smaller of the effect duration and the gap until the next attack, since a new attack resets the timer.",
+      "subpatterns": [
+        {
+          "name": "Zero duration",
+          "text": "When the duration is zero every contribution is zero, which the min rule handles naturally."
+        }
+      ]
     },
     {
       "name": "Linear sweep",
-      "text": "Process sorted times once, adding the full duration for the last.",
-      "subpatterns": []
+      "text": "Walk the sorted attack times once, clipping each contribution, and add the full duration for the final attack.",
+      "subpatterns": [
+        {
+          "name": "Empty input",
+          "text": "With no attacks the total is zero, so guard the final addition."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Mark each second",
-      "text": "Slow."
+      "text": "Marking every affected second in a set is slow when durations are large."
+    },
+    {
+      "name": "Merge intervals",
+      "text": "Treating each attack as an interval and merging overlaps works but is more machinery than needed."
     },
     {
       "name": "Overlap clipping",
-      "text": "Add min(duration, gap)."
+      "text": "Adding the minimum of duration and gap captures the overlap directly."
     },
     {
       "name": "Linear sweep",
-      "text": "One pass."
+      "text": "A single pass over the times with the final full duration gives the answer in linear time."
     }
   ]
 }

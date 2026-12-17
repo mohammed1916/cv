@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2941",
+  "similar": [
+    {
+      "number": 2447,
+      "title": "Number of Subarrays With GCD Equal to K",
+      "relation": "similar_to",
+      "pattern": "few distinct gcd values over subarrays ending at an index"
+    }
+  ]
+}

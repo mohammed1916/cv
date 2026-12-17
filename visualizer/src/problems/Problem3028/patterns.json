@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3028",
+  "patterns": [
+    {
+      "name": "Running position sum",
+      "text": "Accumulate the moves into a running position and count how many times that total returns to exactly zero.",
+      "subpatterns": [
+        {
+          "name": "Check after each full move",
+          "text": "Only the position after a whole move matters, so crossings mid-move are ignored."
+        }
+      ]
+    },
+    {
+      "name": "Signed steps",
+      "text": "Treat positive values as moves right and negative values as moves left so one addition handles both directions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate unit steps",
+      "text": "Walking each move one cell at a time works but counts mid-move crossings incorrectly."
+    },
+    {
+      "name": "Sum whole moves",
+      "text": "Adding each full move to a running total and checking zero matches the rule in linear time."
+    }
+  ]
+}

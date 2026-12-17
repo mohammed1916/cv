@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Normalize first",
-      "text": "Strip separators and uppercase before grouping.",
-      "subpatterns": []
+      "text": "Remove every dash and convert letters to uppercase so grouping works on a clean sequence of characters.",
+      "subpatterns": [
+        {
+          "name": "All-dash input",
+          "text": "If nothing remains after stripping, return an empty string rather than a lone separator."
+        }
+      ]
     },
     {
       "name": "Group from the end",
-      "text": "Form fixed-size groups from the right so only the first group may be short.",
-      "subpatterns": []
+      "text": "Form fixed-size groups starting from the right so that only the leftmost group may be shorter than the rest.",
+      "subpatterns": [
+        {
+          "name": "First group length",
+          "text": "The first group's length is the remainder of the cleaned length divided by the group size, when nonzero."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Process in place",
-      "text": "Complex."
+      "text": "Inserting dashes while scanning the original string is fiddly because original dashes shift positions."
     },
     {
       "name": "Normalize first",
-      "text": "Remove dashes and uppercase."
+      "text": "Cleaning the string first separates character cleanup from grouping logic."
     },
     {
       "name": "Group from the end",
-      "text": "First group can be shorter."
+      "text": "Counting from the right fixes the group boundaries so only the first group is short."
+    },
+    {
+      "name": "Build with a list",
+      "text": "Appending pieces to a list and joining once avoids quadratic string concatenation."
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3050",
+  "patterns": [
+    {
+      "name": "Self-join for combinations",
+      "text": "Join the toppings table with itself three times using strictly increasing names so each unordered triple appears once.",
+      "subpatterns": [
+        {
+          "name": "Ordering condition",
+          "text": "Requiring name1 < name2 < name3 removes duplicates and permutations."
+        }
+      ]
+    },
+    {
+      "name": "Cost summation and ordering",
+      "text": "Sum the three costs, round to two decimals, and order by total descending then by the topping names ascending.",
+      "subpatterns": [
+        {
+          "name": "Tie-breaking",
+          "text": "Alphabetical order of the names resolves equal totals."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cross join all rows",
+      "text": "A plain triple cross join produces repeated and permuted combinations."
+    },
+    {
+      "name": "Add strict ordering",
+      "text": "Strict inequalities on names keep exactly one row per combination."
+    },
+    {
+      "name": "Aggregate and sort",
+      "text": "Summing, rounding and sorting produces the required report."
+    }
+  ]
+}

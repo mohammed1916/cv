@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Clear lowest bit",
-      "text": "n & (n-1) is zero exactly when n has a single set bit.",
+      "text": "A positive power of two has exactly one set bit, so clearing the lowest set bit with n and n minus one must leave zero.",
       "subpatterns": [
         {
           "name": "Single set bit",
-          "text": "Powers of two have exactly one bit."
+          "text": "The expression n and n minus one removes exactly the rightmost set bit."
         }
       ]
     },
     {
       "name": "Positivity guard",
-      "text": "Non-positive values are never powers of two.",
-      "subpatterns": []
+      "text": "Zero and negative numbers are never powers of two, so they must be rejected before applying the bit test.",
+      "subpatterns": [
+        {
+          "name": "Guard before test",
+          "text": "Check that n is greater than zero first because the bit trick misfires on zero."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Repeated division",
-      "text": "Loop until odd."
+      "text": "Repeatedly dividing by two until the number is odd takes logarithmic time."
     },
     {
       "name": "Clear lowest bit",
-      "text": "One check."
+      "text": "A single bit operation checks for exactly one set bit in constant time."
     },
     {
       "name": "Positivity guard",
-      "text": "Exclude zero and negatives."
+      "text": "Adding a positivity guard excludes zero and negative inputs that would otherwise pass incorrectly."
     }
   ]
 }

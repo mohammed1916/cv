@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2849",
+  "patterns": [
+    {
+      "name": "Chebyshev distance",
+      "text": "With eight-direction moves the fewest steps is the larger of the horizontal and vertical gaps.",
+      "subpatterns": [
+        {
+          "name": "Waste time freely",
+          "text": "Extra seconds can be absorbed by stepping away and back, so any time at least the distance works."
+        }
+      ]
+    },
+    {
+      "name": "Same-cell edge case",
+      "text": "When start equals finish, exactly one second is impossible because you must move and cannot return in one step.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Breadth-first search",
+      "text": "Searching the grid is impossible with huge coordinates."
+    },
+    {
+      "name": "Compare with distance",
+      "text": "Checking time against the Chebyshev distance answers nearly every case."
+    },
+    {
+      "name": "Handle the special case",
+      "text": "Rejecting time one at the same cell finishes the rule."
+    }
+  ]
+}

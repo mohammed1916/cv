@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2432",
+  "similar": [
+    {
+      "number": 1629,
+      "title": "Slowest Key",
+      "relation": "similar_to",
+      "pattern": "longest gap between consecutive timestamps"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2828",
+  "patterns": [
+    {
+      "name": "First-character assembly",
+      "text": "Take the first letter of each word in order and compare the result with the candidate string.",
+      "subpatterns": [
+        {
+          "name": "Length guard",
+          "text": "Different lengths mean an immediate false before any letters are compared."
+        }
+      ]
+    },
+    {
+      "name": "Early exit comparison",
+      "text": "Compare letter by letter while walking the words so the first mismatch stops the work.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build then compare",
+      "text": "Joining all first letters and comparing strings is simple and correct."
+    },
+    {
+      "name": "Compare in place",
+      "text": "Checking lengths first and then each position avoids building an extra string."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2907",
+  "patterns": [
+    {
+      "name": "Fix the middle element",
+      "text": "For each middle index, find the best-profit item to its left with a smaller price and the best to its right with a larger price.",
+      "subpatterns": [
+        {
+          "name": "Direct scans per middle",
+          "text": "With small input, two linear scans per middle index give a quadratic but sufficient algorithm."
+        }
+      ]
+    },
+    {
+      "name": "Missing side handling",
+      "text": "If either side has no valid partner the middle index is skipped, and minus one is returned when no triplet exists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Three nested loops",
+      "text": "Trying every triplet is cubic and only works for tiny arrays."
+    },
+    {
+      "name": "Fix the middle",
+      "text": "Choosing the middle and scanning each side separately reduces the work to quadratic."
+    },
+    {
+      "name": "Indexed structure",
+      "text": "A Fenwick tree over prices answers the side queries in logarithmic time, which the harder version needs."
+    }
+  ]
+}

@@ -29,7 +29,7 @@
     },
     {
       "name": "Build reversed",
-      "text": "Appending then reversing once keeps construction linear."
+      "text": "Appending digits to a buffer and reversing it once at the end keeps construction linear."
     }
   ]
 }

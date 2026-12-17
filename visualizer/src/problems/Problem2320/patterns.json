@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2320",
+  "patterns": [
+    {
+      "name": "Fibonacci-style no-adjacent DP",
+      "text": "Ways to place houses on one side follow last-empty and last-occupied states, giving Fibonacci growth.",
+      "subpatterns": [
+        {
+          "name": "Two-state recurrence",
+          "text": "An empty plot can follow anything while an occupied plot must follow an empty one."
+        }
+      ]
+    },
+    {
+      "name": "Independence of sides",
+      "text": "The two street sides do not interact, so the answer is the one-side count squared modulo the prime."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate placements",
+      "text": "Trying every subset per side is exponential."
+    },
+    {
+      "name": "One-side DP",
+      "text": "Two rolling states count valid placements linearly."
+    },
+    {
+      "name": "Square for both sides",
+      "text": "Recognising independence multiplies the two sides directly."
+    }
+  ]
+}

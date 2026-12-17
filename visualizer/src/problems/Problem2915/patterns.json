@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2915",
+  "patterns": [
+    {
+      "name": "0/1 knapsack on length",
+      "text": "Let best of s be the longest subsequence summing to s, updating sums from high to low as each element is processed.",
+      "subpatterns": [
+        {
+          "name": "Reverse sum loop",
+          "text": "Iterating sums downwards ensures each element is used at most once."
+        },
+        {
+          "name": "Unreachable marker",
+          "text": "Sums that cannot be formed stay at minus infinity so they are never extended."
+        }
+      ]
+    },
+    {
+      "name": "Target lookup",
+      "text": "After all elements, read the value at the target sum and return minus one if it is still unreachable.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Trying all subsequences is exponential."
+    },
+    {
+      "name": "Memoised recursion",
+      "text": "Caching on index and remaining sum turns the search into polynomial time."
+    },
+    {
+      "name": "One-dimensional table",
+      "text": "A bottom-up array over sums with a reverse loop uses linear space."
+    }
+  ]
+}

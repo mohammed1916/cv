@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2943",
+  "patterns": [
+    {
+      "name": "Longest consecutive removed bars",
+      "text": "Removing consecutive bars merges gaps, so the largest opening in one direction is one more than the longest run.",
+      "subpatterns": [
+        {
+          "name": "Sort and run count",
+          "text": "Sorting removable bars and counting consecutive runs yields that maximum."
+        }
+      ]
+    },
+    {
+      "name": "Independent dimensions",
+      "text": "Horizontal and vertical openings are chosen independently, and the square side is the smaller of the two.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Choosing removal subsets explicitly is exponential."
+    },
+    {
+      "name": "Run insight",
+      "text": "Only a consecutive run of removed bars creates a single larger gap."
+    },
+    {
+      "name": "Sort both lists",
+      "text": "Sorting each list and taking the min of the two longest runs plus one gives the area quickly."
+    }
+  ]
+}

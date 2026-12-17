@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2823",
+  "patterns": [
+    {
+      "name": "Recursive filtering",
+      "text": "Descend into nested objects and arrays, apply the predicate to leaf values, and rebuild only the parts that survive.",
+      "subpatterns": [
+        {
+          "name": "Drop empty containers",
+          "text": "After filtering, an object or array with nothing left is removed entirely."
+        }
+      ]
+    },
+    {
+      "name": "Undefined as removal signal",
+      "text": "Returning undefined from the helper tells the parent to omit that key or element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter top level only",
+      "text": "Filtering only the outer layer misses nested values."
+    },
+    {
+      "name": "Recursive filter",
+      "text": "Recursing into each container applies the predicate at every leaf."
+    },
+    {
+      "name": "Prune empty results",
+      "text": "Signalling empty containers as removed produces the final deep-filtered structure."
+    }
+  ]
+}

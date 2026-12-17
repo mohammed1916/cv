@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Kahn's algorithm",
-      "text": "Repeatedly remove zero in-degree nodes; leftovers indicate a cycle.",
+      "text": "Compute in-degrees, repeatedly remove courses with no remaining prerequisites, and report a cycle if some courses are never removed.",
       "subpatterns": [
         {
           "name": "Zero in-degree first",
-          "text": "Process courses with no prerequisites."
+          "text": "Only courses whose prerequisites are all taken enter the queue."
+        },
+        {
+          "name": "Processed count",
+          "text": "Finishing all courses means the processed count equals the course total."
         }
       ]
     },
     {
       "name": "DFS colouring",
-      "text": "A back edge to a node on the current stack proves a cycle.",
-      "subpatterns": []
+      "text": "Colour nodes unvisited, visiting or done during DFS; reaching a visiting node again is a back edge that proves a cycle.",
+      "subpatterns": [
+        {
+          "name": "Three-state marks",
+          "text": "The done state lets later searches skip finished subgraphs quickly."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all orders",
-      "text": "Factorial."
+      "text": "Checking every permutation of courses for validity takes factorial time."
     },
     {
       "name": "DFS colouring",
-      "text": "Detect a back edge."
+      "text": "Depth-first search with state marks finds a cycle in linear time."
     },
     {
       "name": "Kahn's queue",
-      "text": "Count processed nodes."
+      "text": "Removing zero in-degree nodes gives the same answer iteratively without recursion depth limits."
     }
   ]
 }

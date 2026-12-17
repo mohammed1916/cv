@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2341",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Count each value, since pairs only form between equal numbers.",
+      "subpatterns": [
+        {
+          "name": "Pairs and leftovers",
+          "text": "Each count contributes count divided by two pairs and count modulo two leftovers."
+        }
+      ]
+    },
+    {
+      "name": "Parity toggle alternative",
+      "text": "A set toggling membership forms a pair whenever a value is seen for the second time."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove pairs repeatedly",
+      "text": "Searching for and deleting equal pairs is quadratic."
+    },
+    {
+      "name": "Count frequencies",
+      "text": "A hash map or fixed array reveals pairs per value at once."
+    },
+    {
+      "name": "Sum both parts",
+      "text": "Adding pairs and leftovers over all values answers in one pass."
+    }
+  ]
+}

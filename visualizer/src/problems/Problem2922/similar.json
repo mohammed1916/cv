@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2922",
+  "similar": [
+    {
+      "number": 1159,
+      "title": "Market Analysis II",
+      "relation": "similar_to",
+      "pattern": "joining orders with sellers and items to test a per-seller property"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2401",
+  "patterns": [
+    {
+      "name": "Sliding window",
+      "text": "Grow the window to the right and shrink from the left whenever the new value would break the pairwise-AND-zero rule.",
+      "subpatterns": [
+        {
+          "name": "Bitmask of used bits",
+          "text": "Keep the OR of the window so a conflict is a single AND check against the incoming value."
+        },
+        {
+          "name": "XOR removal",
+          "text": "Remove the left value from the mask with XOR because its bits are disjoint from the rest."
+        }
+      ]
+    },
+    {
+      "name": "Bit disjointness",
+      "text": "Pairwise AND being zero means every set bit belongs to at most one element, so the window can hold at most about thirty values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Testing all pairs inside every subarray is cubic and far too slow for large inputs."
+    },
+    {
+      "name": "Extend from each start",
+      "text": "Stopping at the first conflict per start index is quadratic because starts are not reused."
+    },
+    {
+      "name": "Window with OR mask",
+      "text": "A two-pointer window with a running OR mask gives a linear scan with constant-time conflict checks."
+    }
+  ]
+}

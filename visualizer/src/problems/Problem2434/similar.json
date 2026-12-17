@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2434",
+  "similar": [
+    {
+      "number": 316,
+      "title": "Remove Duplicate Letters",
+      "relation": "similar_to",
+      "pattern": "lexicographic greedy with a stack"
+    },
+    {
+      "number": 946,
+      "title": "Validate Stack Sequences",
+      "relation": "similar_to",
+      "pattern": "simulate push and pop order"
+    }
+  ]
+}

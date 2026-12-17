@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Sort by start",
-      "text": "Ordering intervals makes any overlap appear between neighbours.",
+      "text": "Ordering intervals by start time guarantees that any overlap appears between neighbouring intervals.",
       "subpatterns": [
         {
           "name": "Sort by start",
-          "text": "Overlaps become adjacent."
+          "text": "After sorting, only adjacent pairs need checking."
         }
       ]
     },
     {
       "name": "Adjacent check",
-      "text": "Compare each start with the previous end to detect a conflict.",
-      "subpatterns": []
+      "text": "Compare each start with the previous interval's end and report a conflict as soon as a start is earlier than that end.",
+      "subpatterns": [
+        {
+          "name": "Touching endpoints",
+          "text": "A meeting starting exactly when another ends does not count as an overlap."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Pairwise check",
-      "text": "Quadratic."
+      "text": "Comparing every pair of meetings is correct but quadratic."
     },
     {
       "name": "Sort by start",
-      "text": "n log n."
+      "text": "Sorting reduces the overlap question to neighbouring intervals in n log n time."
     },
     {
       "name": "Adjacent check",
-      "text": "Compare neighbours."
+      "text": "A single scan over sorted neighbours detects any conflict."
     }
   ]
 }

@@ -4,32 +4,49 @@
   "patterns": [
     {
       "name": "Backtracking with pruning",
-      "text": "Place largest sticks first and skip identical side states.",
+      "text": "Assign each stick to one of four sides recursively, abandoning any branch where a side would exceed a quarter of the total length.",
       "subpatterns": [
         {
           "name": "Sort descending",
-          "text": "Big sticks fail early."
+          "text": "Placing the longest sticks first makes overflowing branches fail near the root of the search."
+        },
+        {
+          "name": "Skip equal side states",
+          "text": "If two sides currently hold the same length, trying the stick on the second is redundant and can be skipped."
+        },
+        {
+          "name": "Total divisibility check",
+          "text": "Reject immediately when the total is not divisible by four or the longest stick exceeds a side."
         }
       ]
     },
     {
       "name": "Bitmask DP",
-      "text": "Track used sticks as a mask and the fill of the current side.",
-      "subpatterns": []
+      "text": "Represent which sticks are used as a bitmask, and since the used sum determines how full the current side is, each mask needs to be solved only once.",
+      "subpatterns": [
+        {
+          "name": "Fill modulo side",
+          "text": "The remainder of the used sum modulo the side length tells how much of the current side is filled."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try every assignment",
-      "text": "Exponential."
+      "text": "Giving each stick one of four sides explores four to the power of n assignments."
     },
     {
-      "name": "Backtracking with pruning",
-      "text": "Skip equal side sums."
+      "name": "Prune overflow",
+      "text": "Cutting branches that exceed the side length removes most impossible assignments early."
+    },
+    {
+      "name": "Sort and dedupe sides",
+      "text": "Ordering sticks descending and skipping equal side sums removes symmetric repetitions of the same search."
     },
     {
       "name": "Bitmask DP",
-      "text": "Memoise used sets."
+      "text": "Memoising on the used-stick mask guarantees polynomial work per subset instead of re-exploring states."
     }
   ]
 }

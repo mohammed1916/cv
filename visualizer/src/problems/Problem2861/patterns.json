@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2861",
+  "patterns": [
+    {
+      "name": "Binary search on answer",
+      "text": "The number of alloys is monotone feasible, so binary search the largest count the budget allows.",
+      "subpatterns": [
+        {
+          "name": "Feasibility cost function",
+          "text": "For a target count, the cost is the sum over metals of missing units times price."
+        }
+      ]
+    },
+    {
+      "name": "Independent machine evaluation",
+      "text": "Each machine is evaluated separately and the best result across machines is the answer."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Increment the count",
+      "text": "Increasing the alloy count one at a time until the budget fails is too slow for large budgets."
+    },
+    {
+      "name": "Binary search per machine",
+      "text": "Searching the count with a cost check makes each machine logarithmic in the range."
+    },
+    {
+      "name": "Take the maximum",
+      "text": "Running the search for every machine and keeping the best gives the final answer."
+    }
+  ]
+}

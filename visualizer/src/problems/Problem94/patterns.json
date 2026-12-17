@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Recursive inorder is simple."
+      "text": "Recursive inorder traversal is the simplest correct version but uses call-stack depth."
     },
     {
       "name": "Explicit stack",
-      "text": "An iterative stack avoids call depth."
+      "text": "An explicit stack that pushes the left spine then pops and moves right replays recursion in a loop."
     },
     {
       "name": "Morris traversal",
-      "text": "Temporary threads give constant space."
+      "text": "Morris traversal threads temporary links to predecessors and achieves constant extra space."
     }
   ]
 }

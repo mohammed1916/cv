@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3019",
+  "patterns": [
+    {
+      "name": "Adjacent comparison",
+      "text": "Scan neighbouring characters and count positions where the letter differs.",
+      "subpatterns": [
+        {
+          "name": "Case-insensitive compare",
+          "text": "Lower-casing both characters first ignores shift changes."
+        }
+      ]
+    },
+    {
+      "name": "Empty and single input",
+      "text": "A one-character string has no transitions, so the count starts at zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare raw characters",
+      "text": "Direct comparison wrongly counts case changes as key changes."
+    },
+    {
+      "name": "Normalise case",
+      "text": "Comparing lower-cased neighbours gives the correct count in one pass."
+    }
+  ]
+}

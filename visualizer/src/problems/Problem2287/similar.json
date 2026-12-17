@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2287",
+  "similar": [
+    {
+      "number": 1189,
+      "title": "Maximum Number of Balloons",
+      "relation": "variation_of",
+      "pattern": "copies limited by scarcest letter"
+    }
+  ]
+}

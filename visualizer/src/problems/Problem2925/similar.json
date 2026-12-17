@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2925",
+  "similar": [
+    {
+      "number": 337,
+      "title": "House Robber III",
+      "relation": "similar_to",
+      "pattern": "tree DP deciding per node"
+    },
+    {
+      "number": 2920,
+      "title": "Maximum Points After Collecting Coins From All Nodes",
+      "relation": "similar_to",
+      "pattern": "subtree DP with take-or-keep choices"
+    }
+  ]
+}

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Chunked reading",
-      "text": "Pull fixed-size blocks and copy only what is still needed.",
+      "text": "Pull fixed blocks of four characters from the source and copy only as many as are still needed.",
       "subpatterns": [
         {
           "name": "Copy from chunk",
-          "text": "Copy up to the remaining needed characters."
+          "text": "Copy the smaller of the block size returned and the remaining quota."
+        },
+        {
+          "name": "Track total copied",
+          "text": "A running count tells where to write next in the destination buffer."
         }
       ]
     },
     {
       "name": "Early stop",
-      "text": "Stop when the source returns a short block or the quota is met.",
-      "subpatterns": []
+      "text": "Stop as soon as the source returns a short block or the requested number of characters has been copied.",
+      "subpatterns": [
+        {
+          "name": "Short block means end",
+          "text": "Fewer than four characters returned signals that the file has ended."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Read all",
-      "text": "Reading everything wastes calls."
+      "text": "Reading the entire file before copying wastes calls and memory when only a few characters are needed."
     },
     {
       "name": "Chunked reads",
-      "text": "Read in blocks of four."
+      "text": "Reading in blocks of four and copying as you go matches the provided API directly."
     },
     {
       "name": "Early stop",
-      "text": "Stop at end of file or once enough."
+      "text": "Stopping at end of file or once the quota is met avoids extra calls and overflow of the destination."
     }
   ]
 }

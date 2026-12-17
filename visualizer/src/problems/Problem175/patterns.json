@@ -4,32 +4,32 @@
   "patterns": [
     {
       "name": "Left outer join",
-      "text": "Keep every row from the main table even without a match.",
+      "text": "Join the person table to the address table with a left join on the person id, keeping every person even when no address exists.",
       "subpatterns": [
         {
           "name": "Keep all people",
-          "text": "A left join keeps unmatched rows."
+          "text": "A left join keeps each row of the left table regardless of whether the right side matches."
         }
       ]
     },
     {
       "name": "Null for missing",
-      "text": "Unmatched columns appear as nulls.",
+      "text": "When a person has no matching address row, the city and state columns come back as nulls instead of the person disappearing.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Inner join",
-      "text": "Drops people without an address."
+      "text": "An inner join drops every person who has no address row."
     },
     {
       "name": "Left join",
-      "text": "Preserves all rows."
+      "text": "Switching to a left join preserves all people from the main table."
     },
     {
-      "name": "Null columns",
-      "text": "Missing data appears as null."
+      "name": "Accept nulls",
+      "text": "Letting unmatched address columns appear as nulls produces exactly the required output."
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2982",
+  "patterns": [
+    {
+      "name": "Top three runs per character",
+      "text": "For each letter keep the three longest maximal runs, because the answer only depends on those lengths.",
+      "subpatterns": [
+        {
+          "name": "Case analysis on runs",
+          "text": "Candidates are longest minus two, min of longest minus one and second, and the third longest."
+        },
+        {
+          "name": "Fixed-size heap",
+          "text": "Maintain only three values per letter while scanning runs."
+        }
+      ]
+    },
+    {
+      "name": "Run-length scan",
+      "text": "Compress the string into maximal runs in one pass to obtain the lengths that feed the case analysis."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count every uniform substring",
+      "text": "The map-based approach from the easier version is quadratic and too slow here."
+    },
+    {
+      "name": "Group by maximal runs",
+      "text": "A run of length L contains L - k + 1 copies of length k, so runs summarize all occurrences."
+    },
+    {
+      "name": "Use top three lengths",
+      "text": "Combine the three largest runs per letter with simple formulas to get the answer in linear time."
+    }
+  ]
+}

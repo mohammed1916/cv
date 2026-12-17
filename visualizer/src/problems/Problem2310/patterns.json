@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2310",
+  "patterns": [
+    {
+      "name": "Units-digit arithmetic",
+      "text": "Only the last digit of each chosen number matters for the last digit of the sum, so try counts of numbers and compare k times count modulo 10 to the target digit.",
+      "subpatterns": [
+        {
+          "name": "Cycle of at most ten",
+          "text": "The units digit of k times count repeats within ten counts, so only counts one to ten need checking."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility bound and zero case",
+      "text": "A zero target needs no numbers, and a count is valid only if k times count does not exceed the target."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Knapsack over numbers",
+      "text": "A coin-change style DP over all numbers ending in k works but is unnecessary."
+    },
+    {
+      "name": "Units digit insight",
+      "text": "Observing that larger digits can be absorbed reduces the problem to matching the last digit."
+    },
+    {
+      "name": "Check counts one to ten",
+      "text": "Testing a bounded number of counts gives a constant-time answer."
+    }
+  ]
+}

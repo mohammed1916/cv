@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2263",
+  "patterns": [
+    {
+      "name": "Slope trick with heap",
+      "text": "Process values left to right with a max-heap; when the new value is smaller than the max, pay the gap and replace the max with it.",
+      "subpatterns": [
+        {
+          "name": "Run both directions",
+          "text": "Compute the cost for non-decreasing and for the reversed array, then take the smaller."
+        }
+      ]
+    },
+    {
+      "name": "DP over value targets",
+      "text": "Alternatively let dp over sorted distinct values store the cheapest cost ending at each value, using prefix minima.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Value DP",
+      "text": "Trying each target value per index with prefix minima gives a quadratic but clear solution."
+    },
+    {
+      "name": "Heap-based slope trick",
+      "text": "The heap formulation keeps only the breakpoints and runs in n log n time."
+    },
+    {
+      "name": "Both orientations",
+      "text": "Running the same routine on the reversed array covers the non-increasing case."
+    }
+  ]
+}

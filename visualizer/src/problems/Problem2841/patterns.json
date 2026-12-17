@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2841",
+  "patterns": [
+    {
+      "name": "Fixed-size sliding window",
+      "text": "Slide a window of length k, keeping its running sum and a frequency map.",
+      "subpatterns": [
+        {
+          "name": "Distinct counter",
+          "text": "Increase the distinct count when a value's frequency rises from zero and decrease it when it falls to zero."
+        }
+      ]
+    },
+    {
+      "name": "Threshold filter",
+      "text": "Only windows with at least m distinct values may update the answer, which stays zero if none qualify.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each window",
+      "text": "Summing and counting distinct values for every window costs k each time."
+    },
+    {
+      "name": "Incremental window",
+      "text": "Adding the new element and removing the old one keeps both sum and distinct count current in constant time."
+    }
+  ]
+}

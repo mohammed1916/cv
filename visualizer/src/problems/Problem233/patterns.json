@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Per-position counting",
-      "text": "Count ones contributed at each decimal place using high, current and low parts.",
+      "text": "For each decimal position, count how many numbers up to n have a one there using the higher digits, current digit and lower digits.",
       "subpatterns": [
         {
           "name": "Count per place",
-          "text": "Count ones at each digit position."
+          "text": "Split n into the part above, the digit at, and the part below the current position."
+        },
+        {
+          "name": "Current digit cases",
+          "text": "Handle digit zero, one, and greater than one separately because they contribute different partial counts."
         }
       ]
     },
     {
       "name": "Digit DP",
-      "text": "Walk digits with a tight flag to count occurrences.",
-      "subpatterns": []
+      "text": "A digit dynamic programme over positions with a tight flag counts ones generally and extends to other digit-counting questions.",
+      "subpatterns": [
+        {
+          "name": "Tight bound flag",
+          "text": "Track whether the prefix so far equals n's prefix to limit the next digit."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Count each number",
-      "text": "Linear in n."
+      "text": "Counting ones in every number from one to n takes time proportional to n, which is too slow."
     },
     {
       "name": "Per-position counting",
-      "text": "Logarithmic."
+      "text": "Counting contributions per digit position reduces the work to the number of digits."
     },
     {
       "name": "Digit DP",
-      "text": "General digit method."
+      "text": "A digit dynamic programme generalises the same idea to any digit-count question."
     }
   ]
 }

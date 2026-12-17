@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "2338",
+  "patterns": [
+    {
+      "name": "Distinct-value chains",
+      "text": "Group ideal arrays by the strictly increasing chain of distinct values, which has length at most about fourteen.",
+      "subpatterns": [
+        {
+          "name": "Chain DP over divisors",
+          "text": "Count chains of each length ending at each value by extending through multiples."
+        }
+      ]
+    },
+    {
+      "name": "Stars and bars placement",
+      "text": "A chain of k distinct values fits into n positions in C(n-1, k-1) ways because each value starts a new block.",
+      "subpatterns": [
+        {
+          "name": "Prime exponent view",
+          "text": "Equivalently, each prime exponent is split across positions with its own binomial count."
+        }
+      ]
+    },
+    {
+      "name": "Modular combinatorics",
+      "text": "Precompute factorials and inverse factorials modulo the prime to evaluate binomials quickly."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force arrays",
+      "text": "Enumerating arrays of length n is impossible for large n."
+    },
+    {
+      "name": "DP on last value and length",
+      "text": "A DP over every position is correct but quadratic in n."
+    },
+    {
+      "name": "Short distinct chains",
+      "text": "Strict growth by doubling bounds the number of distinct values, shrinking the state."
+    },
+    {
+      "name": "Combine with binomials",
+      "text": "Multiplying chain counts by placement counts gives the full answer quickly."
+    }
+  ]
+}

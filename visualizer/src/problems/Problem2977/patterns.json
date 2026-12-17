@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "2977",
+  "patterns": [
+    {
+      "name": "Shortest paths over string nodes",
+      "text": "Map every distinct rule string to an id and run all-pairs shortest paths within each group of equal-length strings.",
+      "subpatterns": [
+        {
+          "name": "Group by length",
+          "text": "Conversions only link strings of the same length, so separate distance tables keep the work small."
+        },
+        {
+          "name": "Hashing substrings",
+          "text": "Trie or rolling hash lookup identifies which rule string a substring matches."
+        }
+      ]
+    },
+    {
+      "name": "Prefix DP over the source",
+      "text": "Let dp[i] be the cheapest cost to convert the first i characters, extending either by a matching free character or by converting a substring.",
+      "subpatterns": [
+        {
+          "name": "Equal-character extension",
+          "text": "If the characters already match, dp can advance by one at no cost."
+        },
+        {
+          "name": "Substring jump",
+          "text": "For each rule length, convert the substring ending here using the precomputed distance."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Character-only view",
+      "text": "Converting letter by letter fails because rules operate on whole substrings that cannot be split."
+    },
+    {
+      "name": "Distances between rule strings",
+      "text": "Compute shortest conversion cost between rule strings of equal length using Floyd-Warshall per group."
+    },
+    {
+      "name": "Prefix DP with substring jumps",
+      "text": "Combine free matching steps and substring conversions in a dp over prefix lengths to get the optimum."
+    }
+  ]
+}

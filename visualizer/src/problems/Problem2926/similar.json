@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2926",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "DP over values with ordered index structure"
+    },
+    {
+      "number": 1626,
+      "title": "Best Team With No Conflicts",
+      "relation": "similar_to",
+      "pattern": "sorted-key max-sum DP"
+    }
+  ]
+}

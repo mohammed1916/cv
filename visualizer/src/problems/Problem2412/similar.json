@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2412",
+  "similar": [
+    {
+      "number": 134,
+      "title": "Gas Station",
+      "relation": "similar_to",
+      "pattern": "minimum starting resource over a sequence"
+    },
+    {
+      "number": 174,
+      "title": "Dungeon Game",
+      "relation": "similar_to",
+      "pattern": "minimum initial amount to stay non-negative"
+    }
+  ]
+}

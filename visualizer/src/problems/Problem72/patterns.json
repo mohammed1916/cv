@@ -15,21 +15,26 @@
     {
       "name": "Trace back the choices",
       "text": "Walk back from the final cell along the choices that produced each value to recover the actual edit sequence.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Follow the minimum neighbour",
+          "text": "At each cell step to whichever neighbour produced its value, recording the matching operation."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Plain recursion",
-      "text": "Trying all edits is exponential."
+      "text": "Plain recursion that tries every insert, delete and replace at each position grows exponentially."
     },
     {
       "name": "Memoised recursion",
-      "text": "Caching prefix pairs makes it quadratic."
+      "text": "Memoising the cost for each pair of prefix lengths turns the recursion into quadratic work."
     },
     {
       "name": "Bottom-up table",
-      "text": "A filled table or rolling row gives the distance."
+      "text": "Filling the table bottom-up, or keeping one rolling row, gives the distance without recursion overhead."
     }
   ]
 }

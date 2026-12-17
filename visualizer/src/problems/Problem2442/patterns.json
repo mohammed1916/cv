@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2442",
+  "patterns": [
+    {
+      "name": "Digit reversal",
+      "text": "Reverse each number by repeatedly taking the last digit and appending it to a new value.",
+      "subpatterns": [
+        {
+          "name": "Trailing zeros",
+          "text": "Reversal drops trailing zeros, so 120 becomes 21 naturally."
+        }
+      ]
+    },
+    {
+      "name": "Distinct counting with a set",
+      "text": "Insert both every original value and its reversal into a set; its size is the answer, with palindromes counted once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the extended list",
+      "text": "Appending reversals and then counting duplicates by sorting works but needs extra passes."
+    },
+    {
+      "name": "Single set",
+      "text": "Inserting values and reversals directly into a set gives the count in linear time."
+    }
+  ]
+}

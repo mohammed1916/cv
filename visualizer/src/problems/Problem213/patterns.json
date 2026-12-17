@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Break the circle",
-      "text": "Solve two linear cases: excluding the first or excluding the last house.",
+      "text": "Because the first and last houses touch, solve the linear robber problem twice: once excluding the first house and once excluding the last.",
       "subpatterns": [
         {
           "name": "Exclude one end",
-          "text": "Solve without the first, then without the last."
+          "text": "Take the better of the two linear answers since at least one of the end houses must be skipped."
+        },
+        {
+          "name": "Single-house edge case",
+          "text": "With only one house, return its value directly because both ranges would be empty."
         }
       ]
     },
     {
       "name": "Rolling DP",
-      "text": "Keep only the best totals for the previous two positions.",
-      "subpatterns": []
+      "text": "Each linear run needs only the best totals for the previous two positions, so two rolling variables replace the full table.",
+      "subpatterns": [
+        {
+          "name": "Take or skip",
+          "text": "At each house choose the larger of skipping it or adding it to the total from two houses back."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Exponential."
+      "text": "Trying every subset of non-adjacent houses is exponential and ignores how decisions overlap."
     },
     {
       "name": "Two linear runs",
-      "text": "Break the circle."
+      "text": "Breaking the circle into two straight lines turns the problem into the known linear dynamic programme."
     },
     {
       "name": "Rolling DP",
-      "text": "Two variables per run."
+      "text": "Keeping only two running values per pass gives linear time with constant extra space."
     }
   ]
 }

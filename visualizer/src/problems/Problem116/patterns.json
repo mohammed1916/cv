@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Use built links",
-      "text": "Walk the current level via next pointers to wire the level below.",
+      "text": "Walk the current level through its already set next pointers to wire up the level directly below it.",
       "subpatterns": [
         {
           "name": "Use parent links",
-          "text": "Already linked parents connect children."
+          "text": "Because parents on one level are already linked, their children can be connected without any queue."
         }
       ]
     },
     {
       "name": "Perfect-tree shortcut",
-      "text": "Left child points to right child; right child points to the neighbour's left child.",
-      "subpatterns": []
+      "text": "In a perfect tree the left child points to the right child, and the right child points to the neighbour parent's left child.",
+      "subpatterns": [
+        {
+          "name": "Cross-parent link",
+          "text": "The link between cousins comes from the parent's next pointer, which reaches the adjacent subtree."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Level BFS",
-      "text": "A queue links each level."
+      "text": "A queue processes each level and links consecutive nodes, but it needs memory proportional to the widest level."
     },
     {
       "name": "Use next pointers",
-      "text": "Walking linked levels avoids the queue."
+      "text": "Walking each finished level through its next pointers replaces the queue as a way to visit nodes in order."
     },
     {
       "name": "Perfect-tree rule",
-      "text": "Children links follow directly in a perfect tree."
+      "text": "Because every parent has two children, the two fixed link rules finish the job in constant extra space."
     }
   ]
 }

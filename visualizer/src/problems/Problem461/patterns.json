@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "XOR differences",
-      "text": "XOR exposes exactly the bit positions that differ.",
+      "text": "XOR of the two numbers sets exactly the bit positions where they differ.",
       "subpatterns": []
     },
     {
       "name": "Count set bits",
-      "text": "Clear the lowest set bit repeatedly to count ones.",
-      "subpatterns": []
+      "text": "Count the ones in the XOR result by repeatedly clearing its lowest set bit.",
+      "subpatterns": [
+        {
+          "name": "Kernighan loop",
+          "text": "Using x & (x-1) runs once per set bit rather than once per bit position."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Compare bits one by one",
-      "text": "Works but verbose."
+      "text": "Shifting both numbers and comparing each bit works but is more verbose."
     },
     {
       "name": "XOR differences",
-      "text": "Set bits mark differences."
+      "text": "A single XOR gathers every difference into one integer."
     },
     {
       "name": "Count set bits",
-      "text": "Popcount the result."
+      "text": "Counting the ones in that integer gives the distance with very few operations."
     }
   ]
 }

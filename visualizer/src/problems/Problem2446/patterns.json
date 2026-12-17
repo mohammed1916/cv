@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2446",
+  "patterns": [
+    {
+      "name": "Interval overlap test",
+      "text": "Two closed intervals intersect exactly when each starts no later than the other ends.",
+      "subpatterns": [
+        {
+          "name": "Negated separation",
+          "text": "They are disjoint only if one ends strictly before the other starts."
+        }
+      ]
+    },
+    {
+      "name": "Time string comparison",
+      "text": "Fixed-width HH:MM strings compare correctly lexicographically, so no conversion to minutes is required.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert to minutes",
+      "text": "Turning both times into minutes makes the comparison obvious but adds parsing."
+    },
+    {
+      "name": "Compare strings directly",
+      "text": "Using the zero-padded format lets two string comparisons decide the answer."
+    }
+  ]
+}

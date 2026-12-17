@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Sum positive deltas",
-      "text": "Every upward day-to-day move can be captured.",
+      "text": "Every upward day-to-day move can be captured with unlimited trades, so the answer is the sum of all positive differences.",
       "subpatterns": [
         {
           "name": "Positive deltas",
-          "text": "Every daily rise contributes profit."
+          "text": "Each daily rise contributes its full amount, and any long rise equals the sum of its daily steps."
         }
       ]
     },
     {
       "name": "Hold/free states",
-      "text": "Two-state DP of holding or not holding a share.",
-      "subpatterns": []
+      "text": "A two-state DP tracks the best cash while holding a share and while holding nothing on each day.",
+      "subpatterns": [
+        {
+          "name": "State transitions",
+          "text": "Holding comes from holding yesterday or buying today, and free comes from free yesterday or selling today."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all trades",
-      "text": "Exhaustive search explodes."
+      "text": "Exhaustively choosing buy and sell days explodes exponentially with the number of days."
     },
     {
       "name": "Hold and free states",
-      "text": "A small DP tracks both."
+      "text": "A small DP with two states per day captures every legal trading choice in linear time."
     },
     {
       "name": "Sum gains",
-      "text": "Adding all positive differences is simplest."
+      "text": "Adding all positive consecutive differences gives the same result with even simpler reasoning."
     }
   ]
 }

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Compare with right end",
-      "text": "Compare mid to the right boundary to decide which half holds the drop point.",
+      "text": "Compare the middle value with the rightmost value of the window to tell which half contains the rotation drop.",
       "subpatterns": [
         {
           "name": "Compare with right end",
-          "text": "Mid above the right end means the minimum is right."
+          "text": "If mid is greater than the right end, the minimum lies strictly to the right of mid."
+        },
+        {
+          "name": "Keep mid as candidate",
+          "text": "Otherwise the minimum is at mid or to its left, so set the right bound to mid."
         }
       ]
     },
     {
       "name": "Shrinking binary search",
-      "text": "Keep the candidate inside the window until left meets right.",
-      "subpatterns": []
+      "text": "Keep the minimum inside the window at every step and stop when left meets right.",
+      "subpatterns": [
+        {
+          "name": "Loop while left below right",
+          "text": "Using a strict condition avoids infinite loops when the bounds converge."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Linear scan",
-      "text": "Finding the drop is linear."
+      "text": "Scanning for the drop point is correct but ignores the sorted structure and takes linear time."
     },
     {
       "name": "Binary search",
-      "text": "Compare mid with the right end."
+      "text": "Comparing mid with the right end tells which half holds the minimum, giving logarithmic time."
     },
     {
       "name": "Shrinking range",
-      "text": "Keep mid as candidate when it is smaller."
+      "text": "Keeping mid as a candidate rather than discarding it guarantees the window never loses the minimum."
     }
   ]
 }

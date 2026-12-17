@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2275",
+  "patterns": [
+    {
+      "name": "Per-bit counting",
+      "text": "An AND is nonzero exactly when some bit is set in every chosen number, so the answer is the largest count of numbers sharing one bit.",
+      "subpatterns": [
+        {
+          "name": "Fixed bit range",
+          "text": "Only about twenty-four bit positions need counting for the value range."
+        }
+      ]
+    },
+    {
+      "name": "Reduce subsets to a bit",
+      "text": "Instead of enumerating combinations, pick the bit first and take every number containing it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Checking every combination is exponential."
+    },
+    {
+      "name": "Fix a shared bit",
+      "text": "Realising a common bit is sufficient reduces the task to counting."
+    },
+    {
+      "name": "Count bits",
+      "text": "A single pass per bit gives linear time."
+    }
+  ]
+}

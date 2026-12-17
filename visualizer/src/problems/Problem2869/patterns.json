@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2869",
+  "patterns": [
+    {
+      "name": "Reverse scan with a set",
+      "text": "Removing from the end, track which of the target values 1..k have been collected.",
+      "subpatterns": [
+        {
+          "name": "Stop when complete",
+          "text": "The answer is the number of removals when the set reaches size k."
+        }
+      ]
+    },
+    {
+      "name": "Ignore irrelevant values",
+      "text": "Values larger than k still cost an operation but do not change the collected set."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate with rescans",
+      "text": "Checking all of 1..k after each removal is quadratic in k."
+    },
+    {
+      "name": "Hash set counting",
+      "text": "Maintaining a set and comparing its size to k gives a single linear pass."
+    }
+  ]
+}

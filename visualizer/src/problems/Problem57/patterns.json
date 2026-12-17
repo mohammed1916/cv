@@ -15,21 +15,26 @@
     {
       "name": "Exploit sorted order",
       "text": "Because the input is already sorted and disjoint, one linear pass is enough and no re-sorting is needed.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Grow the new interval",
+          "text": "Absorb each overlapping interval by taking the minimum start and maximum end."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Append and re-merge",
-      "text": "Adding and sorting again ignores the sorted input."
+      "text": "Appending the new interval and sorting and merging again ignores that the input is already sorted."
     },
     {
       "name": "Three-phase sweep",
-      "text": "Separate phases handle each region."
+      "text": "Splitting the work into before, overlapping and after phases handles each region with simple rules."
     },
     {
       "name": "One linear pass",
-      "text": "The phases fit into a single scan."
+      "text": "Running the three phases inside one linear scan gives the result without any sorting at all."
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2297",
+  "similar": [
+    {
+      "number": 1696,
+      "title": "Jump Game VI",
+      "relation": "similar_to",
+      "pattern": "DP over reachable jumps"
+    },
+    {
+      "number": 496,
+      "title": "Next Greater Element I",
+      "relation": "similar_to",
+      "pattern": "monotonic stack for next larger or smaller"
+    }
+  ]
+}

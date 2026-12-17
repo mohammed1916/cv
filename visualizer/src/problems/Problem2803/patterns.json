@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2803",
+  "patterns": [
+    {
+      "name": "Generator functions",
+      "text": "A generator yields each value lazily so the caller pulls results one at a time instead of receiving a full array.",
+      "subpatterns": [
+        {
+          "name": "Running accumulator",
+          "text": "Keeping the current product between yields avoids recomputing each factorial from scratch."
+        }
+      ]
+    },
+    {
+      "name": "Base-case handling",
+      "text": "Zero factorial is one, so the input zero must still yield a single value before the generator finishes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Return an array",
+      "text": "Computing every factorial into an array works but loses laziness and wastes memory for unused values."
+    },
+    {
+      "name": "Recompute per yield",
+      "text": "Yielding each factorial computed from scratch is lazy but repeats multiplication work."
+    },
+    {
+      "name": "Yield a running product",
+      "text": "Multiplying the stored product by the next index on each step yields every factorial in constant time each."
+    }
+  ]
+}

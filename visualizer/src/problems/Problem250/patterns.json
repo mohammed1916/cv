@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Postorder check",
-      "text": "A subtree is univalue when both children are and match the root value.",
+      "text": "A subtree is univalue when both child subtrees are univalue and any existing child has the same value as the root.",
       "subpatterns": [
         {
           "name": "Report upward",
-          "text": "Each subtree reports whether it is uniform."
+          "text": "Each call returns a boolean saying whether its subtree is uniform."
+        },
+        {
+          "name": "Visit both children",
+          "text": "Always recurse into both children before deciding so every qualifying subtree is counted."
         }
       ]
     },
     {
       "name": "Count on return",
-      "text": "Increment a counter each time a subtree qualifies.",
-      "subpatterns": []
+      "text": "Increment a shared counter each time a subtree reports itself as univalue during the postorder traversal.",
+      "subpatterns": [
+        {
+          "name": "Leaves count",
+          "text": "Every leaf is trivially a univalue subtree."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check each node",
-      "text": "Quadratic."
+      "text": "Testing every subtree independently for uniformity repeats work and is quadratic."
     },
     {
       "name": "Postorder check",
-      "text": "Combine child results."
+      "text": "Combining children's answers lets each node decide in constant time."
     },
     {
       "name": "Count on return",
-      "text": "Single pass."
+      "text": "Counting as results bubble up gives the total in one traversal."
     }
   ]
 }

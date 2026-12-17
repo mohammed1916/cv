@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2875",
+  "patterns": [
+    {
+      "name": "Full-cycle reduction",
+      "text": "Whole repetitions of the array are subtracted from the target first, adding n elements each.",
+      "subpatterns": [
+        {
+          "name": "Divide by array sum",
+          "text": "target div total gives the number of full copies, leaving a remainder target."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window on doubled array",
+      "text": "A window over the array concatenated with itself finds the shortest subarray reaching the remainder exactly.",
+      "subpatterns": [
+        {
+          "name": "Prefix sum hash map",
+          "text": "Alternatively a prefix sum map finds exact sums on the doubled array."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand the array",
+      "text": "Building many copies of the array is memory-heavy and slow."
+    },
+    {
+      "name": "Remove full cycles",
+      "text": "Dividing the target by the total sum handles most of the length arithmetically."
+    },
+    {
+      "name": "Window on two copies",
+      "text": "Searching only two copies with a sliding window finds the remainder in linear time."
+    }
+  ]
+}

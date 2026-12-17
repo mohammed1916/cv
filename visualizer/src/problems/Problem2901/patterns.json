@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2901",
+  "patterns": [
+    {
+      "name": "Longest chain DP",
+      "text": "Treat each word as a node and compute the longest valid chain ending at every index by scanning all earlier compatible indices.",
+      "subpatterns": [
+        {
+          "name": "Predecessor array",
+          "text": "Store the best previous index for each position so the actual chain can be rebuilt after the DP finishes."
+        },
+        {
+          "name": "Edge compatibility test",
+          "text": "Two words connect only when their groups differ, their lengths match and they differ in exactly one character."
+        }
+      ]
+    },
+    {
+      "name": "Hamming distance check",
+      "text": "Compare two equal-length strings character by character and stop early once a second mismatch appears.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every subsequence",
+      "text": "Enumerating subsets is exponential, so it only works for a handful of words."
+    },
+    {
+      "name": "Chain-length DP",
+      "text": "Recording the best chain ending at each index turns the search into a quadratic pass over pairs."
+    },
+    {
+      "name": "Parent pointers for output",
+      "text": "Keeping the chosen predecessor lets the answer list be rebuilt by walking back from the best end."
+    }
+  ]
+}

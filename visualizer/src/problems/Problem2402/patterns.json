@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2402",
+  "patterns": [
+    {
+      "name": "Two heaps simulation",
+      "text": "Keep a min-heap of free room indices and a min-heap of busy rooms keyed by end time, processing meetings in start order.",
+      "subpatterns": [
+        {
+          "name": "Release before assign",
+          "text": "Move every room ending by the current start back into the free heap before choosing one."
+        },
+        {
+          "name": "Delay when all busy",
+          "text": "If no room is free, pop the earliest-ending room and shift the meeting to start at that end time with the same duration."
+        }
+      ]
+    },
+    {
+      "name": "Tie-breaking and counting",
+      "text": "Break end-time ties by the smaller room index and count bookings per room, returning the lowest index among the maximum counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all rooms per meeting",
+      "text": "Checking every room linearly for each meeting works but costs rooms times meetings."
+    },
+    {
+      "name": "Sort meetings by start",
+      "text": "Processing meetings in original start order is required so delays cascade correctly."
+    },
+    {
+      "name": "Free and busy heaps",
+      "text": "Two heaps make each assignment logarithmic while preserving the lowest-index and earliest-end rules."
+    }
+  ]
+}

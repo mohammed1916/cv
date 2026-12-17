@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2804",
+  "patterns": [
+    {
+      "name": "Prototype extension",
+      "text": "Adding a method to Array.prototype makes it callable on every array, with this referring to the array being iterated.",
+      "subpatterns": [
+        {
+          "name": "Bound context argument",
+          "text": "The callback is invoked with call so the supplied context becomes its this value."
+        }
+      ]
+    },
+    {
+      "name": "Callback iteration contract",
+      "text": "The callback receives the element, its index and the whole array, and the method itself returns nothing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain for loop",
+      "text": "Looping over indices and calling the callback directly ignores the required this context."
+    },
+    {
+      "name": "Invoke with call",
+      "text": "Using callback.call(context, value, index, array) passes the context and all three arguments correctly."
+    }
+  ]
+}

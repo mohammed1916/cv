@@ -15,21 +15,26 @@
     {
       "name": "Shrink the candidate prefix",
       "text": "Start from the first string as the candidate and cut it down whenever another string disagrees.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Empty or single input",
+          "text": "An empty list gives an empty prefix and a single string is its own prefix."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Compare all pairs",
-      "text": "Pairwise prefixes repeat work."
+      "text": "Computing the common prefix of every pair of strings repeats the same comparisons many times over."
     },
     {
       "name": "Shrink a candidate",
-      "text": "Trimming the first string against each other string works."
+      "text": "Trimming the first string against each other string in turn works but may shorten it many times."
     },
     {
       "name": "Vertical scan",
-      "text": "Checking one column across all strings stops as soon as possible."
+      "text": "Checking one column across all strings at once stops at exactly the first disagreement and does minimal work."
     }
   ]
 }

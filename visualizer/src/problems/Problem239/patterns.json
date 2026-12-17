@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Monotonic deque",
-      "text": "Keep indices with decreasing values; the front is the window maximum.",
+      "text": "Keep a deque of indices whose values strictly decrease from front to back so the front always holds the current window maximum.",
       "subpatterns": [
         {
           "name": "Decreasing deque",
-          "text": "Keep indices with falling values."
+          "text": "Pop smaller values from the back before pushing because they can never be a future maximum."
+        },
+        {
+          "name": "Front is answer",
+          "text": "Once the window is full, read the maximum directly from the front index."
         }
       ]
     },
     {
       "name": "Expire old indices",
-      "text": "Drop the front once it falls outside the window.",
-      "subpatterns": []
+      "text": "Store indices rather than values so the front can be dropped as soon as it slides out of the window's left edge.",
+      "subpatterns": [
+        {
+          "name": "Index check",
+          "text": "Compare the front index with the window start to decide whether it has expired."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Scan each window",
-      "text": "Quadratic."
+      "text": "Recomputing the maximum of every window costs window size per step, giving quadratic time."
     },
     {
       "name": "Heap",
-      "text": "n log n."
+      "text": "A max-heap with lazy removal of stale indices brings the cost down to n log n."
     },
     {
       "name": "Monotonic deque",
-      "text": "Linear."
+      "text": "Discarding dominated elements keeps each index pushed and popped once, giving linear time."
     }
   ]
 }

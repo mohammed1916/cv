@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2980",
+  "patterns": [
+    {
+      "name": "Lowest bit of OR",
+      "text": "A bitwise OR has a trailing zero only when every chosen number is even, so the low bit decides the answer."
+    },
+    {
+      "name": "Count even numbers",
+      "text": "Choosing at least two elements is required, so the answer is true exactly when at least two numbers are even.",
+      "subpatterns": [
+        {
+          "name": "Early exit counter",
+          "text": "Stop scanning as soon as a second even number is found."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Checking the OR of every subset is exponential and unnecessary."
+    },
+    {
+      "name": "Look only at bit zero",
+      "text": "Realise only the lowest bit matters, which depends solely on element parity."
+    },
+    {
+      "name": "Count evens",
+      "text": "Return whether two or more even values exist in one pass."
+    }
+  ]
+}

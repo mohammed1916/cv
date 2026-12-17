@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2416",
+  "similar": [
+    {
+      "number": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "relation": "similar_to",
+      "pattern": "trie with prefix counts"
+    },
+    {
+      "number": 677,
+      "title": "Map Sum Pairs",
+      "relation": "similar_to",
+      "pattern": "prefix totals stored in a trie"
+    }
+  ]
+}

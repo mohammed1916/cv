@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Hash complement lookup",
-      "text": "For each stored value check whether target minus it is present.",
+      "text": "On each query, loop over the stored distinct values and check whether the target minus that value is also stored.",
       "subpatterns": [
         {
           "name": "Count duplicates",
-          "text": "A value can pair with itself if added twice."
+          "text": "A value can pair with itself only when it has been added at least twice."
+        },
+        {
+          "name": "Constant-time add",
+          "text": "Adding a number just increments its count, keeping writes cheap."
         }
       ]
     },
     {
       "name": "Counts for duplicates",
-      "text": "Store frequencies so a value can pair with itself only if seen twice.",
+      "text": "Storing a frequency per value, instead of a plain set, distinguishes a single copy from two copies when the complement equals the value.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "List search",
-      "text": "Pairwise checks per query."
+      "name": "Pairwise checks per query",
+      "text": "Checking every pair on each query is quadratic in the number of stored values."
     },
     {
-      "name": "Sorted list",
-      "text": "Two pointers per query."
+      "name": "Sorted list with two pointers",
+      "text": "Keeping values sorted allows a two-pointer scan per query but makes additions or queries slower."
     },
     {
-      "name": "Count map",
-      "text": "Complement lookups per query."
+      "name": "Frequency map lookups",
+      "text": "Storing counts and looking up complements gives constant-time adds and linear-time queries."
     }
   ]
 }

@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Generate and dedupe",
-      "text": "A set of results hides waste."
+      "text": "Generating all subsets and deduplicating with a set hides wasted work on repeated branches."
     },
     {
       "name": "Sort and skip",
-      "text": "Sorting lets duplicates be skipped."
+      "text": "Sorting first lets the recursion skip a value equal to the previous sibling at the same depth."
     },
     {
       "name": "Iterative extension",
-      "text": "Extend only new subsets after a repeated value."
+      "text": "Iteratively extending only the subsets created in the previous round after a repeated value avoids duplicates."
     }
   ]
 }

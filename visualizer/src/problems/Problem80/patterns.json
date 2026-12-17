@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Count runs",
-      "text": "Counting each run then writing works."
+      "text": "Counting each run of equal values and then rewriting at most two copies works but needs two phases."
     },
     {
       "name": "Extra array",
-      "text": "Copying allowed values uses space."
+      "text": "Copying allowed values into a separate array is simple yet spends linear extra space."
     },
     {
       "name": "Look-back write",
-      "text": "One pass in place keeps at most two copies."
+      "text": "A single in-place pass comparing with the slot two behind the write pointer keeps at most two copies."
     }
   ]
 }

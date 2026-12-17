@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2326",
+  "similar": [
+    {
+      "number": 54,
+      "title": "Spiral Matrix",
+      "relation": "similar_to",
+      "pattern": "spiral boundary walk"
+    },
+    {
+      "number": 59,
+      "title": "Spiral Matrix II",
+      "relation": "variation_of",
+      "pattern": "fill a grid in spiral order"
+    },
+    {
+      "number": 885,
+      "title": "Spiral Matrix III",
+      "relation": "similar_to",
+      "pattern": "spiral traversal with direction turns"
+    }
+  ]
+}

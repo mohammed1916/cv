@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2941",
+  "patterns": [
+    {
+      "name": "Distinct GCDs per right end",
+      "text": "For subarrays ending at an index there are only logarithmically many distinct gcd values, each with its leftmost start.",
+      "subpatterns": [
+        {
+          "name": "Merge equal gcds",
+          "text": "Keeping the leftmost start for each gcd value preserves the longest and largest-sum option."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Subarray sums for each candidate start come from prefix sums in constant time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum length filter",
+      "text": "Only candidates whose length meets the required minimum are scored.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Computing gcd and sum for every subarray is quadratic or worse."
+    },
+    {
+      "name": "Maintain gcd list",
+      "text": "Updating a short list of gcd values as the right end advances limits candidates per index."
+    },
+    {
+      "name": "Score with prefix sums",
+      "text": "Evaluating each candidate with prefix sums gives n log max overall."
+    }
+  ]
+}

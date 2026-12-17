@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2829",
+  "patterns": [
+    {
+      "name": "Greedy smallest values",
+      "text": "Take numbers from one upward because smaller values always give a smaller sum when they are allowed.",
+      "subpatterns": [
+        {
+          "name": "Pair blocking",
+          "text": "Choosing x forbids k minus x, so only the smaller member of each pair below k is kept."
+        }
+      ]
+    },
+    {
+      "name": "Skip the forbidden middle",
+      "text": "After using values below half of k, jump to k itself and continue upward since nothing from there on conflicts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Set-based greedy",
+      "text": "Insert numbers one by one and skip any whose partner is already chosen."
+    },
+    {
+      "name": "Count the two blocks",
+      "text": "Use the first min(n, k/2) numbers, then consecutive numbers starting at k for the rest."
+    },
+    {
+      "name": "Closed-form sums",
+      "text": "Arithmetic series formulas give the answer without any loop at all."
+    }
+  ]
+}

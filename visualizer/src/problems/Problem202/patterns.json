@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Floyd cycle detection",
-      "text": "Run slow and fast pointers over the digit-square map to detect a loop.",
+      "text": "Treat the digit-square-sum map as a linked sequence and run slow and fast pointers along it to detect whether it loops.",
       "subpatterns": [
         {
           "name": "Detect repeat",
-          "text": "A repeated value means a loop."
+          "text": "If the fast pointer meets the slow one at a value other than one, the process cycles."
+        },
+        {
+          "name": "Digit square sum",
+          "text": "Each step replaces the number with the sum of the squares of its digits."
         }
       ]
     },
     {
       "name": "Seen set",
-      "text": "Record visited values; a repeat means the process cycles.",
-      "subpatterns": []
+      "text": "Record each visited value in a set, stopping on reaching one or on revisiting a value already seen.",
+      "subpatterns": [
+        {
+          "name": "Bounded values",
+          "text": "Sums quickly fall below a few hundred, so the set stays small."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Iterate blindly",
-      "text": "May never end."
+      "text": "Applying the map until one appears may never stop on an unhappy number."
     },
     {
       "name": "Seen set",
-      "text": "Store values."
+      "text": "Remembering visited values guarantees termination by detecting the first repeat."
     },
     {
       "name": "Floyd cycle",
-      "text": "Constant space."
+      "text": "Two pointers detect the cycle in constant space without storing values."
     }
   ]
 }

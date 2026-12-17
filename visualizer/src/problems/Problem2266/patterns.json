@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2266",
+  "patterns": [
+    {
+      "name": "Lookback DP",
+      "text": "Ways ending at index i sum the ways at i minus one through i minus k while the previous presses are the same key.",
+      "subpatterns": [
+        {
+          "name": "Key-dependent limit",
+          "text": "Keys seven and nine allow four presses while others allow three."
+        },
+        {
+          "name": "Split into runs",
+          "text": "Equal-digit runs are independent, so multiply per-run counts computed from a tetranacci-like sequence."
+        }
+      ]
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Take the modulus after each addition to keep counts bounded.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive splitting",
+      "text": "Branching on group length from each position counts correctly but repeats work."
+    },
+    {
+      "name": "Memoise positions",
+      "text": "Caching by index makes it linear."
+    },
+    {
+      "name": "Run-length product",
+      "text": "Precomputed sequences per run length give a compact iterative solution."
+    }
+  ]
+}

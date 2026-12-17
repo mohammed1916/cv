@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Carry prefix value",
-      "text": "Pass current*10 + digit down the recursion.",
+      "text": "Pass the number formed so far down the recursion, multiplying by ten and adding each new digit.",
       "subpatterns": [
         {
           "name": "Shift and add",
-          "text": "The value doubles by ten and adds the digit."
+          "text": "The value is multiplied by ten and the new digit is added at each step down."
         }
       ]
     },
     {
       "name": "Sum at leaves",
-      "text": "Only leaf nodes contribute their accumulated number.",
-      "subpatterns": []
+      "text": "Only leaf nodes contribute their accumulated number, since a full number ends at a leaf.",
+      "subpatterns": [
+        {
+          "name": "Return sums upward",
+          "text": "Each call returns the total of its subtree's leaf numbers so the parent just adds two results."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Collect paths",
-      "text": "Gathering strings then parsing is wasteful."
+      "text": "Gathering digit strings for every path and parsing them afterward wastes memory and time."
     },
     {
       "name": "DFS with prefix",
-      "text": "Carry the number downward."
+      "text": "Carrying the partial number downward builds each value incrementally with no strings."
     },
     {
       "name": "Sum at leaves",
-      "text": "Add only complete numbers."
+      "text": "Adding only complete numbers at leaves and returning totals gives one linear traversal."
     }
   ]
 }

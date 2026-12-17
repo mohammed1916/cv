@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Information counting",
-      "text": "Each pig has rounds+1 possible outcomes, so pigs give a base of states.",
-      "subpatterns": []
+      "text": "Each pig can die in any of the test rounds or survive, so it has rounds plus one distinguishable outcomes.",
+      "subpatterns": [
+        {
+          "name": "Rounds from time",
+          "text": "The number of rounds is the total time divided by the time a pig needs to die."
+        }
+      ]
     },
     {
       "name": "Logarithmic bound",
-      "text": "Find the smallest pig count whose state space covers all buckets.",
-      "subpatterns": []
+      "text": "Find the smallest number of pigs for which the outcome count raised to that power covers all buckets.",
+      "subpatterns": [
+        {
+          "name": "Integer loop",
+          "text": "Multiply the state count step by step instead of using floating logarithms to avoid rounding errors."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate tests",
-      "text": "Not feasible."
+      "text": "Designing concrete feeding schedules by hand does not scale to large bucket counts."
     },
     {
       "name": "Information counting",
-      "text": "Each pig has rounds+1 outcomes."
+      "text": "Viewing each pig as a digit with rounds plus one values turns the puzzle into counting states."
     },
     {
       "name": "Logarithmic bound",
-      "text": "Find the smallest power covering the buckets."
+      "text": "The smallest power that reaches the bucket count gives the minimum pigs directly."
     }
   ]
 }

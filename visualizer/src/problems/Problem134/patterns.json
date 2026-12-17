@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Reset start on deficit",
-      "text": "If the tank goes negative, no station up to here can be the start.",
+      "text": "If the tank goes negative at some station, no station from the current start up to there can be a valid start.",
       "subpatterns": [
         {
           "name": "Reset on deficit",
-          "text": "If the tank goes negative, the next station becomes the start."
+          "text": "After a deficit, the next station becomes the new candidate and the tank resets to zero."
         }
       ]
     },
     {
       "name": "Total feasibility",
-      "text": "A solution exists iff total gas is at least total cost.",
-      "subpatterns": []
+      "text": "A complete circuit exists exactly when total gas is at least total cost.",
+      "subpatterns": [
+        {
+          "name": "Unique answer",
+          "text": "When the totals allow a circuit, the last reset candidate is the start."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try each start",
-      "text": "Simulating from each is quadratic."
+      "text": "Simulating the full circuit from every station takes quadratic time."
     },
     {
       "name": "Total check",
-      "text": "Overall surplus decides feasibility."
+      "text": "Comparing total gas with total cost decides feasibility before choosing a start."
     },
     {
       "name": "Single pass reset",
-      "text": "One sweep finds the start."
+      "text": "Resetting the candidate on each deficit finds the start in one linear sweep."
     }
   ]
 }

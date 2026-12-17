@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2933",
+  "similar": [
+    {
+      "number": 1604,
+      "title": "Alert Using Same Key-Card Three or More Times in a One Hour Period",
+      "relation": "similar_to",
+      "pattern": "group times per person and check a window"
+    }
+  ]
+}

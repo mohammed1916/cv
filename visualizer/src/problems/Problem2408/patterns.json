@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2408",
+  "patterns": [
+    {
+      "name": "Table map design",
+      "text": "Store each table by name with its column count, an auto-incrementing next id, and a map from row id to row values.",
+      "subpatterns": [
+        {
+          "name": "Monotonic row ids",
+          "text": "The next id only increases, so removed ids are never reused."
+        }
+      ]
+    },
+    {
+      "name": "Hash map lookups",
+      "text": "Use dictionaries keyed by table name and row id so insert, delete and select each run in constant time.",
+      "subpatterns": [
+        {
+          "name": "Deleted rows",
+          "text": "Removing a row deletes its map entry and later selects must not find it."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List of rows per table",
+      "text": "Scanning a list to find a row id makes selects linear."
+    },
+    {
+      "name": "Map rows by id",
+      "text": "Keying rows by their id gives constant-time access and deletion."
+    },
+    {
+      "name": "Per-table id counter",
+      "text": "Keeping a separate counter per table matches id assignment even after deletions."
+    }
+  ]
+}

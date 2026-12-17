@@ -15,21 +15,26 @@
     {
       "name": "Hash map of symbol values",
       "text": "A lookup table from symbols to values keeps the per-character step constant and easy to verify.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Constant-size table",
+          "text": "Seven fixed symbol entries mean the lookup costs constant time and space."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sum every symbol",
-      "text": "Plain addition miscounts subtractive pairs."
+      "text": "Adding the value of every symbol is simple but overcounts whenever a smaller symbol precedes a larger one."
     },
     {
       "name": "Pattern replacement",
-      "text": "Replacing known pairs first works but is clumsy."
+      "text": "Replacing the six known subtractive pairs first fixes the count but needs special cases and extra passes."
     },
     {
       "name": "Compare with the next symbol",
-      "text": "One left-to-right pass decides add or subtract."
+      "text": "Comparing each symbol with its right neighbour decides add or subtract in a single clean left-to-right pass."
     }
   ]
 }

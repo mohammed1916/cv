@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2944",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "minimum-cost DP over positions"
+    },
+    {
+      "number": 1696,
+      "title": "Jump Game VI",
+      "relation": "similar_to",
+      "pattern": "DP with sliding window minimum"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2863",
+  "similar": [
+    {
+      "number": 962,
+      "title": "Maximum Width Ramp",
+      "relation": "similar_to",
+      "pattern": "monotonic stack for farthest pair"
+    }
+  ]
+}

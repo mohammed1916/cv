@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2294",
+  "similar": [
+    {
+      "number": 2966,
+      "title": "Divide Array Into Arrays With Max Difference",
+      "relation": "variation_of",
+      "pattern": "sorted greedy grouping by range"
+    }
+  ]
+}

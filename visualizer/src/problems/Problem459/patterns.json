@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Doubled string trick",
-      "text": "A string is periodic if it appears inside itself doubled with the ends trimmed.",
+      "text": "A string is built from a repeated block exactly when it appears inside itself doubled with the first and last characters removed.",
       "subpatterns": []
     },
     {
       "name": "Prefix function",
-      "text": "The longest border gives the smallest period; check it divides the length.",
-      "subpatterns": []
+      "text": "The longest proper border from the prefix function gives the smallest period, which must divide the length.",
+      "subpatterns": [
+        {
+          "name": "Period test",
+          "text": "Check that the length minus the last border is a proper divisor of the length."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try every period",
-      "text": "Quadratic checks."
+      "text": "Testing each divisor length by comparing blocks works but can take quadratic time."
     },
     {
       "name": "Doubled string trick",
-      "text": "s appears in (s+s) without ends."
+      "text": "Searching inside the trimmed doubled string answers the question with one substring search."
     },
     {
       "name": "Prefix function",
-      "text": "KMP reveals the period."
+      "text": "Building the KMP failure table finds the smallest period in guaranteed linear time."
     }
   ]
 }

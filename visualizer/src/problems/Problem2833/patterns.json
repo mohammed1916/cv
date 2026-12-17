@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2833",
+  "patterns": [
+    {
+      "name": "Net displacement",
+      "text": "Count left and right moves and treat every blank as a free move pushed in the better direction.",
+      "subpatterns": [
+        {
+          "name": "Absolute difference plus blanks",
+          "text": "The answer is the absolute difference of left and right counts plus the number of blanks."
+        }
+      ]
+    },
+    {
+      "name": "Greedy wildcard direction",
+      "text": "All wildcards should follow the majority direction because splitting them can only reduce distance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all assignments",
+      "text": "Assigning each blank both ways is exponential."
+    },
+    {
+      "name": "Count and combine",
+      "text": "Counting the three symbols once gives the furthest distance directly."
+    }
+  ]
+}

@@ -15,21 +15,26 @@
     {
       "name": "Most-constrained cell first",
       "text": "Choosing the empty cell with the fewest candidates prunes dead branches early and keeps the search small.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Row, column and box sets",
+          "text": "Keeping used digits per row, column and box makes each candidate check constant time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try every grid",
-      "text": "Brute filling is impossibly large."
+      "text": "Filling every empty cell with every digit and checking the grid afterwards explores an impossibly large space."
     },
     {
       "name": "Backtracking",
-      "text": "Placing valid digits and undoing on failure prunes heavily."
+      "text": "Placing only digits that are currently valid and undoing on failure prunes most branches immediately."
     },
     {
       "name": "Constraint-guided order",
-      "text": "Filling the cell with fewest options first shrinks the search."
+      "text": "Always filling the cell with the fewest remaining options first shrinks the search tree even further."
     }
   ]
 }

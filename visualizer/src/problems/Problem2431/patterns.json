@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2431",
+  "patterns": [
+    {
+      "name": "Two-budget knapsack",
+      "text": "Each fruit is skipped, bought at full price, or bought at half price with a coupon, so the state tracks money spent and coupons used.",
+      "subpatterns": [
+        {
+          "name": "Three choices per item",
+          "text": "Transitions come from skipping, paying full price, or paying half and consuming one coupon."
+        },
+        {
+          "name": "Reverse iteration",
+          "text": "Looping budgets downward lets one table be reused without buying an item twice."
+        }
+      ]
+    },
+    {
+      "name": "Maximise value under limits",
+      "text": "The table holds the best tastiness for each pair of remaining money and coupons, and the final answer reads the full-budget cell.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Trying every purchase choice per fruit is exponential in the number of fruits."
+    },
+    {
+      "name": "Memoise by budget",
+      "text": "Recording the best result per item, money and coupon count removes repeated subproblems."
+    },
+    {
+      "name": "Rolling table",
+      "text": "Iterating budgets backwards compresses the table to two dimensions without changing the answer."
+    }
+  ]
+}

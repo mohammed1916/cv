@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2265",
+  "patterns": [
+    {
+      "name": "Post-order aggregation",
+      "text": "Return sum and node count from each child so a node computes its subtree average in constant time.",
+      "subpatterns": [
+        {
+          "name": "Floor division",
+          "text": "The average uses integer division, so compare the node value to sum divided by count."
+        }
+      ]
+    },
+    {
+      "name": "Counter through recursion",
+      "text": "Accumulate matching nodes in a shared counter or as a third returned value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each subtree",
+      "text": "Summing every subtree separately is quadratic."
+    },
+    {
+      "name": "Return pairs bottom-up",
+      "text": "Passing sum and count upward computes every average in one traversal."
+    }
+  ]
+}

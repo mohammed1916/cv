@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2413",
+  "patterns": [
+    {
+      "name": "Least common multiple",
+      "text": "The smallest positive multiple of both two and n is their lcm, computed as product divided by gcd.",
+      "subpatterns": [
+        {
+          "name": "Parity shortcut",
+          "text": "If n is even the answer is n, otherwise it is two times n."
+        }
+      ]
+    },
+    {
+      "name": "Edge reasoning",
+      "text": "Since two is prime, the lcm only depends on whether n already contains a factor of two.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count up multiples",
+      "text": "Checking n, 2n and so on for evenness works but hides the reason."
+    },
+    {
+      "name": "Use lcm formula",
+      "text": "The general lcm via gcd generalises to any pair of numbers."
+    },
+    {
+      "name": "Parity check",
+      "text": "Seeing that two is prime gives a constant-time parity rule."
+    }
+  ]
+}

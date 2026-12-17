@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "2809",
+  "patterns": [
+    {
+      "name": "Exchange-argument ordering",
+      "text": "Among the chosen resets, it is always best to reset the slower-growing elements earlier, so sort by growth rate.",
+      "subpatterns": [
+        {
+          "name": "Sort by nums2",
+          "text": "Sorting pairs by the increment value fixes the order in which chosen items are reset."
+        }
+      ]
+    },
+    {
+      "name": "Knapsack-style DP",
+      "text": "dp[j] stores the largest total reduction achievable by resetting j items in the first i sorted pairs.",
+      "subpatterns": [
+        {
+          "name": "Reset at time j",
+          "text": "Resetting an item as the j-th action saves its initial value plus j times its growth."
+        }
+      ]
+    },
+    {
+      "name": "Check each time t",
+      "text": "After the DP, test t from zero to n and return the first time whose remaining sum is at most x.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets and orders",
+      "text": "Enumerating which items to reset and in what order is exponential."
+    },
+    {
+      "name": "Fix the order by growth",
+      "text": "The exchange argument shows chosen items should be reset in increasing growth order, removing the ordering choice."
+    },
+    {
+      "name": "DP over count reset",
+      "text": "A one-dimensional DP over how many items are reset gives the maximum reduction for every count."
+    },
+    {
+      "name": "Scan smallest t",
+      "text": "Comparing total growth after t seconds minus the best reduction against x finds the minimal t."
+    }
+  ]
+}

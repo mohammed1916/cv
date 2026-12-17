@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "number": "2926",
+  "patterns": [
+    {
+      "name": "Key transformation",
+      "text": "Rewriting the condition on pairs as a monotone condition on nums[i]-i turns the balance rule into a non-decreasing key sequence.",
+      "subpatterns": [
+        {
+          "name": "Index-offset key",
+          "text": "Subtracting the index from each value makes adjacent-gap constraints comparable as plain ordering."
+        }
+      ]
+    },
+    {
+      "name": "DP with prefix-maximum structure",
+      "text": "Each position's best sum is its value plus the best sum ending at any key not larger, queried from a Fenwick tree or ordered map of prefix maxima.",
+      "subpatterns": [
+        {
+          "name": "Coordinate-compressed Fenwick max",
+          "text": "Compressing keys lets a binary indexed tree answer prefix maximum queries in logarithmic time."
+        },
+        {
+          "name": "Pruned ordered map",
+          "text": "An ordered map that drops dominated entries keeps sums increasing with keys."
+        }
+      ]
+    },
+    {
+      "name": "All-negative fallback",
+      "text": "Starting a new subsequence is better than extending a negative prefix, and if everything is negative the answer is the largest single element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Trying every subsequence checks the rule directly but grows exponentially with length."
+    },
+    {
+      "name": "Quadratic DP",
+      "text": "Storing the best sum ending at each index and scanning all earlier indices gives a correct quadratic solution."
+    },
+    {
+      "name": "Transform keys",
+      "text": "Rewriting the condition as non-decreasing nums[i]-i shows the scan is just a prefix-maximum query over keys."
+    },
+    {
+      "name": "Fenwick prefix max",
+      "text": "A compressed Fenwick tree answers each query and update in logarithmic time, giving n log n overall."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2306",
+  "patterns": [
+    {
+      "name": "Group by suffix, count by first letter",
+      "text": "Bucket names by their first letter storing the remaining suffix, since swapping first letters only matters through these groups.",
+      "subpatterns": [
+        {
+          "name": "Pairwise group intersection",
+          "text": "For two letters, valid pairs are the suffixes unique to each group multiplied together."
+        },
+        {
+          "name": "Ordered pairs doubling",
+          "text": "Each unordered letter pair produces names in both orders, so the product is counted twice."
+        }
+      ]
+    },
+    {
+      "name": "Set operations for validity",
+      "text": "A swap is invalid exactly when either new name already exists, which happens when a suffix is shared by both groups."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all name pairs",
+      "text": "Checking every pair of names with set lookups is quadratic in the number of names."
+    },
+    {
+      "name": "Bucket by first letter",
+      "text": "Grouping suffixes reduces work to 26 by 26 group comparisons."
+    },
+    {
+      "name": "Count via intersections",
+      "text": "Subtracting shared suffixes from each group size yields the valid count without enumerating pairs."
+    }
+  ]
+}

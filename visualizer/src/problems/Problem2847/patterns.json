@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2847",
+  "patterns": [
+    {
+      "name": "Greedy factor by large digits",
+      "text": "Divide out digits from nine down to two so each digit carries as much product as possible, minimising digit count.",
+      "subpatterns": [
+        {
+          "name": "Fail on large primes",
+          "text": "If something other than one remains, a prime above seven exists and no answer is possible."
+        },
+        {
+          "name": "Small input edge",
+          "text": "A single-digit input is answered directly, with one needing the digit one."
+        }
+      ]
+    },
+    {
+      "name": "Sort digits ascending",
+      "text": "After choosing the multiset of digits, write them in increasing order for the smallest number.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search numbers upward",
+      "text": "Trying integers in order is hopeless for big products."
+    },
+    {
+      "name": "Factor by digits",
+      "text": "Peeling factors from nine downward picks the fewest digits."
+    },
+    {
+      "name": "Arrange smallest first",
+      "text": "Sorting the digits ascending produces the minimal number as a string."
+    }
+  ]
+}

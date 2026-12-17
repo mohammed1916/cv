@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3018",
+  "patterns": [
+    {
+      "name": "Interval DP over remaining range",
+      "text": "Track the best number of queries processed for every remaining subarray reached by removing from either end.",
+      "subpatterns": [
+        {
+          "name": "Extend from larger intervals",
+          "text": "dp[i][j] comes from removing the left or right element of a larger range if it meets the current query."
+        }
+      ]
+    },
+    {
+      "name": "Final query sweep",
+      "text": "After the removals, finish by matching remaining single elements to queries.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all removal orders",
+      "text": "Exploring every left or right choice sequence is exponential."
+    },
+    {
+      "name": "Memoise by interval",
+      "text": "The state depends only on which range remains, giving quadratic states."
+    },
+    {
+      "name": "Finish singletons",
+      "text": "Taking the best result over all final single elements produces the answer."
+    }
+  ]
+}

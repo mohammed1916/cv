@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Converging two pointers",
-      "text": "Move the left pointer up if the sum is small, the right down if it is large.",
+      "text": "Start one pointer at each end and move the left pointer right when the sum is too small, or the right pointer left when it is too large.",
       "subpatterns": [
         {
           "name": "Move by comparison",
-          "text": "Too small moves left forward and too big moves right back."
+          "text": "Each comparison eliminates one value that cannot belong to any valid pair."
+        },
+        {
+          "name": "Stop on exact match",
+          "text": "Return the one-based positions as soon as the sum equals the target."
         }
       ]
     },
     {
       "name": "Sorted order invariant",
-      "text": "Sorting guarantees each move discards impossible pairs.",
+      "text": "Because the array is sorted, raising the left pointer only increases the sum and lowering the right pointer only decreases it, which justifies every move.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Every pair",
-      "text": "Quadratic."
+      "name": "Check every pair",
+      "text": "Trying every pair works but takes quadratic time on large inputs."
     },
     {
-      "name": "Binary search",
-      "text": "Per element log search."
+      "name": "Binary search per element",
+      "text": "Searching for each element's complement with binary search uses sortedness but still costs n log n."
     },
     {
       "name": "Two pointers",
-      "text": "Linear with constant space."
+      "text": "Moving two pointers inward reaches the answer in linear time with constant extra space."
     }
   ]
 }

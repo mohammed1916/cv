@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Cross product sign",
-      "text": "The sign of the cross product tells the turn direction at each vertex.",
-      "subpatterns": []
+      "text": "The sign of the cross product of consecutive edges tells whether the polygon turns left or right at each vertex.",
+      "subpatterns": [
+        {
+          "name": "Wrap around",
+          "text": "Include the turns at the last two vertices by indexing modulo the vertex count."
+        }
+      ]
     },
     {
       "name": "Consistent orientation",
-      "text": "The polygon is convex when all nonzero turns share one sign.",
-      "subpatterns": []
+      "text": "The polygon is convex exactly when all nonzero turns have the same sign.",
+      "subpatterns": [
+        {
+          "name": "Ignore collinear",
+          "text": "Zero cross products are collinear points and do not break convexity."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Angle checks",
-      "text": "Floating error."
+      "text": "Measuring interior angles with floating point is possible but suffers rounding error."
     },
     {
       "name": "Cross product sign",
-      "text": "Orientation of each turn."
+      "text": "Integer cross products give exact turn directions."
     },
     {
       "name": "Consistent orientation",
-      "text": "All signs must agree."
+      "text": "Requiring every nonzero sign to agree decides convexity in one pass."
     }
   ]
 }

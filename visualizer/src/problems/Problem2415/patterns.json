@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2415",
+  "patterns": [
+    {
+      "name": "Level order traversal",
+      "text": "Collect each level with a queue and reverse the node values on odd depths only.",
+      "subpatterns": [
+        {
+          "name": "Swap values not nodes",
+          "text": "Only values are reversed so the tree shape and child links stay intact."
+        }
+      ]
+    },
+    {
+      "name": "Mirror-pair DFS",
+      "text": "Recurse on mirrored pairs (left.left with right.right, left.right with right.left), swapping their values when the depth is odd.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild the tree",
+      "text": "Copying the tree into arrays and rebuilding it works but is heavy."
+    },
+    {
+      "name": "BFS with per-level reverse",
+      "text": "Reversing values on odd levels during BFS is linear and clear."
+    },
+    {
+      "name": "Mirror DFS",
+      "text": "Pairing mirrored nodes swaps values directly with only recursion depth extra space."
+    }
+  ]
+}

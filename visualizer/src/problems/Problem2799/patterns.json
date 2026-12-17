@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2799",
+  "patterns": [
+    {
+      "name": "Sliding window with distinct counts",
+      "text": "Find the total distinct count, then slide a window and count subarrays reaching it.",
+      "subpatterns": [
+        {
+          "name": "Count by right extensions",
+          "text": "Once a window is complete, every extension to the right is also complete."
+        },
+        {
+          "name": "Shrink while complete",
+          "text": "Move left while the window stays complete and add left's position count."
+        }
+      ]
+    },
+    {
+      "name": "Frequency map maintenance",
+      "text": "A hash map tracks counts so the distinct total updates in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Counting distinct values in every subarray is quadratic or worse."
+    },
+    {
+      "name": "Fix the target distinct count",
+      "text": "Computing the whole array's distinct count turns the condition into a window check."
+    },
+    {
+      "name": "Two-pointer counting",
+      "text": "Sliding pointers count complete subarrays in linear time."
+    }
+  ]
+}

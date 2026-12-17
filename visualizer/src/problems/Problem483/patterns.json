@@ -4,27 +4,49 @@
   "patterns": [
     {
       "name": "Enumerate digit count",
-      "text": "Try each possible number of ones from largest to smallest.",
-      "subpatterns": []
+      "text": "A good base represents the number as all ones, so try each possible count of ones from the largest feasible down to two.",
+      "subpatterns": [
+        {
+          "name": "Upper bound on length",
+          "text": "With base at least two, the count of ones is at most about the binary length of the number."
+        },
+        {
+          "name": "Base n minus one fallback",
+          "text": "Two ones in base n minus one always works, guaranteeing an answer."
+        }
+      ]
     },
     {
       "name": "Binary search the base",
-      "text": "For a fixed length, binary search the base whose geometric sum matches.",
-      "subpatterns": []
+      "text": "For a fixed number of ones the geometric sum grows with the base, so binary search the base whose sum equals the number exactly.",
+      "subpatterns": [
+        {
+          "name": "Overflow-safe sum",
+          "text": "Stop accumulating once the partial sum exceeds the number to avoid huge intermediate values."
+        },
+        {
+          "name": "Root estimate",
+          "text": "The base is close to the m-th root of the number, which can replace the search with a direct check."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try every base",
-      "text": "Too many."
+      "text": "Testing each base from two upward is far too many candidates for large inputs."
     },
     {
       "name": "Enumerate digit count",
-      "text": "Lengths are limited."
+      "text": "The number of ones is at most about sixty, so iterating lengths is cheap."
+    },
+    {
+      "name": "Largest length first",
+      "text": "Longer representations correspond to smaller bases, so the first length that works gives the smallest base."
     },
     {
       "name": "Binary search base",
-      "text": "Find base for each length."
+      "text": "For each length the matching base is found by binary search on a monotone sum."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2447",
+  "patterns": [
+    {
+      "name": "Running gcd per start",
+      "text": "Fix a start and extend right while maintaining the gcd, counting each end where it equals k.",
+      "subpatterns": [
+        {
+          "name": "Early stop",
+          "text": "Once the gcd is no longer a multiple of k it can never return, so the inner loop can break."
+        }
+      ]
+    },
+    {
+      "name": "Distinct gcd compression",
+      "text": "For each end, the gcds of subarrays ending there take only logarithmically many values, which can be kept as a value-count list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each gcd",
+      "text": "Computing every subarray gcd from scratch is cubic."
+    },
+    {
+      "name": "Extend incrementally",
+      "text": "Updating the gcd as the end moves gives quadratic time with early stopping."
+    },
+    {
+      "name": "Group equal gcds",
+      "text": "Keeping counts of distinct gcds per end reaches near-linear time."
+    }
+  ]
+}

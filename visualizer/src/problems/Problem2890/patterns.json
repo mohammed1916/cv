@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2890",
+  "patterns": [
+    {
+      "name": "Wide to long melt",
+      "text": "Several value columns are unpivoted into rows, each carrying the original identifier, the former column name and its value.",
+      "subpatterns": [
+        {
+          "name": "id_vars and value_vars",
+          "text": "The identifier columns are kept and every other listed column becomes a row per identifier."
+        }
+      ]
+    },
+    {
+      "name": "Naming the new columns",
+      "text": "The variable and value columns must be given the required names so the output matches the expected schema.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Concatenate per column",
+      "text": "Building one frame per quarter and stacking them works but repeats code."
+    },
+    {
+      "name": "Single melt call",
+      "text": "Melt performs the whole unpivot with the identifier and naming options in one step."
+    }
+  ]
+}

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Two pointers inward",
-      "text": "Compare characters from both ends moving toward the center.",
+      "text": "Compare characters from both ends while moving the pointers toward the center until they meet.",
       "subpatterns": [
         {
           "name": "Skip non-alphanumeric",
-          "text": "Move pointers past ignored characters."
+          "text": "Advance each pointer past characters that are not letters or digits before comparing."
         }
       ]
     },
     {
       "name": "Skip and normalize",
-      "text": "Skip non-alphanumerics and compare case-insensitively.",
-      "subpatterns": []
+      "text": "Ignore non-alphanumeric characters and compare letters case-insensitively, so only meaningful characters decide the result.",
+      "subpatterns": [
+        {
+          "name": "Empty after cleaning",
+          "text": "A string with no letters or digits counts as a palindrome because nothing mismatches."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Clean and reverse",
-      "text": "A cleaned copy uses space."
+      "text": "Building a cleaned lowercase copy and comparing it to its reverse is correct but uses extra memory."
     },
     {
       "name": "Two pointers",
-      "text": "Compare from both ends."
+      "text": "Comparing from both ends removes the reversed copy and stops at the first mismatch."
     },
     {
       "name": "In-place skipping",
-      "text": "Normalise while comparing without copies."
+      "text": "Normalising characters while the pointers move avoids building any copy at all."
     }
   ]
 }

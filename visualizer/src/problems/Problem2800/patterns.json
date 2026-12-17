@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2800",
+  "patterns": [
+    {
+      "name": "Pairwise overlap merge",
+      "text": "Merge two strings by reusing the longest suffix of the first that matches a prefix of the second.",
+      "subpatterns": [
+        {
+          "name": "Containment shortcut",
+          "text": "If one string already contains the other, the merge is just the larger string."
+        }
+      ]
+    },
+    {
+      "name": "Try all orderings",
+      "text": "With three strings only six permutations exist, so merge each and keep the best.",
+      "subpatterns": [
+        {
+          "name": "Lexicographic tie break",
+          "text": "Among equal lengths keep the lexicographically smallest result."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Concatenate",
+      "text": "Joining the strings works but wastes overlapping characters."
+    },
+    {
+      "name": "Overlap pairs",
+      "text": "Merging with maximum overlap shortens each pair."
+    },
+    {
+      "name": "Permute and compare",
+      "text": "Trying all orders and comparing by length then lexicographic order yields the answer."
+    }
+  ]
+}

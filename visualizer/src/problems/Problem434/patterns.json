@@ -5,7 +5,12 @@
     {
       "name": "Count word starts",
       "text": "A segment begins at a non-space character that is either the first character or follows a space, so counting those positions counts the segments.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Boundary transition",
+          "text": "A segment starts where a space-to-character transition occurs, with the string start treated as a space."
+        }
+      ]
     },
     {
       "name": "Single pass",

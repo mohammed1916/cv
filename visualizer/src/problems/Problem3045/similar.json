@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3045",
+  "similar": [
+    {
+      "number": 3042,
+      "title": "Count Prefix and Suffix Pairs I",
+      "relation": "variation_of",
+      "pattern": "brute-force small version"
+    },
+    {
+      "number": 208,
+      "title": "Implement Trie (Prefix Tree)",
+      "relation": "similar_to",
+      "pattern": "trie counting"
+    }
+  ]
+}

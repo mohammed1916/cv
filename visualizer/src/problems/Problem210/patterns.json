@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Kahn's ordering",
-      "text": "Emit nodes as their in-degree reaches zero to build an order.",
+      "text": "Emit courses as their in-degree drops to zero, so the order of removal is itself a valid schedule.",
       "subpatterns": [
         {
           "name": "Record order",
-          "text": "Append each processed course."
+          "text": "Each course is appended to the answer when it leaves the queue."
+        },
+        {
+          "name": "Empty on cycle",
+          "text": "If fewer than all courses are emitted, a cycle exists and an empty list is returned."
         }
       ]
     },
     {
       "name": "Postorder DFS",
-      "text": "Reverse DFS finish order gives a valid topological order.",
-      "subpatterns": []
+      "text": "Append each course after all its dependents finish in DFS, then reverse the finish list to get a topological order.",
+      "subpatterns": [
+        {
+          "name": "Cycle via visiting state",
+          "text": "Meeting a node still on the stack aborts with an empty result."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all orders",
-      "text": "Factorial."
+      "text": "Testing permutations for a valid schedule takes factorial time."
     },
     {
       "name": "DFS postorder",
-      "text": "Reverse finishing order."
+      "text": "Reversing DFS finish order yields a valid order in linear time."
     },
     {
       "name": "Kahn's order",
-      "text": "Queue gives an order directly."
+      "text": "The queue produces the order directly and detects cycles by a short count."
     }
   ]
 }

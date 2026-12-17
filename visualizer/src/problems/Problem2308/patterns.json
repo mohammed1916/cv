@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2308",
+  "patterns": [
+    {
+      "name": "Rank within group",
+      "text": "Number rows within each gender by user id using a window function so each gender forms an ordered list.",
+      "subpatterns": [
+        {
+          "name": "ROW_NUMBER per partition",
+          "text": "Partition by gender and order by id to give each row its position."
+        }
+      ]
+    },
+    {
+      "name": "Interleaving sort key",
+      "text": "Order the result first by the rank and then by a fixed gender priority so the output cycles through the genders."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort by gender",
+      "text": "A plain sort groups genders together instead of alternating."
+    },
+    {
+      "name": "Rank inside each gender",
+      "text": "Window ranking gives every row its turn number."
+    },
+    {
+      "name": "Sort by rank then gender order",
+      "text": "Combining rank with a fixed gender order produces the required interleaving."
+    }
+  ]
+}

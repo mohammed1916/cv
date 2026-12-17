@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Split and validate",
-      "text": "Split on the separator and check segment count, length and characters.",
-      "subpatterns": []
+      "text": "Split the address on its separator and check the segment count, length and allowed characters of each part.",
+      "subpatterns": [
+        {
+          "name": "Keep empty parts",
+          "text": "Split without discarding empty pieces so leading, trailing or doubled separators are rejected."
+        }
+      ]
     },
     {
       "name": "Leading zero rules",
-      "text": "Reject segments with forbidden leading zeros or out-of-range values.",
+      "text": "Reject IPv4 segments with leading zeros or values above 255, and IPv6 groups longer than four hex digits.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Regex",
-      "text": "Fragile."
+      "text": "A single regular expression can work but is fragile and hard to read."
     },
     {
       "name": "Split and validate",
-      "text": "Check each part."
+      "text": "Checking each segment separately makes every rule explicit."
     },
     {
       "name": "Leading zero rules",
-      "text": "Reject leading zeros in IPv4."
+      "text": "Adding the zero and range checks per segment handles all the edge cases."
     }
   ]
 }

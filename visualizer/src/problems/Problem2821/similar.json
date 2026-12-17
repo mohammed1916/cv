@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2821",
+  "similar": [
+    {
+      "number": 2637,
+      "title": "Promise Time Limit",
+      "relation": "similar_to",
+      "pattern": "wrapping async functions with timers"
+    },
+    {
+      "number": 2721,
+      "title": "Execute Asynchronous Functions in Parallel",
+      "relation": "similar_to",
+      "pattern": "manual Promise construction"
+    },
+    {
+      "number": 2621,
+      "title": "Sleep",
+      "relation": "similar_to",
+      "pattern": "promise that resolves after a delay"
+    }
+  ]
+}

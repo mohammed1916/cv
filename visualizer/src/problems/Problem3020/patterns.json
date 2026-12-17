@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3020",
+  "patterns": [
+    {
+      "name": "Square chains with a hash map",
+      "text": "Count values and, from each base, keep squaring while two copies exist to build the symmetric chain.",
+      "subpatterns": [
+        {
+          "name": "Odd length end",
+          "text": "The peak value needs only one copy, so the chain length is always odd."
+        }
+      ]
+    },
+    {
+      "name": "Special case for one",
+      "text": "Ones square to themselves, so their usable count is the largest odd number not above their frequency.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each start",
+      "text": "Building chains from every value works if lookups are fast."
+    },
+    {
+      "name": "Frequency map",
+      "text": "Counting values lets each step check for two copies in constant time."
+    },
+    {
+      "name": "Handle ones",
+      "text": "Treating value one separately fixes the infinite chain case."
+    }
+  ]
+}

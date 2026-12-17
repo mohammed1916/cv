@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2881",
+  "patterns": [
+    {
+      "name": "Vectorised derived column",
+      "text": "A new column is computed from an existing column with whole-column arithmetic instead of a row loop.",
+      "subpatterns": [
+        {
+          "name": "Assignment by key",
+          "text": "Assigning to a new column name appends it to the right of the table."
+        }
+      ]
+    },
+    {
+      "name": "Data types of the result",
+      "text": "Multiplying an integer column keeps integers, so no conversion is needed unless the source contains missing values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Row-wise apply",
+      "text": "Applying a function per row works but is much slower on large tables."
+    },
+    {
+      "name": "Whole-column expression",
+      "text": "Multiplying the column directly is vectorised and assigns the result in one statement."
+    }
+  ]
+}

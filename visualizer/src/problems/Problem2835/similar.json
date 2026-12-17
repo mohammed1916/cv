@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2835",
+  "similar": [
+    {
+      "number": 330,
+      "title": "Patching Array",
+      "relation": "similar_to",
+      "pattern": "greedy coverage with powers and sums"
+    }
+  ]
+}

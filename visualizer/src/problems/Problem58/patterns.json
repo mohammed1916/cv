@@ -15,21 +15,26 @@
     {
       "name": "Boundary detection",
       "text": "A word ends where the scan meets a space after letters, so a single backward pass finds its length in linear time.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Letters then space",
+          "text": "The count stops at the first space met after at least one letter."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Split into words",
-      "text": "Splitting allocates the whole list."
+      "text": "Splitting the whole string into words allocates a list even though only the last word matters."
     },
     {
       "name": "Scan from the end",
-      "text": "Walking backward stops at the last word."
+      "text": "Walking backward from the end of the string reaches the last word without touching the rest."
     },
     {
       "name": "Boundary detection",
-      "text": "Count until the next space with no extra memory."
+      "text": "Counting letters until the next space after skipping trailing spaces gives the length with no extra memory."
     }
   ]
 }

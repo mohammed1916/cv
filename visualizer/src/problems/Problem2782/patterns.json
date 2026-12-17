@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2782",
+  "patterns": [
+    {
+      "name": "Grouping by equivalence query",
+      "text": "Use the provided pairwise comparison to merge elements into categories, counting the distinct groups.",
+      "subpatterns": [
+        {
+          "name": "Representative comparison",
+          "text": "Compare each element only with one representative per existing category."
+        }
+      ]
+    },
+    {
+      "name": "Union-find merging",
+      "text": "Disjoint sets merge elements reported as sharing a category and the number of roots is the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Querying every pair and unioning matches is correct but uses quadratic queries."
+    },
+    {
+      "name": "Compare with representatives",
+      "text": "Testing a new element against one member per known category avoids redundant queries."
+    },
+    {
+      "name": "Count groups",
+      "text": "The final number of representatives is the number of unique categories."
+    }
+  ]
+}

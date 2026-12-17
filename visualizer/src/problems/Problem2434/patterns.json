@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2434",
+  "patterns": [
+    {
+      "name": "Stack greedy with lookahead",
+      "text": "Push characters onto the robot's stack and pop whenever the top is no larger than the smallest character still unread.",
+      "subpatterns": [
+        {
+          "name": "Suffix minimum",
+          "text": "Precompute the smallest character from each position to the end so the check is constant time."
+        },
+        {
+          "name": "Count-based minimum",
+          "text": "Alternatively keep letter counts of the remaining input and advance a pointer to the smallest letter still present."
+        }
+      ]
+    },
+    {
+      "name": "Draining the stack",
+      "text": "After all input is consumed, pop everything left because no smaller future character can arrive.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Explore all orders",
+      "text": "Branching on push or pop at every step explodes exponentially."
+    },
+    {
+      "name": "Pop when safe",
+      "text": "Popping the top is optimal exactly when nothing smaller remains ahead, which a greedy rule can test."
+    },
+    {
+      "name": "Precompute minima",
+      "text": "A suffix-minimum array makes each greedy test constant time for a linear solution."
+    }
+  ]
+}

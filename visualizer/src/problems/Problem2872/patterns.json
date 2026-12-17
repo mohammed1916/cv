@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2872",
+  "patterns": [
+    {
+      "name": "Subtree sums by DFS",
+      "text": "Compute each subtree's value sum in a post-order DFS.",
+      "subpatterns": [
+        {
+          "name": "Modulo propagation",
+          "text": "Only the sum modulo k needs to be passed up to the parent."
+        }
+      ]
+    },
+    {
+      "name": "Greedy edge cutting",
+      "text": "Whenever a subtree sum is divisible by k, cut it off as a separate component and pass zero upward."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all edge subsets",
+      "text": "Enumerating sets of edges to cut is exponential."
+    },
+    {
+      "name": "Subtree sum rule",
+      "text": "A subtree whose sum is divisible by k can always be separated safely."
+    },
+    {
+      "name": "Single DFS count",
+      "text": "Counting such subtrees in one post-order traversal gives the answer in linear time."
+    }
+  ]
+}

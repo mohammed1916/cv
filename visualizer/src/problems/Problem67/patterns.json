@@ -15,21 +15,26 @@
     {
       "name": "Build then reverse",
       "text": "Append result digits in reverse order and reverse once at the end, which avoids repeated string prepending.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Final carry",
+          "text": "Append one more digit when a carry remains after both strings are exhausted."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Convert to integers",
-      "text": "Big inputs overflow."
+      "text": "Converting both binary strings to integers overflows when the inputs are long."
     },
     {
       "name": "Pad and add",
-      "text": "Padding to equal length simplifies the loop."
+      "text": "Padding the shorter string with leading zeros lets one loop add equal-length columns with a carry."
     },
     {
       "name": "Two pointers from the end",
-      "text": "Walk both ends with carry, then reverse."
+      "text": "Walking two pointers from the ends with a carry and reversing once at the end needs no padding."
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2893",
+  "patterns": [
+    {
+      "name": "Bucket rows by fixed-size intervals",
+      "text": "Each minute is mapped to an interval number with ceiling division, so every six consecutive minutes share one bucket. Aggregating by that bucket sums the orders per interval.",
+      "subpatterns": [
+        {
+          "name": "Ceiling division key",
+          "text": "Computing the interval as the ceiling of minute over six puts minutes one to six in interval one."
+        },
+        {
+          "name": "Window-sum alternative",
+          "text": "A running sum over six rows can also total each block when minutes are contiguous."
+        }
+      ]
+    },
+    {
+      "name": "Grouped aggregation and ordering",
+      "text": "After deriving the key, group by it, sum the order counts and sort by the interval number ascending to match the required output.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Hardcode ranges",
+      "text": "Writing a case per interval works only for a fixed number of minutes."
+    },
+    {
+      "name": "Derive interval key",
+      "text": "Ceiling division turns each minute into its interval number for any table length."
+    },
+    {
+      "name": "Group and sort",
+      "text": "Summing by the derived key and ordering by it produces the final report."
+    }
+  ]
+}

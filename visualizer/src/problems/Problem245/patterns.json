@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Shared-slot update",
-      "text": "When both words are equal, compare against the previous occurrence.",
+      "text": "When both query words are the same, keep a single previous index and compare each new occurrence against it before overwriting it.",
       "subpatterns": [
         {
           "name": "Same word case",
-          "text": "When both words match, use the previous index."
+          "text": "Two distinct positions of the same word are needed, so compare against the previous occurrence rather than itself."
         }
       ]
     },
     {
       "name": "Last-seen indices",
-      "text": "Track recent positions and minimise the difference.",
-      "subpatterns": []
+      "text": "For different words, track the latest position of each and minimise the difference whenever either is seen.",
+      "subpatterns": [
+        {
+          "name": "Update order",
+          "text": "Measure the distance before updating the slot so an index is never paired with itself."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Index lists",
-      "text": "Separate logic."
+      "text": "Collecting positions per word works but needs separate logic to avoid pairing an index with itself."
     },
     {
       "name": "Last-seen indices",
-      "text": "Handle equal words."
+      "text": "Tracking the two latest positions handles distinct words in one pass."
     },
     {
       "name": "Shared slot",
-      "text": "Update one variable."
+      "text": "Using one slot when the words are equal handles the special case with the same single scan."
     }
   ]
 }

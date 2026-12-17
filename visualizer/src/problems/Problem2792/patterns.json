@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2792",
+  "patterns": [
+    {
+      "name": "Subtree k-smallest merge",
+      "text": "Each node keeps the k smallest values in its subtree, merged from its children.",
+      "subpatterns": [
+        {
+          "name": "Bounded heap",
+          "text": "A max-heap capped at k keeps only the k smallest values."
+        }
+      ]
+    },
+    {
+      "name": "Post-order traversal",
+      "text": "Children are processed before the parent so their summaries are ready to merge.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect full subtrees",
+      "text": "Gathering every subtree value is quadratic."
+    },
+    {
+      "name": "Keep only k smallest",
+      "text": "Capping each summary at k values bounds the merge work."
+    },
+    {
+      "name": "Compare at the node",
+      "text": "A node counts when the summary has k values and its own value is larger than the largest kept."
+    }
+  ]
+}

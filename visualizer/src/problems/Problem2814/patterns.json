@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2814",
+  "patterns": [
+    {
+      "name": "Multi-source BFS for flood times",
+      "text": "Compute the second at which each cell floods by running BFS from all initial water cells together.",
+      "subpatterns": [
+        {
+          "name": "Blocked cells",
+          "text": "Stones and the destination never flood, so they are excluded from the flood BFS."
+        }
+      ]
+    },
+    {
+      "name": "Time-constrained BFS",
+      "text": "Run a second BFS for the walker and only enter a cell if arriving there happens strictly before the flood reaches it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate both each second",
+      "text": "Updating the whole grid each second is correct but slow."
+    },
+    {
+      "name": "Precompute flood times",
+      "text": "One multi-source BFS gives every cell's flood time in advance."
+    },
+    {
+      "name": "Walker BFS with arrival check",
+      "text": "A single BFS for the walker that compares arrival time against flood time yields the minimum time."
+    }
+  ]
+}

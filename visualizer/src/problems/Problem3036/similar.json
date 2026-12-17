@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3036",
+  "similar": [
+    {
+      "number": 3034,
+      "title": "Number of Subarrays That Match a Pattern I",
+      "relation": "variation_of",
+      "pattern": "small-limit brute force version"
+    },
+    {
+      "number": 28,
+      "title": "Find the Index of the First Occurrence in a String",
+      "relation": "similar_to",
+      "pattern": "linear-time pattern matching"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2256",
+  "patterns": [
+    {
+      "name": "Running prefix and total",
+      "text": "Keep a running prefix sum and the overall total so the suffix sum at each index is the total minus the prefix.",
+      "subpatterns": [
+        {
+          "name": "Empty suffix case",
+          "text": "At the last index the right part is empty, so its average is defined as zero to avoid division by zero."
+        }
+      ]
+    },
+    {
+      "name": "Integer-division averages",
+      "text": "Both averages use floor division, and the smallest absolute difference picks the earliest index on ties.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute both sums per index",
+      "text": "Summing both sides for every split is quadratic."
+    },
+    {
+      "name": "Prefix sum array",
+      "text": "Precomputing prefix sums gives each side in constant time."
+    },
+    {
+      "name": "Single running sum",
+      "text": "A running prefix plus the total removes the extra array while keeping linear time."
+    }
+  ]
+}

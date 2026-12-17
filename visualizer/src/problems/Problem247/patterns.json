@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Build outward",
-      "text": "Wrap shorter results with valid digit pairs to grow length by two.",
+      "text": "Generate all valid numbers of length n by wrapping every result of length n minus two with each mirrored digit pair.",
       "subpatterns": [
         {
           "name": "Wrap pairs",
-          "text": "Add mirrored pairs around inner results."
+          "text": "Add a digit on the left and its rotation on the right around each inner result."
+        },
+        {
+          "name": "Base cases",
+          "text": "Length zero yields the empty string and length one yields 0, 1 and 8."
         }
       ]
     },
     {
       "name": "No leading zero",
-      "text": "Skip the 0-0 pair at the outermost layer.",
-      "subpatterns": []
+      "text": "The pair 0-0 is allowed for inner layers but must be skipped at the outermost layer so results do not start with zero.",
+      "subpatterns": [
+        {
+          "name": "Layer awareness",
+          "text": "Pass the target length down so the recursion knows when it is on the outer layer."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Generate all numbers",
-      "text": "Too slow."
+      "text": "Testing every n-digit number for the property is exponential in a wasteful way."
     },
     {
       "name": "Build outward",
-      "text": "Recursive wrap."
+      "text": "Recursively wrapping inner results produces only valid candidates."
     },
     {
       "name": "No leading zero",
-      "text": "Skip zero at the outer layer."
+      "text": "Excluding the zero pair at the outermost layer removes invalid results without filtering afterwards."
     }
   ]
 }

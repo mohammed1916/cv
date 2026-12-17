@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Floyd tortoise and hare",
-      "text": "A fast pointer meets a slow one iff there is a cycle.",
+      "text": "Move one pointer one step and another two steps; they meet if and only if the list contains a cycle.",
       "subpatterns": [
         {
           "name": "Fast catches slow",
-          "text": "A faster pointer meets the slower one inside a cycle."
+          "text": "Inside a cycle the gap between the pointers shrinks by one each step, so they must meet."
+        },
+        {
+          "name": "Null check on fast",
+          "text": "Reaching a null through the fast pointer proves the list ends and has no cycle."
         }
       ]
     },
     {
       "name": "Visited set",
-      "text": "Record nodes seen; a repeat means a cycle.",
-      "subpatterns": []
+      "text": "Record each node as it is visited; encountering a node already in the set means the walk has looped.",
+      "subpatterns": [
+        {
+          "name": "Identity not value",
+          "text": "Store node references rather than values, since different nodes can hold equal values."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Visited set",
-      "text": "Remembering nodes uses space."
+      "text": "Remembering every node detects the repeat correctly but uses linear extra space."
     },
     {
       "name": "Two speeds",
-      "text": "Fast and slow pointers detect cycles."
+      "text": "Fast and slow pointers detect a loop because the fast one laps the slow one inside any cycle."
     },
     {
       "name": "Constant space",
-      "text": "No extra memory is needed."
+      "text": "The two-pointer method needs no extra memory, beating the set while keeping linear time."
     }
   ]
 }

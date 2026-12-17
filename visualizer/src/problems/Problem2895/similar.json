@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2895",
+  "similar": [
+    {
+      "number": 1877,
+      "title": "Minimize Maximum Pair Sum in Array",
+      "relation": "similar_to",
+      "pattern": "sort and pair extremes greedily"
+    }
+  ]
+}

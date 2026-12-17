@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2862",
+  "patterns": [
+    {
+      "name": "Square-free grouping",
+      "text": "Indices whose products are perfect squares share the same square-free part, so they form one complete group.",
+      "subpatterns": [
+        {
+          "name": "Multiply by squares",
+          "text": "For each base i, the indices i times j squared form one group."
+        }
+      ]
+    },
+    {
+      "name": "Group sum maximisation",
+      "text": "Sum the values in each group and take the largest total across all groups."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subset",
+      "text": "Testing all subsets for pairwise square products is exponential."
+    },
+    {
+      "name": "Characterise complete groups",
+      "text": "Realising that indices with equal square-free part are pairwise compatible reduces groups to n bases."
+    },
+    {
+      "name": "Enumerate base times squares",
+      "text": "Iterating i times j squared over all bases sums each group in near-linear time."
+    }
+  ]
+}

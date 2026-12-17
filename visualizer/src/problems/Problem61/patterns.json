@@ -15,21 +15,26 @@
     {
       "name": "Close the cycle",
       "text": "Link the tail to the head to form a loop, then break it at the computed new tail.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Find the new tail",
+          "text": "The new tail sits length minus effective shift minus one steps from the head."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Rotate one step at a time",
-      "text": "Repeated single moves cost length times k."
+      "text": "Moving the last node to the front one step at a time costs the length times k operations."
     },
     {
       "name": "Modular shift",
-      "text": "Reducing k makes it linear."
+      "text": "Reducing k modulo the list length means at most one full traversal is ever needed for the shift."
     },
     {
       "name": "Ring and cut",
-      "text": "Close the list into a loop and cut at the new tail."
+      "text": "Closing the list into a ring and cutting it at the new tail performs the rotation in one linear pass."
     }
   ]
 }

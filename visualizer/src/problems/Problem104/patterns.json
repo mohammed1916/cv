@@ -14,22 +14,22 @@
     },
     {
       "name": "BFS level count",
-      "text": "Count how many levels a breadth-first sweep processes.",
+      "text": "Count how many levels a breadth-first sweep processes before the queue becomes empty.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Brute paths",
-      "text": "Listing all paths is wasteful."
+      "text": "Listing every root-to-leaf path and measuring the longest is wasteful in time and memory."
     },
     {
       "name": "Recursive height",
-      "text": "Postorder returns depths."
+      "text": "A postorder recursion returning one plus the deeper child depth computes the answer directly."
     },
     {
       "name": "Level counting",
-      "text": "BFS counts levels iteratively."
+      "text": "Counting the levels processed by a breadth-first sweep gives the same depth iteratively."
     }
   ]
 }

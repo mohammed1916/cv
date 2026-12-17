@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2942",
+  "patterns": [
+    {
+      "name": "Membership filter",
+      "text": "Scanning each word for the character and recording its index answers the query directly.",
+      "subpatterns": [
+        {
+          "name": "Built-in contains",
+          "text": "Using a language contains or in check keeps the scan concise."
+        }
+      ]
+    },
+    {
+      "name": "Order and duplicates",
+      "text": "Indices are returned in increasing order, and an empty list is valid when no word has the character.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Character loop",
+      "text": "Looping over every character of every word detects matches explicitly."
+    },
+    {
+      "name": "Use contains",
+      "text": "A contains call per word expresses the same scan clearly in linear total length."
+    }
+  ]
+}

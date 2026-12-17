@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Old-to-new map",
-      "text": "Map each original node to its copy to avoid duplicates and cycles.",
+      "text": "Map each original node to its copy so shared neighbours and cycles reuse the same clone.",
       "subpatterns": [
         {
           "name": "Map before recursing",
-          "text": "Store a node's clone before visiting neighbours."
+          "text": "Store a node's clone before visiting its neighbours, so a cycle back to it finds the copy."
         }
       ]
     },
     {
       "name": "Traversal clone",
-      "text": "DFS or BFS creating copies on first visit and wiring neighbours.",
-      "subpatterns": []
+      "text": "Run DFS or BFS, creating copies on first visit and wiring each copy's neighbour list from the map.",
+      "subpatterns": [
+        {
+          "name": "Empty graph",
+          "text": "A null input node returns null immediately without creating anything."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Copy blindly",
-      "text": "Recursing without a map loops forever."
+      "text": "Recursing without remembering copies loops forever on cycles and duplicates shared nodes."
     },
     {
       "name": "DFS with map",
-      "text": "A map handles cycles."
+      "text": "A map from original to clone handles cycles and visits each node once."
     },
     {
       "name": "BFS with map",
-      "text": "An iterative version avoids deep recursion."
+      "text": "An iterative queue version avoids deep recursion on long chains."
     }
   ]
 }

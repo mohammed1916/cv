@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2827",
+  "patterns": [
+    {
+      "name": "Digit DP with tight flag",
+      "text": "Count numbers up to a bound by walking digits left to right while remembering whether we are still glued to the bound.",
+      "subpatterns": [
+        {
+          "name": "Prefix difference",
+          "text": "Answer the range as count up to high minus count up to low minus one."
+        },
+        {
+          "name": "Leading-zero flag",
+          "text": "Track whether a real digit has started so zeros before the number do not count as even digits."
+        }
+      ]
+    },
+    {
+      "name": "Remainder and balance state",
+      "text": "Carry the value modulo k and the even-minus-odd digit difference so the final check is constant time at the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan every number",
+      "text": "Testing each integer in the range is impossible for ranges near a billion."
+    },
+    {
+      "name": "Recursive digit walk",
+      "text": "Building digits one at a time with tight and started flags enumerates only valid shapes."
+    },
+    {
+      "name": "Memoise digit states",
+      "text": "Caching by position, remainder, balance and flags collapses the walk to a few thousand states."
+    }
+  ]
+}

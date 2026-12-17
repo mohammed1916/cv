@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2252",
+  "similar": [
+    {
+      "number": 1179,
+      "title": "Reformat Department Table",
+      "relation": "similar_to",
+      "pattern": "pivot rows into columns per key"
+    },
+    {
+      "number": 2253,
+      "title": "Dynamic Unpivoting of a Table",
+      "relation": "variation_of",
+      "pattern": "inverse transform built with dynamic SQL"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2798",
+  "patterns": [
+    {
+      "name": "Threshold counting",
+      "text": "Count how many values are at least the target in one pass.",
+      "subpatterns": [
+        {
+          "name": "Inclusive comparison",
+          "text": "Meeting the target exactly counts, so use greater-or-equal."
+        }
+      ]
+    },
+    {
+      "name": "Empty and boundary handling",
+      "text": "A zero target makes everyone qualify, which the same comparison already handles.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Loop and compare",
+      "text": "A single loop with a counter solves the task in linear time."
+    },
+    {
+      "name": "Use a filter",
+      "text": "A filter or reduce expresses the same count more concisely."
+    },
+    {
+      "name": "Check edge targets",
+      "text": "Verifying zero and very large targets confirms the comparison is inclusive."
+    }
+  ]
+}

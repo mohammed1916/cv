@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2900",
+  "similar": [
+    {
+      "number": 2901,
+      "title": "Longest Unequal Adjacent Groups Subsequence II",
+      "relation": "variation_of",
+      "pattern": "harder version with distance condition and DP"
+    }
+  ]
+}

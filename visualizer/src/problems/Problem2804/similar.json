@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2804",
+  "similar": [
+    {
+      "number": 2635,
+      "title": "Apply Transform Over Each Element in Array",
+      "relation": "similar_to",
+      "pattern": "iterate and invoke a callback per element"
+    },
+    {
+      "number": 2634,
+      "title": "Filter Elements from Array",
+      "relation": "similar_to",
+      "pattern": "hand-written array method with callback"
+    }
+  ]
+}

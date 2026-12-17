@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2877",
+  "patterns": [
+    {
+      "name": "Construct a DataFrame from nested lists",
+      "text": "Each inner list becomes one row, and a separate list of column names labels the fields in order.",
+      "subpatterns": [
+        {
+          "name": "Columns argument",
+          "text": "Passing the column names at construction avoids renaming afterwards."
+        }
+      ]
+    },
+    {
+      "name": "Row shape consistency",
+      "text": "Every inner list must have the same length as the column list, otherwise construction fails, so check the input shape first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build rows by hand",
+      "text": "Creating a dictionary per row works but is verbose and slow to read."
+    },
+    {
+      "name": "Constructor with columns",
+      "text": "Passing the list of lists and the column names directly produces the labelled table in one call."
+    }
+  ]
+}

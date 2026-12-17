@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3012",
+  "patterns": [
+    {
+      "name": "Minimum element reasoning",
+      "text": "The smallest value determines the result because taking modulo with it never produces anything smaller except zero.",
+      "subpatterns": [
+        {
+          "name": "Unique minimum",
+          "text": "If any element yields a nonzero remainder smaller than the minimum, or the minimum is unique, the answer is one."
+        }
+      ]
+    },
+    {
+      "name": "Counting ties",
+      "text": "When the minimum repeats and nothing smaller can be created, pairs of minima cancel, giving half the count rounded up.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Exploring operation orders is exponential."
+    },
+    {
+      "name": "Focus on the minimum",
+      "text": "Observing modulo by the minimum keeps or lowers values clarifies the outcome."
+    },
+    {
+      "name": "Count copies",
+      "text": "Counting minimum copies and checking for a smaller remainder gives the formula."
+    }
+  ]
+}

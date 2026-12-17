@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2839",
+  "patterns": [
+    {
+      "name": "Parity-class swaps",
+      "text": "Swapping characters two apart only moves letters within even positions or within odd positions.",
+      "subpatterns": [
+        {
+          "name": "Pairwise check",
+          "text": "With length four, each parity class has two letters that must match as an unordered pair."
+        }
+      ]
+    },
+    {
+      "name": "Multiset comparison",
+      "text": "Two strings are reachable from each other exactly when their even letters and odd letters agree as multisets.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Breadth-first over states",
+      "text": "Exploring all swap results works for four letters but does not scale."
+    },
+    {
+      "name": "Compare parity pairs",
+      "text": "Checking the two unordered pairs directly gives a constant-time answer."
+    }
+  ]
+}

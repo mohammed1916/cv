@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3006",
+  "patterns": [
+    {
+      "name": "Collect occurrence indices",
+      "text": "Find every start position of both patterns first, producing two sorted index lists.",
+      "subpatterns": [
+        {
+          "name": "Brute substring match",
+          "text": "For short strings checking each start directly is enough."
+        }
+      ]
+    },
+    {
+      "name": "Nearest neighbour in sorted list",
+      "text": "For each occurrence of the first pattern, check whether some occurrence of the second lies within distance k.",
+      "subpatterns": [
+        {
+          "name": "Two pointers",
+          "text": "Since both lists are sorted, a moving pointer finds the closest candidate without rescanning."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise comparison",
+      "text": "Comparing every pair of occurrences works but costs the product of list sizes."
+    },
+    {
+      "name": "Sorted lists",
+      "text": "Keeping occurrences in order lets binary search or a pointer find the nearest one."
+    },
+    {
+      "name": "Linear merge",
+      "text": "A single two-pointer sweep checks every first-pattern index in linear time."
+    }
+  ]
+}

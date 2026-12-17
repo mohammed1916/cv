@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "number": "2801",
+  "patterns": [
+    {
+      "name": "Digit DP",
+      "text": "Count valid numbers digit by digit while tracking whether the prefix is still tight against the bound.",
+      "subpatterns": [
+        {
+          "name": "Tight flag",
+          "text": "The tight flag limits the next digit to the bound's digit only while the prefix matches it exactly."
+        },
+        {
+          "name": "Leading-zero state",
+          "text": "A started flag keeps leading zeros from imposing the adjacent-difference rule."
+        }
+      ]
+    },
+    {
+      "name": "Prefix subtraction on ranges",
+      "text": "Answer a range query as count up to high minus count up to low, then adjust for whether low itself qualifies.",
+      "subpatterns": [
+        {
+          "name": "Big-number bounds",
+          "text": "Because bounds are strings, low minus one is avoided by checking low directly."
+        }
+      ]
+    },
+    {
+      "name": "Modular counting",
+      "text": "Keep every running count modulo the large prime so totals stay bounded while the DP accumulates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan every number",
+      "text": "Checking each integer in the range is impossible because the bounds can have about a hundred digits."
+    },
+    {
+      "name": "Recursive digit builder",
+      "text": "Building numbers digit by digit with the step rule enumerates only stepping numbers but still explodes in count."
+    },
+    {
+      "name": "Memoise position, last digit, tight",
+      "text": "Caching on position, previous digit, tight and started collapses the recursion to a small state space."
+    },
+    {
+      "name": "Range by two prefix counts",
+      "text": "Computing f(high) minus f(low) plus a direct check on low gives the inclusive range answer."
+    }
+  ]
+}

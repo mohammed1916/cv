@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Fixed-length sliding window",
-      "text": "Slide a window of fixed size and record seen substrings.",
+      "text": "Slide a window of exactly ten characters across the string and record every window in a seen set, collecting those that appear a second time.",
       "subpatterns": [
         {
           "name": "Fixed ten-length window",
-          "text": "Every substring of length ten is checked."
+          "text": "Each start index defines exactly one candidate substring of length ten."
+        },
+        {
+          "name": "Seen and reported sets",
+          "text": "A second set ensures each repeated sequence is reported only once."
         }
       ]
     },
     {
       "name": "Rolling hash / bit encoding",
-      "text": "Encode letters in two bits so each window is an integer.",
-      "subpatterns": []
+      "text": "Encode each of the four letters in two bits so a ten-letter window becomes a twenty-bit integer that updates in constant time per shift.",
+      "subpatterns": [
+        {
+          "name": "Shift and mask",
+          "text": "Shift left two bits, add the new letter, and mask off bits older than ten letters."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Set of strings",
-      "text": "Uses string space."
+      "text": "Storing each substring as a string is correct but copies ten characters for every window."
     },
     {
       "name": "Rolling hash",
-      "text": "Constant time per shift."
+      "text": "Updating a hash incrementally makes each shift constant time instead of rebuilding the substring."
     },
     {
       "name": "Bit encoding",
-      "text": "Two bits per letter."
+      "text": "Two bits per letter gives a collision-free integer key, removing any hash-collision worry."
     }
   ]
 }

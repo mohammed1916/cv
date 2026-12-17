@@ -4,27 +4,49 @@
   "patterns": [
     {
       "name": "Score difference DP",
-      "text": "Store the best margin the current player can achieve on each subarray.",
-      "subpatterns": []
+      "text": "Store, for each subarray, the best margin the player to move can achieve over the opponent, which removes the need to track both scores.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion tree",
+          "text": "Recursing on left and right indices with a cache turns the exponential game tree into quadratic states."
+        },
+        {
+          "name": "Win condition",
+          "text": "The first player wins when the margin on the full array is zero or positive."
+        }
+      ]
     },
     {
       "name": "Interval recurrence",
-      "text": "Choosing an end gives that value minus the opponent's best margin on the rest.",
-      "subpatterns": []
+      "text": "Taking an end yields that value minus the opponent's best margin on the remaining subarray, maximised over both ends.",
+      "subpatterns": [
+        {
+          "name": "Fill by length",
+          "text": "Process subarrays from length one upward so shorter results are ready."
+        },
+        {
+          "name": "One-dimensional rolling row",
+          "text": "Only the previous length's values are needed, so a single array can be reused."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Minimax recursion",
-      "text": "Exponential."
+      "text": "Exploring every choice sequence for both players doubles work at each move."
     },
     {
-      "name": "Score difference DP",
-      "text": "Track lead."
+      "name": "Score difference",
+      "text": "Tracking only the margin instead of two scores makes the game zero-sum and simpler to recurse."
     },
     {
-      "name": "Interval recurrence",
-      "text": "Fill by length."
+      "name": "Memoise intervals",
+      "text": "Caching by left and right index reduces the work to quadratic states."
+    },
+    {
+      "name": "Bottom-up by length",
+      "text": "An iterative table over increasing lengths avoids recursion and can be compressed to one row."
     }
   ]
 }

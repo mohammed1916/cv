@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2350",
+  "patterns": [
+    {
+      "name": "Greedy block partition",
+      "text": "Split the rolls into consecutive blocks that each contain every face, since each full block extends the guaranteed sequence length by one.",
+      "subpatterns": [
+        {
+          "name": "Seen set reset",
+          "text": "Track faces in the current block and reset when all k appear."
+        }
+      ]
+    },
+    {
+      "name": "Answer from block count",
+      "text": "If m complete blocks exist, every sequence of length m appears, so the shortest missing length is m plus one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate sequences",
+      "text": "Testing all sequences of each length grows exponentially."
+    },
+    {
+      "name": "Reason about coverage",
+      "text": "All length-m sequences exist exactly when m disjoint full blocks can be found greedily."
+    },
+    {
+      "name": "Count blocks",
+      "text": "One pass with a resetting set counts blocks and gives the answer."
+    }
+  ]
+}

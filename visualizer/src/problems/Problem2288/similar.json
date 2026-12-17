@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2288",
+  "similar": [
+    {
+      "number": 824,
+      "title": "Goat Latin",
+      "relation": "similar_to",
+      "pattern": "word-by-word sentence transformation"
+    }
+  ]
+}

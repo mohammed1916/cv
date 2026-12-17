@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2810",
+  "patterns": [
+    {
+      "name": "Simulated string building",
+      "text": "Build the output character by character and reverse the current buffer whenever the special character appears.",
+      "subpatterns": [
+        {
+          "name": "Reverse on i",
+          "text": "The letter i is never appended; it only flips the text typed so far."
+        }
+      ]
+    },
+    {
+      "name": "Deque with direction flag",
+      "text": "Instead of reversing, track a direction flag and append to the front or back of a deque, reversing once at the end if needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Reverse a string each time",
+      "text": "Reversing the whole buffer on every i is correct but quadratic in the worst case."
+    },
+    {
+      "name": "Deque and orientation",
+      "text": "Appending to the appropriate end of a deque based on a flag makes each step constant time."
+    }
+  ]
+}

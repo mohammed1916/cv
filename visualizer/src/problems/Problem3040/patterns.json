@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3040",
+  "patterns": [
+    {
+      "name": "Interval DP with memoisation",
+      "text": "Define the best count for subarray [l, r] under a fixed target score and recurse on removing two front, two back, or one of each.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion tree",
+          "text": "Cache each (l, r) result so overlapping branches are computed once."
+        },
+        {
+          "name": "Three choices per state",
+          "text": "Each state tries the front pair, back pair and front-back pair if they sum to the target."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate candidate scores",
+      "text": "Only three possible scores exist from the first operation, so run the DP once for each and take the maximum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Exploring all three choices recursively is exponential."
+    },
+    {
+      "name": "Memoise each interval",
+      "text": "Caching by left and right index reduces work to quadratic per target."
+    },
+    {
+      "name": "Try three targets",
+      "text": "Running the memoised DP for each initial score and taking the best gives the answer."
+    }
+  ]
+}

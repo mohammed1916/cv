@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2430",
+  "patterns": [
+    {
+      "name": "Suffix dynamic programming",
+      "text": "Let dp[i] be the most operations possible on the suffix from i, trying each length whose next block repeats immediately.",
+      "subpatterns": [
+        {
+          "name": "Repeat check",
+          "text": "A deletion of length L at i is allowed when the substring at i equals the substring at i+L."
+        },
+        {
+          "name": "Fallback of one",
+          "text": "Deleting the whole remaining suffix always gives at least one operation."
+        }
+      ]
+    },
+    {
+      "name": "Longest common prefix table",
+      "text": "An lcp[i][j] table, built from the back, answers each repeat check in constant time.",
+      "subpatterns": [
+        {
+          "name": "Back-to-front fill",
+          "text": "lcp[i][j] equals lcp[i+1][j+1]+1 when the characters match, otherwise zero."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain recursion",
+      "text": "Trying every deletion recursively re-explores the same suffixes exponentially often."
+    },
+    {
+      "name": "Memoise each start",
+      "text": "Storing the best result per start index makes the search polynomial but string comparisons are still slow."
+    },
+    {
+      "name": "Add LCP table",
+      "text": "Precomputing common prefix lengths turns each comparison into a lookup, giving quadratic total time."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2318",
+  "similar": [
+    {
+      "number": 1223,
+      "title": "Dice Roll Simulation",
+      "relation": "similar_to",
+      "pattern": "Dice sequence DP with constraints on recent rolls"
+    }
+  ]
+}

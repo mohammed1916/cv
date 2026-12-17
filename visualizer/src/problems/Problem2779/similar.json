@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2779",
+  "similar": [
+    {
+      "number": 1838,
+      "title": "Frequency of the Most Frequent Element",
+      "relation": "similar_to",
+      "pattern": "sort then sliding window on value gap"
+    },
+    {
+      "number": 2009,
+      "title": "Minimum Number of Operations to Make Array Continuous",
+      "relation": "similar_to",
+      "pattern": "sorted window bounded by value range"
+    }
+  ]
+}

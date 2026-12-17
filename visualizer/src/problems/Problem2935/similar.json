@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "2935",
+  "similar": [
+    {
+      "number": 2932,
+      "title": "Maximum Strong Pair XOR I",
+      "relation": "variation_of",
+      "pattern": "small-bound version solvable by brute force"
+    },
+    {
+      "number": 421,
+      "title": "Maximum XOR of Two Numbers in an Array",
+      "relation": "similar_to",
+      "pattern": "bitwise trie max XOR"
+    },
+    {
+      "number": 1707,
+      "title": "Maximum XOR With an Element From Array",
+      "relation": "similar_to",
+      "pattern": "trie queries under a value constraint"
+    }
+  ]
+}

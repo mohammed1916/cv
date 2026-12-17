@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Boyer-Moore voting",
-      "text": "Pair off different values; the survivor is the majority.",
+      "text": "Keep a candidate and a counter, increasing it for matching values and decreasing it for others, so the majority value survives all cancellations.",
       "subpatterns": [
         {
           "name": "Vote cancellation",
-          "text": "Different values cancel each other."
+          "text": "Each pair of different values cancels out, and a value appearing more than half the time cannot be fully cancelled."
+        },
+        {
+          "name": "Reset the candidate",
+          "text": "When the counter reaches zero, the next value becomes the new candidate."
         }
       ]
     },
     {
       "name": "Counting map",
-      "text": "A hash count gives a simple linear alternative.",
+      "text": "Counting occurrences in a hash map and returning the value whose count exceeds half the length is a simple linear alternative.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Count all",
-      "text": "A map is linear space."
+      "name": "Count with a map",
+      "text": "A frequency map finds the majority in linear time but needs linear extra space."
     },
     {
-      "name": "Sort",
-      "text": "The middle element after sorting."
+      "name": "Sort and take the middle",
+      "text": "Sorting places the majority at the middle index, using little extra space but n log n time."
     },
     {
-      "name": "Boyer-Moore",
-      "text": "Constant space voting."
+      "name": "Voting in constant space",
+      "text": "Boyer-Moore voting keeps one candidate and one counter, giving linear time with constant extra space."
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2279",
+  "patterns": [
+    {
+      "name": "Greedy smallest gap first",
+      "text": "Compute each bag's remaining space and fill the bags needing the fewest extra rocks first to maximise full bags.",
+      "subpatterns": [
+        {
+          "name": "Sort by remaining capacity",
+          "text": "Sorting gaps ascending makes every fill the cheapest available completion."
+        }
+      ]
+    },
+    {
+      "name": "Budget consumption with early stop",
+      "text": "Subtract each gap from the rock supply until the next gap no longer fits, then stop because later gaps are only larger."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all allocations",
+      "text": "Distributing rocks every possible way is exponential and unnecessary."
+    },
+    {
+      "name": "Compute remaining gaps",
+      "text": "Turning each bag into a single required number reduces the task to choosing cheap completions."
+    },
+    {
+      "name": "Sort gaps and fill greedily",
+      "text": "Filling smallest gaps first is optimal by an exchange argument and runs in sorting time."
+    }
+  ]
+}

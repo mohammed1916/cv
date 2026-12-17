@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2940",
+  "similar": [
+    {
+      "number": 496,
+      "title": "Next Greater Element I",
+      "relation": "similar_to",
+      "pattern": "finding the next taller element"
+    },
+    {
+      "number": 1944,
+      "title": "Number of Visible People in a Queue",
+      "relation": "similar_to",
+      "pattern": "monotonic stack over heights"
+    }
+  ]
+}

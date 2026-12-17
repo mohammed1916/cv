@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2844",
+  "patterns": [
+    {
+      "name": "Divisibility by last two digits",
+      "text": "A number divides by 25 when it ends in 00, 25, 50 or 75, so find the cheapest way to make one of these endings.",
+      "subpatterns": [
+        {
+          "name": "Scan from the right",
+          "text": "For each ending, find the last digit then the matching earlier digit and delete everything after."
+        }
+      ]
+    },
+    {
+      "name": "Fallback to zero",
+      "text": "If no ending works, delete all digits except a single zero when one exists, otherwise delete everything.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all deletions",
+      "text": "Enumerating subsets of digits is exponential."
+    },
+    {
+      "name": "Fix the two-digit ending",
+      "text": "Checking the four endings with right-to-left scans gives a linear answer."
+    },
+    {
+      "name": "Add the zero fallback",
+      "text": "Handling the all-delete and lone-zero cases completes the minimum."
+    }
+  ]
+}

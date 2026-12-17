@@ -4,32 +4,45 @@
   "patterns": [
     {
       "name": "Find middle",
-      "text": "Use slow/fast pointers to split the list.",
+      "text": "Use slow and fast pointers to locate the midpoint and cut the list into a front half and a back half.",
       "subpatterns": [
         {
           "name": "Split at middle",
-          "text": "Fast and slow pointers find the middle."
+          "text": "When the fast pointer stops, the slow pointer marks the end of the front half."
+        },
+        {
+          "name": "Cut the link",
+          "text": "Set the front half's last next pointer to null so the halves are independent."
         }
       ]
     },
     {
       "name": "Reverse and weave",
-      "text": "Reverse the second half and alternate nodes from both halves.",
-      "subpatterns": []
+      "text": "Reverse the back half in place, then alternate nodes from the front half and the reversed back half.",
+      "subpatterns": [
+        {
+          "name": "In-place reversal",
+          "text": "Three pointers reverse the back half without allocating nodes."
+        },
+        {
+          "name": "Alternating merge",
+          "text": "Take one node from each half in turn until the back half runs out."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Array copy",
-      "text": "Storing nodes uses space."
+      "text": "Storing nodes in an array allows index access from both ends but uses linear extra space."
     },
     {
       "name": "Find middle",
-      "text": "Split the list."
+      "text": "Splitting with slow and fast pointers sets up an in-place approach without the array."
     },
     {
       "name": "Reverse and weave",
-      "text": "Reverse the second half and interleave."
+      "text": "Reversing the back half and interleaving produces the required order with constant extra space."
     }
   ]
 }

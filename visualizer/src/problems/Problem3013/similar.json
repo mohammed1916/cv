@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3013",
+  "similar": [
+    {
+      "number": 3010,
+      "title": "Divide an Array Into Subarrays With Minimum Cost I",
+      "relation": "variation_of",
+      "pattern": "easier version without window limit"
+    },
+    {
+      "number": 480,
+      "title": "Sliding Window Median",
+      "relation": "similar_to",
+      "pattern": "ordered window maintenance"
+    }
+  ]
+}

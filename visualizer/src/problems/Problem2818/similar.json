@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2818",
+  "similar": [
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "similar_to",
+      "pattern": "contribution counting with monotonic stack"
+    }
+  ]
+}

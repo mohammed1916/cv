@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2981",
+  "similar": [
+    {
+      "number": 2982,
+      "title": "Find Longest Special Substring That Occurs Thrice II",
+      "relation": "variation_of",
+      "pattern": "same task with larger input"
+    }
+  ]
+}

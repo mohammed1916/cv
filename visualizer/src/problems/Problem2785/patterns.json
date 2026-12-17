@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2785",
+  "patterns": [
+    {
+      "name": "Extract, sort, reinsert",
+      "text": "Pull the vowels out, sort them by character code, then write them back into the original vowel positions in order.",
+      "subpatterns": [
+        {
+          "name": "Counting sort on ten letters",
+          "text": "Only ten vowel characters exist, so counting them avoids a general sort."
+        }
+      ]
+    },
+    {
+      "name": "Position-preserving rewrite",
+      "text": "Consonants stay fixed, so only indices holding vowels are overwritten during the second pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect vowels",
+      "text": "A first pass records every vowel and leaves consonants alone."
+    },
+    {
+      "name": "Sort the vowels",
+      "text": "Ordering by ASCII value places uppercase before lowercase as required."
+    },
+    {
+      "name": "Use counting",
+      "text": "Counting the fixed vowel set makes the sort linear and the reinsertion a simple sweep."
+    }
+  ]
+}

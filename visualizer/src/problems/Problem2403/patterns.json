@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2403",
+  "patterns": [
+    {
+      "name": "Bitmask dynamic programming",
+      "text": "Let each mask record which monsters are dead; the number of set bits determines the current gain and the next kill time is the ceiling of power over gain.",
+      "subpatterns": [
+        {
+          "name": "Gain from popcount",
+          "text": "Daily gain equals one plus the count of monsters already killed, so it is derived from the mask."
+        },
+        {
+          "name": "Transition by adding one monster",
+          "text": "From each mask try every alive monster and add its ceil division cost."
+        }
+      ]
+    },
+    {
+      "name": "Ceiling division",
+      "text": "The days to reach a power target at a fixed daily gain is the integer ceiling of power divided by gain.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every order",
+      "text": "Enumerating all permutations of kill order is factorial and only works for tiny inputs."
+    },
+    {
+      "name": "Notice order only matters via count",
+      "text": "The cost of the next kill depends only on how many are already dead, not which ones."
+    },
+    {
+      "name": "DP over subsets",
+      "text": "Storing the best day count per subset reduces the work to masks times monsters."
+    }
+  ]
+}

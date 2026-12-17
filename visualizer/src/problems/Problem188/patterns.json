@@ -4,32 +4,45 @@
   "patterns": [
     {
       "name": "Buy/sell state DP",
-      "text": "Track best profit holding or not holding for each transaction count.",
+      "text": "For each transaction count, track the best profit while holding a share and while not holding one, updating both as each day's price arrives.",
       "subpatterns": [
         {
           "name": "Transaction states",
-          "text": "Track buy and sell for each count."
+          "text": "buy[j] and sell[j] store the best profit after the j-th purchase and j-th sale."
+        },
+        {
+          "name": "Day-by-day update",
+          "text": "Each price updates buy[j] from sell[j-1] and sell[j] from buy[j] in one sweep."
         }
       ]
     },
     {
       "name": "Unlimited shortcut",
-      "text": "If k is large enough, sum every positive day-to-day rise.",
-      "subpatterns": []
+      "text": "When k is at least half the number of days, the transaction limit never binds, so summing every positive day-to-day rise gives the answer.",
+      "subpatterns": [
+        {
+          "name": "Greedy rises",
+          "text": "Every upward step between consecutive days is captured as its own small trade."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Exponential choices."
+      "text": "Trying buy, sell, or wait on each day branches exponentially and repeats identical states."
     },
     {
       "name": "Table by k",
-      "text": "Quadratic in k and n."
+      "text": "A DP over day and transaction count removes the repetition in O(nk) time."
+    },
+    {
+      "name": "Rolling states",
+      "text": "Keeping only buy and sell arrays per count drops the day dimension from memory."
     },
     {
       "name": "Unlimited shortcut",
-      "text": "Large k becomes the simple greedy."
+      "text": "Detecting large k avoids a huge table by switching to the simple greedy sum."
     }
   ]
 }

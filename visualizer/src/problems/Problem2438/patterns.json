@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2438",
+  "patterns": [
+    {
+      "name": "Binary decomposition",
+      "text": "The powers array is exactly the set bits of n in increasing order, so it has at most about thirty entries.",
+      "subpatterns": [
+        {
+          "name": "Set bit extraction",
+          "text": "Scan bits of n from low to high and record each power present."
+        }
+      ]
+    },
+    {
+      "name": "Range products modulo",
+      "text": "With so few powers, precompute every range product or multiply directly per query, reducing each step modulo the prime.",
+      "subpatterns": [
+        {
+          "name": "All-pairs table",
+          "text": "Fill products for every left and right index so queries become lookups."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the powers",
+      "text": "Reading n's set bits produces the sorted minimal list of powers."
+    },
+    {
+      "name": "Multiply per query",
+      "text": "Multiplying a short range per query is already efficient for small lengths."
+    },
+    {
+      "name": "Precompute ranges",
+      "text": "A small all-pairs table answers any number of queries in constant time each."
+    }
+  ]
+}

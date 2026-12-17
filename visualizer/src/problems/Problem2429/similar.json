@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2429",
+  "similar": [
+    {
+      "number": 1318,
+      "title": "Minimum Flips to Make a OR b Equal to c",
+      "relation": "similar_to",
+      "pattern": "greedy per-bit decisions"
+    }
+  ]
+}

@@ -4,16 +4,25 @@
   "patterns": [
     {
       "name": "Reduce to subset sum",
-      "text": "Signs split numbers into two groups; count subsets reaching a derived target.",
-      "subpatterns": []
+      "text": "Choosing signs splits the numbers into a positive group and a negative group, so the task becomes counting subsets with a derived sum.",
+      "subpatterns": [
+        {
+          "name": "Parity and range check",
+          "text": "If total plus target is odd or the target's magnitude exceeds the total, there are no ways."
+        }
+      ]
     },
     {
       "name": "Counting knapsack",
-      "text": "Accumulate ways per sum, iterating sums downward.",
+      "text": "Accumulate the number of ways to reach each sum, iterating sums downward so each number is used at most once.",
       "subpatterns": [
         {
           "name": "Offset sum",
-          "text": "Positive part equals (total+target)/2."
+          "text": "The positive part must equal half of total plus target, which becomes the knapsack capacity."
+        },
+        {
+          "name": "Zeros double ways",
+          "text": "A zero can be either sign, and the counting update naturally doubles the ways for it."
         }
       ]
     }
@@ -21,15 +30,19 @@
   "mastery": [
     {
       "name": "Try all signs",
-      "text": "Exponential."
+      "text": "Assigning plus or minus to each number explores two to the power of n combinations."
+    },
+    {
+      "name": "Memoise index and sum",
+      "text": "Caching recursion by position and running sum avoids recomputing identical subproblems."
     },
     {
       "name": "Reduce to subset sum",
-      "text": "Pick the positive set."
+      "text": "Algebra turns the sign problem into counting subsets with a fixed target sum."
     },
     {
       "name": "Counting knapsack",
-      "text": "Count ways per sum."
+      "text": "A one-dimensional ways array updated downward counts subsets in pseudo-polynomial time."
     }
   ]
 }

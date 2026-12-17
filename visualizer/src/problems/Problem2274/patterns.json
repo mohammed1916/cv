@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2274",
+  "patterns": [
+    {
+      "name": "Sort and measure gaps",
+      "text": "Sort the special floors and take the largest gap between neighbours, plus the stretches before the first and after the last.",
+      "subpatterns": [
+        {
+          "name": "Boundary gaps",
+          "text": "The range start to first special and last special to range end must also be checked."
+        }
+      ]
+    },
+    {
+      "name": "Exclusive gap length",
+      "text": "The free floors between two specials number one less than their difference.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan every floor",
+      "text": "Walking all floors in the range is too slow for large bounds."
+    },
+    {
+      "name": "Sort specials",
+      "text": "Only gaps between sorted specials matter, giving n log n time."
+    }
+  ]
+}

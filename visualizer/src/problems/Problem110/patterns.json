@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Height with sentinel",
-      "text": "Return -1 from a subtree as soon as imbalance is found to short-circuit.",
+      "text": "Return -1 from a subtree as soon as an imbalance is found, so every ancestor can stop work without further height checks.",
       "subpatterns": [
         {
           "name": "Minus one sentinel",
-          "text": "A special height value signals imbalance early."
+          "text": "A height of -1 is impossible for a real subtree, so it safely signals that imbalance was already detected below."
         }
       ]
     },
     {
       "name": "Postorder check",
-      "text": "Compare child heights after both are computed.",
-      "subpatterns": []
+      "text": "Compute both child heights first, then compare them at the parent, because balance at a node depends on finished subtrees.",
+      "subpatterns": [
+        {
+          "name": "Height difference test",
+          "text": "A node is balanced only when its two child heights differ by at most one and both children are balanced."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Height per node",
-      "text": "Recomputing heights is quadratic."
+      "text": "Calling a separate height function at every node recomputes subtrees repeatedly and costs quadratic time on chains."
     },
     {
       "name": "Postorder heights",
-      "text": "Return heights once from below."
+      "text": "Returning each subtree height once from below lets every node be checked in a single linear traversal."
     },
     {
       "name": "Early sentinel",
-      "text": "Propagate failure upward immediately."
+      "text": "Propagating a failure value upward immediately skips the remaining comparisons once any subtree is unbalanced."
     }
   ]
 }

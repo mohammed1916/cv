@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3048",
+  "patterns": [
+    {
+      "name": "Binary search on time",
+      "text": "Feasibility is monotone in the number of seconds, so binary search for the earliest feasible second.",
+      "subpatterns": [
+        {
+          "name": "Monotone feasibility",
+          "text": "If marking works in t seconds it also works in any larger t."
+        }
+      ]
+    },
+    {
+      "name": "Last-occurrence greedy check",
+      "text": "Within a prefix, mark each index at its last occurrence and ensure enough earlier free seconds exist to decrement it to zero.",
+      "subpatterns": [
+        {
+          "name": "Budget of spare seconds",
+          "text": "Accumulate free seconds and subtract each index's required decrements at its marking time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate all schedules",
+      "text": "Trying all operation choices per second is exponential."
+    },
+    {
+      "name": "Greedy check for fixed t",
+      "text": "Marking at last occurrences and spending spare seconds on decrements decides feasibility."
+    },
+    {
+      "name": "Binary search over t",
+      "text": "Combining the check with binary search finds the earliest second."
+    }
+  ]
+}

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "In-place double reversal",
-      "text": "Reverse the whole array, then each word.",
+      "text": "Reverse the entire character array first, then reverse each word individually so the letters read forward again while the word order stays flipped.",
       "subpatterns": [
         {
           "name": "Reverse all then words",
-          "text": "Two reversals restore word order."
+          "text": "The first reversal swaps word order and the second pass undoes the scrambling inside each word."
+        },
+        {
+          "name": "Word boundary scan",
+          "text": "A space or the array end marks where the current word must be reversed."
         }
       ]
     },
     {
       "name": "Two-pointer swap",
-      "text": "Swap characters from both ends of a range.",
-      "subpatterns": []
+      "text": "Reverse any range by swapping its two end characters and moving both pointers inward until they meet.",
+      "subpatterns": [
+        {
+          "name": "Range helper",
+          "text": "One reverse(lo, hi) helper serves both the whole-array pass and every word pass."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Extra array",
-      "text": "Copying uses space."
+      "text": "Copying words into a new buffer works but breaks the in-place requirement by using linear space."
     },
     {
       "name": "Full reversal",
-      "text": "Reverse everything."
+      "text": "Reversing the whole array puts words in the right order but leaves each word spelled backwards."
     },
     {
       "name": "Word reversal",
-      "text": "Reverse each word in place."
+      "text": "Reversing each word after the full pass fixes the spelling using constant extra space."
     }
   ]
 }

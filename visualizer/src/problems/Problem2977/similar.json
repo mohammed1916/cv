@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2977",
+  "similar": [
+    {
+      "number": 2976,
+      "title": "Minimum Cost to Convert String I",
+      "relation": "variation_of",
+      "pattern": "single-letter version with Floyd-Warshall"
+    }
+  ]
+}

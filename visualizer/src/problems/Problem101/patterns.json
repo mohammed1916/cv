@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Mirror copy",
-      "text": "Building a mirrored copy wastes space."
+      "text": "Building a mirrored copy of the tree and comparing it to the original wastes space."
     },
     {
       "name": "Mirror recursion",
-      "text": "Compare two subtrees as reflections."
+      "text": "Recursively comparing the outer and inner pairs of two subtrees checks the reflection directly."
     },
     {
       "name": "Pair queue",
-      "text": "Iterative pairs achieve the same check."
+      "text": "Pushing mirrored node pairs into a queue achieves the same check iteratively."
     }
   ]
 }

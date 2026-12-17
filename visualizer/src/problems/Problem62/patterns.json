@@ -15,21 +15,26 @@
     {
       "name": "Rolling array",
       "text": "Only the previous row is needed, so one array of the grid width can be updated in place to save memory.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Update left to right",
+          "text": "Adding the left value into each slot turns the old row into the new row in place."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Plain recursion",
-      "text": "Recursing on moves repeats subproblems."
+      "text": "Plain recursion over right and down moves recomputes the same cells exponentially many times."
     },
     {
       "name": "Grid table",
-      "text": "A filled table is quadratic."
+      "text": "Filling a full grid table where each cell sums its top and left neighbours makes the count quadratic."
     },
     {
       "name": "Rolling row or formula",
-      "text": "One row of memory or a binomial gives the count quickly."
+      "text": "Keeping one rolling row, or using a binomial coefficient, gives the count with less memory."
     }
   ]
 }

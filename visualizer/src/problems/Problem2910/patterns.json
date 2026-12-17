@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2910",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Count how often each value appears, because only these counts decide how the groups can be formed.",
+      "subpatterns": [
+        {
+          "name": "Smallest frequency bounds group size",
+          "text": "Group sizes are at most the smallest frequency, so candidate sizes are tried from it downwards."
+        }
+      ]
+    },
+    {
+      "name": "Try a group size",
+      "text": "For a candidate size k, each count must split into groups of size k and k plus one, which is possible when the count divided by k leaves a small enough remainder.",
+      "subpatterns": [
+        {
+          "name": "Ceiling division count",
+          "text": "When a count is splittable, the number of groups it needs is the ceiling of count over k plus one."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate groupings",
+      "text": "Trying arbitrary partitions of indices is combinatorial and unnecessary."
+    },
+    {
+      "name": "Reduce to frequencies",
+      "text": "Only the count of each value matters, which shrinks the problem drastically."
+    },
+    {
+      "name": "Largest feasible size first",
+      "text": "Testing sizes from the minimum frequency down and stopping at the first feasible one minimises the group total."
+    }
+  ]
+}

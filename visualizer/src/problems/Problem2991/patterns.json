@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2991",
+  "patterns": [
+    {
+      "name": "Rank within country",
+      "text": "Sum points per winery and country, then rank wineries within each country by points with name as tiebreaker.",
+      "subpatterns": [
+        {
+          "name": "Row number with tiebreak",
+          "text": "ROW_NUMBER ordered by points descending then name keeps ranks unique."
+        }
+      ]
+    },
+    {
+      "name": "Pivot top three with fallbacks",
+      "text": "Turn ranks one to three into columns, substituting placeholder text when a country has fewer wineries."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Max per country",
+      "text": "Picking only the top winery misses second and third places."
+    },
+    {
+      "name": "Rank per country",
+      "text": "Window ranking orders all wineries per country."
+    },
+    {
+      "name": "Pivot with defaults",
+      "text": "Conditional aggregation builds three columns and fills missing places with placeholders."
+    }
+  ]
+}

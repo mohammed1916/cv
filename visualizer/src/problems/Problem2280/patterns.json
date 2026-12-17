@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2280",
+  "patterns": [
+    {
+      "name": "Sort by x then compare slopes",
+      "text": "Order the points by day and count how often the slope between consecutive segments changes.",
+      "subpatterns": [
+        {
+          "name": "Cross-multiplication equality",
+          "text": "Compare dy1*dx2 with dy2*dx1 using integers instead of dividing."
+        }
+      ]
+    },
+    {
+      "name": "Exact arithmetic over floats",
+      "text": "Large coordinates make floating slopes collide incorrectly, so integer products or reduced fractions must be used."
+    },
+    {
+      "name": "Small input edge cases",
+      "text": "A single point needs zero lines and two points always need exactly one line."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Float slope comparison",
+      "text": "Comparing division results fails on large values that round to the same double."
+    },
+    {
+      "name": "Reduced fraction slopes",
+      "text": "Storing slopes as gcd-reduced integer pairs is exact but adds gcd cost."
+    },
+    {
+      "name": "Cross-product test",
+      "text": "Comparing cross products of consecutive deltas is exact and needs no division at all."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3010",
+  "similar": [
+    {
+      "number": 3013,
+      "title": "Divide an Array Into Subarrays With Minimum Cost II",
+      "relation": "variation_of",
+      "pattern": "harder version with distance limit"
+    }
+  ]
+}

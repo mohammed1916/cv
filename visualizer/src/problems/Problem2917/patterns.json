@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2917",
+  "patterns": [
+    {
+      "name": "Per-bit counting",
+      "text": "For every bit position count how many numbers have it set and include the bit in the result when that count reaches k.",
+      "subpatterns": [
+        {
+          "name": "Fixed bit range",
+          "text": "Only the first 31 positions need to be checked for non-negative values."
+        }
+      ]
+    },
+    {
+      "name": "Building with OR",
+      "text": "Assemble the answer by shifting one into each qualifying position and combining with bitwise OR.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bit by bit",
+      "text": "Checking each position over all numbers gives the result in a fixed number of passes."
+    },
+    {
+      "name": "Single pass accumulation",
+      "text": "Counting all bits of each number in one loop keeps the work to array length times bit width."
+    }
+  ]
+}

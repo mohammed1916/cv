@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2407",
+  "patterns": [
+    {
+      "name": "DP indexed by value",
+      "text": "Let best[v] be the longest valid subsequence ending with value v; each new value takes the maximum over the range v-k to v-1 plus one.",
+      "subpatterns": [
+        {
+          "name": "Range maximum query",
+          "text": "A segment tree over values answers the window maximum and supports point updates."
+        }
+      ]
+    },
+    {
+      "name": "Segment tree",
+      "text": "Build a max segment tree over the value domain so each element costs one range query and one point update in logarithmic time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quadratic LIS DP",
+      "text": "Comparing each element to all earlier ones with the difference check is correct but too slow."
+    },
+    {
+      "name": "Index DP by value",
+      "text": "Switching the state to the ending value turns the transition into a range maximum over values."
+    },
+    {
+      "name": "Segment tree queries",
+      "text": "A max segment tree makes each transition logarithmic for an n log V solution."
+    }
+  ]
+}

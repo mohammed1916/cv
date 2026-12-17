@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2781",
+  "patterns": [
+    {
+      "name": "Sliding window from the right",
+      "text": "Grow the window rightwards and, at each end, check short suffixes against the forbidden set to move the left bound.",
+      "subpatterns": [
+        {
+          "name": "Bounded suffix check",
+          "text": "Forbidden words are short, so only suffixes up to that length need testing at each step."
+        }
+      ]
+    },
+    {
+      "name": "Hash set or trie lookup",
+      "text": "Storing forbidden words in a set or reversed trie makes each suffix test fast.",
+      "subpatterns": [
+        {
+          "name": "Reversed trie walk",
+          "text": "Walking a trie of reversed words from the right end tests all suffix lengths in one pass."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Testing every substring against every forbidden word is far too slow."
+    },
+    {
+      "name": "Slide a window",
+      "text": "Keeping a left bound and pulling it past any forbidden match makes the scan linear in positions."
+    },
+    {
+      "name": "Limit suffix length",
+      "text": "Only suffixes up to the longest forbidden word can match, bounding the work per step."
+    }
+  ]
+}

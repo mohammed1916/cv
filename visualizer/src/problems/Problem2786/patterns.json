@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2786",
+  "patterns": [
+    {
+      "name": "Parity-state dynamic programming",
+      "text": "Keep the best score ending with an even value and with an odd value, since only the last parity affects the penalty.",
+      "subpatterns": [
+        {
+          "name": "Two running bests",
+          "text": "Each new element extends the same-parity best freely or the other-parity best minus the penalty."
+        }
+      ]
+    },
+    {
+      "name": "Forward-only subsequence choice",
+      "text": "Moves only go rightward, so the problem is a best-subsequence choice processed in one left-to-right pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every path",
+      "text": "Exploring every subset of visited positions is exponential."
+    },
+    {
+      "name": "DP over index and parity",
+      "text": "Storing the best score per position and last parity gives a quadratic DP."
+    },
+    {
+      "name": "Compress to two values",
+      "text": "Keeping only the best per parity makes each step constant time."
+    }
+  ]
+}

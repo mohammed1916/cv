@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2855",
+  "similar": [
+    {
+      "number": 1752,
+      "title": "Check if Array Is Sorted and Rotated",
+      "relation": "similar_to",
+      "pattern": "single descent marks a rotation"
+    }
+  ]
+}

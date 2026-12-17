@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2410",
+  "patterns": [
+    {
+      "name": "Sort and two pointers",
+      "text": "Sort players and trainers, then walk through trainers and match the smallest unmatched player whenever the trainer is strong enough.",
+      "subpatterns": [
+        {
+          "name": "Skip weak trainers",
+          "text": "A trainer that cannot handle the weakest remaining player is useless and is skipped."
+        }
+      ]
+    },
+    {
+      "name": "Greedy exchange argument",
+      "text": "Matching the weakest player with the weakest sufficient trainer never reduces the number of possible future matches.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all matchings",
+      "text": "Exploring every assignment is exponential."
+    },
+    {
+      "name": "Bipartite matching",
+      "text": "General maximum matching works but ignores the one-dimensional ordering."
+    },
+    {
+      "name": "Sorted greedy",
+      "text": "Sorting both lists and pairing with two pointers gives the optimum in n log n."
+    }
+  ]
+}

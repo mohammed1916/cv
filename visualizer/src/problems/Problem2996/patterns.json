@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2996",
+  "patterns": [
+    {
+      "name": "Longest sequential prefix",
+      "text": "Walk from the start while each element is one more than the previous, summing that prefix."
+    },
+    {
+      "name": "Smallest missing at least a value",
+      "text": "Put all elements in a set and increase from the prefix sum until a value not in the set is found.",
+      "subpatterns": [
+        {
+          "name": "Hash set lookup",
+          "text": "Membership checks in a set make each step constant time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Misread the prefix",
+      "text": "Taking the whole array or any run ignores that only the leading run counts."
+    },
+    {
+      "name": "Sum the leading run",
+      "text": "Stop at the first break and use that sum as the start."
+    },
+    {
+      "name": "Probe upward with a set",
+      "text": "Increment from the sum until a missing value appears."
+    }
+  ]
+}

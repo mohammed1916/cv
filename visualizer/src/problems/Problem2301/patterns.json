@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2301",
+  "patterns": [
+    {
+      "name": "Windowed comparison with substitution set",
+      "text": "Slide the pattern over every start in the text and compare characters, allowing a mismatch only when the pair is in an allowed replacement set.",
+      "subpatterns": [
+        {
+          "name": "Pair lookup table",
+          "text": "Store allowed (from, to) pairs in a boolean table so each mismatch check costs constant time."
+        },
+        {
+          "name": "Early break per window",
+          "text": "Stop checking a window at the first disallowed mismatch to save work on average."
+        }
+      ]
+    },
+    {
+      "name": "Single-use mapping semantics",
+      "text": "Because each pattern character is replaced independently, the check is per position and no global consistency between positions is needed."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Exact substring search",
+      "text": "Plain matching fails because some pattern characters may legally become other characters."
+    },
+    {
+      "name": "Scan with set of pairs",
+      "text": "Checking membership of each mismatched pair in a hash set makes every window test correct."
+    },
+    {
+      "name": "Constant-time table",
+      "text": "Replacing the set with a fixed character table removes hashing overhead for the full scan."
+    }
+  ]
+}

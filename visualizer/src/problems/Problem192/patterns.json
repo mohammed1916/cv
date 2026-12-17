@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Pipeline tokenising",
-      "text": "Split text into one word per line with tr.",
+      "text": "Turn the text into one word per line by squeezing runs of spaces into newlines with tr, so every later stage sees a clean word stream.",
       "subpatterns": [
         {
           "name": "Tokenise words",
-          "text": "Split text into words."
+          "text": "Replacing spaces with newlines makes each word its own record."
+        },
+        {
+          "name": "Drop empty lines",
+          "text": "Squeezing repeated separators prevents blank tokens from being counted."
         }
       ]
     },
     {
       "name": "Sort-uniq-count",
-      "text": "Sort, count duplicates, then sort by count.",
-      "subpatterns": []
+      "text": "Sort the words so duplicates are adjacent, count each run with uniq -c, then sort the counts numerically in descending order.",
+      "subpatterns": [
+        {
+          "name": "Swap columns",
+          "text": "Print word before count with awk to match the required output layout."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Manual parse",
-      "text": "Tedious scripting."
+      "text": "Writing a custom loop to count words is tedious and error prone in shell."
     },
     {
       "name": "Pipeline",
-      "text": "Tokenise, sort and count."
+      "text": "Chaining tr, sort and uniq tokenises and counts words using standard tools."
     },
     {
       "name": "Sort by count",
-      "text": "Order the counts descending."
+      "text": "A final reverse numeric sort orders the words from most to least frequent."
     }
   ]
 }

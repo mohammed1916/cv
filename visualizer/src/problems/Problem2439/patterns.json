@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2439",
+  "patterns": [
+    {
+      "name": "Prefix average bound",
+      "text": "Values can only move left, so the answer is the maximum over prefixes of the ceiling of prefix sum divided by prefix length.",
+      "subpatterns": [
+        {
+          "name": "Ceiling division",
+          "text": "Use (sum + len - 1) / len to round the prefix average up."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on answer",
+      "text": "Alternatively guess a cap and push excess leftward from the end to check whether the first element stays within it.",
+      "subpatterns": [
+        {
+          "name": "Right-to-left carry",
+          "text": "Carry any amount above the cap into the previous element and fail if the first element exceeds the cap."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Moving one unit at a time is far too slow for large values."
+    },
+    {
+      "name": "Feasibility search",
+      "text": "Binary searching the cap with a linear carry check gives a logarithmic factor solution."
+    },
+    {
+      "name": "Prefix averages",
+      "text": "Seeing that each prefix must hold its total gives a single-pass closed form."
+    }
+  ]
+}

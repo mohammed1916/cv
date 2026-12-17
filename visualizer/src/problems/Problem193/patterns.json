@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Anchored regex",
-      "text": "Match the whole line with an anchored pattern.",
+      "text": "Match the whole line with a pattern anchored at both start and end, so lines containing a valid number among other text are rejected.",
       "subpatterns": [
         {
           "name": "Anchor patterns",
-          "text": "Patterns must match the whole line."
+          "text": "The ^ and $ markers force the pattern to cover the entire line."
         }
       ]
     },
     {
       "name": "Alternation of formats",
-      "text": "Use alternation to accept each allowed layout.",
-      "subpatterns": []
+      "text": "Use alternation inside one extended regex to accept each permitted phone layout, keeping the shared digit groups outside the alternation.",
+      "subpatterns": [
+        {
+          "name": "Shared tail",
+          "text": "Both formats end with three digits, a dash and four digits, so only the prefix alternates."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Unanchored grep",
-      "text": "Matches partial lines."
+      "text": "A plain digit pattern matches substrings and accepts lines with extra characters."
     },
     {
       "name": "Anchored regex",
-      "text": "Use start and end markers."
+      "text": "Adding start and end anchors ensures only whole-line matches are printed."
     },
     {
       "name": "Alternation",
-      "text": "Support both formats."
+      "text": "Alternating the area-code prefix lets one expression accept both valid layouts."
     }
   ]
 }

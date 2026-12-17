@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2847",
+  "similar": [
+    {
+      "number": 625,
+      "title": "Minimum Factorization",
+      "relation": "variation_of",
+      "pattern": "digits whose product is a given number"
+    }
+  ]
+}

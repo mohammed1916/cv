@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "DFS with path",
-      "text": "Carry the path so far and record it on reaching a leaf.",
+      "text": "Carry the path built so far down the recursion and record it as a result when a leaf is reached.",
       "subpatterns": [
         {
           "name": "Path string",
-          "text": "Extend the path as you descend."
+          "text": "Extend the path text with each node's value as you descend."
+        },
+        {
+          "name": "Leaf test",
+          "text": "Only a node with no children ends a path."
         }
       ]
     },
     {
       "name": "Backtracking",
-      "text": "Append on entry and remove on exit to reuse one buffer.",
-      "subpatterns": []
+      "text": "Append each node to one shared list on entry and remove it on exit so a single buffer serves every path.",
+      "subpatterns": [
+        {
+          "name": "Format at leaves",
+          "text": "Join the shared list into an arrow-separated string only when a leaf is reached."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Collect then format",
-      "text": "Extra work."
+      "text": "Gathering all paths as node lists and formatting afterwards adds an extra pass."
     },
     {
       "name": "DFS with path",
-      "text": "Build strings."
+      "text": "Building strings during the descent produces results directly at leaves."
     },
     {
       "name": "Backtracking",
-      "text": "One shared list."
+      "text": "Sharing one mutable list avoids copying partial paths at every step."
     }
   ]
 }

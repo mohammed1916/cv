@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2260",
+  "similar": [
+    {
+      "number": 219,
+      "title": "Contains Duplicate II",
+      "relation": "similar_to",
+      "pattern": "last-seen index map for repeat distance"
+    }
+  ]
+}

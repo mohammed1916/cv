@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Collect and sort",
-      "text": "Sorting values and rewriting uses linear space."
+      "text": "Collecting values, sorting them and rewriting the tree in inorder is correct but uses linear space."
     },
     {
       "name": "Inorder detection",
-      "text": "Track inversions during traversal."
+      "text": "Tracking the first and second inversions during inorder traversal pinpoints the two swapped nodes."
     },
     {
       "name": "Morris walk",
-      "text": "Threaded traversal fixes it in constant space."
+      "text": "Running the same detection with a Morris threaded walk fixes the tree in constant extra space."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2872",
+  "similar": [
+    {
+      "number": 2440,
+      "title": "Create Components With Same Value",
+      "relation": "similar_to",
+      "pattern": "cut tree edges by subtree sums"
+    }
+  ]
+}

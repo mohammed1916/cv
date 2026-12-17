@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2855",
+  "patterns": [
+    {
+      "name": "Single break-point detection",
+      "text": "A rotated sorted array has at most one place where a value drops, which determines the needed shift count.",
+      "subpatterns": [
+        {
+          "name": "Count descents",
+          "text": "Scanning adjacent pairs, more than one drop means no rotation can sort the array."
+        },
+        {
+          "name": "Wrap-around check",
+          "text": "The last element must not exceed the first when a drop exists."
+        }
+      ]
+    },
+    {
+      "name": "Rotation offset arithmetic",
+      "text": "The number of right shifts equals the distance from the drop position to the end of the array."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every shift",
+      "text": "Trying all n rotations and checking sortedness costs quadratic time."
+    },
+    {
+      "name": "Find the unique drop",
+      "text": "Locating the one descent identifies the only candidate rotation in linear time."
+    },
+    {
+      "name": "Validate and compute shifts",
+      "text": "Checking the wrap-around condition and returning n minus the drop index gives the answer."
+    }
+  ]
+}

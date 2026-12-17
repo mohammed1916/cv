@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Per-index difference maps",
-      "text": "Count weak subsequences ending at i with each difference.",
+      "text": "For every index keep a map from common difference to the number of weak subsequences of length two or more ending there with that difference.",
       "subpatterns": [
         {
-          "name": "Weak vs strong count",
-          "text": "Pairs count as length two; only extensions add slices."
+          "name": "Pairwise extension",
+          "text": "Each earlier index j extends all of its sequences with difference nums[i]-nums[j] and also forms one new pair."
+        },
+        {
+          "name": "Overflow-safe keys",
+          "text": "Use 64-bit differences because subtracting large values can overflow a 32-bit integer."
         }
       ]
     },
     {
       "name": "Add only extended ones",
-      "text": "Counts carried from j already have length at least two.",
-      "subpatterns": []
+      "text": "Counts carried over from index j already have length at least two, so appending element i makes them valid slices of length three or more.",
+      "subpatterns": [
+        {
+          "name": "Separate pair seed",
+          "text": "The new pair (j,i) is added to the map but not to the answer, since it has only two elements."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all subsequences",
-      "text": "Exponential."
+      "text": "Enumerating every subsequence and testing its differences works on tiny inputs but grows exponentially."
     },
     {
       "name": "Difference maps",
-      "text": "Count sequences ending at each index by difference."
+      "text": "Storing counts per ending index and difference shares work between subsequences that end at the same place."
     },
     {
       "name": "Add only extended ones",
-      "text": "Sum counts that reach length three."
+      "text": "Summing only the counts inherited from earlier indices counts exactly the slices of length three or more."
     }
   ]
 }

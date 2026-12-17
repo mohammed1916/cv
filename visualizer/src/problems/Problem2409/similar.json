@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2409",
+  "similar": [
+    {
+      "number": 1360,
+      "title": "Number of Days Between Two Dates",
+      "relation": "similar_to",
+      "pattern": "convert dates to day-of-year numbers"
+    }
+  ]
+}

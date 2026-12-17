@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3006",
+  "similar": [
+    {
+      "number": 28,
+      "title": "Find the Index of the First Occurrence in a String",
+      "relation": "similar_to",
+      "pattern": "substring occurrence search"
+    }
+  ]
+}

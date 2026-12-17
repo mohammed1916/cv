@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2253",
+  "similar": [
+    {
+      "number": 1795,
+      "title": "Rearrange Products Table",
+      "relation": "similar_to",
+      "pattern": "unpivot columns into rows with UNION"
+    },
+    {
+      "number": 2252,
+      "title": "Dynamic Pivoting of a Table",
+      "relation": "variation_of",
+      "pattern": "inverse transform built with dynamic SQL"
+    }
+  ]
+}

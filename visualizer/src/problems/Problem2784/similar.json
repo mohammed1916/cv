@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2784",
+  "similar": [
+    {
+      "number": 287,
+      "title": "Find the Duplicate Number",
+      "relation": "similar_to",
+      "pattern": "value range with one repeated value"
+    }
+  ]
+}

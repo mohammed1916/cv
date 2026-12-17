@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "In-place backward update",
-      "text": "Update a single row from right to left so old values are still available.",
+      "text": "Update a single row from right to left so the old value at each position is still available when it is read.",
       "subpatterns": [
         {
           "name": "Update from the right",
-          "text": "Updating backward keeps old values available."
+          "text": "Writing backward means position j-1 still holds the previous row's value when j is updated."
         }
       ]
     },
     {
       "name": "Binomial formula",
-      "text": "Compute each entry from the previous with a multiply and divide.",
-      "subpatterns": []
+      "text": "Compute each entry from the previous one with a multiply and a divide, giving the requested row directly.",
+      "subpatterns": [
+        {
+          "name": "Wide intermediate",
+          "text": "Multiplying before dividing needs a wide integer type to keep the intermediate product exact."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Full triangle",
-      "text": "Storing every row uses extra space."
+      "text": "Storing every row up to the requested one uses quadratic memory when only one row is needed."
     },
     {
       "name": "Single row backward",
-      "text": "One array updated in place."
+      "text": "Updating one array in place from the right needs only memory for the requested row."
     },
     {
       "name": "Binomial formula",
-      "text": "Multiplicative coefficients give the row directly."
+      "text": "Multiplicative coefficients produce the row in linear time without building any earlier rows."
     }
   ]
 }

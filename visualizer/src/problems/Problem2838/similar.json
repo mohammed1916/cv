@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2838",
+  "similar": [
+    {
+      "number": 2300,
+      "title": "Successful Pairs of Spells and Potions",
+      "relation": "similar_to",
+      "pattern": "sort one side and binary-search each query"
+    },
+    {
+      "number": 826,
+      "title": "Most Profit Assigning Work",
+      "relation": "similar_to",
+      "pattern": "sort tasks and take prefix best reward"
+    }
+  ]
+}

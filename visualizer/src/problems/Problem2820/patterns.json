@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2820",
+  "patterns": [
+    {
+      "name": "Weighted aggregation",
+      "text": "Each voter splits one vote evenly across their candidates, so sum one divided by the voter's choice count per candidate.",
+      "subpatterns": [
+        {
+          "name": "Ignore null votes",
+          "text": "Rows without a candidate contribute nothing to any total."
+        }
+      ]
+    },
+    {
+      "name": "Rank with ties",
+      "text": "Keep every candidate whose total equals the maximum, which a rank or max subquery handles, and order them by name.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count raw rows",
+      "text": "Counting rows ignores that a voter with several choices gives fractional votes."
+    },
+    {
+      "name": "Per-voter weight",
+      "text": "Joining each row to its voter's choice count gives the correct fractional contribution."
+    },
+    {
+      "name": "Filter to maximum",
+      "text": "Comparing totals with the maximum keeps all tied winners."
+    }
+  ]
+}

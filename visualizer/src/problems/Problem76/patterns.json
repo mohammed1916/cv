@@ -15,21 +15,26 @@
     {
       "name": "Shrink while valid",
       "text": "Once the window is valid, move the left edge inward to look for a shorter valid window. Stop shrinking the moment a requirement would break.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Record before shrinking",
+          "text": "Save the current window as the best answer before moving the left edge inward."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "All windows",
-      "text": "Checking every substring is cubic."
+      "text": "Checking every substring for containing all required characters takes cubic time."
     },
     {
       "name": "Expand and test",
-      "text": "Re-checking counts each step is slow."
+      "text": "Expanding the window and recounting characters at every step is correct but still too slow."
     },
     {
       "name": "Expand and shrink",
-      "text": "Shrink the window while it stays valid for linear time."
+      "text": "Expanding the right edge until valid and shrinking the left edge while valid gives linear time."
     }
   ]
 }

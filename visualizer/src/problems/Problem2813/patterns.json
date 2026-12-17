@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2813",
+  "patterns": [
+    {
+      "name": "Greedy top-k then swap",
+      "text": "Take the k largest profits first, then consider swapping duplicate-category items for new categories.",
+      "subpatterns": [
+        {
+          "name": "Min-stack of duplicates",
+          "text": "Keep removable items, the second or later of their category, in a stack ordered so the smallest profit is popped first."
+        }
+      ]
+    },
+    {
+      "name": "Distinct category bonus",
+      "text": "The score adds the square of the number of distinct categories, so gaining a new category can outweigh losing profit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track best over all swaps",
+      "text": "Evaluate the score after every swap and keep the maximum, since the curve is not monotone.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsequences",
+      "text": "Enumerating every k-subset is exponential."
+    },
+    {
+      "name": "Sort by profit, take top k",
+      "text": "Taking the highest profits maximises profit but may ignore the distinct-category bonus."
+    },
+    {
+      "name": "Swap duplicates for new categories",
+      "text": "Replacing the cheapest duplicate with the best item of an unseen category increases distinct count one at a time."
+    },
+    {
+      "name": "Record the maximum",
+      "text": "Checking the score after each swap captures the best trade-off between profit and categories."
+    }
+  ]
+}

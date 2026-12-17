@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2291",
+  "patterns": [
+    {
+      "name": "0/1 knapsack",
+      "text": "Each stock has a cost of its present price and a gain of future minus present, and each can be bought once.",
+      "subpatterns": [
+        {
+          "name": "Skip unprofitable items",
+          "text": "Stocks whose future price is not higher add nothing and can be ignored."
+        },
+        {
+          "name": "Reverse budget loop",
+          "text": "Iterate budget downward in a one-dimensional table so each item is used once."
+        }
+      ]
+    },
+    {
+      "name": "Budget-indexed table",
+      "text": "dp[b] holds the best profit using at most b money, filled item by item."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Trying every set of stocks is exponential."
+    },
+    {
+      "name": "Two-dimensional DP",
+      "text": "A table over items and budget is correct but uses more memory."
+    },
+    {
+      "name": "Rolling one-dimensional DP",
+      "text": "Iterating the budget backwards keeps one row and the same correctness."
+    }
+  ]
+}

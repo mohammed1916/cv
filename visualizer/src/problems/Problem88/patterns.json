@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Append and sort",
-      "text": "Sorting ignores the order."
+      "text": "Appending the second array and sorting everything works but ignores that both inputs are sorted."
     },
     {
       "name": "Front merge with copy",
-      "text": "Forward merging needs extra space."
+      "text": "Merging from the front needs a copy of the first array so unread values are not overwritten."
     },
     {
       "name": "Back merge in place",
-      "text": "Filling from the end needs none."
+      "text": "Merging from the back writes each largest value into the free tail and needs no extra space."
     }
   ]
 }

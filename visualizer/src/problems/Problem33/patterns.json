@@ -15,21 +15,26 @@
     {
       "name": "Invariant-driven halving",
       "text": "Keep the target inside the active range and shrink it by half each step, so the search runs in logarithmic time.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Compare against the range ends",
+          "text": "Comparing the midpoint with the left end tells which side is sorted and whether the target fits inside it."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Linear scan",
-      "text": "Scanning ignores the sorted structure."
+      "text": "Scanning every element finds the target but ignores that each half is still sorted."
     },
     {
       "name": "Find the rotation then search",
-      "text": "Two binary searches work but take extra steps."
+      "text": "Finding the rotation point first and then searching the right segment works but needs two binary searches."
     },
     {
       "name": "Single modified search",
-      "text": "Choosing the sorted half each step finds the target in one search."
+      "text": "Deciding which half is sorted at every midpoint lets one modified binary search find the target directly."
     }
   ]
 }

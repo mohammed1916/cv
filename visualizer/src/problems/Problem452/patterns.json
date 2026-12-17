@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Sort by right endpoint",
-      "text": "Ordering intervals by end lets one choice cover as many later ones as possible.",
-      "subpatterns": []
+      "text": "Ordering intervals by their end lets one arrow placed at the earliest end cover as many later intervals as possible.",
+      "subpatterns": [
+        {
+          "name": "Exchange argument",
+          "text": "Moving an arrow right up to the first end never loses a balloon, which justifies the greedy choice."
+        }
+      ]
     },
     {
       "name": "Greedy stabbing",
-      "text": "Shoot at the current end and skip every interval that contains that point.",
-      "subpatterns": []
+      "text": "Shoot at the current end and skip every interval whose start is at or before that point, opening a new arrow only when one is missed.",
+      "subpatterns": [
+        {
+          "name": "Touching counts",
+          "text": "Intervals that only touch the arrow position at their start are still burst, so use a non-strict comparison."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try arrows everywhere",
-      "text": "Wasteful."
+      "text": "Trying all arrow positions or subsets is correct but wastes enormous work."
     },
     {
       "name": "Sort by right endpoint",
-      "text": "Shoot at the earliest end."
+      "text": "Sorting by end reveals which balloon forces the next arrow."
     },
     {
       "name": "Greedy stabbing",
-      "text": "New arrow only when a balloon is missed."
+      "text": "One linear pass places a new arrow only when the current one misses, giving the minimum count."
     }
   ]
 }

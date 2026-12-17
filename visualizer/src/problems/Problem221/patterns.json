@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Square DP",
-      "text": "A cell's square side is one plus the minimum of its top, left and diagonal.",
+      "text": "Let each cell store the side of the largest all-ones square ending there, computed from its top, left and top-left neighbours.",
       "subpatterns": [
         {
           "name": "Min of three neighbours",
-          "text": "Square size grows from top, left and diagonal."
+          "text": "A square can grow by one only as far as the smallest of the three neighbouring squares allows."
         }
       ]
     },
     {
       "name": "Row compression",
-      "text": "Only the previous row of DP values is needed.",
-      "subpatterns": []
+      "text": "Only the previous row and the diagonal value are needed, so a single row array replaces the full table.",
+      "subpatterns": [
+        {
+          "name": "Save the diagonal",
+          "text": "Store the overwritten value before updating so it can serve as the next cell's top-left."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Every square",
-      "text": "Too slow."
+      "text": "Checking every possible square at every top-left corner is far too slow."
     },
     {
       "name": "Square DP",
-      "text": "Quadratic table."
+      "text": "A full dynamic programming table computes each cell from three neighbours in quadratic time."
     },
     {
       "name": "Row compression",
-      "text": "One row of state."
+      "text": "Compressing to one row keeps the same time while reducing memory to a single row of state."
     }
   ]
 }

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Common prefix",
-      "text": "The AND of a range keeps only the shared high-bit prefix of its endpoints.",
+      "text": "The AND of every number in a range keeps only the high bits shared by both endpoints, because any lower bit flips to zero somewhere in between.",
       "subpatterns": [
         {
           "name": "Shared prefix",
-          "text": "The answer keeps only the common high bits."
+          "text": "Once the endpoints differ at a bit, every lower bit is zero in the answer."
         }
       ]
     },
     {
       "name": "Shift until equal",
-      "text": "Right-shift both ends until they match, then shift back.",
-      "subpatterns": []
+      "text": "Right-shift both endpoints together until they are equal, then shift the common value back left by the same count.",
+      "subpatterns": [
+        {
+          "name": "Brian Kernighan variant",
+          "text": "Repeatedly clearing the lowest set bit of the right end until it is not above the left end gives the same prefix."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "AND every number",
-      "text": "Too slow for big ranges."
+      "text": "Looping over the whole range is far too slow when the range spans billions."
     },
     {
       "name": "Shift both",
-      "text": "Drop bits until equal."
+      "text": "Shifting both ends until they match finds the shared prefix in at most 32 steps."
     },
     {
       "name": "Clear lowest bits",
-      "text": "Reduce the larger end."
+      "text": "Clearing low bits of the larger end reaches the prefix in steps equal to its extra set bits."
     }
   ]
 }

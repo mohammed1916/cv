@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2821",
+  "patterns": [
+    {
+      "name": "Promise wrapping",
+      "text": "Return a new function for each original that awaits the original promise and then waits for an extra delay before settling.",
+      "subpatterns": [
+        {
+          "name": "Delay rejections too",
+          "text": "A rejected promise must also be held back by the same delay before rejecting."
+        }
+      ]
+    },
+    {
+      "name": "Higher-order function mapping",
+      "text": "Map the input array of functions to an array of wrapped functions without invoking them.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Call immediately",
+      "text": "Invoking the functions inside the wrapper factory starts work too early."
+    },
+    {
+      "name": "Return lazy wrappers",
+      "text": "Each wrapper calls the original only when invoked, then delays settlement with setTimeout."
+    }
+  ]
+}

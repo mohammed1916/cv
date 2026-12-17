@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2906",
+  "patterns": [
+    {
+      "name": "Prefix and suffix products",
+      "text": "Flatten the grid into one sequence and multiply each cell's prefix product by its suffix product to exclude the cell itself.",
+      "subpatterns": [
+        {
+          "name": "Flattened row-major order",
+          "text": "Treating the matrix as a single list lets the one-dimensional technique apply unchanged."
+        },
+        {
+          "name": "Two-pass in place",
+          "text": "A forward pass writes prefix products and a backward pass multiplies by a running suffix."
+        }
+      ]
+    },
+    {
+      "name": "Modulus without division",
+      "text": "The modulus is not prime, so division-based tricks fail and zero-safe prefix and suffix products are required.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Multiply all others per cell",
+      "text": "Recomputing a product for each cell is quadratic in the number of cells."
+    },
+    {
+      "name": "Divide total by cell",
+      "text": "Division breaks under a non-prime modulus and with values that share its factors."
+    },
+    {
+      "name": "Prefix times suffix",
+      "text": "Combining a prefix product and a suffix product per cell avoids division and runs in linear time."
+    }
+  ]
+}

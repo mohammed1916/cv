@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2819",
+  "patterns": [
+    {
+      "name": "Sort plus prefix sums",
+      "text": "Sort prices and keep prefix sums so the cost of choosing any number of cheapest or most expensive items is constant time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search on the split",
+      "text": "For each query, binary search how many items to take from the cheap end versus the expensive end to minimise the relative loss.",
+      "subpatterns": [
+        {
+          "name": "Pivot at k",
+          "text": "Items cheaper than k cost Bob their price, while items above cost k, so the split point is monotone."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every m-subset",
+      "text": "Choosing items directly is exponential."
+    },
+    {
+      "name": "Greedy two-end selection",
+      "text": "The optimal set takes some cheapest and some most expensive items, reducing the choice to one split count."
+    },
+    {
+      "name": "Binary search split with prefix sums",
+      "text": "Searching the split count and evaluating with prefix sums answers each query in logarithmic time."
+    }
+  ]
+}

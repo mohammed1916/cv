@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Canonical shift key",
-      "text": "Encode each string by consecutive letter differences mod 26.",
+      "text": "Encode each string by the differences between consecutive letters modulo 26 so all strings in the same shifting sequence share one key.",
       "subpatterns": [
         {
           "name": "Shift-normalised key",
-          "text": "Shift so the first letter becomes a."
+          "text": "Equivalently, shift every letter so the first becomes a and use the result as the key."
+        },
+        {
+          "name": "Wraparound",
+          "text": "Taking differences modulo 26 makes z-to-a shifts behave like any other step."
         }
       ]
     },
     {
       "name": "Hash grouping",
-      "text": "Bucket strings by their key.",
-      "subpatterns": []
+      "text": "Bucket strings in a map from canonical key to list, then return the lists as the groups.",
+      "subpatterns": [
+        {
+          "name": "Single-letter strings",
+          "text": "All length-one strings share the empty difference key and form one group."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Pairwise compare",
-      "text": "Quadratic."
+      "text": "Testing whether every pair of strings is a shift of the other is quadratic in the number of strings."
     },
     {
       "name": "Canonical key",
-      "text": "Group by differences."
+      "text": "Computing a shift-invariant signature lets equal groups be recognised by equality."
     },
     {
       "name": "Hash grouping",
-      "text": "Map key to list."
+      "text": "Mapping each key to a list groups all strings in a single linear pass."
     }
   ]
 }

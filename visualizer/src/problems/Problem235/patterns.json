@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "BST split point",
-      "text": "Descend while both targets are on the same side; the split node is the LCA.",
+      "text": "In a binary search tree, the lowest common ancestor is the first node where the two values fall on different sides or one equals the node.",
       "subpatterns": [
         {
           "name": "Split point",
-          "text": "The first node between both values is the answer."
+          "text": "If both values are on the same side, the answer lies in that subtree."
         }
       ]
     },
     {
       "name": "Iterative descent",
-      "text": "No recursion needed, just compare values.",
-      "subpatterns": []
+      "text": "Because each step moves in only one direction, a simple loop replaces recursion and needs no stack.",
+      "subpatterns": [
+        {
+          "name": "Single pointer walk",
+          "text": "Update one current pointer left or right until the split point is reached."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Path lists",
-      "text": "Store both paths."
+      "text": "Storing root-to-node paths for both values and comparing them works but needs extra memory."
     },
     {
       "name": "Recursive descent",
-      "text": "Use BST order."
+      "text": "Using the ordering of the tree identifies the split point without building paths."
     },
     {
       "name": "Iterative",
-      "text": "Constant space."
+      "text": "An iterative descent finds that split point with constant extra space."
     }
   ]
 }

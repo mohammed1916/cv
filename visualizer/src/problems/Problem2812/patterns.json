@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "2812",
+  "patterns": [
+    {
+      "name": "Multi-source BFS distance map",
+      "text": "Run one BFS from every thief cell at once to get each cell's Manhattan distance to the nearest thief.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bottleneck path search",
+      "text": "Find a path from top-left to bottom-right that maximises the minimum distance value along it.",
+      "subpatterns": [
+        {
+          "name": "Max-heap Dijkstra",
+          "text": "Expanding the cell with the largest current bottleneck first finalises each cell's best safeness."
+        },
+        {
+          "name": "Binary search plus BFS",
+          "text": "Guess a safeness and test reachability using only cells at least that safe."
+        }
+      ]
+    },
+    {
+      "name": "Monotone feasibility",
+      "text": "If a safeness value is reachable, every smaller value is reachable too, which justifies binary search.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Distance per cell separately",
+      "text": "Running a BFS from each cell to find its nearest thief is far too slow."
+    },
+    {
+      "name": "Multi-source BFS",
+      "text": "Starting BFS from all thieves together labels every cell in one pass."
+    },
+    {
+      "name": "Binary search with BFS check",
+      "text": "Testing a candidate safeness by BFS through cells meeting it finds the maximum in logarithmic rounds."
+    },
+    {
+      "name": "Max-heap bottleneck search",
+      "text": "A priority-queue search on the bottleneck value gets the answer in a single traversal."
+    }
+  ]
+}

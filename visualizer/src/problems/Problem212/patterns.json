@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Trie-guided DFS",
-      "text": "Walk the grid while descending the trie, pruning dead prefixes.",
+      "text": "Build a trie from the word list and run one depth-first search per board cell, following only trie edges that match neighbouring letters.",
       "subpatterns": [
         {
           "name": "Prune via trie",
-          "text": "Stop when the path is not a prefix."
+          "text": "Remove finished trie leaves so later searches skip branches that can no longer produce a new word."
+        },
+        {
+          "name": "Store word at leaf",
+          "text": "Keep the full word on its terminal trie node so it can be recorded without rebuilding the path."
         }
       ]
     },
     {
       "name": "In-place visited mark",
-      "text": "Temporarily mark the cell during recursion and restore it after.",
-      "subpatterns": []
+      "text": "Mark the current cell as visited by overwriting it temporarily, then restore it on backtrack, so no extra visited grid is needed.",
+      "subpatterns": [
+        {
+          "name": "Restore on return",
+          "text": "Putting the original letter back after recursion lets other paths reuse the cell."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Search each word",
-      "text": "Repeated board searches."
+      "text": "Running a separate board search for each word repeats the same exploration many times and becomes far too slow for long word lists."
     },
     {
       "name": "Trie-guided DFS",
-      "text": "One search for all words."
+      "text": "Searching once with a trie lets a single walk discover every word that shares the current prefix."
     },
     {
       "name": "Remove found words",
-      "text": "Prune finished branches."
+      "text": "Pruning exhausted trie branches and deduplicating found words keeps the search from revisiting dead prefixes."
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2407",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "variation_of",
+      "pattern": "LIS with a bounded step"
+    },
+    {
+      "number": 1626,
+      "title": "Best Team With No Conflicts",
+      "relation": "similar_to",
+      "pattern": "LIS-style DP over sorted values"
+    }
+  ]
+}

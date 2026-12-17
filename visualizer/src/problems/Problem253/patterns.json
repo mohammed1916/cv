@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Min-heap of end times",
-      "text": "Keep active meetings by end time; reuse the earliest freed room.",
+      "text": "Process meetings by start time and keep active end times in a min-heap, reusing the room whose meeting ends earliest when it is already free.",
       "subpatterns": [
         {
           "name": "Earliest end",
-          "text": "Reuse a room if its earliest end is free."
+          "text": "Pop the smallest end time if it is at or before the new start, then push the new end."
+        },
+        {
+          "name": "Heap size",
+          "text": "The heap's maximum size is the number of rooms required."
         }
       ]
     },
     {
       "name": "Sweep line",
-      "text": "Turn intervals into +1/-1 events and track the running peak.",
-      "subpatterns": []
+      "text": "Turn intervals into start and end events, sort them, and track the running count of simultaneous meetings to find the peak.",
+      "subpatterns": [
+        {
+          "name": "Two sorted arrays",
+          "text": "Sorting starts and ends separately and walking them with two pointers gives the same peak."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Count per minute",
-      "text": "Too slow."
+      "text": "Marking every time unit is far too slow for large time values."
     },
     {
       "name": "Min-heap",
-      "text": "Track ends."
+      "text": "Tracking only current end times finds the room count in n log n time."
     },
     {
       "name": "Sweep line",
-      "text": "Sorted starts and ends."
+      "text": "Sorted start and end events give the peak overlap with simple counters."
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2348",
+  "similar": [
+    {
+      "number": 413,
+      "title": "Arithmetic Slices",
+      "relation": "similar_to",
+      "pattern": "count subarrays inside maximal runs"
+    },
+    {
+      "number": 1513,
+      "title": "Number of Substrings With Only 1s",
+      "relation": "similar_to",
+      "pattern": "sum of run-length contributions"
+    }
+  ]
+}

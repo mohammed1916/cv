@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Level-order last node",
-      "text": "BFS each level and keep its final node.",
+      "text": "Process the tree level by level with a queue and record the final node dequeued from each level.",
       "subpatterns": [
         {
           "name": "Last in level",
-          "text": "The rightmost node of each level."
+          "text": "The rightmost visible node is the last one processed at that depth."
+        },
+        {
+          "name": "Level size snapshot",
+          "text": "Reading the queue length before a level starts separates one level from the next."
         }
       ]
     },
     {
       "name": "Right-first DFS",
-      "text": "DFS visiting right first; record the first node at each new depth.",
-      "subpatterns": []
+      "text": "Traverse depth first visiting the right child before the left, and record a node whenever its depth exceeds every depth seen so far.",
+      "subpatterns": [
+        {
+          "name": "First visit per depth",
+          "text": "The first node reached at a new depth is the rightmost one there."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Collect levels",
-      "text": "Store every level."
+      "text": "Storing every level fully and taking its last element works but keeps extra lists."
     },
     {
       "name": "BFS last node",
-      "text": "Keep the last per level."
+      "text": "Recording only the last node per level avoids storing whole levels."
     },
     {
       "name": "Right-first DFS",
-      "text": "First visit at each depth."
+      "text": "A right-first walk finds each answer on first arrival using only recursion depth space."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2411",
+  "patterns": [
+    {
+      "name": "Last occurrence of each bit",
+      "text": "Scan right to left keeping, for every bit, the nearest index to the right where that bit is set.",
+      "subpatterns": [
+        {
+          "name": "Furthest needed index",
+          "text": "The shortest subarray starting at i must reach the maximum of those nearest indices to collect every achievable bit."
+        }
+      ]
+    },
+    {
+      "name": "OR monotonicity",
+      "text": "Extending a subarray can only add bits to its OR, so the maximum from i is the OR of the entire suffix and only bit positions matter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand from every start",
+      "text": "Computing suffix OR and then extending until it is matched is quadratic."
+    },
+    {
+      "name": "Bits make OR monotone",
+      "text": "Since OR only gains bits, each bit just needs its first appearance after i."
+    },
+    {
+      "name": "Right-to-left bit table",
+      "text": "Updating 32 nearest positions per index gives an n times bits solution."
+    }
+  ]
+}

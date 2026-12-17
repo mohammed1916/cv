@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2879",
+  "similar": [
+    {
+      "number": 2880,
+      "title": "Select Data",
+      "relation": "similar_to",
+      "pattern": "row selection from a DataFrame"
+    }
+  ]
+}

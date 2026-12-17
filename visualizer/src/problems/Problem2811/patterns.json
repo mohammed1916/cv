@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2811",
+  "patterns": [
+    {
+      "name": "Adjacent-pair observation",
+      "text": "A valid split sequence exists exactly when some adjacent pair sums to at least m, or the array has at most two elements.",
+      "subpatterns": [
+        {
+          "name": "Peel from the ends",
+          "text": "Keeping a heavy adjacent pair, we can always strip single elements from either end without breaking validity."
+        }
+      ]
+    },
+    {
+      "name": "Interval DP fallback",
+      "text": "A general interval DP over subarrays checks whether each piece can be split into two valid parts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Interval DP",
+      "text": "Recursively trying every split point of every subarray is correct but cubic."
+    },
+    {
+      "name": "Find one heavy pair",
+      "text": "Recognising that one adjacent pair with sum at least m suffices reduces the check to a single linear scan."
+    }
+  ]
+}

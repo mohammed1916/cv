@@ -15,21 +15,26 @@
     {
       "name": "Rolling variables",
       "text": "Replace the full table with two variables that shift forward each iteration, using constant space.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Shift the pair",
+          "text": "Each iteration moves the pair forward by one step by computing their sum."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Plain recursion",
-      "text": "Branching recursion is exponential."
+      "text": "Plain recursion branches into the two previous steps and recomputes them exponentially often."
     },
     {
       "name": "Memo or table",
-      "text": "Storing each step makes it linear."
+      "text": "Storing each step's count in a memo or table makes the computation linear in the number of steps."
     },
     {
       "name": "Two variables",
-      "text": "Only the last two values are needed."
+      "text": "Since only the last two values are ever read, two variables replace the table and use constant space."
     }
   ]
 }

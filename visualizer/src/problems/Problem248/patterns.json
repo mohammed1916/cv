@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Generate by length",
-      "text": "Enumerate candidates for each length between the bounds.",
+      "text": "For every length between the bounds' lengths, build all strobogrammatic numbers of that length using outward pair wrapping.",
       "subpatterns": [
         {
           "name": "Range filter",
-          "text": "Keep generated numbers within bounds."
+          "text": "Keep only generated numbers that fall inside the requested bounds."
+        },
+        {
+          "name": "Leading zero rule",
+          "text": "Skip the zero pair on the outer layer unless the number is a single digit."
         }
       ]
     },
     {
       "name": "Bound filtering",
-      "text": "Compare same-length candidates as strings against the limits.",
-      "subpatterns": []
+      "text": "Compare candidates against the limits as strings, first by length and then lexicographically, to avoid integer overflow.",
+      "subpatterns": [
+        {
+          "name": "Edge lengths only",
+          "text": "Only candidates with the same length as a bound need a value comparison."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check each number",
-      "text": "Too slow."
+      "text": "Testing every integer in the range is far too slow for large bounds."
     },
     {
       "name": "Generate by length",
-      "text": "Build per length."
+      "text": "Constructing only strobogrammatic candidates shrinks the search to valid numbers."
     },
     {
       "name": "Bound filtering",
-      "text": "Compare by length then value."
+      "text": "Comparing strings by length then value counts the in-range ones without overflow."
     }
   ]
 }

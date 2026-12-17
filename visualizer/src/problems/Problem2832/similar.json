@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2832",
+  "similar": [
+    {
+      "number": 84,
+      "title": "Largest Rectangle in Histogram",
+      "relation": "similar_to",
+      "pattern": "nearest greater on both sides via a stack"
+    },
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "similar_to",
+      "pattern": "range where an element is extreme"
+    }
+  ]
+}

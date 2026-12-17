@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3026",
+  "patterns": [
+    {
+      "name": "Prefix sums with value-keyed minimum",
+      "text": "Store, for every value seen so far, the smallest prefix sum ending just before it, so any later endpoint can form a subarray in constant time.",
+      "subpatterns": [
+        {
+          "name": "Minimum prefix per value",
+          "text": "Keep only the least prefix sum for each value because it maximises the subarray sum for any future match."
+        },
+        {
+          "name": "Two target lookups",
+          "text": "For the current element x look up both x+k and x-k as possible starting values."
+        }
+      ]
+    },
+    {
+      "name": "Sentinel for no valid subarray",
+      "text": "Track whether any good pair was found and return zero instead of negative infinity when none exists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair",
+      "text": "Testing all start and end pairs with a running sum is correct but quadratic in time."
+    },
+    {
+      "name": "Prefix sum differences",
+      "text": "Expressing each subarray sum as a difference of prefix sums separates the start choice from the end."
+    },
+    {
+      "name": "Hash minimum prefix per value",
+      "text": "Remembering the smallest prefix for each start value lets every endpoint answer in one lookup, giving linear time."
+    }
+  ]
+}

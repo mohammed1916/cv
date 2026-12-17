@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2418",
+  "patterns": [
+    {
+      "name": "Sort by paired key",
+      "text": "Zip names with heights and sort the pairs by height in descending order, then read off the names.",
+      "subpatterns": [
+        {
+          "name": "Index sort",
+          "text": "Sorting indices by height avoids building pairs explicitly."
+        }
+      ]
+    },
+    {
+      "name": "Distinct keys",
+      "text": "Heights are distinct, so no tie-breaking rule is needed and the output order is unique.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated maximum selection",
+      "text": "Picking the tallest remaining each time is quadratic."
+    },
+    {
+      "name": "Pair and sort",
+      "text": "Sorting the pairs by height descending gives n log n."
+    },
+    {
+      "name": "Map height to name",
+      "text": "A height-to-name map with sorted heights gives the same order without zipped tuples."
+    }
+  ]
+}

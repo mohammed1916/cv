@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2341",
+  "similar": [
+    {
+      "number": 2206,
+      "title": "Divide Array Into Equal Pairs",
+      "relation": "similar_to",
+      "pattern": "pair equal values by frequency"
+    }
+  ]
+}

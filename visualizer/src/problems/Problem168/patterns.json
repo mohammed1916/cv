@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Bijective base 26",
-      "text": "Subtract one before each modulo because there is no zero digit.",
+      "text": "Column titles are a base-26 system with digits one to twenty-six and no zero, so subtract one before each remainder and division.",
       "subpatterns": [
         {
           "name": "Subtract one first",
-          "text": "Shift to zero-based before taking the remainder."
+          "text": "Shifting to a zero-based value makes the remainder map directly onto A through Z."
+        },
+        {
+          "name": "Z as the last digit",
+          "text": "The shift ensures a remainder of twenty-five yields Z instead of breaking the carry."
         }
       ]
     },
     {
       "name": "Build digits in reverse",
-      "text": "Collect letters least significant first, then reverse.",
+      "text": "Each step produces the least significant letter, so collect letters in order and reverse them at the end.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Plain base 26",
-      "text": "Fails because there is no zero."
+      "name": "Ordinary base conversion",
+      "text": "Standard base-26 conversion fails because the column system has no zero digit, so multiples of 26 come out wrong."
     },
     {
-      "name": "Bijective base",
-      "text": "Subtract one each step."
+      "name": "Shift by one each step",
+      "text": "Subtracting one before taking the remainder corrects the digit mapping and the carry."
     },
     {
-      "name": "Build reversed",
-      "text": "Collect letters then reverse."
+      "name": "Collect and reverse",
+      "text": "Building letters least significant first and reversing once gives the title in linear time in its length."
     }
   ]
 }

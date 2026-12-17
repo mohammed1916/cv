@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "KMP failure function",
-      "text": "Build prefix function on s + sep + reverse(s) to find the longest palindromic prefix.",
+      "text": "Compute the longest prefix of the string that is also a palindrome by running the prefix function on the string, a separator, and its reverse.",
       "subpatterns": [
         {
           "name": "Longest palindromic prefix",
-          "text": "Find the longest prefix that is a palindrome."
+          "text": "The longest prefix that reads the same reversed decides how few characters must be added in front."
+        },
+        {
+          "name": "Last failure value",
+          "text": "The final prefix-function value equals the length of the longest palindromic prefix."
         }
       ]
     },
     {
       "name": "Prepend reversed tail",
-      "text": "Reverse the non-palindromic suffix and add it to the front.",
-      "subpatterns": []
+      "text": "Once the palindromic prefix is known, reverse the remaining suffix and place it in front to build the shortest palindrome.",
+      "subpatterns": [
+        {
+          "name": "Mirror the leftover",
+          "text": "Only the characters after the palindromic prefix need copies, so they are reversed and prepended."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check every prefix",
-      "text": "Quadratic."
+      "text": "Testing each prefix for being a palindrome from longest to shortest costs quadratic time in the worst case."
     },
     {
       "name": "Reverse compare",
-      "text": "Still quadratic."
+      "text": "Two-pointer or recursive trimming tricks help on average but still degrade to quadratic time on adversarial strings."
     },
     {
       "name": "KMP failure",
-      "text": "Linear prefix finding."
+      "text": "Using the KMP failure function on the combined string finds the longest palindromic prefix in linear time."
     }
   ]
 }

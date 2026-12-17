@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2898",
+  "similar": [
+    {
+      "number": 2364,
+      "title": "Count Number of Bad Pairs",
+      "relation": "similar_to",
+      "pattern": "grouping indices by value minus index"
+    }
+  ]
+}

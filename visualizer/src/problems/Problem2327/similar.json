@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2327",
+  "similar": [
+    {
+      "number": 1871,
+      "title": "Jump Game VII",
+      "relation": "similar_to",
+      "pattern": "DP over a sliding window of earlier days"
+    }
+  ]
+}

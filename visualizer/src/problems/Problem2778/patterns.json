@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2778",
+  "patterns": [
+    {
+      "name": "Divisor index scan",
+      "text": "Only positions whose one-based index divides the array length contribute, so a single pass tests each index with a modulo check.",
+      "subpatterns": [
+        {
+          "name": "Divisor enumeration",
+          "text": "Enumerating divisors up to the square root of the length visits only the qualifying positions."
+        }
+      ]
+    },
+    {
+      "name": "Running sum of squares",
+      "text": "Each qualifying value is squared and added to an accumulator, which starts at zero for safety.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test every index",
+      "text": "Looping over all indices with a divisibility test is already linear and fully correct."
+    },
+    {
+      "name": "Mind one-based indexing",
+      "text": "Converting between one-based divisors and zero-based array positions prevents off-by-one errors."
+    },
+    {
+      "name": "Enumerate divisors only",
+      "text": "Generating divisor pairs up to the square root skips non-divisor positions entirely."
+    }
+  ]
+}

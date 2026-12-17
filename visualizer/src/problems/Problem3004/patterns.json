@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3004",
+  "patterns": [
+    {
+      "name": "Post-order tree DP",
+      "text": "Each node reports its subtree size and whether all its nodes share its colour, combining children before the parent.",
+      "subpatterns": [
+        {
+          "name": "Uniform flag",
+          "text": "A subtree is uniform only if every child subtree is uniform and has the same colour as the node."
+        }
+      ]
+    },
+    {
+      "name": "Iterative traversal on edges",
+      "text": "Build an adjacency list from edges and traverse from the root, avoiding the parent to treat the graph as a rooted tree.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subtree",
+      "text": "Collecting each subtree separately repeats work and becomes quadratic."
+    },
+    {
+      "name": "Bottom-up results",
+      "text": "Returning size and uniformity from children lets every node decide in constant extra time."
+    },
+    {
+      "name": "Track the maximum",
+      "text": "Updating the best size whenever a node is uniform finishes the single pass."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2277",
+  "similar": [
+    {
+      "number": 2096,
+      "title": "Step-By-Step Directions From a Binary Tree Node to Another",
+      "relation": "similar_to",
+      "pattern": "recovering a path between two tree nodes"
+    },
+    {
+      "number": 1740,
+      "title": "Find Distance in a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "tree distances via lowest common ancestor"
+    }
+  ]
+}

@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Meet in the middle",
-      "text": "Split four lists into two pairs and combine pair sums.",
-      "subpatterns": []
+      "text": "Split the four arrays into two pairs so the quartic search becomes two quadratic halves that are combined.",
+      "subpatterns": [
+        {
+          "name": "Pair sum enumeration",
+          "text": "Enumerate every sum of one element from the first array and one from the second."
+        }
+      ]
     },
     {
       "name": "Hash map of sums",
-      "text": "Count pair sums from one half and look up negated sums from the other.",
-      "subpatterns": []
+      "text": "Count pair sums from the first half in a hash map and look up the negated sums from the second half.",
+      "subpatterns": [
+        {
+          "name": "Multiplicity counts",
+          "text": "Store how many pairs give each sum so duplicate combinations are all counted."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Four nested loops",
-      "text": "Quartic."
+      "text": "Trying every quadruple is correct but takes quartic time."
     },
     {
       "name": "Meet in the middle",
-      "text": "Pair sums of two arrays."
+      "text": "Pairing the arrays reduces the work to two sets of pair sums."
     },
     {
       "name": "Hash sum counts",
-      "text": "Look up negated sums."
+      "text": "Looking up the negation of each second-half sum counts matching tuples in quadratic time overall."
     }
   ]
 }

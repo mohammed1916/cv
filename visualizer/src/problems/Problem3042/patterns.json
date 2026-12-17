@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3042",
+  "patterns": [
+    {
+      "name": "Pairwise prefix-suffix check",
+      "text": "For every pair i<j test whether words[i] is both a prefix and a suffix of words[j].",
+      "subpatterns": [
+        {
+          "name": "Length guard",
+          "text": "Skip pairs where the first word is longer than the second."
+        }
+      ]
+    },
+    {
+      "name": "Ordered pair counting",
+      "text": "Only count pairs with the earlier index as the candidate border.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs directly",
+      "text": "Testing startsWith and endsWith for each pair is fast enough for small inputs."
+    },
+    {
+      "name": "Note the trie idea",
+      "text": "Larger inputs need pair-character tries, which the follow-up problem adds."
+    }
+  ]
+}

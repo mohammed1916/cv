@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Three-pointer reversal",
-      "text": "Track prev, cur and next to flip each link in place.",
+      "text": "Walk the list with prev, cur and next pointers, flipping each link to point backward before advancing.",
       "subpatterns": [
         {
           "name": "Flip one link",
-          "text": "Point each node back to its predecessor."
+          "text": "Save cur.next first, then point cur at prev so no node is lost."
+        },
+        {
+          "name": "Return new head",
+          "text": "When cur becomes null, prev is the head of the reversed list."
         }
       ]
     },
     {
       "name": "Recursive reversal",
-      "text": "Reverse the tail, then hook the current node onto its end.",
-      "subpatterns": []
+      "text": "Reverse the rest of the list recursively, then attach the current node after its former successor and clear its own next link.",
+      "subpatterns": [
+        {
+          "name": "Unwind attach",
+          "text": "On return, head.next.next = head hooks the node onto the reversed tail."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Stack copy",
-      "text": "Extra space."
+      "text": "Pushing nodes onto a stack and relinking them works but uses linear extra space."
     },
     {
       "name": "Recursion",
-      "text": "Elegant but deep."
+      "text": "Recursive reversal is concise but uses call-stack space proportional to the length."
     },
     {
       "name": "Three pointers",
-      "text": "Iterative constant space."
+      "text": "Iterative pointer flipping reverses the list in one pass with constant space."
     }
   ]
 }

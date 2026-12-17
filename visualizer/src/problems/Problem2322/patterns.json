@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2322",
+  "patterns": [
+    {
+      "name": "Subtree XOR precomputation",
+      "text": "Root the tree and store each subtree's XOR so the three component values after two removals follow from a few XORs.",
+      "subpatterns": [
+        {
+          "name": "Ancestor relation via entry times",
+          "text": "Entry and exit times decide whether one cut subtree lies inside the other."
+        },
+        {
+          "name": "Three-part XOR",
+          "text": "Nested or disjoint cases each give the components through combinations of subtree XORs and the total."
+        }
+      ]
+    },
+    {
+      "name": "Pair enumeration of edges",
+      "text": "Try every pair of removed edges and score max minus min, keeping the smallest."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute after each cut pair",
+      "text": "Rebuilding components for each pair costs cubic time."
+    },
+    {
+      "name": "Subtree XOR table",
+      "text": "Precomputed XORs make each pair evaluation constant."
+    },
+    {
+      "name": "Ancestor test",
+      "text": "Timestamps classify nested versus disjoint cuts, finishing the quadratic solution."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2329",
+  "similar": [
+    {
+      "number": 1068,
+      "title": "Product Sales Analysis I",
+      "relation": "similar_to",
+      "pattern": "join sales with product data"
+    },
+    {
+      "number": 1069,
+      "title": "Product Sales Analysis II",
+      "relation": "similar_to",
+      "pattern": "group sales and sum quantities"
+    }
+  ]
+}

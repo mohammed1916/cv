@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Postorder return",
-      "text": "Return a found node upward; the node receiving hits from both sides is the LCA.",
+      "text": "Each call returns whichever target it found in its subtree, or nothing; the first node that receives a non-empty result from both children is the lowest common ancestor.",
       "subpatterns": [
         {
           "name": "Return found node",
-          "text": "A node with hits on both sides is the answer."
+          "text": "A node that receives hits from both the left and right subtrees is the answer."
+        },
+        {
+          "name": "Self as target",
+          "text": "If the current node is one of the targets, return it immediately because the other target is either below it or elsewhere."
         }
       ]
     },
     {
       "name": "Parent map",
-      "text": "Record parents, collect ancestors of one node, walk up the other.",
-      "subpatterns": []
+      "text": "Record every node's parent with a traversal, collect all ancestors of one target into a set, then climb from the other target until reaching a node in that set.",
+      "subpatterns": [
+        {
+          "name": "Ancestor set",
+          "text": "Store the first target's ancestors so the second climb stops at the first shared one."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Path lists",
-      "text": "Store both paths."
+      "text": "Record the root-to-node path for both targets and compare them, which works but needs two searches and extra lists."
     },
     {
       "name": "Parent map",
-      "text": "Climb from one node."
+      "text": "Build parent links once so we can climb from either node without storing full paths explicitly."
     },
     {
       "name": "Postorder return",
-      "text": "One traversal."
+      "text": "Let a single postorder traversal bubble found targets upward so the meeting point is detected in one pass."
     }
   ]
 }

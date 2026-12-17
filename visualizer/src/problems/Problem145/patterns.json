@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Reversed modified preorder",
-      "text": "Visit root, right, left and reverse the output.",
+      "text": "Traverse in root, right, left order and reverse the output, which yields left, right, root postorder.",
       "subpatterns": [
         {
           "name": "Reverse of root-right-left",
-          "text": "Reversing a modified preorder gives postorder."
+          "text": "Reversing a mirror preorder sequence gives exactly the postorder sequence."
+        },
+        {
+          "name": "Prepend instead of reverse",
+          "text": "Inserting each value at the front of the result avoids a final reversal step."
         }
       ]
     },
     {
       "name": "Last-visited stack",
-      "text": "Emit a node only after its right child has been processed.",
-      "subpatterns": []
+      "text": "Walk left with one stack and emit a node only after its right subtree has been fully processed.",
+      "subpatterns": [
+        {
+          "name": "Track last emitted",
+          "text": "Remember the last output node to know whether a right child is already done."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Simple recursive postorder."
+      "text": "Recursive postorder is simple but relies on the call stack for its height-proportional memory."
     },
     {
       "name": "Reversed preorder",
-      "text": "Two stacks or reversal."
+      "text": "A root-right-left traversal reversed gives postorder iteratively, though it builds output in reverse."
     },
     {
       "name": "Last-visited stack",
-      "text": "One stack with a visited marker."
+      "text": "One stack plus a last-visited marker produces postorder directly in true visiting order."
     }
   ]
 }

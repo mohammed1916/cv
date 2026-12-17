@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2307",
+  "similar": [
+    {
+      "number": 399,
+      "title": "Evaluate Division",
+      "relation": "similar_to",
+      "pattern": "Weighted ratio graph between variables"
+    }
+  ]
+}

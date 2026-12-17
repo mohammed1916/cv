@@ -4,37 +4,47 @@
   "patterns": [
     {
       "name": "Layered BFS with parents",
-      "text": "BFS by level, recording every parent that reaches a word at its shortest distance.",
+      "text": "Run BFS level by level and record every parent that reaches a word at its shortest distance.",
       "subpatterns": [
         {
           "name": "Parents by layer",
-          "text": "Record all predecessors of each word within one BFS layer."
+          "text": "Remove a whole layer from the unvisited set only after it finishes, so all same-level predecessors are kept."
         }
       ]
     },
     {
       "name": "Backtrack paths",
-      "text": "Rebuild all shortest sequences from the end word via parent links.",
-      "subpatterns": []
+      "text": "Rebuild all shortest sequences by walking parent links from the end word back to the start.",
+      "subpatterns": [
+        {
+          "name": "Reverse at the end",
+          "text": "Paths built from the end word are reversed once each is complete."
+        }
+      ]
     },
     {
       "name": "Wildcard buckets",
-      "text": "Group words by patterns with one letter masked to find neighbours fast.",
-      "subpatterns": []
+      "text": "Group words by patterns with one letter masked to find all neighbours of a word quickly.",
+      "subpatterns": [
+        {
+          "name": "Masked keys",
+          "text": "Each word maps to one key per position, such as replacing one letter with a star."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "DFS all paths",
-      "text": "Unbounded search is hopeless."
+      "text": "Searching paths with unbounded depth explores huge numbers of non-shortest sequences."
     },
     {
       "name": "BFS distances",
-      "text": "Layers reveal shortest lengths."
+      "text": "Breadth-first layers reveal the shortest length and which words lie on shortest routes."
     },
     {
       "name": "Parents and backtracking",
-      "text": "Rebuild only shortest paths from recorded parents."
+      "text": "Recording parents during BFS and backtracking produces only shortest paths with no wasted search."
     }
   ]
 }

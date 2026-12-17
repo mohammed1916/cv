@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "number": "2929",
+  "patterns": [
+    {
+      "name": "Loop over one child",
+      "text": "Fixing the first child's amount leaves a two-child count computable in constant time from interval bounds.",
+      "subpatterns": [
+        {
+          "name": "Interval overlap count",
+          "text": "The second child's feasible amounts form an interval whose length is the count for that fixed first amount."
+        }
+      ]
+    },
+    {
+      "name": "Stars and bars",
+      "text": "Counting nonnegative solutions of a fixed-sum equation uses the binomial coefficient C(n+k-1,k-1).",
+      "subpatterns": [
+        {
+          "name": "Shifted variable",
+          "text": "Forcing a variable above the limit is modelled by subtracting limit+1 from the total first."
+        }
+      ]
+    },
+    {
+      "name": "Inclusion-exclusion over caps",
+      "text": "Subtracting arrangements where some child exceeds the limit, then adding back double overlaps, corrects the unbounded count.",
+      "subpatterns": [
+        {
+          "name": "Symmetric terms",
+          "text": "Because children are interchangeable, each overlap size contributes a binomial multiple of the same count."
+        }
+      ]
+    },
+    {
+      "name": "Empty and negative totals",
+      "text": "A remaining total below zero contributes no arrangements, which the combination helper must return as zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Trying every amount for all three children is simple but cubic in the limit."
+    },
+    {
+      "name": "Fix one child",
+      "text": "Fixing one amount and counting the remaining pair as an interval reduces the work to linear."
+    },
+    {
+      "name": "Stars and bars",
+      "text": "Counting all unbounded splits with one binomial ignores the cap, so the result is too large."
+    },
+    {
+      "name": "Inclusion-exclusion",
+      "text": "Subtracting cap violations and adding back overlaps gives a constant-time count for huge inputs."
+    }
+  ]
+}

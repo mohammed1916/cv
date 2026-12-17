@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Linear scan",
-      "text": "Scanning is always correct."
+      "text": "A linear scan is always correct but ignores the sorted structure and costs linear time."
     },
     {
       "name": "Rotated search",
-      "text": "Identify the sorted half each step."
+      "text": "Binary search that identifies which half is sorted at each midpoint discards half the range."
     },
     {
       "name": "Handle duplicates",
-      "text": "Trimming equal edges fixes ambiguous cases."
+      "text": "When both ends equal the midpoint, trimming the edges resolves the ambiguity duplicates create."
     }
   ]
 }

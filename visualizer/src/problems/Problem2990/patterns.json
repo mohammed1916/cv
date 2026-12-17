@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2990",
+  "patterns": [
+    {
+      "name": "Conditional aggregation",
+      "text": "Group loans by user and count each required loan type with SUM over CASE expressions.",
+      "subpatterns": [
+        {
+          "name": "Boolean presence check",
+          "text": "Require both type counts to be positive in HAVING."
+        }
+      ]
+    },
+    {
+      "name": "Exclude other types safely",
+      "text": "Ignore unrelated loan types and duplicates, and sort the resulting user ids."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two separate queries",
+      "text": "Intersecting two lists works but is verbose."
+    },
+    {
+      "name": "Single grouped pass",
+      "text": "Conditional sums detect both loan types per user at once."
+    },
+    {
+      "name": "Order output",
+      "text": "Sort the qualifying user ids ascending."
+    }
+  ]
+}

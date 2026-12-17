@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Check only children",
-      "text": "Local checks miss deeper violations."
+      "text": "Checking only that each child is on the correct side of its parent misses deeper violations."
     },
     {
       "name": "Bounds recursion",
-      "text": "Passing ranges validates all ancestors."
+      "text": "Passing down lower and upper bounds validates each node against all of its ancestors at once."
     },
     {
       "name": "Inorder check",
-      "text": "An increasing inorder sequence proves validity."
+      "text": "An inorder traversal that confirms values are strictly increasing proves validity the other way."
     }
   ]
 }

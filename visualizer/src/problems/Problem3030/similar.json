@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3030",
+  "similar": [
+    {
+      "number": 661,
+      "title": "Image Smoother",
+      "relation": "similar_to",
+      "pattern": "averaging 3x3 neighbourhoods in a grid"
+    }
+  ]
+}

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Count factors of five",
-      "text": "Trailing zeros come from pairs of 2 and 5; fives are the scarcer factor.",
+      "text": "Each trailing zero comes from a factor of ten, and twos are always more plentiful than fives, so the answer is the number of factors of five.",
       "subpatterns": [
         {
           "name": "Divide by five repeatedly",
-          "text": "Count multiples of five, twenty-five and beyond."
+          "text": "Numbers divisible by 25, 125 and so on contribute extra fives that must also be counted."
         }
       ]
     },
     {
       "name": "Repeated division",
-      "text": "Sum n/5, n/25, n/125 and so on.",
-      "subpatterns": []
+      "text": "Add up n divided by five, then by twenty-five, then by one hundred twenty-five, until the divisor exceeds n.",
+      "subpatterns": [
+        {
+          "name": "Divide n instead",
+          "text": "Dividing n by five repeatedly and summing the quotients avoids overflow in the growing divisor."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Compute factorial",
-      "text": "Overflows quickly."
+      "name": "Compute the factorial",
+      "text": "Computing the factorial and counting its zeros overflows almost immediately."
     },
     {
-      "name": "Count per number",
-      "text": "Count factors of five per term."
+      "name": "Count fives per term",
+      "text": "Counting the factors of five in each term from one to n is correct but takes linear time."
     },
     {
-      "name": "Repeated division",
-      "text": "Sum n over powers of five."
+      "name": "Sum over powers of five",
+      "text": "Summing n over successive powers of five counts all fives in logarithmic time."
     }
   ]
 }

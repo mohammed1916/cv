@@ -4,32 +4,45 @@
   "patterns": [
     {
       "name": "Variable sliding window",
-      "text": "Grow the right edge and shrink the left until the window is valid again.",
+      "text": "Extend the right edge one character at a time and shrink the left edge whenever the window holds more than two distinct characters.",
       "subpatterns": [
         {
           "name": "Shrink at three",
-          "text": "Shrink when a third distinct character enters."
+          "text": "A third distinct character triggers shrinking until one type leaves the window."
+        },
+        {
+          "name": "Record best length",
+          "text": "Update the answer after every expansion once the window is valid again."
         }
       ]
     },
     {
       "name": "Frequency map",
-      "text": "Count characters in the window to know when a type disappears.",
-      "subpatterns": []
+      "text": "Count each character inside the window so you know exactly when a character type disappears.",
+      "subpatterns": [
+        {
+          "name": "Remove at zero",
+          "text": "Delete a character's entry when its count reaches zero so the map size equals distinct count."
+        },
+        {
+          "name": "Last index jump",
+          "text": "Storing each character's last index lets the left edge jump directly past the oldest type."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "All substrings",
-      "text": "Quadratic checking."
+      "text": "Checking every substring for distinct counts is quadratic or worse."
     },
     {
       "name": "Window with counts",
-      "text": "Shrink while too many distinct."
+      "text": "A sliding window with a count map keeps each character entering and leaving once, giving linear time."
     },
     {
       "name": "Last index map",
-      "text": "Jump left past the oldest character."
+      "text": "Jumping the left edge past the character with the smallest last index avoids step-by-step shrinking."
     }
   ]
 }

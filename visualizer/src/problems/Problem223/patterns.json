@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Inclusion-exclusion",
-      "text": "Sum both areas minus the overlap.",
+      "text": "Total area equals the sum of both rectangle areas minus the area they share, so overlap is counted only once.",
       "subpatterns": [
         {
           "name": "Overlap width",
-          "text": "Intersection width is the smaller right minus the larger left."
+          "text": "Compute the overlap on the x axis as the smaller right edge minus the larger left edge, clamped at zero."
         }
       ]
     },
     {
       "name": "Interval intersection",
-      "text": "Overlap width is max(0, min right - max left), likewise for height.",
-      "subpatterns": []
+      "text": "The overlap width and height come from the gap between the larger left edge and smaller right edge on each axis.",
+      "subpatterns": [
+        {
+          "name": "Clamp at zero",
+          "text": "If the rectangles do not touch on an axis, the overlap length becomes zero instead of negative."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Grid fill",
-      "text": "Too slow."
+      "text": "Marking every unit cell covered by either rectangle is far too slow for large coordinates."
     },
     {
       "name": "Interval overlap",
-      "text": "Compute overlap per axis."
+      "text": "Computing the overlap independently on each axis gives its size in constant time."
     },
     {
       "name": "Inclusion-exclusion",
-      "text": "Add areas minus overlap."
+      "text": "Adding both areas and subtracting the overlap gives the union area with simple arithmetic."
     }
   ]
 }

@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "DFS with depth",
-      "text": "Appending by depth works."
+      "text": "Depth-first search carrying the depth and appending into a per-level list already groups values."
     },
     {
       "name": "Queue BFS",
-      "text": "A queue visits nodes in level order."
+      "text": "A breadth-first queue visits nodes naturally in level order from top to bottom."
     },
     {
       "name": "Level sizing",
-      "text": "Fixed-size batches separate levels cleanly."
+      "text": "Reading the queue size before each level and popping exactly that many cleanly separates levels."
     }
   ]
 }

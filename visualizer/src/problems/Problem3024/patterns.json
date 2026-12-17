@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3024",
+  "patterns": [
+    {
+      "name": "Triangle inequality",
+      "text": "Sort sides and check that the two smaller ones sum to more than the largest before classifying.",
+      "subpatterns": [
+        {
+          "name": "Sorted check",
+          "text": "After sorting only one inequality needs testing."
+        }
+      ]
+    },
+    {
+      "name": "Classify by equal sides",
+      "text": "Count distinct lengths to label the triangle as having all, two or no equal sides.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all three inequalities",
+      "text": "Testing every side combination is correct but repetitive."
+    },
+    {
+      "name": "Sort then classify",
+      "text": "Sorting reduces validity to one test and distinct count gives the type."
+    }
+  ]
+}

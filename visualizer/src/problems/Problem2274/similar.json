@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2274",
+  "similar": [
+    {
+      "number": 1637,
+      "title": "Widest Vertical Area Between Two Points Containing No Points",
+      "relation": "similar_to",
+      "pattern": "max gap between sorted values"
+    }
+  ]
+}

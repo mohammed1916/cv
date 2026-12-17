@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2783",
+  "patterns": [
+    {
+      "name": "Aggregate then join",
+      "text": "Count booked passengers per flight and join to flight capacity, keeping flights with no bookings via an outer join.",
+      "subpatterns": [
+        {
+          "name": "Left join with zero default",
+          "text": "Missing booking counts are replaced with zero so empty flights still appear."
+        }
+      ]
+    },
+    {
+      "name": "Capacity split arithmetic",
+      "text": "Confirmed seats are the smaller of bookings and capacity, and the waitlist is whatever exceeds capacity.",
+      "subpatterns": [
+        {
+          "name": "Clamp with LEAST and GREATEST",
+          "text": "Bounding with least and greatest keeps both numbers non-negative."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count bookings",
+      "text": "Grouping passengers by flight gives the raw demand per flight."
+    },
+    {
+      "name": "Keep empty flights",
+      "text": "A left join from flights ensures flights without bookings report zeros."
+    },
+    {
+      "name": "Split into booked and waitlist",
+      "text": "Clamping demand against capacity yields both output columns and the required ordering finishes it."
+    }
+  ]
+}

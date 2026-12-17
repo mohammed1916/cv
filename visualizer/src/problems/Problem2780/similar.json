@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2780",
+  "similar": [
+    {
+      "number": 169,
+      "title": "Majority Element",
+      "relation": "variation_of",
+      "pattern": "Boyer-Moore dominant value"
+    },
+    {
+      "number": 229,
+      "title": "Majority Element II",
+      "relation": "similar_to",
+      "pattern": "vote-based candidate selection"
+    }
+  ]
+}

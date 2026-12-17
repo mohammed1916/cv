@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "2426",
+  "patterns": [
+    {
+      "name": "Rewrite into one array",
+      "text": "Moving terms so each side depends on one index turns the condition into comparing c[i] with c[j] plus a constant, where c is the elementwise difference.",
+      "subpatterns": [
+        {
+          "name": "Difference transform",
+          "text": "Define c[k] as the first value minus the second so both inequalities collapse into one."
+        }
+      ]
+    },
+    {
+      "name": "Count ordered pairs",
+      "text": "Count pairs i<j with c[i] at most c[j]+diff using a merge sort sweep or a Fenwick tree over compressed values.",
+      "subpatterns": [
+        {
+          "name": "Merge sort counting",
+          "text": "While merging two sorted halves, a moving pointer counts left values below each right threshold."
+        },
+        {
+          "name": "Fenwick over ranks",
+          "text": "Insert values left to right and query how many earlier values fall under the threshold."
+        }
+      ]
+    },
+    {
+      "name": "Large answer range",
+      "text": "The pair count can reach roughly n squared over two, so the total must be kept in a 64-bit integer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair",
+      "text": "Testing all index pairs is correct but quadratic and too slow for large arrays."
+    },
+    {
+      "name": "Collapse to one array",
+      "text": "Building the difference array removes the two-array bookkeeping and exposes a classic pair count."
+    },
+    {
+      "name": "Sort-based counting",
+      "text": "A merge sort or Fenwick tree counts qualifying earlier elements in logarithmic time per element."
+    }
+  ]
+}

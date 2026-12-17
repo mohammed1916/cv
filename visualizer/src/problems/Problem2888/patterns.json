@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2888",
+  "patterns": [
+    {
+      "name": "Vertical concatenation",
+      "text": "Two frames with the same columns are stacked so the rows of the second follow the rows of the first.",
+      "subpatterns": [
+        {
+          "name": "Axis choice",
+          "text": "Concatenating along the row axis stacks tables, while the column axis would place them side by side."
+        }
+      ]
+    },
+    {
+      "name": "Index handling",
+      "text": "Stacking keeps the original row labels, so they repeat unless the index is reset or ignored.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Append row by row",
+      "text": "Adding rows one at a time is correct but quadratic in practice."
+    },
+    {
+      "name": "Single concat call",
+      "text": "Concatenating the list of frames at once is linear and preserves column alignment."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2307",
+  "patterns": [
+    {
+      "name": "Weighted union-find",
+      "text": "Keep for each variable its ratio relative to its root so any two connected variables have a derived ratio.",
+      "subpatterns": [
+        {
+          "name": "Path compression with weights",
+          "text": "When compressing, multiply ratios along the path so each node stores its ratio to the root directly."
+        },
+        {
+          "name": "Merge with consistent weight",
+          "text": "When joining roots, set the root ratio so the new equation holds exactly."
+        }
+      ]
+    },
+    {
+      "name": "Floating tolerance check",
+      "text": "Compare an implied ratio against a given one using a small epsilon instead of exact equality."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Graph search per equation",
+      "text": "Running a search for every equation to find an implied ratio is correct but repeats work."
+    },
+    {
+      "name": "Weighted disjoint sets",
+      "text": "Storing ratios to roots answers each check in near-constant time."
+    },
+    {
+      "name": "Epsilon comparison",
+      "text": "Using tolerance avoids false contradictions from floating rounding."
+    }
+  ]
+}

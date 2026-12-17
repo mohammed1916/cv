@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Try every path",
-      "text": "Unpruned search explodes."
+      "text": "Trying every path from every cell without restrictions revisits cells and explodes in cost."
     },
     {
       "name": "DFS with undo",
-      "text": "Restore marks when returning."
+      "text": "Depth-first search that marks a cell on entry and restores it on return keeps each path simple."
     },
     {
       "name": "Prune early",
-      "text": "Stop on first mismatch or once found."
+      "text": "Abandoning a branch on the first mismatched letter and stopping once found prunes most of the search."
     }
   ]
 }

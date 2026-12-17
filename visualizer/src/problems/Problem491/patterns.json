@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Backtracking by index",
-      "text": "Extend the current sequence with later elements that keep it non-decreasing.",
-      "subpatterns": []
+      "text": "Build sequences by choosing later elements that keep the sequence non-decreasing, recording every sequence with at least two elements.",
+      "subpatterns": [
+        {
+          "name": "Record on entry",
+          "text": "Add the current path to the results whenever its length reaches two before extending further."
+        }
+      ]
     },
     {
       "name": "Per-level dedup set",
-      "text": "Skip values already used at the same depth to avoid duplicate results.",
-      "subpatterns": []
+      "text": "At each recursion depth, use a local set of values already tried so equal values do not start identical branches.",
+      "subpatterns": [
+        {
+          "name": "Why not sort",
+          "text": "Sorting would destroy the original order, so duplicates are handled per level instead of by adjacent skipping."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "All subsets",
-      "text": "Exponential with duplicates."
+      "text": "Enumerating every subset and filtering produces exponential work and many duplicates."
     },
     {
       "name": "Backtracking by index",
-      "text": "Extend non-decreasing."
+      "text": "Only extending with non-decreasing later elements prunes invalid branches early."
+    },
+    {
+      "name": "Global result set",
+      "text": "Storing results in a set removes duplicates but still explores redundant branches."
     },
     {
       "name": "Per-level dedup",
-      "text": "Avoid repeats."
+      "text": "A local used set per depth prevents duplicate branches from ever being explored."
     }
   ]
 }

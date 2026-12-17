@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Running count",
-      "text": "Extend a counter on ones and reset on zeros, tracking the maximum.",
-      "subpatterns": []
+      "text": "Extend a counter while seeing ones and reset it to zero on each zero, updating the best value as you go.",
+      "subpatterns": [
+        {
+          "name": "Update on every one",
+          "text": "Update the maximum after each increment so a run ending at the array end is not missed."
+        }
+      ]
     },
     {
       "name": "Single pass",
-      "text": "One linear scan suffices with constant memory.",
+      "text": "One linear scan with two integers solves the problem, with an all-zero array naturally giving zero.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Check runs",
-      "text": "Simple."
+      "name": "Check runs from each start",
+      "text": "Measuring the run starting at every index repeats work and can be quadratic."
     },
     {
       "name": "Running count",
-      "text": "Reset on zero."
+      "text": "Carrying the current run length forward and resetting on zero makes each element processed once."
+    },
+    {
+      "name": "Track the maximum",
+      "text": "Recording the best run inside the loop handles runs that end at the final element."
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2435",
+  "patterns": [
+    {
+      "name": "Grid DP with remainder",
+      "text": "Extend path counting with a third dimension for the sum modulo k, so dp[r][c][m] counts paths reaching the cell with remainder m.",
+      "subpatterns": [
+        {
+          "name": "Shift remainders",
+          "text": "Coming from above or left, each old remainder m becomes (m + cell) mod k."
+        },
+        {
+          "name": "Row compression",
+          "text": "Only the previous row and current row are needed at any time."
+        }
+      ]
+    },
+    {
+      "name": "Modulo counting",
+      "text": "Path counts grow quickly, so every addition is reduced by the given large prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Following every path explicitly is exponential in the grid size."
+    },
+    {
+      "name": "Count paths only",
+      "text": "Plain path counting loses the sum information needed for divisibility."
+    },
+    {
+      "name": "Track remainders",
+      "text": "Keeping a remainder vector per cell gives an answer in rows times columns times k."
+    }
+  ]
+}

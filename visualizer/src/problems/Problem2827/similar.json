@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2827",
+  "similar": [
+    {
+      "number": 2719,
+      "title": "Count of Integers",
+      "relation": "similar_to",
+      "pattern": "digit DP over an upper bound with extra state"
+    },
+    {
+      "number": 233,
+      "title": "Number of Digit One",
+      "relation": "similar_to",
+      "pattern": "count digit properties up to a bound"
+    }
+  ]
+}

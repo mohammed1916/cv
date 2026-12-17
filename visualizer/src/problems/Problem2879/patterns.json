@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2879",
+  "patterns": [
+    {
+      "name": "Take a leading slice of rows",
+      "text": "Selecting the first few rows by position returns a smaller DataFrame with the same columns and order.",
+      "subpatterns": [
+        {
+          "name": "head with a count",
+          "text": "Calling head with three is the idiomatic way to take the leading rows."
+        }
+      ]
+    },
+    {
+      "name": "Fewer rows than requested",
+      "text": "When the table has fewer than three rows the slice simply returns all of them without an error.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Positional slicing",
+      "text": "Slicing with iloc over the first three positions works but is less readable."
+    },
+    {
+      "name": "head(3)",
+      "text": "The head method expresses the intent directly and handles short tables gracefully."
+    }
+  ]
+}

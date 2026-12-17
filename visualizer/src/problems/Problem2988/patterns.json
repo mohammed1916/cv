@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2988",
+  "patterns": [
+    {
+      "name": "Department sizes",
+      "text": "Count employees per department and find the maximum count, keeping every department that ties for largest.",
+      "subpatterns": [
+        {
+          "name": "Max via subquery or rank",
+          "text": "Use a subquery on counts or DENSE_RANK to identify all largest departments."
+        }
+      ]
+    },
+    {
+      "name": "Join to managers",
+      "text": "Select employees in those departments whose position is manager and order the result by department."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Single largest department",
+      "text": "Using LIMIT 1 drops departments tied for largest."
+    },
+    {
+      "name": "Keep all ties",
+      "text": "Compare counts with the maximum so every tied department is included."
+    },
+    {
+      "name": "Pick managers",
+      "text": "Filter those departments' employees by manager position and sort."
+    }
+  ]
+}

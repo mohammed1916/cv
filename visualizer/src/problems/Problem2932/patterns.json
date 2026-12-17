@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2932",
+  "patterns": [
+    {
+      "name": "Pairwise enumeration",
+      "text": "With small input, checking every pair for the strong condition and taking the best XOR is direct and fast enough.",
+      "subpatterns": [
+        {
+          "name": "Self-pairs allowed",
+          "text": "A value paired with itself is strong but yields zero, so the answer is at least zero."
+        }
+      ]
+    },
+    {
+      "name": "Bitwise trie for max XOR",
+      "text": "Inserting numbers into a binary trie and greedily choosing the opposite bit at each level finds the best XOR partner.",
+      "subpatterns": [
+        {
+          "name": "Trie with counts",
+          "text": "Storing counts on nodes allows deletions, so the trie can hold a sliding window of values."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Checking every pair is quadratic and enough for small bounds."
+    },
+    {
+      "name": "Simplify condition",
+      "text": "Rewriting the strong condition as y <= 2x for x <= y prepares a window formulation."
+    },
+    {
+      "name": "Trie window",
+      "text": "Sorting plus a counting trie over the valid window answers larger inputs in n times bit-width."
+    }
+  ]
+}

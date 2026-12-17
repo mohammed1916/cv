@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2938",
+  "similar": [
+    {
+      "number": 2149,
+      "title": "Rearrange Array Elements by Sign",
+      "relation": "similar_to",
+      "pattern": "stable partition style reasoning"
+    },
+    {
+      "number": 1217,
+      "title": "Minimum Cost to Move Chips to The Same Position",
+      "relation": "similar_to",
+      "pattern": "counting moves from positions"
+    }
+  ]
+}

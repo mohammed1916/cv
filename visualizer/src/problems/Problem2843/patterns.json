@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2843",
+  "patterns": [
+    {
+      "name": "Digit-half sum check",
+      "text": "For each number with an even digit count, compare the sum of the first half of digits with the second half.",
+      "subpatterns": [
+        {
+          "name": "String split",
+          "text": "Converting to a string makes halving digits straightforward."
+        }
+      ]
+    },
+    {
+      "name": "Range enumeration",
+      "text": "The range is small enough that testing every integer directly is efficient.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every number",
+      "text": "Iterating the range and testing symmetry is fast enough here."
+    },
+    {
+      "name": "Skip odd-length blocks",
+      "text": "Jumping past ranges with odd digit counts avoids useless checks."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2857",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "hash map lookup of a computed complement"
+    }
+  ]
+}

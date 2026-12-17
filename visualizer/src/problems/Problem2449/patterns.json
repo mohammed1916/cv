@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2449",
+  "patterns": [
+    {
+      "name": "Sort and pair by parity",
+      "text": "Operations move values by two, so parity never changes; sort odds and evens separately and match them in order.",
+      "subpatterns": [
+        {
+          "name": "Parity split",
+          "text": "Separate both arrays into odd and even lists before sorting."
+        }
+      ]
+    },
+    {
+      "name": "Half the surplus",
+      "text": "Each operation adds two to one element and subtracts two from another, so the answer is total positive difference divided by four.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Match greedily",
+      "text": "Pairing without sorting can produce mismatched parities and larger costs."
+    },
+    {
+      "name": "Sort within parity",
+      "text": "Matching sorted lists of the same parity minimises total difference."
+    },
+    {
+      "name": "Count operations",
+      "text": "Dividing summed positive differences by four converts distance into operations."
+    }
+  ]
+}

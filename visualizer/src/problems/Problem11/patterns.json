@@ -15,21 +15,26 @@
     {
       "name": "Greedy elimination",
       "text": "Discarding the side that cannot lead to a better answer lets a single pass find the optimum.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Width shrinks, height must grow",
+          "text": "Every inward move loses width, so only a taller limiting wall can make the area larger."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Every pair",
-      "text": "Trying all pairs is quadratic."
+      "text": "Trying every pair of walls computes each area directly but costs quadratic time on long inputs."
     },
     {
       "name": "Two ends inward",
-      "text": "Starting with the widest pair and narrowing keeps one candidate per step."
+      "text": "Starting from the widest pair and narrowing inward keeps only one candidate pair alive at each step."
     },
     {
       "name": "Discard the short wall",
-      "text": "Proving the shorter wall cannot do better justifies linear time."
+      "text": "Showing that the shorter wall can never pair with anything better justifies dropping it and gives linear time."
     }
   ]
 }

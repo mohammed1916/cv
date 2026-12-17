@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2433",
+  "patterns": [
+    {
+      "name": "XOR inverse",
+      "text": "Because prefix XORs differ by exactly one element, each original value equals the XOR of two neighbouring prefix values.",
+      "subpatterns": [
+        {
+          "name": "Self-cancelling XOR",
+          "text": "XOR with the same value twice cancels, which is why a pair of prefixes leaves one element."
+        }
+      ]
+    },
+    {
+      "name": "First element base case",
+      "text": "The first original value equals the first prefix value directly, and the rest follow from adjacent pairs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Solve sequentially",
+      "text": "Recomputing a running XOR of recovered values and peeling the next element works but adds bookkeeping."
+    },
+    {
+      "name": "Adjacent XOR",
+      "text": "Using pref[i] XOR pref[i-1] recovers each element independently in one pass."
+    }
+  ]
+}

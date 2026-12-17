@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2889",
+  "similar": [
+    {
+      "number": 2890,
+      "title": "Reshape Data: Melt",
+      "relation": "variation_of",
+      "pattern": "inverse reshape from long to wide"
+    },
+    {
+      "number": 2888,
+      "title": "Reshape Data: Concatenate",
+      "relation": "similar_to",
+      "pattern": "DataFrame reshaping"
+    }
+  ]
+}

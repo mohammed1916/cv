@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2336",
+  "patterns": [
+    {
+      "name": "Pointer plus returned set",
+      "text": "Track the smallest never-taken number with a counter and keep numbers added back below it in a separate structure.",
+      "subpatterns": [
+        {
+          "name": "Min-heap with membership set",
+          "text": "The heap gives the smallest returned number while a set prevents duplicates."
+        },
+        {
+          "name": "Ordered set",
+          "text": "A sorted set gives both deduplication and smallest-element lookup in one structure."
+        }
+      ]
+    },
+    {
+      "name": "Ignore redundant adds",
+      "text": "Adding back a number that is already present or not yet removed must do nothing."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Explicit boolean array",
+      "text": "Marking every number works for small bounds but does not model an infinite set."
+    },
+    {
+      "name": "Counter for the untouched tail",
+      "text": "Everything from the counter upward is still present, so only one integer represents it."
+    },
+    {
+      "name": "Heap for returned values",
+      "text": "Keeping returned smaller numbers in a deduplicated heap makes pops logarithmic."
+    }
+  ]
+}

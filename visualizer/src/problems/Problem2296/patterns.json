@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2296",
+  "patterns": [
+    {
+      "name": "Two stacks around a cursor",
+      "text": "Keep characters left of the cursor in one stack and characters to the right in another.",
+      "subpatterns": [
+        {
+          "name": "Move by transfer",
+          "text": "Cursor moves pop from one stack and push to the other."
+        },
+        {
+          "name": "Delete by pop",
+          "text": "Deleting to the left simply pops from the left stack."
+        }
+      ]
+    },
+    {
+      "name": "Tail snapshot",
+      "text": "Return up to the last ten characters of the left stack after each move."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Single string with index",
+      "text": "Inserting or deleting in the middle of a string shifts characters each time."
+    },
+    {
+      "name": "Linked list with cursor",
+      "text": "A doubly linked list gives constant edits but awkward snapshots."
+    },
+    {
+      "name": "Two stacks",
+      "text": "Splitting at the cursor makes every operation proportional to characters touched."
+    }
+  ]
+}

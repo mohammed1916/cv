@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2337",
+  "patterns": [
+    {
+      "name": "Order-preserving piece matching",
+      "text": "Ignoring blanks, both strings must list the same pieces in the same order because pieces never pass each other.",
+      "subpatterns": [
+        {
+          "name": "Two pointers skipping blanks",
+          "text": "Walk both strings, skipping underscores, and compare the next piece in each."
+        }
+      ]
+    },
+    {
+      "name": "Direction constraint check",
+      "text": "A left-moving piece may only end at or left of its start, and a right-moving piece at or right of its start."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate moves",
+      "text": "Trying sequences of moves is exponential."
+    },
+    {
+      "name": "Compare piece sequences",
+      "text": "Removing blanks shows whether the relative order is preserved."
+    },
+    {
+      "name": "Add index checks",
+      "text": "Comparing positions of matched pieces enforces the one-way movement rule in one pass."
+    }
+  ]
+}

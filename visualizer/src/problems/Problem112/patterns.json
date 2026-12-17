@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Remaining target",
-      "text": "Subtract each node value and check zero at a leaf.",
+      "text": "Subtract each node value from the target while descending, and check whether exactly zero remains when a leaf is reached.",
       "subpatterns": [
         {
           "name": "Subtract as you go",
-          "text": "Pass down the remaining target."
+          "text": "Passing the remaining amount down removes the need to store or sum the whole path at the end."
         }
       ]
     },
     {
       "name": "Root-to-leaf DFS",
-      "text": "Only leaves terminate a valid path.",
-      "subpatterns": []
+      "text": "Depth-first search explores each root-to-leaf path, and only leaves may terminate a valid path.",
+      "subpatterns": [
+        {
+          "name": "Leaf-only termination",
+          "text": "An internal node with a matching sum does not count, because the path must continue until a node with no children."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "All paths",
-      "text": "Listing all root-to-leaf sums is wasteful."
+      "text": "Listing every root-to-leaf path and summing each one afterward wastes memory and repeats work along shared prefixes."
     },
     {
       "name": "DFS with remaining",
-      "text": "Check at leaves only."
+      "text": "Carrying the remaining target downward allows a constant-time check at each leaf with early return on success."
     },
     {
       "name": "Iterative stack",
-      "text": "Pairs of node and remaining avoid recursion."
+      "text": "Pushing pairs of node and remaining value onto a stack avoids recursion depth limits on tall trees."
     }
   ]
 }

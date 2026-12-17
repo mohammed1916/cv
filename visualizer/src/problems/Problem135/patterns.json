@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Two-direction passes",
-      "text": "Satisfy the left-neighbour rule in one pass and the right-neighbour rule in a reverse pass.",
+      "text": "Satisfy the left-neighbour rule in a forward pass and the right-neighbour rule in a reverse pass.",
       "subpatterns": [
         {
           "name": "Two passes",
-          "text": "Fix left rules first, then right rules."
+          "text": "The forward pass fixes left comparisons, and the backward pass fixes right comparisons."
         }
       ]
     },
     {
       "name": "Take the max",
-      "text": "Combine both passes by taking the larger requirement per child.",
-      "subpatterns": []
+      "text": "Combine both passes by giving each child the larger of its two requirements, so both rules hold.",
+      "subpatterns": [
+        {
+          "name": "Equal ratings",
+          "text": "Neighbours with equal ratings impose no constraint, so either can keep the minimum."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Repeated adjustments",
-      "text": "Iterating until stable is quadratic."
+      "text": "Repeatedly fixing violations until nothing changes can take quadratic time."
     },
     {
       "name": "Left pass",
-      "text": "One pass satisfies one side."
+      "text": "One forward pass satisfies every left neighbour rule but may break right neighbour rules."
     },
     {
       "name": "Right pass with max",
-      "text": "Taking the larger value satisfies both."
+      "text": "A backward pass taking the larger value satisfies both sides with minimum total."
     }
   ]
 }

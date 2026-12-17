@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Hash map + doubly linked list",
-      "text": "Map keys to list nodes so reads and moves to front are O(1).",
+      "text": "A hash map finds a key's list node in constant time, and the doubly linked list keeps nodes ordered by recency.",
       "subpatterns": [
         {
           "name": "Move to front",
-          "text": "Accessed nodes move to the list head."
+          "text": "Every get or update unlinks the node and reinserts it at the most-recent end."
+        },
+        {
+          "name": "Evict from tail",
+          "text": "When capacity is exceeded, remove the least recent node at the tail and delete its key from the map."
         }
       ]
     },
     {
       "name": "Sentinel nodes",
-      "text": "Head and tail dummies simplify insertions and evictions.",
-      "subpatterns": []
+      "text": "Dummy head and tail nodes guarantee every real node has neighbours, removing special cases on insert and removal.",
+      "subpatterns": [
+        {
+          "name": "Uniform unlink",
+          "text": "Removing any node is the same two pointer updates regardless of its position."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "List scan",
-      "text": "Searching a list is linear."
+      "text": "Keeping keys in a plain list makes each lookup and recency update a linear scan."
     },
     {
       "name": "Ordered map",
-      "text": "Built-in ordered dictionaries help."
+      "text": "A built-in ordered dictionary gives constant-time operations but hides the mechanism the problem is testing."
     },
     {
       "name": "Map plus linked list",
-      "text": "Constant time get and put."
+      "text": "Combining a hash map with a doubly linked list makes both get and put constant time explicitly."
     }
   ]
 }

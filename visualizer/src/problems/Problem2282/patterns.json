@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2282",
+  "patterns": [
+    {
+      "name": "Monotonic decreasing stack per line",
+      "text": "Scan each row from right to left and each column from bottom to top, counting people popped as visible.",
+      "subpatterns": [
+        {
+          "name": "Pop shorter people",
+          "text": "Everyone shorter than the current person is seen and can no longer be seen past them."
+        },
+        {
+          "name": "Equal heights block",
+          "text": "An equal height person is seen once and then removed because it blocks everyone behind."
+        }
+      ]
+    },
+    {
+      "name": "Two independent directions",
+      "text": "Rows and columns are processed separately and their visible counts added per cell."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force scan",
+      "text": "Walking right and down from every cell is cubic in the grid size."
+    },
+    {
+      "name": "Stack per row",
+      "text": "A monotonic stack makes one row linear by popping hidden people."
+    },
+    {
+      "name": "Rows plus columns",
+      "text": "Running the same stack routine on columns and summing completes the grid answer."
+    }
+  ]
+}

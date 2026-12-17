@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Sort plus two pointers",
-      "text": "Fix one value and slide two pointers over the rest.",
+      "text": "Sort the array, fix the first element, and slide two pointers over the remaining suffix to test pair sums against the reduced target.",
       "subpatterns": [
         {
           "name": "Count bulk pairs",
-          "text": "All pairs between pointers count at once."
+          "text": "When the pair sum is small enough, every index between the pointers pairs with the left one."
+        },
+        {
+          "name": "Shrink right",
+          "text": "When the sum is too large, move the right pointer inward."
         }
       ]
     },
     {
       "name": "Bulk counting",
-      "text": "When the pair sum is small enough, every index between the pointers also works.",
-      "subpatterns": []
+      "text": "If the left and right values together are below the target, all values between them also work with the left value, so add right minus left at once.",
+      "subpatterns": [
+        {
+          "name": "Advance left",
+          "text": "After counting, move the left pointer forward to the next candidate."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Every triple",
-      "text": "Cubic."
+      "text": "Checking all triples is cubic in the array length."
     },
     {
       "name": "Sort plus pointers",
-      "text": "Quadratic."
+      "text": "Sorting lets two pointers handle the inner pair search for quadratic total time."
     },
     {
       "name": "Bulk counting",
-      "text": "Add many pairs together."
+      "text": "Adding a whole range of valid pairs at once is what keeps each fixed index linear."
     }
   ]
 }

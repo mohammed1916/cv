@@ -4,32 +4,45 @@
   "patterns": [
     {
       "name": "Prefix DP",
-      "text": "dp[i] is true if some earlier true position plus a dictionary word reaches i.",
+      "text": "dp[i] is true when some earlier true position j exists such that the slice from j to i is a dictionary word.",
       "subpatterns": [
         {
-          "name": "Memoised recursion tree",
-          "text": "Cache whether each start index can finish."
+          "name": "Prefix-boolean table",
+          "text": "Fill a boolean array over prefix lengths, starting with the empty prefix as true."
+        },
+        {
+          "name": "Word length bound",
+          "text": "Only check slices no longer than the longest dictionary word to cut wasted work."
         }
       ]
     },
     {
       "name": "Memoized DFS",
-      "text": "Cache whether each suffix can be segmented.",
-      "subpatterns": []
+      "text": "Recursively try every dictionary word at the current start, caching whether each suffix can be fully segmented.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion tree",
+          "text": "Each start index appears many times in the recursion tree, so caching its answer collapses repeated subtrees."
+        },
+        {
+          "name": "Set lookups",
+          "text": "Store the dictionary in a hash set so each candidate slice is checked in constant expected time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Plain recursion tree",
-      "text": "Trying every word at every start is exponential."
+      "text": "Trying every word at every start index explores an exponential tree with heavily repeated subproblems."
     },
     {
       "name": "Memoise each start",
-      "text": "Each start is solved once."
+      "text": "Caching the result per start index means each suffix is solved only once, giving polynomial time."
     },
     {
       "name": "Bottom-up prefix table",
-      "text": "Boolean prefixes fill without recursion."
+      "text": "A boolean prefix table computes the same answers iteratively without recursion depth limits."
     }
   ]
 }

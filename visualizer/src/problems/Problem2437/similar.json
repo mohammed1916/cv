@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2437",
+  "similar": [
+    {
+      "number": 949,
+      "title": "Largest Time for Given Digits",
+      "relation": "similar_to",
+      "pattern": "validate hour and minute digits"
+    },
+    {
+      "number": 1736,
+      "title": "Latest Time by Replacing Hidden Digits",
+      "relation": "similar_to",
+      "pattern": "fill unknown clock digits"
+    }
+  ]
+}

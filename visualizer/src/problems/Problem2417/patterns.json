@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2417",
+  "patterns": [
+    {
+      "name": "Digit counting construction",
+      "text": "A fair number has equal odd and even digits, so it must have an even length; if the length is odd jump to the smallest fair number of the next even length.",
+      "subpatterns": [
+        {
+          "name": "Smallest of a length",
+          "text": "For even length L the smallest fair number is one followed by zeros then ones in the right counts."
+        }
+      ]
+    },
+    {
+      "name": "Bounded search",
+      "text": "Within the same even length, scan upward checking digit parity counts, falling back to the next length when exhausted.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan upward blindly",
+      "text": "Incrementing and checking from n can take many steps when the length is odd."
+    },
+    {
+      "name": "Skip odd lengths",
+      "text": "Jumping directly to the next even length bounds the search."
+    },
+    {
+      "name": "Construct the minimum",
+      "text": "Building the smallest fair number of a length avoids searching across that range."
+    }
+  ]
+}

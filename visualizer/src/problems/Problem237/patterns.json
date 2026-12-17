@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Copy next into current",
-      "text": "Overwrite the node with its successor's value and bypass the successor.",
+      "text": "Since the node itself cannot be unlinked without its predecessor, overwrite its value with the successor's value and then bypass the successor.",
       "subpatterns": [
         {
           "name": "Copy next",
-          "text": "Overwrite with the next node's value."
+          "text": "Replace the current value with the next node's value so the current node impersonates it."
+        },
+        {
+          "name": "Bypass successor",
+          "text": "Point the current node's next past the successor to drop the duplicate."
         }
       ]
     },
     {
       "name": "Local relinking",
-      "text": "Without head access, only the forward neighbourhood can be modified.",
-      "subpatterns": []
+      "text": "Without head access only the forward neighbourhood can be changed, so the deletion must be expressed using the node and its successor alone.",
+      "subpatterns": [
+        {
+          "name": "Not the tail",
+          "text": "The trick relies on a successor existing, which is why the given node is never the last one."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Need head",
-      "text": "Normal deletion needs the predecessor."
+      "text": "Normal deletion requires the predecessor pointer, which we do not have when only the node is given."
     },
     {
       "name": "Copy next",
-      "text": "Take the next value."
+      "text": "Copying the successor's value makes the current node logically equal to the next one."
     },
     {
       "name": "Relink",
-      "text": "Skip the next node."
+      "text": "Skipping the successor removes the now-duplicated value in constant time."
     }
   ]
 }

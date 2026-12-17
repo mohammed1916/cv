@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2776",
+  "patterns": [
+    {
+      "name": "Promise wrapping",
+      "text": "Return a new Promise and let the callback decide whether to call resolve or reject, turning a callback interface into an awaitable one.",
+      "subpatterns": [
+        {
+          "name": "Error-first callback",
+          "text": "The first callback argument signals failure, so a truthy error rejects while otherwise the value resolves."
+        }
+      ]
+    },
+    {
+      "name": "Argument forwarding",
+      "text": "Rest parameters collect the caller's arguments and pass them through unchanged ahead of the injected callback.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Call with callback",
+      "text": "Calling the original function directly works but forces every caller to nest callbacks manually."
+    },
+    {
+      "name": "Wrap in a Promise",
+      "text": "Creating a Promise around the call lets resolve and reject be handed to the callback as the completion path."
+    },
+    {
+      "name": "Forward all arguments",
+      "text": "Spreading the received arguments before the callback makes the wrapper work for functions of any arity."
+    }
+  ]
+}

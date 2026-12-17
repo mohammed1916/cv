@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2428",
+  "patterns": [
+    {
+      "name": "Fixed-shape window scan",
+      "text": "Slide the seven-cell hourglass over every valid top-left corner and keep the largest sum seen.",
+      "subpatterns": [
+        {
+          "name": "Shape offsets",
+          "text": "Describe the hourglass as a top row of three, a middle cell, and a bottom row of three relative to its corner."
+        }
+      ]
+    },
+    {
+      "name": "Boundary limits",
+      "text": "The top-left corner can only range over rows and columns that leave two more cells below and to the right, so small grids still have at least one placement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum each placement",
+      "text": "Adding the seven cells for every corner is already efficient because the shape has constant size."
+    },
+    {
+      "name": "Reuse row triples",
+      "text": "Precomputing three-cell row sums lets each hourglass be the top triple plus middle plus bottom triple."
+    }
+  ]
+}

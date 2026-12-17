@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2976",
+  "patterns": [
+    {
+      "name": "All-pairs shortest paths",
+      "text": "Treat the 26 letters as graph nodes and each allowed change as a weighted directed edge, then compute cheapest conversion costs between every pair.",
+      "subpatterns": [
+        {
+          "name": "Floyd-Warshall on 26 nodes",
+          "text": "Relax every pair through each intermediate letter, which is cheap because the alphabet is tiny."
+        },
+        {
+          "name": "Keep minimum parallel edge",
+          "text": "When several rules convert the same pair, store only the smallest cost before relaxing."
+        }
+      ]
+    },
+    {
+      "name": "Per-position summation",
+      "text": "Sum the precomputed distance for each differing position, returning failure as soon as any required conversion is unreachable."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search per position",
+      "text": "Running a shortest-path search for each character position works but repeats identical work many times."
+    },
+    {
+      "name": "Precompute letter distances",
+      "text": "Since only 26 letters exist, one all-pairs table answers every position in constant time."
+    },
+    {
+      "name": "Sum with unreachable check",
+      "text": "Add table lookups across the string and return minus one if any entry stays infinite."
+    }
+  ]
+}

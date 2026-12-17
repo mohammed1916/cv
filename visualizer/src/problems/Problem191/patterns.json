@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Clear lowest set bit",
-      "text": "n & (n-1) removes one set bit per step.",
+      "text": "The expression n & (n - 1) removes exactly one set bit, so counting how many times it runs before n reaches zero gives the popcount.",
       "subpatterns": [
         {
           "name": "Clear lowest bit",
-          "text": "n and n minus one drops one bit."
+          "text": "Subtracting one flips the lowest set bit and every zero below it, so the AND erases that bit."
         }
       ]
     },
     {
       "name": "Shift and test",
-      "text": "Check the low bit and shift right.",
-      "subpatterns": []
+      "text": "Check the lowest bit with n & 1 and shift right, examining all thirty-two positions one by one.",
+      "subpatterns": [
+        {
+          "name": "Unsigned shift",
+          "text": "Use an unsigned shift so a high sign bit does not loop forever."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Shift and test",
-      "text": "Check each of 32 bits."
+      "text": "Checking every one of 32 bits is simple but always does 32 iterations."
     },
     {
       "name": "Clear lowest",
-      "text": "Loop runs once per set bit."
+      "text": "Dropping the lowest set bit each time runs only once per set bit."
     },
     {
       "name": "Popcount idea",
-      "text": "Built-ins hide the trick."
+      "text": "Built-in popcount instructions do the same work in hardware but hide the underlying trick."
     }
   ]
 }

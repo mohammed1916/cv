@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2817",
+  "patterns": [
+    {
+      "name": "Ordered set with lag",
+      "text": "While scanning, insert the element exactly x positions behind into a sorted structure, then query it for the closest value.",
+      "subpatterns": [
+        {
+          "name": "Floor and ceiling query",
+          "text": "Binary search for the nearest neighbours of the current value gives the smallest difference."
+        }
+      ]
+    },
+    {
+      "name": "Early exit on zero",
+      "text": "A difference of zero is optimal, so the scan can stop immediately once it is found.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all valid pairs",
+      "text": "Comparing each pair at least x apart is quadratic."
+    },
+    {
+      "name": "Sorted container of eligible values",
+      "text": "Maintaining eligible earlier values in sorted order turns each lookup into logarithmic time."
+    }
+  ]
+}

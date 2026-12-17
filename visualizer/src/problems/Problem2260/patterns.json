@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2260",
+  "patterns": [
+    {
+      "name": "Last-seen index map",
+      "text": "Store the most recent index of every value and, on a repeat, measure the window from that index to the current one.",
+      "subpatterns": [
+        {
+          "name": "Overwrite after measuring",
+          "text": "Update the stored index after computing the distance so the next repeat uses the nearest occurrence."
+        }
+      ]
+    },
+    {
+      "name": "No-pair sentinel",
+      "text": "If no value repeats, return negative one instead of the untouched minimum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair",
+      "text": "Comparing all pairs of equal values is quadratic."
+    },
+    {
+      "name": "Remember last index",
+      "text": "Only the nearest previous occurrence can give the shortest window, so one map suffices."
+    }
+  ]
+}

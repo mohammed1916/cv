@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2436",
+  "patterns": [
+    {
+      "name": "Greedy running gcd",
+      "text": "Extend the current segment while its running gcd stays above one, and start a new segment when it drops to one.",
+      "subpatterns": [
+        {
+          "name": "Restart at element",
+          "text": "A new segment begins with the element that broke the gcd, because that single value is always above one."
+        }
+      ]
+    },
+    {
+      "name": "Monotone gcd",
+      "text": "Adding elements can only keep or shrink a gcd, so cutting as late as possible never hurts later segments.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all split points",
+      "text": "Partition DP over all cut positions is correct but quadratic."
+    },
+    {
+      "name": "Greedy cut",
+      "text": "Because gcd only decreases, cutting exactly when it hits one minimises segment count in linear time."
+    }
+  ]
+}

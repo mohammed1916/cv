@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Self-join",
-      "text": "Join employees to themselves to place each person beside their manager.",
+      "text": "Join the employee table to itself so each employee row sits beside the row of their manager.",
       "subpatterns": [
         {
           "name": "Join to manager row",
-          "text": "Match employee to manager."
+          "text": "Match the employee's manager id to the other copy's id."
         }
       ]
     },
     {
       "name": "Row comparison filter",
-      "text": "Filter where the employee's value exceeds the manager's.",
-      "subpatterns": []
+      "text": "After joining, keep only rows where the employee's salary is strictly greater than the manager's salary.",
+      "subpatterns": [
+        {
+          "name": "No manager",
+          "text": "Employees without a manager drop out of the inner join, which is the desired behaviour."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Subquery per row",
-      "text": "Correlated lookups."
+      "name": "Correlated subquery",
+      "text": "Looking up the manager's salary per row with a subquery works but repeats a lookup for each employee."
     },
     {
-      "name": "Self-join",
-      "text": "Join on manager id."
+      "name": "Self-join on manager id",
+      "text": "Joining the table to itself fetches every manager's salary in one operation."
     },
     {
-      "name": "Filter",
-      "text": "Compare salaries."
+      "name": "Filter on salary",
+      "text": "Comparing the two salary columns in the WHERE clause returns the required employees."
     }
   ]
 }

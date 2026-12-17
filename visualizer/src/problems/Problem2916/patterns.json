@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2916",
+  "patterns": [
+    {
+      "name": "Segment tree with range add",
+      "text": "For each right end, the new element raises the distinct count by one for all starts after its previous occurrence, and the tree tracks both sums and sums of squares.",
+      "subpatterns": [
+        {
+          "name": "Square update formula",
+          "text": "Adding one to a range changes its square sum by twice the plain sum plus the range length."
+        },
+        {
+          "name": "Lazy propagation",
+          "text": "Pending range increments are pushed down only when a child is visited."
+        }
+      ]
+    },
+    {
+      "name": "Last-occurrence map",
+      "text": "Remember each value's previous index to know which starting positions gain a new distinct element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quadratic enumeration",
+      "text": "Extending every start is correct but too slow at this size."
+    },
+    {
+      "name": "Think by right end",
+      "text": "Moving the right end and updating counts for all starts at once reveals a range increment."
+    },
+    {
+      "name": "Maintain sum of squares",
+      "text": "A lazy segment tree keeping sums and square sums answers each step in logarithmic time."
+    }
+  ]
+}

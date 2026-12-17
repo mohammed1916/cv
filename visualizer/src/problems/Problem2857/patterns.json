@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2857",
+  "patterns": [
+    {
+      "name": "Enumerate the split of k",
+      "text": "Since distance is xor-sum on two coordinates, try every split of k into an x part and a y part.",
+      "subpatterns": [
+        {
+          "name": "Small k loop",
+          "text": "Because k is small, looping over all splits adds only a constant factor."
+        }
+      ]
+    },
+    {
+      "name": "Hash map of seen points",
+      "text": "For each point, the partner coordinates are derived by XOR and looked up among previously seen points.",
+      "subpatterns": [
+        {
+          "name": "Count before insert",
+          "text": "Querying before adding the current point counts each unordered pair once."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Comparing every pair of points is quadratic and too slow for many points."
+    },
+    {
+      "name": "XOR inversion",
+      "text": "Given a point and a split of k, the partner is uniquely determined by XOR."
+    },
+    {
+      "name": "Hash counting",
+      "text": "Storing seen points in a hash map turns each lookup into constant time, giving n times k overall."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2880",
+  "similar": [
+    {
+      "number": 2879,
+      "title": "Display the First Three Rows",
+      "relation": "similar_to",
+      "pattern": "row selection from a DataFrame"
+    }
+  ]
+}

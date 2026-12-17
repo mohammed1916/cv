@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Fast/slow middle",
-      "text": "Fast pointer finds the midpoint in one pass.",
+      "text": "Move one pointer one step and another two steps until the fast pointer ends, leaving the slow pointer at the middle.",
       "subpatterns": [
         {
           "name": "Reverse second half",
-          "text": "Compare halves after reversing one."
+          "text": "Reverse the half after the middle in place so it can be walked forward alongside the first half."
         }
       ]
     },
     {
       "name": "Reverse and compare",
-      "text": "Reverse the second half and compare it against the first.",
-      "subpatterns": []
+      "text": "Reverse the second half in place and compare it node by node with the first half.",
+      "subpatterns": [
+        {
+          "name": "Restore the list",
+          "text": "Reverse the second half back afterwards so the input list is left unchanged."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Copy to array",
-      "text": "Extra space."
+      "text": "Copying values into an array and checking it with two pointers needs linear extra space."
     },
     {
       "name": "Find middle",
-      "text": "Fast and slow."
+      "text": "Fast and slow pointers find the middle without knowing the length in advance."
     },
     {
       "name": "Reverse and compare",
-      "text": "Constant space."
+      "text": "Reversing the second half in place allows a direct comparison using constant extra space."
     }
   ]
 }

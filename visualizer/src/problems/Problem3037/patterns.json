@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3037",
+  "patterns": [
+    {
+      "name": "Streaming KMP",
+      "text": "Precompute the pattern's failure function and feed stream bits one at a time, advancing the match state without storing the stream.",
+      "subpatterns": [
+        {
+          "name": "Failure link fallback",
+          "text": "On a mismatch fall back through failure links instead of rereading bits."
+        }
+      ]
+    },
+    {
+      "name": "Return start index",
+      "text": "When the matched length reaches the pattern length, report the current position minus the pattern length plus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Buffer and rescan",
+      "text": "Storing a window and comparing at every position costs pattern length per bit."
+    },
+    {
+      "name": "Use failure links",
+      "text": "KMP keeps a single state so each bit is processed in amortised constant time."
+    }
+  ]
+}

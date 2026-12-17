@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2854",
+  "patterns": [
+    {
+      "name": "Window function averages",
+      "text": "AVG over a frame of the current and previous rows per user produces the rolling average.",
+      "subpatterns": [
+        {
+          "name": "PARTITION BY user ordered by date",
+          "text": "Each user's records form an independent ordered series for the window."
+        }
+      ]
+    },
+    {
+      "name": "Consecutive-day validation",
+      "text": "A rolling value is only reported when the window spans exactly three consecutive days, checked with LAG on dates.",
+      "subpatterns": [
+        {
+          "name": "LAG date difference",
+          "text": "Comparing the date two rows back with the current date confirms no gaps exist."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self-join on dates",
+      "text": "Joining each row with its two previous days works but is verbose and slow."
+    },
+    {
+      "name": "Window AVG",
+      "text": "A framed window average computes the rolling mean in one pass per user."
+    },
+    {
+      "name": "Filter gapless windows",
+      "text": "Adding a LAG-based date check removes windows that skip days, matching the required output."
+    }
+  ]
+}

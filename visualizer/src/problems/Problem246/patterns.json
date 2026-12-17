@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Rotation map",
-      "text": "Map digits to their 180-degree counterparts.",
+      "text": "Map each digit to the digit it becomes after a half-turn, and treat digits with no counterpart as immediate failures.",
       "subpatterns": [
         {
           "name": "Rotation pairs",
-          "text": "Each digit must map to its mirror."
+          "text": "Only 0, 1, 6, 8 and 9 survive rotation, with 6 and 9 swapping."
+        },
+        {
+          "name": "Invalid digits",
+          "text": "Any digit missing from the map makes the number non-strobogrammatic."
         }
       ]
     },
     {
       "name": "Two-pointer check",
-      "text": "Compare ends inward through the rotation map.",
-      "subpatterns": []
+      "text": "Compare the outermost digits inward, requiring each left digit's rotation to equal its mirrored right digit.",
+      "subpatterns": [
+        {
+          "name": "Middle digit",
+          "text": "For odd lengths the centre digit must map to itself."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Rotate whole string",
-      "text": "Build and compare."
+      "text": "Building the rotated reversed string and comparing it is correct but allocates a new string."
     },
     {
       "name": "Rotation map",
-      "text": "Pairwise check."
+      "text": "A digit lookup table turns the check into simple per-pair comparisons."
     },
     {
       "name": "Two pointers",
-      "text": "Compare ends inward."
+      "text": "Moving inward from both ends verifies all pairs in place with constant extra space."
     }
   ]
 }

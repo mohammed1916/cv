@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2896",
+  "patterns": [
+    {
+      "name": "Work on mismatched positions",
+      "text": "Only the indices where the strings differ matter, and they must be fixed in pairs, so an odd count makes the task impossible.",
+      "subpatterns": [
+        {
+          "name": "Parity check",
+          "text": "If the number of mismatches is odd no sequence of pair flips can fix them."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming over mismatches",
+      "text": "Each mismatch is either paired with its neighbour mismatch using adjacent flips costing their distance, or paired with any other mismatch at a fixed cost, and DP picks the cheaper combination.",
+      "subpatterns": [
+        {
+          "name": "Half-cost trick",
+          "text": "Charging half of the fixed cost to each mismatch in a distant pair lets the DP decide per index."
+        },
+        {
+          "name": "Take-or-chain recurrence",
+          "text": "The state at index i chooses between pairing i with i-1 by distance or paying the half cost alone."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate pairings",
+      "text": "Trying every matching of mismatched positions is exponential."
+    },
+    {
+      "name": "Reduce to mismatch list",
+      "text": "Ignoring equal positions shrinks the problem to a list of indices that must be paired."
+    },
+    {
+      "name": "DP with two choices",
+      "text": "A linear DP choosing adjacent-pair cost or half the fixed cost gives the minimum."
+    }
+  ]
+}

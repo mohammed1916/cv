@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2909",
+  "similar": [
+    {
+      "number": 2908,
+      "title": "Minimum Sum of Mountain Triplets I",
+      "relation": "variation_of",
+      "pattern": "same task with small input"
+    },
+    {
+      "number": 42,
+      "title": "Trapping Rain Water",
+      "relation": "similar_to",
+      "pattern": "prefix and suffix extreme arrays around each index"
+    }
+  ]
+}

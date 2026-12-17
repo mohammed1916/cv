@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3047",
+  "patterns": [
+    {
+      "name": "Pairwise rectangle intersection",
+      "text": "For every pair compute the overlap width and height as min of right edges minus max of left edges.",
+      "subpatterns": [
+        {
+          "name": "Largest square side",
+          "text": "The square side is the smaller of overlap width and height."
+        }
+      ]
+    },
+    {
+      "name": "Non-overlap handling",
+      "text": "Treat non-positive overlap as zero and return the squared maximum side.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate pairs",
+      "text": "Checking all pairs is the natural quadratic approach and fits the limits."
+    },
+    {
+      "name": "Take min side",
+      "text": "Using min of overlap dimensions directly gives the square side to maximise."
+    }
+  ]
+}

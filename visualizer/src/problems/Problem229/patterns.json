@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Extended Boyer-Moore",
-      "text": "Keep two candidates with counters, cancelling triples.",
+      "text": "At most two values can appear more than a third of the time, so keep two candidates with counters and cancel triples of distinct values.",
       "subpatterns": [
         {
           "name": "Two candidates",
-          "text": "At most two values can exceed a third."
+          "text": "A value matching neither candidate decrements both counters, removing three distinct values at once."
         }
       ]
     },
     {
       "name": "Verification pass",
-      "text": "Recount candidates to confirm they exceed n/3.",
-      "subpatterns": []
+      "text": "Candidates from the voting pass may be false positives, so a second pass counts them and keeps only those exceeding the threshold.",
+      "subpatterns": [
+        {
+          "name": "Distinct candidates",
+          "text": "Ensure the two candidates are different values before reporting both."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Counting map",
-      "text": "Linear space."
+      "text": "Counting every value with a hash map works in linear time but needs linear extra space."
     },
     {
       "name": "Extended voting",
-      "text": "Two candidates."
+      "text": "Generalising Boyer-Moore to two candidates finds the only possible answers in constant space."
     },
     {
       "name": "Verification",
-      "text": "Check final counts."
+      "text": "A verification pass confirms which candidates truly exceed one third of the length."
     }
   ]
 }

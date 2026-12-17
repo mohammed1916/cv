@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2441",
+  "patterns": [
+    {
+      "name": "Set lookup of negation",
+      "text": "Store all values in a hash set, then each positive value qualifies when its negative is present.",
+      "subpatterns": [
+        {
+          "name": "Single pass variant",
+          "text": "Check the opposite sign while inserting, keeping the largest absolute value found."
+        }
+      ]
+    },
+    {
+      "name": "No match default",
+      "text": "If no value has its negative counterpart, return -1, which must be the initial answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Testing every pair works but is quadratic."
+    },
+    {
+      "name": "Hash set",
+      "text": "A set makes each negation check constant time for a linear solution."
+    },
+    {
+      "name": "Sort and two pointers",
+      "text": "Sorting and moving pointers from both ends also finds the largest match without extra memory."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2789",
+  "patterns": [
+    {
+      "name": "Right-to-left greedy merge",
+      "text": "Sweep from the end keeping a running sum, absorbing the previous element whenever it is not larger than the sum.",
+      "subpatterns": [
+        {
+          "name": "Reset on larger element",
+          "text": "If the left element exceeds the running sum it starts a new block."
+        }
+      ]
+    },
+    {
+      "name": "Track the maximum block",
+      "text": "The answer is the largest running sum reached during the sweep, which fits a 64-bit integer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate merges",
+      "text": "Repeatedly searching for a mergeable pair is quadratic."
+    },
+    {
+      "name": "Merge from the right",
+      "text": "Sweeping backward lets each element join the biggest possible block to its right."
+    },
+    {
+      "name": "Keep the best sum",
+      "text": "Recording the maximum running sum gives the answer in one pass."
+    }
+  ]
+}

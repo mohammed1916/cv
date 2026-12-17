@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2450",
+  "similar": [
+    {
+      "number": 995,
+      "title": "Minimum Number of K Consecutive Bit Flips",
+      "relation": "similar_to",
+      "pattern": "flip fixed-length windows"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2835",
+  "patterns": [
+    {
+      "name": "Bit-by-bit greedy",
+      "text": "Process target bits from low to high, using small powers of two first and splitting a larger power only when a bit is missing.",
+      "subpatterns": [
+        {
+          "name": "Carry small leftovers",
+          "text": "Unused small powers combine upward as carries to the next bit."
+        },
+        {
+          "name": "Split the next larger",
+          "text": "When a bit is short, take the nearest higher power and split it down, paying one operation per level."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility by total",
+      "text": "If the total of all numbers is below the target the answer is impossible, otherwise a greedy always succeeds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search over splits",
+      "text": "Exploring which elements to halve is exponential."
+    },
+    {
+      "name": "Count powers by exponent",
+      "text": "Bucketing numbers by exponent turns the problem into counts over at most 31 levels."
+    },
+    {
+      "name": "Low-to-high greedy",
+      "text": "Walking bits upward with carries and minimal splits gives the optimal operation count."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2255",
+  "patterns": [
+    {
+      "name": "Prefix check per word",
+      "text": "For each word, compare it with the start of the target string and count the matches.",
+      "subpatterns": [
+        {
+          "name": "Length guard",
+          "text": "A word longer than the target can never be its prefix, so it is rejected immediately."
+        }
+      ]
+    },
+    {
+      "name": "Duplicates counted separately",
+      "text": "Every occurrence in the input list counts on its own, so repeated words are not deduplicated.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Character-by-character compare",
+      "text": "Comparing characters manually for each word shows exactly what a prefix match means."
+    },
+    {
+      "name": "Use startswith",
+      "text": "The built-in prefix test expresses the same check in one call per word."
+    }
+  ]
+}

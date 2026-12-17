@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Digital root",
-      "text": "Repeated digit sums equal 1 + (n-1) mod 9 for positive n.",
+      "text": "Repeatedly summing digits gives the same remainder modulo nine as the original number, so the result is 1 plus (n minus 1) modulo 9 for positive n.",
       "subpatterns": [
         {
           "name": "Digital root",
-          "text": "The result follows a modulo nine rule."
+          "text": "The final single digit follows a modulo-nine cycle."
+        },
+        {
+          "name": "Zero input",
+          "text": "An input of zero stays zero and is handled separately."
         }
       ]
     },
     {
       "name": "Simulation",
-      "text": "Sum digits until a single digit remains.",
-      "subpatterns": []
+      "text": "Sum the digits, replace the number with that sum, and repeat until only one digit remains.",
+      "subpatterns": [
+        {
+          "name": "Digit extraction",
+          "text": "Use modulo ten and integer division to peel off digits."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sum repeatedly",
-      "text": "Simple loop."
+      "text": "Looping digit sums is straightforward and fast enough but uses a loop."
     },
     {
       "name": "Observe pattern",
-      "text": "Results cycle."
+      "text": "Listing results for consecutive numbers reveals that they cycle through one to nine."
     },
     {
       "name": "Formula",
-      "text": "One expression."
+      "text": "The modulo-nine identity gives the answer in a single constant-time expression."
     }
   ]
 }

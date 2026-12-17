@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Plain recursion",
-      "text": "Repeated subcounts are exponential."
+      "text": "Plain recursion over root choices recomputes the same subcounts and grows exponentially."
     },
     {
       "name": "Table",
-      "text": "Bottom-up counts are quadratic."
+      "text": "A bottom-up table where each size sums left times right counts over roots runs in quadratic time."
     },
     {
       "name": "Catalan formula",
-      "text": "A closed form gives the answer directly."
+      "text": "The Catalan closed form computes the count directly with a single multiplicative loop."
     }
   ]
 }

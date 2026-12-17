@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Column accumulation in awk",
-      "text": "Append each field to a per-column string.",
+      "text": "For each line, append every field to a per-column string indexed by field number, so each column grows as rows are read.",
       "subpatterns": [
         {
           "name": "Accumulate columns",
-          "text": "Build each column across lines."
+          "text": "Field i of each row is appended to the string for output row i."
+        },
+        {
+          "name": "Separator on append",
+          "text": "A space is added only when the column string is already non-empty."
         }
       ]
     },
     {
       "name": "Emit after reading",
-      "text": "Print accumulated columns at the end.",
-      "subpatterns": []
+      "text": "Print the accumulated column strings in an END block, once every input row has contributed its fields.",
+      "subpatterns": [
+        {
+          "name": "Field count",
+          "text": "The number of fields in the file gives how many output lines to print."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Per-column passes",
-      "text": "Repeated reads."
+      "text": "Running cut once per column rereads the whole file many times."
     },
     {
       "name": "Accumulate in awk",
-      "text": "Store columns."
+      "text": "Building every column in a single pass stores the transposed rows in memory."
     },
     {
       "name": "Emit at end",
-      "text": "Print after reading."
+      "text": "Printing in the END block outputs the transposed rows only after all input is read."
     }
   ]
 }

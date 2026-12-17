@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3016",
+  "patterns": [
+    {
+      "name": "Frequency-sorted greedy",
+      "text": "Sort letter counts descending and give the most frequent letters the cheapest positions.",
+      "subpatterns": [
+        {
+          "name": "Rank to cost",
+          "text": "The letter at rank i costs i divided by eight plus one pushes per occurrence."
+        }
+      ]
+    },
+    {
+      "name": "Counting array",
+      "text": "A 26-slot count array is enough to gather frequencies before sorting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Arbitrary mapping",
+      "text": "Without sorting by frequency, frequent letters may land on costly positions."
+    },
+    {
+      "name": "Sort counts",
+      "text": "Ordering frequencies descending lets the cheapest slots go to the most used letters."
+    },
+    {
+      "name": "Sum rank costs",
+      "text": "Multiplying each count by its slot cost gives the minimum total."
+    }
+  ]
+}

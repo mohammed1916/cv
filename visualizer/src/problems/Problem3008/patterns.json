@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3008",
+  "patterns": [
+    {
+      "name": "Linear-time string matching",
+      "text": "Use KMP or Z-function to find all occurrences of each pattern without quadratic substring checks.",
+      "subpatterns": [
+        {
+          "name": "Prefix function",
+          "text": "The failure table lets matching continue without moving back in the text."
+        },
+        {
+          "name": "Pattern#text trick",
+          "text": "Concatenating pattern, separator and text lets the Z-array mark every match."
+        }
+      ]
+    },
+    {
+      "name": "Two-pointer proximity check",
+      "text": "Walk both sorted occurrence lists to test whether each first-pattern index has a close second-pattern index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Naive matching",
+      "text": "Direct substring comparison is quadratic for long inputs."
+    },
+    {
+      "name": "KMP occurrences",
+      "text": "Linear matching produces both occurrence lists efficiently."
+    },
+    {
+      "name": "Pointer merge",
+      "text": "A two-pointer pass replaces per-index searching to finish in linear time."
+    }
+  ]
+}

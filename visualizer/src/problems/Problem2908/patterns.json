@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2908",
+  "patterns": [
+    {
+      "name": "Fix the peak",
+      "text": "Choose each index as the peak and pair it with the smallest strictly lower value on each side.",
+      "subpatterns": [
+        {
+          "name": "Prefix and suffix minima",
+          "text": "Precomputed minima on each side give the best partners for every peak in constant time."
+        }
+      ]
+    },
+    {
+      "name": "Strictness and absence",
+      "text": "Both side minima must be strictly below the peak, otherwise the peak is skipped, and minus one is returned when nothing works.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Three nested loops",
+      "text": "Checking every triple directly is cubic but acceptable for tiny input."
+    },
+    {
+      "name": "Minimum on each side",
+      "text": "For a fixed peak only the smallest value on each side matters, so a scan per peak suffices."
+    },
+    {
+      "name": "Precomputed arrays",
+      "text": "Prefix and suffix minimum arrays make the whole solution linear."
+    }
+  ]
+}

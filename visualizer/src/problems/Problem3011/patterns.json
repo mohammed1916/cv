@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3011",
+  "patterns": [
+    {
+      "name": "Group by key",
+      "text": "Adjacent swaps are allowed only between equal popcount values, so the array splits into runs that can be reordered internally.",
+      "subpatterns": [
+        {
+          "name": "Run boundaries",
+          "text": "A run ends whenever the set-bit count changes."
+        }
+      ]
+    },
+    {
+      "name": "Compare group ranges",
+      "text": "Sorting is possible exactly when each run's maximum does not exceed the next run's minimum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate bubble sort",
+      "text": "Performing the allowed swaps directly works but is quadratic."
+    },
+    {
+      "name": "Identify runs",
+      "text": "Seeing that elements never leave their popcount run limits the question."
+    },
+    {
+      "name": "Check run order",
+      "text": "Comparing previous run max with current run min decides in one pass."
+    }
+  ]
+}

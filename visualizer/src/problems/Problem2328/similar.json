@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2328",
+  "similar": [
+    {
+      "number": 329,
+      "title": "Longest Increasing Path in a Matrix",
+      "relation": "variation_of",
+      "pattern": "memoised DFS over increasing neighbours"
+    }
+  ]
+}

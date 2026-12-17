@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Cycle detection on state",
-      "text": "Record the position in the target after each block to find a repeating cycle.",
+      "text": "Record the position inside the second string after each block of the first string to find when that position repeats.",
       "subpatterns": []
     },
     {
       "name": "Count by periodicity",
-      "text": "Use the detected cycle to extrapolate total matches across many blocks.",
-      "subpatterns": []
+      "text": "Use the detected cycle to multiply out matches over many blocks and then finish the remaining blocks directly.",
+      "subpatterns": [
+        {
+          "name": "Prefix plus cycle plus tail",
+          "text": "Split the blocks into the part before the cycle, whole cycles, and a leftover tail."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate all repeats",
-      "text": "Too slow."
+      "text": "Matching character by character across every repetition is correct but too slow for large counts."
     },
     {
       "name": "Cycle detection",
-      "text": "Index state repeats."
+      "text": "Since the position state has limited values, it must repeat, exposing a period."
     },
     {
       "name": "Count periodicity",
-      "text": "Skip whole cycles."
+      "text": "Skipping whole cycles computes the total match count in time independent of the repeat count."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3017",
+  "patterns": [
+    {
+      "name": "Difference array over distances",
+      "text": "Instead of every pair, add contributions of whole ranges of distances with a difference array.",
+      "subpatterns": [
+        {
+          "name": "Per-house contribution",
+          "text": "For each house, the distances to houses on each side form arithmetic ranges, possibly bent by the shortcut."
+        }
+      ]
+    },
+    {
+      "name": "Cycle and tail decomposition",
+      "text": "The extra edge forms a cycle with two tails, and pair distances can be counted by region.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Computing every pair distance is quadratic and too slow."
+    },
+    {
+      "name": "Range contributions",
+      "text": "Recognising each house adds contiguous distance ranges enables difference arrays."
+    },
+    {
+      "name": "Prefix sum result",
+      "text": "Prefix-summing the difference array produces every distance count in linear time."
+    }
+  ]
+}

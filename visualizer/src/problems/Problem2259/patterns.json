@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2259",
+  "patterns": [
+    {
+      "name": "Greedy removal position",
+      "text": "Remove the first occurrence of the digit whose next digit is larger, and if none exists remove its last occurrence.",
+      "subpatterns": [
+        {
+          "name": "Last occurrence fallback",
+          "text": "When no occurrence is followed by a larger digit, deleting the rightmost one loses the least."
+        }
+      ]
+    },
+    {
+      "name": "Try each candidate",
+      "text": "With small input, removing each occurrence and keeping the lexicographically largest equal-length string is also simple and safe.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build all candidates",
+      "text": "Generating every string with one occurrence removed and comparing them is straightforward."
+    },
+    {
+      "name": "Greedy first rise",
+      "text": "Recognising that a following larger digit makes deletion profitable gives a single linear scan."
+    }
+  ]
+}

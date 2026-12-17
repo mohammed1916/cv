@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Roll until wall",
-      "text": "Each move slides in a direction until blocked, producing a stopping cell.",
-      "subpatterns": []
+      "text": "Each move slides the ball in one direction until the next cell is a wall or edge, so only stopping cells matter.",
+      "subpatterns": [
+        {
+          "name": "Step back one",
+          "text": "Advance while the next cell is open, then the current cell is the stopping position."
+        }
+      ]
     },
     {
       "name": "BFS/DFS over stops",
-      "text": "Search over stopping positions with a visited set.",
-      "subpatterns": []
+      "text": "Search over stopping positions with a visited set, and succeed when a stop equals the destination.",
+      "subpatterns": [
+        {
+          "name": "Passing is not stopping",
+          "text": "Rolling through the destination without stopping there does not count as reaching it."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Cell-by-cell search",
-      "text": "Wrong model."
+      "text": "Treating every adjacent step as a move ignores that the ball cannot stop mid-roll and gives wrong answers."
     },
     {
       "name": "Roll until wall",
-      "text": "Stops are nodes."
+      "text": "Simulating full rolls gives the correct neighbours of each position."
     },
     {
       "name": "Search over stops",
-      "text": "BFS or DFS."
+      "text": "A BFS or DFS over stopping cells with a visited set decides reachability."
+    },
+    {
+      "name": "Early exit",
+      "text": "Returning as soon as the destination is popped avoids exploring the rest of the maze."
     }
   ]
 }

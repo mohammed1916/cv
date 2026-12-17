@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "number": "2818",
+  "patterns": [
+    {
+      "name": "Contribution counting",
+      "text": "Count how many subarrays choose each element as the winner, using the nearest stronger element on each side.",
+      "subpatterns": [
+        {
+          "name": "Monotonic stack boundaries",
+          "text": "Two monotonic stack passes find the previous greater-or-equal and next strictly greater prime-score indices."
+        }
+      ]
+    },
+    {
+      "name": "Greedy largest first",
+      "text": "Sort elements by value descending and spend as many of the k operations as possible on the largest multipliers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fast modular exponentiation",
+      "text": "Each element contributes its value raised to the number of uses, so binary exponentiation keeps the product fast and modular.",
+      "subpatterns": [
+        {
+          "name": "Prime-score sieve",
+          "text": "Precomputing distinct prime factor counts with a sieve speeds up scoring every element."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subarrays",
+      "text": "Listing every subarray and its winner is quadratic and too slow."
+    },
+    {
+      "name": "Count wins per element",
+      "text": "Monotonic stacks give each element's number of winning subarrays in linear time."
+    },
+    {
+      "name": "Spend k on largest values",
+      "text": "Taking elements in descending value and using min(count, remaining k) maximises the product."
+    },
+    {
+      "name": "Modular power",
+      "text": "Raising each chosen value to its use count with fast exponentiation completes the score."
+    }
+  ]
+}

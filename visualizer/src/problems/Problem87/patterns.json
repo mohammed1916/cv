@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Plain recursion",
-      "text": "Trying all splits is exponential."
+      "text": "Trying every split with and without swapping in plain recursion grows exponentially."
     },
     {
       "name": "Prune by letters",
-      "text": "Different letter counts stop early."
+      "text": "Rejecting substring pairs whose letter counts differ prunes most branches before recursing."
     },
     {
       "name": "Memoise substrings",
-      "text": "Caching pairs makes it polynomial."
+      "text": "Memoising results on start positions and length turns the search into a polynomial algorithm."
     }
   ]
 }

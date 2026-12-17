@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Partitioned dense rank",
-      "text": "Rank salaries per department and keep ranks up to three.",
+      "text": "Assign DENSE_RANK to salaries within each department in descending order and keep rows whose rank is at most three.",
       "subpatterns": [
         {
           "name": "Top three distinct",
-          "text": "Ranks one to three per department."
+          "text": "Dense ranking ensures ties share a rank, so three distinct salary levels are kept."
         }
       ]
     },
     {
       "name": "Correlated count",
-      "text": "Count distinct higher salaries in the same department.",
-      "subpatterns": []
+      "text": "Keep an employee when fewer than three distinct salaries in the same department are higher than theirs.",
+      "subpatterns": [
+        {
+          "name": "Distinct higher salaries",
+          "text": "Counting distinct values avoids duplicates pushing a valid salary out of the top three."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Correlated count",
-      "text": "Count higher distinct salaries."
+      "name": "Correlated distinct count",
+      "text": "Counting distinct higher salaries per employee is correct but evaluates a subquery for every row."
     },
     {
-      "name": "Dense rank",
-      "text": "Partitioned ranking."
+      "name": "Partitioned ranking",
+      "text": "A dense rank partitioned by department computes all ranks in one sorted pass."
     },
     {
-      "name": "Filter ranks",
-      "text": "Keep ranks up to three."
+      "name": "Filter top three",
+      "text": "Keeping ranks up to three and joining department names produces the final result."
     }
   ]
 }

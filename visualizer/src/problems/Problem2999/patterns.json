@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2999",
+  "patterns": [
+    {
+      "name": "Counting up to a bound",
+      "text": "Count powerful integers not exceeding a bound, then answer as count(finish) minus count(start - 1).",
+      "subpatterns": [
+        {
+          "name": "Suffix-fixed digits",
+          "text": "Since the suffix is fixed, only the prefix digits vary, each limited to the allowed maximum digit."
+        }
+      ]
+    },
+    {
+      "name": "Digit DP with tight flag",
+      "text": "Walk the prefix digits of the bound, adding free choices when a smaller digit is chosen and stopping once a digit exceeds the limit."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate numbers",
+      "text": "Scanning the whole range is impossible for large bounds."
+    },
+    {
+      "name": "Prefix counting",
+      "text": "Treat the prefix as a base limit+1 number bounded by the bound's prefix."
+    },
+    {
+      "name": "Tight digit walk",
+      "text": "Handle the tight case and the suffix comparison to count exactly."
+    }
+  ]
+}

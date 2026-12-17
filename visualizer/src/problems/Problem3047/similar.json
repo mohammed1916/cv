@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3047",
+  "similar": [
+    {
+      "number": 223,
+      "title": "Rectangle Area",
+      "relation": "similar_to",
+      "pattern": "rectangle intersection geometry"
+    }
+  ]
+}

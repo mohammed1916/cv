@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2293",
+  "patterns": [
+    {
+      "name": "Halving simulation",
+      "text": "Build a half-length array each round until one element remains.",
+      "subpatterns": [
+        {
+          "name": "Alternate min and max",
+          "text": "Even output positions take the minimum of their pair and odd positions take the maximum."
+        }
+      ]
+    },
+    {
+      "name": "In-place reuse",
+      "text": "Write the new values into the front of the same array to avoid extra allocations."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "New array per round",
+      "text": "Allocating a fresh array each round is simple and clear."
+    },
+    {
+      "name": "In-place halving",
+      "text": "Overwriting the prefix keeps the same logic with constant extra space."
+    }
+  ]
+}

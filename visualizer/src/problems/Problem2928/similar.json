@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2928",
+  "similar": [
+    {
+      "number": 2929,
+      "title": "Distribute Candies Among Children II",
+      "relation": "variation_of",
+      "pattern": "same capped three-way split, different bounds"
+    },
+    {
+      "number": 2927,
+      "title": "Distribute Candies Among Children III",
+      "relation": "variation_of",
+      "pattern": "same capped three-way split, different bounds"
+    }
+  ]
+}

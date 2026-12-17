@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Prefix and suffix products",
-      "text": "Each answer is the product to the left times the product to the right.",
+      "text": "Each answer is the product of everything to its left multiplied by the product of everything to its right, so no division is needed.",
       "subpatterns": [
         {
           "name": "Prefix times suffix",
-          "text": "Product of everything left and right."
+          "text": "Compute running products from both ends and multiply them at each index."
+        },
+        {
+          "name": "Zero safety",
+          "text": "Because nothing is divided, zeros in the input are handled naturally without special cases."
         }
       ]
     },
     {
       "name": "Output-array reuse",
-      "text": "Store prefixes in the result, then fold in suffixes with one variable.",
-      "subpatterns": []
+      "text": "Store the left products in the result array first, then sweep from the right with a single running variable to fold in the right products.",
+      "subpatterns": [
+        {
+          "name": "Running suffix variable",
+          "text": "One scalar replaces the whole suffix array during the backward pass."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Division",
-      "text": "Breaks with zeros."
+      "text": "Dividing the total product by each element fails when zeros are present and is often disallowed."
     },
     {
       "name": "Two arrays",
-      "text": "Prefix and suffix arrays."
+      "text": "Separate prefix and suffix arrays give a correct linear solution without division but use extra memory."
     },
     {
       "name": "Output reuse",
-      "text": "Constant extra space."
+      "text": "Writing prefixes into the output and folding suffixes with one variable keeps extra space constant."
     }
   ]
 }

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Recursive swap",
-      "text": "Swap children then invert each subtree.",
+      "text": "Swap the left and right children of every node, recursing into both subtrees so the whole tree is mirrored.",
       "subpatterns": [
         {
           "name": "Swap children",
-          "text": "Exchange left and right at every node."
+          "text": "Invert both subtrees first and then exchange them at the current node."
         }
       ]
     },
     {
       "name": "BFS swap",
-      "text": "Swap children of each node level by level.",
-      "subpatterns": []
+      "text": "A queue processes nodes level by level, swapping each node's children before enqueuing them.",
+      "subpatterns": [
+        {
+          "name": "Null children",
+          "text": "Empty children need no further work, so only non-null nodes are enqueued."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Copy mirror",
-      "text": "Extra tree."
+      "text": "Building a separate mirrored copy works but uses extra memory for a whole new tree."
     },
     {
       "name": "Recursive swap",
-      "text": "Simple."
+      "text": "Swapping children in place with recursion mirrors the tree using only stack space."
     },
     {
       "name": "BFS swap",
-      "text": "Iterative."
+      "text": "A breadth-first loop gives the same result iteratively and avoids deep recursion on skewed trees."
     }
   ]
 }

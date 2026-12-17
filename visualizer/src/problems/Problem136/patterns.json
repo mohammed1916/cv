@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "XOR cancellation",
-      "text": "Pairs cancel under XOR, leaving the lone value.",
+      "text": "Every value that appears twice cancels itself under XOR, so folding the whole array with XOR leaves only the value that appears once.",
       "subpatterns": [
         {
           "name": "Pairs cancel",
-          "text": "XORing equal values cancels them."
+          "text": "XORing a number with itself gives zero, so each duplicated pair vanishes from the running total."
+        },
+        {
+          "name": "Order independence",
+          "text": "XOR is commutative and associative, so the pairs do not need to be adjacent or sorted."
         }
       ]
     },
     {
       "name": "Constant space",
-      "text": "No hash set is needed when duplicates cancel algebraically.",
-      "subpatterns": []
+      "text": "When duplicates can be removed algebraically, no hash set or counting map is needed to remember what was already seen.",
+      "subpatterns": [
+        {
+          "name": "Single accumulator",
+          "text": "One integer variable holds the whole state of the scan."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Counting map",
-      "text": "A map uses extra space."
+      "text": "Counting occurrences in a map finds the lone value but uses linear extra space."
     },
     {
       "name": "Sum trick",
-      "text": "Using twice-set-sum works with space."
+      "text": "Twice the sum of distinct values minus the total sum isolates the answer, though building the set still costs space."
     },
     {
-      "name": "XOR",
-      "text": "A running XOR needs constant space."
+      "name": "Running XOR",
+      "text": "A single XOR accumulator cancels every pair in one pass with constant extra space."
     }
   ]
 }

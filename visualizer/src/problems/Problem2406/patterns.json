@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2406",
+  "patterns": [
+    {
+      "name": "Maximum overlap equals groups",
+      "text": "The minimum number of groups is the largest number of intervals covering one point.",
+      "subpatterns": [
+        {
+          "name": "Inclusive ends",
+          "text": "Because endpoints are inclusive, an interval ending at x conflicts with one starting at x, so end events apply at x plus one."
+        }
+      ]
+    },
+    {
+      "name": "Sweep line or heap",
+      "text": "Either sort start and end events and track the running count, or sort by start and keep a min-heap of group end times.",
+      "subpatterns": [
+        {
+          "name": "Difference array",
+          "text": "Add one at start and subtract one after end, then take the maximum prefix sum."
+        },
+        {
+          "name": "Min-heap of ends",
+          "text": "Reuse the group whose end is earliest if it ends before the new start."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Greedy colouring by scan",
+      "text": "Placing each interval into the first compatible group by checking all groups is quadratic."
+    },
+    {
+      "name": "Heap of group ends",
+      "text": "Sorting by start and reusing the earliest-ending group makes each step logarithmic."
+    },
+    {
+      "name": "Count peak overlap",
+      "text": "Recognising the answer is the peak overlap allows a simple event sweep."
+    }
+  ]
+}

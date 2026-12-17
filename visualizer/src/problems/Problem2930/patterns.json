@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2930",
+  "patterns": [
+    {
+      "name": "Complement counting",
+      "text": "Counting strings that lack at least one required letter is easier, so subtract those from all possible strings.",
+      "subpatterns": [
+        {
+          "name": "Inclusion-exclusion over missing letters",
+          "text": "Each subset of failed requirements contributes a power term with alternating sign."
+        }
+      ]
+    },
+    {
+      "name": "Bitmask DP alternative",
+      "text": "A DP over length with state for counts of l, e (capped at two) and t tracks progress toward the requirement directly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular exponentiation",
+      "text": "Powers like 25^n and 24^n under a modulus are computed with fast exponentiation to stay within integer limits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate strings",
+      "text": "Listing every lowercase string of length n is exponential and impossible beyond tiny n."
+    },
+    {
+      "name": "State DP",
+      "text": "Tracking capped counts of the needed letters gives a linear DP with a small constant state space."
+    },
+    {
+      "name": "Complement formula",
+      "text": "Inclusion-exclusion over the three missing conditions yields a closed form with fast powers in logarithmic time."
+    }
+  ]
+}

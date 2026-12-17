@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2845",
+  "patterns": [
+    {
+      "name": "Indicator prefix counts",
+      "text": "Map each element to one if it meets the remainder condition, so a subarray's count is a prefix difference.",
+      "subpatterns": [
+        {
+          "name": "Modular target",
+          "text": "A subarray is interesting when prefix difference modulo the modulus equals k."
+        }
+      ]
+    },
+    {
+      "name": "Hash map of prefix remainders",
+      "text": "Store how often each prefix remainder appeared and add the count of the needed earlier remainder at each step.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count every subarray",
+      "text": "Recounting indicators for each subarray is quadratic or worse."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Prefix counts make each subarray constant time but there are still quadratically many."
+    },
+    {
+      "name": "Remainder frequency map",
+      "text": "Looking up the required earlier remainder in a map gives a linear pass."
+    }
+  ]
+}

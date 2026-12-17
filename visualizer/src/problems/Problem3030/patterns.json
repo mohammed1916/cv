@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3030",
+  "patterns": [
+    {
+      "name": "Enumerate 3x3 windows",
+      "text": "Slide over every 3x3 block, verify all adjacent pairs inside differ by at most the threshold, and compute its floored average if valid.",
+      "subpatterns": [
+        {
+          "name": "Adjacency validation",
+          "text": "Check horizontal and vertical neighbours within the block against the threshold."
+        }
+      ]
+    },
+    {
+      "name": "Accumulate per-cell contributions",
+      "text": "Each cell keeps a sum and count of the valid regions covering it, then takes the floored mean or keeps its original value when no region covers it.",
+      "subpatterns": [
+        {
+          "name": "Default to original value",
+          "text": "Cells in no valid region retain their own intensity."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per cell",
+      "text": "Searching all regions for each cell separately repeats the validation work."
+    },
+    {
+      "name": "Validate each region once",
+      "text": "Checking every 3x3 window one time and pushing its average to its nine cells avoids repetition."
+    },
+    {
+      "name": "Average the contributions",
+      "text": "Dividing each cell's accumulated sum by its count finishes the grid in linear time."
+    }
+  ]
+}

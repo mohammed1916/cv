@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2440",
+  "patterns": [
+    {
+      "name": "Divisor targets",
+      "text": "With total sum T, each component must sum to a divisor of T, so try component counts from largest to smallest.",
+      "subpatterns": [
+        {
+          "name": "Bound by max value",
+          "text": "A target smaller than the largest node value is impossible and can be skipped."
+        }
+      ]
+    },
+    {
+      "name": "Subtree sum DFS",
+      "text": "For a target, a DFS returns the remaining subtree sum, cutting an edge whenever it reaches exactly the target and failing if it exceeds it.",
+      "subpatterns": [
+        {
+          "name": "Return zero on cut",
+          "text": "A finished component contributes zero to its parent so the parent restarts accumulation."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try edge subsets",
+      "text": "Removing every subset of edges is exponential."
+    },
+    {
+      "name": "Fix the target",
+      "text": "Choosing the component sum from T's divisors makes each check a single greedy DFS."
+    },
+    {
+      "name": "Largest count first",
+      "text": "Testing targets in increasing order finds the most components, and the answer is that count minus one."
+    }
+  ]
+}

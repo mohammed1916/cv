@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2796",
+  "patterns": [
+    {
+      "name": "Prototype extension",
+      "text": "Add a method to String.prototype so every string can call it with this as the source.",
+      "subpatterns": [
+        {
+          "name": "Using this",
+          "text": "Inside the method this refers to the string being repeated."
+        }
+      ]
+    },
+    {
+      "name": "Doubling construction",
+      "text": "Build the result by repeatedly doubling a chunk, appending it when the count's binary bit is set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Concatenate in a loop",
+      "text": "Appending the string times times is simple and correct."
+    },
+    {
+      "name": "Use array join",
+      "text": "Joining an array of copies avoids repeated intermediate strings."
+    },
+    {
+      "name": "Binary doubling",
+      "text": "Doubling the chunk reduces concatenations to logarithmic count."
+    }
+  ]
+}

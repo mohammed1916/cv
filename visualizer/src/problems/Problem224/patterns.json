@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Sign stack",
-      "text": "Push the running result and sign at '(' and combine at ')'.",
+      "text": "Push the current result and sign onto a stack when an opening bracket appears, and combine them back when the bracket closes.",
       "subpatterns": [
         {
           "name": "Push sign at bracket",
-          "text": "Save the current sign before a parenthesis."
+          "text": "The saved sign tells whether the bracketed value is added or subtracted from the outer result."
         }
       ]
     },
     {
       "name": "Running total",
-      "text": "Accumulate numbers with the current sign as you scan.",
-      "subpatterns": []
+      "text": "Accumulate a running total by multiplying each parsed number by the current sign and adding it immediately.",
+      "subpatterns": [
+        {
+          "name": "Multi-digit parsing",
+          "text": "Build each number digit by digit before applying the sign."
+        },
+        {
+          "name": "Unary minus",
+          "text": "A minus at the start or after an opening bracket simply flips the sign of the next term."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursive parse",
-      "text": "Works but deep."
+      "text": "A recursive descent parser works but recursion depth grows with nested brackets."
     },
     {
       "name": "Stack of totals",
-      "text": "Push totals at brackets."
+      "text": "Pushing partial totals at each opening bracket replaces recursion with an explicit stack."
     },
     {
       "name": "Sign stack",
-      "text": "Running total with signs."
+      "text": "A single running total with a sign variable handles every term in one linear scan."
     }
   ]
 }

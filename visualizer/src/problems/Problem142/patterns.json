@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Meet then reset",
-      "text": "After the pointers meet, restart one at head; stepping both by one meets at the entry.",
+      "text": "After fast and slow pointers meet, restart one pointer at the head; moving both one step at a time makes them meet at the cycle entry.",
       "subpatterns": [
         {
           "name": "Reset to head",
-          "text": "After meeting, a pointer from head meets the other at the entry."
+          "text": "The pointer from the head and the one from the meeting point reach the entry together."
+        },
+        {
+          "name": "No cycle exit",
+          "text": "If the fast pointer hits null first, return null without the second phase."
         }
       ]
     },
     {
       "name": "Distance argument",
-      "text": "Head-to-entry distance equals meeting-point-to-entry distance modulo cycle length.",
-      "subpatterns": []
+      "text": "The distance from head to the entry equals the distance from the meeting point forward to the entry, modulo the cycle length.",
+      "subpatterns": [
+        {
+          "name": "Algebra of laps",
+          "text": "Writing the fast pointer's distance as twice the slow pointer's distance yields the equal-distance identity."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Visited set",
-      "text": "The first repeated node is the entry."
+      "text": "The first node seen twice is the entry, but storing nodes costs linear space."
     },
     {
       "name": "Detect cycle",
-      "text": "Floyd finds a meeting point."
+      "text": "Floyd's pointers find a meeting point inside the cycle, which proves a loop but does not locate its start."
     },
     {
       "name": "Distance argument",
-      "text": "Resetting one pointer finds the entry."
+      "text": "Resetting one pointer to the head and stepping both singly finds the entry in constant space."
     }
   ]
 }

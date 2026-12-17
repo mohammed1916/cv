@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "Search by flipping",
-      "text": "Exploring one-bit changes is slow."
+      "text": "Searching for a sequence by flipping one bit at a time and backtracking is slow and awkward."
     },
     {
       "name": "Reflection",
-      "text": "Building by reflection guarantees one-bit steps."
+      "text": "Reflecting the previous sequence and setting a new leading bit guarantees one-bit steps by construction."
     },
     {
       "name": "Closed form",
-      "text": "i XOR i shifted right gives each code."
+      "text": "The closed form of i XOR (i shifted right by one) produces each code directly in a simple loop."
     }
   ]
 }

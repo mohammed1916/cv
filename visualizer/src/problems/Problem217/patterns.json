@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Hash set",
-      "text": "Insert each value and report when one is already present.",
+      "text": "Insert each value into a hash set and report a duplicate the moment an insertion finds the value already present.",
       "subpatterns": [
         {
           "name": "Seen set",
-          "text": "Report on first repeat."
+          "text": "Keep every value seen so far in a set, returning true on the first value already present."
         }
       ]
     },
     {
       "name": "Sort and scan",
-      "text": "After sorting, duplicates sit next to each other.",
-      "subpatterns": []
+      "text": "Sorting places equal values next to each other, so one pass comparing neighbours detects any duplicate without extra hashing.",
+      "subpatterns": [
+        {
+          "name": "Adjacent comparison",
+          "text": "After sorting, a duplicate exists exactly when some element equals the one before it."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Every pair",
-      "text": "Quadratic."
+      "text": "Comparing every pair of elements finds duplicates but takes quadratic time."
     },
     {
       "name": "Sort",
-      "text": "Adjacent duplicates."
+      "text": "Sorting first means only adjacent pairs must be compared, giving n log n time with little extra memory."
     },
     {
       "name": "Hash set",
-      "text": "Linear time."
+      "text": "A hash set reaches linear expected time by remembering every value already seen."
     }
   ]
 }

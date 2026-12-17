@@ -15,21 +15,26 @@
     {
       "name": "Sorted-letters key",
       "text": "Sorting a word's letters is a simple canonical key; counting letters is an alternative that avoids the sort.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Count signature",
+          "text": "A tuple of twenty-six letter counts identifies an anagram class without sorting."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Compare all pairs",
-      "text": "Pairwise anagram checks are slow."
+      "text": "Comparing every pair of words for being anagrams takes quadratic comparisons and is slow for large lists."
     },
     {
       "name": "Sorted key map",
-      "text": "Grouping by sorted letters is n k log k."
+      "text": "Using each word's sorted letters as a map key groups all anagrams in one pass with a sort per word."
     },
     {
       "name": "Count signature",
-      "text": "A letter-count key avoids sorting each word."
+      "text": "Using a letter-count signature as the key avoids sorting each word and makes key building linear in its length."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2946",
+  "patterns": [
+    {
+      "name": "Shift modulo row length",
+      "text": "Shifting k times equals shifting k mod n times, so each element compares with the one at (j+k) mod n.",
+      "subpatterns": [
+        {
+          "name": "Direction irrelevance",
+          "text": "A row equals its left shift exactly when it equals its right shift, so one check suffices."
+        }
+      ]
+    },
+    {
+      "name": "Early exit",
+      "text": "Any single mismatch proves the matrix differs, so the scan can stop immediately.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate shifts",
+      "text": "Building shifted rows k times is wasteful when k is large."
+    },
+    {
+      "name": "Reduce k",
+      "text": "Using k modulo the row length bounds the shift."
+    },
+    {
+      "name": "Index comparison",
+      "text": "Comparing each cell with its shifted position checks equality without extra copies."
+    }
+  ]
+}

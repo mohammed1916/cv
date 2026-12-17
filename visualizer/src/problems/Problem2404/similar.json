@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2404",
+  "similar": [
+    {
+      "number": 169,
+      "title": "Majority Element",
+      "relation": "similar_to",
+      "pattern": "frequency counting with a chosen winner"
+    },
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "similar_to",
+      "pattern": "hash map frequency then pick best"
+    }
+  ]
+}

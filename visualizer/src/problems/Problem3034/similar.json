@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3034",
+  "similar": [
+    {
+      "number": 3036,
+      "title": "Number of Subarrays That Match a Pattern II",
+      "relation": "variation_of",
+      "pattern": "same task with large input needing KMP or Z"
+    }
+  ]
+}

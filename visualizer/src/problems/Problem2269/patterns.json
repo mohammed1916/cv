@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2269",
+  "patterns": [
+    {
+      "name": "Fixed-length substring windows",
+      "text": "Slide a window of length k over the digit string and convert each window to an integer.",
+      "subpatterns": [
+        {
+          "name": "Arithmetic window",
+          "text": "Maintain the window number with modular arithmetic instead of slicing strings."
+        }
+      ]
+    },
+    {
+      "name": "Zero divisor guard",
+      "text": "Skip windows whose value is zero since they cannot divide the number.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Slice and parse",
+      "text": "Converting each substring to an integer is direct and fast enough."
+    },
+    {
+      "name": "Rolling numeric window",
+      "text": "Updating the value by dropping the leading digit avoids repeated parsing."
+    }
+  ]
+}

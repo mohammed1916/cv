@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "3000",
+  "patterns": [
+    {
+      "name": "Compare by squared diagonal",
+      "text": "Compare rectangles using length squared plus width squared, avoiding square roots and floating point error."
+    },
+    {
+      "name": "Tie break on area",
+      "text": "When diagonals tie, keep the rectangle with the larger area during the same single scan."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute real diagonals",
+      "text": "Using sqrt works but risks precision issues in comparisons."
+    },
+    {
+      "name": "Squared comparison",
+      "text": "Compare squared diagonals exactly with integers."
+    },
+    {
+      "name": "Track area on ties",
+      "text": "Update the best area when the diagonal equals the current maximum."
+    }
+  ]
+}

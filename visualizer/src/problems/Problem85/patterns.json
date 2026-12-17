@@ -21,15 +21,15 @@
   "mastery": [
     {
       "name": "All rectangles",
-      "text": "Brute force is too slow."
+      "text": "Checking every possible rectangle for all ones is far too slow for larger grids."
     },
     {
       "name": "Width per cell",
-      "text": "Counting widths and scanning upward is cubic."
+      "text": "Recording the run of ones ending at each cell and scanning upward for widths cuts the cost to cubic."
     },
     {
       "name": "Histogram per row",
-      "text": "Reusing the stack routine per row is quadratic."
+      "text": "Treating each row as a histogram and reusing the monotonic stack routine gives a quadratic total."
     }
   ]
 }

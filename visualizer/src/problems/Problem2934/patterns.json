@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2934",
+  "patterns": [
+    {
+      "name": "Two-scenario greedy",
+      "text": "Either the last pair stays or it is swapped, and each scenario fixes the two targets that every earlier index must respect.",
+      "subpatterns": [
+        {
+          "name": "Per-index forced swap",
+          "text": "An index needs a swap exactly when its unswapped values exceed a target but its swapped values do not."
+        }
+      ]
+    },
+    {
+      "name": "Infeasibility detection",
+      "text": "If neither orientation of some index fits under both targets, that scenario is impossible and contributes no answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all swap masks",
+      "text": "Enumerating every subset of swaps is exponential."
+    },
+    {
+      "name": "Fix the last index",
+      "text": "Deciding whether the last pair is swapped fixes both maxima targets."
+    },
+    {
+      "name": "Greedy per index",
+      "text": "Each earlier index independently needs zero or one swap, so two linear passes give the minimum."
+    }
+  ]
+}

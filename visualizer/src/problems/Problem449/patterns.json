@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Preorder without nulls",
-      "text": "BST order lets preorder alone define the tree.",
-      "subpatterns": []
+      "text": "Because a binary search tree orders its keys, its preorder sequence alone is enough to rebuild the exact tree.",
+      "subpatterns": [
+        {
+          "name": "Compact encoding",
+          "text": "Writing values without null markers keeps the serialized string as short as possible."
+        }
+      ]
     },
     {
       "name": "Bounds-driven rebuild",
-      "text": "Consume values while they fit the current range.",
-      "subpatterns": []
+      "text": "While deserializing, consume the next value only if it fits the current lower and upper bound, otherwise return an empty subtree.",
+      "subpatterns": [
+        {
+          "name": "Shared cursor",
+          "text": "Keep a single index into the value list so each recursive call continues where the previous one stopped."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Generic tree format",
-      "text": "Null markers waste space."
+      "text": "A level-order format with null markers works for any tree but wastes space on a BST."
     },
     {
       "name": "Preorder without nulls",
-      "text": "BST order defines the tree."
+      "text": "Using the BST ordering means the null markers carry no extra information and can be dropped."
     },
     {
       "name": "Bounds rebuild",
-      "text": "Use value bounds to split subtrees."
+      "text": "Passing value bounds through the recursion rebuilds the tree in linear time without searching for split points."
     }
   ]
 }

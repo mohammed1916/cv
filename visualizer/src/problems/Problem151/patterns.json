@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Reverse twice",
-      "text": "Reverse the whole string, then reverse each word to restore letter order.",
+      "text": "Reverse the whole character sequence, then reverse each word so its letters read forward again.",
       "subpatterns": [
         {
           "name": "Reverse each word",
-          "text": "After reversing all, flip each word back."
+          "text": "After the full reversal, each word appears in the right place but spelled backwards."
+        },
+        {
+          "name": "Word boundaries",
+          "text": "Find word ends by scanning for spaces after whitespace has been normalised."
         }
       ]
     },
     {
       "name": "Whitespace normalisation",
-      "text": "Skip runs of spaces while copying so only single separators remain.",
-      "subpatterns": []
+      "text": "Skip leading, trailing and repeated spaces while copying so exactly one space separates words.",
+      "subpatterns": [
+        {
+          "name": "Write pointer compaction",
+          "text": "A write index copies characters forward, inserting a single space only between words."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Split and join",
-      "text": "Library split is easy but extra space."
+      "text": "Splitting on whitespace and joining reversed words is easy but uses extra space for the word list."
     },
     {
       "name": "Manual scan",
-      "text": "Collect words from the end."
+      "text": "Collecting words from the end avoids library splitting while still building a new string."
     },
     {
       "name": "In-place reversal",
-      "text": "Reverse the whole then each word after trimming."
+      "text": "Compacting spaces and reversing twice achieves the result in place for mutable strings."
     }
   ]
 }

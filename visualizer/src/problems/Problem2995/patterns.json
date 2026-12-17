@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2995",
+  "patterns": [
+    {
+      "name": "First session per user",
+      "text": "Rank each user's sessions by start time to find the first one and check it is a viewer session.",
+      "subpatterns": [
+        {
+          "name": "Row number per user",
+          "text": "ROW_NUMBER partitioned by user and ordered by start picks the earliest session."
+        }
+      ]
+    },
+    {
+      "name": "Count later streams",
+      "text": "Join back to count streamer sessions for qualifying users and sort by count and user id."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count all streams",
+      "text": "Counting streamers without checking the first session includes wrong users."
+    },
+    {
+      "name": "Identify first session",
+      "text": "Window ranking finds whether each user began as a viewer."
+    },
+    {
+      "name": "Aggregate and order",
+      "text": "Count their streamer sessions and sort descending with id tiebreak."
+    }
+  ]
+}

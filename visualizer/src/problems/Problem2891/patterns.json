@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2891",
+  "patterns": [
+    {
+      "name": "Chained filter, sort and select",
+      "text": "A filter, a sort and a column projection are written as one expression that flows left to right.",
+      "subpatterns": [
+        {
+          "name": "Descending sort by a column",
+          "text": "Sorting by weight in descending order puts the heaviest qualifying rows first."
+        }
+      ]
+    },
+    {
+      "name": "Readability without temporaries",
+      "text": "Chaining avoids intermediate variables, but each step must return a DataFrame so the next method applies.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate statements",
+      "text": "Writing each step with its own variable is correct but cluttered."
+    },
+    {
+      "name": "One chained expression",
+      "text": "Chaining the filter, sort and selection reads as a single pipeline and avoids temporaries."
+    }
+  ]
+}

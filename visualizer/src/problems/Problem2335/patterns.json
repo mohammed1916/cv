@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2335",
+  "patterns": [
+    {
+      "name": "Pair the two largest",
+      "text": "Each second fill two different types, always taking from the two largest remaining counts.",
+      "subpatterns": [
+        {
+          "name": "Heap simulation",
+          "text": "A max heap repeatedly takes the two biggest counts, decrements them and pushes them back."
+        }
+      ]
+    },
+    {
+      "name": "Closed-form bound",
+      "text": "The answer is the larger of the biggest count and the ceiling of half the total, because one type can dominate or pairs limit the rest."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate greedily",
+      "text": "Repeatedly pairing the two largest piles is correct but runs once per second."
+    },
+    {
+      "name": "Notice the two bounds",
+      "text": "Time is at least the largest pile and at least half the total rounded up."
+    },
+    {
+      "name": "Use the formula",
+      "text": "Taking the maximum of those bounds answers in constant time."
+    }
+  ]
+}

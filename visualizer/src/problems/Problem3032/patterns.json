@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3032",
+  "patterns": [
+    {
+      "name": "Range enumeration with digit check",
+      "text": "Iterate through the interval and test each number for repeated digits using a seen set or bitmask.",
+      "subpatterns": [
+        {
+          "name": "Bitmask of used digits",
+          "text": "Mark each digit as a bit and fail when a bit is already set."
+        }
+      ]
+    },
+    {
+      "name": "Digit DP for large ranges",
+      "text": "Counting up to a bound with a digit dynamic program over used-digit masks scales when ranges become large, and the answer is f(b)-f(a-1).",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert each number to a string and dedupe",
+      "text": "Comparing string length with set size works but allocates per number."
+    },
+    {
+      "name": "Bitmask digit check",
+      "text": "Extracting digits arithmetically and testing bits avoids allocation."
+    },
+    {
+      "name": "Digit DP over prefix bounds",
+      "text": "Counting with tight-bound states handles huge ranges without enumeration."
+    }
+  ]
+}

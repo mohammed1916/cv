@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "number": "2333",
+  "patterns": [
+    {
+      "name": "Greedy reduce the largest difference",
+      "text": "Squared cost grows fastest on the largest gaps, so every available operation should lower the current maximum difference.",
+      "subpatterns": [
+        {
+          "name": "Combined budget",
+          "text": "Both arrays can be adjusted, so the two operation counts merge into one budget on the absolute differences."
+        },
+        {
+          "name": "Level flattening",
+          "text": "Bring the largest values down together to a common level instead of one unit at a time."
+        }
+      ]
+    },
+    {
+      "name": "Binary search or sorting for the level",
+      "text": "Find the lowest level the budget can reach by sorting differences or binary searching on the target value."
+    },
+    {
+      "name": "Leftover distribution",
+      "text": "After flattening, spend remaining units one each on that many values at the level, and if the budget covers everything the answer is zero."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "One unit at a time with heap",
+      "text": "Popping the maximum and decrementing works but is too slow for huge budgets."
+    },
+    {
+      "name": "Flatten by levels",
+      "text": "Lowering a whole group of equal maxima at once removes the per-unit cost."
+    },
+    {
+      "name": "Find target level",
+      "text": "Sorting or binary searching identifies how far the budget can flatten the tops."
+    },
+    {
+      "name": "Distribute remainder",
+      "text": "The leftover units reduce some values one step below the level to finish exactly."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2808",
+  "patterns": [
+    {
+      "name": "Gap between equal values",
+      "text": "Each value spreads one step per second in both directions, so the time it needs is half of the largest gap between its occurrences.",
+      "subpatterns": [
+        {
+          "name": "Circular wrap gap",
+          "text": "The gap from the last occurrence back to the first must be measured around the end of the array."
+        }
+      ]
+    },
+    {
+      "name": "Group indices by value",
+      "text": "Collect sorted positions for every distinct value in a hash map, then evaluate each candidate target value independently.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimise over candidates",
+      "text": "The answer is the smallest required time across all distinct values, since any value present could become the final one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate spreading",
+      "text": "Running the spread second by second for each value is correct but quadratic."
+    },
+    {
+      "name": "Store positions per value",
+      "text": "Grouping indices reduces the work for each value to scanning its own occurrence list."
+    },
+    {
+      "name": "Max gap halved",
+      "text": "Taking the largest circular gap between consecutive occurrences divided by two gives each value's time in one pass."
+    }
+  ]
+}

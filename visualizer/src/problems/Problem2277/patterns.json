@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2277",
+  "patterns": [
+    {
+      "name": "All-pairs tree distances",
+      "text": "With few nodes, run a breadth-first search from every node to build a distance table usable by every query.",
+      "subpatterns": [
+        {
+          "name": "BFS per source",
+          "text": "Each BFS on a tree visits every node once and gives exact edge distances from that source."
+        }
+      ]
+    },
+    {
+      "name": "Path membership by distance",
+      "text": "A node lies on the path between start and end exactly when its distances to both ends sum to their mutual distance.",
+      "subpatterns": [
+        {
+          "name": "Triangle equality test",
+          "text": "Check dist(a,x)+dist(x,b)==dist(a,b) to decide whether x is on the path."
+        }
+      ]
+    },
+    {
+      "name": "Minimum with tie-break",
+      "text": "Scan the path nodes for the smallest distance to the query node, keeping the first found or smallest index on ties."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Explicit path per query",
+      "text": "Walk parent pointers to list the path, then BFS from the query node, which repeats work for every query."
+    },
+    {
+      "name": "Precomputed distance table",
+      "text": "Running BFS from every node once lets each query read distances directly."
+    },
+    {
+      "name": "Path test via distances",
+      "text": "Using the distance-sum test avoids building the path list at all, leaving a simple scan per query."
+    }
+  ]
+}

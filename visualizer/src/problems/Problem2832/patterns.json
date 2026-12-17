@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2832",
+  "patterns": [
+    {
+      "name": "Monotonic stack boundaries",
+      "text": "Find the nearest larger element to the left and right of each index with a decreasing stack.",
+      "subpatterns": [
+        {
+          "name": "Two passes",
+          "text": "One scan left to right finds left boundaries and another right to left finds right ones."
+        },
+        {
+          "name": "Single pass pop",
+          "text": "Popping an element reveals its right boundary while the remaining top is its left boundary."
+        }
+      ]
+    },
+    {
+      "name": "Range length from boundaries",
+      "text": "The maximal range is everything strictly between the two larger neighbours, so its length is right minus left minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand from each index",
+      "text": "Growing left and right until a larger value appears is quadratic."
+    },
+    {
+      "name": "Stack for one side",
+      "text": "A monotonic stack gives nearest greater on one side in linear time."
+    },
+    {
+      "name": "Both sides together",
+      "text": "Combining both boundaries yields every range length in one or two linear scans."
+    }
+  ]
+}

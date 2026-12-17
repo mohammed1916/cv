@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2938",
+  "patterns": [
+    {
+      "name": "Count crossings",
+      "text": "Each white ball must move left past every black ball before it, so the answer sums black counts seen at each white.",
+      "subpatterns": [
+        {
+          "name": "Running black counter",
+          "text": "A single counter of blacks so far is added whenever a white is met."
+        }
+      ]
+    },
+    {
+      "name": "Target-position distance",
+      "text": "Equivalently, the k-th white ball's cost is its index minus k, since whites end in positions zero through k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate swaps",
+      "text": "Bubble-sorting adjacent swaps is quadratic in the worst case."
+    },
+    {
+      "name": "Inversion insight",
+      "text": "Each needed swap fixes exactly one black-white inversion, so the answer counts inversions."
+    },
+    {
+      "name": "Single pass",
+      "text": "Adding the running black count at each white gives the count in linear time with 64-bit sums."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2290",
+  "patterns": [
+    {
+      "name": "Shortest path with 0 and 1 weights",
+      "text": "Moving into an empty cell costs nothing and into an obstacle costs one removal.",
+      "subpatterns": [
+        {
+          "name": "0-1 BFS deque",
+          "text": "Push zero-cost neighbours to the front and one-cost neighbours to the back."
+        },
+        {
+          "name": "Dijkstra fallback",
+          "text": "A priority queue also works but adds a log factor."
+        }
+      ]
+    },
+    {
+      "name": "Distance array relaxation",
+      "text": "Update a neighbour only when the new removal count is strictly smaller, preventing repeated processing."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Unweighted BFS ignores the cost difference and gives wrong counts."
+    },
+    {
+      "name": "Dijkstra on cells",
+      "text": "Weighted shortest path is correct but uses a heap."
+    },
+    {
+      "name": "0-1 BFS",
+      "text": "A deque handles the two weights in linear time."
+    }
+  ]
+}

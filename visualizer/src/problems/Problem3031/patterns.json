@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3031",
+  "patterns": [
+    {
+      "name": "Z-function for suffix-prefix match",
+      "text": "Compute the Z array so that each position tells how long the suffix starting there agrees with the prefix, letting each candidate be tested in constant time.",
+      "subpatterns": [
+        {
+          "name": "Full-match test",
+          "text": "A position i matches when z[i] equals the remaining length n-i."
+        },
+        {
+          "name": "Alternative with KMP or hashing",
+          "text": "A prefix function or rolling hash can give the same suffix-prefix checks."
+        }
+      ]
+    },
+    {
+      "name": "Stride over multiples of k",
+      "text": "Only positions k, 2k, ... are reachable, and the first matching one gives the minimum step count, else the ceiling of n over k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direct comparisons",
+      "text": "Comparing each candidate suffix character by character is quadratic for long words."
+    },
+    {
+      "name": "Precompute Z array",
+      "text": "Computing all prefix match lengths in linear time removes the repeated comparisons."
+    },
+    {
+      "name": "Pick first matching stride",
+      "text": "Scanning multiples of k with the Z test gives the answer in linear total time."
+    }
+  ]
+}

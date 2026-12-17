@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2319",
+  "patterns": [
+    {
+      "name": "Diagonal membership test",
+      "text": "A cell is on a diagonal when its row equals its column or row plus column equals size minus one.",
+      "subpatterns": [
+        {
+          "name": "Both rules per cell",
+          "text": "Diagonal cells must be nonzero and all others must be zero."
+        }
+      ]
+    },
+    {
+      "name": "Early exit on failure",
+      "text": "Return false at the first violating cell to avoid scanning further."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect diagonals separately",
+      "text": "Building diagonal lists then checking the rest duplicates work."
+    },
+    {
+      "name": "One pass with index test",
+      "text": "Classifying each cell by index checks both conditions in one scan."
+    }
+  ]
+}

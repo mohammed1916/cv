@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2254",
+  "patterns": [
+    {
+      "name": "Smallest reusable id",
+      "text": "Deleted ids go into a min-heap so the next upload takes the smallest free id, falling back to a running counter otherwise.",
+      "subpatterns": [
+        {
+          "name": "Counter fallback",
+          "text": "Only when the heap is empty does the next fresh id come from an incrementing counter."
+        }
+      ]
+    },
+    {
+      "name": "Per-video record map",
+      "text": "A hash map from id to content, views, likes and dislikes makes every operation constant time apart from heap work.",
+      "subpatterns": [
+        {
+          "name": "Guard missing ids",
+          "text": "Each query first checks the id still exists and returns the sentinel answer otherwise."
+        },
+        {
+          "name": "Clamped substring",
+          "text": "Watching returns the slice from start to the smaller of end and the last index."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan for the smallest unused id",
+      "text": "Searching from zero for a free id on each upload is simple but linear per call."
+    },
+    {
+      "name": "Min-heap of freed ids",
+      "text": "Storing released ids in a heap returns the smallest one in logarithmic time."
+    },
+    {
+      "name": "Bundle statistics per id",
+      "text": "Keeping views and reactions in the same record keeps every query a single lookup."
+    }
+  ]
+}

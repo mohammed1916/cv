@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2312",
+  "similar": [
+    {
+      "number": 1444,
+      "title": "Number of Ways of Cutting a Pizza",
+      "relation": "similar_to",
+      "pattern": "DP over rectangles with horizontal and vertical cuts"
+    }
+  ]
+}

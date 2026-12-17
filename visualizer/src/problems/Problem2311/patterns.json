@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2311",
+  "patterns": [
+    {
+      "name": "Greedy keep zeros, add low ones",
+      "text": "All zeros can always be kept, and ones should be taken from the right since they contribute the smallest powers of two.",
+      "subpatterns": [
+        {
+          "name": "Right-to-left value accumulation",
+          "text": "Add each one's positional value while the running total stays within the limit."
+        }
+      ]
+    },
+    {
+      "name": "Bit-length guard",
+      "text": "Positions beyond the bit length of the limit can never hold a one, which also prevents overflow."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Trying all subsequences is exponential."
+    },
+    {
+      "name": "DP over length",
+      "text": "A DP for minimum value per length is polynomial but heavier than needed."
+    },
+    {
+      "name": "Greedy from the right",
+      "text": "Keeping every zero and the cheapest ones is optimal and linear."
+    }
+  ]
+}

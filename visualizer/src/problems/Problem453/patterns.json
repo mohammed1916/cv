@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Reframe the operation",
-      "text": "Raising all but one is equivalent to lowering one element, which simplifies counting.",
-      "subpatterns": []
+      "text": "Raising all elements but one by one changes the same relative gaps as lowering that single element by one.",
+      "subpatterns": [
+        {
+          "name": "Relative view",
+          "text": "Only differences between elements matter for equality, so the absolute values can be ignored."
+        }
+      ]
     },
     {
       "name": "Sum against minimum",
-      "text": "Total moves equal the sum of each value's distance above the smallest.",
-      "subpatterns": []
+      "text": "The total number of moves equals the sum of every value's distance above the smallest value.",
+      "subpatterns": [
+        {
+          "name": "Overflow care",
+          "text": "Compute the sum minus n times the minimum in a wide integer type to avoid overflow."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate increments",
-      "text": "Slow."
+      "text": "Repeatedly increasing all but the largest element is correct but can take an enormous number of steps."
     },
     {
       "name": "Reframe",
-      "text": "Adding to n-1 is like subtracting from one."
+      "text": "Seeing each move as lowering one element shows that everything must drop to the minimum."
     },
     {
       "name": "Sum against minimum",
-      "text": "Answer is total minus n times min."
+      "text": "Adding up each element's excess over the minimum gives the answer in one pass."
     }
   ]
 }

@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Reverse decreasing runs",
-      "text": "Start sorted and reverse each block that the pattern marks as decreasing.",
-      "subpatterns": []
+      "text": "Start from the sorted sequence one to n and reverse each block covered by a run of decreases, which yields the lexicographically smallest valid permutation.",
+      "subpatterns": [
+        {
+          "name": "Block boundaries",
+          "text": "A run of k decreases affects k plus one consecutive numbers that are reversed together."
+        }
+      ]
     },
     {
       "name": "Stack flush",
-      "text": "Push numbers and pop all when an increase or end is reached.",
+      "text": "Push numbers in increasing order and pop everything when an increase or the end of the pattern is reached, emitting them reversed.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try permutations",
-      "text": "Exponential."
+      "text": "Generating all permutations and checking the pattern is factorial time."
+    },
+    {
+      "name": "Greedy smallest start",
+      "text": "Using small numbers early keeps the result lexicographically smallest, and only decreasing runs need adjusting."
     },
     {
       "name": "Stack flush",
-      "text": "Push then pop on I."
+      "text": "A stack naturally reverses each pending block when an increase arrives."
     },
     {
       "name": "Reverse decreasing runs",
-      "text": "Reverse segments of D."
+      "text": "Reversing segments in place gives the same result with constant extra space."
     }
   ]
 }

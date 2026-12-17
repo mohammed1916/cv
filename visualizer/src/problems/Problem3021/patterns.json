@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3021",
+  "patterns": [
+    {
+      "name": "Parity game analysis",
+      "text": "The first player wins exactly when the total number of flowers is odd.",
+      "subpatterns": [
+        {
+          "name": "Count odd-even pairs",
+          "text": "Valid pairs combine an odd count on one side with an even count on the other."
+        }
+      ]
+    },
+    {
+      "name": "Combinatorial counting",
+      "text": "Multiply odd and even counts from each range instead of enumerating pairs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate pairs",
+      "text": "Checking every pair with the parity rule is quadratic."
+    },
+    {
+      "name": "Count by parity",
+      "text": "Counting odds and evens in each range gives the total by multiplication."
+    }
+  ]
+}

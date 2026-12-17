@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2894",
+  "patterns": [
+    {
+      "name": "Partition by divisibility",
+      "text": "Every number from one to n is either divisible by m or not, so two running sums capture the answer as their difference.",
+      "subpatterns": [
+        {
+          "name": "Arithmetic series shortcut",
+          "text": "The total of all numbers and the total of multiples of m have closed forms, giving a constant-time answer."
+        }
+      ]
+    },
+    {
+      "name": "Edge cases on m",
+      "text": "When m exceeds n there are no multiples, and when m is one every number is a multiple, and the formula covers both.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Loop and split",
+      "text": "Iterating from one to n and adding to one of two sums is simple and linear."
+    },
+    {
+      "name": "Total minus twice multiples",
+      "text": "Since the answer equals the total minus twice the multiples, only one sum is needed."
+    },
+    {
+      "name": "Closed-form formula",
+      "text": "Using the series formulas for both totals removes the loop entirely."
+    }
+  ]
+}

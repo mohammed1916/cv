@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Implicit graph BFS",
-      "text": "Words are nodes and single-letter changes are edges; BFS gives shortest length.",
+      "text": "Treat words as nodes and single-letter changes as edges, so BFS from the start gives the shortest sequence length.",
       "subpatterns": [
         {
           "name": "One-letter neighbours",
-          "text": "Words differing by one letter are edges."
+          "text": "Two words are adjacent exactly when they differ at one position."
         }
       ]
     },
     {
       "name": "Bidirectional BFS",
-      "text": "Expand the smaller frontier from both ends to cut the search.",
-      "subpatterns": []
+      "text": "Expand the smaller frontier alternately from both ends until they meet, which greatly cuts the search.",
+      "subpatterns": [
+        {
+          "name": "Swap frontiers",
+          "text": "Always growing the smaller set keeps each layer expansion as cheap as possible."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Compare all pairs",
-      "text": "Building the graph pairwise is slow."
+      "text": "Building the graph by comparing every pair of words is quadratic in the dictionary size."
     },
     {
       "name": "Wildcard buckets",
-      "text": "Generic patterns find neighbours fast."
+      "text": "Generic masked patterns find each word's neighbours without scanning the whole dictionary."
     },
     {
       "name": "Bidirectional BFS",
-      "text": "Searching from both ends shrinks layers."
+      "text": "Searching from both ends meets in the middle and shrinks the number of explored words."
     }
   ]
 }

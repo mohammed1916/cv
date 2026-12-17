@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "2261",
+  "patterns": [
+    {
+      "name": "Extend while within budget",
+      "text": "For each start index extend right, counting divisible elements, and stop once the count exceeds the limit.",
+      "subpatterns": [
+        {
+          "name": "Early break",
+          "text": "Once the divisible count is too high no longer extension from this start can be valid."
+        }
+      ]
+    },
+    {
+      "name": "Deduplicate subarrays",
+      "text": "Distinct subarrays are counted by inserting them into a set, using tuples, rolling hashes or a trie.",
+      "subpatterns": [
+        {
+          "name": "Trie of starts",
+          "text": "Inserting each extension into a trie counts new nodes created, which equals the distinct subarrays."
+        },
+        {
+          "name": "Rolling hash keys",
+          "text": "Hashing incrementally avoids building each subarray tuple from scratch."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Set of tuples",
+      "text": "Storing every valid subarray as a tuple is easy but costs extra copying."
+    },
+    {
+      "name": "Trie insertion",
+      "text": "Walking a trie while extending shares common prefixes and counts new nodes directly."
+    },
+    {
+      "name": "Rolling hash",
+      "text": "Incremental hashes make each extension constant time at the cost of collision care."
+    }
+  ]
+}

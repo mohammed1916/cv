@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "BFS first leaf",
-      "text": "Breadth-first search stops at the first leaf reached.",
+      "text": "Breadth-first search visits nodes level by level, so the first leaf it reaches lies at the minimum depth and the search can stop.",
       "subpatterns": [
         {
           "name": "First leaf wins",
-          "text": "BFS stops at the first leaf found."
+          "text": "As soon as a dequeued node has no children, its level is the answer and the remaining queue is ignored."
         }
       ]
     },
     {
       "name": "Leaf-aware recursion",
-      "text": "A missing child must not count as depth zero; only real leaves end a path.",
-      "subpatterns": []
+      "text": "A missing child must not count as depth zero, because only real leaves end a root-to-leaf path.",
+      "subpatterns": [
+        {
+          "name": "One-child nodes",
+          "text": "When exactly one child exists, the depth must come from that child rather than from the absent side."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Naive min recursion",
-      "text": "Treating missing children as zero is wrong."
+      "text": "Taking the minimum of both child depths wrongly counts a missing child as a zero-length path to a leaf."
     },
     {
       "name": "Leaf-aware recursion",
-      "text": "Skip absent children correctly."
+      "text": "Skipping absent children and recursing only into existing ones gives correct depths for every tree shape."
     },
     {
       "name": "BFS early stop",
-      "text": "Level order finds the shallowest leaf first."
+      "text": "Level-order traversal finds the shallowest leaf first, avoiding visits to deeper parts of a lopsided tree."
     }
   ]
 }

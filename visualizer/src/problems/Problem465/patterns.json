@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Net balances",
-      "text": "Reduce transactions to each person's net amount and drop zeros.",
+      "text": "Reduce all transactions to each person's net amount and drop people whose balance is zero.",
       "subpatterns": []
     },
     {
       "name": "Backtracking settlement",
-      "text": "Settle the first nonzero balance against opposite-sign balances, recursing on the rest.",
-      "subpatterns": []
+      "text": "Settle the first nonzero balance against each opposite-sign balance in turn and recurse on the rest.",
+      "subpatterns": [
+        {
+          "name": "Skip duplicates",
+          "text": "Skipping repeated balance values at the same level avoids exploring equivalent branches."
+        },
+        {
+          "name": "Subset zero-sum",
+          "text": "An alternative counts the most disjoint zero-sum groups with a bitmask DP."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate transactions",
-      "text": "Hard to bound."
+      "text": "Replaying the given transfers does not reveal the minimum and is hard to bound."
     },
     {
       "name": "Net balances",
-      "text": "Only net amounts matter."
+      "text": "Only net amounts matter, which shrinks the problem to a small list of debts."
     },
     {
       "name": "Backtracking settlement",
-      "text": "Settle each debt against opposites."
+      "text": "Pairing each debt with opposite balances and taking the best recursion finds the minimum number of transfers."
     }
   ]
 }

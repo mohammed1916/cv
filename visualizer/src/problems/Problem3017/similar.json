@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3017",
+  "similar": [
+    {
+      "number": 3015,
+      "title": "Count the Number of Houses at a Certain Distance I",
+      "relation": "variation_of",
+      "pattern": "small input version"
+    }
+  ]
+}

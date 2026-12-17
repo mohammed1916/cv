@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2903",
+  "similar": [
+    {
+      "number": 2905,
+      "title": "Find Indices With Index and Value Difference II",
+      "relation": "variation_of",
+      "pattern": "same task with larger input needing a linear scan"
+    },
+    {
+      "number": 220,
+      "title": "Contains Duplicate III",
+      "relation": "similar_to",
+      "pattern": "pairs constrained by both index gap and value gap"
+    }
+  ]
+}

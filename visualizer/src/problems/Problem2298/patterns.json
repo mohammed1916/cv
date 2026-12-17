@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2298",
+  "patterns": [
+    {
+      "name": "Weekday classification",
+      "text": "Use a weekday function to label each task date as weekend or working day.",
+      "subpatterns": [
+        {
+          "name": "Conditional sums",
+          "text": "Sum a case expression for each class to count both categories in one pass."
+        }
+      ]
+    },
+    {
+      "name": "Single-row aggregate",
+      "text": "Produce both counts as columns of one result row even when a category has no tasks."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two separate queries",
+      "text": "Counting each category in its own query works but scans twice."
+    },
+    {
+      "name": "Conditional aggregation",
+      "text": "One scan with case-based sums produces both counts together."
+    }
+  ]
+}

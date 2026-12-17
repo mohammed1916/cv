@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "2864",
+  "patterns": [
+    {
+      "name": "Greedy bit placement",
+      "text": "To maximise the value, place all but one set bit at the front, then zeros, then the final set bit.",
+      "subpatterns": [
+        {
+          "name": "Reserve the last one",
+          "text": "One set bit must stay at the end to make the number odd."
+        }
+      ]
+    },
+    {
+      "name": "Count and rebuild",
+      "text": "Counting ones and zeros lets the answer be constructed directly without sorting."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Generating all arrangements of the bits is factorial."
+    },
+    {
+      "name": "Sort descending",
+      "text": "Sorting puts ones first but may leave the number even."
+    },
+    {
+      "name": "Count and rebuild",
+      "text": "Placing ones minus one, then zeros, then a final one builds the maximum odd value in linear time."
+    }
+  ]
+}

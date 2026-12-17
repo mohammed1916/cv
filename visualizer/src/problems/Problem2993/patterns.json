@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "number": "2993",
+  "patterns": [
+    {
+      "name": "Date filtering by weekday",
+      "text": "Keep purchases in the target month that fall on Friday using weekday functions, then sum amounts per date."
+    },
+    {
+      "name": "Week of month numbering",
+      "text": "Derive which week of the month each Friday is from its day number, and order the output by that week."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group by date",
+      "text": "Summing per date includes non-Friday days."
+    },
+    {
+      "name": "Filter Fridays",
+      "text": "Apply a weekday filter for the given month."
+    },
+    {
+      "name": "Label weeks",
+      "text": "Compute week of month and sort."
+    }
+  ]
+}

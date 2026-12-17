@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Backtracking with lower bound",
-      "text": "Only try factors at least the previous one to avoid duplicate orderings.",
+      "text": "Build factor lists by trying factors no smaller than the previous one, so each combination is produced in a single non-decreasing order.",
       "subpatterns": [
         {
           "name": "Non-decreasing factors",
-          "text": "Each factor at least the previous."
+          "text": "Requiring each factor to be at least the previous prevents duplicate orderings."
+        },
+        {
+          "name": "Record remainder",
+          "text": "Whenever a factor divides the remainder, record the list plus the remaining quotient as a result."
         }
       ]
     },
     {
       "name": "Square-root bound",
-      "text": "Stop searching factors once factor squared exceeds the remainder.",
-      "subpatterns": []
+      "text": "Stop trying factors once the factor squared exceeds the remainder, because any larger factor would need a smaller partner already explored.",
+      "subpatterns": [
+        {
+          "name": "Pair symmetry",
+          "text": "Factors above the square root pair with factors below it."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "All products",
-      "text": "Too slow."
+      "text": "Enumerating all multisets of numbers and checking their product is hopelessly slow."
     },
     {
       "name": "Backtracking",
-      "text": "Build factor lists."
+      "text": "Dividing by valid factors recursively builds only true factorisations."
     },
     {
       "name": "Square-root bound",
-      "text": "Stop at square root."
+      "text": "Limiting the factor loop to the square root prunes the search to necessary branches."
     }
   ]
 }

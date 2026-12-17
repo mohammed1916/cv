@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Reverse scan with stack",
-      "text": "Walk from the right keeping a decreasing stack of candidate middle values.",
-      "subpatterns": []
+      "text": "Walk from the right while keeping a decreasing stack of candidate values for the largest element of the pattern.",
+      "subpatterns": [
+        {
+          "name": "Monotonic stack",
+          "text": "Keeping the stack decreasing means every pop reveals a smaller value that has a bigger value to its left."
+        }
+      ]
     },
     {
       "name": "Track best third value",
-      "text": "Popped values become the largest valid third element, checked against each new first element.",
-      "subpatterns": []
+      "text": "Popped values become the largest valid third element, and any new element smaller than it completes the pattern.",
+      "subpatterns": [
+        {
+          "name": "Early exit",
+          "text": "Return true as soon as the current element is below the tracked third value."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check triples",
-      "text": "Cubic."
+      "text": "Testing every index triple is correct but takes cubic time."
     },
     {
       "name": "Reverse scan with stack",
-      "text": "Maintain candidates for the 2."
+      "text": "Scanning from the right with a stack finds pairs where a larger value precedes a smaller one."
     },
     {
       "name": "Track best third",
-      "text": "Pop to find the largest valid middle value."
+      "text": "Remembering the largest popped value lets each element be checked as the first element in constant time."
     }
   ]
 }

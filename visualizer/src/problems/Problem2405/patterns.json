@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2405",
+  "patterns": [
+    {
+      "name": "Greedy segment cutting",
+      "text": "Extend the current piece as long as possible and start a new piece only when a character repeats inside it.",
+      "subpatterns": [
+        {
+          "name": "Seen set reset",
+          "text": "Clear the seen set or bitmask at each cut and add the repeating character to the fresh piece."
+        },
+        {
+          "name": "Bitmask of letters",
+          "text": "A 26-bit integer records the letters in the current piece cheaply."
+        }
+      ]
+    },
+    {
+      "name": "Why greedy is optimal",
+      "text": "Making each piece as long as possible can never force more pieces later, since any cut earlier only shortens the remaining work less.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all cut positions",
+      "text": "Recursively choosing cut points explores exponentially many partitions."
+    },
+    {
+      "name": "DP over prefixes",
+      "text": "A prefix DP is correct but quadratic and unnecessary."
+    },
+    {
+      "name": "Greedy single scan",
+      "text": "Cutting only on a repeat gives the minimum count in one linear pass."
+    }
+  ]
+}

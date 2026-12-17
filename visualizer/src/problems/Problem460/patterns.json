@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Frequency buckets",
-      "text": "Group keys by use count in ordered lists to find the least-used quickly.",
-      "subpatterns": []
+      "text": "Group keys by use count in ordered lists so the least used and least recent key can be found immediately.",
+      "subpatterns": [
+        {
+          "name": "Recency inside bucket",
+          "text": "Each bucket is an insertion-ordered list so ties are broken by least recent use."
+        },
+        {
+          "name": "Promote on access",
+          "text": "On get or update, move the key from its count bucket to the next one."
+        }
+      ]
     },
     {
       "name": "Track minimum frequency",
-      "text": "Maintain the current minimum count so eviction targets the right bucket.",
-      "subpatterns": []
+      "text": "Maintain the current minimum count so eviction always targets the right bucket.",
+      "subpatterns": [
+        {
+          "name": "Reset on insert",
+          "text": "A newly inserted key has count one, so the minimum resets to one."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Scan for least frequent",
-      "text": "Linear eviction."
+      "text": "Scanning all keys on eviction is correct but takes linear time per operation."
     },
     {
       "name": "Frequency buckets",
-      "text": "Group keys by count."
+      "text": "Grouping keys by count with recency order removes the need to search for the victim."
     },
     {
       "name": "Track min frequency",
-      "text": "Evict from that bucket in O(1)."
+      "text": "Keeping the minimum count updated makes every get and put run in constant time."
     }
   ]
 }

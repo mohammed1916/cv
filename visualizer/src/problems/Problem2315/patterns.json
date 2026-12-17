@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "2315",
+  "patterns": [
+    {
+      "name": "Parity toggle scan",
+      "text": "Flip an inside-bar flag at each bar character and count asterisks only while outside a pair.",
+      "subpatterns": [
+        {
+          "name": "Pair count parity",
+          "text": "An odd number of bars seen so far means the current position is inside a pair."
+        }
+      ]
+    },
+    {
+      "name": "Single pass counting",
+      "text": "Every character is visited once, so no splitting or extra storage is required."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Split on bars",
+      "text": "Splitting and counting in even-indexed pieces works but allocates strings."
+    },
+    {
+      "name": "Toggle flag",
+      "text": "A boolean flag tracks inside or outside with no allocation."
+    }
+  ]
+}

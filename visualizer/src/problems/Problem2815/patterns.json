@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2815",
+  "patterns": [
+    {
+      "name": "Bucket by key",
+      "text": "Group numbers by their largest digit and keep the best value seen so far for each bucket.",
+      "subpatterns": [
+        {
+          "name": "Best-so-far pairing",
+          "text": "Pairing each number with the current bucket maximum finds the best pair in one pass."
+        }
+      ]
+    },
+    {
+      "name": "No-pair default",
+      "text": "Return minus one when no bucket ever receives two numbers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Comparing every pair's largest digits is quadratic."
+    },
+    {
+      "name": "Bucket maximum",
+      "text": "Storing the maximum per largest digit lets each number form its best pair in constant time."
+    }
+  ]
+}

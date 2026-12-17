@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "2318",
+  "patterns": [
+    {
+      "name": "DP over last two rolls",
+      "text": "State the count of sequences by the last two faces so adjacency and the gap rule can both be enforced.",
+      "subpatterns": [
+        {
+          "name": "Coprime adjacency",
+          "text": "Only transitions where consecutive faces have gcd one are allowed."
+        },
+        {
+          "name": "Gap of two",
+          "text": "A new face must differ from the face two rolls earlier, which the two-roll state captures."
+        }
+      ]
+    },
+    {
+      "name": "Modular counting",
+      "text": "Totals grow fast, so every addition is reduced modulo the prime."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate sequences",
+      "text": "Listing all sequences grows as six to the n."
+    },
+    {
+      "name": "Track last two faces",
+      "text": "A 6 by 6 state is sufficient to check both rules."
+    },
+    {
+      "name": "Rolling layers",
+      "text": "Keeping only the current layer gives linear time and constant memory."
+    }
+  ]
+}

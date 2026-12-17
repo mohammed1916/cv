@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2414",
+  "patterns": [
+    {
+      "name": "Run-length scan",
+      "text": "Walk the string once, extending the current run when a character is exactly one more than the previous and resetting to one otherwise.",
+      "subpatterns": [
+        {
+          "name": "Strict consecutive check",
+          "text": "The step must be exactly plus one in alphabet order, not merely increasing."
+        }
+      ]
+    },
+    {
+      "name": "Bounded answer",
+      "text": "A run can never exceed twenty-six letters, which allows an early exit once that length is reached.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Testing all substrings for alphabetical continuity is quadratic or worse."
+    },
+    {
+      "name": "Extend from each start",
+      "text": "Growing from every start index repeats work already done."
+    },
+    {
+      "name": "Single run counter",
+      "text": "One counter that resets on a break gives the longest run in linear time."
+    }
+  ]
+}
