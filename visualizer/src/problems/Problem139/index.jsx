@@ -42,10 +42,7 @@ export default function WordBreakVisualizer() {
         </>
       )}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
-      renderPatterns={() => {
-        const sample = parseInput(definition.examples[0].input);
-        return <WordBreakTreeView s={sample.s} wordDict={sample.wordDict} />;
-      }}
+      renderPatterns={() => <WordBreakTreeView />}
     />
   );
 }

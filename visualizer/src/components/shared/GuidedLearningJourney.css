@@ -159,6 +159,40 @@
   pointer-events: auto;
 }
 
+.chapter-timeline__preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted, var(--text-dim));
+}
+
+.chapter-timeline__preview-chapter {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  color: var(--primary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.chapter-timeline__preview strong {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.chapter-timeline__preview-body {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+
 .chapter-timeline__marks {
   position: absolute;
 }
@@ -1187,7 +1221,10 @@
 .guided-learning--split>.guided-learning__scene {
   grid-area: scene;
 }
-.guided-learning__scene { color: var(--text); }
+
+.guided-learning__scene {
+  color: var(--text);
+}
 
 .guided-learning--split>.guided-learning__stage-nav {
   grid-area: footer;
@@ -1243,8 +1280,14 @@
 .guided-learning--split>.guided-learning__caption p {
   margin: 0;
 }
-.guided-learning__caption strong { color: var(--text); }
-.guided-learning__caption p { color: var(--text); }
+
+.guided-learning__caption strong {
+  color: var(--text);
+}
+
+.guided-learning__caption p {
+  color: var(--text);
+}
 
 .guided-learning--split>.guided-learning__scene {
   background: var(--surface);
@@ -2854,6 +2897,7 @@
     display: none;
   }
 }
+
 /* Scene notes: the small helper lines under a visual are hidden by default on desktop; the narration caption stays.
    The toggle is desktop-only, so phones keep every note visible. */
 @media (min-width: 769px) {
@@ -2861,6 +2905,7 @@
     display: none;
   }
 }
+
 @media (max-width: 768px) {
   .guided-notes-toggle {
     display: none;
@@ -2868,64 +2913,260 @@
 }
 
 /* Static stage information: a small ℹ button beside the stage title; its text opens in a popover. */
-.guided-info { position: relative; display: inline-flex; align-items: center; margin-left: 8px; vertical-align: middle; }
-.guided-info__btn { width: 24px; height: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--border); background: var(--surface2, transparent); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; line-height: 1; }
-.guided-info__btn:hover, .guided-info__btn[aria-expanded="true"] { border-color: var(--teach-accent, #2563EB); color: var(--teach-accent-strong, inherit); }
-.guided-info__pop { position: absolute; top: 30px; left: 0; z-index: 40; width: min(360px, 80vw); padding: 12px 14px; border-radius: 10px; background: var(--surface, #fff); color: var(--text); border: 1px solid var(--border); box-shadow: 0 10px 24px rgb(0 0 0 / .25); font-size: 14px; font-weight: 400; line-height: 1.5; }
-.guided-info__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-.guided-info__pop p { margin: 0; }
+.guided-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.guided-info__btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface2, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.guided-info__btn:hover,
+.guided-info__btn[aria-expanded="true"] {
+  border-color: var(--teach-accent, #2563EB);
+  color: var(--teach-accent-strong, inherit);
+}
+
+.guided-info__pop {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  z-index: 40;
+  width: min(360px, 80vw);
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 24px rgb(0 0 0 / .25);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.guided-info__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.guided-info__pop p {
+  margin: 0;
+}
 
 /* Info-only stage (no caption): the lesson column is not reserved, so the scene uses the full width. */
-.guided-learning--split:has(> .guided-learning__scene:not(:empty)):not(:has(> .guided-learning__caption)) { grid-template-columns: minmax(0, 1fr); }
-.guided-learning--split:has(> .guided-learning__scene:not(:empty)):not(:has(> .guided-learning__caption)) > .guided-learning__scene { grid-area: auto; }
+.guided-learning--split:has(> .guided-learning__scene:not(:empty)):not(:has(> .guided-learning__caption)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.guided-learning--split:has(> .guided-learning__scene:not(:empty)):not(:has(> .guided-learning__caption))>.guided-learning__scene {
+  grid-area: auto;
+}
 
 /* Floating playback bar on tablets: it fits the screen, wraps onto a second row when the buttons do not fit, and uses smaller buttons. */
-.guided-learning--split>.guided-learning__controls { max-width: calc(100vw - 16px); width: max-content; flex-wrap: wrap; justify-content: center; gap: 6px 8px; padding: 8px 10px; }
+.guided-learning--split>.guided-learning__controls {
+  max-width: calc(100vw - 16px);
+  width: max-content;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+  padding: 8px 10px;
+}
+
 @media (max-width: 1100px) {
-  .guided-learning--split>.guided-learning__controls button { font-size: 12px; padding: 6px 9px; white-space: nowrap; }
-  .guided-learning--split>.guided-learning__controls .guided-transport { flex-wrap: nowrap; }
+  .guided-learning--split>.guided-learning__controls button {
+    font-size: 12px;
+    padding: 6px 9px;
+    white-space: nowrap;
+  }
+
+  .guided-learning--split>.guided-learning__controls .guided-transport {
+    flex-wrap: nowrap;
+  }
 }
 
 /* Playback row: icon-only buttons. The info toggle shows each button's name as a tooltip. */
-.guided-transport { position: relative; }
-.guided-transport .guided-transport__label { display: none; }
-.guided-transport--labels .guided-transport__label {
-  display: block; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-  white-space: nowrap; font-size: 12px; font-weight: 650; padding: 4px 8px; border-radius: 6px;
-  background: var(--surface2, #1e1b2e); color: var(--text, #f4f4f8); border: 1px solid var(--border); pointer-events: none; z-index: 2;
+.guided-transport {
+  position: relative;
 }
-.guided-transport button { position: relative; min-width: 42px; justify-content: center; }
-.guided-transport button[aria-pressed] { min-width: 42px; }
-.guided-transport__info { width: 42px; padding: 0; font-size: 16px; }
-.guided-transport__info[aria-pressed=true] { background: #493b90; color: white; }
+
+.guided-transport .guided-transport__label {
+  display: none;
+}
+
+.guided-transport--labels .guided-transport__label {
+  display: block;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 650;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface2, #1e1b2e);
+  color: var(--text, #f4f4f8);
+  border: 1px solid var(--border);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.guided-transport button {
+  position: relative;
+  min-width: 42px;
+  justify-content: center;
+}
+
+.guided-transport button[aria-pressed] {
+  min-width: 42px;
+}
+
+.guided-transport__info {
+  width: 42px;
+  padding: 0;
+  font-size: 16px;
+}
+
+.guided-transport__info[aria-pressed=true] {
+  background: #493b90;
+  color: white;
+}
 
 /* Auto next: label on top, switch below, at half the previous text size. */
-.guided-learning .guided-autonext { flex-direction: column; justify-content: center; gap: 3px; padding: 4px 8px; min-height: 42px; }
-.guided-autonext__label { font-size: 0.5em; line-height: 1; font-weight: 650; }
+.guided-learning .guided-autonext {
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 8px;
+  min-height: 42px;
+}
+
+.guided-autonext__label {
+  font-size: 0.5em;
+  line-height: 1;
+  font-weight: 650;
+}
+
 /* Back and Next keep their text; the icon-only rule applies to Play, Pause and Replay. */
-.guided-transport .guided-transport__label--text { display: inline; }
-.guided-transport--labels .guided-transport__label--text { position: static; transform: none; background: none; border: 0; padding: 0; font-size: inherit; color: inherit; pointer-events: auto; }
+.guided-transport .guided-transport__label--text {
+  display: inline;
+}
+
+.guided-transport--labels .guided-transport__label--text {
+  position: static;
+  transform: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  pointer-events: auto;
+}
 
 /* Stage back/forward arrows sit in the controls row, icon-only. */
-.guided-learning__controls .guided-stage-arrow { min-width: 42px; min-height: 42px; padding: 0; justify-content: center; }
+.guided-learning__controls .guided-stage-arrow {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+  justify-content: center;
+}
+
 /* Learning step: half size, raised like an exponent. */
-.guided-learning .guided-step-count { font-size: 50%; vertical-align: super; line-height: 1; white-space: nowrap; }
+.guided-learning .guided-step-count {
+  font-size: 50%;
+  vertical-align: super;
+  line-height: 1;
+  white-space: nowrap;
+}
 
 /* The stage bar sits in the grid's chain row through its own slot, so the grid places it on purpose. */
-.guided-learning__chain-slot { grid-area: chain; min-width: 0; }
+.guided-learning__chain-slot {
+  grid-area: chain;
+  min-width: 0;
+}
 
 /* Info toggle: a small plain icon in the top-right corner of the playback row, with no box or fill. */
-.guided-transport .guided-transport__info { position: absolute; top: -8px; right: -8px; width: 8px; height: 8px; min-width: 0; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-dim, #64748b); font-size: 7px; line-height: 8px; }
-.guided-transport .guided-transport__info[aria-pressed=true] { background: transparent; color: var(--primary, #7c3aed); }
+.guided-transport .guided-transport__info {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 8px;
+  height: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim, #64748b);
+  font-size: 7px;
+  line-height: 8px;
+}
+
+.guided-transport .guided-transport__info[aria-pressed=true] {
+  background: transparent;
+  color: var(--primary, #7c3aed);
+}
 
 /* Override the playback-row button sizes (the info toggle also has aria-pressed, which set a 42px minimum). */
-.guided-learning .guided-transport button.guided-transport__info { width: 8px; height: 8px; min-width: 8px; min-height: 8px; max-width: 8px; max-height: 8px; padding: 0; margin: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-dim, #64748b); font-size: 7px; line-height: 8px; }
-.guided-learning .guided-transport button.guided-transport__info[aria-pressed=true] { background: transparent; color: var(--primary, #7c3aed); }
+.guided-learning .guided-transport button.guided-transport__info {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  min-height: 8px;
+  max-width: 8px;
+  max-height: 8px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim, #64748b);
+  font-size: 7px;
+  line-height: 8px;
+}
+
+.guided-learning .guided-transport button.guided-transport__info[aria-pressed=true] {
+  background: transparent;
+  color: var(--primary, #7c3aed);
+}
 
 /* Playback controls container: rounded-square corners. */
-.guided-learning__controls { border-radius: 12px; }
+.guided-learning__controls {
+  border-radius: 12px;
+}
 
 
 /* The stage nav and the approach selector: one full-width row of the split grid, stacked tightly. */
-.guided-learning__pipeline { grid-area: chain; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.guided-learning--split>.guided-learning__pipeline { grid-area: chain; }
+.guided-learning__pipeline {
+  grid-area: chain;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guided-learning--split>.guided-learning__pipeline {
+  grid-area: chain;
+}
