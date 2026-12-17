@@ -70,7 +70,7 @@ export default function MoveMenu({ title, disabled = false, disabledReason, targ
         disabled={disabled || targets.length === 0}
         onClick={() => setOpen((v) => !v)}
       >
-        Move <span aria-hidden="true">▾</span>
+        <span aria-hidden="true">💠</span> <span aria-hidden="true">▾</span>
       </button>
       {open && pos && createPortal(
         <div ref={popover} className="dock-move-popover" role="dialog" aria-label={`Move ${title}`} style={pos}>

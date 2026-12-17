@@ -26,7 +26,7 @@ export function VisualizationSettings({ supportedControls } = {}) {
   const mountedControls=new Set(Object.values(families).flatMap(family=>FAMILY_CONTRACTS[family]?.controls??[]));
   const available = key => key === 'explanation' || !supportedControls || supportedControls.includes(key) || mountedControls.has(key);
   if (!update) return null;
-  return <><button ref={trigger} type="button" aria-label="Visualization settings" onClick={() => dialog.current.showModal()}>⚙ Visual settings</button>
+  return <><button ref={trigger} type="button" aria-label="Visualization settings" onClick={() => dialog.current.showModal()}><span aria-hidden="true">🔦</span></button>
     <dialog className="viz2-settings" ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="viz2-settings-title"
       onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
       <div className="viz2-settings__inner">
