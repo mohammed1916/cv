@@ -223,6 +223,8 @@
 /* Shown only after the page scrolls past the hero: it leaves the flow and pins to the top, and its slot keeps the space. */
 .learning-topbar.is-docked { position: fixed; top: 0; left: 0; right: 0; margin: 0; box-shadow: 0 8px 24px #0f172a1f; }
 .learning-topbar.is-docked .learning-preview { margin: 0 auto; padding: 6px 0 10px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+/* Dividing line between the utilities row and the topic preview row when docked. */
+.learning-topbar.is-docked .learning-topbar-row { border-bottom: 1px solid var(--border, #E2E8F0); }
 @media (max-width: 680px) {
   .learning-topbar { margin-bottom: 12px; }
   .learning-topbar-row { min-height: 0; padding: 10px 0 4px; }

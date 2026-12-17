@@ -1,6 +1,6 @@
 import authoredExamples0 from '../../config/examples/collection--593.js';
 
-import Story from '../families/sequenceStories/SequenceStory';
+import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedWorkspace';
 import { definitions } from '../families/collectionStories/definitionGroups/squirrelAndSquareBatch.js';
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
@@ -18,5 +18,5 @@ const definition = {
     return { ...trace, frames: trace.frames.map(frame => ({ ...frame, activeLine: familyLine(frame) })) };
   },
 };
-function Visualizer() { return <Story definition={definition} />; }
+function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
 export default withProblemStory(Visualizer, storyGuide);
