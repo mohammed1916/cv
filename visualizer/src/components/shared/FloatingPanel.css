@@ -51,9 +51,9 @@
   display: flex;
   align-items: center;
 
-  gap: 10px;
+  gap: 6px;
 
-  padding: 8px 12px;
+  padding: 3px 8px;
 
   border-bottom:
     1px solid var(--border);
@@ -191,18 +191,18 @@
 }
 
 .floating-panel-body {
-  padding: 10px;
+  padding: 6px;
 
   /* Header only: the zoom slider overlays the bottom edge when shown. */
   height:
-    calc(100% - 42px);
+    calc(100% - 28px);
 
   overflow: auto;
 }
 
 .floating-panel:not(.has-size-control) .floating-panel-body {
   height:
-    calc(100% - 42px);
+    calc(100% - 28px);
 }
 
 .floating-panel.has-size-control .floating-panel-body {
