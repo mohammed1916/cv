@@ -50,3 +50,18 @@ Thumbs.db
 
 ._*
 visualizer/.env.development
+
+# Claude Code local state and scratch (kept on disk, not in git)
+.claude/
+.playwright-mcp/
+scratchpad/
+*.tmp
+
+# Video / audio / captions generated for promos (kept on disk)
+*.mp3
+*.srt
+_imported-from-vid/
+
+# Python artifacts not needed in git
+*.pyi
+.ipynb_checkpoints/
