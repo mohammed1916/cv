@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Fast and slow pointers",
-      "text": "Move one pointer two steps and another one step; the slow one ends in the middle.",
-      "subpatterns": []
+      "text": "Move one pointer two steps and another one step at a time, so the slow pointer ends at the middle when the fast one runs out.",
+      "subpatterns": [
+        {
+          "name": "Second middle choice",
+          "text": "Stopping when fast or its next is null returns the second middle for even lengths."
+        }
+      ]
     },
     {
       "name": "Single pass",
-      "text": "No length count is needed beforehand.",
-      "subpatterns": []
+      "text": "No length count is needed beforehand because the two pointer speeds encode the halfway position automatically.",
+      "subpatterns": [
+        {
+          "name": "Count then walk alternative",
+          "text": "Counting the length first and walking half of it also works with two passes."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Count length",
-      "text": "Two passes."
+      "name": "Count the length",
+      "text": "Measuring the list and then walking halfway is simple but needs two passes."
     },
     {
-      "name": "Fast slow",
-      "text": "Single pass."
+      "name": "Fast and slow pointers",
+      "text": "Moving two pointers at different speeds finds the middle in a single pass."
     }
   ]
 }

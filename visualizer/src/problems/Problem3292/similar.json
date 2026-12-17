@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3292",
+  "similar": [
+    {
+      "number": 3291,
+      "title": "Minimum Number of Valid Strings to Form Target I",
+      "relation": "variation_of",
+      "pattern": "same task with larger input"
+    },
+    {
+      "number": 28,
+      "title": "Find the Index of the First Occurrence in a String",
+      "relation": "similar_to",
+      "pattern": "linear string matching"
+    }
+  ]
+}

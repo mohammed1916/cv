@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3460",
+  "patterns": [
+    {
+      "name": "Two pointers with one skip",
+      "text": "Advance pointers in both strings while characters match, and on the first mismatch spend the single allowed removal by skipping a character in the first string.",
+      "subpatterns": [
+        {
+          "name": "Skip budget flag",
+          "text": "A boolean records whether the removal has already been used."
+        }
+      ]
+    },
+    {
+      "name": "Prefix length tracking",
+      "text": "The answer is the count of matched characters from the second string at the moment matching stops.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every removal",
+      "text": "Removing each position and recomputing the prefix is quadratic."
+    },
+    {
+      "name": "Greedy single pass",
+      "text": "Only the first mismatch matters, so skipping there once gives the optimum in linear time."
+    }
+  ]
+}

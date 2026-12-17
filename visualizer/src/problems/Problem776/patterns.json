@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Recursive split",
-      "text": "Split a subtree into <= and > parts and reattach one half to the root.",
-      "subpatterns": []
+      "text": "Split a binary search tree around the target by recursing only into the side that straddles it, then reattaching one returned half to the current root.",
+      "subpatterns": [
+        {
+          "name": "Left-or-right recursion",
+          "text": "When the root is at most the target, split its right subtree and hang the smaller half back as the new right child."
+        },
+        {
+          "name": "Pair of roots return",
+          "text": "Each call returns the roots of the at-most part and the greater part so the parent can reconnect them."
+        }
+      ]
     },
     {
       "name": "BST ordering",
-      "text": "Value comparison decides which side to descend.",
-      "subpatterns": []
+      "text": "Comparing each node's value with the target decides which side to descend, so only one root-to-leaf path is visited.",
+      "subpatterns": [
+        {
+          "name": "Height-bounded work",
+          "text": "The split touches one node per level, giving time proportional to the tree height."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Collect and rebuild",
-      "text": "Rebuilding trees from values is wasteful."
+      "text": "Gathering every value and building two new trees works but discards the existing structure and costs extra memory."
     },
     {
       "name": "Recursive split",
-      "text": "Split the subtree on the side that straddles the target."
+      "text": "Recursing only into the subtree that crosses the target splits the tree while reusing all existing nodes."
     },
     {
       "name": "Reattach",
-      "text": "Hook the returned halves to keep BST order."
+      "text": "Hooking the returned half back onto the current root keeps both resulting trees valid binary search trees."
     }
   ]
 }

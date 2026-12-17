@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3228",
+  "patterns": [
+    {
+      "name": "Greedy counting scan",
+      "text": "Each block of zeros forces every one seen before it to perform one move, so add the running count of ones whenever a new zero block begins.",
+      "subpatterns": [
+        {
+          "name": "Block boundary",
+          "text": "Trigger the addition only at a one followed by a zero so a run of zeros is counted once."
+        },
+        {
+          "name": "Running ones",
+          "text": "Keep a counter of ones seen so far as the payoff for each boundary."
+        }
+      ]
+    },
+    {
+      "name": "Maximise by ordering",
+      "text": "Moving the leftmost ones first maximises total operations because each one stops at every gap instead of merging early."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate moves",
+      "text": "Repeatedly perform a move on the string, which can take quadratic time or worse."
+    },
+    {
+      "name": "Count per one",
+      "text": "Observe each one moves once per distinct zero block to its right."
+    },
+    {
+      "name": "Single pass",
+      "text": "Accumulate the ones counter at each zero-block start in one left-to-right scan."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3443",
+  "patterns": [
+    {
+      "name": "Fix target quadrant",
+      "text": "Try each of the four diagonal directions and count moves that help or hurt toward it.",
+      "subpatterns": [
+        {
+          "name": "Convert bad moves",
+          "text": "Each of up to k changes turns a harmful step into a helpful one, adding two to the distance."
+        }
+      ]
+    },
+    {
+      "name": "Prefix simulation",
+      "text": "The maximum may occur midway, so the distance is evaluated after every step."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all change sets",
+      "text": "Choosing which moves to change is exponential."
+    },
+    {
+      "name": "Per-prefix bound",
+      "text": "At each step, distance is |x|+|y| plus twice the number of changes, capped by steps taken."
+    },
+    {
+      "name": "Take the running maximum",
+      "text": "Evaluating that capped bound at every prefix gives the answer in linear time."
+    }
+  ]
+}

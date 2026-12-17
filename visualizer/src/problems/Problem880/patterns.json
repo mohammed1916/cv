@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Track decoded length",
-      "text": "Compute the full decoded length without building the string.",
-      "subpatterns": []
+      "text": "Scan forward computing how long the decoded text would be, multiplying on digits and adding one on letters. The string itself is never built, which matters because it can be astronomically long.",
+      "subpatterns": [
+        {
+          "name": "Stop at target",
+          "text": "The forward scan can stop as soon as the length reaches the requested index."
+        }
+      ]
     },
     {
       "name": "Reverse walk with modulo",
-      "text": "Walk backwards, shrinking the length and reducing the index modulo it until a letter matches.",
-      "subpatterns": []
+      "text": "Walk backwards through the encoding, reducing the index modulo the current length and dividing the length on digits. When the reduced index is zero on a letter, that letter is the answer.",
+      "subpatterns": [
+        {
+          "name": "Repeated block folding",
+          "text": "A digit means the text is copies of a shorter block, so the index folds into that block by modulo."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Expand string",
-      "text": "Too large."
+      "text": "Building the decoded string directly fails because its length can exceed any memory limit."
     },
     {
       "name": "Track length",
-      "text": "Compute size."
+      "text": "Computing only the running decoded length shows where the target lands without storing characters."
     },
     {
-      "name": "Reverse",
-      "text": "Use modulo."
+      "name": "Reverse with modulo",
+      "text": "Undoing each step backwards and folding the index by modulo isolates the exact source letter."
     }
   ]
 }

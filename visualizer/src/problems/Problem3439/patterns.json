@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3439",
+  "patterns": [
+    {
+      "name": "Gap array",
+      "text": "Free time is represented as the gaps before, between and after meetings.",
+      "subpatterns": [
+        {
+          "name": "Merging k+1 gaps",
+          "text": "Moving k consecutive meetings merges k+1 adjacent gaps into one block."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window",
+      "text": "A window of k+1 consecutive gaps is slid across the array, tracking the maximum sum."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try moving meetings",
+      "text": "Simulating moves directly is complex and slow."
+    },
+    {
+      "name": "Convert to gaps",
+      "text": "Rewriting the schedule as gaps shows moving meetings only merges neighbours."
+    },
+    {
+      "name": "Fixed window sum",
+      "text": "A sliding sum over k+1 gaps gives the best free block in linear time."
+    }
+  ]
+}

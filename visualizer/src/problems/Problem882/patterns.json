@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Dijkstra",
-      "text": "Compute the remaining moves budget at every original node.",
-      "subpatterns": []
+      "text": "Treat each subdivided edge as a weighted edge of length count plus one and run Dijkstra from node zero. The result gives, for each original node, the fewest moves needed to reach it within the budget.",
+      "subpatterns": [
+        {
+          "name": "Leftover budget",
+          "text": "Moves remaining at a node equal the budget minus its shortest distance, when positive."
+        }
+      ]
     },
     {
       "name": "Edge coverage",
-      "text": "Count new nodes on each edge as the min of edge size and leftover moves from both ends.",
+      "text": "For each edge, new nodes reachable equal the minimum of the edge's node count and the leftover moves from both endpoints combined. This counts inner nodes once even when both ends reach into the edge.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Dijkstra",
-      "text": "Find distances."
+      "name": "Expand subdivided graph",
+      "text": "Materialising every inserted node and running BFS works but can create far too many nodes."
     },
     {
-      "name": "Edge cover",
-      "text": "Count nodes on edges."
+      "name": "Dijkstra on weighted edges",
+      "text": "Using edge weights instead of explicit nodes keeps the graph small while finding reach distances."
+    },
+    {
+      "name": "Count edge coverage",
+      "text": "Combining leftover moves from both endpoints, capped by edge size, counts the inner nodes reached."
     }
   ]
 }

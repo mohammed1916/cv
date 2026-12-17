@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3244",
+  "patterns": [
+    {
+      "name": "Interval removal",
+      "text": "Shortcuts never cross, so each accepted edge removes the intermediate nodes and the path length equals the remaining node count minus one.",
+      "subpatterns": [
+        {
+          "name": "Ordered set",
+          "text": "Keep remaining nodes in an ordered set and delete the range strictly inside each query."
+        },
+        {
+          "name": "Nested shortcuts",
+          "text": "A query inside an already removed range is ignored."
+        }
+      ]
+    },
+    {
+      "name": "Amortised deletion",
+      "text": "Each node is deleted at most once, so total work is near linear across all queries."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS per query",
+      "text": "Rerunning BFS after every query is too slow at this scale."
+    },
+    {
+      "name": "Non-crossing insight",
+      "text": "Use the guarantee that shortcuts nest or are disjoint."
+    },
+    {
+      "name": "Delete inner nodes",
+      "text": "Remove skipped nodes from a set or next-pointer map and report its size."
+    }
+  ]
+}

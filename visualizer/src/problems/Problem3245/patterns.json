@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3245",
+  "patterns": [
+    {
+      "name": "Circular run lengths",
+      "text": "Break the circle into maximal alternating runs; a run of length L contains L-k+1 groups of size k.",
+      "subpatterns": [
+        {
+          "name": "Wrap-around",
+          "text": "Handle the circle by merging the first and last runs or treating an all-alternating circle specially."
+        }
+      ]
+    },
+    {
+      "name": "Fenwick over run lengths",
+      "text": "Keep two Fenwick trees with counts and sums of run lengths so a query for k sums max(0, L-k+1) quickly.",
+      "subpatterns": [
+        {
+          "name": "Ordered boundaries",
+          "text": "Store break positions in an ordered set so a colour update splits or merges at most two runs."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per query",
+      "text": "Scanning the whole circle for each query is too slow."
+    },
+    {
+      "name": "Run decomposition",
+      "text": "Express the answer through run lengths."
+    },
+    {
+      "name": "Fenwick sums",
+      "text": "Aggregate counts and sums of lengths at least k with Fenwick trees."
+    },
+    {
+      "name": "Dynamic updates",
+      "text": "Update boundaries in an ordered set and adjust the trees for split and merged runs."
+    }
+  ]
+}

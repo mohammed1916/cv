@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "BFS over routes",
-      "text": "Treat routes as nodes; stops connect routes.",
-      "subpatterns": []
+      "text": "Treat each bus route as a node connected to routes sharing a stop, and BFS from routes containing the source so each level is one more bus.",
+      "subpatterns": [
+        {
+          "name": "Stop-to-routes index",
+          "text": "Build a map from stop to the list of routes passing through it to find neighbours quickly."
+        }
+      ]
     },
     {
       "name": "Expand each route once",
-      "text": "Mark routes visited to avoid repeated scans.",
+      "text": "Mark routes and stops as visited so every route's stop list is scanned at most once.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "BFS over stops",
-      "text": "Stop-level BFS revisits routes."
+      "text": "Stop-level BFS with bus counts revisits the same route through many stops and is slow."
     },
     {
       "name": "BFS over routes",
-      "text": "Each bus ride is one level."
+      "text": "Counting levels by route makes each BFS layer equal to taking one more bus."
     },
     {
       "name": "Expand once",
-      "text": "Mark routes used to avoid repeats."
+      "text": "Marking routes as used prevents rescanning long stop lists and keeps the search linear in input size."
     }
   ]
 }

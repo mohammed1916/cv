@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3320",
+  "patterns": [
+    {
+      "name": "DP over round, last move and score difference",
+      "text": "The state stores the round index, Bob's previous creature and the running score difference, counting ways where consecutive moves differ.",
+      "subpatterns": [
+        {
+          "name": "Offset score difference",
+          "text": "The difference is shifted by n so negative scores index into an array."
+        },
+        {
+          "name": "Rolling rounds",
+          "text": "Only the previous round's table is needed, reducing memory."
+        }
+      ]
+    },
+    {
+      "name": "Pairwise win rules",
+      "text": "A small function scores each round as plus one, minus one or zero depending on which creature beats which.",
+      "subpatterns": []
+    },
+    {
+      "name": "Final positive count",
+      "text": "The answer sums all end states with a strictly positive difference modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all sequences",
+      "text": "Trying every move sequence for Bob is exponential."
+    },
+    {
+      "name": "Track the last move",
+      "text": "Including the previous move in the state enforces the no-repeat rule."
+    },
+    {
+      "name": "Add score difference to the state",
+      "text": "A table over difference values counts wins in quadratic time with rolling arrays."
+    }
+  ]
+}

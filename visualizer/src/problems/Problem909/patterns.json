@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "BFS on squares",
-      "text": "Each roll gives up to six edges; BFS yields the fewest moves.",
-      "subpatterns": []
+      "text": "Treat each square as a node with up to six edges from a dice roll, so breadth-first search gives the fewest moves.",
+      "subpatterns": [
+        {
+          "name": "Follow jumps immediately",
+          "text": "When a roll lands on a snake or ladder, enqueue the destination, not the landing square."
+        },
+        {
+          "name": "Visited per square",
+          "text": "Mark squares visited once because the first arrival is always the shortest."
+        }
+      ]
     },
     {
       "name": "Boustrophedon mapping",
-      "text": "Convert a square number to row and column accounting for alternating direction.",
-      "subpatterns": []
+      "text": "Convert a square number to a row and column, counting rows from the bottom and reversing direction on alternate rows.",
+      "subpatterns": [
+        {
+          "name": "Flatten first",
+          "text": "Precomputing a one-dimensional array of jump targets removes mapping from the BFS loop."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Search",
-      "text": "Plain BFS."
+      "name": "Greedy rolls",
+      "text": "Always taking the largest roll or ladder fails because snakes and ladders reshape distances."
     },
     {
-      "name": "Mapping",
-      "text": "Convert board."
+      "name": "Plain BFS",
+      "text": "Breadth-first search over squares finds the minimum moves since every roll costs one."
+    },
+    {
+      "name": "Correct mapping",
+      "text": "Mapping the alternating-direction board correctly, including following each jump once, makes the BFS accurate."
     }
   ]
 }

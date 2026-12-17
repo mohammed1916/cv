@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Two-coloring BFS/DFS",
-      "text": "Color neighbors opposite; a conflict means not bipartite.",
-      "subpatterns": []
+      "text": "Assign each node a colour and give every neighbour the opposite colour; meeting an edge with matching colours proves the graph is not bipartite.",
+      "subpatterns": [
+        {
+          "name": "BFS layers",
+          "text": "Colour by alternating breadth-first layers from a start node."
+        },
+        {
+          "name": "Union-find alternative",
+          "text": "Union all neighbours of a node together and fail if a node joins its own neighbour's set."
+        }
+      ]
     },
     {
       "name": "Handle components",
-      "text": "Start a new coloring from every uncolored node.",
+      "text": "The graph may be disconnected, so start a fresh colouring from every node still uncoloured.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Guess colours",
-      "text": "Arbitrary assignment fails."
+      "text": "Assigning colours arbitrarily can fail even on bipartite graphs, so a systematic rule is needed."
     },
     {
       "name": "Two-colour BFS",
-      "text": "Colour neighbours opposite and detect conflicts."
+      "text": "Propagating opposite colours along edges detects any odd cycle as a conflict."
     },
     {
       "name": "Every component",
-      "text": "Start a search from each uncoloured node."
+      "text": "Restarting the search from each uncoloured node ensures disconnected parts are also checked."
     }
   ]
 }

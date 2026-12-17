@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3491",
+  "patterns": [
+    {
+      "name": "Sort and compare neighbours",
+      "text": "After lexicographic sorting, if any string is a prefix of another, it is a prefix of its immediate successor.",
+      "subpatterns": [
+        {
+          "name": "Adjacent check",
+          "text": "Only compare each string with the next one using a startsWith test."
+        }
+      ]
+    },
+    {
+      "name": "Trie insertion",
+      "text": "Insert numbers into a trie and report a conflict when passing an end marker or ending on an existing path."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Comparing every pair is quadratic in the number of strings."
+    },
+    {
+      "name": "Sort first",
+      "text": "Sorting places any prefix directly before a word it prefixes."
+    },
+    {
+      "name": "Trie alternative",
+      "text": "A trie detects conflicts during insertion without sorting."
+    }
+  ]
+}

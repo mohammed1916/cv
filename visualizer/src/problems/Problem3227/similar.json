@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3227",
+  "similar": [
+    {
+      "number": 1025,
+      "title": "Divisor Game",
+      "relation": "similar_to",
+      "pattern": "game whose winner follows from a simple invariant"
+    }
+  ]
+}

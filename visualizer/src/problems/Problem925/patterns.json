@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Two pointers",
-      "text": "Match runs of equal characters in both strings.",
-      "subpatterns": []
+      "text": "Walk the name and the typed string together, matching runs of equal characters.",
+      "subpatterns": [
+        {
+          "name": "Extra repeats",
+          "text": "A typed character may match the previous character as a long press."
+        }
+      ]
     },
     {
       "name": "Run length check",
-      "text": "The typed run must be at least as long as the name run.",
-      "subpatterns": []
+      "text": "Compress both strings into runs; letters must match and each typed run must be at least as long as the name run.",
+      "subpatterns": [
+        {
+          "name": "Run count equality",
+          "text": "Both strings must have the same number of runs."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Compare",
-      "text": "Check chars."
+      "name": "Character compare",
+      "text": "Comparing characters one-to-one fails as soon as a key is held."
     },
     {
-      "name": "Runs",
-      "text": "Two pointers."
+      "name": "Pointer with repeats",
+      "text": "Allowing typed characters to repeat the previous one handles long presses."
+    },
+    {
+      "name": "Run comparison",
+      "text": "Comparing run letters and lengths makes the check explicit and robust."
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3378",
+  "patterns": [
+    {
+      "name": "Union-find over multiples",
+      "text": "Each value is joined to its multiples up to the threshold, so any two numbers whose LCM fits share a common multiple node.",
+      "subpatterns": [
+        {
+          "name": "Harmonic enumeration",
+          "text": "Walking multiples of each value costs threshold over value, summing to a harmonic bound."
+        },
+        {
+          "name": "Threshold as hub",
+          "text": "A number's multiples not exceeding the threshold act as connector nodes between values."
+        }
+      ]
+    },
+    {
+      "name": "Isolated large values",
+      "text": "Values greater than the threshold cannot pair with anything, so each counts as its own component without entering the structure."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Computing LCM for every pair is quadratic and too slow for large arrays."
+    },
+    {
+      "name": "Connect through multiples",
+      "text": "Unioning each value with its multiples finds pairs whose LCM is within the bound without testing pairs."
+    },
+    {
+      "name": "Count roots plus big values",
+      "text": "Counting distinct roots among present values and adding the out-of-range ones gives the answer."
+    }
+  ]
+}

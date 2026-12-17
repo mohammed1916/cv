@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3253",
+  "patterns": [
+    {
+      "name": "Prefix dynamic programming",
+      "text": "Let the best cost to build each prefix be the minimum over words that end exactly at that position plus the cost of the prefix before it.",
+      "subpatterns": [
+        {
+          "name": "Forward relaxation",
+          "text": "From every reachable prefix, try appending each word that matches next."
+        },
+        {
+          "name": "Unreachable sentinel",
+          "text": "Infinity marks prefixes no word combination can produce."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate word pruning",
+      "text": "Keep only the cheapest cost for each distinct word since identical strings are interchangeable."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive search",
+      "text": "Trying every word at every position repeats the same suffixes many times."
+    },
+    {
+      "name": "Memoise by index",
+      "text": "Caching the best cost per start index removes repeated subproblems."
+    },
+    {
+      "name": "Bottom-up table with cheapest words",
+      "text": "An iterative table over prefixes with deduplicated word costs is simple and fast enough here."
+    }
+  ]
+}

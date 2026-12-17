@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3399",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Feasibility of a maximum run length is monotone, so the smallest feasible limit is found by binary search.",
+      "subpatterns": [
+        {
+          "name": "Run-length feasibility",
+          "text": "Summing the flips needed per run and comparing with the budget decides each candidate."
+        }
+      ]
+    },
+    {
+      "name": "Run-length encoding",
+      "text": "Compressing the string into run lengths once makes each feasibility check linear in the number of runs."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear scan of limits",
+      "text": "Trying every limit costs quadratic time for long strings."
+    },
+    {
+      "name": "Binary search with run counts",
+      "text": "Each check sums run lengths divided by the limit plus one, giving n log n."
+    },
+    {
+      "name": "Special-case alternation",
+      "text": "A limit of one is checked against both alternating patterns separately."
+    }
+  ]
+}

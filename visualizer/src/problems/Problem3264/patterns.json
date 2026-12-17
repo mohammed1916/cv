@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3264",
+  "patterns": [
+    {
+      "name": "Min-heap simulation",
+      "text": "Keep (value, index) pairs in a min-heap and repeatedly multiply the smallest, which breaks ties by the earliest index.",
+      "subpatterns": [
+        {
+          "name": "Index tie-break",
+          "text": "Storing the index in the heap key picks the first minimum."
+        }
+      ]
+    },
+    {
+      "name": "Direct scan alternative",
+      "text": "For tiny inputs, scanning for the first minimum each step is equally clear."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan each operation",
+      "text": "Finding the minimum by scanning costs n per step, fine for small limits."
+    },
+    {
+      "name": "Heap of pairs",
+      "text": "A heap reduces each step to logarithmic time."
+    }
+  ]
+}

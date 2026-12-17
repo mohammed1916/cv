@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3453",
+  "patterns": [
+    {
+      "name": "Binary search on a real answer",
+      "text": "The area below a horizontal line grows monotonically with its height, so a line balancing the two halves can be found by bisection.",
+      "subpatterns": [
+        {
+          "name": "Fixed iteration count",
+          "text": "Running a set number of halvings gives the required precision without epsilon loops."
+        }
+      ]
+    },
+    {
+      "name": "Piecewise area accumulation",
+      "text": "For a candidate height, each square contributes its side times the clipped height below the line, with overlaps counted repeatedly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Evaluate area below a line",
+      "text": "Write a function that sums each square's clipped contribution for a given height."
+    },
+    {
+      "name": "Bisect on height",
+      "text": "Because that function is monotone, binary search narrows to the minimum balancing height."
+    },
+    {
+      "name": "Sweep events alternative",
+      "text": "Sorting square edges lets you find the exact height with a linear scan over slopes instead of bisection."
+    }
+  ]
+}

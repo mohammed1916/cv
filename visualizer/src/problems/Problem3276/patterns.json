@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3276",
+  "patterns": [
+    {
+      "name": "Bitmask DP over rows",
+      "text": "Process distinct cell values in decreasing order and keep a mask of rows already used, so each value is taken from at most one unused row.",
+      "subpatterns": [
+        {
+          "name": "Value-major iteration",
+          "text": "Grouping cells by value guarantees each chosen value is unique without extra bookkeeping."
+        },
+        {
+          "name": "Skip transition",
+          "text": "Every value may also be skipped, leaving the row mask unchanged."
+        }
+      ]
+    },
+    {
+      "name": "Value to rows index",
+      "text": "Build a map from each value to the set of rows containing it, which turns the grid into a bipartite value-row choice."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every selection",
+      "text": "Brute force over choices of one cell per row explodes exponentially and also ignores the distinct-value rule."
+    },
+    {
+      "name": "Group by value",
+      "text": "Indexing rows by value shows that distinctness is enforced by visiting each value once."
+    },
+    {
+      "name": "Mask of used rows",
+      "text": "Since there are few rows, a bitmask records exactly which rows are taken and enables memoisation."
+    },
+    {
+      "name": "Memoised value-mask DP",
+      "text": "The state of value index and row mask gives the best score in polynomial times exponential-in-rows time."
+    }
+  ]
+}

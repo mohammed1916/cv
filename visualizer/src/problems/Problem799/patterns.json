@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Overflow propagation",
-      "text": "Pour all into the top, split excess half to each child.",
-      "subpatterns": []
+      "text": "Pour everything into the top glass and pass any amount above one cup half to each glass below.",
+      "subpatterns": [
+        {
+          "name": "Excess split",
+          "text": "Only the overflow beyond one cup moves down, divided evenly between two children."
+        }
+      ]
     },
     {
       "name": "Row DP",
-      "text": "Keep only the current row of amounts.",
+      "text": "Keep only the current row of amounts while computing the next, then cap the queried glass at one.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Simulate pours",
-      "text": "Pour glass by glass is too slow."
+      "text": "Pouring one cup at a time is far too slow for large amounts."
     },
     {
       "name": "Overflow propagation",
-      "text": "Pass extra to children row by row."
+      "text": "Pouring the total at once and pushing excess row by row computes all amounts directly."
     },
     {
       "name": "Row DP",
-      "text": "Keep one row at a time."
+      "text": "Keeping one row at a time reduces memory to the size of a row."
     }
   ]
 }

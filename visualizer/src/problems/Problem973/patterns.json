@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Bounded max-heap",
-      "text": "Keep k nearest points, evicting the farthest when size exceeds k.",
-      "subpatterns": []
+      "text": "Keep a heap of the k nearest points keyed by squared distance, evicting the farthest whenever the heap grows beyond k.",
+      "subpatterns": [
+        {
+          "name": "Squared distance",
+          "text": "Comparing squared distances avoids square roots while preserving order."
+        }
+      ]
     },
     {
       "name": "Quickselect",
-      "text": "Partition by squared distance in expected linear time.",
-      "subpatterns": []
+      "text": "Partition the points around a pivot distance until the first k positions hold the nearest points, in expected linear time.",
+      "subpatterns": [
+        {
+          "name": "Random pivot",
+          "text": "Choosing the pivot randomly keeps the expected running time linear despite adversarial order."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort all points",
-      "text": "Full sorting."
+      "text": "Sorting every point by distance works but spends n log n time ordering points that are not returned."
     },
     {
       "name": "Bounded heap",
-      "text": "Keep k closest."
+      "text": "A size-k heap keeps only candidates, giving n log k time and suiting streaming input."
     },
     {
       "name": "Quickselect",
-      "text": "Linear average."
+      "text": "Partitioning by distance finds the k nearest in expected linear time without fully sorting."
     }
   ]
 }

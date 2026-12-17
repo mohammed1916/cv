@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Line counters",
-      "text": "Count lamps per row, column, diagonal and anti-diagonal in hash maps.",
-      "subpatterns": []
+      "text": "Store lamp counts per row, column, diagonal and anti-diagonal in hash maps so a cell is lit if any of its four lines has a positive count.",
+      "subpatterns": [
+        {
+          "name": "Diagonal keys",
+          "text": "Use row minus column for diagonals and row plus column for anti-diagonals."
+        },
+        {
+          "name": "Deduplicate lamps",
+          "text": "Keep a set of lamp positions so repeated lamps are counted once."
+        }
+      ]
     },
     {
       "name": "Neighborhood turn-off",
-      "text": "After each query remove lamps in the 3x3 block and decrement counters.",
-      "subpatterns": []
+      "text": "After answering a query, remove any lamps in the surrounding three by three block and decrement their four line counters.",
+      "subpatterns": [
+        {
+          "name": "Answer before removal",
+          "text": "The query result is decided before neighbouring lamps are switched off."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all lamps",
-      "text": "Brute."
+      "text": "Testing each query against every lamp is too slow for large lamp lists."
+    },
+    {
+      "name": "Grid array",
+      "text": "Marking lit cells in a full grid is impossible because the grid can be enormous."
     },
     {
       "name": "Line counters",
-      "text": "Track rows and diagonals."
+      "text": "Counting lamps per line answers each query in constant time regardless of grid size."
     },
     {
-      "name": "Turn off",
-      "text": "Neighbours."
+      "name": "Local removal",
+      "text": "Updating counters for only the nine neighbouring cells keeps each query constant time."
     }
   ]
 }

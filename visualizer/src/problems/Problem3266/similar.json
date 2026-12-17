@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3266",
+  "similar": [
+    {
+      "number": 3264,
+      "title": "Final Array State After K Multiplication Operations I",
+      "relation": "variation_of",
+      "pattern": "adds huge k and modular output"
+    }
+  ]
+}

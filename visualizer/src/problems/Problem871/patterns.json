@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Lazy max-heap",
-      "text": "Pass stations and remember their fuel; only refuel when running out, taking the largest seen.",
-      "subpatterns": []
+      "text": "Pass stations while remembering their fuel in a max-heap, and only refuel when the tank runs dry by taking the largest fuel seen so far.",
+      "subpatterns": [
+        {
+          "name": "Retroactive refuelling",
+          "text": "Deciding to stop at a past station later is valid because the order of fuel use does not matter."
+        }
+      ]
     },
     {
       "name": "Reach expansion",
-      "text": "Each refuel extends the reachable distance as far as possible.",
-      "subpatterns": []
+      "text": "Each refuel extends the reachable distance as far as possible, and failing to extend with an empty heap means the target is unreachable.",
+      "subpatterns": [
+        {
+          "name": "DP on stop count",
+          "text": "An alternative tracks the farthest reach for each number of stops."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try stops",
-      "text": "Exponential."
+      "name": "Try every stop subset",
+      "text": "Enumerating which stations to use is exponential."
     },
     {
-      "name": "Heap",
-      "text": "Pick largest fuel."
+      "name": "Reach by stop count",
+      "text": "A table of farthest distance per number of stops is correct but quadratic."
     },
     {
-      "name": "Reach",
-      "text": "Expand range."
+      "name": "Greedy heap of fuel",
+      "text": "Refuelling lazily with the largest passed station gives the fewest stops in n log n time."
     }
   ]
 }

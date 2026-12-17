@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3219",
+  "similar": [
+    {
+      "number": 3218,
+      "title": "Minimum Cost for Cutting Cake I",
+      "relation": "variation_of",
+      "pattern": "small inputs allow DP"
+    }
+  ]
+}

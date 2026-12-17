@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3380",
+  "similar": [
+    {
+      "number": 3382,
+      "title": "Maximum Area Rectangle With Point Constraints II",
+      "relation": "variation_of",
+      "pattern": "same rectangle rule with many more points"
+    },
+    {
+      "number": 939,
+      "title": "Minimum Area Rectangle",
+      "relation": "similar_to",
+      "pattern": "axis-aligned rectangles from a point set"
+    }
+  ]
+}

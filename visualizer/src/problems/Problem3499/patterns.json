@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3499",
+  "patterns": [
+    {
+      "name": "Run-length encoding",
+      "text": "Compress the augmented string into runs so a trade corresponds to merging zero runs around a single one run.",
+      "subpatterns": [
+        {
+          "name": "Augment with ones",
+          "text": "Conceptually wrap the string with ones so boundary runs are treated uniformly."
+        }
+      ]
+    },
+    {
+      "name": "Best adjacent zero pair",
+      "text": "The trade gains the sum of the two zero runs adjacent to a surrounded one block, so add the maximum such sum to the original count of ones."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every trade",
+      "text": "Simulating every possible trade and recounting is quadratic."
+    },
+    {
+      "name": "Group into runs",
+      "text": "Run lengths expose which zero blocks can merge."
+    },
+    {
+      "name": "Max neighbour sum",
+      "text": "Scanning consecutive zero runs gives the best gain in linear time."
+    }
+  ]
+}

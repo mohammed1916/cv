@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Candidate filtering",
-      "text": "Keep only words matching the feedback.",
-      "subpatterns": []
+      "text": "After each guess, keep only the words whose match count against the guess equals the reported feedback.",
+      "subpatterns": [
+        {
+          "name": "Match function",
+          "text": "Count positions where two words share the same letter."
+        }
+      ]
     },
     {
       "name": "Minimax choice",
-      "text": "Pick guesses that shrink the worst-case group.",
-      "subpatterns": []
+      "text": "Choose the guess whose worst-case feedback bucket leaves the fewest candidates, so each guess shrinks the pool reliably.",
+      "subpatterns": [
+        {
+          "name": "Zero-match heuristic",
+          "text": "Prefer words that share at least one letter with many candidates because zero-match replies are often the largest bucket."
+        },
+        {
+          "name": "Bucket sizes",
+          "text": "Group the remaining candidates by their match count with a potential guess and take the largest group."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Random guesses",
-      "text": "Inefficient."
+      "text": "Guessing randomly without using feedback can easily exceed the allowed number of attempts."
     },
     {
       "name": "Filter candidates",
-      "text": "Keep consistent words."
+      "text": "Discarding words inconsistent with feedback shrinks the pool but a bad guess may barely reduce it."
     },
     {
       "name": "Minimax",
-      "text": "Choose best splitting word."
+      "text": "Picking the guess that minimises the largest remaining group guarantees steady progress."
     }
   ]
 }

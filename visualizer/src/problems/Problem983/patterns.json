@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Day-indexed DP",
-      "text": "Cost up to day d is the cheapest of the three passes ending coverage at d.",
-      "subpatterns": []
+      "text": "Let the cost for day d be the cheapest way to cover every travel day up to d, choosing which of the three passes ends its coverage on d.",
+      "subpatterns": [
+        {
+          "name": "Look-back by pass length",
+          "text": "Compare the cost at d-1, d-7 and d-30 each plus the matching pass price."
+        },
+        {
+          "name": "Travel-day indexed DP",
+          "text": "Index states by travel days and use pointers to find the first day outside each pass window."
+        }
+      ]
     },
     {
       "name": "Skip idle days",
-      "text": "Non-travel days inherit the previous cost.",
-      "subpatterns": []
+      "text": "A day with no travel needs no new purchase, so its cost simply copies the previous day's value.",
+      "subpatterns": [
+        {
+          "name": "Clamp negative indices",
+          "text": "Treat look-back days before day one as zero cost so early passes are handled uniformly."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Daily search",
-      "text": "Brute."
+      "name": "Recursive pass choice",
+      "text": "Try buying each pass type at every travel day recursively, which explodes because the same days are re-solved many times."
     },
     {
-      "name": "Day DP",
-      "text": "Min cost per day."
+      "name": "Memoise by day",
+      "text": "Cache the minimum cost from each travel day onward so every state is computed only once."
     },
     {
-      "name": "Skip idle",
-      "text": "Use travel days."
+      "name": "Bottom-up day table",
+      "text": "Fill a table over calendar days, copying idle days and taking the cheapest of three look-backs on travel days."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3404",
+  "similar": [
+    {
+      "number": 2552,
+      "title": "Count Increasing Quadruplets",
+      "relation": "similar_to",
+      "pattern": "Count four-index patterns by fixing middle indices"
+    }
+  ]
+}

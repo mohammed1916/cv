@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3354",
+  "similar": [
+    {
+      "number": 724,
+      "title": "Find Pivot Index",
+      "relation": "similar_to",
+      "pattern": "prefix and suffix sums balanced around a position"
+    }
+  ]
+}

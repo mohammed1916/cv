@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3388",
+  "similar": [
+    {
+      "number": 1977,
+      "title": "Number of Ways to Separate Numbers",
+      "relation": "similar_to",
+      "pattern": "longest common prefix table to compare substrings in constant time"
+    }
+  ]
+}

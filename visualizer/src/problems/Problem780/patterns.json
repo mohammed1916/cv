@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Work backward",
-      "text": "From the target, the larger coordinate must have come from subtracting the smaller.",
-      "subpatterns": []
+      "text": "From the target point the larger coordinate must have been produced by adding the smaller one, so each state has exactly one predecessor.",
+      "subpatterns": [
+        {
+          "name": "Deterministic reverse step",
+          "text": "Subtract the smaller coordinate from the larger one instead of branching forward."
+        }
+      ]
     },
     {
       "name": "Modulo speedup",
-      "text": "Use modulo to skip many repeated subtractions.",
-      "subpatterns": []
+      "text": "Replace long runs of repeated subtraction with a modulo, while checking carefully when one coordinate already equals the start value.",
+      "subpatterns": [
+        {
+          "name": "Boundary check",
+          "text": "When a coordinate matches its start, test whether the other difference is a non-negative multiple of it."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Search forward",
-      "text": "Exploring forward moves branches heavily."
+      "text": "Exploring both forward moves from the start branches exponentially and never terminates cleanly."
     },
     {
       "name": "Work backward",
-      "text": "Only one reverse move is possible from each state."
+      "text": "Reversing the moves leaves only one option per state, turning the search into a straight walk."
     },
     {
       "name": "Modulo jumps",
-      "text": "Replace repeated subtraction with a modulo."
+      "text": "Using modulo skips repeated subtractions so the walk runs in logarithmic steps like the Euclidean algorithm."
     }
   ]
 }

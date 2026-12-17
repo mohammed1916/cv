@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Two pointers",
-      "text": "Move inward skipping non-letters and swap letters.",
-      "subpatterns": []
+      "text": "Move pointers inward from both ends, skipping non-letters, and swap whenever both point at letters.",
+      "subpatterns": [
+        {
+          "name": "Skip non-letters",
+          "text": "Advance each pointer past characters that must stay in place."
+        }
+      ]
     },
     {
       "name": "In-place swap",
-      "text": "Work on a char array.",
-      "subpatterns": []
+      "text": "Work on a mutable character array so letters swap positions without building extra lists.",
+      "subpatterns": [
+        {
+          "name": "Stack alternative",
+          "text": "Pushing letters onto a stack and popping them in letter slots also works with extra space."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Reverse",
-      "text": "Letters only."
+      "name": "Reverse letters separately",
+      "text": "Extracting letters, reversing them and writing them back is clear but uses extra storage."
+    },
+    {
+      "name": "Letter stack",
+      "text": "A stack pops letters in reverse order into letter positions during one rebuild."
     },
     {
       "name": "Two pointers",
-      "text": "Swap."
+      "text": "Swapping from both ends while skipping non-letters finishes in place in one pass."
     }
   ]
 }

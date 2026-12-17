@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Carry propagation",
-      "text": "Add from the last digit, carrying into earlier positions.",
-      "subpatterns": []
+      "text": "Add the integer into the digit array from the last position backwards, keeping a carry that moves into earlier positions.",
+      "subpatterns": [
+        {
+          "name": "Fold k into the carry",
+          "text": "Treat the whole integer as the carry and peel off its last digit at each step."
+        }
+      ]
     },
     {
       "name": "Prepend leftover carry",
-      "text": "Continue while carry remains after the array ends.",
-      "subpatterns": []
+      "text": "When the digit array is exhausted but carry remains, keep emitting its digits at the front of the result.",
+      "subpatterns": [
+        {
+          "name": "Build reversed then flip",
+          "text": "Append digits to a list and reverse once at the end to avoid repeated front insertions."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Convert",
-      "text": "Numbers overflow."
+      "name": "Convert to number",
+      "text": "Turning the array into one integer overflows fixed-width types for long inputs."
     },
     {
-      "name": "Carry",
-      "text": "Add digits."
+      "name": "Digit-wise addition",
+      "text": "Add digit by digit from the end with a carry, exactly like schoolbook addition."
+    },
+    {
+      "name": "Carry absorbs k",
+      "text": "Folding the integer into the carry handles different lengths and leftover digits in one loop."
     }
   ]
 }

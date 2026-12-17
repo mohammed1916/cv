@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3209",
+  "patterns": [
+    {
+      "name": "Distinct AND values per endpoint",
+      "text": "Subarrays ending at i produce at most about log(max) distinct AND results, so keep a map from value to count and update it per element.",
+      "subpatterns": [
+        {
+          "name": "Merge into a counter",
+          "text": "AND each previous value with nums[i], add nums[i] itself, and merge equal results."
+        }
+      ]
+    },
+    {
+      "name": "Monotone AND property",
+      "text": "Extending a subarray leftwards never sets new bits, which also allows a two-pointer or binary search count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Computing the AND of every subarray is quadratic or worse."
+    },
+    {
+      "name": "Exploit bit monotonicity",
+      "text": "AND values only lose bits, so each endpoint has few distinct values."
+    },
+    {
+      "name": "Counter of AND values",
+      "text": "Maintaining a value-to-count map per endpoint yields O(n log max) time."
+    }
+  ]
+}

@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Sorted DP",
-      "text": "dp[x] sums dp[a]*dp[x/a] over divisors a.",
-      "subpatterns": []
+      "text": "Sort the values and let dp[x] be the number of trees rooted at x, equal to one plus the sum of dp[a] times dp[x/a] over factor pairs.",
+      "subpatterns": [
+        {
+          "name": "Ordered children",
+          "text": "Count both orders of a factor pair because left and right children differ."
+        }
+      ]
     },
     {
       "name": "Hash lookups",
-      "text": "Check quotient membership in a map.",
+      "text": "Store values in a map from value to dp so checking whether the quotient exists is constant time.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try trees",
-      "text": "Exponential construction."
+      "text": "Building every possible tree explicitly is exponential."
     },
     {
       "name": "Sorted DP",
-      "text": "Count trees per root in sorted order."
+      "text": "Processing values in sorted order ensures each factor's count is ready before larger roots use it."
     },
     {
       "name": "Hash lookup",
-      "text": "Find factor pairs quickly."
+      "text": "Map lookups for quotients keep the work at quadratic in the number of values."
     }
   ]
 }

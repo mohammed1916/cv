@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Window check",
-      "text": "Check every 3x3 window.",
-      "subpatterns": []
+      "text": "Slide a three by three window across the grid and test each placement independently.",
+      "subpatterns": [
+        {
+          "name": "Row, column and diagonal sums",
+          "text": "Every row, column and both diagonals of the window must share the same total."
+        }
+      ]
     },
     {
       "name": "Fixed properties",
-      "text": "Center must be 5 and values 1..9 distinct.",
-      "subpatterns": []
+      "text": "A valid three by three magic square uses the digits one to nine once each and always has five in the centre.",
+      "subpatterns": [
+        {
+          "name": "Centre filter",
+          "text": "Skip windows whose centre is not five before doing any sums."
+        },
+        {
+          "name": "Distinct digits",
+          "text": "Reject windows with a value outside one to nine or any repeated value."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check windows",
-      "text": "Test every 3x3."
+      "text": "Testing every window with full sum checks works but repeats work on windows that cannot qualify."
     },
     {
       "name": "Fixed properties",
-      "text": "Use magic square rules."
+      "text": "Using the centre-five and distinct one-to-nine facts rejects most windows immediately before the sums."
     }
   ]
 }

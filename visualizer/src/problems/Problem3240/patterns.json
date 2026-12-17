@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "3240",
+  "patterns": [
+    {
+      "name": "Four-cell orbits",
+      "text": "Rows and columns both palindromic tie each cell to its mirrors into groups of four, each resolved by flipping to the majority value.",
+      "subpatterns": [
+        {
+          "name": "Orbit cost",
+          "text": "A group with c ones costs min(c, 4-c) flips."
+        }
+      ]
+    },
+    {
+      "name": "Centre line parity",
+      "text": "Middle rows or columns form pairs, and the total of ones must be divisible by four, adjusted through mismatched pairs or matched one-pairs.",
+      "subpatterns": [
+        {
+          "name": "Mismatched pairs",
+          "text": "Each mismatched pair costs one flip and can be set either way to fix parity."
+        },
+        {
+          "name": "Centre cell",
+          "text": "A central cell in odd-by-odd grids must be zero."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Row-only reasoning",
+      "text": "Fixing rows alone ignores the column and divisibility constraints."
+    },
+    {
+      "name": "Quad groups",
+      "text": "Resolve each four-cell orbit to its majority value."
+    },
+    {
+      "name": "Middle pairs",
+      "text": "Handle middle-line pairs and adjust parity of ones modulo four."
+    },
+    {
+      "name": "Centre cell",
+      "text": "Force any centre cell to zero to finish the minimum."
+    }
+  ]
+}

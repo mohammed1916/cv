@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Leading bit greedy",
-      "text": "Flip any row whose first bit is zero, since the leftmost column dominates the value.",
-      "subpatterns": []
+      "text": "Flip any row whose first bit is zero, since a one in the leftmost column outweighs all remaining bits of that row combined.",
+      "subpatterns": [
+        {
+          "name": "Row normalisation",
+          "text": "After this step every row starts with one, fixing the most significant column."
+        }
+      ]
     },
     {
       "name": "Column majority",
-      "text": "For later columns flip when zeros outnumber ones.",
-      "subpatterns": []
+      "text": "For each later column, flip it when zeros outnumber ones so the column contributes as many set bits as possible.",
+      "subpatterns": [
+        {
+          "name": "Count without flipping",
+          "text": "Compare each bit to the row's first bit to count ones as if rows were already flipped."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try flips",
-      "text": "Exponential."
+      "name": "Try all flip sets",
+      "text": "Exhaustively trying row and column flips is exponential in the grid size."
     },
     {
-      "name": "Leading bit",
-      "text": "Ensure first column ones."
+      "name": "Fix the leading column",
+      "text": "Making every row start with one is always optimal because of binary place value."
     },
     {
-      "name": "Column majority",
-      "text": "Flip columns."
+      "name": "Maximise each column",
+      "text": "Choosing the majority value per column independently then gives the highest total score."
     }
   ]
 }

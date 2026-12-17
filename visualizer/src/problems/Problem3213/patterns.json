@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3213",
+  "patterns": [
+    {
+      "name": "Prefix DP with cheapest words",
+      "text": "dp[i] is the minimum cost to build the first i characters, transitioning with any word that matches at position i.",
+      "subpatterns": [
+        {
+          "name": "Keep cheapest duplicate",
+          "text": "When a word appears several times only its smallest cost is kept."
+        },
+        {
+          "name": "Group by length",
+          "text": "There are few distinct word lengths, so checking each length bounds the transitions."
+        }
+      ]
+    },
+    {
+      "name": "Fast substring matching",
+      "text": "Use string hashing, a trie or Aho-Corasick to test which words match at each position without repeated comparisons.",
+      "subpatterns": [
+        {
+          "name": "Rolling hash",
+          "text": "Precomputed hashes compare a target slice with a word in constant time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive tries",
+      "text": "Trying every word at every position without memo repeats subproblems exponentially."
+    },
+    {
+      "name": "Memoised prefix DP",
+      "text": "Caching the best cost per index removes repetition but naive matching is still slow."
+    },
+    {
+      "name": "Hash by distinct lengths",
+      "text": "Matching via hashes for each distinct word length keeps the total near n sqrt(total length)."
+    }
+  ]
+}

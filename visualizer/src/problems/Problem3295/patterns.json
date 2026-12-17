@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3295",
+  "patterns": [
+    {
+      "name": "Hash set lookup",
+      "text": "Put banned words in a set so each message word is checked in constant time.",
+      "subpatterns": [
+        {
+          "name": "Early exit",
+          "text": "Stop as soon as two banned matches are found."
+        }
+      ]
+    },
+    {
+      "name": "Count with duplicates",
+      "text": "Repeated occurrences of the same banned word each count toward the threshold."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested scan",
+      "text": "Comparing each word to the whole banned list is quadratic."
+    },
+    {
+      "name": "Hash set",
+      "text": "A set gives linear time over both lists."
+    }
+  ]
+}

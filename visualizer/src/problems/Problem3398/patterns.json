@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3398",
+  "patterns": [
+    {
+      "name": "Binary search on longest run",
+      "text": "The answer is monotone: if runs of length L are achievable within the flip budget, longer limits are too.",
+      "subpatterns": [
+        {
+          "name": "Flips per run",
+          "text": "A run of length r needs r divided by L plus one flips to break it into pieces no longer than L."
+        }
+      ]
+    },
+    {
+      "name": "Alternating special case",
+      "text": "A limit of one requires the string to alternate, so the cost is the smaller mismatch count against the two alternating patterns."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every limit",
+      "text": "Checking each limit from one up is fine for short strings but repeats work."
+    },
+    {
+      "name": "Binary search the limit",
+      "text": "Monotonicity lets the feasible limit be found with logarithmically many checks."
+    },
+    {
+      "name": "Handle length one separately",
+      "text": "The run-splitting formula fails for limit one, so alternating patterns are used instead."
+    }
+  ]
+}

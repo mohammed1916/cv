@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "BFS on (position, speed)",
-      "text": "Explore accelerate and reverse with pruning.",
-      "subpatterns": []
+      "text": "Search states of position and speed where each edge is an accelerate or reverse instruction, so the first time the target appears gives the minimum length.",
+      "subpatterns": [
+        {
+          "name": "Bounded positions",
+          "text": "Discard states far beyond twice the target since they can never be optimal."
+        }
+      ]
     },
     {
       "name": "DP on distance",
-      "text": "dp over target using overshoot and undershoot cases.",
-      "subpatterns": []
+      "text": "Let dp[t] be the shortest program for distance t, using runs of accelerations that overshoot then reverse, or stop short, reverse, back up and reverse again.",
+      "subpatterns": [
+        {
+          "name": "Overshoot case",
+          "text": "Use n accelerations to pass t at 2^n-1, reverse, and solve the remaining distance."
+        },
+        {
+          "name": "Undershoot case",
+          "text": "Stop at 2^(n-1)-1, reverse, move back m steps, reverse again, and solve the rest."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate",
-      "text": "Brute moves explode."
+      "text": "Brute-force enumeration of instruction strings grows exponentially with length."
     },
     {
       "name": "BFS on state",
-      "text": "Search position and speed."
+      "text": "Breadth-first search over position and speed finds the shortest sequence with pruning."
     },
     {
       "name": "Distance DP",
-      "text": "Optimise by overshoot cases."
+      "text": "A distance DP over overshoot and undershoot cases reaches the answer in about t log t time."
     }
   ]
 }

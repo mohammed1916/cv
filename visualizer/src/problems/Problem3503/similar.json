@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3503",
+  "similar": [
+    {
+      "number": 3504,
+      "title": "Longest Palindrome After Substring Concatenation II",
+      "relation": "variation_of",
+      "pattern": "same task with longer strings"
+    },
+    {
+      "number": 5,
+      "title": "Longest Palindromic Substring",
+      "relation": "similar_to",
+      "pattern": "center expansion for palindromes"
+    }
+  ]
+}

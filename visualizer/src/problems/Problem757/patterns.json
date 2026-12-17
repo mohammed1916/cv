@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Sort by end",
-      "text": "Sort by right end (ties: larger start first) so picks at the right edge serve the most later intervals.",
-      "subpatterns": []
+      "text": "Sort by right end, with larger start first on ties, so points chosen at the right edge serve as many later intervals as possible.",
+      "subpatterns": [
+        {
+          "name": "Tie order matters",
+          "text": "Larger start first ensures the narrower interval is handled first when ends coincide."
+        }
+      ]
     },
     {
       "name": "Track last two picks",
-      "text": "Keep the two largest chosen points to know how many each interval already contains.",
-      "subpatterns": []
+      "text": "Keep the two largest chosen points to know how many of them each new interval already contains.",
+      "subpatterns": [
+        {
+          "name": "Zero, one or two covered",
+          "text": "Add two right-edge points, one point at the end, or nothing depending on how many picks already lie inside."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Pick many points",
-      "text": "Greedy without ordering wastes picks."
+      "text": "Greedy without a careful order wastes picks on points few intervals share."
     },
     {
       "name": "Sort by end",
-      "text": "Handle intervals that end earliest first."
+      "text": "Handle intervals that end earliest first so right-edge picks help later ones."
     },
     {
       "name": "Track last two",
-      "text": "Add points at the end only when an interval lacks two picks."
+      "text": "Compare the interval start with the last two picks to add zero, one or two new points."
     }
   ]
 }

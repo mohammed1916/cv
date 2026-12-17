@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3407",
+  "patterns": [
+    {
+      "name": "Split on the wildcard",
+      "text": "Cut the pattern at the star into a prefix part and a suffix part that must appear in order.",
+      "subpatterns": [
+        {
+          "name": "Earliest prefix match",
+          "text": "Take the first occurrence of the prefix so the most room remains for the suffix."
+        }
+      ]
+    },
+    {
+      "name": "Ordered substring search",
+      "text": "Look for the suffix only after the end of the chosen prefix occurrence, which also handles empty parts naturally."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every substring",
+      "text": "Checking each substring against the pattern works but is wasteful."
+    },
+    {
+      "name": "Split into two pieces",
+      "text": "The single star means the match is just prefix, anything, then suffix."
+    },
+    {
+      "name": "Greedy earliest placement",
+      "text": "Finding the prefix first then searching for the suffix after it decides the answer in one pass."
+    }
+  ]
+}

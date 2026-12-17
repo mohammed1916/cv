@@ -5,22 +5,36 @@
     {
       "name": "Memoized DFS on DAG",
       "text": "Each node caches the best answer among everything reachable from it so each edge is processed once.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Richer edges",
+          "text": "Orient edges from a person to those known to have more money, so reachable nodes are all at least as rich."
+        },
+        {
+          "name": "Quietest compare",
+          "text": "A node's answer is the quietest among itself and its neighbours' cached answers."
+        }
+      ]
     },
     {
       "name": "Topological propagation",
       "text": "Process nodes in dependency order and push the best candidate forward along edges.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Kahn order",
+          "text": "Start from the richest people with no richer neighbours and propagate answers to poorer ones."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "DFS each",
-      "text": "Repeated searches."
+      "text": "Running a fresh search from every person repeats the same traversals and is quadratic."
     },
     {
       "name": "Memoised DFS",
-      "text": "Store best answers."
+      "text": "Caching each person's quietest reachable answer lets every edge be examined only once."
     }
   ]
 }

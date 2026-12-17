@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Mark coverage",
-      "text": "Flag every character covered by any keyword match.",
-      "subpatterns": []
+      "text": "Flag every character covered by any keyword occurrence, including overlapping occurrences.",
+      "subpatterns": [
+        {
+          "name": "Longest match per start",
+          "text": "At each index, mark up to the farthest end among keywords that match there."
+        }
+      ]
     },
     {
       "name": "Merge spans",
-      "text": "Wrap maximal runs of flagged characters with tags.",
+      "text": "Wrap maximal runs of flagged characters with a single pair of bold tags so adjacent and overlapping matches merge.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Bold each match",
-      "text": "Wrapping each match separately overlaps tags."
+      "text": "Wrapping each match separately produces overlapping or redundant tags."
     },
     {
       "name": "Coverage marks",
-      "text": "Mark every covered character."
+      "text": "Mark every character covered by some keyword occurrence."
     },
     {
       "name": "Merge spans",
-      "text": "Wrap consecutive marked runs once."
+      "text": "Wrap consecutive marked runs once, opening at a run start and closing at its end."
     }
   ]
 }

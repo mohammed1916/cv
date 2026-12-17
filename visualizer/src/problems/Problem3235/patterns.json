@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3235",
+  "patterns": [
+    {
+      "name": "Barrier connectivity",
+      "text": "The path is blocked exactly when overlapping circles form a chain connecting the top or left edge to the bottom or right edge.",
+      "subpatterns": [
+        {
+          "name": "Union-find",
+          "text": "Union intersecting circles and union circles with the virtual edges they touch."
+        },
+        {
+          "name": "Two virtual nodes",
+          "text": "Merge top and left into one node and bottom and right into another, then test their connection."
+        }
+      ]
+    },
+    {
+      "name": "Circle intersection tests",
+      "text": "Two circles touch when centre distance is at most the radius sum, and care is needed that the intersection lies inside the rectangle.",
+      "subpatterns": [
+        {
+          "name": "Corner coverage",
+          "text": "If a circle covers either corner, the answer is false immediately."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Grid search",
+      "text": "Discretising the rectangle fails because coordinates are huge."
+    },
+    {
+      "name": "Dual graph",
+      "text": "Think about barriers of circles instead of the path itself."
+    },
+    {
+      "name": "Union-find barriers",
+      "text": "Union touching circles and edge nodes, then check whether the two sides connect."
+    }
+  ]
+}

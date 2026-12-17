@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3417",
+  "patterns": [
+    {
+      "name": "Snake traversal",
+      "text": "Visit rows top to bottom, reversing direction on every other row to form a zigzag path.",
+      "subpatterns": [
+        {
+          "name": "Row reversal",
+          "text": "Odd rows are read right to left."
+        }
+      ]
+    },
+    {
+      "name": "Alternate skipping",
+      "text": "Keep a global toggle over the whole path so every second visited cell is skipped, across row boundaries."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the full path",
+      "text": "Writing out the zigzag order into a list makes the skip rule easy."
+    },
+    {
+      "name": "Take every other cell",
+      "text": "Selecting even positions of that path gives the answer."
+    },
+    {
+      "name": "Skip on the fly",
+      "text": "A toggle during traversal avoids storing the intermediate list."
+    }
+  ]
+}

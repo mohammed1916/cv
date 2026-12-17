@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3435",
+  "patterns": [
+    {
+      "name": "Bitmask enumeration over letters",
+      "text": "Each distinct letter appears once or twice in a shortest supersequence, so a mask chooses the doubled letters.",
+      "subpatterns": [
+        {
+          "name": "Minimum doubling",
+          "text": "Only masks with the fewest doubled letters are kept as candidates."
+        }
+      ]
+    },
+    {
+      "name": "Cycle detection on a letter graph",
+      "text": "Letters used once must form an acyclic dependency graph, otherwise some two-letter word cannot be embedded.",
+      "subpatterns": [
+        {
+          "name": "Topological check",
+          "text": "A topological sort over single letters confirms the mask is valid."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate supersequences",
+      "text": "Building strings and testing them is huge and impractical."
+    },
+    {
+      "name": "Letter multiplicities",
+      "text": "Realising each letter appears at most twice reduces the search to choosing doubled letters."
+    },
+    {
+      "name": "Acyclicity per mask",
+      "text": "Checking that once-used letters form a DAG validates each mask."
+    },
+    {
+      "name": "Keep minimum masks",
+      "text": "Collecting masks with the smallest popcount gives all frequency answers."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3308",
+  "patterns": [
+    {
+      "name": "Aggregate then rank within groups",
+      "text": "Average rating and total distance are computed per driver and fuel type, then a window rank inside each fuel type picks the top driver.",
+      "subpatterns": [
+        {
+          "name": "Join drivers, vehicles and trips",
+          "text": "Trips link to vehicles, which link to drivers and fuel types, so joins are needed before aggregation."
+        },
+        {
+          "name": "Window function ranking",
+          "text": "A row number or rank partitioned by fuel type orders drivers by the specified criteria."
+        }
+      ]
+    },
+    {
+      "name": "Tie-breaking and rounding",
+      "text": "Ties on rating fall back to distance and then the smallest driver id, and averages are rounded as required before comparison.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Aggregate per driver",
+      "text": "Grouping trips by driver gives ratings and distances but loses the per fuel type comparison."
+    },
+    {
+      "name": "Group by fuel type too",
+      "text": "Adding the fuel type to the grouping produces the candidates inside each category."
+    },
+    {
+      "name": "Rank with tie-breakers",
+      "text": "A partitioned window ordered by all tie-breakers keeps exactly one top row per fuel type."
+    }
+  ]
+}

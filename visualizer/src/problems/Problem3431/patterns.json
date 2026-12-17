@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3431",
+  "patterns": [
+    {
+      "name": "Segment reasoning",
+      "text": "Adjacent swaps let each value move only through unlocked boundaries, so each value's required travel range must be fully unlocked.",
+      "subpatterns": [
+        {
+          "name": "First and last occurrence",
+          "text": "Track where each value first and last appears and compare with where its sorted block begins and ends."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility check before counting",
+      "text": "If an earlier position holds a value that must pass a strictly blocking order, the answer is impossible.",
+      "subpatterns": [
+        {
+          "name": "Count locked boundaries",
+          "text": "Among the boundaries that must be crossed, count those still locked; each needs one unlock."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate bubble sort",
+      "text": "Repeatedly trying swaps shows which locks block progress but is slow and hard to optimise."
+    },
+    {
+      "name": "Necessary crossings",
+      "text": "Every boundary between a larger value on the left and a smaller value on the right must be unlocked."
+    },
+    {
+      "name": "Prefix maximum sweep",
+      "text": "Sweeping with a running maximum marks crossings and detects impossible orderings in linear time."
+    }
+  ]
+}

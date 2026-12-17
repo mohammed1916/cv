@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Difference array over k",
-      "text": "Each value scores for a contiguous range of rotations; add intervals.",
-      "subpatterns": []
+      "text": "Each value earns a point for a contiguous, possibly wrapping, range of rotations, so add that interval into a difference array.",
+      "subpatterns": [
+        {
+          "name": "Bad-range marking",
+          "text": "It is often simpler to mark the rotations where a value fails and subtract."
+        }
+      ]
     },
     {
       "name": "Prefix sum best",
-      "text": "Sweep prefix sums to find the best rotation.",
+      "text": "Sweep prefix sums of the difference array to get every rotation's score and keep the smallest index with the best score.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Score each rotation",
-      "text": "Scoring every k is quadratic."
+      "text": "Recomputing the score for every rotation is quadratic."
     },
     {
       "name": "Difference array",
-      "text": "Each value contributes to a range of k."
+      "text": "Converting each value's scoring rotations into an interval avoids per-rotation recounting."
     },
     {
       "name": "Prefix best",
-      "text": "Sum differences to find the best k."
+      "text": "Accumulating the differences yields all scores in a single linear sweep."
     }
   ]
 }

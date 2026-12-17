@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3285",
+  "patterns": [
+    {
+      "name": "Neighbour comparison scan",
+      "text": "A single pass checks whether the element just before each position exceeds the threshold.",
+      "subpatterns": [
+        {
+          "name": "Start at index one",
+          "text": "The first element has no predecessor and is skipped."
+        }
+      ]
+    },
+    {
+      "name": "Collect indices",
+      "text": "Append qualifying positions in order so the result is already sorted."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Read the rule",
+      "text": "Stability depends only on the immediate previous height, not on all earlier ones."
+    },
+    {
+      "name": "One pass",
+      "text": "Scanning once and recording matching indices solves it in linear time."
+    }
+  ]
+}

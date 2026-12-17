@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3358",
+  "patterns": [
+    {
+      "name": "NULL filtering",
+      "text": "Use an IS NULL predicate because equality comparison with NULL never evaluates to true.",
+      "subpatterns": [
+        {
+          "name": "Explicit null check",
+          "text": "Write the condition as rating IS NULL rather than rating = NULL."
+        }
+      ]
+    },
+    {
+      "name": "Ordered projection",
+      "text": "Select only the required columns and order by the key column so the output is deterministic.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Equality against NULL",
+      "text": "Comparing a column with NULL using equals silently returns no rows."
+    },
+    {
+      "name": "Use IS NULL",
+      "text": "Switching to the IS NULL predicate keeps exactly the unrated rows."
+    },
+    {
+      "name": "Project and order",
+      "text": "Selecting the needed columns and sorting matches the expected output shape."
+    }
+  ]
+}

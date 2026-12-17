@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3297",
+  "patterns": [
+    {
+      "name": "Sliding window with counts",
+      "text": "A substring can be rearranged to start with the target if it contains every target character with enough multiplicity.",
+      "subpatterns": [
+        {
+          "name": "Missing counter",
+          "text": "Track how many target letters are still lacking to check validity in O(1)."
+        }
+      ]
+    },
+    {
+      "name": "Count by extension",
+      "text": "Once a minimal valid window ends at r, every extension to the right is also valid, so add n minus r."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Counting letters for every substring is cubic or quadratic."
+    },
+    {
+      "name": "Reduce to coverage",
+      "text": "Rearrangement means only the letter counts of a substring matter, not their order."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Shrinking a valid window and counting extensions gives linear time."
+    }
+  ]
+}

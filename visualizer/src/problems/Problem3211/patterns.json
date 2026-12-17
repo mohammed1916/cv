@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3211",
+  "patterns": [
+    {
+      "name": "Constrained backtracking",
+      "text": "Build strings character by character, always allowing a one and allowing a zero only when the previous character is not zero.",
+      "subpatterns": [
+        {
+          "name": "Prune at construction",
+          "text": "Rejecting invalid characters early avoids generating then filtering strings."
+        }
+      ]
+    },
+    {
+      "name": "Bitmask filter",
+      "text": "Alternatively enumerate all n-bit masks and keep those whose complement has no two adjacent set bits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all strings and filter",
+      "text": "Listing all 2^n strings and checking each wastes time on invalid ones."
+    },
+    {
+      "name": "Backtrack with the rule",
+      "text": "Choosing each next bit under the adjacency rule only explores valid prefixes."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3299",
+  "similar": [
+    {
+      "number": 3284,
+      "title": "Sum of Consecutive Subarrays",
+      "relation": "similar_to",
+      "pattern": "same rule on subarrays"
+    },
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "similar_to",
+      "pattern": "contribution counting"
+    }
+  ]
+}

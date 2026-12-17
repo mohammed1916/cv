@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Greedy change",
-      "text": "Give change using the largest bill first since smaller bills are more flexible.",
-      "subpatterns": []
+      "text": "Give change using the largest bill first, since smaller bills are more flexible for future customers.",
+      "subpatterns": [
+        {
+          "name": "Prefer ten plus five",
+          "text": "For a twenty, use one ten and one five before falling back to three fives."
+        }
+      ]
     },
     {
       "name": "Count inventory",
-      "text": "Track counts of each bill instead of a full list.",
-      "subpatterns": []
+      "text": "Track only the counts of five- and ten-unit bills instead of a full list, because twenties are never given back as change.",
+      "subpatterns": [
+        {
+          "name": "Fail fast",
+          "text": "Return false the moment any count would go negative."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Track change."
+      "name": "Simulate with a list",
+      "text": "Storing every bill and searching for change works but does unnecessary bookkeeping."
     },
     {
-      "name": "Greedy",
-      "text": "Use larger bills first."
+      "name": "Keep bill counts",
+      "text": "Counting fives and tens captures everything needed to decide each transaction."
+    },
+    {
+      "name": "Use larger bills first",
+      "text": "Spending tens before fives preserves the most flexible bills for later customers."
     }
   ]
 }

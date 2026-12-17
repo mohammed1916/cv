@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3382",
+  "patterns": [
+    {
+      "name": "Sweep with adjacent pairs",
+      "text": "After sorting by x then y, only vertically adjacent points in a column can bound an empty rectangle, and the pair is remembered by its y-range.",
+      "subpatterns": [
+        {
+          "name": "Last column per y-pair",
+          "text": "A map from a y-pair to the last x where it appeared proposes the matching left edge."
+        }
+      ]
+    },
+    {
+      "name": "Offline range counting",
+      "text": "A Fenwick tree over compressed y values counts points inside a candidate rectangle, which must equal exactly the four corners.",
+      "subpatterns": [
+        {
+          "name": "Coordinate compression",
+          "text": "Mapping large coordinates to ranks lets a binary indexed tree be used."
+        },
+        {
+          "name": "Prefix-difference count",
+          "text": "The count at the right edge minus the count at the left edge gives the points in the strip."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force corners",
+      "text": "Pair enumeration with a full emptiness scan is too slow for many points."
+    },
+    {
+      "name": "Only adjacent vertical pairs",
+      "text": "Any non-adjacent pair in a column would contain a point on the border, so only neighbours matter."
+    },
+    {
+      "name": "Count with a Fenwick tree",
+      "text": "Sweeping x and querying point counts verifies emptiness in logarithmic time."
+    }
+  ]
+}

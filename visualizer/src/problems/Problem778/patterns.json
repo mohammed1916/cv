@@ -4,27 +4,46 @@
   "patterns": [
     {
       "name": "Bottleneck Dijkstra",
-      "text": "Use a min-heap keyed by the highest elevation along the path.",
-      "subpatterns": []
+      "text": "Run a shortest-path search where a path's cost is the highest elevation on it, always expanding the cell with the lowest such maximum.",
+      "subpatterns": [
+        {
+          "name": "Min-heap on path maximum",
+          "text": "The heap key is the larger of the current cost and the neighbour's height."
+        },
+        {
+          "name": "Stop at target",
+          "text": "The first time the bottom-right cell is popped its key is the optimal waiting time."
+        }
+      ]
     },
     {
       "name": "Binary search plus BFS",
-      "text": "Alternatively, test each time limit with flood fill.",
+      "text": "Alternatively guess a time limit and flood-fill only cells at or below it, binary searching for the smallest limit that connects the corners.",
+      "subpatterns": [
+        {
+          "name": "Monotone feasibility",
+          "text": "If the corners connect at some time, they also connect at every later time."
+        }
+      ]
+    },
+    {
+      "name": "Union-find by height",
+      "text": "Adding cells in increasing height and uniting with already-added neighbours gives the answer when the two corners join.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try thresholds",
-      "text": "Test each possible water level."
+      "text": "Testing every possible water level with a full search is correct but repeats a lot of work."
     },
     {
       "name": "Binary search plus BFS",
-      "text": "Search the level and check reachability."
+      "text": "Because reachability is monotone in time, binary searching the level cuts the number of flood fills to a logarithm."
     },
     {
       "name": "Bottleneck Dijkstra",
-      "text": "Expand the lowest-max path directly."
+      "text": "Expanding the path with the smallest maximum height directly finds the answer in one heap-driven pass."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3273",
+  "similar": [
+    {
+      "number": 1665,
+      "title": "Minimum Initial Energy to Finish Tasks",
+      "relation": "similar_to",
+      "pattern": "ordering jobs by an exchange-argument comparator"
+    }
+  ]
+}

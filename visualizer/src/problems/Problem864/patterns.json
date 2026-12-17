@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "BFS with key mask",
-      "text": "Augment grid position with a bitmask of collected keys.",
-      "subpatterns": []
+      "text": "Augment each grid position with a bitmask of collected keys so the state captures both location and what doors can be opened.",
+      "subpatterns": [
+        {
+          "name": "Lock check",
+          "text": "A lock cell is passable only when its matching key bit is set in the mask."
+        },
+        {
+          "name": "Goal mask",
+          "text": "The search ends when the mask equals the bitmask containing every key."
+        }
+      ]
     },
     {
       "name": "State dedup",
-      "text": "Mark visited per (cell, mask) pair so paths with different keys are not merged.",
-      "subpatterns": []
+      "text": "Mark visited per position and key-mask pair so paths holding different keys are not wrongly merged together.",
+      "subpatterns": [
+        {
+          "name": "Three-dimensional visited",
+          "text": "Use a visited array indexed by row, column and mask."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "BFS",
-      "text": "Plain grid."
+      "name": "Plain grid BFS",
+      "text": "Ordinary BFS fails because returning to a cell with more keys is sometimes necessary."
     },
     {
-      "name": "Key mask",
-      "text": "Track keys."
+      "name": "Add a key bitmask",
+      "text": "Including collected keys in the state lets the search revisit cells meaningfully."
     },
     {
-      "name": "Dedup",
-      "text": "Avoid repeats."
+      "name": "Deduplicate full states",
+      "text": "Visiting each position and mask pair once keeps the search bounded and returns the shortest path."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3447",
+  "similar": [
+    {
+      "number": 1291,
+      "title": "Sequential Digits",
+      "relation": "similar_to",
+      "pattern": "divisor-style enumeration"
+    }
+  ]
+}

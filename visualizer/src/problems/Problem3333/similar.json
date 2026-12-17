@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3333",
+  "similar": [
+    {
+      "number": 3330,
+      "title": "Find the Original Typed String I",
+      "relation": "variation_of",
+      "pattern": "same run model but with many over-presses and a length bound"
+    }
+  ]
+}

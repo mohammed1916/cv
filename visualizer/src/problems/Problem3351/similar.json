@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3351",
+  "similar": [
+    {
+      "number": 1218,
+      "title": "Longest Arithmetic Subsequence of Given Difference",
+      "relation": "similar_to",
+      "pattern": "value-keyed DP over subsequences with fixed step"
+    }
+  ]
+}

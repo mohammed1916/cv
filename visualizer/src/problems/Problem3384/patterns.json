@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3384",
+  "patterns": [
+    {
+      "name": "Self-join to map players to teams",
+      "text": "Joining the passes table to the teams table twice attaches a team to both the passer and the receiver.",
+      "subpatterns": [
+        {
+          "name": "Team equality test",
+          "text": "A pass counts as successful when both sides map to the same team."
+        }
+      ]
+    },
+    {
+      "name": "Half-based conditional aggregation",
+      "text": "Pass timestamps are split into two halves, and each team sums plus one for successful passes and minus one for interceptions.",
+      "subpatterns": [
+        {
+          "name": "Time parsing",
+          "text": "Converting the minute and second text into a comparable value decides which half applies."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count passes per team",
+      "text": "Plain counting ignores whether the receiver was a teammate."
+    },
+    {
+      "name": "Classify each pass",
+      "text": "Joining both players to teams marks every pass as success or interception."
+    },
+    {
+      "name": "Score per half",
+      "text": "Grouping by team and half with a signed sum yields the dominance figure."
+    }
+  ]
+}

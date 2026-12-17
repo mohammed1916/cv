@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3384",
+  "similar": [
+    {
+      "number": 3390,
+      "title": "Longest Team Pass Streak",
+      "relation": "similar_to",
+      "pattern": "same team-and-passes tables"
+    }
+  ]
+}

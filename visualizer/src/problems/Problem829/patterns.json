@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Arithmetic constraint",
-      "text": "n = k*x + k(k-1)/2; check x positive integer.",
-      "subpatterns": []
+      "text": "A run of k consecutive integers starting at x sums to k*x + k(k-1)/2, so n works for k exactly when n - k(k-1)/2 is a positive multiple of k.",
+      "subpatterns": [
+        {
+          "name": "Divisibility test",
+          "text": "Subtract the triangular number for k and check the remainder divides evenly by k."
+        },
+        {
+          "name": "Odd-divisor view",
+          "text": "The answer equals the number of odd divisors of n, since each odd factor yields one valid run."
+        }
+      ]
     },
     {
       "name": "Bounded k",
-      "text": "Only k up to sqrt(2n) need checking.",
-      "subpatterns": []
+      "text": "Because the starting value must be positive, k(k+1)/2 cannot exceed n, which limits k to about the square root of 2n.",
+      "subpatterns": [
+        {
+          "name": "Early stop",
+          "text": "Break the loop as soon as the triangular number for k passes n."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all k",
-      "text": "Test every count."
+      "text": "Testing every possible length and starting point by summing explicitly is quadratic or worse in n."
     },
     {
       "name": "Arithmetic constraint",
-      "text": "Use sum formulas."
+      "text": "Using the closed-form sum lets each length be checked with one division instead of a loop."
     },
     {
       "name": "Bounded k",
-      "text": "Stop when k grows too large."
+      "text": "Stopping once k(k+1)/2 exceeds n cuts the work to roughly the square root of n checks."
     }
   ]
 }

@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Difference map",
-      "text": "Record +1 at start and -1 at end in an ordered map.",
-      "subpatterns": []
+      "text": "Record +1 at each start and -1 at each end in an ordered map so overlapping depth becomes a prefix sum.",
+      "subpatterns": [
+        {
+          "name": "Merged equal keys",
+          "text": "Bookings sharing an endpoint add into the same key, keeping the map small."
+        }
+      ]
     },
     {
       "name": "Running max",
-      "text": "Sweep the map in order and keep the largest running sum.",
-      "subpatterns": []
+      "text": "Sweep the map keys in order and keep the largest running sum, which equals the maximum number of simultaneous bookings.",
+      "subpatterns": [
+        {
+          "name": "Segment tree alternative",
+          "text": "A lazy segment tree over compressed times supports range add and global max in logarithmic time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Brute overlap count",
-      "text": "Count overlaps per point directly."
+      "text": "Counting overlaps at every point directly is far too slow for large time values."
     },
     {
       "name": "Difference map",
-      "text": "Add +1 at start and -1 at end."
+      "text": "Add +1 at start and -1 at end so only endpoints need to be stored."
     },
     {
       "name": "Running max",
-      "text": "Sweep the ordered keys tracking the peak sum."
+      "text": "Sweep the ordered keys tracking the running sum and report its largest value after every booking."
     }
   ]
 }

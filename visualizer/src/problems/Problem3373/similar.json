@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3373",
+  "similar": [
+    {
+      "number": 3372,
+      "title": "Maximize the Number of Target Nodes After Connecting Trees I",
+      "relation": "variation_of",
+      "pattern": "even-distance targets instead of bounded distance"
+    },
+    {
+      "number": 785,
+      "title": "Is Graph Bipartite?",
+      "relation": "similar_to",
+      "pattern": "two-colouring by depth parity"
+    }
+  ]
+}

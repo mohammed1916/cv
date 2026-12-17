@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3203",
+  "patterns": [
+    {
+      "name": "Tree diameter",
+      "text": "Find each tree's diameter with two breadth-first searches or one depth-first pass that tracks the two deepest child paths.",
+      "subpatterns": [
+        {
+          "name": "Double BFS",
+          "text": "Search from any node to the farthest node, then search again from there to get the diameter."
+        },
+        {
+          "name": "Top-two depths DFS",
+          "text": "At every node combine its two deepest child branches to update the best path."
+        }
+      ]
+    },
+    {
+      "name": "Join at the centres",
+      "text": "Connecting the centres makes the new longest path ceil(d1/2) + ceil(d2/2) + 1, and the answer is the maximum of that and both original diameters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every connecting edge",
+      "text": "Joining each pair of nodes and recomputing the diameter is far too slow for large trees."
+    },
+    {
+      "name": "Recognise radius matters",
+      "text": "The longest path through the new edge depends only on each endpoint's eccentricity, minimised at the centre."
+    },
+    {
+      "name": "Formula from diameters",
+      "text": "Computing both diameters once and applying the radius formula gives a linear-time answer."
+    }
+  ]
+}

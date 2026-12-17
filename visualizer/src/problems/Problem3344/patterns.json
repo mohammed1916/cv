@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3344",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "The total sum grows monotonically with the array size, so search for the largest size whose sum fits the limit.",
+      "subpatterns": [
+        {
+          "name": "Monotone predicate",
+          "text": "If a size fits the budget, every smaller size fits as well."
+        }
+      ]
+    },
+    {
+      "name": "Bitwise counting of OR terms",
+      "text": "Compute the sum of i OR j over pairs by counting, per bit, how many pairs have that bit set.",
+      "subpatterns": [
+        {
+          "name": "Per-bit contribution",
+          "text": "Pairs where at least one index has the bit set equal all pairs minus those where neither does."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute sums directly",
+      "text": "Evaluating every triple for each candidate size is far too slow."
+    },
+    {
+      "name": "Binary search the size",
+      "text": "Monotonicity lets a logarithmic number of size checks find the answer."
+    },
+    {
+      "name": "Count bits per pair",
+      "text": "Per-bit counting computes each candidate's sum quickly."
+    }
+  ]
+}

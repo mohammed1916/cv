@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3202",
+  "patterns": [
+    {
+      "name": "Two-dimensional remainder DP",
+      "text": "Store dp[a][b] as the longest subsequence ending with remainder a whose previous remainder is b, so every adjacent sum shares one fixed residue.",
+      "subpatterns": [
+        {
+          "name": "Fix the target residue",
+          "text": "For each target residue the previous remainder is forced, so each element updates in constant time."
+        },
+        {
+          "name": "Pair-indexed table",
+          "text": "A k by k table indexed by last and second-last remainder replaces any dependence on positions."
+        }
+      ]
+    },
+    {
+      "name": "Modular reduction",
+      "text": "Replacing each value by its remainder modulo k keeps exactly the information the validity condition needs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quadratic DP over indices",
+      "text": "Comparing each pair of positions works but costs n squared per residue and repeats identical remainder work."
+    },
+    {
+      "name": "Compress to remainders",
+      "text": "Since only residues matter, state can be indexed by remainders instead of positions."
+    },
+    {
+      "name": "Remainder pair table",
+      "text": "Updating dp[x][prev] = dp[prev][x] + 1 for each element yields O(n k) total time."
+    }
+  ]
+}

@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Leaf sequence DFS",
-      "text": "Collect leaves left to right with a depth-first traversal.",
-      "subpatterns": []
+      "text": "Collect leaf values from left to right with a depth-first traversal that visits the left child before the right.",
+      "subpatterns": [
+        {
+          "name": "Leaf test",
+          "text": "A node is a leaf exactly when it has neither a left nor a right child."
+        }
+      ]
     },
     {
       "name": "Sequence compare",
-      "text": "Compare the two leaf lists element by element.",
-      "subpatterns": []
+      "text": "Compare the two leaf lists element by element, including their lengths, to decide whether the trees are leaf-similar.",
+      "subpatterns": [
+        {
+          "name": "Lazy iterator compare",
+          "text": "Generators can stream leaves from both trees and stop at the first difference."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Collect leaves",
-      "text": "Use DFS."
+      "name": "Collect leaves with DFS",
+      "text": "A left-first traversal produces each tree's leaf sequence in order."
     },
     {
-      "name": "Compare",
-      "text": "Check sequences."
+      "name": "Compare the sequences",
+      "text": "Checking the two lists for equality answers the question directly."
     }
   ]
 }

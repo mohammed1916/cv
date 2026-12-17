@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Sort descending",
-      "text": "Check consecutive triples from the largest; the first valid one is optimal.",
-      "subpatterns": []
+      "text": "Sort side lengths from largest to smallest and test consecutive triples; the first triple that forms a triangle gives the largest perimeter.",
+      "subpatterns": [
+        {
+          "name": "Adjacent triples suffice",
+          "text": "For a fixed largest side, its two next largest neighbours give the best chance and the largest sum."
+        }
+      ]
     },
     {
       "name": "Triangle inequality",
-      "text": "Largest side must be smaller than the sum of the other two.",
-      "subpatterns": []
+      "text": "Three sorted lengths form a non-degenerate triangle exactly when the largest is strictly less than the sum of the other two.",
+      "subpatterns": [
+        {
+          "name": "No valid triple",
+          "text": "Return zero when every consecutive triple fails the inequality."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try triples",
-      "text": "Cubic."
+      "text": "Testing all triples of lengths is cubic and wastes time on clearly smaller perimeters."
     },
     {
       "name": "Sort descending",
-      "text": "Check adjacent triples."
+      "text": "Sorting lets only adjacent triples be checked, since they dominate any other choice with the same largest side."
     },
     {
       "name": "Triangle test",
-      "text": "Use inequality."
+      "text": "Applying the strict inequality to each adjacent triple and stopping at the first success finishes in sorting time."
     }
   ]
 }

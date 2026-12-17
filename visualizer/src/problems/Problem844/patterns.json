@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Stack build",
-      "text": "Simulate typing with a stack.",
-      "subpatterns": []
+      "text": "Process each string and push letters onto a stack while popping on backspace, then compare the two results.",
+      "subpatterns": [
+        {
+          "name": "Empty pop",
+          "text": "A backspace on an empty stack has no effect."
+        }
+      ]
     },
     {
       "name": "Reverse two pointers",
-      "text": "Skip characters erased by backspaces from the end.",
-      "subpatterns": []
+      "text": "Walk both strings from the end, skipping characters erased by pending backspaces, and compare the next surviving letters.",
+      "subpatterns": [
+        {
+          "name": "Skip counter",
+          "text": "Keep a count of backspaces seen and use it to skip the same number of preceding letters."
+        },
+        {
+          "name": "End alignment",
+          "text": "Both pointers must run out at the same time for the strings to match."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Build strings",
-      "text": "Apply backspaces."
+      "text": "Simulating typing with stacks is clear but uses extra memory proportional to the input."
     },
     {
       "name": "Reverse pointers",
-      "text": "Compare without extra space."
+      "text": "Scanning backwards with skip counters compares the final texts in constant extra space."
     }
   ]
 }

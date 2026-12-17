@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Inorder sorted order",
-      "text": "Inorder traversal of a BST yields sorted values.",
-      "subpatterns": []
+      "text": "An inorder traversal of a binary search tree visits the values in ascending order.",
+      "subpatterns": [
+        {
+          "name": "Previous-value tracking",
+          "text": "Keep the last visited value during the walk instead of storing the whole list."
+        }
+      ]
     },
     {
       "name": "Adjacent differences",
-      "text": "The minimum gap is between consecutive inorder values.",
+      "text": "In a sorted sequence the smallest gap must occur between two consecutive values, so only neighbours need comparing.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Compare all pairs",
-      "text": "Pairwise differences are quadratic."
+      "text": "Checking every pair of node values finds the minimum but takes quadratic time."
     },
     {
       "name": "Inorder order",
-      "text": "An inorder walk lists values sorted."
+      "text": "Walking the tree in order lists the values already sorted without an explicit sort."
     },
     {
       "name": "Adjacent gaps",
-      "text": "The minimum gap is between neighbours."
+      "text": "Comparing only consecutive inorder values finds the minimum gap in a single linear pass."
     }
   ]
 }

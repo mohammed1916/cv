@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3205",
+  "patterns": [
+    {
+      "name": "Jump dynamic programming",
+      "text": "Let dp[i] be the best score from index i to the end, trying every later landing index j with score (j - i) * nums[j].",
+      "subpatterns": [
+        {
+          "name": "Backward fill",
+          "text": "Process indices from right to left so every landing target is already solved."
+        }
+      ]
+    },
+    {
+      "name": "Greedy suffix maximum",
+      "text": "An optimal path always hops to the largest value ahead, so each step contributes the suffix maximum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursion over all paths",
+      "text": "Exploring every hop sequence is exponential because the same suffixes repeat."
+    },
+    {
+      "name": "Quadratic DP",
+      "text": "Memoising the best score per start index brings the cost down to n squared."
+    },
+    {
+      "name": "Suffix maximum greedy",
+      "text": "Observing each unit of distance earns the maximum value ahead gives a linear scan."
+    }
+  ]
+}

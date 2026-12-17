@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3227",
+  "patterns": [
+    {
+      "name": "Game parity reasoning",
+      "text": "The first player can always remove an odd-vowel substring when any vowel exists, so the game is decided by whether the string has a vowel.",
+      "subpatterns": [
+        {
+          "name": "Winning first move",
+          "text": "With an odd vowel count Alice takes everything; with an even count she leaves exactly one vowel and Bob cannot move."
+        }
+      ]
+    },
+    {
+      "name": "Character counting",
+      "text": "A single scan that detects any vowel is enough, and the empty-vowel case is the only losing position for Alice."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate game tree",
+      "text": "Recursively try every removal for both players, which is exponential and impractical."
+    },
+    {
+      "name": "Count vowels",
+      "text": "Notice that only the number of vowels matters, not their positions or the other letters."
+    },
+    {
+      "name": "Existence check",
+      "text": "Prove any positive count wins, so the answer reduces to whether a vowel exists."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3415",
+  "patterns": [
+    {
+      "name": "Regex filtering",
+      "text": "Match names that contain a run of exactly three digits using a pattern with non-digit boundaries.",
+      "subpatterns": [
+        {
+          "name": "Boundary anchors",
+          "text": "Require a non-digit or string edge on both sides so longer digit runs do not count."
+        }
+      ]
+    },
+    {
+      "name": "Ordered output",
+      "text": "Return the matching rows sorted by product id as required."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Look for any three digits",
+      "text": "A plain three-digit pattern wrongly accepts runs of four or more."
+    },
+    {
+      "name": "Add digit boundaries",
+      "text": "Wrapping the run with non-digit or edge checks enforces exactly three."
+    }
+  ]
+}

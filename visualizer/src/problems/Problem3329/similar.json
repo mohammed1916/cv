@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3329",
+  "similar": [
+    {
+      "number": 3325,
+      "title": "Count Substrings With At Least K Frequency Characters I",
+      "relation": "variation_of",
+      "pattern": "same counting with larger input forcing linear time"
+    }
+  ]
+}

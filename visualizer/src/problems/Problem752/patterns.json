@@ -4,27 +4,40 @@
   "patterns": [
     {
       "name": "BFS on states",
-      "text": "Treat each configuration as a node and neighbors as one-move changes; BFS gives fewest moves.",
-      "subpatterns": []
+      "text": "Treat each four-digit code as a node whose neighbours are the eight single-wheel turns; BFS gives the fewest moves.",
+      "subpatterns": [
+        {
+          "name": "Wraparound digits",
+          "text": "Turning nine up gives zero and zero down gives nine."
+        },
+        {
+          "name": "Bidirectional BFS",
+          "text": "Expanding from both the start and the target meets in the middle and explores fewer states."
+        }
+      ]
     },
     {
       "name": "Blocked set",
-      "text": "Mark dead states as visited up front so they are never expanded.",
+      "text": "Mark dead-end codes as visited up front so they are never expanded, and return -1 if the start itself is dead.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try all sequences",
-      "text": "Blind search revisits states."
+      "text": "Blind search over move sequences revisits states endlessly."
     },
     {
       "name": "BFS on states",
-      "text": "Treat each code as a node with eight neighbours."
+      "text": "Treat each code as a node with eight neighbours and explore level by level."
     },
     {
-      "name": "Skip deadends",
-      "text": "Mark dead codes as visited before starting."
+      "name": "Pre-visited deadends",
+      "text": "Seed the visited set with deadends so they are skipped without special checks."
+    },
+    {
+      "name": "Bidirectional search",
+      "text": "Grow frontiers from both ends to reduce the explored states."
     }
   ]
 }

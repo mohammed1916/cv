@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3265",
+  "patterns": [
+    {
+      "name": "Generate one-swap variants",
+      "text": "For each number, produce every value reachable by swapping two of its digits, including itself.",
+      "subpatterns": [
+        {
+          "name": "Pad to equal length",
+          "text": "Leading zeros after a swap mean shorter numbers must be compared at the longer length."
+        },
+        {
+          "name": "Set of variants",
+          "text": "A set removes duplicates from swaps of equal digits."
+        }
+      ]
+    },
+    {
+      "name": "Hash counting in sorted order",
+      "text": "Sort by digit length and count earlier numbers matching any variant of the current one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every pair digit by digit",
+      "text": "Checking all pairs works but repeats digit comparisons."
+    },
+    {
+      "name": "Variant sets with hashing",
+      "text": "Generating swaps once per number and looking them up in a frequency map is faster."
+    },
+    {
+      "name": "Sort to handle padding",
+      "text": "Processing shorter numbers first makes leading-zero swaps match correctly."
+    }
+  ]
+}

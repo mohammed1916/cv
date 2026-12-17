@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3266",
+  "patterns": [
+    {
+      "name": "Heap until stable",
+      "text": "Simulate with a min-heap only until the smallest value times the multiplier exceeds the current maximum, after which operations cycle evenly.",
+      "subpatterns": [
+        {
+          "name": "Stability point",
+          "text": "Once every element is within one multiplication of the others, the order of picks repeats round-robin."
+        }
+      ]
+    },
+    {
+      "name": "Distribute remaining operations",
+      "text": "Split the remaining k evenly with a sorted order, giving the extra ones to the smallest values first.",
+      "subpatterns": [
+        {
+          "name": "Fast exponentiation",
+          "text": "Apply many multiplications at once with modular power."
+        }
+      ]
+    },
+    {
+      "name": "Multiplier equal to one",
+      "text": "A multiplier of one changes nothing, so return the input directly."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every operation",
+      "text": "Up to a billion heap operations is far too slow."
+    },
+    {
+      "name": "Simulate until balanced",
+      "text": "Only a bounded number of steps is needed before the pattern becomes periodic."
+    },
+    {
+      "name": "Even distribution with modular power",
+      "text": "Assigning the remaining operations in bulk and using fast powers finishes efficiently."
+    }
+  ]
+}

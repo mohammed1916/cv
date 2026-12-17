@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "Stack with precedence",
-      "text": "Apply multiply and divide immediately; push additions and negated subtractions.",
-      "subpatterns": []
+      "text": "Apply multiplication and division immediately to the stack top, push additions as positive values and subtractions as negative values, then sum the stack.",
+      "subpatterns": [
+        {
+          "name": "Truncating division",
+          "text": "Division must truncate toward zero to match integer semantics."
+        },
+        {
+          "name": "Cycle of operators",
+          "text": "The operator for each step is chosen by the step index modulo four."
+        }
+      ]
     },
     {
       "name": "Periodic closed form",
-      "text": "The result follows a short pattern by n modulo 4.",
-      "subpatterns": []
+      "text": "For larger n the result follows a short pattern determined by n modulo four, giving a constant-time answer.",
+      "subpatterns": [
+        {
+          "name": "Small cases",
+          "text": "Values of n up to four are handled explicitly before the pattern applies."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Evaluate",
-      "text": "Use stack."
+      "name": "Expression string",
+      "text": "Building and parsing the full expression text is roundabout and slow."
+    },
+    {
+      "name": "Stack evaluation",
+      "text": "A stack honouring operator precedence evaluates the expression in one linear pass."
     },
     {
       "name": "Closed form",
-      "text": "Use pattern."
+      "text": "Observing the modulo-four pattern removes the loop entirely for an O(1) answer."
     }
   ]
 }

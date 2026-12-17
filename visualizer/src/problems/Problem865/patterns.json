@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Return depth and node",
-      "text": "Each call reports subtree depth along with the answer node for that subtree.",
-      "subpatterns": []
+      "text": "Each recursive call reports its subtree depth together with the answer node for that subtree in one post-order pass.",
+      "subpatterns": [
+        {
+          "name": "Pair return value",
+          "text": "Returning a depth and node tuple avoids a separate depth computation pass."
+        }
+      ]
     },
     {
       "name": "Equal depth merge",
-      "text": "When both sides are equally deep the current node is the answer.",
-      "subpatterns": []
+      "text": "When both children are equally deep the current node is the answer; otherwise pass up the answer from the deeper side.",
+      "subpatterns": [
+        {
+          "name": "Lowest common ancestor of deepest leaves",
+          "text": "This merge rule is an LCA computation restricted to the deepest leaves."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Find depths",
-      "text": "Compute depth."
+      "name": "Compute depths separately",
+      "text": "Finding the maximum depth first and then searching for the ancestor takes two passes."
     },
     {
-      "name": "Merge",
-      "text": "Return depth and node."
+      "name": "Find deepest leaves",
+      "text": "Collecting deepest leaves and their common ancestor works but needs extra storage."
+    },
+    {
+      "name": "Merge in one pass",
+      "text": "Returning depth and candidate node together resolves the answer during a single traversal."
     }
   ]
 }

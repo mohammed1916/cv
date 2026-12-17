@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3453",
+  "similar": [
+    {
+      "number": 3454,
+      "title": "Separate Squares II",
+      "relation": "variation_of",
+      "pattern": "same split but overlaps counted once"
+    }
+  ]
+}

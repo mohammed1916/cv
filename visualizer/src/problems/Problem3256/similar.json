@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3256",
+  "similar": [
+    {
+      "number": 3257,
+      "title": "Maximum Value Sum by Placing Three Rooks II",
+      "relation": "variation_of",
+      "pattern": "same placement on a larger board"
+    }
+  ]
+}

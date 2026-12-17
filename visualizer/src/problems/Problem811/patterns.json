@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Suffix enumeration",
-      "text": "Each domain credits all its dotted suffixes.",
-      "subpatterns": []
+      "text": "Each domain contributes its visit count to itself and to every parent domain obtained by cutting at a dot.",
+      "subpatterns": [
+        {
+          "name": "Split on dots",
+          "text": "Split the domain into labels and rebuild suffixes by joining from each label to the end."
+        }
+      ]
     },
     {
       "name": "Counter map",
-      "text": "Aggregate counts in a hash map.",
+      "text": "Accumulate counts per domain string in a hash map and then format each entry as count plus domain.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Count full domains",
-      "text": "Only counting the full name misses parents."
+      "text": "Counting only the exact domain names misses visits that should also credit their parent domains."
     },
     {
       "name": "Suffix enumeration",
-      "text": "Add counts for each suffix."
+      "text": "Adding the count to every dot-separated suffix in a hash map credits all ancestors correctly."
     }
   ]
 }

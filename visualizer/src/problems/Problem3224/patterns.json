@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3224",
+  "patterns": [
+    {
+      "name": "Difference array over targets",
+      "text": "For each mirrored pair, add costs of 0, 1 or 2 changes to ranges of target differences using a difference array.",
+      "subpatterns": [
+        {
+          "name": "Free range",
+          "text": "The current difference costs zero changes."
+        },
+        {
+          "name": "One-change reach",
+          "text": "Differences up to max(a, b, k - a, k - b) need one change, larger ones need two."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sum then minimum",
+      "text": "Accumulating the difference array gives the cost for every target, and the minimum is the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every target",
+      "text": "Evaluating each target against all pairs costs n times k."
+    },
+    {
+      "name": "Classify per pair",
+      "text": "Each pair's cost is piecewise constant in the target with at most three pieces."
+    },
+    {
+      "name": "Range updates",
+      "text": "A difference array applies those pieces in O(1) each, giving O(n + k)."
+    }
+  ]
+}

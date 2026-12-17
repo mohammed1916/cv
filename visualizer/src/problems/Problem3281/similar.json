@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3281",
+  "similar": [
+    {
+      "number": 1552,
+      "title": "Magnetic Force Between Two Balls",
+      "relation": "similar_to",
+      "pattern": "maximise minimum gap"
+    },
+    {
+      "number": 2517,
+      "title": "Maximum Tastiness of Candy Basket",
+      "relation": "similar_to",
+      "pattern": "binary search on minimum difference"
+    }
+  ]
+}

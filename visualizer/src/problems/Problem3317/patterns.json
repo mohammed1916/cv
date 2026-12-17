@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3317",
+  "patterns": [
+    {
+      "name": "Count onto assignments with Stirling numbers",
+      "text": "The number of ways to assign performers onto exactly j nonempty stages is the Stirling number of the second kind times the falling factorial of choosing ordered stages.",
+      "subpatterns": [
+        {
+          "name": "Stirling recurrence",
+          "text": "Each new performer joins an existing group or starts a new one, giving a two-term recurrence."
+        }
+      ]
+    },
+    {
+      "name": "Score multiplication",
+      "text": "Each of the j bands receives one of y scores, so each term is multiplied by y to the power j before summing over j.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "All products and sums are taken modulo the prime to keep values bounded.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate stage assignments",
+      "text": "Trying every mapping of performers to stages is exponential."
+    },
+    {
+      "name": "Group by number of used stages",
+      "text": "Counting assignments by how many stages are nonempty separates the score factor."
+    },
+    {
+      "name": "Stirling DP with factorial terms",
+      "text": "A quadratic Stirling table combined with permutations and powers gives the full count."
+    }
+  ]
+}

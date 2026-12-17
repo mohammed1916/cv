@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Up and down runs",
-      "text": "Track increasing and decreasing lengths while scanning.",
-      "subpatterns": []
+      "text": "Track the length of the current rising run and the current falling run as you scan, and record a mountain whenever both are positive.",
+      "subpatterns": [
+        {
+          "name": "Peak expansion",
+          "text": "Alternatively, from each peak expand left while increasing and right while decreasing."
+        }
+      ]
     },
     {
       "name": "Reset on flat",
-      "text": "Reset when equal neighbors break the shape.",
-      "subpatterns": []
+      "text": "Equal neighbours break any mountain, and a new rise after a fall must start a fresh run.",
+      "subpatterns": [
+        {
+          "name": "Restart on rise",
+          "text": "When a rise follows a descent, reset both counters before counting the new climb."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check peaks",
-      "text": "Expand around each."
+      "text": "Expanding around every candidate peak works but may rescan the same slopes."
     },
     {
       "name": "Runs",
-      "text": "Track up and down lengths."
+      "text": "Counting rising and falling lengths in one pass measures each mountain as it forms."
     },
     {
       "name": "Reset",
-      "text": "Reset on flats."
+      "text": "Clearing the counters on flats or new climbs keeps separate mountains from merging."
     }
   ]
 }

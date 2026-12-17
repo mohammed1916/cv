@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Primitive decomposition",
-      "text": "Split into balanced top-level pieces using a running counter.",
-      "subpatterns": []
+      "text": "Split the string into balanced top-level pieces using a running counter that returns to zero.",
+      "subpatterns": [
+        {
+          "name": "Mountain view",
+          "text": "Treat 1 as up and 0 as down so each piece is a mountain whose interior is itself special."
+        }
+      ]
     },
     {
       "name": "Recursive sort",
-      "text": "Recursively optimize each piece's interior, then sort pieces in descending order.",
-      "subpatterns": []
+      "text": "Recursively optimise each piece's interior, then sort the pieces in descending order and concatenate them.",
+      "subpatterns": [
+        {
+          "name": "Descending concatenation",
+          "text": "Larger pieces first give the lexicographically largest result because swaps only reorder adjacent pieces."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Swap adjacent pieces",
-      "text": "Trying all swaps is exponential."
+      "text": "Trying all swap sequences is exponential."
     },
     {
       "name": "Split into primitives",
-      "text": "Decompose the string into balanced mountain pieces."
+      "text": "Decompose the string into balanced mountain pieces with a counter."
     },
     {
-      "name": "Recursive sort",
-      "text": "Optimise inside each piece then sort pieces descending."
+      "name": "Recurse inside",
+      "text": "Strip each piece's outer 1 and 0, solve the inside, and wrap it again."
+    },
+    {
+      "name": "Sort descending",
+      "text": "Order pieces from largest to smallest to obtain the maximal string."
     }
   ]
 }

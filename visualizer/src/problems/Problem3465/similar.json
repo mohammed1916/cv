@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3465",
+  "similar": [
+    {
+      "number": 1527,
+      "title": "Patients With a Condition",
+      "relation": "similar_to",
+      "pattern": "regular expression match inside text"
+    }
+  ]
+}

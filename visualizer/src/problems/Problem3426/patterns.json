@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3426",
+  "patterns": [
+    {
+      "name": "Contribution counting",
+      "text": "Instead of enumerating arrangements, count how many arrangements contain each pair of cells and multiply by their distance.",
+      "subpatterns": [
+        {
+          "name": "Pair-in-arrangement count",
+          "text": "Every fixed pair of cells appears in C(mn-2, k-2) arrangements, which becomes a single shared multiplier."
+        }
+      ]
+    },
+    {
+      "name": "Axis separation",
+      "text": "Manhattan distance splits into independent row and column differences, so each axis is summed on its own.",
+      "subpatterns": [
+        {
+          "name": "Sum of differences by gap",
+          "text": "For a gap d along rows, count (m-d) row pairs times n squared column choices and add d times that."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate arrangements",
+      "text": "Listing every placement and summing pair distances is combinatorially explosive and only works for tiny boards."
+    },
+    {
+      "name": "Swap the summation order",
+      "text": "Summing over cell pairs first shows each pair contributes its distance times a common binomial count."
+    },
+    {
+      "name": "Split by axis",
+      "text": "Treating rows and columns separately turns the pair sum into two closed-form loops over the gap size."
+    },
+    {
+      "name": "Modular binomials",
+      "text": "Precomputed factorials with modular inverses give the shared multiplier under the required modulus."
+    }
+  ]
+}

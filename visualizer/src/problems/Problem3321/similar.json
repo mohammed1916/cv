@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3321",
+  "similar": [
+    {
+      "number": 3318,
+      "title": "Find X-Sum of All K-Long Subarrays I",
+      "relation": "variation_of",
+      "pattern": "same x-sum on small input"
+    },
+    {
+      "number": 480,
+      "title": "Sliding Window Median",
+      "relation": "similar_to",
+      "pattern": "two balanced ordered sets over a sliding window"
+    }
+  ]
+}

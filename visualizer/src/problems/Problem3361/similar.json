@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3361",
+  "similar": [
+    {
+      "number": 848,
+      "title": "Shifting Letters",
+      "relation": "similar_to",
+      "pattern": "cyclic letter shifts with accumulated costs"
+    }
+  ]
+}

@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Order invariant",
-      "text": "Non-X characters must appear in the same order in both strings.",
-      "subpatterns": []
+      "text": "After deleting every X, the remaining L and R letters must appear in the identical sequence in both strings, because pieces can never pass each other.",
+      "subpatterns": [
+        {
+          "name": "Filtered comparison",
+          "text": "Compare the strings with X removed as a quick necessary check."
+        }
+      ]
     },
     {
       "name": "Two pointers with direction",
-      "text": "L can only move left and R only right, so compare indices.",
-      "subpatterns": []
+      "text": "Walk both strings with pointers that skip X, and for each matched letter check that L only moved left and R only moved right.",
+      "subpatterns": [
+        {
+          "name": "Index comparison for L",
+          "text": "An L in the target must sit at an index no greater than its position in the start."
+        },
+        {
+          "name": "Index comparison for R",
+          "text": "An R in the target must sit at an index no smaller than its position in the start."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate moves",
-      "text": "BFS on strings is huge."
+      "text": "Searching over all reachable strings by applying swaps explodes in the number of states."
     },
     {
       "name": "Same order",
-      "text": "Without X the letters must match in order."
+      "text": "Noticing letters cannot cross reduces the problem to matching their order once X is removed."
     },
     {
       "name": "Direction rule",
-      "text": "L can only move left and R only right, checked with two pointers."
+      "text": "Checking each paired letter's index movement with two pointers completes the test in linear time."
     }
   ]
 }

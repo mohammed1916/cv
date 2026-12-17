@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3450",
+  "patterns": [
+    {
+      "name": "Group by key",
+      "text": "Group records by bench and collect the distinct students on each.",
+      "subpatterns": [
+        {
+          "name": "Distinct counting",
+          "text": "Use a set so duplicate student entries on the same bench count once."
+        }
+      ]
+    },
+    {
+      "name": "Maximum over groups",
+      "text": "After counting each bench, take the largest count, returning zero for empty input."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count raw rows",
+      "text": "Counting rows per bench overcounts duplicate entries."
+    },
+    {
+      "name": "Use sets",
+      "text": "Storing students in a set per bench gives correct distinct counts."
+    },
+    {
+      "name": "Take maximum",
+      "text": "Scanning the counts finishes the answer with a safe default for no data."
+    }
+  ]
+}

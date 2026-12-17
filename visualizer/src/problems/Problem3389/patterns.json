@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3389",
+  "patterns": [
+    {
+      "name": "Try every target frequency",
+      "text": "The common final frequency is unknown, so each candidate target from zero up to the largest count is evaluated separately.",
+      "subpatterns": [
+        {
+          "name": "Keep or delete letters",
+          "text": "Each letter either reaches the target or is removed entirely."
+        }
+      ]
+    },
+    {
+      "name": "Letter-by-letter DP with carry",
+      "text": "Processing letters in alphabet order, surplus from one letter can turn into the next letter for a cheaper cost than delete plus insert.",
+      "subpatterns": [
+        {
+          "name": "Carry only to neighbour",
+          "text": "Changing a letter to its successor lets excess cover a deficit of the next letter in one operation."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Insert or delete only",
+      "text": "Ignoring the change operation overcounts when a surplus sits next to a deficit."
+    },
+    {
+      "name": "Fix a target",
+      "text": "For a given target each letter's surplus or deficit is known."
+    },
+    {
+      "name": "DP over the alphabet",
+      "text": "A small DP that decides whether to pass excess to the next letter finds the minimum per target."
+    }
+  ]
+}

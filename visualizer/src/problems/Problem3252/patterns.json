@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "3252",
+  "patterns": [
+    {
+      "name": "Window ranking",
+      "text": "Compute points from wins and draws, then use a rank window function ordered by points so ties share a position.",
+      "subpatterns": [
+        {
+          "name": "RANK over points",
+          "text": "RANK leaves gaps after ties, matching standard league tables."
+        },
+        {
+          "name": "Tie-break ordering",
+          "text": "A secondary sort on team name keeps output deterministic for equal points."
+        }
+      ]
+    },
+    {
+      "name": "Percentile bucketing",
+      "text": "Map each team's position into tiers by comparing its rank against fractions of the total team count.",
+      "subpatterns": [
+        {
+          "name": "Count via window",
+          "text": "COUNT(*) OVER () provides the league size on every row without a separate join."
+        },
+        {
+          "name": "Boundary rounding",
+          "text": "Ceiling the tier cutoffs decides which side borderline teams fall on."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort by points",
+      "text": "Ordering alone does not give tied teams the same rank."
+    },
+    {
+      "name": "Add RANK window",
+      "text": "The window function assigns shared positions to equal point totals."
+    },
+    {
+      "name": "Derive tier with CASE",
+      "text": "Comparing the rank to rounded fractions of the team count produces the required tier label."
+    }
+  ]
+}

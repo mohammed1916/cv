@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3404",
+  "patterns": [
+    {
+      "name": "Ratio hashing",
+      "text": "Rewrite the product equality as equal reduced fractions so one pair can be matched against another through a hash map.",
+      "subpatterns": [
+        {
+          "name": "Reduced fraction key",
+          "text": "Divide both numbers by their gcd so equal ratios share the same key."
+        }
+      ]
+    },
+    {
+      "name": "Gap-respecting sweep",
+      "text": "Move the third index forward and add left-side pairs to the map only once they satisfy the spacing rule before querying."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all quadruples",
+      "text": "Four nested loops are correct but far too slow for the input size."
+    },
+    {
+      "name": "Match ratios of pairs",
+      "text": "Turning the equation into ratio equality lets two independent pairs be matched by key."
+    },
+    {
+      "name": "Insert pairs incrementally",
+      "text": "Adding pairs as the boundary advances keeps every counted combination properly spaced."
+    }
+  ]
+}

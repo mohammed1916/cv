@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Split recursion",
-      "text": "Choose a size for the left subtree and combine all left and right options.",
-      "subpatterns": []
+      "text": "A full binary tree with n nodes has a root plus full left and right subtrees of odd sizes summing to n minus one. Combine every left option with every right option for each split.",
+      "subpatterns": [
+        {
+          "name": "Odd sizes only",
+          "text": "Even node counts cannot form full binary trees, so they return no trees immediately."
+        }
+      ]
     },
     {
       "name": "Memoize by size",
-      "text": "Cache lists of trees for each node count.",
+      "text": "Cache the list of trees built for each node count so each size is generated once. Shared subtrees can be reused across different parents.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Generate",
-      "text": "Recursive."
+      "name": "Plain recursion",
+      "text": "Generating trees recursively for each split repeats the same subproblem sizes many times."
     },
     {
-      "name": "Memo",
-      "text": "Cache sizes."
+      "name": "Memoise by size",
+      "text": "Caching tree lists per size reuses earlier results instead of rebuilding them."
+    },
+    {
+      "name": "Bottom-up table",
+      "text": "Filling sizes in increasing order builds every list from smaller ones without recursion."
     }
   ]
 }

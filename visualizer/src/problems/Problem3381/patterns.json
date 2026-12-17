@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3381",
+  "patterns": [
+    {
+      "name": "Prefix sums by index residue",
+      "text": "A subarray has length divisible by k exactly when its two prefix endpoints have the same index modulo k, so keep the minimum prefix for each residue.",
+      "subpatterns": [
+        {
+          "name": "Minimum prefix per class",
+          "text": "Subtracting the smallest earlier prefix in the same class maximises the current subarray sum."
+        }
+      ]
+    },
+    {
+      "name": "Initialisation with infinity",
+      "text": "Residue classes not yet seen must start as unusable, while the empty prefix at index zero seeds class zero."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Enumerating all valid-length subarrays is quadratic."
+    },
+    {
+      "name": "Prefix differences",
+      "text": "Prefix sums turn each subarray sum into a difference of two prefixes."
+    },
+    {
+      "name": "Group by index mod k",
+      "text": "Tracking the minimum prefix in each length class gives a single linear pass."
+    }
+  ]
+}

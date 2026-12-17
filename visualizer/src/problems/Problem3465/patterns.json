@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3465",
+  "patterns": [
+    {
+      "name": "Regular expression filtering",
+      "text": "Match a code that has a fixed prefix, digits, a dash and more digits, anchored by word boundaries so it is not part of a longer token.",
+      "subpatterns": [
+        {
+          "name": "Boundary anchoring",
+          "text": "Boundaries prevent extra digits or letters from slipping into a match."
+        }
+      ]
+    },
+    {
+      "name": "Deterministic ordering",
+      "text": "Sort the matching rows by product identifier as required.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Use LIKE wildcards",
+      "text": "Simple wildcards cannot express exact digit counts."
+    },
+    {
+      "name": "Switch to regex",
+      "text": "A regular expression enforces both the digit lengths and the surrounding boundaries."
+    }
+  ]
+}

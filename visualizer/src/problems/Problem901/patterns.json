@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Monotonic stack",
-      "text": "Keep decreasing prices with accumulated spans.",
-      "subpatterns": []
+      "text": "Keep a stack of prices in strictly decreasing order, each paired with the span it covers. Smaller earlier prices never matter again once a larger price arrives.",
+      "subpatterns": [
+        {
+          "name": "Price and span pairs",
+          "text": "Storing spans with prices lets one pop account for many earlier days."
+        }
+      ]
     },
     {
       "name": "Merge spans",
-      "text": "Pop smaller prices and add their spans to the current one.",
+      "text": "On each new price, pop every stack entry with price at most the new price and add their spans to the current one. Push the new price with the merged span.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Scan back."
+      "name": "Scan back",
+      "text": "Walking back day by day for each price is quadratic in the worst case."
     },
     {
-      "name": "Stack",
-      "text": "Merge spans."
+      "name": "Monotonic stack",
+      "text": "Discarding smaller earlier prices leaves only the entries that can block future spans."
+    },
+    {
+      "name": "Merge spans",
+      "text": "Accumulating popped spans makes each day processed in amortised constant time."
     }
   ]
 }

@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Relative rank DP",
-      "text": "State tracks length and the rank of the last element among those placed.",
+      "text": "Let the state be the length placed so far and the rank of the last element among those values. Each letter decides whether the next rank must be higher or lower than the current one.",
       "subpatterns": [
         {
           "name": "Rank-indexed table",
-          "text": "State is the relative rank of the last element."
+          "text": "State is the relative rank of the last element among the numbers placed so far."
+        },
+        {
+          "name": "Rank shifting",
+          "text": "Inserting a new rank shifts larger existing ranks up, which keeps relative order valid."
         }
       ]
     },
     {
       "name": "Prefix sum speedup",
-      "text": "Transitions sum a range, so prefix sums keep it quadratic.",
+      "text": "Each transition sums a contiguous range of the previous row. Prefix sums compute those ranges in constant time, giving a quadratic solution.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Permute",
-      "text": "Exponential."
+      "text": "Generating every permutation and checking the pattern is factorial time."
     },
     {
       "name": "Rank DP",
-      "text": "Use relative order."
+      "text": "Tracking only the relative rank of the last element captures what future letters need."
     },
     {
-      "name": "Prefix",
-      "text": "Speed up sums."
+      "name": "Prefix sums",
+      "text": "Replacing range sums with prefix sums lowers the DP from cubic to quadratic time."
     }
   ]
 }

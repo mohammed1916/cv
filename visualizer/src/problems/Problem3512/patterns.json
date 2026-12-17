@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3512",
+  "patterns": [
+    {
+      "name": "Modular remainder",
+      "text": "The minimum number of decrements equals the array sum modulo k, since each operation lowers the sum by one.",
+      "subpatterns": [
+        {
+          "name": "Sum then mod",
+          "text": "Total the array and take the remainder in one pass."
+        }
+      ]
+    },
+    {
+      "name": "Zero-operation case",
+      "text": "When the sum is already divisible, the remainder is zero and no operation is needed."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate decrements",
+      "text": "Lowering one by one until divisible works but wastes steps."
+    },
+    {
+      "name": "Use the remainder",
+      "text": "The remainder directly gives how many unit decrements are required."
+    }
+  ]
+}

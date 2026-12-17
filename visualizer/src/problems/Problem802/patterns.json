@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Reverse topological sort",
-      "text": "Peel terminal nodes on the reversed graph by out-degree.",
-      "subpatterns": []
+      "text": "Reverse the graph and peel nodes with zero out-degree, since any node whose edges all lead to safe nodes is itself safe.",
+      "subpatterns": [
+        {
+          "name": "Out-degree queue",
+          "text": "Start from terminal nodes and decrement predecessors' out-degree."
+        }
+      ]
     },
     {
       "name": "Three-color DFS",
-      "text": "Nodes on or reaching a cycle are unsafe.",
-      "subpatterns": []
+      "text": "Mark nodes as visiting, safe or unsafe; any node on a cycle or reaching one is unsafe.",
+      "subpatterns": [
+        {
+          "name": "Memoised states",
+          "text": "Final colours are reused so each node is resolved once."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Detect cycles",
-      "text": "Cycle checks from every node repeat work."
+      "text": "Running a cycle check from every node separately repeats a lot of work."
     },
     {
       "name": "Three colours",
-      "text": "Mark visiting, safe and unsafe."
+      "text": "Remembering visiting, safe and unsafe states resolves every node in one linear DFS."
     },
     {
       "name": "Reverse topo",
-      "text": "Remove nodes with no outgoing edges."
+      "text": "Peeling nodes with no outgoing edges on the reversed graph gives an iterative alternative."
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3434",
+  "patterns": [
+    {
+      "name": "Kadane's algorithm",
+      "text": "For each candidate value, choosing the subarray that best converts it into the target is a maximum subarray sum over gains.",
+      "subpatterns": [
+        {
+          "name": "Gain encoding",
+          "text": "Positions with the candidate value score plus one and positions already equal to the target score minus one."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate small value range",
+      "text": "Values are limited to a small range, so trying each candidate separately keeps the total work linear times a constant."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every subarray and shift",
+      "text": "Testing all subarrays and all shifts is cubic in practice."
+    },
+    {
+      "name": "Base count plus gain",
+      "text": "The answer is the existing target count plus the best net gain from one subarray."
+    },
+    {
+      "name": "Kadane per value",
+      "text": "Running Kadane on the gain array for each candidate value gives the best gain in linear time."
+    }
+  ]
+}

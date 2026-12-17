@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3440",
+  "similar": [
+    {
+      "number": 3439,
+      "title": "Reschedule Meetings for Maximum Free Time I",
+      "relation": "variation_of",
+      "pattern": "gap array with relocation"
+    }
+  ]
+}

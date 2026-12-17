@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Union-find",
-      "text": "Union strings that are similar.",
-      "subpatterns": []
+      "text": "Treat each string as a node and union two strings whenever they are similar, then count the resulting components.",
+      "subpatterns": [
+        {
+          "name": "Path compression",
+          "text": "Flattening parent chains keeps repeated find operations nearly constant time."
+        },
+        {
+          "name": "Component count",
+          "text": "Start with one group per string and decrement whenever a union joins two different roots."
+        }
+      ]
     },
     {
       "name": "Similarity check",
-      "text": "Exactly zero or two positions differ.",
-      "subpatterns": []
+      "text": "Since all strings are anagrams of each other, two are similar when they differ in exactly zero or two positions.",
+      "subpatterns": [
+        {
+          "name": "Early exit",
+          "text": "Stop comparing as soon as a third mismatch is found."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Compare all",
-      "text": "Check every pair."
+      "text": "Checking every pair is necessary, but without grouping it is unclear how indirect similarity links chains."
     },
     {
       "name": "Similarity",
-      "text": "Test two-swap similarity."
+      "text": "A fast mismatch count decides directly whether one swap can turn one string into the other."
     },
     {
       "name": "Union-find",
-      "text": "Group similar strings."
+      "text": "Merging similar pairs captures transitive groups and the number of roots is the answer."
     }
   ]
 }

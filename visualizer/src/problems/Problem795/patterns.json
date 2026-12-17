@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Count at most",
-      "text": "Answer = count(max <= R) - count(max <= L-1).",
-      "subpatterns": []
+      "text": "The answer equals the number of subarrays with maximum at most the upper bound minus those with maximum at most one below the lower bound.",
+      "subpatterns": [
+        {
+          "name": "Run-length counting",
+          "text": "Subarrays with all elements under a limit are counted from lengths of qualifying runs."
+        }
+      ]
     },
     {
       "name": "Last-index tracking",
-      "text": "Track last too-large position and last valid one to count per end.",
-      "subpatterns": []
+      "text": "For each right end, track the last element above the upper bound and the last element within range to count valid starts directly.",
+      "subpatterns": [
+        {
+          "name": "Per-end contribution",
+          "text": "Add the gap between the last in-range index and the last too-large index."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all subarrays",
-      "text": "Every subarray is slow."
+      "text": "Enumerating every subarray and its maximum is quadratic or worse."
     },
     {
       "name": "Count at most",
-      "text": "Count subarrays with max at most R minus those at most L-1."
+      "text": "Subtracting two at-most counts turns a bounded condition into two simple scans."
     },
     {
       "name": "Last index",
-      "text": "Track the latest good and bad positions."
+      "text": "Tracking the latest good and bad positions counts everything in one pass."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3265",
+  "similar": [
+    {
+      "number": 3267,
+      "title": "Count Almost Equal Pairs II",
+      "relation": "variation_of",
+      "pattern": "allows two swaps instead of one"
+    }
+  ]
+}

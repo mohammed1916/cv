@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3437",
+  "patterns": [
+    {
+      "name": "Backtracking",
+      "text": "Build permutations one position at a time, marking used numbers and undoing choices after recursion.",
+      "subpatterns": [
+        {
+          "name": "Parity pruning",
+          "text": "A number is only placed if its parity differs from the previous element."
+        }
+      ]
+    },
+    {
+      "name": "Lexicographic generation",
+      "text": "Trying candidates in increasing order yields the permutations already sorted."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All permutations then filter",
+      "text": "Generating every permutation and filtering wastes work on invalid prefixes."
+    },
+    {
+      "name": "Prune by parity",
+      "text": "Rejecting same-parity neighbours during construction stops invalid branches early."
+    },
+    {
+      "name": "Ordered choices",
+      "text": "Iterating numbers ascending produces lexicographic output without a final sort."
+    }
+  ]
+}

@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Parent pointers",
-      "text": "Record each node's parent so the tree can be walked in every direction.",
-      "subpatterns": []
+      "text": "Record each node's parent during a traversal so the tree can be explored upward as well as downward like an undirected graph.",
+      "subpatterns": [
+        {
+          "name": "Adjacency map",
+          "text": "Alternatively build an explicit neighbour list from parent and child links."
+        }
+      ]
     },
     {
       "name": "BFS by layers",
-      "text": "Expand outward from the target and stop at the requested distance.",
-      "subpatterns": []
+      "text": "Expand outward from the target one layer at a time and collect the nodes reached exactly at the requested distance.",
+      "subpatterns": [
+        {
+          "name": "Visited set",
+          "text": "Mark nodes as seen so the search never walks back to where it came from."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "DFS",
-      "text": "Search down only."
+      "name": "Search downward only",
+      "text": "A DFS from the target finds descendants but misses nodes reached through ancestors."
     },
     {
-      "name": "Parent links",
-      "text": "Allow upward."
+      "name": "Add parent links",
+      "text": "Recording parents lets the search move upward and into sibling subtrees."
     },
     {
-      "name": "BFS",
-      "text": "Collect distance k."
+      "name": "Layered BFS",
+      "text": "Breadth-first expansion from the target stops cleanly at distance k and returns that layer."
     }
   ]
 }

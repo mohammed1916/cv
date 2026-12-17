@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3408",
+  "similar": [
+    {
+      "number": 2353,
+      "title": "Design a Food Rating System",
+      "relation": "similar_to",
+      "pattern": "Heap with lazy deletion plus a lookup map"
+    }
+  ]
+}

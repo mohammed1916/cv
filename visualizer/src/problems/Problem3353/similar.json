@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3353",
+  "similar": [
+    {
+      "number": 1529,
+      "title": "Minimum Suffix Flips",
+      "relation": "similar_to",
+      "pattern": "answer equals the number of value changes along the array"
+    }
+  ]
+}

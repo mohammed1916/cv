@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3235",
+  "similar": [
+    {
+      "number": 1401,
+      "title": "Circle and Rectangle Overlapping",
+      "relation": "similar_to",
+      "pattern": "circle-rectangle geometry tests"
+    }
+  ]
+}

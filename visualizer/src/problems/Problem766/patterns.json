@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Neighbor compare",
-      "text": "Every cell must equal its upper-left neighbor.",
-      "subpatterns": []
+      "text": "Every cell must equal its upper-left neighbour, which checks all diagonals without walking them explicitly.",
+      "subpatterns": [
+        {
+          "name": "Skip first row and column",
+          "text": "Cells in the first row or column have no upper-left neighbour and need no check."
+        }
+      ]
     },
     {
       "name": "Row streaming",
-      "text": "Only the previous row is needed when rows arrive one at a time.",
+      "text": "When rows arrive one at a time, only the previous row is needed: the new row shifted by one must match it.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check diagonals",
-      "text": "Walk every diagonal."
+      "text": "Walking every diagonal separately is correct but needs extra index bookkeeping."
     },
     {
       "name": "Neighbour compare",
-      "text": "Each cell must equal its up-left neighbour."
+      "text": "Each cell must equal its up-left neighbour, giving one simple double loop."
+    },
+    {
+      "name": "Streaming rows",
+      "text": "Keep only the previous row so the check works when the matrix cannot fit in memory."
     }
   ]
 }

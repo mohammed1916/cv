@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3409",
+  "patterns": [
+    {
+      "name": "Value-difference DP",
+      "text": "Track for each value and each last difference the longest valid subsequence ending there, using the small value range as an index.",
+      "subpatterns": [
+        {
+          "name": "Suffix maximum over differences",
+          "text": "Store the best length for differences at least d so a smaller next step can extend any of them."
+        }
+      ]
+    },
+    {
+      "name": "Bounded value domain",
+      "text": "Because values are small, iterate over possible previous values instead of previous indices."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pair every two indices",
+      "text": "Index-pair DP with difference checks is cubic and too slow."
+    },
+    {
+      "name": "Index by previous value",
+      "text": "Using the value range instead of positions turns transitions into small loops."
+    },
+    {
+      "name": "Prefix maxima on difference",
+      "text": "Maintaining best length for all differences at least d makes each extension constant time."
+    }
+  ]
+}

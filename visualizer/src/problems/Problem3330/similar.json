@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3330",
+  "similar": [
+    {
+      "number": 3333,
+      "title": "Find the Original Typed String II",
+      "relation": "variation_of",
+      "pattern": "same mistake model with longer minimum length and many errors"
+    },
+    {
+      "number": 925,
+      "title": "Long Pressed Name",
+      "relation": "similar_to",
+      "pattern": "run-length view of repeated key presses"
+    }
+  ]
+}

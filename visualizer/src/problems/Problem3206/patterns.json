@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3206",
+  "patterns": [
+    {
+      "name": "Circular neighbour check",
+      "text": "For each index compare it with its left and right neighbours using modulo indexing so the ends wrap around.",
+      "subpatterns": [
+        {
+          "name": "Modulo wrap",
+          "text": "Indices (i-1+n)%n and (i+1)%n handle the circle without copying the array."
+        }
+      ]
+    },
+    {
+      "name": "Count matching windows",
+      "text": "Each length-three window whose middle differs from both sides counts once, giving the total directly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy array to linear form",
+      "text": "Appending the first elements to the end makes windows linear but uses extra space."
+    },
+    {
+      "name": "Modulo neighbour test",
+      "text": "Checking neighbours with modular indices counts every circular triple in one pass."
+    }
+  ]
+}

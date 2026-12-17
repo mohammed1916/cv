@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "3333",
+  "patterns": [
+    {
+      "name": "Run-length product",
+      "text": "Each run independently keeps between one and its full length characters, so the unrestricted count is the product of run lengths.",
+      "subpatterns": [
+        {
+          "name": "Independent runs",
+          "text": "Choices in different runs never interact, which allows multiplication."
+        }
+      ]
+    },
+    {
+      "name": "Subtract short originals with bounded DP",
+      "text": "Count choices with total length below k via a knapsack DP over runs and subtract them from the product.",
+      "subpatterns": [
+        {
+          "name": "Prefix-sum transitions",
+          "text": "Each run's range of extra characters is added with prefix sums so each layer is linear in k."
+        },
+        {
+          "name": "Early exit",
+          "text": "If there are at least k runs no original can be too short, so the product is already the answer."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate originals",
+      "text": "Listing every combination of kept lengths is exponential in the number of runs."
+    },
+    {
+      "name": "Multiply run lengths",
+      "text": "The product counts all originals but ignores the minimum length requirement."
+    },
+    {
+      "name": "Complement with a knapsack",
+      "text": "Counting too-short originals with a DP over lengths fixes the count."
+    },
+    {
+      "name": "Speed up with prefix sums",
+      "text": "Range additions via prefix sums make the DP fast enough."
+    }
+  ]
+}

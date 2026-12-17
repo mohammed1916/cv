@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3462",
+  "patterns": [
+    {
+      "name": "Per-row top selection",
+      "text": "Within each row, only the largest values up to that row's limit can ever be chosen, so sort each row and keep that prefix.",
+      "subpatterns": [
+        {
+          "name": "Partial sort",
+          "text": "A selection or heap avoids fully sorting long rows."
+        }
+      ]
+    },
+    {
+      "name": "Global top-k merge",
+      "text": "Pool the allowed candidates from all rows and take the k largest to maximise the total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate choices",
+      "text": "Trying combinations of picks across rows is exponential."
+    },
+    {
+      "name": "Filter by row limits",
+      "text": "Restricting each row to its best allowed values makes the choice independent across rows."
+    },
+    {
+      "name": "Pick global best k",
+      "text": "Sorting or a heap over the pooled candidates finishes the greedy optimum."
+    }
+  ]
+}

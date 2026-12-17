@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3275",
+  "patterns": [
+    {
+      "name": "Bounded max-heap",
+      "text": "Keep the k smallest Manhattan distances in a max-heap so its top is the k-th nearest at any time.",
+      "subpatterns": [
+        {
+          "name": "Evict when larger",
+          "text": "When the heap exceeds k, remove the largest distance."
+        },
+        {
+          "name": "Insufficient obstacles",
+          "text": "Report minus one while fewer than k obstacles exist."
+        }
+      ]
+    },
+    {
+      "name": "Manhattan distance",
+      "text": "Distance from the origin is the sum of absolute coordinates, computed once per query."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort after every query",
+      "text": "Re-sorting all distances each time is quadratic overall."
+    },
+    {
+      "name": "Insertion into sorted list",
+      "text": "Keeping a sorted list helps but insertion still shifts elements."
+    },
+    {
+      "name": "Size-k max-heap",
+      "text": "A heap capped at k gives logarithmic updates and constant-time answers."
+    }
+  ]
+}

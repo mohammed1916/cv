@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3353",
+  "patterns": [
+    {
+      "name": "Count boundaries between runs",
+      "text": "Each operation can fix one suffix at a time, so the answer is the number of adjacent positions whose values differ.",
+      "subpatterns": [
+        {
+          "name": "Adjacent comparison scan",
+          "text": "One pass comparing each element with its predecessor counts the required changes."
+        }
+      ]
+    },
+    {
+      "name": "Suffix-operation reasoning",
+      "text": "Thinking from the end shows that equal neighbours never need a separate operation, which is why only changes are counted.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations greedily",
+      "text": "Applying suffix additions one by one is correct but repeats work over long suffixes."
+    },
+    {
+      "name": "Notice only differences matter",
+      "text": "Each operation alters exactly one adjacent difference, so the work reduces to counting nonzero differences."
+    },
+    {
+      "name": "Single linear scan",
+      "text": "Counting adjacent mismatches in one pass gives the answer in linear time and constant space."
+    }
+  ]
+}

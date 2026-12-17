@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "Sliding window",
-      "text": "Grow the right edge and shrink when more than two types appear.",
-      "subpatterns": []
+      "text": "Grow the right edge one fruit at a time and shrink the left edge whenever the window holds more than two fruit types.",
+      "subpatterns": [
+        {
+          "name": "At most K distinct",
+          "text": "This is the at-most-two-distinct-values window, a special case of the general at-most-K template."
+        },
+        {
+          "name": "Non-shrinking window",
+          "text": "The window may slide without shrinking because only its maximum length matters."
+        }
+      ]
     },
     {
       "name": "Count map",
-      "text": "Track counts per type to know when one leaves the window.",
-      "subpatterns": []
+      "text": "Track a count per fruit type inside the window so you know exactly when a type fully leaves and can be deleted.",
+      "subpatterns": [
+        {
+          "name": "Last-seen index",
+          "text": "Storing the last index of each type lets the left edge jump directly past the evicted type."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Check all."
+      "name": "Brute force starts",
+      "text": "Starting at every tree and walking right until a third type appears costs quadratic time."
     },
     {
-      "name": "Window",
-      "text": "Track two types."
+      "name": "Restart from the break",
+      "text": "Noticing that the next valid start lies inside the current run avoids rescanning from scratch."
+    },
+    {
+      "name": "Two-type window",
+      "text": "A sliding window with a type-count map processes every tree at most twice for linear time."
     }
   ]
 }

@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Directional ray scan",
-      "text": "Walk four directions from the rook, stopping at the first piece.",
-      "subpatterns": []
+      "text": "From the rook's cell walk in each of the four directions and stop at the first piece, counting it only if it is an enemy pawn.",
+      "subpatterns": [
+        {
+          "name": "Blocked by bishop",
+          "text": "A friendly bishop ends the ray without a capture."
+        }
+      ]
     },
     {
       "name": "Locate start",
-      "text": "Find the rook cell first.",
-      "subpatterns": []
+      "text": "Scan the board once to find the rook's position before casting any rays.",
+      "subpatterns": [
+        {
+          "name": "Direction vectors",
+          "text": "Use a list of row and column offsets to share one loop across all four rays."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Scan board",
-      "text": "Find rook."
+      "name": "Scan the board",
+      "text": "Finding the rook requires a full pass over the fixed eight by eight board."
     },
     {
-      "name": "Rays",
-      "text": "Check four directions."
+      "name": "Four rays",
+      "text": "Walking each direction until a piece or edge gives the capture count directly."
+    },
+    {
+      "name": "Shared direction loop",
+      "text": "Using direction vectors keeps the code compact and avoids four duplicated loops."
     }
   ]
 }

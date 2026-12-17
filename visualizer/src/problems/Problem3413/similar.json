@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3413",
+  "similar": [
+    {
+      "number": 2271,
+      "title": "Maximum White Tiles Covered by a Carpet",
+      "relation": "variation_of",
+      "pattern": "Fixed window over sorted intervals"
+    }
+  ]
+}

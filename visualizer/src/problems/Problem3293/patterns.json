@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3293",
+  "patterns": [
+    {
+      "name": "Left join with default",
+      "text": "Join products to discounts by category with a left join so items without a discount keep full price.",
+      "subpatterns": [
+        {
+          "name": "COALESCE to zero",
+          "text": "Missing discounts become zero before applying the percentage."
+        }
+      ]
+    },
+    {
+      "name": "Computed column and order",
+      "text": "Compute the final price with the discount formula and sort by product id."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Inner join",
+      "text": "An inner join drops products lacking a discount."
+    },
+    {
+      "name": "Left join",
+      "text": "Keeping all products needs a left join and a null default."
+    },
+    {
+      "name": "Format output",
+      "text": "Calculating the discounted price and ordering by product id finishes the query."
+    }
+  ]
+}

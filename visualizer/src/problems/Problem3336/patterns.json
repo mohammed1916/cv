@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3336",
+  "patterns": [
+    {
+      "name": "DP over pairs of GCDs",
+      "text": "State is the current gcd of the first and second subsequence, and each element goes to one, the other, or neither.",
+      "subpatterns": [
+        {
+          "name": "Zero as empty",
+          "text": "Use gcd zero to represent an empty subsequence since gcd with zero is the identity."
+        }
+      ]
+    },
+    {
+      "name": "Small value domain",
+      "text": "Values are bounded, so the state table of gcd pairs stays small enough to update for every element.",
+      "subpatterns": []
+    },
+    {
+      "name": "Final diagonal sum",
+      "text": "Sum states where both gcds are equal and nonzero to count valid disjoint pairs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate assignments",
+      "text": "Assigning each element three ways is exponential."
+    },
+    {
+      "name": "Track only gcds",
+      "text": "The pair of current gcds is all that future choices need, collapsing the search into a DP."
+    },
+    {
+      "name": "Read the diagonal",
+      "text": "Summing equal nonzero pairs at the end gives the answer modulo the prime."
+    }
+  ]
+}

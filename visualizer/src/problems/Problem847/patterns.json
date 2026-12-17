@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "BFS on (node, mask)",
-      "text": "State tracks the current node and visited set.",
-      "subpatterns": []
+      "text": "Search over states made of the current node and the set of nodes already visited, since edges may be reused.",
+      "subpatterns": [
+        {
+          "name": "Bitmask state",
+          "text": "Encode the visited set as an integer bitmask so states fit in an array."
+        },
+        {
+          "name": "Goal test",
+          "text": "The first time any state reaches the full mask, its distance is the answer."
+        }
+      ]
     },
     {
       "name": "Multi-source start",
-      "text": "Begin from every node simultaneously.",
-      "subpatterns": []
+      "text": "Begin the search from every node at once with only that node marked, because the walk may start anywhere.",
+      "subpatterns": [
+        {
+          "name": "Visited per state",
+          "text": "Mark node-mask pairs rather than nodes so revisiting a node with new information is allowed."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try paths",
-      "text": "Exponential."
+      "text": "Enumerating walks or node orderings grows factorially with the number of nodes."
     },
     {
       "name": "BFS state",
-      "text": "Use node and visited mask."
+      "text": "Adding the visited mask to the state lets breadth-first search find the shortest covering walk."
     },
     {
       "name": "Multi-source",
-      "text": "Start from all nodes."
+      "text": "Seeding all starting nodes at distance zero removes the need for a separate search per start."
     }
   ]
 }

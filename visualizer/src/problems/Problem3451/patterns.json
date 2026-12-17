@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3451",
+  "patterns": [
+    {
+      "name": "String splitting validation",
+      "text": "Split each address on dots and reject it when the part count, numeric range or leading-zero rule fails for any octet.",
+      "subpatterns": [
+        {
+          "name": "Octet range check",
+          "text": "Each octet is cast to an integer and compared against the upper bound of 255."
+        },
+        {
+          "name": "Leading-zero guard",
+          "text": "An octet longer than one character that starts with zero is treated as invalid."
+        }
+      ]
+    },
+    {
+      "name": "Grouped counting with ordering",
+      "text": "Count how many log rows share each invalid address and sort by that count and then by the address itself to break ties.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Filter obviously malformed rows",
+      "text": "Start by keeping only addresses whose dot-separated part count is not exactly four."
+    },
+    {
+      "name": "Add per-octet checks",
+      "text": "Part counts alone miss values above 255 and zero-padded octets, so each octet must be inspected."
+    },
+    {
+      "name": "Aggregate and order",
+      "text": "Group the surviving invalid addresses, count them, and apply the required descending sort order."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3374",
+  "patterns": [
+    {
+      "name": "Word and hyphen segmentation",
+      "text": "Treat both spaces and hyphens as boundaries so each segment's first letter is uppercased and the rest lowercased.",
+      "subpatterns": [
+        {
+          "name": "Regex replacement",
+          "text": "A regular expression matching a letter after a boundary handles both separators in one pass."
+        }
+      ]
+    },
+    {
+      "name": "Recursive or split processing",
+      "text": "Engines without regex callbacks split into characters or words recursively and rebuild the string while preserving separators.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Title-case on spaces only",
+      "text": "Splitting on spaces misses letters following hyphens."
+    },
+    {
+      "name": "Add hyphen boundaries",
+      "text": "Including hyphens as separators fixes compound words but needs careful rejoining."
+    },
+    {
+      "name": "Single regex pass",
+      "text": "A boundary-aware regex or character scan handles both cases concisely."
+    }
+  ]
+}

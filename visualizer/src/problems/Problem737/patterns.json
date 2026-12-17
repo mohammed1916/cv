@@ -4,27 +4,40 @@
   "patterns": [
     {
       "name": "Union-find",
-      "text": "Union words given as similar so similarity becomes transitive.",
-      "subpatterns": []
+      "text": "Union the two words of every similar pair so that similarity becomes transitive across chains of pairs.",
+      "subpatterns": [
+        {
+          "name": "Path compression",
+          "text": "Flatten parent pointers during find so later lookups are nearly constant time."
+        },
+        {
+          "name": "Lazy word registration",
+          "text": "Create a set for a word the first time it appears in a pair or sentence."
+        }
+      ]
     },
     {
       "name": "Root comparison",
-      "text": "Two words match if they are equal or share a root.",
+      "text": "Two words at the same position match if they are identical or share a union-find root, after first checking that sentence lengths agree.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Pairwise similarity",
-      "text": "Direct pairs miss transitive similarity."
+      "text": "Checking only direct pairs misses words that are similar through a chain of pairs."
+    },
+    {
+      "name": "Graph search per word",
+      "text": "A DFS between each word pair works but repeats traversal for every position."
     },
     {
       "name": "Union-find",
-      "text": "Join words from each similar pair."
+      "text": "Join the words of each similar pair once so connected components represent similarity classes."
     },
     {
       "name": "Compare roots",
-      "text": "Two words match when their roots agree."
+      "text": "Two words match if they are equal or their roots coincide, giving near linear total time."
     }
   ]
 }

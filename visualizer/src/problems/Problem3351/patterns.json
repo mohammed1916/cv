@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3351",
+  "patterns": [
+    {
+      "name": "Value-keyed subsequence DP",
+      "text": "For each value keep how many good subsequences end at that value and their total sum, extending from neighbours value-1 and value+1.",
+      "subpatterns": [
+        {
+          "name": "Count and sum maps",
+          "text": "Maintain one hash map for the number of chains and another for the accumulated sums ending at each value."
+        },
+        {
+          "name": "Sum propagation",
+          "text": "When appending x to c chains with total s, the new total grows by s plus c times x."
+        }
+      ]
+    },
+    {
+      "name": "Modular accumulation",
+      "text": "Counts grow exponentially, so every update is reduced modulo the prime to keep values bounded.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Listing every subsequence is exponential, so it only works for tiny arrays."
+    },
+    {
+      "name": "Track chain counts per value",
+      "text": "Counting chains ending at each value avoids enumeration but still cannot report their sums."
+    },
+    {
+      "name": "Track counts and sums together",
+      "text": "Storing the sum alongside the count lets each element update both in constant time for a linear solution."
+    }
+  ]
+}

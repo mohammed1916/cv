@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3468",
+  "patterns": [
+    {
+      "name": "Fixed difference propagation",
+      "text": "Every copy array is the original shifted by a single constant, so choosing the first element determines the rest.",
+      "subpatterns": [
+        {
+          "name": "Offset form",
+          "text": "Each position equals the first value plus the original's offset at that position."
+        }
+      ]
+    },
+    {
+      "name": "Interval intersection",
+      "text": "Translate each position's bounds into allowed ranges for the first value and intersect them all.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every start value",
+      "text": "Testing each possible first value is too slow for wide bounds."
+    },
+    {
+      "name": "Intersect ranges",
+      "text": "Intersecting the shifted bounds gives the count as the length of the final interval."
+    }
+  ]
+}

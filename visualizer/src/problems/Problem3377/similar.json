@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3377",
+  "similar": [
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "Dijkstra with node-dependent weights"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "sieve to mark forbidden values"
+    }
+  ]
+}

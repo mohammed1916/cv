@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Binary search on real answer",
-      "text": "Search the max gap value and check how many stations it needs.",
-      "subpatterns": []
+      "text": "Search the maximum gap value and check how many stations that gap would require.",
+      "subpatterns": [
+        {
+          "name": "Fixed iteration count",
+          "text": "Run a fixed number of halvings or stop once the interval width falls below the precision."
+        }
+      ]
     },
     {
       "name": "Ceil division per gap",
-      "text": "Each gap needs ceil(gap/d)-1 extra stations.",
+      "text": "Each gap needs ceil(gap/d)-1 extra stations to bring every piece down to at most d.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Greedy placement",
-      "text": "Adding to the largest gap one at a time is slow."
+      "text": "Adding stations to the largest gap one at a time with a heap is too slow when k is large."
     },
     {
       "name": "Binary search distance",
-      "text": "Guess the max gap as a real number."
+      "text": "Guess the maximum gap as a real number and narrow the range."
     },
     {
       "name": "Count stations",
-      "text": "Each gap needs a ceiling division of stations."
+      "text": "For each guess, sum the stations needed per gap and compare with k to pick a side."
     }
   ]
 }

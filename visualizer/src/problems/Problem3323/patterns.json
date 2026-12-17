@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3323",
+  "patterns": [
+    {
+      "name": "Merge then bridge with one interval",
+      "text": "After merging overlaps, a new interval of length k can join consecutive groups whose gap from start of one to end of another fits within k.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer window over groups",
+          "text": "For each left group, advance a right pointer while the next group's start minus the left group's end is at most k."
+        },
+        {
+          "name": "Binary search alternative",
+          "text": "Searching for the farthest reachable group start also finds the bridge span."
+        }
+      ]
+    },
+    {
+      "name": "Count reduction",
+      "text": "The answer is the merged group count minus the most groups that one inserted interval can join, minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every insertion point",
+      "text": "Testing each position and remerging is quadratic."
+    },
+    {
+      "name": "Merge first",
+      "text": "Collapsing overlaps reduces the problem to sorted disjoint groups."
+    },
+    {
+      "name": "Sliding window over gaps",
+      "text": "A two-pointer scan finds the maximum number of groups one interval can bridge in linear time."
+    }
+  ]
+}

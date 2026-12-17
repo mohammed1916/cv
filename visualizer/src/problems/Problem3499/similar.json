@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3499",
+  "similar": [
+    {
+      "number": 3501,
+      "title": "Maximize Active Section with Trade II",
+      "relation": "variation_of",
+      "pattern": "same trade answered over substring queries"
+    }
+  ]
+}

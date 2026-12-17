@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Flip smallest negatives",
-      "text": "Sort and negate negatives from most negative while k remains.",
-      "subpatterns": []
+      "text": "Sort the array and negate negative values starting from the most negative while flips remain, because each such flip adds the most to the sum.",
+      "subpatterns": [
+        {
+          "name": "Counting sort",
+          "text": "With a small value range, counting buckets replace sorting."
+        }
+      ]
     },
     {
       "name": "Leftover parity",
-      "text": "If k remains odd, flip the smallest absolute value.",
-      "subpatterns": []
+      "text": "If flips remain after all negatives are gone, an even remainder cancels out and an odd remainder flips the smallest absolute value once.",
+      "subpatterns": [
+        {
+          "name": "Track minimum absolute",
+          "text": "Remember the smallest absolute value seen so the final flip costs the least."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try flips",
-      "text": "Brute."
+      "name": "Try flip sequences",
+      "text": "Exploring every choice of which element to negate k times is exponential."
     },
     {
-      "name": "Greedy",
-      "text": "Flip smallest."
+      "name": "Greedy negatives",
+      "text": "Flipping the most negative values first gives the largest gains."
     },
     {
-      "name": "Parity",
-      "text": "Handle leftovers."
+      "name": "Parity fix",
+      "text": "Handling leftover flips by parity on the smallest magnitude finishes the greedy correctly."
     }
   ]
 }

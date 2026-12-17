@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Cycle detection",
-      "text": "Remember seen states to find the period and skip ahead with modulo.",
-      "subpatterns": []
+      "text": "Record the day on which each state was first seen; once a state repeats, the period is known and the remaining days can be reduced modulo that period.",
+      "subpatterns": [
+        {
+          "name": "Seen-state map",
+          "text": "Map each encoded state to the day it appeared so the cycle length is a single subtraction."
+        },
+        {
+          "name": "Fixed period shortcut",
+          "text": "Because the end cells become zero after one day, states repeat with period fourteen, which allows a direct modulo jump."
+        }
+      ]
     },
     {
       "name": "Bitmask state",
-      "text": "Encode the row as an integer so states hash cheaply.",
-      "subpatterns": []
+      "text": "Encode the eight cells of the row as one integer so each day becomes a few shift and XOR operations and states hash cheaply.",
+      "subpatterns": [
+        {
+          "name": "Neighbour XNOR",
+          "text": "A cell is set next day when its left and right neighbours match, computed as the inverse of the two shifted masks XORed."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate every day",
-      "text": "Large day counts are too slow."
+      "text": "Applying the rule once per day is correct but far too slow when the day count reaches into the billions."
     },
     {
       "name": "Bitmask states",
-      "text": "Encode the eight cells compactly."
+      "text": "Packing the row into an integer makes each transition cheap and gives a compact key for remembering states."
     },
     {
       "name": "Cycle detection",
-      "text": "Skip ahead using the repeated state period."
+      "text": "Storing the first day of each state reveals the period, so the remaining days shrink to a remainder smaller than the cycle."
     }
   ]
 }

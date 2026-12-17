@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Generate palindromes",
-      "text": "Build palindromes from their first half instead of scanning every integer.",
-      "subpatterns": []
+      "text": "Build palindromes from their first half in increasing order instead of testing every integer for the palindrome property.",
+      "subpatterns": [
+        {
+          "name": "Odd-length mirroring",
+          "text": "Mirror the first half without its last digit to create odd-length palindromes."
+        },
+        {
+          "name": "Increasing generation",
+          "text": "Iterating half lengths in order yields palindromes in ascending numeric order."
+        }
+      ]
     },
     {
       "name": "Skip even lengths",
-      "text": "Even-length palindromes are divisible by 11, so only 11 qualifies among them.",
-      "subpatterns": []
+      "text": "Every even-length palindrome is divisible by eleven, so eleven is the only prime among them and the rest can be skipped.",
+      "subpatterns": [
+        {
+          "name": "Trial division test",
+          "text": "Check primality of each candidate by dividing up to its square root."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Check numbers",
-      "text": "Too slow."
+      "name": "Check every number",
+      "text": "Testing each integer for both properties is far too slow near the upper range."
     },
     {
       "name": "Generate palindromes",
-      "text": "Construct candidates."
+      "text": "Constructing palindromes directly shrinks the candidate set enormously."
     },
     {
-      "name": "Skip even",
-      "text": "Avoid non-primes."
+      "name": "Skip even lengths",
+      "text": "Ruling out even-length candidates removes a large non-prime band and speeds the search further."
     }
   ]
 }

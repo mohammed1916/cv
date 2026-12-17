@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3277",
+  "patterns": [
+    {
+      "name": "Interval DP for XOR triangle",
+      "text": "The repeated adjacent-XOR reduction of a segment equals the XOR of the scores of its two segments that drop one end, giving an interval recurrence.",
+      "subpatterns": [
+        {
+          "name": "Pascal-style recurrence",
+          "text": "score[i][j] equals score[i][j-1] xor score[i+1][j], mirroring binomial parity."
+        },
+        {
+          "name": "Length-ordered filling",
+          "text": "Filling by increasing length ensures both shorter segments are ready."
+        }
+      ]
+    },
+    {
+      "name": "Range maximum table",
+      "text": "A second table stores the best score among all sub-segments inside each range so each query is an O(1) lookup."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate per query",
+      "text": "Reducing every subarray of every query directly is far too slow for many queries."
+    },
+    {
+      "name": "Find the recurrence",
+      "text": "Noticing that the reduction of a range splits into its two shorter ranges allows reuse of results."
+    },
+    {
+      "name": "Precompute all scores",
+      "text": "An n squared table of segment scores is filled once by increasing length."
+    },
+    {
+      "name": "Precompute range best",
+      "text": "Taking the maximum of the own score and both shorter range bests answers each query instantly."
+    }
+  ]
+}

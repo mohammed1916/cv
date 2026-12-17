@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "3328",
+  "patterns": [
+    {
+      "name": "Grouped string aggregation",
+      "text": "Group rows by state and concatenate city names in sorted order with a string aggregate function.",
+      "subpatterns": [
+        {
+          "name": "Ordered concatenation",
+          "text": "Specify the ordering inside the aggregate so the list is alphabetical."
+        }
+      ]
+    },
+    {
+      "name": "Conditional group filter",
+      "text": "A HAVING clause keeps only groups meeting a size condition and a count of cities sharing the state's first letter.",
+      "subpatterns": [
+        {
+          "name": "Conditional count",
+          "text": "Sum a boolean expression comparing the first letters to count matching cities."
+        }
+      ]
+    },
+    {
+      "name": "Multi-key result ordering",
+      "text": "Sort the result by the computed match count descending and then by state name to break ties deterministically.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List cities per state",
+      "text": "A plain group with concatenation produces the lists but ignores the filtering rules."
+    },
+    {
+      "name": "Add the HAVING filter",
+      "text": "Filtering groups by size and by matching first letters removes states that do not qualify."
+    },
+    {
+      "name": "Order deterministically",
+      "text": "Ordering by the count and then the name gives a stable, checkable output."
+    }
+  ]
+}

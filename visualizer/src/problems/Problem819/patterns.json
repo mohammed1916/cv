@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Normalize tokens",
-      "text": "Lowercase and split on punctuation.",
-      "subpatterns": []
+      "text": "Lowercase the text and replace punctuation with spaces so words split cleanly and comparisons ignore case.",
+      "subpatterns": [
+        {
+          "name": "Regex word extraction",
+          "text": "A pattern matching runs of letters extracts words directly without manual cleanup."
+        }
+      ]
     },
     {
       "name": "Counter with ban set",
-      "text": "Skip banned words and take the most frequent.",
+      "text": "Store banned words in a set, count the remaining words in a map, and return the word with the highest count.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Split words",
-      "text": "Tokenise text."
+      "text": "Splitting raw text on spaces alone leaves punctuation and mixed case attached to words."
     },
     {
       "name": "Normalise and count",
-      "text": "Lowercase, strip punctuation, skip banned."
+      "text": "Lowercasing, stripping punctuation and skipping banned words before counting gives the correct most frequent word."
     }
   ]
 }

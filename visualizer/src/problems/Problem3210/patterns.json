@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3210",
+  "patterns": [
+    {
+      "name": "Cyclic index mapping",
+      "text": "Each output character at i is taken from position (i + k) mod n, which rotates the string left by k.",
+      "subpatterns": [
+        {
+          "name": "Reduce k first",
+          "text": "Taking k mod n avoids redundant full rotations."
+        }
+      ]
+    },
+    {
+      "name": "Slice and concatenate",
+      "text": "Building s[k:] + s[:k] produces the same result using string slicing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate one shift at a time",
+      "text": "Rotating by one position k times costs n times k."
+    },
+    {
+      "name": "Direct modulo mapping",
+      "text": "Computing each character's source index once yields a linear solution."
+    }
+  ]
+}

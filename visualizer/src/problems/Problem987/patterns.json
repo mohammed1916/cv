@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "Coordinate tagging",
-      "text": "Record column, row and value for each node during traversal.",
-      "subpatterns": []
+      "text": "Traverse the tree while assigning each node a column and row, recording the triple of column, row and value for later ordering.",
+      "subpatterns": [
+        {
+          "name": "DFS with offsets",
+          "text": "Pass column minus one to the left child and plus one to the right child, and row plus one to both."
+        },
+        {
+          "name": "BFS level rows",
+          "text": "A breadth-first traversal naturally yields rows as levels."
+        }
+      ]
     },
     {
       "name": "Multi-key sort",
-      "text": "Sort by column, then row, then value before grouping.",
-      "subpatterns": []
+      "text": "Sort the recorded triples by column, then row, then value so nodes sharing a position appear in ascending value order before grouping by column.",
+      "subpatterns": [
+        {
+          "name": "Group by column",
+          "text": "After sorting, split consecutive triples whenever the column changes."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Traverse",
-      "text": "Collect coordinates."
+      "name": "Column map only",
+      "text": "Grouping nodes by column alone loses the required ordering of nodes that share both row and column."
     },
     {
-      "name": "Sort",
-      "text": "By column, row, value."
+      "name": "Record full coordinates",
+      "text": "Storing row and value alongside the column provides every key needed for the tie-breaking order."
+    },
+    {
+      "name": "Sort then group",
+      "text": "A single multi-key sort followed by grouping produces the final column lists in O(n log n)."
     }
   ]
 }

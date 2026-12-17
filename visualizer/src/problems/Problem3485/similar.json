@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3485",
+  "similar": [
+    {
+      "number": 14,
+      "title": "Longest Common Prefix",
+      "relation": "similar_to",
+      "pattern": "common prefix among strings"
+    },
+    {
+      "number": 3043,
+      "title": "Find the Length of the Longest Common Prefix",
+      "relation": "similar_to",
+      "pattern": "trie depth for shared prefixes"
+    }
+  ]
+}

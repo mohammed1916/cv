@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Binary search on answer",
-      "text": "Search the eating speed since feasibility is monotone in it.",
-      "subpatterns": []
+      "text": "Search over eating speeds because feasibility is monotone: any speed faster than a feasible one is also feasible.",
+      "subpatterns": [
+        {
+          "name": "Bounds from piles",
+          "text": "The search range runs from one up to the largest pile size."
+        }
+      ]
     },
     {
       "name": "Ceiling division check",
-      "text": "Sum hours per pile using rounded-up division and compare with the limit.",
-      "subpatterns": []
+      "text": "Sum the hours needed per pile using rounded-up division and compare the total with the allowed hours.",
+      "subpatterns": [
+        {
+          "name": "Integer ceiling trick",
+          "text": "Compute rounded-up division as pile plus speed minus one, divided by speed."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try speeds",
-      "text": "Linear."
+      "name": "Try every speed",
+      "text": "Testing speeds from one upward works but can take far too many checks."
     },
     {
-      "name": "Binary search",
-      "text": "Find minimum."
+      "name": "Binary search the speed",
+      "text": "Monotone feasibility lets us halve the search range each step."
     },
     {
-      "name": "Check",
-      "text": "Use ceiling sums."
+      "name": "Fast feasibility check",
+      "text": "Summing ceiling divisions makes each check linear in the number of piles."
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3438",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Count each digit's occurrences once so each check is a lookup.",
+      "subpatterns": [
+        {
+          "name": "Digit equals its count",
+          "text": "A digit is valid when its frequency equals its own value."
+        }
+      ]
+    },
+    {
+      "name": "Adjacent pair scan",
+      "text": "Scan neighbouring pairs left to right and return the first pair of distinct valid digits."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per pair",
+      "text": "Counting occurrences for each pair is quadratic."
+    },
+    {
+      "name": "Precount",
+      "text": "A single counting pass makes every pair check constant time."
+    },
+    {
+      "name": "Early return",
+      "text": "Stopping at the first qualifying pair gives the required leftmost answer."
+    }
+  ]
+}

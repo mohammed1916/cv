@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3234",
+  "patterns": [
+    {
+      "name": "Bounded zero count",
+      "text": "Since ones must be at least the square of zeros, any dominant substring has at most about sqrt(n) zeros, which bounds the enumeration.",
+      "subpatterns": [
+        {
+          "name": "Square-root cut",
+          "text": "Stop extending once zeros squared would exceed the remaining length."
+        }
+      ]
+    },
+    {
+      "name": "Zero-position jumping",
+      "text": "For each start, jump through successive zero positions and count the ending positions in each gap that satisfy the ones condition at once.",
+      "subpatterns": [
+        {
+          "name": "Next-zero array",
+          "text": "Precompute the next zero index so gaps are reached in constant time."
+        },
+        {
+          "name": "Gap counting",
+          "text": "Within a gap the ones count grows by one per step, so the valid ends form a suffix of the gap."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All substrings",
+      "text": "Checking every substring with prefix counts takes quadratic time."
+    },
+    {
+      "name": "Limit zeros",
+      "text": "Bound the number of zeros per substring by the square root of the length."
+    },
+    {
+      "name": "Jump by zeros",
+      "text": "For each start, walk zero positions and count valid ends per gap in n sqrt n time."
+    }
+  ]
+}

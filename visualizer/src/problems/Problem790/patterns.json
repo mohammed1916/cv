@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Profile DP",
-      "text": "Track full boards and boards with one cell sticking out.",
+      "text": "Track boards that are completely filled and boards with one cell sticking out, building longer boards from shorter ones.",
       "subpatterns": [
         {
           "name": "Partial-column states",
           "text": "Track full and half-filled columns."
+        },
+        {
+          "name": "Tromino transitions",
+          "text": "A tromino converts a partial state into a full one or the reverse."
         }
       ]
     },
     {
       "name": "Linear recurrence",
-      "text": "Simplifies to f(n)=2f(n-1)+f(n-3).",
-      "subpatterns": []
+      "text": "Combining the state equations simplifies the count to f(n) = 2f(n-1) + f(n-3), computed modulo a large prime.",
+      "subpatterns": [
+        {
+          "name": "Rolling variables",
+          "text": "Keep only the last three values to use constant memory."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Enumerate tilings",
-      "text": "Listing tilings explodes."
+      "text": "Listing every tiling explicitly grows exponentially with the board length."
     },
     {
       "name": "Profile DP",
-      "text": "Track full and partial column states."
+      "text": "Tracking full and partial column states counts tilings in linear time."
     },
     {
       "name": "Recurrence",
-      "text": "Simplify to a linear recurrence."
+      "text": "Eliminating the partial state yields a compact linear recurrence over full boards."
     }
   ]
 }

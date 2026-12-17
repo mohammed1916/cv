@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3285",
+  "similar": [
+    {
+      "number": 2210,
+      "title": "Count Hills and Valleys in an Array",
+      "relation": "similar_to",
+      "pattern": "compare with neighbours"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3290",
+  "patterns": [
+    {
+      "name": "Take or skip DP",
+      "text": "dp[j] is the best score after assigning the first j weights to increasing indices; each element can fill the next weight or be skipped.",
+      "subpatterns": [
+        {
+          "name": "Rolling array",
+          "text": "Updating j from high to low reuses one length-5 array."
+        },
+        {
+          "name": "Negative infinity start",
+          "text": "Unfilled states start at minus infinity so negatives are handled correctly."
+        }
+      ]
+    },
+    {
+      "name": "Prefix maximum view",
+      "text": "Equivalently, keep the best value of each partial sum seen so far while scanning."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Four nested loops",
+      "text": "Trying all index quadruples is far too slow."
+    },
+    {
+      "name": "State by weights used",
+      "text": "Only how many weights are assigned matters, giving a 4 by n DP."
+    },
+    {
+      "name": "Space optimise",
+      "text": "A single rolling array of five entries keeps the memory usage constant."
+    }
+  ]
+}

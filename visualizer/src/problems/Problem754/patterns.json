@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Parity argument",
-      "text": "Overshoot until the excess is even, since flipping one step changes sum by an even amount.",
-      "subpatterns": []
+      "text": "Overshoot until the excess over the target is even, because flipping the direction of one step changes the sum by an even amount.",
+      "subpatterns": [
+        {
+          "name": "Symmetry of target",
+          "text": "A negative target behaves like its absolute value, so only the positive case needs solving."
+        }
+      ]
     },
     {
       "name": "Triangular sums",
-      "text": "Track cumulative 1+2+...+k to find the first reachable total.",
+      "text": "Track the cumulative sum 1+2+...+k to find the first step count that reaches or passes the target.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Search moves",
-      "text": "BFS over positions grows quickly."
+      "text": "BFS over positions grows exponentially with the number of steps."
     },
     {
       "name": "Triangular sums",
-      "text": "Step until the sum reaches the target."
+      "text": "Step forward until the running sum reaches the absolute target."
     },
     {
       "name": "Parity fix",
-      "text": "Continue until the overshoot is even so flipping a step fixes it."
+      "text": "Keep adding steps until the excess is even, which takes at most two more steps."
     }
   ]
 }

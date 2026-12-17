@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "BFS over states",
-      "text": "Treat each string as a node and each useful swap as an edge, then search level by level.",
-      "subpatterns": []
+      "text": "Treat each arrangement of the string as a node and each useful swap as an edge, then search level by level so the first time the target appears gives the minimum swap count.",
+      "subpatterns": [
+        {
+          "name": "Level-order swap count",
+          "text": "The BFS depth at which the goal string is dequeued equals the fewest swaps needed."
+        },
+        {
+          "name": "Visited string set",
+          "text": "A hash set of seen strings prevents the same arrangement from being expanded twice."
+        }
+      ]
     },
     {
       "name": "Prune useless swaps",
-      "text": "Only swap to fix the first mismatched position, which keeps the branching small.",
-      "subpatterns": []
+      "text": "Only swap the first mismatched position with a later index holding the needed letter, which keeps branching small without losing any optimal path.",
+      "subpatterns": [
+        {
+          "name": "Prefer two-cycle fixes",
+          "text": "A swap that corrects both positions at once is always at least as good as other choices."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try swaps",
-      "text": "Exhaustive."
+      "name": "Try every swap",
+      "text": "Exploring all pairs of swaps recursively is correct but grows explosively with string length."
     },
     {
-      "name": "BFS",
-      "text": "Search states."
+      "name": "Search states with BFS",
+      "text": "Breadth-first search over strings guarantees the first time the target is reached uses the fewest swaps."
     },
     {
-      "name": "Prune",
-      "text": "Only useful swaps."
+      "name": "Fix the first mismatch only",
+      "text": "Restricting swaps to the first wrong position cuts the branching factor while still preserving an optimal sequence."
     }
   ]
 }

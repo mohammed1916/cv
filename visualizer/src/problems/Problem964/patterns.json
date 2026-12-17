@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Base-x digit DP",
-      "text": "Express the target in base x and decide each digit by adding up or rounding to the next power.",
-      "subpatterns": []
+      "text": "Write the target in base x and process digits from the least significant, deciding for each whether to build it upward or overshoot to the next power and subtract.",
+      "subpatterns": [
+        {
+          "name": "Two-state carry",
+          "text": "Track the best cost with and without a carry into the next digit, like a rounding choice per position."
+        }
+      ]
     },
     {
       "name": "Cost per power",
-      "text": "Using x^k costs k operators (2 for x^0), driving carry choices.",
-      "subpatterns": []
+      "text": "Using x to the power k costs k operators, except x to the zero power which costs two because it is written as x divided by x.",
+      "subpatterns": [
+        {
+          "name": "Final operator removal",
+          "text": "Subtract one at the end because the leading term needs no preceding operator."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Search expressions",
-      "text": "Expression search explodes."
+      "text": "Searching all arithmetic expressions over x explodes combinatorially and cannot reach large targets."
     },
     {
       "name": "Base-x digits",
-      "text": "Represent the target in base x."
+      "text": "Expressing the target in base x reveals that every expression is a sum of signed copies of powers."
     },
     {
       "name": "Digit DP",
-      "text": "Choose to round each digit up or down."
+      "text": "Choosing per digit between adding copies or rounding up with a carry gives an exact minimum in logarithmic time."
     }
   ]
 }

@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Work backwards",
-      "text": "From the target, halve when even or add one when odd until below start.",
-      "subpatterns": []
+      "text": "Transform the target toward the start by halving when it is even and adding one when it is odd, which is the reverse of doubling and decrementing.",
+      "subpatterns": [
+        {
+          "name": "Why reverse is greedy",
+          "text": "Going backwards, halving whenever possible is always at least as good as delaying it."
+        }
+      ]
     },
     {
       "name": "Finish with decrements",
-      "text": "Once below start, the remaining gap is pure subtraction.",
-      "subpatterns": []
+      "text": "Once the target drops to the start value or below, the remaining gap is covered only by forward decrements counted as start minus target.",
+      "subpatterns": [
+        {
+          "name": "Start already larger",
+          "text": "If the start exceeds the target initially, the answer is just the difference."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Forward search",
-      "text": "Too large."
+      "name": "Forward BFS",
+      "text": "Exploring doubles and decrements forward has an unbounded state space and is too slow."
     },
     {
-      "name": "Backward",
-      "text": "Halve target."
+      "name": "Reverse the operations",
+      "text": "Working from the target turns the choices into halving and incrementing, which have a clear greedy order."
+    },
+    {
+      "name": "Greedy plus gap",
+      "text": "Halve when even, increment when odd, then add the final difference for an O(log target) solution."
     }
   ]
 }

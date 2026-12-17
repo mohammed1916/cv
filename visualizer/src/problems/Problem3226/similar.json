@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3226",
+  "similar": [
+    {
+      "number": 461,
+      "title": "Hamming Distance",
+      "relation": "similar_to",
+      "pattern": "count differing bits between two integers"
+    }
+  ]
+}

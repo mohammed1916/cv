@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3376",
+  "patterns": [
+    {
+      "name": "Bitmask DP over broken locks",
+      "text": "The state is the set of locks already broken; since the sword factor grows by a fixed amount per lock, the factor is determined by the popcount of the mask.",
+      "subpatterns": [
+        {
+          "name": "Factor from popcount",
+          "text": "The current energy gain per minute equals one plus K times the number of set bits in the mask."
+        },
+        {
+          "name": "Ceiling division cost",
+          "text": "The minutes needed for the next lock are its strength divided by the current factor, rounded up."
+        }
+      ]
+    },
+    {
+      "name": "Permutation search",
+      "text": "Trying every order of locks is the baseline, and small lock counts make exhaustive permutation search feasible as a check."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every order",
+      "text": "Enumerating all permutations shows the cost model but repeats identical sub-orderings many times."
+    },
+    {
+      "name": "Notice order of the past is irrelevant",
+      "text": "Only which locks are gone matters, because the factor depends on the count, not the sequence."
+    },
+    {
+      "name": "Memoise on the mask",
+      "text": "A DP over subsets computes each remaining-set cost once, giving 2^n times n work."
+    }
+  ]
+}

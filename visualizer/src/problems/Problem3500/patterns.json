@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3500",
+  "patterns": [
+    {
+      "name": "Partition DP with prefix sums",
+      "text": "Choose split points so the cost of each subarray uses prefix sums of both arrays for constant-time evaluation.",
+      "subpatterns": [
+        {
+          "name": "Suffix cost trick",
+          "text": "Rewrite the multiplier on k so each split adds k times the suffix of cost, removing the dependence on the subarray index."
+        }
+      ]
+    },
+    {
+      "name": "Quadratic transition",
+      "text": "With the rewritten cost, dp[i] is a minimum over previous split j, giving a quadratic algorithm that fits the limits.",
+      "subpatterns": [
+        {
+          "name": "Convex hull option",
+          "text": "The linear form of the transition also permits a convex hull trick for larger inputs."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track the subarray index",
+      "text": "A DP with an extra dimension for the number of parts is cubic."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Prefix sums make each subarray cost constant to compute."
+    },
+    {
+      "name": "Suffix contribution",
+      "text": "Charging k times the remaining cost suffix at each split eliminates the parts dimension."
+    },
+    {
+      "name": "Quadratic DP",
+      "text": "Taking the minimum over the previous split per index yields the final answer."
+    }
+  ]
+}

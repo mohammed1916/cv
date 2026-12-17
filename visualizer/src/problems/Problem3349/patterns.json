@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3349",
+  "patterns": [
+    {
+      "name": "Increasing run lengths",
+      "text": "Split the array into maximal strictly increasing runs and reason about lengths instead of positions.",
+      "subpatterns": [
+        {
+          "name": "Within one run",
+          "text": "A run of length at least 2k holds two adjacent increasing subarrays of length k."
+        }
+      ]
+    },
+    {
+      "name": "Adjacent runs",
+      "text": "Two consecutive runs work when the smaller length is at least k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every start",
+      "text": "Testing each pair of windows directly is quadratic."
+    },
+    {
+      "name": "Use run lengths",
+      "text": "Tracking the current and previous run lengths answers in one pass."
+    }
+  ]
+}

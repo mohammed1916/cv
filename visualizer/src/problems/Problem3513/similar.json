@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3513",
+  "similar": [
+    {
+      "number": 3514,
+      "title": "Number of Unique XOR Triplets II",
+      "relation": "variation_of",
+      "pattern": "arbitrary values instead of a permutation"
+    }
+  ]
+}

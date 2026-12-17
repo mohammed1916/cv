@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Coordinate compression",
-      "text": "Compress x and y to grid cells and sum covered cells.",
-      "subpatterns": []
+      "text": "Collect all distinct x and y edges, treat the space as a grid of compressed cells, and add the area of every covered cell.",
+      "subpatterns": [
+        {
+          "name": "Cell marking",
+          "text": "Mark compressed cells covered by each rectangle, then sum their real widths times heights."
+        },
+        {
+          "name": "Modular answer",
+          "text": "Accumulate the total modulo the required prime to avoid overflow."
+        }
+      ]
     },
     {
       "name": "Sweep line",
-      "text": "Sweep x with active y intervals and covered length.",
-      "subpatterns": []
+      "text": "Move a vertical line across sorted x events while tracking the active y intervals and their covered length.",
+      "subpatterns": [
+        {
+          "name": "Covered length",
+          "text": "Between consecutive x events, the area added is the covered y length times the x distance."
+        },
+        {
+          "name": "Segment tree",
+          "text": "A segment tree over compressed y values keeps the covered length updated in logarithmic time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Grid cells",
-      "text": "Too large."
+      "text": "Marking every unit cell is impossible because coordinates are huge."
     },
     {
       "name": "Compress",
-      "text": "Map coordinates."
+      "text": "Compressing coordinates leaves only cells bounded by real edges, making a cell grid feasible."
     },
     {
       "name": "Sweep",
-      "text": "Accumulate area."
+      "text": "Sweeping x events with active y coverage avoids the full grid and scales to many rectangles."
     }
   ]
 }

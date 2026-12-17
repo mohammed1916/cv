@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3498",
+  "similar": [
+    {
+      "number": 3110,
+      "title": "Score of a String",
+      "relation": "similar_to",
+      "pattern": "weighted sum over characters"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3511",
+  "patterns": [
+    {
+      "name": "Greedy windowed sums",
+      "text": "Scan left to right and, whenever a short subarray ending here has non-positive sum, replace the current element with a huge value and count an operation.",
+      "subpatterns": [
+        {
+          "name": "Check lengths two and three",
+          "text": "Only windows of length two and three ending at the current index need checking, since longer windows decompose into them."
+        }
+      ]
+    },
+    {
+      "name": "Reset after replacement",
+      "text": "After a replacement every window crossing that position is positive, so the tracked sums restart from the next index."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all replacement sets",
+      "text": "Exhaustive search over which elements to change is exponential."
+    },
+    {
+      "name": "Short-window observation",
+      "text": "Any bad longer window contains a bad window of length two or three."
+    },
+    {
+      "name": "Greedy rightmost fix",
+      "text": "Replacing the right end of the first bad short window fixes as many future windows as possible."
+    }
+  ]
+}

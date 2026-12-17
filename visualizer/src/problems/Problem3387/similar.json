@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3387",
+  "similar": [
+    {
+      "number": 399,
+      "title": "Evaluate Division",
+      "relation": "similar_to",
+      "pattern": "graph of exchange rates multiplied along paths"
+    }
+  ]
+}

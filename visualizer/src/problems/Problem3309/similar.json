@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3309",
+  "similar": [
+    {
+      "number": 179,
+      "title": "Largest Number",
+      "relation": "similar_to",
+      "pattern": "order pieces by comparing both concatenations"
+    }
+  ]
+}

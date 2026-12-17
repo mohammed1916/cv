@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Per-key timeline",
-      "text": "Store each key as an append-only list of timestamped values.",
-      "subpatterns": []
+      "text": "Store each key as an append-only list of timestamp and value pairs, which stays sorted because timestamps arrive increasing.",
+      "subpatterns": [
+        {
+          "name": "Hash map of lists",
+          "text": "A dictionary maps each key to its own timeline so lookups touch only that key's history."
+        }
+      ]
     },
     {
       "name": "Binary search floor",
-      "text": "Find the latest timestamp not exceeding the query.",
-      "subpatterns": []
+      "text": "For a query, binary search the key's timeline for the latest timestamp not exceeding the requested time.",
+      "subpatterns": [
+        {
+          "name": "Empty result",
+          "text": "Return an empty string when the key is missing or every stored timestamp is later than the query."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Linear search",
-      "text": "Scan timeline."
+      "text": "Scanning a key's whole timeline for each query is correct but slow for long histories."
     },
     {
       "name": "Per-key list",
-      "text": "Store sorted values."
+      "text": "Appending to per-key sorted lists keeps writes constant time and prepares fast reads."
     },
     {
       "name": "Binary search",
-      "text": "Find floor."
+      "text": "A floor binary search over the sorted timeline answers each read in logarithmic time."
     }
   ]
 }

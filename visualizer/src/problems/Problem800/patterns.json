@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Per-component rounding",
-      "text": "Each pair is closest to a multiple of 17 (0x11).",
-      "subpatterns": []
+      "text": "Each two-digit pair is closest to a multiple of seventeen, since shorthand pairs like aa equal 17 times a.",
+      "subpatterns": [
+        {
+          "name": "Divide and round",
+          "text": "Divide the component by seventeen and round to the nearest integer."
+        }
+      ]
     },
     {
       "name": "Hex formatting",
-      "text": "Convert values back to two-digit hex.",
+      "text": "Convert each chosen digit back into a repeated two-character hex pair and join them after the hash.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try all shorthand",
-      "text": "Checking 4096 colours is fine but blunt."
+      "text": "Checking all 4096 shorthand colours works but is blunt."
     },
     {
       "name": "Per-component rounding",
-      "text": "Round each component to the nearest repeated digit."
+      "text": "Since components are independent, rounding each to the nearest repeated digit gives the optimum directly."
     }
   ]
 }

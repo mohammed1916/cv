@@ -4,23 +4,50 @@
   "patterns": [
     {
       "name": "Retrograde analysis",
-      "text": "Start from known terminal states and propagate results backward.",
-      "subpatterns": []
+      "text": "Start from known terminal states, such as the mouse at the hole or the cat on the mouse, and propagate results backward to predecessor states.",
+      "subpatterns": [
+        {
+          "name": "State triple",
+          "text": "A state is the mouse position, cat position and whose turn it is."
+        },
+        {
+          "name": "Queue of resolved states",
+          "text": "Process resolved states from a queue and examine each parent state that can move into them."
+        }
+      ]
     },
     {
       "name": "Degree counting",
-      "text": "A state is losing once all its moves lead to winning states for the opponent.",
+      "text": "A state is losing for the player to move once all of its moves lead to states that are winning for the opponent.",
+      "subpatterns": [
+        {
+          "name": "Remaining move counter",
+          "text": "Keep a count of unresolved moves per state and mark it lost when the count reaches zero."
+        },
+        {
+          "name": "Cat cannot enter hole",
+          "text": "Exclude the hole from the cat's moves when computing degrees."
+        }
+      ]
+    },
+    {
+      "name": "Draw by default",
+      "text": "States never resolved by propagation are draws, because neither side can force a result.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Search",
-      "text": "Game states."
+      "name": "Naive game search",
+      "text": "Plain minimax recursion loops forever on cycles of repeated positions."
     },
     {
-      "name": "Retrograde",
-      "text": "Backward analysis."
+      "name": "Depth-limited memo",
+      "text": "Adding a turn limit to memoised search works but is fragile and slow."
+    },
+    {
+      "name": "Retrograde analysis",
+      "text": "Propagating wins and losses backward from terminal states with degree counters labels every state exactly, leaving the rest as draws."
     }
   ]
 }

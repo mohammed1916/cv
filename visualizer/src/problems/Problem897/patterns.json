@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Inorder relinking",
-      "text": "Visit nodes in order and attach each to the previous node's right.",
-      "subpatterns": []
+      "text": "An inorder traversal visits nodes in increasing order. Clear each node's left pointer and attach it as the right child of the previously visited node.",
+      "subpatterns": [
+        {
+          "name": "Iterative stack",
+          "text": "An explicit stack performs the same inorder walk without recursion."
+        }
+      ]
     },
     {
       "name": "Dummy head",
-      "text": "Start with a sentinel to simplify the first link.",
+      "text": "Begin with a sentinel node so the first real node is linked the same way as all others. Return the sentinel's right child at the end.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Inorder",
-      "text": "Traverse."
+      "name": "Collect values",
+      "text": "Storing inorder values in a list and building new nodes works but uses extra memory."
     },
     {
-      "name": "Relink",
-      "text": "Build chain."
+      "name": "Inorder relinking",
+      "text": "Relinking existing nodes during traversal builds the chain without new nodes."
+    },
+    {
+      "name": "Dummy head",
+      "text": "A sentinel removes the special case for the first link and simplifies the return."
     }
   ]
 }

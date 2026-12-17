@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3334",
+  "similar": [
+    {
+      "number": 1979,
+      "title": "Find Greatest Common Divisor of Array",
+      "relation": "similar_to",
+      "pattern": "combining gcd and lcm across an array"
+    }
+  ]
+}

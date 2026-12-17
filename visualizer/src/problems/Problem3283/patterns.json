@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3283",
+  "patterns": [
+    {
+      "name": "BFS knight distances",
+      "text": "Run a breadth-first search from the knight and from every pawn to get move counts between all key positions.",
+      "subpatterns": [
+        {
+          "name": "Multi-source tables",
+          "text": "One BFS per key position builds a small distance matrix."
+        }
+      ]
+    },
+    {
+      "name": "Minimax bitmask DP",
+      "text": "The state is the current position, the mask of remaining pawns and whose turn it is; one player maximises and the other minimises total moves.",
+      "subpatterns": [
+        {
+          "name": "Turn from parity",
+          "text": "The turn is determined by how many pawns are already taken, so it need not be stored."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate all orders",
+      "text": "Trying every capture order with fresh searches repeats a lot of work."
+    },
+    {
+      "name": "Precompute distances",
+      "text": "BFS from each key square makes each capture cost a table lookup."
+    },
+    {
+      "name": "Add game logic",
+      "text": "Alternating max and min captures the two players' opposite goals."
+    },
+    {
+      "name": "Memoise over masks",
+      "text": "Caching by position and remaining-pawn mask brings the search down to n squared times two to the n."
+    }
+  ]
+}

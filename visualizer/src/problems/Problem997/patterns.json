@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Degree balance",
-      "text": "Judge has in-degree n-1 and out-degree 0; use trust-in minus trust-out.",
-      "subpatterns": []
+      "text": "The judge is trusted by everyone else and trusts nobody, so a score of trust received minus trust given equals n minus one only for the judge.",
+      "subpatterns": [
+        {
+          "name": "Net score array",
+          "text": "One array storing in-degree minus out-degree replaces two separate arrays."
+        }
+      ]
     },
     {
       "name": "Single pass counting",
-      "text": "One array of net scores identifies the judge.",
-      "subpatterns": []
+      "text": "Processing each trust pair once and then scanning scores identifies the judge or proves none exists.",
+      "subpatterns": [
+        {
+          "name": "Single person town",
+          "text": "With one person and no trust pairs, that person is the judge."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Check",
-      "text": "Find judge."
+      "name": "Check each candidate",
+      "text": "Testing every person against all trust pairs is quadratic."
     },
     {
-      "name": "Degree",
-      "text": "Count trust balance."
+      "name": "Two degree arrays",
+      "text": "Counting in-degree and out-degree separately reveals the judge in linear time."
+    },
+    {
+      "name": "Net score",
+      "text": "Combining both into one balance per person makes the check a single comparison."
     }
   ]
 }

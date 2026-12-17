@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3425",
+  "similar": [
+    {
+      "number": 3486,
+      "title": "Longest Special Path II",
+      "relation": "variation_of",
+      "pattern": "Same path search allowing one repeated value"
+    },
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "Window of distinct values"
+    }
+  ]
+}

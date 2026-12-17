@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Feasibility by max count",
-      "text": "Impossible if the top frequency exceeds half rounded up.",
+      "text": "The arrangement is impossible if the top frequency exceeds half the length rounded up, because those copies cannot be separated.",
       "subpatterns": []
     },
     {
       "name": "Even-odd placement",
-      "text": "Fill even indices with the most frequent letter first, then the rest.",
-      "subpatterns": []
+      "text": "Fill even indices with the most frequent letter first, then continue with the remaining letters across even and then odd indices.",
+      "subpatterns": [
+        {
+          "name": "Heap alternative",
+          "text": "A max-heap that always places the two most frequent remaining letters also builds a valid string."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try arrangements",
-      "text": "Permutations are too many."
+      "text": "Generating permutations is far too slow."
     },
     {
       "name": "Feasibility",
       "text": "Fail if a letter appears more than half the length, rounded up."
     },
     {
-      "name": "Even then odd",
-      "text": "Place the most frequent letter on even slots, then fill the rest."
+      "name": "Even-odd fill",
+      "text": "Place the most frequent letter on even indices first, then the rest, so no two equal letters touch."
     }
   ]
 }

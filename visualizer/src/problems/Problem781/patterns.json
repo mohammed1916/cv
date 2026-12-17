@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Group by answer",
-      "text": "Rabbits giving answer x form groups of size x+1.",
-      "subpatterns": []
+      "text": "A rabbit that reports x others of its colour belongs to a colour group of exactly x plus one rabbits, so equal answers can share groups.",
+      "subpatterns": [
+        {
+          "name": "Frequency map",
+          "text": "Count how many rabbits gave each answer before computing groups."
+        }
+      ]
     },
     {
       "name": "Ceil grouping",
-      "text": "Total is ceil(count/(x+1))*(x+1) per answer value.",
-      "subpatterns": []
+      "text": "For each answer value, the number of groups needed is the ceiling of its count divided by the group size, each contributing the full group size.",
+      "subpatterns": [
+        {
+          "name": "Unseen members",
+          "text": "Partially filled groups still count their unseen rabbits toward the minimum total."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Count per rabbit",
-      "text": "Treating each answer alone overcounts."
+      "text": "Treating each answer as its own separate group overcounts because rabbits with the same answer may share a colour."
     },
     {
       "name": "Group by answer",
-      "text": "Rabbits with the same answer can share a colour group."
+      "text": "Pooling rabbits with equal answers lets them fill shared groups of size answer plus one."
     },
     {
       "name": "Ceil grouping",
-      "text": "Each group holds answer plus one rabbits."
+      "text": "Rounding the count up to whole groups accounts for the rabbits that were never asked."
     }
   ]
 }

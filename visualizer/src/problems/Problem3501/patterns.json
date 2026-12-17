@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "3501",
+  "patterns": [
+    {
+      "name": "Run-length blocks",
+      "text": "Compress the binary string into alternating runs so a trade becomes merging two zero runs around a single one run.",
+      "subpatterns": [
+        {
+          "name": "Adjacent zero-run sums",
+          "text": "The gain of a trade is the size of two neighbouring zero runs separated by one block of ones."
+        }
+      ]
+    },
+    {
+      "name": "Range maximum queries",
+      "text": "Precompute adjacent zero-run pair sums and answer each query window with a sparse table for the best interior pair.",
+      "subpatterns": [
+        {
+          "name": "Clipped boundary runs",
+          "text": "Runs cut by the query borders are recomputed separately because their sizes shrink inside the window."
+        }
+      ]
+    },
+    {
+      "name": "Baseline plus best gain",
+      "text": "The answer is the total count of ones plus the largest achievable gain, with zero gain when no valid trade exists."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every trade per query",
+      "text": "Trying every trade inside each substring is correct but far too slow for many queries."
+    },
+    {
+      "name": "Run compression",
+      "text": "Grouping equal characters into runs shrinks the candidate trades to adjacent zero-run pairs."
+    },
+    {
+      "name": "Sparse table over pair sums",
+      "text": "Static range maximum lets the interior pairs of each query be answered in constant time."
+    },
+    {
+      "name": "Handle clipped edge runs",
+      "text": "Treating the partial first and last runs separately makes the per-query answer exact."
+    }
+  ]
+}

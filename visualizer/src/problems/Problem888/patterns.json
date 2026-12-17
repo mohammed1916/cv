@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Balanced difference",
-      "text": "The needed swap satisfies a fixed difference equal to half the total gap.",
-      "subpatterns": []
+      "text": "For totals to equalise, the box Alice gives must exceed Bob's by half the difference of their sums. This fixed offset turns the search into finding one matching value.",
+      "subpatterns": [
+        {
+          "name": "Half-gap equation",
+          "text": "Solve the balance equation once to obtain the exact difference needed."
+        }
+      ]
     },
     {
       "name": "Hash lookup",
-      "text": "Put one side in a set and look up each partner.",
+      "text": "Store Bob's sizes in a set and, for each of Alice's boxes, check whether the required partner exists. Each lookup takes constant time on average.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try swaps",
-      "text": "Brute."
+      "text": "Comparing every pair of boxes checks all possible swaps but takes quadratic time."
     },
     {
-      "name": "Balance",
-      "text": "Compute diff."
+      "name": "Balance equation",
+      "text": "Deriving the fixed difference shows exactly which partner each box needs."
     },
     {
-      "name": "Hash",
-      "text": "Find match."
+      "name": "Hash lookup",
+      "text": "A set of the other side's sizes finds that partner in constant time per box."
     }
   ]
 }

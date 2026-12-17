@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3223",
+  "patterns": [
+    {
+      "name": "Per-character frequency",
+      "text": "Count each character, since removals only ever involve copies of one letter.",
+      "subpatterns": [
+        {
+          "name": "Reduce by two",
+          "text": "Each operation deletes two copies, preserving the count's parity."
+        }
+      ]
+    },
+    {
+      "name": "Parity outcome",
+      "text": "A letter with odd count ends with one copy and an even nonzero count ends with two, so sum those leftovers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate removals",
+      "text": "Repeatedly finding a removable index is slow and fiddly."
+    },
+    {
+      "name": "Count and reduce",
+      "text": "Mapping each frequency to 1 or 2 by parity gives a linear answer."
+    }
+  ]
+}

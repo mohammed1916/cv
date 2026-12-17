@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3418",
+  "patterns": [
+    {
+      "name": "Grid DP with extra state",
+      "text": "Extend the right-or-down path DP with a count of neutralisations used so far.",
+      "subpatterns": [
+        {
+          "name": "Neutralise choice",
+          "text": "At a negative cell either take the loss or spend one of two neutralisations."
+        }
+      ]
+    },
+    {
+      "name": "Negative-infinity initialisation",
+      "text": "Start unreachable states at a very small value so maximising ignores them."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain path DP",
+      "text": "Best sum to each cell ignores the ability to cancel robbers."
+    },
+    {
+      "name": "Add usage dimension",
+      "text": "Tracking zero, one or two neutralisations used captures that choice."
+    },
+    {
+      "name": "Roll rows",
+      "text": "Only the previous row is needed, reducing memory."
+    }
+  ]
+}

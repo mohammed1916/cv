@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3207",
+  "patterns": [
+    {
+      "name": "Greedy on the weakest enemy",
+      "text": "Points are always best earned on the smallest-energy enemy, since it can be fought repeatedly at the lowest cost.",
+      "subpatterns": [
+        {
+          "name": "Gain energy from others",
+          "text": "Absorb every other enemy's energy once at least one point is held."
+        },
+        {
+          "name": "Single closed formula",
+          "text": "Total energy divided by the smallest value gives the points."
+        }
+      ]
+    },
+    {
+      "name": "Guard the zero-point start",
+      "text": "If initial energy cannot beat the smallest enemy, no point can be earned and the answer is zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate choices",
+      "text": "Trying every order of fights and absorptions explodes combinatorially."
+    },
+    {
+      "name": "Fix the smallest enemy",
+      "text": "Realising every point should come from the cheapest enemy removes all branching."
+    },
+    {
+      "name": "Closed form",
+      "text": "Return (currentEnergy + sum of others) // min when the first fight is possible, else zero."
+    }
+  ]
+}

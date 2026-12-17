@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Monotone count function",
-      "text": "Trailing zeros grows with n; answer is 0 or 5.",
-      "subpatterns": []
+      "text": "The number of trailing zeros of n factorial never decreases with n and jumps at multiples of five, so the answer is always 0 or 5.",
+      "subpatterns": [
+        {
+          "name": "Legendre count",
+          "text": "Sum n divided by successive powers of five to get the zero count."
+        }
+      ]
     },
     {
       "name": "Binary search",
-      "text": "Check whether some n hits exactly k zeros.",
-      "subpatterns": []
+      "text": "Binary search for the smallest n with at least k zeros and check whether it has exactly k.",
+      "subpatterns": [
+        {
+          "name": "Exact hit test",
+          "text": "If some n hits k, exactly five consecutive integers share that count."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Count zeros",
-      "text": "Compute zeros for each factorial."
+      "text": "Computing the zero count for each factorial one by one is far too slow for large k."
     },
     {
       "name": "Monotone count",
-      "text": "Trailing zeros grow with n."
+      "text": "Noticing the count is monotone and jumps in blocks of five limits the answer to two values."
     },
     {
       "name": "Binary search",
-      "text": "The answer is always 0 or 5."
+      "text": "Searching over n with the logarithmic count function decides which value applies."
     }
   ]
 }

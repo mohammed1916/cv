@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3314",
+  "patterns": [
+    {
+      "name": "Trailing ones observation",
+      "text": "The expression x OR x plus one sets the lowest zero bit of x, so the target must be odd and its trailing ones reveal candidate answers.",
+      "subpatterns": [
+        {
+          "name": "Brute force over candidates",
+          "text": "For small values, trying every x below the target finds the minimum directly."
+        }
+      ]
+    },
+    {
+      "name": "Impossible even case",
+      "text": "The value two is the only even prime, and since x OR x plus one is always odd, it has no answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every candidate",
+      "text": "Searching all smaller x for each target works because values are small."
+    },
+    {
+      "name": "Notice the result is always odd",
+      "text": "Recognising that the expression is odd immediately rules out the even prime."
+    },
+    {
+      "name": "Clear the highest trailing one",
+      "text": "Turning off the top bit of the trailing ones block gives the minimum answer in constant time."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3430",
+  "similar": [
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "variation_of",
+      "pattern": "monotonic stack span counting"
+    },
+    {
+      "number": 2104,
+      "title": "Sum of Subarray Ranges",
+      "relation": "similar_to",
+      "pattern": "min and max contributions over subarrays"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3431",
+  "similar": [
+    {
+      "number": 1536,
+      "title": "Minimum Swaps to Arrange a Binary Grid",
+      "relation": "similar_to",
+      "pattern": "adjacent swaps under movement constraints"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3247",
+  "patterns": [
+    {
+      "name": "Parity DP",
+      "text": "Track counts of subsequences with even and odd sums, updating both when an element is considered.",
+      "subpatterns": [
+        {
+          "name": "Odd element swap",
+          "text": "An odd value turns even-sum subsequences into odd ones and vice versa."
+        }
+      ]
+    },
+    {
+      "name": "Combinatorial formula",
+      "text": "With at least one odd number exactly half of all subsets have odd sum, giving two to the power n minus one modulo the prime."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Listing every subsequence is exponential."
+    },
+    {
+      "name": "Parity states",
+      "text": "Carry even and odd counts through the array with modular updates."
+    },
+    {
+      "name": "Closed form",
+      "text": "Use the half-of-subsets fact when an odd number exists."
+    }
+  ]
+}

@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Enumerate splits",
-      "text": "Try every split into two parts and every decimal placement.",
-      "subpatterns": []
+      "text": "Strip the parentheses, split the digits at every position into two parts, and generate every valid decimal placement for each part.",
+      "subpatterns": [
+        {
+          "name": "Cartesian combination",
+          "text": "Pair every valid form of the left part with every valid form of the right part."
+        }
+      ]
     },
     {
       "name": "Validity rules",
-      "text": "Reject leading zeros and trailing zeros after a decimal point.",
-      "subpatterns": []
+      "text": "A number string is invalid with a leading zero before more digits or with a trailing zero after a decimal point.",
+      "subpatterns": [
+        {
+          "name": "Integer part check",
+          "text": "An integer part may start with zero only when it is exactly the single digit zero."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try splits",
-      "text": "Split digits into two parts."
+      "text": "Split the digit string into a left and right coordinate at every possible position."
     },
     {
       "name": "Validity rules",
-      "text": "Check decimals and leading zeros."
+      "text": "Filter each candidate with the zero rules so only legal decimal or integer forms are combined."
     }
   ]
 }

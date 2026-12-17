@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3226",
+  "patterns": [
+    {
+      "name": "Bitwise subset check",
+      "text": "Only bits set in n may be cleared, so k must be a bit-subset of n, which is tested with n AND k equal to k.",
+      "subpatterns": [
+        {
+          "name": "Mask containment",
+          "text": "A value is a subset of another exactly when ANDing them returns the smaller one."
+        },
+        {
+          "name": "Impossible case",
+          "text": "If k needs any bit that n lacks, the answer is minus one immediately."
+        }
+      ]
+    },
+    {
+      "name": "Popcount of the difference",
+      "text": "Once containment holds, every differing bit costs one clear, so the answer is the popcount of n XOR k."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bit-by-bit loop",
+      "text": "Compare the two numbers one bit at a time and reject any bit set in k but not n."
+    },
+    {
+      "name": "Mask test",
+      "text": "Replace the loop's rejection logic with a single AND comparison that checks containment at once."
+    },
+    {
+      "name": "XOR popcount",
+      "text": "Count the set bits of the XOR to get the number of clears in constant time."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3341",
+  "similar": [
+    {
+      "number": 3342,
+      "title": "Find Minimum Time to Reach Last Room II",
+      "relation": "variation_of",
+      "pattern": "alternating move costs added to the state"
+    },
+    {
+      "number": 2577,
+      "title": "Minimum Time to Visit a Cell In a Grid",
+      "relation": "similar_to",
+      "pattern": "Dijkstra on a grid with cell opening times"
+    }
+  ]
+}

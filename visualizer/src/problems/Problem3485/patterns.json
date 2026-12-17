@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3485",
+  "patterns": [
+    {
+      "name": "Trie with prefix counts",
+      "text": "Insert all words into a trie storing how many words pass each node, so a node at depth d with count at least k witnesses a shared prefix of length d.",
+      "subpatterns": [
+        {
+          "name": "Depth multiset",
+          "text": "Keep a counted multiset of depths whose node count is at least k to read the maximum quickly."
+        }
+      ]
+    },
+    {
+      "name": "Remove-then-restore per query",
+      "text": "For each index, decrement counts along its word, read the best depth, then add the word back.",
+      "subpatterns": [
+        {
+          "name": "Sorted neighbours alternative",
+          "text": "After sorting, the best k-group prefix is the LCP of a window of k consecutive words, so removal only affects nearby windows."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per removal",
+      "text": "Rebuilding the answer from scratch after removing each word is quadratic in total length."
+    },
+    {
+      "name": "Trie counts",
+      "text": "Counting words through each node identifies prefixes shared by at least k words."
+    },
+    {
+      "name": "Track qualifying depths",
+      "text": "A multiset of depths meeting the threshold gives the maximum in logarithmic time."
+    },
+    {
+      "name": "Temporary removal",
+      "text": "Updating only the removed word's path keeps each query proportional to its length."
+    }
+  ]
+}

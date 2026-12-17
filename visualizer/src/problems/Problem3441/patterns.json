@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3441",
+  "patterns": [
+    {
+      "name": "Dynamic programming over characters",
+      "text": "State records position, current letter and run length bucket, with cost being total letter shifts.",
+      "subpatterns": [
+        {
+          "name": "Run length cap at three",
+          "text": "Run lengths beyond three behave identically, so the state stays small."
+        }
+      ]
+    },
+    {
+      "name": "Lexicographic reconstruction",
+      "text": "Among minimum-cost solutions, choose the smallest letter at each position by building from the back."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all captions",
+      "text": "Enumerating every target string is exponential."
+    },
+    {
+      "name": "Cost DP",
+      "text": "A DP over position, letter and capped run length gives the minimum cost."
+    },
+    {
+      "name": "Back-to-front tables",
+      "text": "Computing from the end lets a forward greedy pick the smallest valid letter."
+    },
+    {
+      "name": "Reconstruct",
+      "text": "Following optimal transitions while preferring smaller letters yields the lexicographically smallest caption."
+    }
+  ]
+}

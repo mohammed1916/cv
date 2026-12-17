@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3433",
+  "similar": [
+    {
+      "number": 1797,
+      "title": "Design Authentication Manager",
+      "relation": "similar_to",
+      "pattern": "time-ordered event simulation with expiry"
+    }
+  ]
+}

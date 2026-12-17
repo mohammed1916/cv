@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Path accumulation DFS",
-      "text": "Build the string as you descend and evaluate at leaves.",
-      "subpatterns": []
+      "text": "Build the character path while descending from the root and evaluate a candidate string only when a leaf is reached.",
+      "subpatterns": [
+        {
+          "name": "Backtracking buffer",
+          "text": "Append on entry and pop on exit so one buffer serves the whole traversal."
+        }
+      ]
     },
     {
       "name": "Compare reversed path",
-      "text": "Read leaf-to-root and keep the lexicographically smallest.",
-      "subpatterns": []
+      "text": "At each leaf read the buffer from leaf back to root and keep it if it is lexicographically smaller than the best found so far.",
+      "subpatterns": [
+        {
+          "name": "Why not greedy per node",
+          "text": "Choosing the smaller child locally fails because the comparison depends on later characters near the root."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "All paths",
-      "text": "Collect strings."
+      "name": "Collect all paths",
+      "text": "Gathering every leaf-to-root string first works but stores many strings unnecessarily."
     },
     {
-      "name": "Compare",
-      "text": "Choose smallest."
+      "name": "Greedy child choice",
+      "text": "Picking the smaller child at each step looks attractive but is wrong because prefixes and suffixes interact."
+    },
+    {
+      "name": "DFS with running best",
+      "text": "Compare each reversed path at its leaf against the current best, covering all leaves correctly with one traversal."
     }
   ]
 }

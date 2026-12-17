@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3515",
+  "patterns": [
+    {
+      "name": "Euler tour flattening",
+      "text": "Number nodes by DFS entry and exit times so each subtree becomes a contiguous range.",
+      "subpatterns": [
+        {
+          "name": "Edge weight to child",
+          "text": "Attach each edge's weight to its child node so a weight change affects exactly that child's subtree."
+        }
+      ]
+    },
+    {
+      "name": "Fenwick range add, point query",
+      "text": "Changing an edge weight adds the difference over the child's subtree range, and a node's distance is a point query."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute by DFS",
+      "text": "Walking the path for every query is linear per query."
+    },
+    {
+      "name": "Flatten subtrees",
+      "text": "Euler tour indices turn subtree updates into range updates."
+    },
+    {
+      "name": "Difference Fenwick tree",
+      "text": "Range add with point query answers each update and query in logarithmic time."
+    }
+  ]
+}

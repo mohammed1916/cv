@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Binary search on value",
-      "text": "Count how many magical numbers are at most x and search for the smallest x reaching n.",
-      "subpatterns": []
+      "text": "Count how many magical numbers are at most x and binary search for the smallest x where that count reaches n.",
+      "subpatterns": [
+        {
+          "name": "Search bounds",
+          "text": "The answer lies between one and n times the smaller divisor."
+        }
+      ]
     },
     {
       "name": "Inclusion-exclusion",
-      "text": "Multiples of a plus multiples of b minus multiples of their lcm.",
-      "subpatterns": []
+      "text": "Count multiples of a plus multiples of b minus multiples of their least common multiple to avoid double counting.",
+      "subpatterns": [
+        {
+          "name": "LCM via GCD",
+          "text": "Compute the least common multiple as a times b divided by their greatest common divisor."
+        },
+        {
+          "name": "Modulo at the end",
+          "text": "Apply the modulus only to the final answer so comparisons stay exact."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Count numbers",
-      "text": "Iterate."
+      "name": "Iterate numbers",
+      "text": "Walking upward and counting magical numbers is far too slow for large n."
     },
     {
-      "name": "Binary search",
-      "text": "Search value."
+      "name": "Count with inclusion-exclusion",
+      "text": "A closed-form count of multiples up to x answers each query in constant time."
     },
     {
-      "name": "Inclusion",
-      "text": "Count multiples."
+      "name": "Binary search the value",
+      "text": "Monotone counts let binary search find the nth magical number in logarithmic steps."
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3273",
+  "patterns": [
+    {
+      "name": "Exchange argument ordering",
+      "text": "Kill enemies in decreasing order of damage per required second, because swapping two adjacent enemies shows the better ratio should go first.",
+      "subpatterns": [
+        {
+          "name": "Cross multiplication",
+          "text": "Compare damage[a]*time[b] with damage[b]*time[a] to avoid fractions."
+        },
+        {
+          "name": "Time from health",
+          "text": "Seconds needed for an enemy are ceil(health divided by power)."
+        }
+      ]
+    },
+    {
+      "name": "Prefix time accumulation",
+      "text": "Each enemy deals damage for the total time elapsed until it dies, so a running time sum gives the cost."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every kill order",
+      "text": "Permutations are factorial in the number of enemies."
+    },
+    {
+      "name": "Greedy by damage alone",
+      "text": "Sorting only by damage ignores how long each enemy takes to kill."
+    },
+    {
+      "name": "Ratio sort with running time",
+      "text": "Sorting by the exchange comparator and accumulating elapsed time is optimal and linearithmic."
+    }
+  ]
+}

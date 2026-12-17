@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3493",
+  "patterns": [
+    {
+      "name": "Build edges from set intersection",
+      "text": "Two arrays are connected when they share at least k distinct values, so convert each to a set and compare all pairs.",
+      "subpatterns": [
+        {
+          "name": "Distinct counting",
+          "text": "Use sets or bitmasks so repeated values do not inflate the overlap."
+        }
+      ]
+    },
+    {
+      "name": "Count components",
+      "text": "Union-find or DFS over the built graph counts the connected groups.",
+      "subpatterns": [
+        {
+          "name": "Union by rank",
+          "text": "Path compression with union by rank keeps merges near constant time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Raw pair comparison",
+      "text": "Comparing lists without deduplication miscounts the shared values."
+    },
+    {
+      "name": "Sets per row",
+      "text": "Converting each array to a set makes intersection sizes correct."
+    },
+    {
+      "name": "Union-find components",
+      "text": "Merging connected pairs and counting roots gives the number of components."
+    }
+  ]
+}

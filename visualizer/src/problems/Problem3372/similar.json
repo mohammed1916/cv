@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3372",
+  "similar": [
+    {
+      "number": 3373,
+      "title": "Maximize the Number of Target Nodes After Connecting Trees II",
+      "relation": "variation_of",
+      "pattern": "parity distance instead of a distance bound"
+    }
+  ]
+}

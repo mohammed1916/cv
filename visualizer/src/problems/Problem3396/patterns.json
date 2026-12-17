@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3396",
+  "patterns": [
+    {
+      "name": "Scan from the end for a duplicate",
+      "text": "The kept suffix must be all distinct, so scanning backward until the first repeated value finds how much prefix must go.",
+      "subpatterns": [
+        {
+          "name": "Seen set",
+          "text": "A set of values met so far detects the first duplicate while scanning backward."
+        }
+      ]
+    },
+    {
+      "name": "Ceiling division of removed length",
+      "text": "Each operation removes three elements, so the number of operations is the prefix length divided by three rounded up."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate removals",
+      "text": "Repeatedly removing three items and rechecking distinctness is quadratic."
+    },
+    {
+      "name": "Find the longest distinct suffix",
+      "text": "A backward scan finds where duplicates start in one pass."
+    },
+    {
+      "name": "Convert length to operations",
+      "text": "Rounding up the prefix length over three gives the count directly."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3373",
+  "patterns": [
+    {
+      "name": "Bipartite colouring of a tree",
+      "text": "Even distance between two nodes means they share a depth parity, so a single traversal colours each tree into two classes.",
+      "subpatterns": [
+        {
+          "name": "Class sizes",
+          "text": "The number of even-distance targets for a node equals the size of its own colour class."
+        }
+      ]
+    },
+    {
+      "name": "Parity flip across the new edge",
+      "text": "Crossing the added edge adds one, so the best contribution from the second tree is its larger colour class.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search per node",
+      "text": "Running a search from each node costs quadratic time for large trees."
+    },
+    {
+      "name": "Use parity",
+      "text": "Even distance depends only on depth parity, so colouring replaces distance computations."
+    },
+    {
+      "name": "Colour once per tree",
+      "text": "Two traversals and class sizes give every answer in linear time."
+    }
+  ]
+}

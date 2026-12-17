@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Two-way mapping",
-      "text": "Keep maps in both directions to enforce a bijection.",
-      "subpatterns": []
+      "text": "Map pattern letters to word letters and word letters back to pattern letters. A word matches only when both maps stay consistent, which enforces a bijection.",
+      "subpatterns": [
+        {
+          "name": "Reverse map check",
+          "text": "The backward map stops two pattern letters from mapping to the same word letter."
+        }
+      ]
     },
     {
       "name": "Normalized signature",
-      "text": "Encode each word by first-occurrence indices and compare with the pattern.",
+      "text": "Encode each string by replacing each letter with the index of its first occurrence. Two strings match exactly when their signatures are equal.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Compare",
-      "text": "Map patterns."
+      "name": "One-way map",
+      "text": "A single map from pattern to word misses cases where two pattern letters share a target."
     },
     {
-      "name": "Signature",
-      "text": "Normalise."
+      "name": "Bijection check",
+      "text": "Keeping maps in both directions rejects every inconsistent pairing."
+    },
+    {
+      "name": "Signature compare",
+      "text": "Normalising each word to first-occurrence indices allows a simple equality test."
     }
   ]
 }

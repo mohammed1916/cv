@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3466",
+  "similar": [
+    {
+      "number": 1186,
+      "title": "Maximum Subarray Sum with One Deletion",
+      "relation": "similar_to",
+      "pattern": "state-machine subarray DP"
+    }
+  ]
+}

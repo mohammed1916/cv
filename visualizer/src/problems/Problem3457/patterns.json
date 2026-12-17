@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3457",
+  "patterns": [
+    {
+      "name": "Sort then greedy assignment",
+      "text": "Sort the weights so the largest values can be assigned to the days where they count, and fill groups with the smallest values.",
+      "subpatterns": [
+        {
+          "name": "Odd days take the top",
+          "text": "Odd-numbered days each claim the single largest remaining weight."
+        },
+        {
+          "name": "Even days take second largest",
+          "text": "Even days must sacrifice the very largest of their group, so they take values in pairs from the top."
+        }
+      ]
+    },
+    {
+      "name": "Counting day types",
+      "text": "The number of odd and even days follows directly from the total number of groups of four.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate group choices",
+      "text": "Exploring every way to form groups is exponential."
+    },
+    {
+      "name": "Sort and allocate",
+      "text": "Sorting reveals that odd days should consume the biggest values first, then even days take every second remaining value."
+    }
+  ]
+}

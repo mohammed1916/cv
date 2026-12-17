@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3492",
+  "patterns": [
+    {
+      "name": "Two limits, take the minimum",
+      "text": "The count is bounded by available deck cells and by how many containers the weight limit allows, so the answer is the smaller bound.",
+      "subpatterns": [
+        {
+          "name": "Integer division",
+          "text": "Floor the weight limit divided by container weight to get whole containers."
+        }
+      ]
+    },
+    {
+      "name": "Closed-form arithmetic",
+      "text": "No simulation is needed because every container is identical."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate placement",
+      "text": "Adding containers one by one until a limit is hit works but is unnecessary."
+    },
+    {
+      "name": "Compute both bounds",
+      "text": "Grid area and floored weight ratio capture both constraints."
+    },
+    {
+      "name": "Return the minimum",
+      "text": "The tighter bound is the maximum number of containers."
+    }
+  ]
+}

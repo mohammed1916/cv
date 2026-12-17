@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3407",
+  "similar": [
+    {
+      "number": 3455,
+      "title": "Shortest Matching Substring",
+      "relation": "variation_of",
+      "pattern": "Wildcard pieces matched in order inside a text"
+    },
+    {
+      "number": 44,
+      "title": "Wildcard Matching",
+      "relation": "similar_to",
+      "pattern": "Patterns with a wildcard gap"
+    }
+  ]
+}

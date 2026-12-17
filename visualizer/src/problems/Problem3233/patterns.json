@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3233",
+  "patterns": [
+    {
+      "name": "Square of prime",
+      "text": "A number has exactly two proper divisors only when it is the square of a prime, so special numbers are p squared.",
+      "subpatterns": [
+        {
+          "name": "Divisor counting",
+          "text": "A prime square has divisors one, p and itself, giving exactly the required count."
+        }
+      ]
+    },
+    {
+      "name": "Sieve up to square root",
+      "text": "Sieve primes up to the square root of r and count those whose square lies inside the range, then subtract from the range size.",
+      "subpatterns": [
+        {
+          "name": "Range bounds",
+          "text": "Use ceil of sqrt(l) and floor of sqrt(r) to bound the candidate primes."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count divisors directly",
+      "text": "Enumerating divisors for every number in the range is far too slow for large bounds."
+    },
+    {
+      "name": "Characterise special",
+      "text": "Prove special numbers are exactly prime squares."
+    },
+    {
+      "name": "Sieve roots",
+      "text": "Sieve primes up to sqrt(r) and count those in the root interval, subtracting from the total."
+    }
+  ]
+}

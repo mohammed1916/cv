@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3472",
+  "patterns": [
+    {
+      "name": "Interval dynamic programming",
+      "text": "Compute the longest palindromic subsequence over each substring while also tracking how many operations remain.",
+      "subpatterns": [
+        {
+          "name": "Cyclic character cost",
+          "text": "The cost to make two letters equal is the shorter way around the alphabet."
+        }
+      ]
+    },
+    {
+      "name": "Budgeted pairing",
+      "text": "Pair the two ends when the remaining budget covers their cost, otherwise drop one end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain LPS",
+      "text": "Standard interval DP ignores the ability to change characters."
+    },
+    {
+      "name": "Add the budget dimension",
+      "text": "Indexing by remaining operations lets pairs be bought at their cyclic cost."
+    },
+    {
+      "name": "Fill by length",
+      "text": "Processing substrings by increasing length ensures dependencies are ready."
+    }
+  ]
+}

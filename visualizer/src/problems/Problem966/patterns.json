@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Layered hash maps",
-      "text": "Try exact, then case-insensitive, then vowel-masked keys in priority order.",
-      "subpatterns": []
+      "text": "Build three lookups, exact, lowercase and vowel-masked, and resolve each query against them in that priority order.",
+      "subpatterns": [
+        {
+          "name": "Vowel masking",
+          "text": "Lowercase the word and replace every vowel with a placeholder so words differing only in vowels share a key."
+        }
+      ]
     },
     {
       "name": "First-occurrence keep",
-      "text": "Store only the earliest word for each normalized key.",
-      "subpatterns": []
+      "text": "For the case and vowel maps, store only the earliest word list entry for each key so ties resolve to the first match.",
+      "subpatterns": [
+        {
+          "name": "Insert if absent",
+          "text": "Use a put-if-absent style insert so later words never overwrite an earlier key owner."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Scan words",
-      "text": "Repeated scans are slow."
+      "text": "Comparing every query against every word under each rule is slow when both lists are large."
     },
     {
       "name": "Layered maps",
-      "text": "Use exact, case and vowel-normalised maps."
+      "text": "Precomputing exact, case-folded and vowel-masked maps answers each query with at most three lookups."
     },
     {
       "name": "First occurrence",
-      "text": "Store the first match for each key."
+      "text": "Keeping only the first word per normalised key makes the answers match the required tie-breaking."
     }
   ]
 }

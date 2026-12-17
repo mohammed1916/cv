@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3304",
+  "similar": [
+    {
+      "number": 3307,
+      "title": "Find the K-th Character in String Game II",
+      "relation": "variation_of",
+      "pattern": "same doubling game with per-step operation choice"
+    },
+    {
+      "number": 1545,
+      "title": "Find Kth Bit in Nth Binary String",
+      "relation": "similar_to",
+      "pattern": "recursive doubling string with transformed second half"
+    }
+  ]
+}

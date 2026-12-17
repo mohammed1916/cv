@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Sliding window budget",
-      "text": "Expand right; shrink left when zeros in window exceed k.",
-      "subpatterns": []
+      "text": "Expand the right end and, whenever the window holds more than k zeros, move the left end until the zero count fits the budget.",
+      "subpatterns": [
+        {
+          "name": "Zero counter",
+          "text": "Only the number of zeros inside the window needs tracking."
+        }
+      ]
     },
     {
       "name": "Non-shrinking window",
-      "text": "The window size can only grow, so final width is the answer.",
-      "subpatterns": []
+      "text": "Move the left edge by at most one per step so the window never shrinks, and its final width equals the best length found.",
+      "subpatterns": [
+        {
+          "name": "If instead of while",
+          "text": "Replacing the shrink loop with a single step keeps the best width without extra bookkeeping."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try all",
-      "text": "Brute."
+      "name": "Try all subarrays",
+      "text": "Checking every subarray's zero count is quadratic."
+    },
+    {
+      "name": "Prefix zero counts",
+      "text": "Prefix sums plus binary search find the farthest start per end in O(n log n)."
     },
     {
       "name": "Sliding window",
-      "text": "Keep zeros within budget."
+      "text": "Maintaining a window with at most k zeros finds the answer in linear time."
     }
   ]
 }

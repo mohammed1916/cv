@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Two candidates",
-      "text": "Only the first top or bottom value can fill a full row.",
-      "subpatterns": []
+      "text": "Only the first top value or the first bottom value can possibly fill an entire row, so just those two candidates need checking.",
+      "subpatterns": [
+        {
+          "name": "Fail fast",
+          "text": "Abandon a candidate as soon as some domino has it on neither side."
+        }
+      ]
     },
     {
       "name": "Count rotations",
-      "text": "For a candidate, count misses in each row and pick the smaller.",
-      "subpatterns": []
+      "text": "For a candidate, count dominoes missing it on top and missing it on bottom, and the answer is the smaller of those two counts.",
+      "subpatterns": [
+        {
+          "name": "Both sides match",
+          "text": "A domino holding the candidate on both halves needs no rotation either way."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try values",
-      "text": "Brute."
+      "name": "Try every value",
+      "text": "Checking all six face values works but ignores that the first domino restricts the answer."
     },
     {
       "name": "Two candidates",
-      "text": "Check top and bottom."
+      "text": "Limiting checks to the first domino's two faces keeps the scan small."
+    },
+    {
+      "name": "Count both rows",
+      "text": "Counting misses for top and bottom per candidate gives the minimum rotations in linear time."
     }
   ]
 }

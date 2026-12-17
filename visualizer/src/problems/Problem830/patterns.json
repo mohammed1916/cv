@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Run scan",
-      "text": "Track run start and report runs of length at least 3.",
-      "subpatterns": []
+      "text": "Walk the string once, track where the current run of equal characters began, and report the run when it ends with length three or more.",
+      "subpatterns": [
+        {
+          "name": "Close at boundary",
+          "text": "Emit a run when the next character differs or the string ends, so the final run is not forgotten."
+        }
+      ]
     },
     {
       "name": "Two pointers",
-      "text": "Advance end while same character.",
-      "subpatterns": []
+      "text": "A start pointer stays at the first character of the run while an end pointer advances over identical characters.",
+      "subpatterns": [
+        {
+          "name": "Jump to run end",
+          "text": "After closing a run, move the start pointer directly to the end pointer so each character is visited once."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Scan runs",
-      "text": "Walk through the string."
+      "text": "Walking the string character by character exposes where each block of repeated letters starts and stops."
     },
     {
       "name": "Two pointers",
-      "text": "Record runs of length three or more."
+      "text": "Keeping a start index and advancing an end index records every run of length three or more in one linear pass."
     }
   ]
 }

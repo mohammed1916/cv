@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3393",
+  "similar": [
+    {
+      "number": 2435,
+      "title": "Paths in Matrix Whose Sum Is Divisible by K",
+      "relation": "similar_to",
+      "pattern": "grid path DP with an extra small-value state"
+    }
+  ]
+}

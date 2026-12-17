@@ -4,23 +4,42 @@
   "patterns": [
     {
       "name": "Value counting",
-      "text": "Count each value and enumerate value triples.",
-      "subpatterns": []
+      "text": "Count each value and enumerate value triples in non-decreasing order instead of index triples.",
+      "subpatterns": [
+        {
+          "name": "Bounded values",
+          "text": "Small value range lets a count array replace sorting."
+        }
+      ]
     },
     {
       "name": "Combinatorics",
-      "text": "Use binomial counts when values repeat.",
+      "text": "Use binomial counts when values repeat, such as choose two or choose three from one bucket.",
+      "subpatterns": [
+        {
+          "name": "Case split",
+          "text": "Handle all-distinct, two-equal and all-equal triples with separate formulas."
+        }
+      ]
+    },
+    {
+      "name": "Two-sum style alternative",
+      "text": "Sort and for each first index count pairs with two pointers, multiplying runs of equal values.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All triples."
+      "name": "All index triples",
+      "text": "Checking every triple is cubic and too slow."
     },
     {
-      "name": "Count",
-      "text": "Use combinatorics."
+      "name": "Two pointers per index",
+      "text": "Sorting and counting pairs per first index is quadratic but needs care with duplicate runs."
+    },
+    {
+      "name": "Count values",
+      "text": "Enumerating value pairs and deriving the third with binomial counts is fast and handles duplicates cleanly."
     }
   ]
 }

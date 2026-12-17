@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3298",
+  "similar": [
+    {
+      "number": 3297,
+      "title": "Count Substrings That Can Be Rearranged to Contain a String I",
+      "relation": "variation_of",
+      "pattern": "same counting, strict limits"
+    }
+  ]
+}

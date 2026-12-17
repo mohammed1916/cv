@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3461",
+  "patterns": [
+    {
+      "name": "Direct simulation",
+      "text": "Repeatedly replace the digit list by adjacent sums modulo ten until two digits remain, then compare them.",
+      "subpatterns": [
+        {
+          "name": "In-place shrinking",
+          "text": "Overwrite the array from left to right and shorten it by one each round."
+        }
+      ]
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Only the last digit matters, so every sum is reduced modulo ten immediately.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build new strings each round",
+      "text": "Creating fresh strings works for small inputs but allocates repeatedly."
+    },
+    {
+      "name": "Reuse one array",
+      "text": "Updating in place keeps the quadratic simulation light enough for the small limit."
+    }
+  ]
+}

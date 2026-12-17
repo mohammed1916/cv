@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3393",
+  "patterns": [
+    {
+      "name": "Grid DP with XOR dimension",
+      "text": "Each cell stores how many paths reach it for every possible XOR value, since values are small and the XOR range is bounded.",
+      "subpatterns": [
+        {
+          "name": "Transition from top and left",
+          "text": "The count for XOR x at a cell comes from neighbours with XOR x xor the cell value."
+        },
+        {
+          "name": "Modulo counting",
+          "text": "Path counts are reduced modulo the given prime at each addition."
+        }
+      ]
+    },
+    {
+      "name": "Bounded state space",
+      "text": "Because grid values are below a small power of two, the XOR state has a fixed small number of options."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all paths",
+      "text": "Listing paths is exponential in the grid size."
+    },
+    {
+      "name": "Count paths only",
+      "text": "A standard grid DP loses the XOR needed at the end."
+    },
+    {
+      "name": "Add the XOR state",
+      "text": "Extending each cell with a small XOR array gives polynomial time."
+    }
+  ]
+}

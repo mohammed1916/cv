@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3359",
+  "similar": [
+    {
+      "number": 1504,
+      "title": "Count Submatrices With All Ones",
+      "relation": "similar_to",
+      "pattern": "row heights combined with a monotonic stack"
+    }
+  ]
+}

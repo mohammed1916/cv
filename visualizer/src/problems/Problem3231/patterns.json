@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3231",
+  "patterns": [
+    {
+      "name": "Dilworth duality",
+      "text": "The minimum number of strictly increasing chains covering the array equals the length of the longest non-increasing subsequence.",
+      "subpatterns": [
+        {
+          "name": "Chain-antichain view",
+          "text": "Elements that cannot share an increasing chain form a non-increasing sequence."
+        }
+      ]
+    },
+    {
+      "name": "Patience sorting",
+      "text": "Maintain the smallest possible tail for each length and binary search to place each element, giving n log n time.",
+      "subpatterns": [
+        {
+          "name": "Non-strict bound",
+          "text": "Use an upper-bound style search so equal values extend non-increasing sequences."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Greedy chains",
+      "text": "Assign each element to some existing increasing chain, which can choose poorly without structure."
+    },
+    {
+      "name": "Best chain choice",
+      "text": "Place each value on the chain whose last value is the largest one below it."
+    },
+    {
+      "name": "Binary search tails",
+      "text": "Keep chain ends sorted and binary search them, which is equivalent to the longest non-increasing subsequence length."
+    }
+  ]
+}

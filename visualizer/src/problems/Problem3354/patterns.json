@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3354",
+  "patterns": [
+    {
+      "name": "Prefix balance at zero cells",
+      "text": "A start at a zero cell is valid in a direction when the left and right sums are balanced, which a prefix sum checks instantly.",
+      "subpatterns": [
+        {
+          "name": "Equal halves give two directions",
+          "text": "If left and right sums are equal, both starting directions succeed."
+        },
+        {
+          "name": "Off-by-one gives one direction",
+          "text": "If the sums differ by exactly one, only the direction toward the larger side succeeds."
+        }
+      ]
+    },
+    {
+      "name": "Simulation as verification",
+      "text": "A direct bouncing simulation confirms the rule on small inputs and explains why the sums matter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every start",
+      "text": "Trying each zero cell and both directions is correct but quadratic or worse."
+    },
+    {
+      "name": "Relate bounces to sums",
+      "text": "Each bounce consumes one unit from alternating sides, so success depends only on side totals."
+    },
+    {
+      "name": "Prefix sum check",
+      "text": "Comparing running left sum with the remaining right sum classifies every zero cell in linear time."
+    }
+  ]
+}

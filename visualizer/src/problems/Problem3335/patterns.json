@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3335",
+  "patterns": [
+    {
+      "name": "Count by letter, not by position",
+      "text": "Only the multiset of letters matters, so track 26 counts and update them each step.",
+      "subpatterns": [
+        {
+          "name": "Wrap-around split",
+          "text": "A 'z' becomes two letters, adding its count to both 'a' and 'b'."
+        }
+      ]
+    },
+    {
+      "name": "Modular counting",
+      "text": "Keep counts modulo the given prime because the length grows exponentially.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate the string",
+      "text": "Building the string explicitly blows up exponentially in length."
+    },
+    {
+      "name": "Simulate letter counts",
+      "text": "Shifting a 26-entry count array per step takes time linear in the number of steps."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3521",
+  "patterns": [
+    {
+      "name": "Self-join on shared customers",
+      "text": "Join purchases to themselves on user with a product ordering condition so each unordered pair appears once.",
+      "subpatterns": [
+        {
+          "name": "Ordered product ids",
+          "text": "Requiring the first id to be smaller removes mirrored duplicates."
+        }
+      ]
+    },
+    {
+      "name": "Grouped count with threshold",
+      "text": "Group pairs and keep those bought together by enough distinct customers, then attach categories."
+    },
+    {
+      "name": "Deterministic ordering",
+      "text": "Sort by count descending with id tie-breaks so ties produce stable output."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join pairs per user",
+      "text": "A self-join lists every co-purchased pair."
+    },
+    {
+      "name": "Aggregate and filter",
+      "text": "Counting customers per pair and filtering by threshold selects recommendations."
+    },
+    {
+      "name": "Enrich and order",
+      "text": "Joining product info and sorting gives the final ranked result."
+    }
+  ]
+}

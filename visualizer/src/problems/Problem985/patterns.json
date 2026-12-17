@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Incremental sum",
-      "text": "Remove the old value from the even total before update, add the new one if even.",
-      "subpatterns": []
+      "text": "Before applying a query subtract the old value if it was even, then add the new value if it is even, keeping the running even total exact.",
+      "subpatterns": [
+        {
+          "name": "Remove-then-add",
+          "text": "Treat each update as deleting the old contribution and inserting the new one."
+        }
+      ]
     },
     {
       "name": "Avoid recompute",
-      "text": "Each query touches one element, so update in O(1).",
-      "subpatterns": []
+      "text": "Because each query changes a single element, only that element's contribution to the even sum can change, so each answer costs constant time.",
+      "subpatterns": [
+        {
+          "name": "Negative even values",
+          "text": "Parity checks must treat negative numbers correctly, using value modulo 2 equal to zero."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Recompute",
-      "text": "Sum each time."
+      "name": "Recompute each time",
+      "text": "Summing all even values after every query costs linear time per query and is too slow for many queries."
     },
     {
-      "name": "Incremental",
-      "text": "Update only changes."
+      "name": "Initial even sum",
+      "text": "Compute the even total once at the start so later queries only need adjustments."
+    },
+    {
+      "name": "Constant-time updates",
+      "text": "Remove the old contribution and add the new one so every query is answered in O(1)."
     }
   ]
 }

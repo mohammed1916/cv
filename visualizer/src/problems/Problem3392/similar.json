@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3392",
+  "similar": [
+    {
+      "number": 1876,
+      "title": "Substrings of Size Three with Distinct Characters",
+      "relation": "similar_to",
+      "pattern": "fixed window of three elements"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3375",
+  "patterns": [
+    {
+      "name": "Distinct values above the target",
+      "text": "Each operation can lower the current maximum distinct value to the next one, so the answer is the number of distinct values greater than k.",
+      "subpatterns": [
+        {
+          "name": "Hash set counting",
+          "text": "Insert values into a set and count those strictly above k."
+        }
+      ]
+    },
+    {
+      "name": "Impossibility check",
+      "text": "If any value is below k the array can never reach k, so return minus one immediately.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate the operations",
+      "text": "Repeatedly lowering the largest values works but is slower and error-prone."
+    },
+    {
+      "name": "Observe one level per operation",
+      "text": "Each operation removes exactly one distinct level above k."
+    },
+    {
+      "name": "Count with a set",
+      "text": "A set gives the distinct count in linear time after the impossibility check."
+    }
+  ]
+}

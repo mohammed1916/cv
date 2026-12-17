@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Cell subdivision",
-      "text": "Split each cell into triangles or a 3x3 pixel grid so slashes become walls.",
-      "subpatterns": []
+      "text": "Split each grid cell into four triangles, or upscale it into a 3x3 pixel block, so that slashes become walls between pieces.",
+      "subpatterns": [
+        {
+          "name": "Four-triangle split",
+          "text": "Number the top, right, bottom and left triangles of each cell and join them according to the character present."
+        },
+        {
+          "name": "3x3 pixel raster",
+          "text": "Draw each slash as three filled pixels in a tripled grid and count the empty connected areas with flood fill."
+        }
+      ]
     },
     {
       "name": "Union-find regions",
-      "text": "Merge adjacent pieces not separated by a slash and count roots.",
-      "subpatterns": []
+      "text": "Merge neighbouring pieces that no slash separates, both inside a cell and across cell borders, and count the remaining roots as regions.",
+      "subpatterns": [
+        {
+          "name": "Cross-cell joins",
+          "text": "Always join a cell's bottom triangle with the top triangle below and its right triangle with the left triangle of the next cell."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Draw the grid",
-      "text": "Raster cells into a larger image."
+      "text": "Rasterising cells into a larger image makes slashes visible walls but needs careful scaling to keep diagonal gaps closed."
     },
     {
       "name": "Split cells",
-      "text": "Divide each cell into four triangles."
+      "text": "Dividing each cell into four triangles captures every possible slash orientation without any pixel resolution issues."
     },
     {
       "name": "Union regions",
-      "text": "Connect triangles and count roots."
+      "text": "Joining triangles with union-find and counting roots gives the region count in near-linear time over the cells."
     }
   ]
 }

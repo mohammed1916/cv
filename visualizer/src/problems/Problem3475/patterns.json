@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3475",
+  "patterns": [
+    {
+      "name": "Regular expression flags",
+      "text": "Compute one boolean column per biological pattern using prefix, suffix and substring regular expressions on the sequence.",
+      "subpatterns": [
+        {
+          "name": "Anchored prefix and suffix",
+          "text": "Start and end anchors express begins-with and ends-with conditions."
+        },
+        {
+          "name": "Repetition quantifiers",
+          "text": "A repeated-letter run is matched with a counted quantifier."
+        }
+      ]
+    },
+    {
+      "name": "Ordered output",
+      "text": "Return all rows with their flag columns, sorted by sample identifier.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Use LIKE for each flag",
+      "text": "Simple wildcards handle prefixes but not repetition counts."
+    },
+    {
+      "name": "Regex per flag",
+      "text": "Regular expressions cover all conditions uniformly and readably."
+    }
+  ]
+}

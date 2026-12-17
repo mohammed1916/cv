@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3395",
+  "similar": [
+    {
+      "number": 3416,
+      "title": "Subsequences with a Unique Middle Mode II",
+      "relation": "variation_of",
+      "pattern": "same counting with larger input"
+    }
+  ]
+}

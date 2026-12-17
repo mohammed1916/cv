@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3311",
+  "patterns": [
+    {
+      "name": "Degree-based corner and edge detection",
+      "text": "Node degrees reveal the grid shape: degree-one nodes mean a single row, degree-two nodes are corners, and degree-three nodes lie on borders.",
+      "subpatterns": [
+        {
+          "name": "Single row case",
+          "text": "When a node has degree one, the grid is one row and the path can be walked from that endpoint."
+        },
+        {
+          "name": "Choose a starting corner",
+          "text": "A minimum-degree node is placed at the top-left to anchor the layout."
+        }
+      ]
+    },
+    {
+      "name": "Row-by-row construction",
+      "text": "After building the first row along border nodes, each next row is filled by taking the unused neighbour of the cell directly above.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all placements",
+      "text": "Backtracking over grid placements explodes combinatorially."
+    },
+    {
+      "name": "Use degrees to find the first row",
+      "text": "Walking from a corner along low-degree nodes until the next corner fixes the width and the first row."
+    },
+    {
+      "name": "Fill rows from the one above",
+      "text": "Every remaining cell has exactly one unplaced neighbour below its parent, so the grid completes in linear time."
+    }
+  ]
+}

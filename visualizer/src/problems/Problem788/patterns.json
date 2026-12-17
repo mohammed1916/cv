@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Digit classification",
-      "text": "Digits are invalid, unchanged, or changed when rotated.",
-      "subpatterns": []
+      "text": "Each digit is either invalid when rotated, unchanged, or changed into a different digit.",
+      "subpatterns": [
+        {
+          "name": "Three digit sets",
+          "text": "Keep the sets 3/4/7 invalid, 0/1/8 unchanged and 2/5/6/9 changing."
+        }
+      ]
     },
     {
       "name": "Digit DP",
-      "text": "Count numbers up to n with no invalid digits and at least one changing digit.",
-      "subpatterns": []
+      "text": "Count numbers up to n whose digits are all valid and include at least one changing digit, scanning prefixes against n's digits.",
+      "subpatterns": [
+        {
+          "name": "Tight flag",
+          "text": "Track whether the prefix still equals n's prefix to bound later digits."
+        },
+        {
+          "name": "Changed flag",
+          "text": "Track whether a changing digit has appeared yet."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Test each number",
-      "text": "Check digits of every number."
+      "text": "Checking the digits of every number up to n is linear and fine for small limits."
     },
     {
       "name": "Classify digits",
-      "text": "Track invalid and changing digits."
+      "text": "Grouping digits into invalid, unchanged and changing turns each check into simple set tests."
     },
     {
       "name": "Digit DP",
-      "text": "Count valid numbers by prefix states."
+      "text": "Counting by prefix states removes the dependence on n's size and handles large bounds."
     }
   ]
 }

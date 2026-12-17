@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3252",
+  "similar": [
+    {
+      "number": 3246,
+      "title": "Premier League Table Ranking",
+      "relation": "variation_of",
+      "pattern": "points ranking extended with tier bucketing"
+    }
+  ]
+}

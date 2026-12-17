@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Greedy from smallest",
-      "text": "Start groups at the smallest remaining card.",
-      "subpatterns": []
+      "text": "The smallest remaining card must start a group, so repeatedly build a run of consecutive values beginning there.",
+      "subpatterns": [
+        {
+          "name": "Sorted keys",
+          "text": "Iterate counter keys in sorted order and start as many groups as that value still has."
+        },
+        {
+          "name": "Divisibility precheck",
+          "text": "If the hand size is not a multiple of the group size the answer is immediately false."
+        }
+      ]
     },
     {
       "name": "Counter map",
-      "text": "Decrement counts for each consecutive value.",
-      "subpatterns": []
+      "text": "Store how many copies of each value remain and decrement each value in a run, failing when any count is too small.",
+      "subpatterns": [
+        {
+          "name": "Batch decrement",
+          "text": "Subtract the start value's whole count from each following value at once instead of one group at a time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try groups",
-      "text": "Brute force grouping."
+      "text": "Searching all ways to partition the cards is exponential."
     },
     {
       "name": "Greedy smallest",
-      "text": "Start from the smallest."
+      "text": "Noticing that the smallest card has only one possible group removes all choice."
     },
     {
       "name": "Counter",
-      "text": "Consume counts."
+      "text": "Consuming counts in sorted order verifies every forced group efficiently."
     }
   ]
 }

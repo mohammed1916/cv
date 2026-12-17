@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3202",
+  "similar": [
+    {
+      "number": 3201,
+      "title": "Find the Maximum Length of Valid Subsequence I",
+      "relation": "variation_of",
+      "pattern": "special case with k equal to two"
+    },
+    {
+      "number": 1027,
+      "title": "Longest Arithmetic Subsequence",
+      "relation": "similar_to",
+      "pattern": "DP keyed by last value and a fixed relation"
+    }
+  ]
+}

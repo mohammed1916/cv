@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Moves-based DP",
-      "text": "Track how many floors can be covered with m moves and k eggs.",
-      "subpatterns": []
+      "text": "Flip the question to ask how many floors can be resolved with m moves and k eggs. Increase m until that coverage reaches the number of floors.",
+      "subpatterns": [
+        {
+          "name": "Inverted state",
+          "text": "Indexing by moves instead of floors avoids a costly search over drop positions."
+        }
+      ]
     },
     {
       "name": "Recurrence",
-      "text": "Covered floors equal coverage below plus coverage above plus one.",
+      "text": "Coverage with m moves and k eggs equals coverage below after a break plus coverage above after survival, plus the floor dropped from. Both branches use one fewer move.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Drops",
-      "text": "Simulate egg drops."
+      "name": "Classic floor DP",
+      "text": "A table over eggs and floors minimising worst-case drops works but checks every drop floor."
+    },
+    {
+      "name": "Binary search drop floor",
+      "text": "Monotonic break and survive costs let a binary search pick the drop floor faster."
     },
     {
       "name": "Moves DP",
-      "text": "Track reach."
+      "text": "Counting floors coverable per move count gives a simple recurrence that grows quickly to the answer."
     }
   ]
 }

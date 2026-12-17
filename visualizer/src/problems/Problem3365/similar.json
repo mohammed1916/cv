@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3365",
+  "similar": [
+    {
+      "number": 1640,
+      "title": "Check Array Formation Through Concatenation",
+      "relation": "similar_to",
+      "pattern": "rebuilding a target from rearranged pieces"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3256",
+  "patterns": [
+    {
+      "name": "Top candidates per row",
+      "text": "Keep only the few largest cells in each row since the other two rooks can block at most two columns.",
+      "subpatterns": [
+        {
+          "name": "Keep three per row",
+          "text": "Three best columns per row guarantee a non-conflicting choice survives."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate distinct rows and columns",
+      "text": "Try every triple of rows and combine their candidate cells, skipping any choice that reuses a column."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every cell triple",
+      "text": "Checking all combinations of three cells is far too many even for modest boards."
+    },
+    {
+      "name": "Restrict to row triples",
+      "text": "Choosing three distinct rows first and then columns reduces the search."
+    },
+    {
+      "name": "Top-three pruning",
+      "text": "Keeping only three candidates per row makes the per-triple work constant."
+    }
+  ]
+}

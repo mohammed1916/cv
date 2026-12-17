@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Sort by ratio",
-      "text": "Process workers by wage-to-quality ratio so the current worker sets the pay rate.",
-      "subpatterns": []
+      "text": "Process workers by increasing wage-to-quality ratio so the current worker sets the pay rate that every chosen worker must receive.",
+      "subpatterns": [
+        {
+          "name": "Captain worker",
+          "text": "The worker with the highest ratio in a group determines the cost multiplier for the whole group."
+        }
+      ]
     },
     {
       "name": "Max-heap of k qualities",
-      "text": "Keep the k smallest qualities seen so far and evict the largest when over capacity.",
-      "subpatterns": []
+      "text": "Keep the k smallest qualities seen so far in a max-heap and evict the largest when over capacity, maintaining a running quality sum.",
+      "subpatterns": [
+        {
+          "name": "Running sum update",
+          "text": "Add each new quality to the sum and subtract any evicted one so the cost is computed in constant time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try groups",
-      "text": "Too many."
+      "name": "Try every group",
+      "text": "Enumerating all groups of k workers is correct but combinatorially infeasible."
     },
     {
-      "name": "Sort ratio",
-      "text": "Order by wage per quality."
+      "name": "Fix the rate by ratio",
+      "text": "Sorting by ratio shows the cost of a group is its highest ratio times its total quality."
     },
     {
-      "name": "Heap",
-      "text": "Keep smallest qualities."
+      "name": "Minimise quality with a heap",
+      "text": "A max-heap keeps the smallest k qualities among eligible workers so each ratio is evaluated in logarithmic time."
     }
   ]
 }

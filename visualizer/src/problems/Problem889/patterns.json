@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Root split",
-      "text": "The value after the root in preorder starts the left subtree; its postorder position gives the size.",
-      "subpatterns": []
+      "text": "The first preorder value is the root, and the next value is the left child's root. Its position in postorder tells how many nodes belong to the left subtree.",
+      "subpatterns": [
+        {
+          "name": "Subtree size from postorder",
+          "text": "The left subtree ends where its root appears in postorder, giving its size."
+        }
+      ]
     },
     {
       "name": "Index map",
-      "text": "Store postorder positions in a hash map for constant lookup.",
+      "text": "Store every value's postorder position in a hash map so each split point is found in constant time. This keeps the overall construction linear.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Recurse",
-      "text": "Split by root."
+      "name": "Recurse with linear search",
+      "text": "Recursing on the root split works but searching postorder each time makes it quadratic."
     },
     {
       "name": "Index map",
-      "text": "Locate quickly."
+      "text": "Precomputing postorder positions turns each split lookup into a constant-time step."
+    },
+    {
+      "name": "Index-range recursion",
+      "text": "Passing index ranges instead of slicing arrays avoids copying and keeps the build linear."
     }
   ]
 }

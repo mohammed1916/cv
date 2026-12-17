@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3402",
+  "similar": [
+    {
+      "number": 1827,
+      "title": "Minimum Operations to Make the Array Increasing",
+      "relation": "variation_of",
+      "pattern": "Raise each value to one above its predecessor"
+    }
+  ]
+}

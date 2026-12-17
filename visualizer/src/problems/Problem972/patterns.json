@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Convert to fraction",
-      "text": "Turn the repeating part into numerator over 9...9 and compare exact fractions.",
-      "subpatterns": []
+      "text": "Turn each string into an exact fraction, with the repeating block contributing its digits over a run of nines scaled by the non-repeating length.",
+      "subpatterns": [
+        {
+          "name": "Split into three parts",
+          "text": "Parse integer, non-repeating and repeating parts separately before combining them."
+        },
+        {
+          "name": "Reduce by gcd",
+          "text": "Normalise each fraction by its greatest common divisor so equal values compare equal."
+        }
+      ]
     },
     {
       "name": "Expand repetend",
-      "text": "Alternatively expand the repeating part enough digits and compare floats.",
-      "subpatterns": []
+      "text": "Alternatively repeat the repeating block enough times to fill many decimal places and compare the resulting numbers within a tiny tolerance.",
+      "subpatterns": [
+        {
+          "name": "Nines equal next digit",
+          "text": "Expansion naturally handles cases where repeating nines equal the next larger decimal."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "String compare",
-      "text": "Fails for repeats."
+      "text": "Comparing the strings directly fails because different notations can denote the same rational value."
     },
     {
       "name": "Fraction conversion",
-      "text": "Compute exact rational values."
+      "text": "Computing exact numerators and denominators treats every notation uniformly and compares without rounding error."
     },
     {
       "name": "Expand repeat",
-      "text": "Use repetend formulas."
+      "text": "Expanding the repetend to a long decimal is a simpler alternative when a small numeric tolerance is acceptable."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3470",
+  "patterns": [
+    {
+      "name": "Count-and-skip construction",
+      "text": "Build the answer position by position, counting how many valid completions each candidate allows and skipping whole blocks until k falls inside one.",
+      "subpatterns": [
+        {
+          "name": "Alternating parity constraint",
+          "text": "Each next element must have opposite parity, so completions depend only on remaining odd and even counts."
+        }
+      ]
+    },
+    {
+      "name": "Capped factorials",
+      "text": "Completion counts grow huge, so cap them at a value above the maximum k to avoid overflow.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate in order",
+      "text": "Listing all alternating permutations is factorial time."
+    },
+    {
+      "name": "Count completions",
+      "text": "Factorial products of remaining odd and even counts tell how many permutations follow each prefix."
+    },
+    {
+      "name": "Cap large counts",
+      "text": "Saturating counts keeps arithmetic safe while preserving the skip logic."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3489",
+  "similar": [
+    {
+      "number": 3356,
+      "title": "Zero Array Transformation II",
+      "relation": "similar_to",
+      "pattern": "smallest query prefix that zeroes the array"
+    },
+    {
+      "number": 3355,
+      "title": "Zero Array Transformation I",
+      "relation": "similar_to",
+      "pattern": "range decrement feasibility"
+    }
+  ]
+}

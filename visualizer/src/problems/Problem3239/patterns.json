@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3239",
+  "patterns": [
+    {
+      "name": "Mirror pair counting",
+      "text": "Count mismatched cell pairs for every row palindrome and separately for every column palindrome.",
+      "subpatterns": [
+        {
+          "name": "Two pointers per line",
+          "text": "Compare cell j with its mirror in each row and similarly in columns."
+        }
+      ]
+    },
+    {
+      "name": "Choose the cheaper axis",
+      "text": "Since only all rows or all columns need to be palindromic, the answer is the minimum of the two mismatch totals."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-row cost",
+      "text": "Count flips to make each row a palindrome."
+    },
+    {
+      "name": "Per-column cost",
+      "text": "Repeat the count for columns."
+    },
+    {
+      "name": "Take minimum",
+      "text": "Return the smaller total, since either axis alone satisfies the requirement."
+    }
+  ]
+}

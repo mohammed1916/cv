@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3274",
+  "patterns": [
+    {
+      "name": "Parity colouring",
+      "text": "A square's colour is determined by the parity of its column index plus its row number.",
+      "subpatterns": [
+        {
+          "name": "Character to index",
+          "text": "Convert the letter to a number by subtracting the code of 'a'."
+        }
+      ]
+    },
+    {
+      "name": "Comparison of parities",
+      "text": "Two squares share a colour exactly when their parity sums match."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Draw the board",
+      "text": "Building an 8 by 8 colour grid works but is unnecessary."
+    },
+    {
+      "name": "Parity formula",
+      "text": "Comparing coordinate sum parities answers in constant time."
+    }
+  ]
+}

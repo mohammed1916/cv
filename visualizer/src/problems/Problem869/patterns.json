@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Digit signature",
-      "text": "Sort or count digits to get a canonical form.",
-      "subpatterns": []
+      "text": "Sort or count the digits of a number to get a canonical form that is the same for all its reorderings.",
+      "subpatterns": [
+        {
+          "name": "Digit count array",
+          "text": "A ten-slot frequency array compares two numbers in constant time."
+        }
+      ]
     },
     {
       "name": "Enumerate targets",
-      "text": "Only about thirty powers of two exist in range; compare each signature.",
-      "subpatterns": []
+      "text": "Only about thirty powers of two fit in range, so compare the input signature against each of them.",
+      "subpatterns": [
+        {
+          "name": "Precomputed signature set",
+          "text": "Store signatures of all powers of two once and test membership."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Permute",
-      "text": "Try orders."
+      "name": "Try every permutation",
+      "text": "Generating all digit orders is factorial in the number of digits."
     },
     {
-      "name": "Signature",
-      "text": "Compare digit counts."
+      "name": "Compare digit signatures",
+      "text": "Two numbers are reorderings exactly when their digit counts match."
+    },
+    {
+      "name": "Enumerate powers of two",
+      "text": "Checking the small fixed list of powers makes the whole test essentially constant time."
     }
   ]
 }

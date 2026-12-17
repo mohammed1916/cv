@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Dijkstra",
-      "text": "Expand the nearest unsettled node from a min-heap.",
-      "subpatterns": []
+      "text": "Expand the nearest unsettled node from a min-heap so each node's signal arrival time is final when it is popped.",
+      "subpatterns": [
+        {
+          "name": "Lazy deletion",
+          "text": "Skip heap entries whose stored time is larger than the best known time instead of decreasing keys."
+        }
+      ]
     },
     {
       "name": "Max of distances",
-      "text": "The answer is the largest shortest distance, or failure if any node is unreachable.",
-      "subpatterns": []
+      "text": "The total delay is the largest shortest distance over all nodes, or failure if any node is never reached.",
+      "subpatterns": [
+        {
+          "name": "Unreachable check",
+          "text": "Count settled nodes and return -1 when fewer than all nodes were reached."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Repeated relaxation",
-      "text": "Bellman-Ford works but is slower."
+      "text": "Bellman-Ford relaxes every edge repeatedly and works but is slower than necessary with nonnegative weights."
     },
     {
       "name": "Dijkstra",
-      "text": "Settle nodes by shortest known time."
+      "text": "Settle nodes in order of shortest known time using a min-heap."
     },
     {
       "name": "Max of times",
-      "text": "The answer is the largest settled time, or -1 if any node is unreached."
+      "text": "The answer is the largest settled time, or -1 when some node stays unreached."
     }
   ]
 }

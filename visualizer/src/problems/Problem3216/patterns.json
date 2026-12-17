@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3216",
+  "patterns": [
+    {
+      "name": "Earliest improving swap",
+      "text": "Scan left to right and swap the first adjacent pair with the same parity where the left digit is larger.",
+      "subpatterns": [
+        {
+          "name": "Same parity only",
+          "text": "Pairs whose parities differ are not eligible and are skipped."
+        }
+      ]
+    },
+    {
+      "name": "Lexicographic greedy",
+      "text": "Improving the earliest possible position always yields the smallest string, so only one swap is needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every eligible swap",
+      "text": "Generating each swapped string and comparing them is quadratic."
+    },
+    {
+      "name": "Earliest improvement",
+      "text": "Taking the first valid decreasing pair gives the minimum in one pass."
+    }
+  ]
+}

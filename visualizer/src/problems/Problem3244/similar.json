@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3244",
+  "similar": [
+    {
+      "number": 3243,
+      "title": "Shortest Distance After Road Addition Queries I",
+      "relation": "variation_of",
+      "pattern": "shortest path under added shortcut edges"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3307",
+  "patterns": [
+    {
+      "name": "Trace position through doubling rounds",
+      "text": "Because each round doubles the length, the k-th character can be located by walking the binary decomposition of k minus one from the highest round down.",
+      "subpatterns": [
+        {
+          "name": "Shift only on shifting rounds",
+          "text": "A set bit adds one shift only when that round's operation type is the shifting one."
+        }
+      ]
+    },
+    {
+      "name": "Modular shift accumulation",
+      "text": "The total number of shifts is taken modulo 26 to find the final letter from the starting a.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate the string",
+      "text": "Building the string is impossible because k can be astronomically large."
+    },
+    {
+      "name": "Recursive halving",
+      "text": "Recursively mapping k into the first half while counting second-half visits works but needs care with huge lengths."
+    },
+    {
+      "name": "Bit-by-bit with operation filter",
+      "text": "Counting set bits of k minus one whose round applies the shift gives the answer in logarithmic time."
+    }
+  ]
+}

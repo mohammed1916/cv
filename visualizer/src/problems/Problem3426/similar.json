@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3426",
+  "similar": [
+    {
+      "number": 1131,
+      "title": "Maximum of Absolute Value Expression",
+      "relation": "similar_to",
+      "pattern": "Manhattan distance split per axis"
+    }
+  ]
+}

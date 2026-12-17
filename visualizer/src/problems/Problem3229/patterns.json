@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3229",
+  "patterns": [
+    {
+      "name": "Difference array",
+      "text": "Work on d[i]=target[i]-nums[i], since each subarray operation shifts a contiguous block of d by one.",
+      "subpatterns": [
+        {
+          "name": "Rise counting",
+          "text": "Only positive increases between neighbouring d values cost new operations."
+        },
+        {
+          "name": "Sign change",
+          "text": "When d crosses zero the previous run ends, so the new run is paid in full."
+        }
+      ]
+    },
+    {
+      "name": "Greedy run extension",
+      "text": "An existing operation can always extend over the next position, so only the extra height beyond the previous value needs new operations."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-index cost",
+      "text": "Paying |d[i]| at each index overcounts because ranges can be shared."
+    },
+    {
+      "name": "Shared ranges",
+      "text": "Charge only the increase from d[i-1] to d[i] when both have the same sign."
+    },
+    {
+      "name": "Signed scan",
+      "text": "Handle sign changes by charging the full magnitude, giving a linear one-pass answer."
+    }
+  ]
+}

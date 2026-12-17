@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3350",
+  "patterns": [
+    {
+      "name": "Increasing run lengths",
+      "text": "Scan maximal strictly increasing runs, tracking the previous and current lengths.",
+      "subpatterns": [
+        {
+          "name": "Two candidates",
+          "text": "The best k is the larger of half the current run and the minimum of the previous and current runs."
+        }
+      ]
+    },
+    {
+      "name": "Single-pass maximum",
+      "text": "Update the answer at every element so no run boundary is missed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Binary search on k",
+      "text": "Testing k with the fixed-k check works but adds a logarithmic factor."
+    },
+    {
+      "name": "Direct formula",
+      "text": "Combining run lengths gives the maximum k in one linear pass."
+    }
+  ]
+}

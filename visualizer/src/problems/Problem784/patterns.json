@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Branch on letters",
-      "text": "Each letter doubles the outputs with lower and upper choices.",
-      "subpatterns": []
+      "text": "Every letter offers a lower and an upper case choice, so the outputs form a binary tree of decisions while digits stay fixed.",
+      "subpatterns": [
+        {
+          "name": "Backtracking DFS",
+          "text": "Recurse position by position, toggling a letter's case and undoing it on return."
+        }
+      ]
     },
     {
       "name": "Iterative expansion",
-      "text": "Grow the result list character by character.",
-      "subpatterns": []
+      "text": "Build the result list character by character, doubling every partial string at a letter and extending it unchanged at a digit.",
+      "subpatterns": [
+        {
+          "name": "Bitmask enumeration",
+          "text": "Each subset of letter positions to capitalise can be listed by a mask."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Generate all",
-      "text": "Recurse and branch on letters."
+      "text": "Recursing and branching on each letter produces every case variant in a natural way."
     },
     {
       "name": "Iterative expansion",
-      "text": "Double the list at each letter."
+      "text": "Doubling the list at each letter avoids recursion and makes the exponential output size explicit."
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3379",
+  "patterns": [
+    {
+      "name": "Circular index arithmetic",
+      "text": "Each result position looks at the cell reached by moving the element's value steps around the ring, wrapping with modulo.",
+      "subpatterns": [
+        {
+          "name": "Non-negative modulo",
+          "text": "Adding the length before the final modulo keeps leftward moves inside the valid range."
+        }
+      ]
+    },
+    {
+      "name": "Separate output buffer",
+      "text": "All reads come from the original array and writes go to a new array, so earlier results never affect later lookups."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate step by step",
+      "text": "Walking one cell at a time per element works but costs time proportional to the value."
+    },
+    {
+      "name": "Jump with modulo",
+      "text": "Computing the landing index directly makes each position constant time, including negative shifts."
+    }
+  ]
+}

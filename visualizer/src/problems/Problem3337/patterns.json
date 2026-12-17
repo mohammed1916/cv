@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3337",
+  "patterns": [
+    {
+      "name": "Matrix exponentiation",
+      "text": "Each step is a linear map on the 26 letter counts, so its 26 by 26 matrix raised to the step count handles huge counts.",
+      "subpatterns": [
+        {
+          "name": "Binary exponentiation",
+          "text": "Square the matrix repeatedly and multiply in the needed powers in logarithmic steps."
+        }
+      ]
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "All matrix products are reduced modulo the prime to keep entries bounded.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate counts step by step",
+      "text": "A per-step count update is linear in steps, too slow for very large step counts."
+    },
+    {
+      "name": "Write a transition matrix",
+      "text": "Encoding each letter's successors as a matrix makes the step a matrix multiplication."
+    },
+    {
+      "name": "Exponentiate quickly",
+      "text": "Fast powering applies all steps in logarithmic matrix multiplications."
+    }
+  ]
+}

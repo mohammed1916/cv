@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3436",
+  "patterns": [
+    {
+      "name": "Regular expression filter",
+      "text": "A pattern for the allowed local part, a single at sign and the required domain suffix filters rows in one WHERE clause.",
+      "subpatterns": [
+        {
+          "name": "Anchoring",
+          "text": "Start and end anchors prevent partial matches from being accepted."
+        }
+      ]
+    },
+    {
+      "name": "Ordering the output",
+      "text": "Matching rows are returned sorted by id so the result is deterministic."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String functions",
+      "text": "Checking with LIKE and position functions is possible but clumsy for character classes."
+    },
+    {
+      "name": "Anchored regex",
+      "text": "A single anchored regular expression captures every rule clearly."
+    },
+    {
+      "name": "Order results",
+      "text": "Adding ORDER BY on the id finishes the query."
+    }
+  ]
+}

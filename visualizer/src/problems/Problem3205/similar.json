@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3205",
+  "similar": [
+    {
+      "number": 3221,
+      "title": "Maximum Array Hopping Score II",
+      "relation": "variation_of",
+      "pattern": "same scoring with larger input needing linear time"
+    },
+    {
+      "number": 1696,
+      "title": "Jump Game VI",
+      "relation": "similar_to",
+      "pattern": "DP over jumps to later indices"
+    }
+  ]
+}

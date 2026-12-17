@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Depth and parent record",
-      "text": "Find each target depth and parent; cousins share depth but not parent.",
-      "subpatterns": []
+      "text": "Locate both target values and record their depth and parent; they are cousins exactly when depths match and parents differ.",
+      "subpatterns": [
+        {
+          "name": "Single DFS",
+          "text": "One recursive pass can fill depth and parent for both targets."
+        }
+      ]
     },
     {
       "name": "Level BFS check",
-      "text": "Within one level, both found but not as siblings.",
-      "subpatterns": []
+      "text": "Process the tree level by level, and within one level check whether both targets appear without being children of the same node.",
+      "subpatterns": [
+        {
+          "name": "Sibling filter",
+          "text": "While expanding a node, reject the case where its two children are the two targets."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Search",
-      "text": "Find depths."
+      "name": "Separate searches",
+      "text": "Searching for each value independently works but repeats traversal work."
     },
     {
-      "name": "Parent check",
-      "text": "Ensure different parents."
+      "name": "Record depth and parent",
+      "text": "Capturing both attributes in one traversal answers the question directly."
+    },
+    {
+      "name": "Level-order early exit",
+      "text": "A BFS can stop at the first level containing either target and decide immediately."
     }
   ]
 }

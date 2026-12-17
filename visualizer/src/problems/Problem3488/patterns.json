@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3488",
+  "patterns": [
+    {
+      "name": "Group positions by value",
+      "text": "Collect sorted index lists for each value so the nearest equal element of an index is one of its neighbours in that list.",
+      "subpatterns": [
+        {
+          "name": "Circular neighbours",
+          "text": "The previous and next entries wrap around the list, and distance uses the circular array length."
+        }
+      ]
+    },
+    {
+      "name": "Precompute then answer queries",
+      "text": "Compute the nearest distance for every index once, so each query is a constant-time lookup."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan per query",
+      "text": "Walking both directions from each query index is linear per query and too slow."
+    },
+    {
+      "name": "Index lists per value",
+      "text": "Grouping indices narrows candidates to list neighbours."
+    },
+    {
+      "name": "Circular distance",
+      "text": "Taking the minimum of direct and wrap-around gaps respects the circular layout."
+    },
+    {
+      "name": "Precompute answers",
+      "text": "Answering every index in advance makes queries instant and returns minus one for unique values."
+    }
+  ]
+}

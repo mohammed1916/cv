@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3313",
+  "patterns": [
+    {
+      "name": "Diameter endpoints",
+      "text": "The last node marked from any start is the farthest from it, and the farthest node from any vertex is always one of the two diameter endpoints.",
+      "subpatterns": [
+        {
+          "name": "Two BFS passes",
+          "text": "A BFS from any node finds one endpoint, and a BFS from that endpoint finds the other."
+        },
+        {
+          "name": "Distance arrays from both ends",
+          "text": "Storing distances from both endpoints allows constant-time comparison per start node."
+        }
+      ]
+    },
+    {
+      "name": "Tie-breaking by distance comparison",
+      "text": "For each node, the answer is whichever endpoint is farther, and equal distances follow the required tie rule.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS from every node",
+      "text": "Running a full spread from each start is quadratic and too slow."
+    },
+    {
+      "name": "Observe the farthest node property",
+      "text": "The last marked node is simply the farthest node, linking the problem to the diameter."
+    },
+    {
+      "name": "Compare distances to both diameter ends",
+      "text": "Three BFS passes in total answer every node in linear time."
+    }
+  ]
+}

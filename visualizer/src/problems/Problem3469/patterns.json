@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3469",
+  "patterns": [
+    {
+      "name": "Memoised state DP",
+      "text": "The state is the index of a carried-over leftover element plus the next unread index, because the remaining suffix is always contiguous after that.",
+      "subpatterns": [
+        {
+          "name": "Three-way choice",
+          "text": "Among the leftover and the next two elements, remove any pair and carry the third."
+        }
+      ]
+    },
+    {
+      "name": "Tail handling",
+      "text": "When fewer than three elements remain, remove them together and pay their maximum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive enumeration",
+      "text": "Exploring every pairing without caching repeats subproblems exponentially."
+    },
+    {
+      "name": "Compress the state",
+      "text": "Noticing only one leftover index survives makes the state quadratic in size."
+    },
+    {
+      "name": "Memoise",
+      "text": "Caching by leftover and position yields a polynomial-time solution."
+    }
+  ]
+}

@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Remove suffix words",
-      "text": "Drop words that are suffixes of others.",
-      "subpatterns": []
+      "text": "Any word that is a suffix of another can share its encoding, so remove all such words and sum the remaining lengths plus one each.",
+      "subpatterns": [
+        {
+          "name": "Delete proper suffixes",
+          "text": "Put words in a set and erase every proper suffix of every word."
+        }
+      ]
     },
     {
       "name": "Reversed trie",
-      "text": "Insert reversed words; sum leaf depths plus one.",
+      "text": "Insert each word reversed into a trie; only words ending at leaves need their own segment, contributing depth plus one.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Concatenate all",
-      "text": "Naive encoding wastes space."
+      "text": "Encoding every word separately wastes space when one word is the ending of another."
     },
     {
       "name": "Remove suffix words",
-      "text": "Drop words that are suffixes of others."
+      "text": "Removing words that appear as suffixes of others leaves only the necessary segments."
     },
     {
       "name": "Reversed trie",
-      "text": "Count leaf depths."
+      "text": "A trie of reversed words finds the same leaves in time linear in total characters."
     }
   ]
 }

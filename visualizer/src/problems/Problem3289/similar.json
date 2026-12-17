@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3289",
+  "similar": [
+    {
+      "number": 442,
+      "title": "Find All Duplicates in an Array",
+      "relation": "similar_to",
+      "pattern": "duplicates in a bounded range"
+    },
+    {
+      "number": 645,
+      "title": "Set Mismatch",
+      "relation": "similar_to",
+      "pattern": "detect repeated value"
+    }
+  ]
+}

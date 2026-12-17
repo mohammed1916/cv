@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3367",
+  "patterns": [
+    {
+      "name": "Tree DP with degree limit",
+      "text": "Each node returns its best subtree value when its parent edge is kept and when it is removed, so the node may keep at most k or k minus one child edges.",
+      "subpatterns": [
+        {
+          "name": "Gain sorting",
+          "text": "Sort the gains of keeping each child edge and take the largest positive ones up to the allowed count."
+        }
+      ]
+    },
+    {
+      "name": "Post-order traversal",
+      "text": "Children are solved before their parent, which needs an iterative stack or raised recursion limit on deep trees.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try edge subsets",
+      "text": "Choosing which edges to remove by brute force is exponential."
+    },
+    {
+      "name": "Two-state tree DP",
+      "text": "Returning values with and without the parent edge captures the degree constraint locally."
+    },
+    {
+      "name": "Greedy gains per node",
+      "text": "Sorting child gains and keeping the top positive ones solves each node in degree log degree time."
+    }
+  ]
+}

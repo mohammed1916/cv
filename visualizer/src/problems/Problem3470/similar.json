@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3470",
+  "similar": [
+    {
+      "number": 60,
+      "title": "Permutation Sequence",
+      "relation": "similar_to",
+      "pattern": "k-th permutation by counting blocks"
+    }
+  ]
+}

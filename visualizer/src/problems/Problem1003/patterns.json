@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Stack reduction",
-      "text": "Push characters and pop a completed abc triple when it forms on top.",
-      "subpatterns": []
+      "text": "Push characters onto a stack and, whenever a c arrives on top of a b and an a, pop that completed triple.",
+      "subpatterns": [
+        {
+          "name": "Reject early",
+          "text": "A c that does not complete a triple immediately proves the string invalid."
+        }
+      ]
     },
     {
       "name": "Empty means valid",
-      "text": "The string is valid iff the stack empties.",
-      "subpatterns": []
+      "text": "After processing all characters the string is valid exactly when the stack is empty.",
+      "subpatterns": [
+        {
+          "name": "Why stack order works",
+          "text": "Insertions nest like brackets, so removing innermost triples first is always safe."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Rebuild",
-      "text": "Insert pieces."
+      "name": "Repeated replacement",
+      "text": "Removing abc substrings repeatedly until none remain is quadratic."
     },
     {
-      "name": "Stack",
-      "text": "Remove patterns."
+      "name": "Bracket analogy",
+      "text": "Seeing insertions as nested structure suggests a stack instead of repeated scans."
+    },
+    {
+      "name": "Single stack pass",
+      "text": "Popping triples as they complete validates the string in linear time."
     }
   ]
 }

@@ -4,23 +4,36 @@
   "patterns": [
     {
       "name": "Digit extraction",
-      "text": "Peel digits with mod and integer division.",
-      "subpatterns": []
+      "text": "Peel digits off a number with modulo ten and integer division so each digit can be tested on its own.",
+      "subpatterns": [
+        {
+          "name": "Zero digit rejection",
+          "text": "A zero digit immediately disqualifies the number because division by zero is undefined."
+        },
+        {
+          "name": "Divisibility per digit",
+          "text": "Each nonzero digit must divide the original number with no remainder."
+        }
+      ]
     },
     {
       "name": "Range filter",
-      "text": "Test every number in the range independently.",
+      "text": "Test every number in the inclusive range independently and collect those that pass, since no number's result depends on another.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check each number",
-      "text": "Test every number in the range."
+      "text": "Loop over every value in the range because the bound is small enough to test them all."
     },
     {
       "name": "Digit test",
-      "text": "Extract digits, rejecting zeros or non-divisors."
+      "text": "Extract each digit with mod and division, rejecting the number on a zero or a non-dividing digit."
+    },
+    {
+      "name": "Early exit",
+      "text": "Stop examining a number at the first failing digit so most rejections cost only a few operations."
     }
   ]
 }

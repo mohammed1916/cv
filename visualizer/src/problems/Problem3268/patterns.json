@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3268",
+  "patterns": [
+    {
+      "name": "Event sweep for concurrency",
+      "text": "Turn shift starts and ends into events and keep a running count per employee to find the maximum simultaneous shifts.",
+      "subpatterns": [
+        {
+          "name": "Ordering ties",
+          "text": "Process end events before start events at the same time when touching shifts should not overlap."
+        }
+      ]
+    },
+    {
+      "name": "Pairwise overlap duration",
+      "text": "Self-join overlapping shifts and sum the length of each intersection per employee.",
+      "subpatterns": [
+        {
+          "name": "Intersection length",
+          "text": "Overlap equals the earlier end minus the later start."
+        },
+        {
+          "name": "Combine aggregates",
+          "text": "Join the peak and total results by employee for the final row."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self-join only",
+      "text": "A self-join counts pairs but cannot give peak concurrency."
+    },
+    {
+      "name": "Event sweep with window sums",
+      "text": "Running sums over ordered events reveal the maximum overlap count."
+    },
+    {
+      "name": "Merge both metrics",
+      "text": "Joining sweep peaks with summed pairwise durations yields the complete report."
+    }
+  ]
+}

@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Prefix remainder counts",
-      "text": "Equal prefix-sum remainders bound a divisible subarray.",
-      "subpatterns": []
+      "text": "Two prefixes with the same remainder modulo k bound a subarray whose sum is divisible by k, so count remainder frequencies as you scan.",
+      "subpatterns": [
+        {
+          "name": "Seed remainder zero",
+          "text": "Start the count of remainder zero at one so prefixes that are already divisible are counted."
+        }
+      ]
     },
     {
       "name": "Normalize negatives",
-      "text": "Shift remainders into 0..k-1 before counting.",
-      "subpatterns": []
+      "text": "Shift negative remainders into the range zero to k minus one so equal residues land in the same bucket.",
+      "subpatterns": [
+        {
+          "name": "Add k then mod",
+          "text": "Computing ((sum mod k) plus k) mod k fixes languages whose modulo keeps the sign."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "All subarrays",
-      "text": "Quadratic."
+      "text": "Summing every subarray directly costs quadratic time and is too slow for large arrays."
     },
     {
       "name": "Prefix remainders",
-      "text": "Count equal remainders."
+      "text": "Counting matching prefix remainders turns the count into one linear pass."
     },
     {
       "name": "Normalise",
-      "text": "Fix negatives."
+      "text": "Mapping negative remainders into the standard range keeps the counts correct for negative inputs."
     }
   ]
 }

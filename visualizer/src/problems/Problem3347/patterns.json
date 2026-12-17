@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3347",
+  "patterns": [
+    {
+      "name": "Event sweep over sparse values",
+      "text": "Store interval start and end events in a sorted map so only meaningful coordinates are visited.",
+      "subpatterns": [
+        {
+          "name": "Coordinate compression",
+          "text": "Only endpoints and existing values can be optimal targets."
+        }
+      ]
+    },
+    {
+      "name": "Frequency with limited operations",
+      "text": "At each target combine existing equal elements with up to the allowed number of other covering elements.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Array over the value range",
+      "text": "A dense difference array is impossible when values are huge."
+    },
+    {
+      "name": "Sparse events",
+      "text": "Sorted events reduce work to the number of elements."
+    },
+    {
+      "name": "Check existing values too",
+      "text": "Evaluating at existing values as well as endpoints captures the best target."
+    }
+  ]
+}

@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Preorder pointer match",
-      "text": "Walk the tree in preorder alongside an index into the target sequence.",
-      "subpatterns": []
+      "text": "Walk the tree in preorder while advancing an index into the target sequence, requiring each visited node to equal the value at that index.",
+      "subpatterns": [
+        {
+          "name": "Fail fast",
+          "text": "If a node's value differs from the expected value, no flip can fix it, so the answer is impossible."
+        }
+      ]
     },
     {
       "name": "Flip on mismatch",
-      "text": "If the left child disagrees with the next value, swap order and record the node.",
-      "subpatterns": []
+      "text": "If the left child exists and does not match the next expected value, visit the right child first and record the current node as flipped.",
+      "subpatterns": [
+        {
+          "name": "Only check the left child",
+          "text": "Comparing just the left child decides the order, since the right must then match or the walk will fail."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try flips",
-      "text": "Exponential."
+      "text": "Trying every subset of nodes to flip is exponential in the number of nodes."
     },
     {
       "name": "Preorder pointer",
-      "text": "Match nodes in order."
+      "text": "Matching nodes against the target in preorder exposes exactly where the order diverges."
     },
     {
       "name": "Flip on mismatch",
-      "text": "Swap children when needed."
+      "text": "Swapping the visiting order only when the left child disagrees gives the forced, minimal set of flips."
     }
   ]
 }

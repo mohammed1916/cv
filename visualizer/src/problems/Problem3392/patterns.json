@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3392",
+  "patterns": [
+    {
+      "name": "Fixed-size window scan",
+      "text": "Every window of three consecutive elements is checked once by moving a start index across the array.",
+      "subpatterns": [
+        {
+          "name": "Middle-element test",
+          "text": "The window qualifies when twice the sum of its ends equals its middle value."
+        }
+      ]
+    },
+    {
+      "name": "Avoid division pitfalls",
+      "text": "Multiplying instead of dividing by two keeps the comparison exact for odd middle values."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested loops",
+      "text": "Generating subarrays generally is unnecessary since the length is fixed."
+    },
+    {
+      "name": "One pass with integer check",
+      "text": "Sliding a window of three and testing with multiplication counts matches in linear time."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3324",
+  "patterns": [
+    {
+      "name": "Keystroke simulation",
+      "text": "Each target character is reached by appending an a and then incrementing it letter by letter, recording the screen after every keystroke.",
+      "subpatterns": [
+        {
+          "name": "Append then increment",
+          "text": "Starting from the built prefix, add a and step up to the target letter."
+        }
+      ]
+    },
+    {
+      "name": "Prefix reuse",
+      "text": "Each new character starts from the already finished prefix, so the output length is the sum of letter positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute-force search over keystrokes",
+      "text": "Searching for the minimal key sequence is unnecessary since the greedy is forced."
+    },
+    {
+      "name": "Observe the forced sequence",
+      "text": "Only appending a and incrementing exist, so the minimal path is unique."
+    },
+    {
+      "name": "Emit strings per step",
+      "text": "Building each intermediate string from the prefix gives the full list directly."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3318",
+  "patterns": [
+    {
+      "name": "Per-window frequency ranking",
+      "text": "For each window, count frequencies, sort values by frequency then value, and sum the contributions of the top x values.",
+      "subpatterns": [
+        {
+          "name": "Sliding frequency map",
+          "text": "Updating counts as the window moves avoids recounting from scratch."
+        }
+      ]
+    },
+    {
+      "name": "Tie-breaking by value",
+      "text": "Equal frequencies are ordered by the larger value first, and if fewer than x distinct values exist the whole window sum is used.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each window",
+      "text": "Building a fresh count for each window is fine for small limits."
+    },
+    {
+      "name": "Slide the counts",
+      "text": "Adding and removing one element per step keeps the frequency map current."
+    },
+    {
+      "name": "Maintain a top-x set",
+      "text": "Keeping the top x pairs in an ordered structure prepares for the large-input version."
+    }
+  ]
+}

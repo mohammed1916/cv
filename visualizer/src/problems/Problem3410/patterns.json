@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3410",
+  "patterns": [
+    {
+      "name": "Kadane with deletion state",
+      "text": "Extend the classic best-subarray scan with states that remember which value has been removed so far.",
+      "subpatterns": [
+        {
+          "name": "Per-value deleted state",
+          "text": "Keep for each negative value the best sum when all its occurrences are being skipped."
+        }
+      ]
+    },
+    {
+      "name": "All-negative fallback",
+      "text": "If every value is negative removing one value cannot help, so return the plain maximum element."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try removing each value",
+      "text": "Rerunning Kadane once per distinct value is quadratic in the worst case."
+    },
+    {
+      "name": "Track removal states",
+      "text": "Dynamic states per removed value let one scan consider every deletion choice."
+    },
+    {
+      "name": "Prefix-sum segment tree",
+      "text": "Alternatively, combining prefix minima with segment queries per value gives a log-factor solution."
+    }
+  ]
+}

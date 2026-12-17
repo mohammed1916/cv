@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3221",
+  "patterns": [
+    {
+      "name": "Suffix maximum greedy",
+      "text": "Every distance unit should earn the largest value still ahead, so the answer sums the suffix maximum over each step.",
+      "subpatterns": [
+        {
+          "name": "Right-to-left maximum",
+          "text": "Precompute the maximum of nums[i+1..] for every i in one backward pass."
+        },
+        {
+          "name": "Monotonic stack view",
+          "text": "Hop targets form a decreasing stack of suffix maxima."
+        }
+      ]
+    },
+    {
+      "name": "Avoid quadratic DP",
+      "text": "The large input rules out pairwise transitions, so the greedy structure must be exploited.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quadratic DP",
+      "text": "Trying every next landing index is correct but too slow here."
+    },
+    {
+      "name": "Hop to the next maximum",
+      "text": "Jumping straight to the largest element ahead is never worse."
+    },
+    {
+      "name": "Linear suffix sum",
+      "text": "Adding the suffix maximum for each index gives an O(n) answer."
+    }
+  ]
+}

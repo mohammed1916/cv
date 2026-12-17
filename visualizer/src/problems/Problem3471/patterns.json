@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3471",
+  "patterns": [
+    {
+      "name": "Case analysis on window size",
+      "text": "When the window covers the whole array or has size one, the answer reduces to the maximum or to values appearing once.",
+      "subpatterns": [
+        {
+          "name": "Size equals length",
+          "text": "Every value belongs to the single window, so the largest value wins."
+        },
+        {
+          "name": "Size one",
+          "text": "Each window is one element, so pick the largest value occurring exactly once."
+        }
+      ]
+    },
+    {
+      "name": "End element uniqueness",
+      "text": "For other sizes only the first and last elements can be in exactly one window, so check whether each appears elsewhere.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count windows per value",
+      "text": "Scanning every window and tallying membership works but is quadratic."
+    },
+    {
+      "name": "Reason about endpoints",
+      "text": "Observing that interior positions lie in several windows cuts the candidates to two."
+    }
+  ]
+}

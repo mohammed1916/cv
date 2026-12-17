@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3263",
+  "patterns": [
+    {
+      "name": "Linked list traversal",
+      "text": "Start at the head and follow next pointers, appending each value until the list ends.",
+      "subpatterns": [
+        {
+          "name": "Forward only",
+          "text": "The previous pointers are unused when starting from the head."
+        }
+      ]
+    },
+    {
+      "name": "Empty and single-node lists",
+      "text": "The loop naturally handles a single node and stops cleanly at the null tail."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive collection",
+      "text": "Recursion works but risks deep call stacks on long lists."
+    },
+    {
+      "name": "Iterative walk",
+      "text": "A simple loop appends values in order with constant extra state."
+    }
+  ]
+}

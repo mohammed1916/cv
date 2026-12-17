@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3461",
+  "similar": [
+    {
+      "number": 3463,
+      "title": "Check If Digits Are Equal in String After Operations II",
+      "relation": "variation_of",
+      "pattern": "same process at large length"
+    },
+    {
+      "number": 2221,
+      "title": "Find Triangular Sum of an Array",
+      "relation": "similar_to",
+      "pattern": "repeated adjacent sum reduction"
+    }
+  ]
+}

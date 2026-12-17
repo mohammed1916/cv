@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3402",
+  "patterns": [
+    {
+      "name": "Greedy column sweep",
+      "text": "Walk each column top to bottom and raise any value that is not above the previous one to exactly one more than it.",
+      "subpatterns": [
+        {
+          "name": "Minimal raise",
+          "text": "Raising to precisely previous plus one keeps later requirements as low as possible."
+        }
+      ]
+    },
+    {
+      "name": "Independent columns",
+      "text": "Columns never interact, so the total answer is just the sum of the per-column costs."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try increments repeatedly",
+      "text": "Adding one at a time until a cell is large enough works but wastes steps on big gaps."
+    },
+    {
+      "name": "Jump straight to the target",
+      "text": "Computing the gap directly replaces the repeated increments with one subtraction."
+    },
+    {
+      "name": "Sum over columns",
+      "text": "Because columns are independent, one pass per column gives the full answer in linear time."
+    }
+  ]
+}

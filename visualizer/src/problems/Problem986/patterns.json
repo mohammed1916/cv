@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Two-pointer sweep",
-      "text": "Advance the interval that ends first after recording any overlap.",
-      "subpatterns": []
+      "text": "Walk both sorted interval lists together and, after recording any overlap, advance the pointer whose interval ends first since it cannot meet anything further.",
+      "subpatterns": [
+        {
+          "name": "Advance by earlier end",
+          "text": "The interval with the smaller end is exhausted, so moving it never skips a future intersection."
+        }
+      ]
     },
     {
       "name": "Overlap formula",
-      "text": "Intersection is max of starts to min of ends when non-empty.",
-      "subpatterns": []
+      "text": "The intersection of two closed intervals runs from the larger start to the smaller end and exists only when that start does not exceed that end.",
+      "subpatterns": [
+        {
+          "name": "Touching endpoints",
+          "text": "Equal start and end form a single-point intersection that must still be reported."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Compare all."
+      "name": "Compare all pairs",
+      "text": "Checking every interval of one list against every interval of the other is quadratic and ignores the sorted order."
     },
     {
-      "name": "Two pointers",
-      "text": "Advance by end."
+      "name": "Merge-like walk",
+      "text": "Use the sortedness to move through both lists once, like merging two sorted arrays."
+    },
+    {
+      "name": "Advance the earlier end",
+      "text": "Recording the overlap then dropping the interval that ends first gives a linear algorithm with no missed pairs."
     }
   ]
 }

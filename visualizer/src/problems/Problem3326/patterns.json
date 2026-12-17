@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3326",
+  "patterns": [
+    {
+      "name": "Right-to-left greedy",
+      "text": "Walk from the end so each element only needs to stay at or below its right neighbour, shrinking it only when forced.",
+      "subpatterns": [
+        {
+          "name": "Shrink only on violation",
+          "text": "An element is reduced only when it exceeds the value already fixed to its right."
+        }
+      ]
+    },
+    {
+      "name": "Smallest prime factor sieve",
+      "text": "Dividing a composite by its greatest proper divisor leaves its smallest prime factor, which a sieve precomputes for every value.",
+      "subpatterns": [
+        {
+          "name": "One operation is final",
+          "text": "After one division the value is prime, so a second operation can never help and failure is detected immediately."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate all orders",
+      "text": "Trying operations in arbitrary order explodes and misses the observation that only the rightmost constraint matters."
+    },
+    {
+      "name": "Scan from the right",
+      "text": "Fixing the suffix first lets each element be decided greedily against a single known bound."
+    },
+    {
+      "name": "Precompute smallest factors",
+      "text": "A sieve answers each reduction in constant time instead of trial division per element."
+    }
+  ]
+}

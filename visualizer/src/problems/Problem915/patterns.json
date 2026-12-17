@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Prefix max vs suffix min",
-      "text": "Split at the first point where the left max is at most the right min.",
-      "subpatterns": []
+      "text": "Split at the first index where the maximum of the left part is at most the minimum of the right part.",
+      "subpatterns": [
+        {
+          "name": "Suffix minimum array",
+          "text": "Precompute suffix minimums so each split check is constant time."
+        }
+      ]
     },
     {
       "name": "One pass variant",
-      "text": "Track current left max and global max to extend the cut.",
-      "subpatterns": []
+      "text": "Track the left part's max and the overall max seen; when a value is smaller than the left max, extend the cut and adopt the overall max.",
+      "subpatterns": [
+        {
+          "name": "Constant space",
+          "text": "This removes the suffix array while still scanning once."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Check splits."
+      "name": "Check every split",
+      "text": "Recomputing left max and right min for each split costs quadratic time."
     },
     {
-      "name": "Prefix max",
-      "text": "Compare."
+      "name": "Prefix and suffix arrays",
+      "text": "Precomputing prefix maximums and suffix minimums makes every split check constant."
+    },
+    {
+      "name": "Single pass",
+      "text": "Extending the cut whenever a smaller value appears drops the extra arrays entirely."
     }
   ]
 }

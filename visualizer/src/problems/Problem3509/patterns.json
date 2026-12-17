@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3509",
+  "patterns": [
+    {
+      "name": "State-set DP over subsequences",
+      "text": "Track reachable states of alternating sum, parity of length and capped product as elements are processed one by one.",
+      "subpatterns": [
+        {
+          "name": "Product cap",
+          "text": "Products above the limit collapse into one overflow marker because only values within the limit matter."
+        }
+      ]
+    },
+    {
+      "name": "Bounded state space",
+      "text": "Alternating sums and capped products stay in small ranges, so a set of tuples remains tractable."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Trying every subsequence is exponential."
+    },
+    {
+      "name": "DP on sum and parity",
+      "text": "Tracking alternating sum with next-sign parity removes duplicate work."
+    },
+    {
+      "name": "Add capped products",
+      "text": "Storing products clipped at the limit lets the best valid product be read from the final states."
+    }
+  ]
+}

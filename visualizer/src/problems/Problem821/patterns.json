@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Two-direction pass",
-      "text": "Sweep left and right tracking the last target position.",
-      "subpatterns": []
+      "text": "Sweep left to right recording distance to the last seen target, then right to left doing the same from the other side.",
+      "subpatterns": [
+        {
+          "name": "Sentinel position",
+          "text": "Start the last-seen index at a far-away value so positions before the first target get a large distance."
+        }
+      ]
     },
     {
       "name": "Take minimum",
-      "text": "Each index keeps the smaller distance.",
+      "text": "Each index keeps the smaller of its two directional distances, which is the distance to its nearest target.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Search per index",
-      "text": "Scan for nearest char."
+      "text": "Scanning outward from every index for the nearest target costs quadratic time."
     },
     {
       "name": "Two passes",
-      "text": "Compute distances left and right."
+      "text": "Two linear sweeps compute the nearest target distance from each side."
     },
     {
       "name": "Take min",
-      "text": "Combine passes."
+      "text": "Combining the passes with a minimum gives the final distance for every index."
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3495",
+  "patterns": [
+    {
+      "name": "Group values by operation count",
+      "text": "A number needs as many quarter-divisions as its base-4 digit length, so values in [4^(p-1), 4^p) each need p steps.",
+      "subpatterns": [
+        {
+          "name": "Range overlap",
+          "text": "Intersect a query range with each power-of-four band to count steps in bulk."
+        }
+      ]
+    },
+    {
+      "name": "Pairing lower bound",
+      "text": "Each operation reduces two numbers, so the answer for a range is the ceiling of half the total steps."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate operations",
+      "text": "Repeatedly picking pairs and dividing is far too slow for large ranges."
+    },
+    {
+      "name": "Steps per number",
+      "text": "Each value needs a fixed number of divisions equal to its base-4 length."
+    },
+    {
+      "name": "Band sums",
+      "text": "Summing steps per power-of-four band handles a range in logarithmic time."
+    },
+    {
+      "name": "Halve the total",
+      "text": "Since two numbers are processed per operation, take the ceiling of total steps divided by two."
+    }
+  ]
+}

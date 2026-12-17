@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Label island sizes",
-      "text": "Give each island an id and record its size.",
-      "subpatterns": []
+      "text": "Flood fill each island once, giving it a unique id and recording its size in a map.",
+      "subpatterns": [
+        {
+          "name": "Id painted grid",
+          "text": "Overwrite land cells with island ids so neighbours reveal which island they belong to."
+        }
+      ]
     },
     {
       "name": "Try each zero",
-      "text": "Sum distinct neighboring island sizes plus one.",
+      "text": "For each water cell, add one plus the sizes of the distinct islands among its four neighbours, using a set to avoid double counting.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Flip each zero",
-      "text": "Recompute area each time."
+      "text": "Flipping each water cell and recomputing the largest island costs a full search per cell."
     },
     {
       "name": "Label islands",
-      "text": "Store island sizes by label."
+      "text": "Labelling islands once stores their sizes so later queries need no new search."
     },
     {
       "name": "Try each zero",
-      "text": "Sum distinct neighbour sizes."
+      "text": "Summing distinct neighbour island sizes per water cell evaluates every flip in constant time, also handling an all-land grid."
     }
   ]
 }

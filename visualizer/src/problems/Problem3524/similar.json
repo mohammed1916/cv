@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3524",
+  "similar": [
+    {
+      "number": 3525,
+      "title": "Find X Value of Array II",
+      "relation": "variation_of",
+      "pattern": "with updates and queries"
+    }
+  ]
+}

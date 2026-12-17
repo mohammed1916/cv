@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3330",
+  "patterns": [
+    {
+      "name": "Run-length grouping",
+      "text": "Split the word into maximal runs of equal characters because only one run could contain the over-press.",
+      "subpatterns": [
+        {
+          "name": "Run contribution",
+          "text": "A run of length L offers L minus one shorter alternatives."
+        }
+      ]
+    },
+    {
+      "name": "Count the unchanged option",
+      "text": "Add one for the case where nothing was over-pressed, so the answer is one plus the total of run lengths minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every deletion",
+      "text": "Generating candidate strings explicitly and deduplicating wastes time and memory."
+    },
+    {
+      "name": "Think in runs",
+      "text": "Only shortening a single run produces distinct originals, so runs are the unit."
+    },
+    {
+      "name": "Sum adjacent equals",
+      "text": "Counting adjacent equal pairs plus one gives the answer in one pass."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3286",
+  "similar": [
+    {
+      "number": 2290,
+      "title": "Minimum Obstacle Removal to Reach Corner",
+      "relation": "similar_to",
+      "pattern": "0-1 BFS on grid"
+    },
+    {
+      "number": 1631,
+      "title": "Path With Minimum Effort",
+      "relation": "similar_to",
+      "pattern": "grid shortest path with costs"
+    }
+  ]
+}

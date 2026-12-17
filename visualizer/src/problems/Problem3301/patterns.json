@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3301",
+  "patterns": [
+    {
+      "name": "Sort descending with a running cap",
+      "text": "After sorting the limits from largest to smallest, each tower takes the smaller of its own limit and one less than the previous tower's height.",
+      "subpatterns": [
+        {
+          "name": "Strictly decreasing assignment",
+          "text": "Assigning heights in a strictly decreasing chain guarantees every height is unique."
+        },
+        {
+          "name": "Greedy largest-first",
+          "text": "Giving the tallest available height to the largest limit never hurts any later tower."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility check",
+      "text": "If the capped height ever drops to zero or below, no valid assignment of positive distinct heights exists and the answer is minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all height assignments",
+      "text": "Enumerating every distinct assignment is exponential and only shows what a valid answer looks like."
+    },
+    {
+      "name": "Sort the limits",
+      "text": "Sorting reveals that the largest limits should receive the largest heights, removing the search."
+    },
+    {
+      "name": "Cap by previous height minus one",
+      "text": "A single pass with a running cap builds the optimal distinct heights and detects impossibility in linear time after sorting."
+    }
+  ]
+}

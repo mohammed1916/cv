@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3302",
+  "patterns": [
+    {
+      "name": "Greedy earliest matching",
+      "text": "Matching each pattern character at the earliest possible index yields the lexicographically smallest index sequence.",
+      "subpatterns": [
+        {
+          "name": "One allowed mismatch",
+          "text": "At most one position may use a differing character, so the greedy decides where to spend that single change."
+        },
+        {
+          "name": "Spend the change early",
+          "text": "Using the mismatch as soon as it keeps the rest feasible produces a smaller index at that position."
+        }
+      ]
+    },
+    {
+      "name": "Suffix feasibility array",
+      "text": "Precomputing, for each start index in the long string, how many trailing pattern characters can still be matched exactly lets the greedy check feasibility in constant time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index reconstruction",
+      "text": "After deciding the mismatch position, the remaining characters are matched greedily to build the final list of indices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every mismatch position",
+      "text": "Testing each candidate mismatch with a fresh subsequence scan is quadratic and too slow."
+    },
+    {
+      "name": "Precompute suffix matches",
+      "text": "A backward pass storing the longest matchable pattern suffix from each index answers feasibility instantly."
+    },
+    {
+      "name": "Greedy forward pass",
+      "text": "A single forward scan uses the change at the first index where the suffix array confirms the rest can still match."
+    }
+  ]
+}

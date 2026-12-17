@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3456",
+  "patterns": [
+    {
+      "name": "Run-length grouping",
+      "text": "Scan the string in maximal blocks of identical characters, since a valid substring must be an entire block of size exactly k.",
+      "subpatterns": [
+        {
+          "name": "Maximal block equals boundary check",
+          "text": "A block being maximal automatically means the neighbours on both sides are different."
+        }
+      ]
+    },
+    {
+      "name": "Boundary validation",
+      "text": "Treat string ends as safe neighbours so blocks touching either edge are still eligible.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each window",
+      "text": "Sliding a length-k window and testing uniformity and neighbours works but repeats comparisons."
+    },
+    {
+      "name": "Group runs once",
+      "text": "Measuring each run's length in one pass answers the question with a simple equality test."
+    }
+  ]
+}

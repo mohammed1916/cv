@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3356",
+  "patterns": [
+    {
+      "name": "Binary search on query count",
+      "text": "Feasibility is monotonic in the number of processed queries, so search for the smallest prefix that zeroes the array.",
+      "subpatterns": [
+        {
+          "name": "Difference-array check",
+          "text": "Each candidate prefix is verified by weighted range addition and a prefix scan."
+        }
+      ]
+    },
+    {
+      "name": "Sweep with lazy query application",
+      "text": "Alternatively scan indices left to right, applying queries only until the current index is covered, using a difference array for pending ends.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer over queries",
+          "text": "The query pointer only moves forward, so all applications total linear work."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every prefix",
+      "text": "Checking each prefix length separately costs quadratic time overall."
+    },
+    {
+      "name": "Binary search the prefix",
+      "text": "Monotonic feasibility cuts the checks to logarithmically many linear passes."
+    },
+    {
+      "name": "Single sweep with pending ends",
+      "text": "Advancing a query pointer as indices demand it removes the logarithm entirely."
+    }
+  ]
+}

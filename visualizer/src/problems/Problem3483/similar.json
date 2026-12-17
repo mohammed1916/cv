@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3483",
+  "similar": [
+    {
+      "number": 2094,
+      "title": "Finding 3-Digit Even Numbers",
+      "relation": "variation_of",
+      "pattern": "build even three-digit numbers from digit multiset"
+    }
+  ]
+}

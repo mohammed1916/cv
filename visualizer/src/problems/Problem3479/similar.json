@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3479",
+  "similar": [
+    {
+      "number": 3477,
+      "title": "Fruits Into Baskets II",
+      "relation": "variation_of",
+      "pattern": "same first-fit rule with brute force limits"
+    },
+    {
+      "number": 2286,
+      "title": "Booking Concert Tickets in Groups",
+      "relation": "similar_to",
+      "pattern": "segment tree descent to the leftmost fitting slot"
+    }
+  ]
+}

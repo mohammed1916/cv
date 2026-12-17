@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3387",
+  "patterns": [
+    {
+      "name": "Best rate per currency by graph search",
+      "text": "Each day's pairs form a graph with reciprocal edges, and a traversal from the start currency gives the best amount obtainable for every currency.",
+      "subpatterns": [
+        {
+          "name": "Reciprocal edges",
+          "text": "Converting back uses the inverse rate, so each pair adds two directed edges."
+        },
+        {
+          "name": "Multiplicative paths",
+          "text": "Amounts multiply along a path, and the tree-like data means each currency has one consistent value."
+        }
+      ]
+    },
+    {
+      "name": "Combine two days",
+      "text": "Day one amounts are converted back on day two by dividing by the day-two rate from the start currency, and the maximum over currencies is the answer."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every path pair",
+      "text": "Enumerating all day-one paths combined with day-two paths is exponential."
+    },
+    {
+      "name": "Single-source amounts per day",
+      "text": "One traversal per day gives the value of every currency relative to the start."
+    },
+    {
+      "name": "Divide and maximise",
+      "text": "The day-one amount divided by the day-two amount for each currency gives the final value to maximise."
+    }
+  ]
+}

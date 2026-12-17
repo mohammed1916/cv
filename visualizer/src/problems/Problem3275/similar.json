@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3275",
+  "similar": [
+    {
+      "number": 973,
+      "title": "K Closest Points to Origin",
+      "relation": "similar_to",
+      "pattern": "keeping the k nearest points by distance"
+    },
+    {
+      "number": 703,
+      "title": "Kth Largest Element in a Stream",
+      "relation": "similar_to",
+      "pattern": "bounded heap answering k-th order statistic online"
+    }
+  ]
+}

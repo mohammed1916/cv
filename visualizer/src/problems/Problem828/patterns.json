@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Contribution counting",
-      "text": "Each character counts in substrings between its previous and next occurrence.",
-      "subpatterns": []
+      "text": "Instead of scoring each substring, count for each position how many substrings contain it as their only occurrence of that letter.",
+      "subpatterns": [
+        {
+          "name": "Span product",
+          "text": "Multiply the distance to the previous same letter by the distance to the next one."
+        }
+      ]
     },
     {
       "name": "Last two positions",
-      "text": "Track previous occurrences per character.",
+      "text": "Track the last two occurrences of each letter while scanning to compute contributions incrementally in one pass.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "All substrings",
-      "text": "Count uniqueness in each."
+      "text": "Counting unique letters in every substring is cubic or quadratic at best."
     },
     {
       "name": "Contribution",
-      "text": "Count substrings where a char is unique."
+      "text": "Summing each position's contribution as left span times right span reverses the counting order."
     },
     {
       "name": "Last two positions",
-      "text": "Track previous occurrences."
+      "text": "Keeping the previous two indices per letter computes all contributions in a single linear scan."
     }
   ]
 }

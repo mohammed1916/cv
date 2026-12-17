@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Postorder pruning",
-      "text": "Prune children first, then remove the node if it is a zero leaf.",
-      "subpatterns": []
+      "text": "Process children before the parent so that, after pruning both subtrees, a node is removed when it has value zero and no remaining children.",
+      "subpatterns": [
+        {
+          "name": "Bottom-up decision",
+          "text": "A node's fate depends only on its value and what survives below it."
+        }
+      ]
     },
     {
       "name": "Return new subtree",
-      "text": "Recursion returns null to detach.",
+      "text": "Have the recursion return either the node or null, and assign the result back to the parent's child pointers to detach removed parts.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Delete subtrees",
-      "text": "Remove all-zero subtrees."
+      "text": "Checking each subtree separately for any one value repeats work over the same nodes."
     },
     {
       "name": "Postorder",
-      "text": "Prune children before deciding the parent."
+      "text": "A single postorder pass prunes children first, so each node is decided once with full information."
     }
   ]
 }

@@ -4,23 +4,36 @@
   "patterns": [
     {
       "name": "Two pointers",
-      "text": "Swap an odd value at the front with an even one at the back.",
-      "subpatterns": []
+      "text": "Keep one pointer at the front and one at the back, swapping when the front holds an odd value and the back holds an even one.",
+      "subpatterns": [
+        {
+          "name": "Opposite-end pointers",
+          "text": "Pointers move toward each other until they meet, partitioning the array."
+        },
+        {
+          "name": "Write-index partition",
+          "text": "Alternatively a single write index collects evens as a reader scans forward, like a Lomuto partition."
+        }
+      ]
     },
     {
       "name": "In place",
-      "text": "No extra array is needed.",
+      "text": "The partition rearranges values within the input array, so no extra array is needed beyond a few indices.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "Separate parity."
+      "name": "Two output lists",
+      "text": "Copying evens then odds into a new array is simple but uses linear extra space."
     },
     {
-      "name": "Two pointers",
-      "text": "In place."
+      "name": "Sort by parity key",
+      "text": "Sorting with parity as the key works but costs n log n for a two-bucket split."
+    },
+    {
+      "name": "In-place two pointers",
+      "text": "Swapping misplaced pairs from both ends finishes in one pass with constant extra space."
     }
   ]
 }

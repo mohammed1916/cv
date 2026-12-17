@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3366",
+  "patterns": [
+    {
+      "name": "Two-budget dynamic programming",
+      "text": "Process elements in order with a state of how many halving and subtracting operations remain, choosing none, one or both on each element.",
+      "subpatterns": [
+        {
+          "name": "Order of both operations",
+          "text": "When both apply to one element, try both orders because halving then subtracting can differ from the reverse."
+        }
+      ]
+    },
+    {
+      "name": "Greedy intuition and its limits",
+      "text": "Greedy assignment by size is tempting but fails on edge cases, which is why the exhaustive budget DP is used.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate assignments",
+      "text": "Trying every distribution of operations is exponential."
+    },
+    {
+      "name": "Greedy by value",
+      "text": "Assigning operations to largest elements usually works but misses interactions between the two operations."
+    },
+    {
+      "name": "Budget DP",
+      "text": "Tracking both remaining budgets per prefix gives the exact optimum in polynomial time."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3257",
+  "patterns": [
+    {
+      "name": "Candidate pruning",
+      "text": "For each row retain only its three best cells, because conflicts with two other rooks can remove at most two columns.",
+      "subpatterns": [
+        {
+          "name": "Per-row top three",
+          "text": "Sorting or selecting partial maxima per row gives the candidate list."
+        }
+      ]
+    },
+    {
+      "name": "Prefix and suffix best rows",
+      "text": "Fix the middle rook's row, then combine the best candidates from rows above and below so each row triple is not enumerated.",
+      "subpatterns": [
+        {
+          "name": "Top three from prefix rows",
+          "text": "Merge row candidates into a running top-three set for all rows above."
+        },
+        {
+          "name": "Column conflict check",
+          "text": "Combine only candidate triples whose columns are pairwise distinct."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate row triples",
+      "text": "Cubic row enumeration times candidate checks is too slow for large boards."
+    },
+    {
+      "name": "Global top cells",
+      "text": "Keeping only the highest overall cells reduces work but needs care with shared rows."
+    },
+    {
+      "name": "Middle row with prefix and suffix sets",
+      "text": "Precomputing best candidates above and below each middle row brings the work to linear in rows."
+    }
+  ]
+}

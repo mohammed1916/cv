@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Sort then pair",
-      "text": "Pair the heaviest remaining person with the lightest if they fit.",
-      "subpatterns": []
+      "text": "After sorting weights, the heaviest remaining person always takes a boat, and the lightest person rides along if the pair fits. Pairing with the lightest is safe because anyone who could join the heaviest could also be swapped for the lightest.",
+      "subpatterns": [
+        {
+          "name": "Exchange argument",
+          "text": "Swapping any valid partner for the lightest person never breaks a solution, so the greedy choice is optimal."
+        }
+      ]
     },
     {
       "name": "Two pointers",
-      "text": "Move inward from both ends, always removing the heaviest.",
+      "text": "Keep one pointer at the light end and one at the heavy end, moving inward as boats are filled. Every iteration removes the heaviest person, so the count of iterations is the boat count.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Greedy",
-      "text": "Pair people."
+      "name": "Try pairings",
+      "text": "Matching people by trying all pairings is correct but far too slow for large groups."
+    },
+    {
+      "name": "Greedy with sorting",
+      "text": "Sorting reveals that the heaviest person should share only with the lightest available person."
     },
     {
       "name": "Two pointers",
-      "text": "Match heavy and light."
+      "text": "Walking pointers inward from both ends implements the greedy in linear time after sorting."
     }
   ]
 }

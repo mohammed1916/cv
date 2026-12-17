@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Count shorter lengths",
-      "text": "All numbers with fewer digits are counted by powers of the digit set size.",
-      "subpatterns": []
+      "text": "Every number with fewer digits than the limit is valid, giving the digit-set size raised to each shorter length. Sum those powers first.",
+      "subpatterns": [
+        {
+          "name": "Geometric sum",
+          "text": "Shorter lengths form a sum of powers of the digit-set size."
+        }
+      ]
     },
     {
       "name": "Digit DP on prefix",
-      "text": "Walk the target digits, counting smaller choices and continuing only on exact matches.",
-      "subpatterns": []
+      "text": "For numbers with the same length, walk the limit's digits from the left. Add choices smaller than the current digit times the free positions, and continue only if the exact digit is available.",
+      "subpatterns": [
+        {
+          "name": "Tight prefix",
+          "text": "Matching the limit's digit keeps the prefix tight and moves to the next position."
+        },
+        {
+          "name": "Full match bonus",
+          "text": "If every digit is matched, the limit itself counts as one more number."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Count all",
-      "text": "Too slow."
+      "name": "Enumerate numbers",
+      "text": "Generating every number from the digit set up to the limit is far too slow."
     },
     {
-      "name": "Shorter",
-      "text": "Count lengths."
+      "name": "Count shorter lengths",
+      "text": "Powers of the digit count handle all numbers with fewer digits at once."
     },
     {
-      "name": "Digit DP",
-      "text": "Prefix counting."
+      "name": "Digit DP on prefix",
+      "text": "Walking the limit's digits counts same-length numbers without enumeration."
     }
   ]
 }

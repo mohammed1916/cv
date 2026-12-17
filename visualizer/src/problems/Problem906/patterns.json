@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Generate roots",
-      "text": "Enumerate palindromic roots and square them instead of scanning the range.",
-      "subpatterns": []
+      "text": "Enumerate palindromic roots and square them instead of scanning the huge range, since a super palindrome is the square of a palindrome.",
+      "subpatterns": [
+        {
+          "name": "Mirror a half",
+          "text": "Build each root by taking a number and appending its reverse, with odd and even length variants."
+        },
+        {
+          "name": "Bound by square root",
+          "text": "Roots only need to reach the square root of the right bound, which keeps enumeration small."
+        }
+      ]
     },
     {
       "name": "Double check",
-      "text": "Verify the square is also a palindrome and within bounds.",
-      "subpatterns": []
+      "text": "Verify that each squared root is itself a palindrome and lies within the given bounds before counting it.",
+      "subpatterns": [
+        {
+          "name": "Big integer care",
+          "text": "Use arbitrary-precision or 64-bit arithmetic because the squares exceed 32-bit limits."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Check range",
-      "text": "Too large."
+      "name": "Check the range",
+      "text": "Testing every number in the range for being a palindromic square is far too slow for values near 10^18."
     },
     {
-      "name": "Generate roots",
-      "text": "Use palindromes."
+      "name": "Check square roots",
+      "text": "Iterating integers up to the square root is better but still about 10^9 candidates."
     },
     {
-      "name": "Double check",
-      "text": "Square test."
+      "name": "Generate palindromic roots",
+      "text": "Building only palindromic roots from half-length seeds reduces candidates to roughly 10^5."
+    },
+    {
+      "name": "Double check squares",
+      "text": "Squaring each root and testing the result for palindromicity and range yields the final count."
     }
   ]
 }

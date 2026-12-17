@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Count invariants",
-      "text": "X count equals O count or one more.",
+      "text": "Since X moves first, the number of X marks must equal the number of O marks or exceed it by exactly one.",
       "subpatterns": []
     },
     {
       "name": "Winner consistency",
-      "text": "If X won, X must have one more; if O won, counts are equal.",
-      "subpatterns": []
+      "text": "If X has a line, X must have one more mark; if O has a line, the counts must be equal, and both cannot win.",
+      "subpatterns": [
+        {
+          "name": "Line detection",
+          "text": "Check the three rows, three columns and two diagonals for each player."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Play out games",
-      "text": "Simulating every game is wasteful."
+      "text": "Simulating every possible game to see if the board appears is wasteful."
     },
     {
       "name": "Count invariants",
-      "text": "X count equals O count or one more."
+      "text": "Checking the mark counts eliminates boards impossible by turn order."
     },
     {
       "name": "Winner consistency",
-      "text": "Check the winner agrees with the counts."
+      "text": "Matching any winning line with the counts rejects boards where play should have stopped."
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3220",
+  "patterns": [
+    {
+      "name": "Conditional aggregation",
+      "text": "Group transactions by date and use SUM with CASE on amount % 2 to total odd and even amounts separately.",
+      "subpatterns": [
+        {
+          "name": "CASE inside SUM",
+          "text": "Each row contributes its amount to one bucket and zero to the other."
+        }
+      ]
+    },
+    {
+      "name": "Zero instead of null",
+      "text": "Default the ELSE branch to zero so dates without odd or even amounts show 0, and order by date.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two separate queries",
+      "text": "Summing odd and even amounts in separate joined queries is clumsy and mishandles missing groups."
+    },
+    {
+      "name": "One grouped pass",
+      "text": "Conditional sums in a single GROUP BY produce both totals per date."
+    }
+  ]
+}

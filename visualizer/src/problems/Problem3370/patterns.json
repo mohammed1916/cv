@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3370",
+  "patterns": [
+    {
+      "name": "All-ones mask",
+      "text": "Numbers whose binary form is all ones are one less than a power of two, so find the smallest such value at least n.",
+      "subpatterns": [
+        {
+          "name": "Bit length",
+          "text": "Take the bit length of n and return two to that power minus one."
+        }
+      ]
+    },
+    {
+      "name": "Edge handling with exact powers",
+      "text": "When n is already all ones the mask equals n itself, which the bit-length formula handles naturally.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Increment and test",
+      "text": "Counting upward until all bits are set works but is wasteful."
+    },
+    {
+      "name": "Grow the mask",
+      "text": "Doubling and adding one until the mask reaches n takes logarithmic steps."
+    },
+    {
+      "name": "Direct formula",
+      "text": "Using the bit length gives the answer in constant time."
+    }
+  ]
+}

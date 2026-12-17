@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Decreasing stack of candidates",
-      "text": "Keep indices with strictly smaller values as possible left ends.",
-      "subpatterns": []
+      "text": "Collect indices from the left whose values are strictly smaller than every earlier value, because only these can be optimal left ends of a ramp.",
+      "subpatterns": [
+        {
+          "name": "Prefix minima",
+          "text": "Each pushed index is a new prefix minimum, so the stack values decrease from bottom to top."
+        }
+      ]
     },
     {
       "name": "Reverse sweep pop",
-      "text": "Scan from the right, popping left candidates that the current value can pair with.",
-      "subpatterns": []
+      "text": "Scan right ends from the far end and pop every stack candidate whose value is at most the current value, recording the width each time.",
+      "subpatterns": [
+        {
+          "name": "Pop is safe",
+          "text": "A popped left end has already met the farthest possible right end, so no later, closer right end can improve it."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all pairs",
-      "text": "Quadratic."
+      "text": "Testing every left and right pair finds the widest ramp but costs quadratic time."
     },
     {
       "name": "Decreasing stack",
-      "text": "Keep candidate left indices."
+      "text": "Only prefix-minimum indices can start the best ramp, which shrinks the left candidates to a monotonic stack."
     },
     {
       "name": "Reverse sweep",
-      "text": "Pop matches from the right."
+      "text": "Walking right ends from the back and popping satisfied candidates measures each best width once, giving linear time."
     }
   ]
 }

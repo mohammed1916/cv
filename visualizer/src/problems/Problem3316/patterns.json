@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3316",
+  "patterns": [
+    {
+      "name": "Subsequence alignment DP",
+      "text": "A table over source and pattern prefixes stores the maximum number of removable indices while keeping the pattern as a subsequence.",
+      "subpatterns": [
+        {
+          "name": "Skip or remove a character",
+          "text": "An unmatched source character adds one if it is a target index and is removed."
+        },
+        {
+          "name": "Match a character",
+          "text": "When characters agree, matching advances both pointers without counting a removal."
+        }
+      ]
+    },
+    {
+      "name": "Target index marking",
+      "text": "A boolean array marks which source positions are allowed to be removed so the DP can add them in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try removal subsets",
+      "text": "Testing every subset of target indices is exponential."
+    },
+    {
+      "name": "Binary search on a removal prefix",
+      "text": "Removing a prefix of the targets is not optimal because the removal set may be any subset."
+    },
+    {
+      "name": "DP over prefixes",
+      "text": "An LCS-style table maximising removable skipped indices gives the exact optimum in quadratic time."
+    }
+  ]
+}

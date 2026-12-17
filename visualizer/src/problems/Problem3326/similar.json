@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3326",
+  "similar": [
+    {
+      "number": 2366,
+      "title": "Minimum Replacements to Sort the Array",
+      "relation": "similar_to",
+      "pattern": "right-to-left greedy shrinking to keep order"
+    }
+  ]
+}

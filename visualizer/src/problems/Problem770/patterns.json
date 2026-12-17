@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Polynomial as map",
-      "text": "Represent expressions as maps from sorted variable tuples to coefficients.",
-      "subpatterns": []
+      "text": "Represent expressions as maps from sorted variable tuples to coefficients so like terms combine automatically.",
+      "subpatterns": [
+        {
+          "name": "Term ordering",
+          "text": "Output terms by descending degree, then lexicographically, skipping zero coefficients."
+        }
+      ]
     },
     {
       "name": "Recursive descent",
-      "text": "Parse with precedence, combining polynomials by add, subtract and multiply.",
-      "subpatterns": []
+      "text": "Parse with operator precedence, combining polynomials by addition, subtraction and multiplication.",
+      "subpatterns": [
+        {
+          "name": "Variable substitution",
+          "text": "Replace variables that have given values with constants while tokenising."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Evaluate numbers only",
-      "text": "Variables need symbolic handling."
+      "text": "A plain calculator cannot handle variables, which need symbolic terms."
     },
     {
       "name": "Polynomial maps",
       "text": "Represent terms as maps from variable lists to coefficients."
     },
     {
-      "name": "Recursive parse",
-      "text": "Combine polynomials with precedence, then format in order."
+      "name": "Precedence parsing",
+      "text": "Parse with recursion or stacks so multiplication binds tighter than addition."
+    },
+    {
+      "name": "Canonical output",
+      "text": "Sort and format the terms, dropping any with a zero coefficient."
     }
   ]
 }

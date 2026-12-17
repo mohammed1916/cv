@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3288",
+  "patterns": [
+    {
+      "name": "Sort then 1D LIS",
+      "text": "Sort points by x ascending and y descending for equal x, then the longest strictly increasing y sequence is a valid path.",
+      "subpatterns": [
+        {
+          "name": "Descending tie-break",
+          "text": "Equal x values with decreasing y cannot both be chosen."
+        }
+      ]
+    },
+    {
+      "name": "Split around the forced point",
+      "text": "Run LIS on points strictly below-left of the given point and on those strictly above-right, then add one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP over pairs",
+      "text": "A quadratic DP over every pair of sorted points times out on large inputs."
+    },
+    {
+      "name": "Reduce to LIS",
+      "text": "Sorting turns the 2D condition into a 1D increasing sequence."
+    },
+    {
+      "name": "Filter by forced point",
+      "text": "Only points dominated by or dominating the key point can join the path."
+    },
+    {
+      "name": "Binary-search LIS",
+      "text": "Patience sorting gives each half in n log n."
+    }
+  ]
+}

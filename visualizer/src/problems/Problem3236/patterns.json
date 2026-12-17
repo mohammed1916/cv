@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3236",
+  "patterns": [
+    {
+      "name": "Recursive CTE",
+      "text": "Start from the CEO and repeatedly join employees whose manager is in the previous level, carrying the depth.",
+      "subpatterns": [
+        {
+          "name": "Level tracking",
+          "text": "Increase the hierarchy level by one at each recursive step."
+        }
+      ]
+    },
+    {
+      "name": "Carried comparison",
+      "text": "Carry the CEO salary through the recursion so each row can report its salary difference, then order by level and id."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self joins",
+      "text": "Fixed numbers of self joins only reach a limited depth."
+    },
+    {
+      "name": "Recursive expansion",
+      "text": "Use a recursive CTE to reach every depth automatically."
+    },
+    {
+      "name": "Carry values",
+      "text": "Propagate level and CEO salary to compute the requested columns and ordering."
+    }
+  ]
+}

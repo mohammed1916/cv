@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3474",
+  "patterns": [
+    {
+      "name": "Forced placements first",
+      "text": "Every true position fixes a full copy of the second string, so place them all and report conflicts immediately.",
+      "subpatterns": [
+        {
+          "name": "Mark fixed cells",
+          "text": "Record which positions were forced so later steps do not change them."
+        }
+      ]
+    },
+    {
+      "name": "Greedy repair of false windows",
+      "text": "Fill remaining cells with the smallest letter, then for any false window that still equals the pattern, change its last free cell to the next letter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all strings",
+      "text": "Enumerating candidate strings is exponential."
+    },
+    {
+      "name": "Place forced copies",
+      "text": "Writing the true windows first settles most characters and detects contradictions."
+    },
+    {
+      "name": "Fix false windows from the right",
+      "text": "Bumping the rightmost free cell keeps the result lexicographically smallest."
+    }
+  ]
+}

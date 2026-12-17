@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Heap over rows",
-      "text": "Push the smallest fraction per numerator and pop k times.",
-      "subpatterns": []
+      "text": "Treat each numerator as a sorted row of fractions, push the smallest from each row, and pop k times while advancing the popped row.",
+      "subpatterns": [
+        {
+          "name": "K-way merge",
+          "text": "This is the classic merge of sorted lists using a min-heap."
+        }
+      ]
     },
     {
       "name": "Binary search on value",
-      "text": "Count fractions below a threshold with two pointers.",
-      "subpatterns": []
+      "text": "Binary search a real threshold and count fractions at or below it with two pointers, also tracking the largest such fraction.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer counting",
+          "text": "As the numerator index grows, the first valid denominator index only moves right."
+        },
+        {
+          "name": "Stop on exact count",
+          "text": "When the count equals k, the tracked largest fraction is the answer."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "All fractions",
-      "text": "Sort every fraction."
+      "text": "Generating and sorting every fraction is simple but quadratic in memory and time."
     },
     {
       "name": "Heap over rows",
-      "text": "Pop the smallest fraction k times."
+      "text": "Merging sorted rows with a heap only touches k fractions plus the heap size."
     },
     {
       "name": "Binary search value",
-      "text": "Count fractions below a value with two pointers."
+      "text": "Searching on the fraction value with linear counting avoids dependence on k altogether."
     }
   ]
 }

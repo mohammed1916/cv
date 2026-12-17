@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3390",
+  "similar": [
+    {
+      "number": 3384,
+      "title": "Team Dominance by Pass Success",
+      "relation": "similar_to",
+      "pattern": "same pass and team tables"
+    },
+    {
+      "number": 601,
+      "title": "Human Traffic of Stadium",
+      "relation": "similar_to",
+      "pattern": "finding consecutive runs in ordered rows"
+    }
+  ]
+}

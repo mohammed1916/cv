@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3291",
+  "patterns": [
+    {
+      "name": "Prefix reach",
+      "text": "From each position, the longest prefix of any word matching there tells how far one piece can extend.",
+      "subpatterns": [
+        {
+          "name": "Trie matching",
+          "text": "Walking a trie of words from each start finds the longest match."
+        }
+      ]
+    },
+    {
+      "name": "Minimum pieces",
+      "text": "Since any shorter prefix is also valid, cover the target with a greedy jump strategy or a DP of minimal counts."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP with all words",
+      "text": "Trying every word at every position is slow but correct."
+    },
+    {
+      "name": "Trie for matches",
+      "text": "A trie finds the maximum reach from each start in one walk."
+    },
+    {
+      "name": "Greedy jumps",
+      "text": "Jump-game style expansion over reaches gives the fewest pieces."
+    }
+  ]
+}

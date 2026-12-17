@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Transform then set",
-      "text": "Translate each word and count distinct results.",
-      "subpatterns": []
+      "text": "Translate every word into its Morse string and insert the result into a hash set, so the set size is the count of distinct encodings.",
+      "subpatterns": [
+        {
+          "name": "Canonical form",
+          "text": "Mapping each input to a canonical representation turns a distinctness question into simple set insertion."
+        }
+      ]
     },
     {
       "name": "Lookup table",
-      "text": "Map letters to codes by index.",
+      "text": "Store the 26 codes in an array indexed by letter offset so each character is converted in constant time.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Translate words",
-      "text": "Map each letter to Morse."
+      "text": "Map each letter of every word to its Morse code and concatenate the pieces into one string."
     },
     {
       "name": "Set of codes",
-      "text": "Count distinct transformations."
+      "text": "Insert each translated string into a set so duplicates collapse and the set size gives the answer."
     }
   ]
 }

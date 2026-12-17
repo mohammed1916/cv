@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3418",
+  "similar": [
+    {
+      "number": 64,
+      "title": "Minimum Path Sum",
+      "relation": "similar_to",
+      "pattern": "Grid DP moving right or down"
+    },
+    {
+      "number": 174,
+      "title": "Dungeon Game",
+      "relation": "similar_to",
+      "pattern": "Grid path with harmful cells"
+    }
+  ]
+}

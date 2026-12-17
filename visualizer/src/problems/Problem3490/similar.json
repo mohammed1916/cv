@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3490",
+  "similar": [
+    {
+      "number": 2827,
+      "title": "Number of Beautiful Integers in the Range",
+      "relation": "similar_to",
+      "pattern": "digit DP with a divisibility condition"
+    }
+  ]
+}

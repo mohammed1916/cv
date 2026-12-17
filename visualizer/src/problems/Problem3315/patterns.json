@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3315",
+  "patterns": [
+    {
+      "name": "Lowest-zero bit manipulation",
+      "text": "Since x OR x plus one fills the lowest zero bit of x, the smallest x is the target with the highest bit of its trailing ones block cleared.",
+      "subpatterns": [
+        {
+          "name": "Find trailing ones length",
+          "text": "Counting consecutive set bits from the least significant end identifies the bit to clear."
+        },
+        {
+          "name": "Isolate with arithmetic",
+          "text": "Using the lowest unset bit of the target and shifting it right by one gives the bit to remove."
+        }
+      ]
+    },
+    {
+      "name": "Impossible even case",
+      "text": "An even target cannot be produced because the expression is always odd, so the answer is minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute-force search",
+      "text": "Scanning all smaller values is too slow for large primes."
+    },
+    {
+      "name": "Analyse the OR with successor",
+      "text": "The operation only fills the lowest zero bit, so x must share the target's upper bits."
+    },
+    {
+      "name": "Clear the top trailing one",
+      "text": "Removing the highest bit of the trailing ones block yields the minimum in constant time."
+    }
+  ]
+}

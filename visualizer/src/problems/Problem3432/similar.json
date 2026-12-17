@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3432",
+  "similar": [
+    {
+      "number": 2574,
+      "title": "Left and Right Sum Differences",
+      "relation": "similar_to",
+      "pattern": "prefix versus suffix sums per split"
+    }
+  ]
+}

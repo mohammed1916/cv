@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Diagonal pairing",
-      "text": "Group point pairs by midpoint and length; two such pairs form a rectangle.",
-      "subpatterns": []
+      "text": "Group every pair of points by its midpoint and length; any two pairs in the same group are the diagonals of a rectangle.",
+      "subpatterns": [
+        {
+          "name": "Integer keys",
+          "text": "Use the coordinate sums and squared length as the key so no floating midpoint is needed."
+        },
+        {
+          "name": "Pairs within a bucket",
+          "text": "Compare every two pairs in a bucket, since each combination yields a distinct rectangle."
+        }
+      ]
     },
     {
       "name": "Vector cross area",
-      "text": "Compute area from side lengths of two perpendicular vectors.",
-      "subpatterns": []
+      "text": "Once one diagonal endpoint is chosen, the rectangle's area is the product of the lengths of its two perpendicular sides from that corner.",
+      "subpatterns": [
+        {
+          "name": "Side lengths from a corner",
+          "text": "Take one point of the first pair and measure its distances to both points of the second pair."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Four-point search",
-      "text": "Too many combinations."
+      "text": "Checking every quadruple for right angles is quartic and far too slow for even modest inputs."
     },
     {
       "name": "Diagonal pairs",
-      "text": "Group pairs by midpoint and length."
+      "text": "Rectangles have equal, bisecting diagonals, so bucketing point pairs by midpoint and length finds candidates directly."
     },
     {
       "name": "Cross area",
-      "text": "Compute rectangle area from vectors."
+      "text": "Computing each candidate's area from two side vectors and keeping the minimum completes the search."
     }
   ]
 }

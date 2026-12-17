@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Combined key trie",
-      "text": "Insert each suffix + separator + word so one lookup matches both ends.",
-      "subpatterns": []
+      "text": "Insert each suffix plus a separator plus the full word so that one trie walk matches a suffix and a prefix together.",
+      "subpatterns": [
+        {
+          "name": "Separator character",
+          "text": "A character outside the alphabet marks where the suffix ends and the prefix begins."
+        }
+      ]
     },
     {
       "name": "Store best index",
-      "text": "Keep the largest word index at every trie node.",
-      "subpatterns": []
+      "text": "Keep the largest word index at every trie node so a query answers as soon as it finishes walking its key.",
+      "subpatterns": [
+        {
+          "name": "Later index overwrites",
+          "text": "Inserting words in order lets later indices overwrite earlier ones naturally."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all words",
-      "text": "Test each word per query."
+      "text": "Testing every word against each query costs too much when queries are numerous."
+    },
+    {
+      "name": "Two tries intersection",
+      "text": "Separate prefix and suffix tries return index lists that must be intersected per query."
     },
     {
       "name": "Combined key",
-      "text": "Insert every suffix#word string into one trie."
+      "text": "Insert every suffix#word string into one trie so a single walk handles both conditions."
     },
     {
       "name": "Store best index",
-      "text": "Keep the largest index at each trie node."
+      "text": "Keep the maximum index at each node so each query finishes in time proportional to its length."
     }
   ]
 }

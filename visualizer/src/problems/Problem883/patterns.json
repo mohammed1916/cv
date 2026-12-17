@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Three projections",
-      "text": "Top counts nonzero cells, the other views use row and column maxima.",
-      "subpatterns": []
+      "text": "The top view counts every nonzero cell, the front view sums each row's maximum, and the side view sums each column's maximum. The total area is these three sums added together.",
+      "subpatterns": [
+        {
+          "name": "Row and column maxima",
+          "text": "The tallest tower in a line is all that shows from the side, so only maxima matter."
+        }
+      ]
     },
     {
       "name": "Single pass",
-      "text": "Accumulate all three areas during one grid scan.",
+      "text": "Accumulate top counts and row maxima during one scan, and track column maxima in the same loop by swapping indices. Square grids let both maxima be computed with transposed indexing.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Sum views",
-      "text": "Compute projections."
+      "name": "Sum views separately",
+      "text": "Computing each projection with its own loop is clear but repeats the grid scan three times."
+    },
+    {
+      "name": "Recognise maxima",
+      "text": "Seeing that side views depend only on line maxima removes any need to simulate cubes."
     },
     {
       "name": "Single pass",
-      "text": "Combine counts."
+      "text": "Merging the three accumulations into one loop gives the area in one traversal."
     }
   ]
 }

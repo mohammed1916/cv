@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3328",
+  "similar": [
+    {
+      "number": 3198,
+      "title": "Find Cities in Each State",
+      "relation": "variation_of",
+      "pattern": "group concatenation with an extra filter on the result"
+    }
+  ]
+}

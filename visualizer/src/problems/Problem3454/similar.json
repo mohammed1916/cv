@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3454",
+  "similar": [
+    {
+      "number": 850,
+      "title": "Rectangle Area II",
+      "relation": "similar_to",
+      "pattern": "union area via sweep line"
+    },
+    {
+      "number": 3453,
+      "title": "Separate Squares I",
+      "relation": "variation_of",
+      "pattern": "same split with overlaps counted repeatedly"
+    }
+  ]
+}

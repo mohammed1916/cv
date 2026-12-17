@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3524",
+  "patterns": [
+    {
+      "name": "Remainder-count DP",
+      "text": "For every ending index, track how many subarrays ending there have each product remainder modulo k.",
+      "subpatterns": [
+        {
+          "name": "Extend or start",
+          "text": "Each remainder count is multiplied by the new element, plus a fresh subarray of the element alone."
+        }
+      ]
+    },
+    {
+      "name": "Small modulus state",
+      "text": "Because k is tiny, the per-index state is a short array of counts."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subarrays",
+      "text": "Computing every subarray product is quadratic."
+    },
+    {
+      "name": "Remainder states",
+      "text": "Only products modulo k matter, so keep counts per remainder."
+    },
+    {
+      "name": "Rolling update",
+      "text": "Updating counts per index accumulates totals in linear time times k."
+    }
+  ]
+}

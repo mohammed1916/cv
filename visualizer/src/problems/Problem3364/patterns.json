@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3364",
+  "patterns": [
+    {
+      "name": "Length-bounded subarray enumeration",
+      "text": "Check every subarray whose length lies within the allowed range and keep the smallest strictly positive sum.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums",
+          "text": "Prefix sums make each subarray sum a constant-time subtraction."
+        }
+      ]
+    },
+    {
+      "name": "Sentinel for no answer",
+      "text": "Initialise the best to infinity and return minus one when no positive sum was found.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each sum",
+      "text": "Summing each subarray from scratch adds an extra factor of length."
+    },
+    {
+      "name": "Extend from each start",
+      "text": "Growing a running sum from each start covers all allowed lengths efficiently."
+    },
+    {
+      "name": "Ordered prefix set",
+      "text": "Keeping earlier prefix sums in a sorted set finds the smallest positive difference in log time per index."
+    }
+  ]
+}

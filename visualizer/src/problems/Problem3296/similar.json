@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3296",
+  "similar": [
+    {
+      "number": 2594,
+      "title": "Minimum Time to Repair Cars",
+      "relation": "similar_to",
+      "pattern": "binary search on time"
+    },
+    {
+      "number": 2187,
+      "title": "Minimum Time to Complete Trips",
+      "relation": "similar_to",
+      "pattern": "workers in parallel by time"
+    }
+  ]
+}

@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Mismatch positions",
-      "text": "Collect indices where the strings differ; a valid swap needs exactly two that cross-match.",
-      "subpatterns": []
+      "text": "Collect the indices where the two strings differ; a valid swap requires exactly two such positions whose characters cross-match.",
+      "subpatterns": [
+        {
+          "name": "Early exit on three mismatches",
+          "text": "Stop as soon as a third difference appears because one swap cannot fix it."
+        }
+      ]
     },
     {
       "name": "Duplicate letter case",
-      "text": "Equal strings work only if some letter repeats so a swap leaves them unchanged.",
-      "subpatterns": []
+      "text": "When the strings are already equal, a swap is still possible only if some letter repeats so swapping two copies leaves the string unchanged.",
+      "subpatterns": [
+        {
+          "name": "Seen letter set",
+          "text": "Track letters seen and report success when any letter appears a second time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Compare swaps",
-      "text": "Check mismatches."
+      "name": "Try every swap",
+      "text": "Swapping each pair and comparing is correct but quadratic in length."
     },
     {
-      "name": "Duplicates",
-      "text": "Allow equal strings with repeats."
+      "name": "Compare mismatches",
+      "text": "Recording only differing positions reduces the check to whether exactly two cross-match."
+    },
+    {
+      "name": "Handle equal strings",
+      "text": "Adding the repeated-letter test covers the case where no positions differ."
     }
   ]
 }

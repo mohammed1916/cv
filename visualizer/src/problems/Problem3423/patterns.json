@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3423",
+  "patterns": [
+    {
+      "name": "Circular adjacency",
+      "text": "Compare each element with the next, wrapping the last element back to the first.",
+      "subpatterns": [
+        {
+          "name": "Modulo index",
+          "text": "Use index plus one modulo length for the neighbour."
+        }
+      ]
+    },
+    {
+      "name": "Running maximum",
+      "text": "Track the largest absolute difference seen during the single pass."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Linear pairs only",
+      "text": "Checking only adjacent pairs inside the array misses the wraparound pair."
+    },
+    {
+      "name": "Add the wrap pair",
+      "text": "Including last and first completes the circular comparison."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3282",
+  "patterns": [
+    {
+      "name": "Greedy running maximum",
+      "text": "The cost of a jump weights the distance by the starting value, so always jump from the largest value seen so far.",
+      "subpatterns": [
+        {
+          "name": "Prefix max contribution",
+          "text": "Each step to the right adds the current prefix maximum to the score."
+        }
+      ]
+    },
+    {
+      "name": "Exchange argument",
+      "text": "Replacing a jump origin by a larger earlier value never lowers the score, justifying the greedy."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP over jumps",
+      "text": "A quadratic DP considers every previous index and is too slow."
+    },
+    {
+      "name": "Look at contributions",
+      "text": "Rewriting the score per unit step shows each step uses the value of the last jump start."
+    },
+    {
+      "name": "Take prefix maximum",
+      "text": "Summing the running maximum over all steps except the last gives a linear answer."
+    }
+  ]
+}

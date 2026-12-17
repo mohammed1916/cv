@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Row/column patterns",
-      "text": "Only two row types may exist and they must be complements.",
-      "subpatterns": []
+      "text": "A board that can become a chessboard has only two row types, which must be complements of each other and appear in balanced counts.",
+      "subpatterns": [
+        {
+          "name": "Corner XOR check",
+          "text": "Every rectangle's four corners must XOR to zero, equivalently each row equals the first row or its complement."
+        },
+        {
+          "name": "Balanced ones",
+          "text": "Each row and column must contain ones differing from half its length by at most one."
+        }
+      ]
     },
     {
       "name": "Count mismatches",
-      "text": "Compare to alternating targets and halve mismatches, respecting parity.",
-      "subpatterns": []
+      "text": "Compare the first row and first column with an alternating target, and since swaps fix two positions at once, halve the mismatch count.",
+      "subpatterns": [
+        {
+          "name": "Parity choice",
+          "text": "For even sizes pick the cheaper of the two alignments; for odd sizes only the alignment with even mismatches is valid."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try swaps",
-      "text": "Exploring swap sequences is impossible."
+      "text": "Searching over sequences of row and column swaps is impossibly large."
     },
     {
       "name": "Pattern check",
-      "text": "Only two row patterns may exist, complementary and balanced."
+      "text": "Proving only two complementary balanced patterns can exist quickly rejects impossible boards."
     },
     {
       "name": "Count mismatches",
-      "text": "Pick the cheaper alignment for rows and columns."
+      "text": "Counting mismatches against alternating targets independently for rows and columns gives the minimum swaps."
     }
   ]
 }

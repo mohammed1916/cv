@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3305",
+  "patterns": [
+    {
+      "name": "Enumerate starts with incremental counts",
+      "text": "For each start index, extend the end while maintaining vowel occurrence and consonant counts, counting windows that hit all five vowels with exactly k consonants.",
+      "subpatterns": [
+        {
+          "name": "Early stop on excess consonants",
+          "text": "Once the consonant count exceeds k, further extension from that start cannot qualify."
+        }
+      ]
+    },
+    {
+      "name": "Vowel presence tracking",
+      "text": "A small map or bitmask records which of the five vowels have appeared so the full-coverage check is constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring from scratch",
+      "text": "Recounting characters for each substring costs cubic time even for short inputs."
+    },
+    {
+      "name": "Extend from each start",
+      "text": "Maintaining counts while extending the end removes the recount and gives quadratic time, enough for the small version."
+    },
+    {
+      "name": "At-least-k sliding window",
+      "text": "Counting windows with at least k consonants minus at least k plus one gives a linear method that also solves the harder version."
+    }
+  ]
+}

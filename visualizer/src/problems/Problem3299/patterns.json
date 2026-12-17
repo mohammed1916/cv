@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3299",
+  "patterns": [
+    {
+      "name": "Count chains ending and starting",
+      "text": "For each element count consecutive subsequences ending at it and starting at it via hash maps keyed by value minus one or plus one.",
+      "subpatterns": [
+        {
+          "name": "Left and right DP",
+          "text": "Counts on the left and right combine to give each element's number of containing subsequences."
+        }
+      ]
+    },
+    {
+      "name": "Contribution with modulo",
+      "text": "Multiply each value by the number of subsequences containing it, doing both directions and counting single elements once."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Generating every subsequence and testing whether it is consecutive is exponential in the array length."
+    },
+    {
+      "name": "DP by value",
+      "text": "Chains extend from the previous value, tracked in a map."
+    },
+    {
+      "name": "Contribution sum",
+      "text": "Combining left and right counts sums all subsequences in linear time."
+    }
+  ]
+}

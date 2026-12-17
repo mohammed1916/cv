@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3206",
+  "similar": [
+    {
+      "number": 3208,
+      "title": "Alternating Groups II",
+      "relation": "variation_of",
+      "pattern": "window length k instead of three"
+    }
+  ]
+}

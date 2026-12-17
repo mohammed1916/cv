@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3368",
+  "patterns": [
+    {
+      "name": "Word-wise case transformation",
+      "text": "Split the text into words, uppercase the first character of each and lowercase the rest, then rejoin with the original spaces.",
+      "subpatterns": [
+        {
+          "name": "Recursive CTE or regex",
+          "text": "Engines without a built-in title-case function use a recursive CTE or regular expression to process word by word."
+        }
+      ]
+    },
+    {
+      "name": "Preserving separators and order",
+      "text": "Keep the original spacing and order rows by the identifier so output matches row for row.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Change the first character only",
+      "text": "Capitalising only the first letter of the whole string ignores later words."
+    },
+    {
+      "name": "Process each word",
+      "text": "Splitting on spaces handles every word but must rebuild the string carefully."
+    },
+    {
+      "name": "Concise engine function",
+      "text": "Using a title-case or regex replacement makes the query compact and reliable."
+    }
+  ]
+}

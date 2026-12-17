@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Greedy majority first",
-      "text": "Write the more frequent letter unless it would create three in a row.",
-      "subpatterns": []
+      "text": "At each step write the letter with more remaining copies unless the last two written characters already equal it.",
+      "subpatterns": [
+        {
+          "name": "Two-then-one rhythm",
+          "text": "When one count is much larger, emit two of it followed by one of the other to drain it fastest."
+        }
+      ]
     },
     {
       "name": "Counter balance",
-      "text": "Keep counts and switch letters when one runs ahead.",
-      "subpatterns": []
+      "text": "Keep remaining counts for both letters and switch to the minority letter whenever the majority would form a triple.",
+      "subpatterns": [
+        {
+          "name": "Forced switch check",
+          "text": "Inspect the last two output characters to decide whether the preferred letter is allowed."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try strings",
-      "text": "Brute."
+      "name": "Enumerate strings",
+      "text": "Generating every arrangement and filtering triples is exponential and pointless since a valid answer always exists."
     },
     {
-      "name": "Greedy",
-      "text": "Prefer the majority."
+      "name": "Majority preference",
+      "text": "Always emitting the larger remaining letter keeps the gap from growing beyond what the minority can break."
     },
     {
-      "name": "Balance",
-      "text": "Avoid triples."
+      "name": "Triple guard",
+      "text": "Adding the last-two check makes the greedy safe, producing a valid string in one linear pass."
     }
   ]
 }

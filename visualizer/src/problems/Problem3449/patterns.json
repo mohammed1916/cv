@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3449",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Guess a minimum score and check whether it fits within the allowed moves; feasibility is monotone.",
+      "subpatterns": [
+        {
+          "name": "Greedy back-and-forth",
+          "text": "Walk left to right, bouncing between index i and i+1 as needed to reach each required visit count."
+        }
+      ]
+    },
+    {
+      "name": "Carry-over visits",
+      "text": "Extra visits made to the next index while fixing the current one are carried forward to reduce later work."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate moves",
+      "text": "Exploring move sequences directly is exponential."
+    },
+    {
+      "name": "Fix a target score",
+      "text": "Asking whether every score can reach a threshold turns the problem into counting required moves."
+    },
+    {
+      "name": "Greedy count with carry",
+      "text": "Bouncing between neighbours and carrying surplus visits gives the minimum moves."
+    },
+    {
+      "name": "Binary search",
+      "text": "Searching the threshold with the greedy check gives the best minimum."
+    }
+  ]
+}

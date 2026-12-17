@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3514",
+  "patterns": [
+    {
+      "name": "Set of pair XORs",
+      "text": "Compute all distinct XORs of pairs, then XOR each with every value to collect distinct triplet results.",
+      "subpatterns": [
+        {
+          "name": "Boolean arrays over value range",
+          "text": "Since values are bounded, boolean arrays of size of the next power of two replace hash sets."
+        }
+      ]
+    },
+    {
+      "name": "Dedup values first",
+      "text": "Duplicate inputs add nothing new, so working with distinct values shrinks the loops."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Cubic enumeration",
+      "text": "Triple loops over values are too slow."
+    },
+    {
+      "name": "Pair XOR set",
+      "text": "Precomputing pair XORs reduces work to pairs times values."
+    },
+    {
+      "name": "Bounded bitsets",
+      "text": "Restricting to the value range keeps both stages within quadratic-size arrays."
+    }
+  ]
+}

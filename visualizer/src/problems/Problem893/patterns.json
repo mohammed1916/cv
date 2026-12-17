@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Parity buckets",
-      "text": "Sort even and odd indexed letters separately to form a key.",
-      "subpatterns": []
+      "text": "Swaps only happen among even positions or among odd positions, so each class can be rearranged freely. Sorting the even-indexed letters and the odd-indexed letters separately produces a canonical key.",
+      "subpatterns": [
+        {
+          "name": "Letter counts per parity",
+          "text": "Counting letters by parity is an alternative key that avoids sorting."
+        }
+      ]
     },
     {
       "name": "Hash set of keys",
-      "text": "Count distinct keys.",
+      "text": "Insert every string's canonical key into a set. The number of distinct keys equals the number of groups.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Group strings",
-      "text": "Use parity."
+      "name": "Compare pairwise",
+      "text": "Testing every pair of strings for equivalence and merging groups is slow."
     },
     {
-      "name": "Hash",
-      "text": "Store keys."
+      "name": "Canonical parity key",
+      "text": "Sorting each parity class gives every equivalent string the same key."
+    },
+    {
+      "name": "Count distinct keys",
+      "text": "A hash set of keys yields the group count in one pass."
     }
   ]
 }

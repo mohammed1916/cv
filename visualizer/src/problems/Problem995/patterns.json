@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Greedy left-to-right flip",
-      "text": "The leftmost zero must be fixed by a flip starting there.",
-      "subpatterns": []
+      "text": "Scanning from the left, the first position that is currently zero can only be fixed by a flip starting there, so the choice is forced.",
+      "subpatterns": [
+        {
+          "name": "Impossible tail",
+          "text": "If a forced flip would extend past the array end, no solution exists."
+        }
+      ]
     },
     {
       "name": "Difference array of flips",
-      "text": "Record where flips end so current parity is O(1).",
-      "subpatterns": []
+      "text": "Record where each flip window ends so the current flip parity at any index is available in constant time.",
+      "subpatterns": [
+        {
+          "name": "Sliding parity queue",
+          "text": "A queue of flip start indices can replace the difference array by dropping starts that fall out of the window."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Flip each",
-      "text": "Brute."
+      "name": "Flip each window",
+      "text": "Physically inverting K elements per flip costs O(nK) time."
     },
     {
-      "name": "Greedy",
-      "text": "Flip leftmost zero."
+      "name": "Forced greedy",
+      "text": "Recognising that the leftmost zero forces a flip removes all search."
     },
     {
-      "name": "Difference array",
-      "text": "Track flips."
+      "name": "Lazy flip parity",
+      "text": "Tracking active flips with a difference array makes each step constant time for O(n) overall."
     }
   ]
 }

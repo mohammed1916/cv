@@ -5,22 +5,32 @@
     {
       "name": "Binary search on slope",
       "text": "Compare a middle value with its right neighbour to decide which half holds the peak.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Rising side",
+          "text": "If the next value is larger, the peak lies strictly to the right of mid."
+        }
+      ]
     },
     {
       "name": "Monotone predicate",
       "text": "The condition \"still rising\" is true then false, so its boundary can be bisected.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Lower-bound search",
+          "text": "Search for the first index whose value exceeds the following one."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Linear scan",
-      "text": "Find peak."
+      "text": "Walking until the values stop increasing finds the peak but takes linear time."
     },
     {
       "name": "Binary search",
-      "text": "Use slope."
+      "text": "Using the slope at the midpoint discards half the array each step for logarithmic time."
     }
   ]
 }

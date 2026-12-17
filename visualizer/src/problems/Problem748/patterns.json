@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Letter counts",
-      "text": "Count required letters from the plate, ignoring case and non-letters.",
-      "subpatterns": []
+      "text": "Count required letters from the licence plate, lowercasing and ignoring digits and spaces.",
+      "subpatterns": [
+        {
+          "name": "Fixed alphabet array",
+          "text": "A 26-slot count array is faster and simpler than a general hash map."
+        }
+      ]
     },
     {
       "name": "Coverage check",
-      "text": "A word qualifies if its counts meet every requirement; keep the shortest.",
-      "subpatterns": []
+      "text": "A word qualifies if its letter counts meet every requirement, and among qualifying words keep the shortest.",
+      "subpatterns": [
+        {
+          "name": "Earliest on ties",
+          "text": "Replace the answer only for a strictly shorter word so the first one wins ties."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Test every word",
-      "text": "Compare letter counts of each word with the plate."
+      "text": "Compare the letter counts of each word with the plate's requirement."
     },
     {
       "name": "Count once",
-      "text": "Build the plate requirement once."
+      "text": "Build the plate requirement a single time instead of per word."
     },
     {
-      "name": "Shortest cover",
-      "text": "Keep the earliest shortest word that covers all counts."
+      "name": "Shortest wins",
+      "text": "Keep the shortest qualifying word, using strict comparison so the earliest wins ties."
     }
   ]
 }

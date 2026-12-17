@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3481",
+  "patterns": [
+    {
+      "name": "Recursive expansion with memoisation",
+      "text": "Each key's value may reference other keys, so expand placeholders recursively and cache each fully resolved key.",
+      "subpatterns": [
+        {
+          "name": "Placeholder parsing",
+          "text": "Scan text for delimited key names and replace each with its resolved value."
+        }
+      ]
+    },
+    {
+      "name": "Dependency graph order",
+      "text": "Keys and their references form an acyclic graph, so a topological order also resolves every key exactly once."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated rewriting",
+      "text": "Substituting until no placeholder remains works but may redo the same expansions many times."
+    },
+    {
+      "name": "Memoised DFS",
+      "text": "Caching each resolved key ensures every replacement string is built only once."
+    },
+    {
+      "name": "Topological view",
+      "text": "Seeing references as graph edges explains why the process terminates and supports an iterative alternative."
+    }
+  ]
+}

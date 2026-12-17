@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3349",
+  "similar": [
+    {
+      "number": 3350,
+      "title": "Adjacent Increasing Subarrays Detection II",
+      "relation": "variation_of",
+      "pattern": "finds the largest k instead of testing one"
+    },
+    {
+      "number": 674,
+      "title": "Longest Continuous Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "maximal strictly increasing runs"
+    }
+  ]
+}

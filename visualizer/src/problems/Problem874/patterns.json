@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Direction vectors",
-      "text": "Keep a direction index into a list of unit vectors and rotate by changing the index.",
-      "subpatterns": []
+      "text": "Keep a direction index into a list of unit vectors and rotate left or right by moving the index modulo four.",
+      "subpatterns": [
+        {
+          "name": "Step-by-step movement",
+          "text": "Advance one unit at a time so obstacles stop the robot exactly before them."
+        }
+      ]
     },
     {
       "name": "Obstacle set",
-      "text": "Store blocked cells in a hash set to check each step quickly.",
-      "subpatterns": []
+      "text": "Store blocked cells in a hash set of coordinates so each step can be checked in constant time.",
+      "subpatterns": [
+        {
+          "name": "Max distance tracking",
+          "text": "Update the best squared distance after every completed move."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Move robot."
+      "name": "Simulate moves",
+      "text": "Following each command directly is the natural model of the robot."
     },
     {
-      "name": "Obstacles",
-      "text": "Use set."
+      "name": "Check obstacles with a set",
+      "text": "A hash set avoids scanning the obstacle list on each step."
+    },
+    {
+      "name": "Track the farthest point",
+      "text": "Recording the maximum squared distance during the walk gives the answer without storing the path."
     }
   ]
 }

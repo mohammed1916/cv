@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3361",
+  "patterns": [
+    {
+      "name": "Cyclic prefix costs",
+      "text": "Precompute prefix sums of forward and backward shift costs around the alphabet so any shift distance costs a constant-time lookup.",
+      "subpatterns": [
+        {
+          "name": "Double the alphabet",
+          "text": "Extending the cost array to twice its length handles wrap-around without modular case splits."
+        }
+      ]
+    },
+    {
+      "name": "Choose the cheaper direction",
+      "text": "For each character pair compute both the forward and backward total and add the minimum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Step letter by letter",
+      "text": "Walking each shift one letter at a time costs up to the alphabet size per character."
+    },
+    {
+      "name": "Prefix sums of costs",
+      "text": "Prefix sums make each directional cost a subtraction."
+    },
+    {
+      "name": "Take the minimum per pair",
+      "text": "Comparing both directions per position yields the optimal total in linear time."
+    }
+  ]
+}

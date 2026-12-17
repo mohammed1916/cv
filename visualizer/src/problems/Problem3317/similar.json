@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3317",
+  "similar": [
+    {
+      "number": 1866,
+      "title": "Number of Ways to Rearrange Sticks With K Sticks Visible",
+      "relation": "similar_to",
+      "pattern": "Stirling number dynamic programming"
+    }
+  ]
+}

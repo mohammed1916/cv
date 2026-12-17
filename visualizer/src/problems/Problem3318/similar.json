@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3318",
+  "similar": [
+    {
+      "number": 3321,
+      "title": "Find X-Sum of All K-Long Subarrays II",
+      "relation": "variation_of",
+      "pattern": "same x-sum on large input with balanced sets"
+    },
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "similar_to",
+      "pattern": "select most frequent values"
+    }
+  ]
+}

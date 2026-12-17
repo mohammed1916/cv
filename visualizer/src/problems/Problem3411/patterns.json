@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3411",
+  "patterns": [
+    {
+      "name": "Running gcd and lcm",
+      "text": "Fix a start and extend the end while updating product, gcd and lcm incrementally.",
+      "subpatterns": [
+        {
+          "name": "Early stop",
+          "text": "Stop extending once the product grows beyond what lcm times gcd could reach."
+        }
+      ]
+    },
+    {
+      "name": "Pairwise-coprime insight",
+      "text": "The equality holds exactly when the elements are pairwise coprime, so length two always works as a baseline."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each subarray",
+      "text": "Computing product, gcd and lcm from scratch for every subarray adds an extra factor."
+    },
+    {
+      "name": "Extend incrementally",
+      "text": "Updating the three values as the end moves gives quadratic time, fine for small inputs."
+    },
+    {
+      "name": "Prune with coprimality",
+      "text": "Breaking when the product condition fails cuts most work in practice."
+    }
+  ]
+}

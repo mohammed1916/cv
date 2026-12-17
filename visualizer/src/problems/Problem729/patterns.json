@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Overlap test",
-      "text": "Two half-open intervals clash when each starts before the other ends.",
-      "subpatterns": []
+      "text": "Two half-open intervals clash exactly when each one starts before the other ends, which avoids enumerating many separate cases.",
+      "subpatterns": [
+        {
+          "name": "Half-open boundaries",
+          "text": "An event ending at time t does not conflict with one starting at t because end points are exclusive."
+        }
+      ]
     },
     {
       "name": "Ordered map",
-      "text": "Keep bookings sorted to check only neighbors.",
-      "subpatterns": []
+      "text": "Keep accepted bookings sorted by start so only the predecessor and successor of a new booking can possibly overlap it.",
+      "subpatterns": [
+        {
+          "name": "Floor and ceiling lookup",
+          "text": "Find the nearest booking starting at or before and after the new start with a balanced tree query."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Compare with all",
-      "text": "Check new booking against every previous one."
+      "text": "Check the new booking against every previous one, which is correct but costs linear time per call."
+    },
+    {
+      "name": "Single overlap rule",
+      "text": "Replace case analysis with the condition start1 < end2 and start2 < end1 for every comparison."
     },
     {
       "name": "Ordered neighbours",
-      "text": "Keep bookings sorted and only check the predecessor and successor."
+      "text": "Keep bookings sorted and only check the predecessor and successor, reducing each call to logarithmic time."
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3386",
+  "patterns": [
+    {
+      "name": "Consecutive difference scan",
+      "text": "Each press duration is the gap from the previous event time, with the first event measured from time zero.",
+      "subpatterns": [
+        {
+          "name": "First event special case",
+          "text": "The first press's duration is its own timestamp."
+        }
+      ]
+    },
+    {
+      "name": "Tie-break on smaller index",
+      "text": "When durations are equal, the smaller button index wins, so comparisons must check both fields."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute all durations",
+      "text": "Storing every gap then sorting works but is more than needed."
+    },
+    {
+      "name": "Running maximum with ties",
+      "text": "A single pass updates the best button when a longer duration or an equal one with smaller index appears."
+    }
+  ]
+}

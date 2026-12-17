@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3248",
+  "similar": [
+    {
+      "number": 874,
+      "title": "Walking Robot Simulation",
+      "relation": "similar_to",
+      "pattern": "grid movement from commands"
+    }
+  ]
+}

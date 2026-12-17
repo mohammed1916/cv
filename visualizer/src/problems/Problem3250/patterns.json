@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3250",
+  "patterns": [
+    {
+      "name": "DP over value",
+      "text": "Let dp[i][v] count ways where arr1[i] equals v; transitions require non-decreasing arr1 and non-increasing arr2.",
+      "subpatterns": [
+        {
+          "name": "Transition bound",
+          "text": "The previous value u must satisfy u <= v and nums[i-1]-u >= nums[i]-v."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Each transition sums a contiguous prefix of the previous row, so prefix sums make each step linear in the value range."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "Enumerate all arrays, which is exponential."
+    },
+    {
+      "name": "Value DP",
+      "text": "Count by last value with a double loop over pairs."
+    },
+    {
+      "name": "Prefix-sum transitions",
+      "text": "Replace the inner loop with prefix sums for n times max-value time."
+    }
+  ]
+}

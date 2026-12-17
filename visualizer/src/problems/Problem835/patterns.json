@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Shift vector counting",
-      "text": "Count pairs of ones by translation vector.",
-      "subpatterns": []
+      "text": "For every pair of one-cells, one in each image, record the translation that maps one onto the other and count how often each translation occurs.",
+      "subpatterns": [
+        {
+          "name": "Encoded offsets",
+          "text": "Pack the row and column offsets into a single key for fast hashing."
+        },
+        {
+          "name": "Ones lists",
+          "text": "Collect coordinates of ones first so only meaningful pairs are compared."
+        }
+      ]
     },
     {
       "name": "Brute-force shifts",
-      "text": "Try every offset for small grids.",
-      "subpatterns": []
+      "text": "Try every horizontal and vertical offset and count overlapping ones, which is acceptable because the grid is small.",
+      "subpatterns": [
+        {
+          "name": "Bounds clipping",
+          "text": "Ignore cells that slide outside the grid after shifting."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Shift all",
-      "text": "Try every offset."
+      "text": "Trying every offset and counting overlap cell by cell costs the fourth power of the side length."
     },
     {
       "name": "Vector counting",
-      "text": "Count shifts between ones."
+      "text": "Counting translation vectors between pairs of ones focuses work on the occupied cells and finds the best offset directly."
     }
   ]
 }

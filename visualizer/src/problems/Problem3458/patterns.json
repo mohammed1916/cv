@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3458",
+  "patterns": [
+    {
+      "name": "Closed character intervals",
+      "text": "For each starting character, expand its first-to-last range until every character inside has all its occurrences contained, producing a self-contained interval.",
+      "subpatterns": [
+        {
+          "name": "Expansion by first and last occurrences",
+          "text": "Precompute first and last positions of every letter and extend the right edge while scanning."
+        },
+        {
+          "name": "Reject start violations",
+          "text": "If an interior character first appears before the start, that interval is not valid."
+        }
+      ]
+    },
+    {
+      "name": "Interval scheduling",
+      "text": "Sort candidate intervals by end and greedily pick disjoint ones, excluding the interval covering the whole string, to see if at least k exist.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test arbitrary substrings",
+      "text": "Checking every substring for the special property is cubic."
+    },
+    {
+      "name": "Build at most 26 candidates",
+      "text": "Only intervals starting at a letter's first occurrence can be minimal, so there are few candidates."
+    },
+    {
+      "name": "Greedy earliest end",
+      "text": "Selecting by earliest finishing time maximises the number of disjoint picks."
+    }
+  ]
+}

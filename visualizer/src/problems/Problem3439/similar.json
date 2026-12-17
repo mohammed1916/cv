@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3439",
+  "similar": [
+    {
+      "number": 3440,
+      "title": "Reschedule Meetings for Maximum Free Time II",
+      "relation": "variation_of",
+      "pattern": "same gaps with a single free move"
+    },
+    {
+      "number": 1004,
+      "title": "Max Consecutive Ones III",
+      "relation": "similar_to",
+      "pattern": "fixed-size sliding window"
+    }
+  ]
+}

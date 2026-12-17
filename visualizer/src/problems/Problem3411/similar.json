@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3411",
+  "similar": [
+    {
+      "number": 2470,
+      "title": "Number of Subarrays With LCM Equal to K",
+      "relation": "similar_to",
+      "pattern": "Running lcm over subarrays"
+    },
+    {
+      "number": 2447,
+      "title": "Number of Subarrays With GCD Equal to K",
+      "relation": "similar_to",
+      "pattern": "Running gcd over subarrays"
+    }
+  ]
+}

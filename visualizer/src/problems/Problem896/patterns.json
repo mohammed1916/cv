@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Two flags",
-      "text": "Track whether it ever increases and ever decreases.",
-      "subpatterns": []
+      "text": "Track whether the sequence ever increases and whether it ever decreases. It is monotonic unless both flags become true.",
+      "subpatterns": [
+        {
+          "name": "Equal neighbours",
+          "text": "Equal adjacent values set neither flag, so flat runs are allowed."
+        }
+      ]
     },
     {
       "name": "Single scan",
-      "text": "Compare adjacent pairs once.",
+      "text": "Compare each adjacent pair once while updating the flags. The scan can stop early as soon as both directions have appeared.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Check",
-      "text": "Compare order."
+      "name": "Check two directions",
+      "text": "Scanning once for non-decreasing and once for non-increasing works but traverses twice."
     },
     {
-      "name": "Flags",
-      "text": "Track both."
+      "name": "Two flags",
+      "text": "Tracking both directions together decides the answer in a single pass."
+    },
+    {
+      "name": "Early exit",
+      "text": "Stopping when both flags are set avoids reading the rest of the array."
     }
   ]
 }

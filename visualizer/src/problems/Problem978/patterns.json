@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Sign alternation tracking",
-      "text": "Extend the run while comparison signs alternate; reset otherwise.",
-      "subpatterns": []
+      "text": "Compare each adjacent pair and extend the current run while comparison signs alternate, resetting whenever the pattern breaks.",
+      "subpatterns": [
+        {
+          "name": "Equal values reset",
+          "text": "An equality ends any turbulent run, so the length restarts at one."
+        }
+      ]
     },
     {
       "name": "Two-state DP",
-      "text": "Keep run lengths ending with an up step and with a down step.",
-      "subpatterns": []
+      "text": "Keep the length of the longest turbulent run ending at each index with an upward step and with a downward step.",
+      "subpatterns": [
+        {
+          "name": "Swap on step",
+          "text": "An upward step extends the previous downward length by one, and vice versa."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all",
-      "text": "Quadratic."
+      "text": "Testing every subarray for alternation costs quadratic time or worse."
     },
     {
       "name": "Track signs",
-      "text": "Extend turbulent runs."
+      "text": "Extending runs while signs alternate gives a linear sweep with simple reset rules."
     },
     {
       "name": "Two-state DP",
-      "text": "Up and down lengths."
+      "text": "Separate up and down lengths make the transitions explicit and handle equal neighbours cleanly."
     }
   ]
 }

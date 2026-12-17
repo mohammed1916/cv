@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3442",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Count every letter, then separate counts into odd and even groups.",
+      "subpatterns": [
+        {
+          "name": "Extremes per group",
+          "text": "Take the largest odd count and the smallest nonzero even count."
+        }
+      ]
+    },
+    {
+      "name": "Ignore absent letters",
+      "text": "Letters with zero count must not be treated as even frequencies."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Testing every odd-even letter pair is fine but unnecessary."
+    },
+    {
+      "name": "Track extremes",
+      "text": "Only the max odd and min even counts matter for the maximum difference."
+    }
+  ]
+}

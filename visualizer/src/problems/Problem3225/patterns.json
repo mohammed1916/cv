@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3225",
+  "patterns": [
+    {
+      "name": "Column-by-column DP",
+      "text": "Process columns left to right with state as the painted height of the previous columns, since a cell scores from neighbouring columns being taller.",
+      "subpatterns": [
+        {
+          "name": "Two-column state",
+          "text": "Track the heights of the previous and current column to know which cells score."
+        },
+        {
+          "name": "Prefix sums per column",
+          "text": "Column prefix sums give the score of any vertical range instantly."
+        }
+      ]
+    },
+    {
+      "name": "Optimise transitions",
+      "text": "Running prefix and suffix maxima over the previous height collapse cubic transitions to quadratic.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force heights",
+      "text": "Trying every height for every column is exponential."
+    },
+    {
+      "name": "DP on adjacent heights",
+      "text": "Remembering the last two heights makes scoring local and polynomial."
+    },
+    {
+      "name": "Prefix-maximum transitions",
+      "text": "Precomputing maxima over heights reduces the DP to O(n^3) or better."
+    }
+  ]
+}

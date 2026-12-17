@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3360",
+  "patterns": [
+    {
+      "name": "Turn-by-turn simulation",
+      "text": "Players remove a decreasing number of stones each turn, so simulate the countdown until a player cannot move.",
+      "subpatterns": [
+        {
+          "name": "Decreasing take amount",
+          "text": "Start at ten and reduce the required removal by one after every turn."
+        }
+      ]
+    },
+    {
+      "name": "Parity of turns decides the winner",
+      "text": "Whoever made the last successful move wins, so the parity of the move count names the winner.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate with a loop",
+      "text": "Subtracting the current amount until it no longer fits is clear and fast for small inputs."
+    },
+    {
+      "name": "Track parity instead of names",
+      "text": "Counting completed turns and checking odd or even gives the winner without bookkeeping."
+    }
+  ]
+}

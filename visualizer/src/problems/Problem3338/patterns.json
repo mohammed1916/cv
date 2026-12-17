@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3338",
+  "patterns": [
+    {
+      "name": "Ranking window function",
+      "text": "DENSE_RANK partitioned by department and ordered by salary descending identifies the second distinct salary.",
+      "subpatterns": [
+        {
+          "name": "Dense ties",
+          "text": "Dense ranking ensures employees tied at the top do not push others out of rank two."
+        }
+      ]
+    },
+    {
+      "name": "Filter and order output",
+      "text": "Keep rows with rank two and sort by employee id to produce the required list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Correlated subqueries",
+      "text": "Finding the maximum below the department maximum per row works but is clumsy and slow."
+    },
+    {
+      "name": "Use DENSE_RANK",
+      "text": "A single window ranking handles ties and departments cleanly."
+    }
+  ]
+}

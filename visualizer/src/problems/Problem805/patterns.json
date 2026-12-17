@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Fix subset size",
-      "text": "Average equality requires sum*k divisible by n for subset size k.",
-      "subpatterns": []
+      "text": "If one part has k elements and the same average as the whole, its sum must equal total times k divided by n, so only sizes giving an integer target matter.",
+      "subpatterns": [
+        {
+          "name": "Integer target filter",
+          "text": "Skip every size k where total times k is not divisible by n, since no subset can hit a fractional sum."
+        },
+        {
+          "name": "Only half the sizes",
+          "text": "Checking k up to n/2 suffices because the complement of a valid subset is also valid."
+        }
+      ]
     },
     {
       "name": "Subset sum by size",
-      "text": "DP or meet-in-middle on sums grouped by count.",
-      "subpatterns": []
+      "text": "Track which sums are reachable for each subset size, either as a DP of bitsets per count or with meet-in-the-middle over two halves.",
+      "subpatterns": [
+        {
+          "name": "Bitset per count",
+          "text": "Keep one bitset of reachable sums for each size and shift it when adding an element."
+        },
+        {
+          "name": "Meet in the middle",
+          "text": "Enumerate sums of each half and match complementary pairs after centring values on the mean."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try subsets",
-      "text": "Exponential split search."
+      "text": "Enumerating every split into two groups is exponential and only works for very small arrays."
     },
     {
       "name": "Fix subset size",
-      "text": "A subset size k needs sum total times k over n."
+      "text": "Fixing the size k of one side converts the average condition into an exact target sum for that size."
     },
     {
       "name": "Sums by size",
-      "text": "Track reachable sums per subset size."
+      "text": "Tracking reachable sums per size shares work across subsets and checks every target efficiently."
     }
   ]
 }

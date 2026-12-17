@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Right-spine insertion",
-      "text": "Appended value descends the right spine until it exceeds a node.",
-      "subpatterns": []
+      "text": "A value appended to the end of the source array can only land on the right spine, so descend right until finding a node smaller than it.",
+      "subpatterns": [
+        {
+          "name": "Recursive right insert",
+          "text": "If the current root is larger, recurse into its right child; otherwise the new node takes this place."
+        }
+      ]
     },
     {
       "name": "New root case",
-      "text": "If larger than the root, it becomes root with old tree on its left.",
-      "subpatterns": []
+      "text": "When the appended value exceeds the current node, it becomes the new node at that position with the old subtree hanging as its left child.",
+      "subpatterns": [
+        {
+          "name": "Empty subtree",
+          "text": "Reaching a null right child means the value attaches there as a leaf."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Rebuild",
-      "text": "Construct new tree."
+      "name": "Rebuild from array",
+      "text": "Reconstructing the array, appending, and rebuilding the tree works but costs quadratic time."
     },
     {
-      "name": "Insert spine",
-      "text": "Adjust right path."
+      "name": "Observe the spine",
+      "text": "Since the new element is last, it can only affect nodes along the right spine."
+    },
+    {
+      "name": "Spine insertion",
+      "text": "Walking down the right spine and splicing the node in place gives a linear-depth solution."
     }
   ]
 }

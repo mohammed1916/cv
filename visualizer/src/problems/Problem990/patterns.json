@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Two-pass union-find",
-      "text": "First union all equalities, then check no inequality joins one set.",
-      "subpatterns": []
+      "text": "First union the variables of every equality, then verify that no inequality relates two variables in the same set.",
+      "subpatterns": [
+        {
+          "name": "Order matters",
+          "text": "Inequalities must be checked only after all equalities are merged, otherwise later merges are missed."
+        }
+      ]
     },
     {
       "name": "Letters as nodes",
-      "text": "Only 26 variables, so a fixed parent array suffices.",
-      "subpatterns": []
+      "text": "Only twenty-six variables exist, so a fixed parent array indexed by letter is enough for the disjoint-set structure.",
+      "subpatterns": [
+        {
+          "name": "Self inequality",
+          "text": "An equation saying a variable differs from itself fails immediately because it is always in its own set."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Check equations",
-      "text": "Brute."
+      "name": "Try assignments",
+      "text": "Searching over value assignments for the letters is exponential and unnecessary."
     },
     {
-      "name": "Union-find",
-      "text": "Process equals first."
+      "name": "Graph components",
+      "text": "Equalities define connected components, and each inequality must cross between different components."
+    },
+    {
+      "name": "Union-find in two passes",
+      "text": "Merging all equalities first then checking inequalities gives a near-linear exact answer."
     }
   ]
 }

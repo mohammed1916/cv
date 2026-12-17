@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Bounded power enumeration",
-      "text": "Powers grow fast, so list all powers up to the bound for each base.",
-      "subpatterns": []
+      "text": "Powers grow geometrically, so list every power of each base up to the bound and combine the two lists pairwise.",
+      "subpatterns": [
+        {
+          "name": "Set of sums",
+          "text": "Store sums in a set because different exponent pairs can produce the same value."
+        }
+      ]
     },
     {
       "name": "Base-1 guard",
-      "text": "Stop the loop when the base is 1 to avoid infinite repetition.",
-      "subpatterns": []
+      "text": "A base of one only ever yields one, so the power loop must stop after its first value to avoid looping forever.",
+      "subpatterns": [
+        {
+          "name": "Break after first power",
+          "text": "Exit the inner loop immediately when the base is one."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all pairs",
-      "text": "Unbounded loops."
+      "text": "Looping over exponents without limits never terminates and ignores how quickly the sums exceed the bound."
     },
     {
       "name": "Bounded powers",
-      "text": "Generate powers under the bound."
+      "text": "Generating only powers below the bound keeps both lists logarithmic in size."
     },
     {
       "name": "Base-1 guard",
-      "text": "Stop when a base is one."
+      "text": "Stopping as soon as a base is one closes the last infinite-loop case and completes the solution."
     }
   ]
 }

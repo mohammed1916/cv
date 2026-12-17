@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3214",
+  "patterns": [
+    {
+      "name": "Window function LAG",
+      "text": "Aggregate spend per product per year, then LAG fetches the previous year's total within each product partition.",
+      "subpatterns": [
+        {
+          "name": "Partition by product",
+          "text": "PARTITION BY product_id ORDER BY year keeps comparisons inside one product."
+        }
+      ]
+    },
+    {
+      "name": "Growth rate with null handling",
+      "text": "Compute (current - previous) * 100 / previous rounded to two decimals, leaving null when no prior year exists.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self-join on year minus one",
+      "text": "Joining yearly totals to themselves works but is verbose and slower."
+    },
+    {
+      "name": "Aggregate then LAG",
+      "text": "A CTE of yearly sums followed by LAG gives the previous value in one ordered pass."
+    }
+  ]
+}

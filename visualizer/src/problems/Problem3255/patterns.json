@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3255",
+  "patterns": [
+    {
+      "name": "Consecutive streak tracking",
+      "text": "Maintain the length of the strictly +1 increasing run ending at each index, resetting when the step differs.",
+      "subpatterns": [
+        {
+          "name": "Streak reset",
+          "text": "Any gap other than one restarts the streak at length one."
+        }
+      ]
+    },
+    {
+      "name": "Window answer from streak",
+      "text": "A window ending at i is valid exactly when the streak is at least k, and its power is then the last element."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute-force windows",
+      "text": "Checking every window element by element is quadratic when k is large."
+    },
+    {
+      "name": "Streak array",
+      "text": "Recording the run length per index lets each window be judged in constant time."
+    },
+    {
+      "name": "Single pass output",
+      "text": "Emitting answers while scanning gives linear time and constant extra memory."
+    }
+  ]
+}

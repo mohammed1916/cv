@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Track last set bit",
-      "text": "Remember the position of the previous 1 and measure gaps as you scan.",
-      "subpatterns": []
+      "text": "Remember the position of the previous one bit and measure the distance whenever another one bit appears.",
+      "subpatterns": [
+        {
+          "name": "Ignore leading gap",
+          "text": "Only start measuring after the first one has been found."
+        }
+      ]
     },
     {
       "name": "Shift loop",
-      "text": "Repeatedly shift right to inspect each bit.",
-      "subpatterns": []
+      "text": "Repeatedly shift the number right and inspect its lowest bit to visit every binary digit in order.",
+      "subpatterns": [
+        {
+          "name": "Stop at zero",
+          "text": "The loop ends naturally when no set bits remain."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Scan bits",
-      "text": "Find ones."
+      "name": "Convert to string",
+      "text": "Building the binary string and scanning it works but uses extra memory."
     },
     {
-      "name": "Track last",
-      "text": "Measure gaps."
+      "name": "Scan bits by shifting",
+      "text": "Shifting and testing the low bit inspects each digit without conversion."
+    },
+    {
+      "name": "Track the last one",
+      "text": "Keeping the previous set position gives every gap in the same single pass."
     }
   ]
 }

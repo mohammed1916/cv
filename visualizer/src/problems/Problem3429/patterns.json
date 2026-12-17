@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3429",
+  "patterns": [
+    {
+      "name": "Pairwise dynamic programming",
+      "text": "Houses are processed in symmetric pairs from the outside in, with the state being the colours of the latest left and right houses.",
+      "subpatterns": [
+        {
+          "name": "Nine-state transition",
+          "text": "Each step tries every allowed colour pair and checks it against the previous pair, giving a small constant state space."
+        }
+      ]
+    },
+    {
+      "name": "Constraint encoding",
+      "text": "Both adjacency and mirror-equidistance rules are expressed as simple inequality checks on the state colours."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute colourings",
+      "text": "Trying every colouring is exponential and only clarifies the two constraints."
+    },
+    {
+      "name": "Pair the mirrored houses",
+      "text": "Processing positions i and n-1-i together puts both constraints into a local check."
+    },
+    {
+      "name": "DP over colour pairs",
+      "text": "Storing the minimum cost per pair of last colours makes each step a constant-size transition."
+    },
+    {
+      "name": "Rolling state",
+      "text": "Keeping only the previous layer of pair states reduces memory to constant."
+    }
+  ]
+}

@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Last occurrence",
-      "text": "Record each character's last index.",
+      "text": "Record each character's last index so you know how far a part must extend once that character appears.",
       "subpatterns": []
     },
     {
       "name": "Extend then cut",
-      "text": "Extend the current part to the farthest last index seen; cut when the scan reaches it.",
-      "subpatterns": []
+      "text": "Extend the current part to the farthest last index seen; cut when the scan reaches it, which yields as many parts as possible.",
+      "subpatterns": [
+        {
+          "name": "Greedy earliest cut",
+          "text": "Cutting at the first valid point never reduces the number of later parts."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try cuts",
-      "text": "Testing every partition is slow."
+      "text": "Testing every partition is exponentially slow."
     },
     {
       "name": "Last occurrence",
-      "text": "Record where each letter last appears."
+      "text": "Record where each letter last appears in one pass."
     },
     {
       "name": "Extend then cut",
-      "text": "Grow the part to cover last occurrences and cut when reached."
+      "text": "Grow the current part to the farthest last index and cut when the scan index equals it."
     }
   ]
 }

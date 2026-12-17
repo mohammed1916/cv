@@ -4,37 +4,50 @@
   "patterns": [
     {
       "name": "Interval DP with piles",
-      "text": "dp over ranges tracks merging into a given number of piles.",
+      "text": "Let the state be a range and the number of piles it is merged into, combining a left part into one pile with the remainder into the other piles.",
       "subpatterns": [
         {
           "name": "Pile-count interval DP",
           "text": "Track how many piles a range collapses into."
+        },
+        {
+          "name": "Step by K-1",
+          "text": "Split points can advance by K-1 since only those left parts reduce to one pile."
         }
       ]
     },
     {
       "name": "Feasibility check",
-      "text": "Merges are possible only if (n-1) is divisible by (k-1).",
-      "subpatterns": []
+      "text": "Each merge reduces the pile count by K minus one, so a full merge is possible only if n minus one is divisible by K minus one.",
+      "subpatterns": [
+        {
+          "name": "Early return",
+          "text": "Return minus one immediately when the divisibility test fails."
+        }
+      ]
     },
     {
       "name": "Prefix sums for cost",
-      "text": "Merge cost is a range sum taken from prefix sums.",
+      "text": "The cost of turning a range into one pile is its total weight, which is read in constant time from prefix sums.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Brute merges",
-      "text": "Try all orders."
+      "text": "Trying every sequence of merges explores an exponential number of orders."
     },
     {
       "name": "Feasibility",
-      "text": "Check divisibility."
+      "text": "Checking divisibility first rules out impossible inputs before any heavy computation."
     },
     {
-      "name": "Interval DP",
-      "text": "Use prefix sums."
+      "name": "Range-and-piles DP",
+      "text": "Defining states over ranges and pile counts captures all merge orders without repetition."
+    },
+    {
+      "name": "Prefix-sum costs",
+      "text": "Adding range sums from prefix arrays when a range becomes one pile completes an O(n^3/K) solution."
     }
   ]
 }

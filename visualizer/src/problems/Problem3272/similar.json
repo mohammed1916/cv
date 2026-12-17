@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3272",
+  "similar": [
+    {
+      "number": 3260,
+      "title": "Find the Largest Palindrome Divisible by K",
+      "relation": "similar_to",
+      "pattern": "palindrome construction combined with divisibility"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3218",
+  "patterns": [
+    {
+      "name": "Greedy by largest cost first",
+      "text": "Sort all cuts by cost descending and apply each one, since expensive cuts should happen while they cross the fewest pieces.",
+      "subpatterns": [
+        {
+          "name": "Piece multipliers",
+          "text": "A horizontal cut costs its value times the current number of vertical pieces, and vice versa."
+        },
+        {
+          "name": "Merge two sorted lists",
+          "text": "Walk both sorted cut lists like a merge, taking the larger cost each time."
+        }
+      ]
+    },
+    {
+      "name": "Exchange argument",
+      "text": "Swapping any cheaper cut before a more expensive one can only increase total cost, which proves the greedy order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "DP over sub-rectangles",
+      "text": "Memoising the cost for every sub-rectangle works for small sizes but is polynomial of high degree."
+    },
+    {
+      "name": "Notice the multiplier",
+      "text": "Each cut's cost multiplies by the pieces on the other axis, favouring early expensive cuts."
+    },
+    {
+      "name": "Sorted greedy merge",
+      "text": "Sorting both lists and merging by cost gives the optimum in O(m log m + n log n)."
+    }
+  ]
+}

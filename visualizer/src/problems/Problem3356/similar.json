@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3356",
+  "similar": [
+    {
+      "number": 3355,
+      "title": "Zero Array Transformation I",
+      "relation": "variation_of",
+      "pattern": "adds a minimal prefix of queries with weights"
+    },
+    {
+      "number": 1482,
+      "title": "Minimum Number of Days to Make m Bouquets",
+      "relation": "similar_to",
+      "pattern": "binary search on how many steps are needed"
+    }
+  ]
+}

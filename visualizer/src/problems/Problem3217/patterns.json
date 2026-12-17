@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3217",
+  "patterns": [
+    {
+      "name": "Hash set membership",
+      "text": "Store the array values in a set so each node can be tested for deletion in constant time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dummy head deletion",
+      "text": "A sentinel before the head lets removal of the first nodes use the same pointer update as any other node.",
+      "subpatterns": [
+        {
+          "name": "Skip without advancing",
+          "text": "After unlinking a node, stay on the same predecessor to check the new next node."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search the array per node",
+      "text": "Scanning the array for each node costs n times m."
+    },
+    {
+      "name": "Set plus dummy",
+      "text": "A hash set and sentinel node make the deletion a single linear pass."
+    }
+  ]
+}

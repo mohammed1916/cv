@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3382",
+  "similar": [
+    {
+      "number": 3380,
+      "title": "Maximum Area Rectangle With Point Constraints I",
+      "relation": "variation_of",
+      "pattern": "small-input version solved by brute force"
+    },
+    {
+      "number": 939,
+      "title": "Minimum Area Rectangle",
+      "relation": "similar_to",
+      "pattern": "rectangles formed from vertical point pairs"
+    }
+  ]
+}

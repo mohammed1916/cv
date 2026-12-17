@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Component analysis",
-      "text": "Find connected components with union find.",
-      "subpatterns": []
+      "text": "Group nodes into connected components with union-find or DFS, since malware spreads to a whole component.",
+      "subpatterns": [
+        {
+          "name": "Component size",
+          "text": "Record each component's size to know how many nodes a removal could save."
+        }
+      ]
     },
     {
       "name": "Unique infection",
-      "text": "Removing a node helps only if it is the sole infected node of its component.",
-      "subpatterns": []
+      "text": "Removing an initial node helps only if it is the sole infected node in its component, saving the component size.",
+      "subpatterns": [
+        {
+          "name": "Tie to smallest index",
+          "text": "Among equal savings choose the smallest index, and default to the smallest initial node if none help."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Remove nodes",
-      "text": "Simulate."
+      "name": "Simulate each removal",
+      "text": "Removing each initial node and simulating spread costs a graph traversal per candidate."
     },
     {
       "name": "Components",
-      "text": "Analyse spread."
+      "text": "Computing components once shows spread covers whole components."
+    },
+    {
+      "name": "Unique infection count",
+      "text": "Counting infected nodes per component identifies which single removal saves the most."
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3523",
+  "patterns": [
+    {
+      "name": "Prefix maximum survivors",
+      "text": "An element survives in the longest result exactly when it is at least the maximum of everything kept before it.",
+      "subpatterns": [
+        {
+          "name": "Running max scan",
+          "text": "Count elements not smaller than the current maximum and update the maximum."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic stack view",
+      "text": "Merging smaller elements into larger left neighbours behaves like a stack holding non-decreasing maxima."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate merges",
+      "text": "Repeatedly applying operations and checking order is slow."
+    },
+    {
+      "name": "Survival rule",
+      "text": "Notice that dropped elements are exactly those below an earlier maximum."
+    },
+    {
+      "name": "Single scan",
+      "text": "A running maximum counts survivors in linear time."
+    }
+  ]
+}

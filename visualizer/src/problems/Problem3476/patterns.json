@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3476",
+  "patterns": [
+    {
+      "name": "Greedy matching with an ordered multiset",
+      "text": "Each worker can take only a task whose requirement equals their skill, so grouping tasks by requirement and taking the most profitable one per worker is optimal.",
+      "subpatterns": [
+        {
+          "name": "Per-key max heap",
+          "text": "Keep a max heap of profits for each requirement value so each worker pops the best remaining task."
+        },
+        {
+          "name": "Leftover pick",
+          "text": "After all workers are served, the single extra worker takes the most profitable task still unassigned."
+        }
+      ]
+    },
+    {
+      "name": "Hash map bucketing",
+      "text": "Grouping tasks in a dictionary keyed by requirement turns per-worker lookups into constant-time bucket access."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every assignment",
+      "text": "Enumerating all worker-to-task matchings is exponential and only works for tiny inputs."
+    },
+    {
+      "name": "Greedy per skill",
+      "text": "Because tasks are only compatible with one exact skill, each worker should take the best task in their bucket."
+    },
+    {
+      "name": "Heaps per bucket",
+      "text": "Storing each bucket as a max heap lets repeated workers with the same skill pop successive best tasks efficiently."
+    },
+    {
+      "name": "Add the bonus worker",
+      "text": "Scan remaining tasks across buckets for the global maximum to account for the extra flexible worker."
+    }
+  ]
+}

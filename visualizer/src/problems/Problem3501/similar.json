@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3501",
+  "similar": [
+    {
+      "number": 3499,
+      "title": "Maximize Active Section with Trade I",
+      "relation": "variation_of",
+      "pattern": "zero-block merge answered per query range"
+    }
+  ]
+}

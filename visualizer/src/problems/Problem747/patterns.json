@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Top two tracking",
-      "text": "Find the largest and second largest in one pass.",
-      "subpatterns": []
+      "text": "Find the largest and second largest values in one pass while remembering the index of the largest.",
+      "subpatterns": [
+        {
+          "name": "Shift on new maximum",
+          "text": "When a new maximum appears, the old maximum becomes the runner-up."
+        }
+      ]
     },
     {
       "name": "Dominance check",
-      "text": "Compare the largest with twice the runner-up.",
+      "text": "Compare the largest with twice the runner-up; if it is at least that, it dominates every other value too.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Sort",
-      "text": "Sorting finds the top two but is unnecessary."
+      "text": "Sorting finds the top two values but costs more than needed and loses the original index."
+    },
+    {
+      "name": "Compare with all",
+      "text": "Checking the maximum against twice every other element works in two passes."
     },
     {
       "name": "Track top two",
-      "text": "One pass keeps the largest and second largest."
+      "text": "One pass keeps the largest and second largest, and the runner-up alone decides the answer."
     },
     {
       "name": "Dominance check",
-      "text": "The largest must be at least double the second."
+      "text": "The largest must be at least twice the runner-up, otherwise return -1."
     }
   ]
 }

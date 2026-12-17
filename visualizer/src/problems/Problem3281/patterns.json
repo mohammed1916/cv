@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3281",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Feasibility of a minimum gap is monotone, so search the largest gap for which a valid choice exists.",
+      "subpatterns": [
+        {
+          "name": "Greedy feasibility check",
+          "text": "After sorting starts, pick each number as low as possible while respecting the gap and its own interval."
+        }
+      ]
+    },
+    {
+      "name": "Sort intervals by start",
+      "text": "Sorting the ranges lets the greedy place numbers left to right, which is optimal for keeping later room."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every choice",
+      "text": "Enumerating values inside each range is impossible for wide ranges."
+    },
+    {
+      "name": "Fix the gap",
+      "text": "Asking whether a given gap is achievable turns optimisation into a yes-or-no question."
+    },
+    {
+      "name": "Greedy check",
+      "text": "Placing each number at the earliest allowed point decides feasibility in linear time."
+    },
+    {
+      "name": "Search the gap",
+      "text": "Binary searching the gap over the value range gives the final logarithmic factor."
+    }
+  ]
+}

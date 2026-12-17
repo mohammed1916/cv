@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3246",
+  "similar": [
+    {
+      "number": 1212,
+      "title": "Team Scores in Football Tournament",
+      "relation": "similar_to",
+      "pattern": "points from wins and draws"
+    }
+  ]
+}

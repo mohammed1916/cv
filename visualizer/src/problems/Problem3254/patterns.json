@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3254",
+  "patterns": [
+    {
+      "name": "Sliding window",
+      "text": "Examine each window of length k and report its maximum only when the values rise by exactly one each step.",
+      "subpatterns": [
+        {
+          "name": "Consecutive run length",
+          "text": "Track how many elements end at i forming a +1 chain; a window is valid when that length reaches k."
+        }
+      ]
+    },
+    {
+      "name": "Invalid window marker",
+      "text": "Windows that break the consecutive ascending rule produce minus one instead of a value."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each window directly",
+      "text": "Scanning every window costs k per window, acceptable for small input."
+    },
+    {
+      "name": "Run-length counter",
+      "text": "Maintaining the current +1 streak answers each window in constant time."
+    }
+  ]
+}

@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Reverse and invert",
-      "text": "Reverse each row and flip bits in one pass.",
-      "subpatterns": []
+      "text": "Each row is mirrored horizontally and every bit is flipped, and both effects can be applied together in a single pass.",
+      "subpatterns": [
+        {
+          "name": "XOR flip",
+          "text": "Inverting a bit is the same as XOR with one, which avoids branching."
+        }
+      ]
     },
     {
       "name": "Two pointers",
-      "text": "Swap ends with inversion.",
-      "subpatterns": []
+      "text": "Swap the elements at the left and right ends while inverting both, moving inward until the pointers meet.",
+      "subpatterns": [
+        {
+          "name": "Middle element",
+          "text": "When the row length is odd, the centre element only needs to be inverted, not swapped."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Two steps",
-      "text": "Reverse then invert."
+      "text": "Reversing each row and then inverting it in a second loop is correct but touches every cell twice."
     },
     {
       "name": "Single pass",
-      "text": "Two pointers combine both."
+      "text": "Two pointers swap and invert the paired cells together, finishing each row in one sweep."
     }
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3518",
+  "patterns": [
+    {
+      "name": "K-th multiset permutation",
+      "text": "Build the first half letter by letter, choosing the smallest letter whose remaining permutation count still reaches k.",
+      "subpatterns": [
+        {
+          "name": "Multinomial counts",
+          "text": "Count arrangements of the remaining letters with a multinomial coefficient."
+        }
+      ]
+    },
+    {
+      "name": "Capped counting",
+      "text": "Cap counts at k to avoid huge numbers, since only comparisons against k matter."
+    },
+    {
+      "name": "Not enough permutations",
+      "text": "If the total count of half arrangements is below k, return the empty result."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "List all palindromes",
+      "text": "Enumerating every distinct palindrome is infeasible."
+    },
+    {
+      "name": "Focus on the half",
+      "text": "The palindrome is determined by an arrangement of half the letters."
+    },
+    {
+      "name": "Greedy counting by letter",
+      "text": "Pick each next letter by comparing k with arrangement counts."
+    },
+    {
+      "name": "Cap large counts",
+      "text": "Saturating counts at k keeps arithmetic small and safe."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3346",
+  "similar": [
+    {
+      "number": 3347,
+      "title": "Maximum Frequency of an Element After Performing Operations II",
+      "relation": "variation_of",
+      "pattern": "same task with value range too large for arrays"
+    },
+    {
+      "number": 1838,
+      "title": "Frequency of the Most Frequent Element",
+      "relation": "similar_to",
+      "pattern": "making values equal under bounded changes"
+    }
+  ]
+}

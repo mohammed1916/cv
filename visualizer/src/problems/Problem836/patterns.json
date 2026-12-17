@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Axis projection",
-      "text": "Overlap requires positive overlap on both axes.",
-      "subpatterns": []
+      "text": "Two axis-aligned rectangles overlap with positive area exactly when their x intervals and their y intervals both overlap with positive length.",
+      "subpatterns": [
+        {
+          "name": "Strict inequality",
+          "text": "Touching edges or corners give zero area, so the comparisons must be strict."
+        }
+      ]
     },
     {
       "name": "Min/max bounds",
-      "text": "Overlap width is min right minus max left.",
-      "subpatterns": []
+      "text": "The overlap width is the smaller right edge minus the larger left edge, and the same rule gives the height.",
+      "subpatterns": [
+        {
+          "name": "Positive check",
+          "text": "Both width and height must be greater than zero for a real overlap."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check corners",
-      "text": "Overlap tests by cases."
+      "text": "Testing whether corners lie inside the other rectangle misses cross-shaped overlaps and needs many cases."
     },
     {
       "name": "Axis projection",
-      "text": "Intervals overlap on both axes."
+      "text": "Reducing the question to two one-dimensional interval overlaps handles every configuration in constant time."
     }
   ]
 }

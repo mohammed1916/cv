@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3445",
+  "patterns": [
+    {
+      "name": "Enumerate letter pairs",
+      "text": "With only five distinct digits, every ordered pair of odd letter and even letter is tried separately.",
+      "subpatterns": [
+        {
+          "name": "Parity state",
+          "text": "Prefix count parities of the two letters form a four-value state."
+        }
+      ]
+    },
+    {
+      "name": "Prefix minimum by state",
+      "text": "For each parity state, store the minimum prefix difference seen at least k positions earlier.",
+      "subpatterns": [
+        {
+          "name": "Nonzero even guard",
+          "text": "Only prefixes where the even letter's count has strictly increased are valid starts."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All substrings",
+      "text": "Checking every substring of length at least k is quadratic."
+    },
+    {
+      "name": "Pair enumeration",
+      "text": "Fixing which letter is odd and which is even simplifies the objective to a count difference."
+    },
+    {
+      "name": "Delayed prefix minima",
+      "text": "Adding prefixes to the minimum table only once they are k behind enforces the length."
+    },
+    {
+      "name": "Parity-indexed lookup",
+      "text": "Querying the opposite odd parity and same even parity gives the best start in constant time."
+    }
+  ]
+}

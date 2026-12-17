@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3447",
+  "patterns": [
+    {
+      "name": "Harmonic sieve",
+      "text": "For each element value, mark all multiples up to the maximum group size with the smallest index of an element dividing them.",
+      "subpatterns": [
+        {
+          "name": "First index wins",
+          "text": "Only the first index for each value is kept so earlier elements take priority."
+        }
+      ]
+    },
+    {
+      "name": "Lookup per group",
+      "text": "Each group size reads its assigned element index directly from the sieve table."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every element per group",
+      "text": "Scanning elements for each group is n times m and too slow."
+    },
+    {
+      "name": "Dedupe values",
+      "text": "Keeping the first index per distinct value removes redundant work."
+    },
+    {
+      "name": "Sieve multiples",
+      "text": "Iterating multiples costs a harmonic sum, giving near-linear time overall."
+    }
+  ]
+}

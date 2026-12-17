@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3480",
+  "similar": [
+    {
+      "number": 2444,
+      "title": "Count Subarrays With Fixed Bounds",
+      "relation": "similar_to",
+      "pattern": "count valid subarrays by tracking limiting left boundaries"
+    }
+  ]
+}

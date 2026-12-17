@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Backtracking with counts",
-      "text": "Place values from a frequency map to skip duplicate orderings.",
-      "subpatterns": []
+      "text": "Build arrangements by placing values from a frequency map so identical numbers are never permuted against each other.",
+      "subpatterns": [
+        {
+          "name": "Distinct value loop",
+          "text": "Iterate over distinct values at each position instead of indices to avoid duplicate orderings."
+        }
+      ]
     },
     {
       "name": "Square adjacency graph",
-      "text": "Precompute which pairs sum to a perfect square.",
-      "subpatterns": []
+      "text": "Precompute which pairs of values sum to a perfect square so the search only follows valid neighbouring choices.",
+      "subpatterns": [
+        {
+          "name": "Hamiltonian path count",
+          "text": "The task becomes counting paths that use every element exactly once in this graph."
+        },
+        {
+          "name": "Bitmask DP alternative",
+          "text": "A state of used mask plus last index counts paths for small inputs."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Permute",
-      "text": "Too many."
+      "name": "All permutations",
+      "text": "Generating every permutation and testing it is factorial and repeats duplicates."
     },
     {
-      "name": "Graph",
-      "text": "Use square edges."
+      "name": "Square graph",
+      "text": "Precomputing square-sum edges prunes the search to valid next elements only."
     },
     {
-      "name": "Backtrack",
-      "text": "Count arrangements."
+      "name": "Counted backtracking",
+      "text": "Backtracking over distinct values with counts counts each unique arrangement exactly once."
     }
   ]
 }

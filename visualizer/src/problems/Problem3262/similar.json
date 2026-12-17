@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3262",
+  "similar": [
+    {
+      "number": 3268,
+      "title": "Find Overlapping Shifts II",
+      "relation": "variation_of",
+      "pattern": "overlap detection extended with concurrency statistics"
+    }
+  ]
+}

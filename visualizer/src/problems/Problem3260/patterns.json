@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3260",
+  "patterns": [
+    {
+      "name": "Palindrome mirror construction",
+      "text": "Only the first half of the digits is free; the second half mirrors it, so remainders from mirrored pairs can be combined.",
+      "subpatterns": [
+        {
+          "name": "Paired digit weights",
+          "text": "Each free digit contributes to two powers of ten modulo k."
+        }
+      ]
+    },
+    {
+      "name": "Greedy digit DP on remainders",
+      "text": "Choose digits from the outside in, preferring nine, and use a reachability table on remainders to confirm the rest can still reach zero modulo k.",
+      "subpatterns": [
+        {
+          "name": "Suffix feasibility",
+          "text": "Precompute which remainders are achievable from each remaining pair position."
+        }
+      ]
+    },
+    {
+      "name": "Divisibility shortcuts",
+      "text": "Many k values have direct digit rules, such as ending digits for 2, 4, 5 and 8."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan downward from the largest palindrome",
+      "text": "Testing palindromes one by one is hopeless for long n."
+    },
+    {
+      "name": "Case rules per k",
+      "text": "Hand rules handle some divisors but become fragile for 7 and others."
+    },
+    {
+      "name": "Remainder feasibility DP",
+      "text": "Building digits greedily with a remainder reachability table works for every k uniformly."
+    }
+  ]
+}

@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Run-length encode",
-      "text": "Compare runs of both strings in lockstep.",
-      "subpatterns": []
+      "text": "Compress both the target and each query word into runs of letter and count, then compare runs in lockstep.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer run scan",
+          "text": "Walk both strings with pointers that skip over each run, avoiding explicit run arrays."
+        }
+      ]
     },
     {
       "name": "Stretch rule",
-      "text": "A run may extend only when the target run has length at least 3.",
+      "text": "Runs must have the same letter; a target run may differ from the query run only if it is at least three long and not shorter than the query run.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Compare directly",
-      "text": "Character checks miss stretch rules."
+      "text": "Comparing characters one by one cannot tell whether extra repeats are a legal stretch."
     },
     {
       "name": "Run-length",
-      "text": "Compare letter groups."
+      "text": "Grouping consecutive letters lets each block be compared as a single unit."
     },
     {
       "name": "Stretch rule",
-      "text": "A group may grow only to three or more."
+      "text": "Applying the length test per group decides stretchiness, accepting a longer target group only when it has three or more letters."
     }
   ]
 }

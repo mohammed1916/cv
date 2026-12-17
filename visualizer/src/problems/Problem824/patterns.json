@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Per-word rule",
-      "text": "Transform each word by first letter and position.",
-      "subpatterns": []
+      "text": "Transform each word independently: vowel-initial words keep their letters, others move the first letter to the end, then append the suffix and position-based a letters.",
+      "subpatterns": [
+        {
+          "name": "Vowel set test",
+          "text": "Check the first letter against a set of vowels in both cases."
+        }
+      ]
     },
     {
       "name": "Join",
-      "text": "Rebuild the sentence.",
+      "text": "Collect transformed words in a list and join them with spaces to rebuild the sentence.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Process words",
-      "text": "Apply rules per word."
+      "text": "Split the sentence and apply the first-letter rule to each word in order."
     },
     {
       "name": "Join",
-      "text": "Combine with suffix count."
+      "text": "Append the growing run of a letters by index and join the words, avoiding repeated string concatenation."
     }
   ]
 }

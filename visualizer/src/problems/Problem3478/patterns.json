@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3478",
+  "patterns": [
+    {
+      "name": "Sort then sweep with a bounded heap",
+      "text": "Process indices in increasing order of the key array so every earlier element is a valid candidate for the current one.",
+      "subpatterns": [
+        {
+          "name": "Top-k min heap",
+          "text": "A min heap of size k keeps the k largest values seen so far along with their running sum."
+        },
+        {
+          "name": "Equal key groups",
+          "text": "Indices with the same key must not see each other, so answers for a group are recorded before inserting that group."
+        }
+      ]
+    },
+    {
+      "name": "Offline answers by original index",
+      "text": "Store each computed sum at the element's original position so sorting does not scramble the output."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force per index",
+      "text": "For each index, collect all smaller-key values and sort them, which is quadratic log time."
+    },
+    {
+      "name": "Sort by key",
+      "text": "Sorting means candidates for an index are exactly the prefix already processed."
+    },
+    {
+      "name": "Maintain a k-heap",
+      "text": "Keeping only the k largest values and their sum avoids re-sorting the prefix every time."
+    },
+    {
+      "name": "Handle ties in batches",
+      "text": "Delaying insertion until the whole equal-key group is answered keeps strictly smaller semantics correct."
+    }
+  ]
+}

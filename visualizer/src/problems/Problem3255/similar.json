@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3255",
+  "similar": [
+    {
+      "number": 3254,
+      "title": "Find the Power of K-Size Subarrays I",
+      "relation": "variation_of",
+      "pattern": "same rule, needs linear time"
+    }
+  ]
+}

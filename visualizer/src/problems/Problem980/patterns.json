@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Backtracking with visited",
-      "text": "Walk the grid marking cells and unmark on return.",
-      "subpatterns": []
+      "text": "Walk from the start through four directions, marking cells as visited on entry and unmarking them on return.",
+      "subpatterns": [
+        {
+          "name": "In-place marking",
+          "text": "Temporarily overwrite visited cells with an obstacle value to avoid a separate visited array."
+        }
+      ]
     },
     {
       "name": "Count remaining cells",
-      "text": "Accept a path only if it reaches the end after covering every free cell.",
-      "subpatterns": []
+      "text": "Track how many empty cells remain and accept arrival at the end only when that count has reached zero.",
+      "subpatterns": [
+        {
+          "name": "Precount free cells",
+          "text": "Count start and empty cells before the search so the target length is known."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "DFS",
-      "text": "Explore paths."
+      "text": "Exploring all simple paths from the start with backtracking enumerates candidate routes to the end."
     },
     {
       "name": "Count cells",
-      "text": "Require all visited."
+      "text": "Requiring every free cell to be visited when the end is reached filters routes down to exactly the valid ones."
     }
   ]
 }

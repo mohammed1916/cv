@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3372",
+  "patterns": [
+    {
+      "name": "Bounded BFS from every node",
+      "text": "Count nodes within distance k in the first tree and within k minus one in the second tree using breadth-first search from each node.",
+      "subpatterns": [
+        {
+          "name": "Best second-tree anchor",
+          "text": "Only the maximum count in the second tree matters because the new edge can attach to its best node."
+        }
+      ]
+    },
+    {
+      "name": "Independent combination",
+      "text": "The answer for each first-tree node is its own count plus the single best second-tree count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every connecting edge",
+      "text": "Testing each pair of attachment points with a fresh search is far too slow."
+    },
+    {
+      "name": "Separate the trees",
+      "text": "Distances split into a first-tree part and a second-tree part that can be computed independently."
+    },
+    {
+      "name": "BFS per node",
+      "text": "Running bounded BFS from each node in both trees gives a quadratic solution that fits the limits."
+    }
+  ]
+}

@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Complement view",
-      "text": "Minimum deletions equals columns minus the longest keepable chain.",
-      "subpatterns": []
+      "text": "The fewest columns to delete equals the total column count minus the largest set of columns that can be kept in order.",
+      "subpatterns": [
+        {
+          "name": "Keep instead of delete",
+          "text": "Reframing the goal as maximising kept columns turns a deletion search into a longest-chain problem."
+        }
+      ]
     },
     {
       "name": "Multi-row LIS DP",
-      "text": "Column j can follow i only if every row is non-decreasing from i to j.",
-      "subpatterns": []
+      "text": "Treat columns as items of a longest increasing subsequence, where column j may follow column i only if every row is non-decreasing from i to j.",
+      "subpatterns": [
+        {
+          "name": "All-rows comparator",
+          "text": "The pairwise check loops over every string, so the order relation holds only when all rows agree."
+        },
+        {
+          "name": "Quadratic chain DP",
+          "text": "dp[j] stores the longest valid chain ending at column j, built from every earlier compatible column."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try deletions",
-      "text": "Exponential."
+      "text": "Testing every subset of columns to delete is exponential and impossible beyond a handful of columns."
     },
     {
       "name": "Keep view",
-      "text": "Choose the most columns to keep."
+      "text": "Choosing the maximum number of columns to keep is equivalent and leads naturally to a chain formulation."
     },
     {
       "name": "Multi-row LIS",
-      "text": "Keep column j after i only if all rows agree."
+      "text": "A longest increasing subsequence over columns, with a comparator requiring every row to agree, finds the best kept set in quadratic time."
     }
   ]
 }

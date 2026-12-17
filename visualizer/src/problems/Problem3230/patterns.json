@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "number": "3230",
+  "patterns": [
+    {
+      "name": "Grouped aggregation",
+      "text": "Group transactions per customer and compute total spend, count and distinct categories with aggregate functions.",
+      "subpatterns": [
+        {
+          "name": "Distinct count",
+          "text": "Use COUNT DISTINCT for the number of different categories."
+        },
+        {
+          "name": "Rounded averages",
+          "text": "Round derived averages explicitly to the required precision."
+        }
+      ]
+    },
+    {
+      "name": "Per-group top choice",
+      "text": "Find each customer's favourite category with a window rank over per-category counts, breaking ties by recency.",
+      "subpatterns": [
+        {
+          "name": "Tie-break ordering",
+          "text": "Order the window by count and then by latest purchase date so ties resolve deterministically."
+        }
+      ]
+    },
+    {
+      "name": "Derived score with joins",
+      "text": "Join the aggregates with the favourite category row and compute the loyalty score expression, then sort the final rows."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Basic grouping",
+      "text": "Aggregate per customer, which gives totals but no favourite category."
+    },
+    {
+      "name": "Category counts",
+      "text": "Add a second grouping by customer and category to measure preference."
+    },
+    {
+      "name": "Window ranking",
+      "text": "Rank categories per customer with ties broken by recency and keep rank one."
+    },
+    {
+      "name": "Assemble result",
+      "text": "Join the pieces and derive the score and ordering in one final query."
+    }
+  ]
+}

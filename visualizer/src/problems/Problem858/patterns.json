@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Unfold reflections",
-      "text": "Imagine mirrored copies of the room so the ray travels straight.",
-      "subpatterns": []
+      "text": "Imagine mirrored copies of the square room stacked together so the reflected ray travels in a straight line until it hits a corner.",
+      "subpatterns": [
+        {
+          "name": "Straight-line extension",
+          "text": "Each bounce corresponds to crossing into a mirrored copy rather than changing direction."
+        }
+      ]
     },
     {
       "name": "LCM parity",
-      "text": "Use the least common multiple and the parity of the multiples to identify the receptor.",
-      "subpatterns": []
+      "text": "Use the least common multiple of the side length and rise to find where the line first meets a corner, then read the receptor from the parity of the two multiples.",
+      "subpatterns": [
+        {
+          "name": "Reduce by common factors",
+          "text": "Dividing out powers of two until one count is odd decides the receptor quickly."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Trace reflections."
+      "name": "Simulate bounces",
+      "text": "Tracing the ray wall by wall works but needs careful geometry and many steps."
     },
     {
-      "name": "Unfold",
-      "text": "Use LCM parity."
+      "name": "Unfold the room",
+      "text": "Replacing reflections with mirrored copies turns the path into a straight line on a grid."
+    },
+    {
+      "name": "Read parity of the LCM",
+      "text": "The parities of the horizontal and vertical room counts identify the receptor without any simulation."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3507",
+  "similar": [
+    {
+      "number": 3510,
+      "title": "Minimum Pair Removal to Sort Array II",
+      "relation": "variation_of",
+      "pattern": "same process at large scale"
+    }
+  ]
+}

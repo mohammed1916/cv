@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Branch by type",
-      "text": "Detect email by '@', otherwise phone.",
-      "subpatterns": []
+      "text": "Decide the input kind from a single marker: an at sign means an email address, anything else is treated as a phone number.",
+      "subpatterns": [
+        {
+          "name": "Email rule",
+          "text": "Lowercase everything, keep the first and last letters of the name, and replace the middle with five stars."
+        },
+        {
+          "name": "Phone rule",
+          "text": "Strip every non-digit, keep the last four digits, and prefix a country code mask when extra digits exist."
+        }
+      ]
     },
     {
       "name": "Format rules",
-      "text": "Mask middle and keep only the needed digits.",
-      "subpatterns": []
+      "text": "Each branch builds its output from fixed templates so the masked width never reveals the original length.",
+      "subpatterns": [
+        {
+          "name": "Country code count",
+          "text": "The number of digits beyond ten decides how many stars appear in the plus-prefixed country part."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Mask directly",
-      "text": "Handle string types."
+      "text": "Trying to mask characters in place mixes the email and phone rules and becomes error prone."
     },
     {
       "name": "Branch by type",
-      "text": "Email versus phone."
+      "text": "Separating the two kinds first lets each follow its own simple normalisation steps."
     },
     {
       "name": "Format rules",
-      "text": "Apply masking."
+      "text": "Applying fixed templates after normalisation produces the exact masked shape with no length leaks."
     }
   ]
 }

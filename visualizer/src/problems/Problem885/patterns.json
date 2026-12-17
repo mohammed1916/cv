@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Growing step lengths",
-      "text": "Walk the spiral with lengths 1,1,2,2,3,3 and so on.",
-      "subpatterns": []
+      "text": "The spiral moves east, south, west, north with step lengths one, one, two, two, three, three and so on. The length grows after every two turns.",
+      "subpatterns": [
+        {
+          "name": "Direction cycle",
+          "text": "Cycle through four direction vectors and increase the step count every second turn."
+        }
+      ]
     },
     {
       "name": "Bounds filter",
-      "text": "Walk outside the grid but record only in-bounds cells.",
+      "text": "The walk is allowed to leave the grid, but only positions inside the grid are recorded. The loop ends once every cell has been collected.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Spiral walk."
+      "name": "Simulate spiral",
+      "text": "Simulating the walk cell by cell is the natural approach once the movement rule is clear."
     },
     {
-      "name": "Steps",
-      "text": "Increase lengths."
+      "name": "Step-length schedule",
+      "text": "Increasing the run length after every two turns reproduces the expanding spiral exactly."
     },
     {
-      "name": "Filter",
-      "text": "Stay in bounds."
+      "name": "Filter in bounds",
+      "text": "Recording only in-grid cells while walking outside lets the spiral stay simple."
     }
   ]
 }

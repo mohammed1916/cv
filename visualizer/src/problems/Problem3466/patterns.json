@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3466",
+  "patterns": [
+    {
+      "name": "State-machine dynamic programming",
+      "text": "Track the best total ending at each mile for each lane and number of switches used, extending or starting fresh at every step.",
+      "subpatterns": [
+        {
+          "name": "Switch count dimension",
+          "text": "States record whether zero, one or two lane changes have happened."
+        },
+        {
+          "name": "Fresh start option",
+          "text": "A segment may begin at any mile, so each state also considers starting there."
+        }
+      ]
+    },
+    {
+      "name": "Kadane-style maximum",
+      "text": "Take the maximum value over all states and positions because the trip may end anywhere.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate segments and switch points",
+      "text": "Trying every segment with every switch pair is far too slow."
+    },
+    {
+      "name": "Add lane and switch states",
+      "text": "A small constant-size DP per mile captures every allowed path."
+    },
+    {
+      "name": "Roll the arrays",
+      "text": "Only the previous mile's states are needed, so memory becomes constant."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3464",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "The feasibility of keeping every chosen pair at least d apart is monotone in d, so bisect on d.",
+      "subpatterns": [
+        {
+          "name": "Greedy feasibility check",
+          "text": "From a starting point, repeatedly jump to the next point at least d further along the perimeter."
+        }
+      ]
+    },
+    {
+      "name": "Perimeter unrolling",
+      "text": "Map each boundary point to its distance along the square's perimeter so the problem becomes points on a circle.",
+      "subpatterns": [
+        {
+          "name": "Wrap-around condition",
+          "text": "The last chosen point must also stay at least d away from the first around the cycle."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Choosing k points by brute force is combinatorial."
+    },
+    {
+      "name": "Unroll to a line",
+      "text": "Converting to perimeter positions turns Manhattan spacing on the border into one-dimensional gaps."
+    },
+    {
+      "name": "Bisect with greedy jumps",
+      "text": "Binary searching d and checking each start with lower-bound jumps gives an efficient solution."
+    }
+  ]
+}

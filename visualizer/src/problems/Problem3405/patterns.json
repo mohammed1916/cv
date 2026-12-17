@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3405",
+  "patterns": [
+    {
+      "name": "Combinatorial counting",
+      "text": "Choose which adjacent positions repeat, then count the colour choices for the starting element and every change of value.",
+      "subpatterns": [
+        {
+          "name": "Binomial choice",
+          "text": "Pick the k matching positions among the n minus one gaps with a binomial coefficient."
+        },
+        {
+          "name": "Change factor",
+          "text": "Each non-matching gap has m minus one choices, contributing a power term."
+        }
+      ]
+    },
+    {
+      "name": "Modular arithmetic tools",
+      "text": "Precompute factorials and inverse factorials and use fast exponentiation so every term is computed under the modulus."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Dynamic programming by position",
+      "text": "A table over length and match count works but costs n times k time."
+    },
+    {
+      "name": "Spot the closed form",
+      "text": "Positions of matches are independent of values, giving binomial times m times a power."
+    },
+    {
+      "name": "Precompute factorials",
+      "text": "Factorials with modular inverses make each binomial a constant-time lookup."
+    }
+  ]
+}

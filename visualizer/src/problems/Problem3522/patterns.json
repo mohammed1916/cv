@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3522",
+  "patterns": [
+    {
+      "name": "Pointer simulation",
+      "text": "Follow instructions with an index, adding values or jumping by offsets until the pointer leaves the array or repeats.",
+      "subpatterns": [
+        {
+          "name": "Visited marks",
+          "text": "Mark each visited index so a revisit ends the process."
+        }
+      ]
+    },
+    {
+      "name": "Termination conditions",
+      "text": "Stopping on out-of-bounds or a repeated index guarantees the simulation finishes in linear steps."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Literal simulation",
+      "text": "Executing each instruction directly is the core idea."
+    },
+    {
+      "name": "Detect cycles",
+      "text": "A visited array prevents infinite loops by stopping at the first repeat."
+    }
+  ]
+}

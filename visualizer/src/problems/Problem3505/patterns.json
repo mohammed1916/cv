@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3505",
+  "patterns": [
+    {
+      "name": "Sliding window median cost",
+      "text": "The cheapest way to make a window equal is moving every element to its median, maintained with two balanced multisets as the window slides.",
+      "subpatterns": [
+        {
+          "name": "Two heaps with sums",
+          "text": "Keep the lower and upper halves together with their sums so the cost is computed in constant time."
+        }
+      ]
+    },
+    {
+      "name": "Non-overlapping interval DP",
+      "text": "Choose k disjoint windows with a DP where each state either skips an index or ends a window there and adds its precomputed cost.",
+      "subpatterns": [
+        {
+          "name": "Layered by count",
+          "text": "The table indexes how many windows have been placed and the current prefix length."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all placements",
+      "text": "Enumerating sets of windows and recomputing costs is exponential."
+    },
+    {
+      "name": "Median cost per window",
+      "text": "Sorting each window gives its cost but repeats work across overlapping windows."
+    },
+    {
+      "name": "Sliding balanced halves",
+      "text": "Maintaining two ordered halves with running sums yields every window cost in logarithmic updates."
+    },
+    {
+      "name": "Choose k windows with DP",
+      "text": "A take-or-skip DP over indices picks the k disjoint windows with minimum total cost."
+    }
+  ]
+}

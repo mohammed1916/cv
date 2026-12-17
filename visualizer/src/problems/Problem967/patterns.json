@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Digit DFS/BFS",
-      "text": "Extend numbers one digit at a time choosing last digit plus or minus k.",
-      "subpatterns": []
+      "text": "Build each number digit by digit, appending the last digit plus k or minus k whenever that stays within zero to nine.",
+      "subpatterns": [
+        {
+          "name": "Leading digit one to nine",
+          "text": "Start from digits one through nine so no number begins with zero."
+        },
+        {
+          "name": "Level-by-level BFS",
+          "text": "Expanding all numbers of one length at a time produces every valid number of length n."
+        }
+      ]
     },
     {
       "name": "Deduplicate k=0",
-      "text": "When k is zero both branches coincide; avoid duplicate output.",
-      "subpatterns": []
+      "text": "When k is zero both branches produce the same digit, so only one should be added to avoid duplicates.",
+      "subpatterns": [
+        {
+          "name": "Branch set",
+          "text": "Collect next digits in a set so identical branches merge automatically."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Enumerate numbers",
-      "text": "Check every number."
+      "text": "Checking every n-digit number for the difference rule is exponential in n and mostly wasted."
     },
     {
       "name": "Digit DFS",
-      "text": "Build valid digits step by step."
+      "text": "Generating only valid continuations from each prefix visits exactly the answers and nothing else."
     },
     {
       "name": "Handle k=0",
-      "text": "Avoid duplicate branches."
+      "text": "Merging the plus and minus branches when k is zero prevents each number from appearing twice."
     }
   ]
 }

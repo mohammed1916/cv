@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3269",
+  "patterns": [
+    {
+      "name": "Dynamic programming on two sequences",
+      "text": "Let the state be the smallest possible last value after assigning prefixes of both arrays, choosing the next number for either array.",
+      "subpatterns": [
+        {
+          "name": "State by prefix lengths",
+          "text": "dp[i][j] stores the minimal largest value after placing i entries of the first and j of the second."
+        }
+      ]
+    },
+    {
+      "name": "Parity-constrained next value",
+      "text": "From a current maximum, find the smallest larger number with the required parity, which is either one or two steps above.",
+      "subpatterns": [
+        {
+          "name": "Next with parity",
+          "text": "Add one, then add one more if the parity does not match."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all assignments",
+      "text": "Assigning every number by brute force grows exponentially."
+    },
+    {
+      "name": "Greedy per array",
+      "text": "Filling arrays independently ignores the shared distinctness constraint."
+    },
+    {
+      "name": "Two-index DP",
+      "text": "Building both arrays jointly with a shared maximum yields the optimal answer in quadratic time."
+    }
+  ]
+}

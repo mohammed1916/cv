@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3342",
+  "patterns": [
+    {
+      "name": "Dijkstra with waiting",
+      "text": "Arrival time is the later of the current time and the opening time, plus the move duration.",
+      "subpatterns": [
+        {
+          "name": "Parity-dependent cost",
+          "text": "Move cost alternates between one and two, determined by the parity of the cell coordinates or the step count."
+        }
+      ]
+    },
+    {
+      "name": "Implicit grid graph",
+      "text": "Expand the four neighbours on the fly and keep the best time per cell.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Unequal move costs and waiting break unweighted BFS."
+    },
+    {
+      "name": "Dijkstra with fixed cost",
+      "text": "Handles waiting but misses that moves alternate in duration."
+    },
+    {
+      "name": "Encode alternation",
+      "text": "Deriving the move cost from cell parity keeps one state per cell and gives correct shortest times."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3322",
+  "similar": [
+    {
+      "number": 3246,
+      "title": "Premier League Table Ranking",
+      "relation": "variation_of",
+      "pattern": "points-based league ranking"
+    },
+    {
+      "number": 1841,
+      "title": "League Statistics",
+      "relation": "similar_to",
+      "pattern": "aggregate match results into a standings table"
+    }
+  ]
+}

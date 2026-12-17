@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3212",
+  "patterns": [
+    {
+      "name": "Two-dimensional prefix sums",
+      "text": "Keep prefix counts of X and Y for every submatrix anchored at the top-left corner using inclusion-exclusion.",
+      "subpatterns": [
+        {
+          "name": "Balance encoding",
+          "text": "Treat X as +1 and Y as -1 so equal frequency means a zero prefix."
+        },
+        {
+          "name": "Separate X presence",
+          "text": "Track an X-count prefix too, since the submatrix must contain at least one X."
+        }
+      ]
+    },
+    {
+      "name": "Count qualifying corners",
+      "text": "Each bottom-right cell defines one anchored submatrix, counted when its balance is zero and it has an X.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each submatrix",
+      "text": "Counting characters inside each anchored rectangle from scratch is cubic or worse."
+    },
+    {
+      "name": "Prefix count tables",
+      "text": "Inclusion-exclusion over prefix sums gives each rectangle's counts in constant time."
+    },
+    {
+      "name": "Single pass",
+      "text": "Updating balance and X-count tables row by row answers in O(m n)."
+    }
+  ]
+}

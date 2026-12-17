@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Exclude same-face cards",
-      "text": "Numbers on both sides of one card can never be good.",
-      "subpatterns": []
+      "text": "A number shown on both faces of one card will always face up, so it can never be the chosen good number.",
+      "subpatterns": [
+        {
+          "name": "Forbidden set",
+          "text": "Collect values where front equals back into a set before considering candidates."
+        }
+      ]
     },
     {
       "name": "Minimum remaining",
-      "text": "Answer is the smallest number not excluded.",
+      "text": "Among all values on any face that are not forbidden, the smallest one is the answer, or zero if none exist.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try each number",
-      "text": "Check each candidate."
+      "text": "Checking every candidate against every card flip arrangement is unnecessary work."
     },
     {
       "name": "Exclude doubles",
-      "text": "Numbers on both faces are forbidden."
+      "text": "Realising only same-face cards block a value removes the need to simulate flips."
     },
     {
       "name": "Minimum",
-      "text": "Pick the smallest allowed."
+      "text": "Scanning all faces for the smallest unforbidden value finishes in linear time."
     }
   ]
 }

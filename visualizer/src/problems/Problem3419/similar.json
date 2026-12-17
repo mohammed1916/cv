@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3419",
+  "similar": [
+    {
+      "number": 1631,
+      "title": "Path With Minimum Effort",
+      "relation": "similar_to",
+      "pattern": "Binary search on the largest allowed edge"
+    }
+  ]
+}

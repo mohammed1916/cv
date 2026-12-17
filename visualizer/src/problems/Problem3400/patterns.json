@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3400",
+  "patterns": [
+    {
+      "name": "Try every shift",
+      "text": "Each right shift amount is tested by comparing the shifted first array against the second and counting equal positions.",
+      "subpatterns": [
+        {
+          "name": "Index arithmetic instead of copying",
+          "text": "Using modulo indexing avoids building a new rotated array for each shift."
+        }
+      ]
+    },
+    {
+      "name": "Track the best count",
+      "text": "The maximum match count over all shifts is kept, and all shifts must be tried since matches are not monotone."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rotate physically",
+      "text": "Building each rotation explicitly works but allocates repeatedly."
+    },
+    {
+      "name": "Modulo comparison",
+      "text": "Comparing with shifted indices gives quadratic time with no extra memory."
+    }
+  ]
+}

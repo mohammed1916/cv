@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3489",
+  "patterns": [
+    {
+      "name": "Per-element subset sum",
+      "text": "Each element is independent: it must equal a sum of chosen decrements from queries that cover it, which is a small subset-sum check.",
+      "subpatterns": [
+        {
+          "name": "Bitset of reachable sums",
+          "text": "Track reachable totals for each element as queries are applied in order."
+        }
+      ]
+    },
+    {
+      "name": "Earliest prefix",
+      "text": "Process queries in order and stop at the first index after which every element can reach exactly its value.",
+      "subpatterns": [
+        {
+          "name": "Binary search option",
+          "text": "Since feasibility is monotone in the prefix length, the prefix can also be found by binary search."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all query choices",
+      "text": "Choosing a subset of queries globally is exponential."
+    },
+    {
+      "name": "Decouple elements",
+      "text": "Because each element may use any covering query or not, feasibility splits by element."
+    },
+    {
+      "name": "Reachable sums DP",
+      "text": "A boolean subset-sum array per element updates in value-bound time for each covering query."
+    },
+    {
+      "name": "Stop at first success",
+      "text": "Scanning queries in order and checking all elements gives the minimal prefix."
+    }
+  ]
+}

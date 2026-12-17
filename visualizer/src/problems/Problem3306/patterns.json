@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3306",
+  "patterns": [
+    {
+      "name": "Exactly k as a difference of at-least counts",
+      "text": "The number of valid substrings with exactly k consonants equals those with at least k minus those with at least k plus one.",
+      "subpatterns": [
+        {
+          "name": "Monotone at-least window",
+          "text": "For each right end, the smallest valid window grows monotonically, so every earlier start also qualifies."
+        },
+        {
+          "name": "Count prefix starts",
+          "text": "Once the window from left to right is valid, all starts up to left contribute to the at-least count."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window with vowel frequency map",
+      "text": "A frequency map of vowels and a consonant counter let the left pointer shrink while the window remains valid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate substrings",
+      "text": "Quadratic enumeration works for the small version but times out here."
+    },
+    {
+      "name": "Direct exactly-k window",
+      "text": "A single window for exactly k is awkward because extra vowels can be added on either side without changing validity."
+    },
+    {
+      "name": "Difference of two at-least windows",
+      "text": "Two monotone sliding windows subtracted give the exact count in linear time."
+    }
+  ]
+}

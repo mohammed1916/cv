@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3215",
+  "patterns": [
+    {
+      "name": "Popcount parity",
+      "text": "The parity of set bits in a XOR equals the XOR of each operand's popcount parity, so only even/odd counts per array matter.",
+      "subpatterns": [
+        {
+          "name": "Count parities per array",
+          "text": "Store how many elements in each array have even or odd popcount."
+        }
+      ]
+    },
+    {
+      "name": "Combine counts by parity",
+      "text": "Sum products of counts over the parity combinations whose total parity is even.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Checking every triplet is cubic and infeasible for large arrays."
+    },
+    {
+      "name": "Reduce to parity",
+      "text": "Popcount parity is linear under XOR, so each value becomes one bit."
+    },
+    {
+      "name": "Multiply counts",
+      "text": "Four even-parity combinations of counts give the answer in linear time."
+    }
+  ]
+}

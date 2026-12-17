@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Sort and sweep",
-      "text": "Sort jobs and workers; keep best profit up to current ability.",
-      "subpatterns": []
+      "text": "Sort jobs by difficulty and workers by ability, then carry the best profit seen among jobs the current worker can do.",
+      "subpatterns": [
+        {
+          "name": "Running maximum",
+          "text": "The best profit is monotone in ability, so a single running maximum serves every later worker."
+        }
+      ]
     },
     {
       "name": "Two pointers",
-      "text": "Advance through jobs as ability increases.",
+      "text": "Advance a job pointer only forward as worker ability increases, so the total scan is linear after sorting.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try each job",
-      "text": "Check all jobs per worker."
+      "text": "Checking every job for every worker costs the product of their counts."
     },
     {
       "name": "Sort and sweep",
-      "text": "Sort jobs and workers."
+      "text": "Sorting both lists lets each worker reuse the progress made for weaker workers."
     },
     {
       "name": "Two pointers",
-      "text": "Carry best profit forward."
+      "text": "A forward-only job pointer with a carried maximum gives each worker's best profit in amortised constant time."
     }
   ]
 }

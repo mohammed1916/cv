@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3490",
+  "patterns": [
+    {
+      "name": "Digit DP over a range",
+      "text": "Count qualifying numbers up to a bound by walking digits with a tight flag, then subtract counts for the lower bound minus one.",
+      "subpatterns": [
+        {
+          "name": "State with sum and product",
+          "text": "Carry digit sum and digit product, which stay small enough to memoise in a map."
+        },
+        {
+          "name": "Leading zero flag",
+          "text": "Distinguish leading zeros so they do not multiply the product to zero."
+        }
+      ]
+    },
+    {
+      "name": "Divisibility check at the end",
+      "text": "At the last digit, the number qualifies if the product is divisible by the digit sum."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every number",
+      "text": "Iterating the whole range is far too slow for large bounds."
+    },
+    {
+      "name": "Prefix count difference",
+      "text": "Counting up to r and up to l minus one reduces the range to two bounded counts."
+    },
+    {
+      "name": "Memoised digit states",
+      "text": "Caching on position, sum, product and flags collapses repeated work."
+    }
+  ]
+}

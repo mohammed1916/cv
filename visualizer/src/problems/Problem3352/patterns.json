@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3352",
+  "patterns": [
+    {
+      "name": "Binary digit counting below a bound",
+      "text": "Walk the binary string and, whenever a one is replaced by zero, count the free suffix choices by popcount using binomial coefficients.",
+      "subpatterns": [
+        {
+          "name": "Tight-prefix enumeration",
+          "text": "At each set bit, fix the prefix, put zero there and let the remaining bits be chosen freely."
+        },
+        {
+          "name": "Combinatorial suffix count",
+          "text": "The number of suffixes with exactly j ones is a binomial coefficient of the remaining length."
+        }
+      ]
+    },
+    {
+      "name": "Precomputed reduction depth",
+      "text": "Since popcounts are small, precompute how many popcount steps each small value needs to reach one and accept those within k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every number",
+      "text": "Reducing each number below n directly is impossible because n can have hundreds of bits."
+    },
+    {
+      "name": "Group by popcount",
+      "text": "All numbers sharing a popcount reduce identically after one step, so only the popcount distribution matters."
+    },
+    {
+      "name": "Count popcounts with binomials",
+      "text": "Tight-prefix enumeration with binomial coefficients counts each popcount class in polynomial time."
+    }
+  ]
+}

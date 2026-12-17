@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3201",
+  "patterns": [
+    {
+      "name": "Parity state machine",
+      "text": "Every valid subsequence either keeps all adjacent sums even or all odd, so only the parity sequence matters.",
+      "subpatterns": [
+        {
+          "name": "All same parity",
+          "text": "Count evens and odds separately, since a sum of two equal parities is always even."
+        },
+        {
+          "name": "Alternating parity",
+          "text": "Greedily extend whenever the next element flips parity, counting the longest alternation."
+        }
+      ]
+    },
+    {
+      "name": "Take the best of a few cases",
+      "text": "Compute the candidate length for each of the three shapes and return the maximum, which covers every possible valid subsequence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsequences",
+      "text": "Enumerating subsequences proves correctness but is exponential and useless beyond tiny inputs."
+    },
+    {
+      "name": "Reduce to parity bits",
+      "text": "Replacing each value by its parity shows that only two adjacent-sum patterns can exist."
+    },
+    {
+      "name": "Greedy count per pattern",
+      "text": "One pass counts evens, odds and the longest alternating chain, giving a linear answer."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3459",
+  "patterns": [
+    {
+      "name": "Memoised directional DFS",
+      "text": "Track position, diagonal direction, whether a turn is still allowed and the expected next value, and cache the best length from each state.",
+      "subpatterns": [
+        {
+          "name": "Clockwise turn mapping",
+          "text": "The four diagonal directions are ordered so a single clockwise turn moves to the next index."
+        },
+        {
+          "name": "Alternating value sequence",
+          "text": "After the starting one, the expected cell values alternate between two and zero."
+        }
+      ]
+    },
+    {
+      "name": "Start from every one",
+      "text": "Launch the search in all four diagonal directions from each cell containing one and keep the maximum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force segments",
+      "text": "Enumerating every start, direction and turn point repeats long walks and is too slow."
+    },
+    {
+      "name": "Memoise continuation",
+      "text": "Caching by cell, direction and turn flag makes each state computed once."
+    },
+    {
+      "name": "Bottom-up arrays",
+      "text": "Precomputing straight run lengths per direction can replace recursion for very large grids."
+    }
+  ]
+}

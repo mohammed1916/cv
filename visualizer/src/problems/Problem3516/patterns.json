@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3516",
+  "patterns": [
+    {
+      "name": "Absolute distance comparison",
+      "text": "Compare how far each person is from the target and report whoever is strictly closer.",
+      "subpatterns": [
+        {
+          "name": "Tie outcome",
+          "text": "Equal distances produce the dedicated tie result instead of a person."
+        }
+      ]
+    },
+    {
+      "name": "Constant-time branching",
+      "text": "Only three outcomes exist, so a couple of comparisons decide the answer without loops."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute both distances",
+      "text": "Take absolute differences to the target for both people."
+    },
+    {
+      "name": "Branch on comparison",
+      "text": "Return the closer person or the tie value when distances match."
+    }
+  ]
+}

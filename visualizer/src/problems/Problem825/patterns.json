@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Count by age",
-      "text": "Ages are bounded; count pairs over age buckets.",
-      "subpatterns": []
+      "text": "Ages lie in a small range, so count people per age and evaluate pairs of ages instead of pairs of people.",
+      "subpatterns": [
+        {
+          "name": "Same-age pairs",
+          "text": "When both ages are equal, count ordered pairs as c times c minus one."
+        }
+      ]
     },
     {
       "name": "Prefix sums",
-      "text": "Range counts give valid partners quickly.",
+      "text": "Prefix sums over age counts give how many people fall in the valid partner range for each age in constant time.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Compare pairs",
-      "text": "Check every person pair."
+      "text": "Checking every ordered pair of people is quadratic in population size."
     },
     {
       "name": "Count by age",
-      "text": "Group equal ages."
+      "text": "Bucketing by age reduces the work to pairs of ages weighted by their counts."
     },
     {
       "name": "Prefix sums",
-      "text": "Count valid age ranges."
+      "text": "Prefix sums over the buckets count every valid range in one lookup per age."
     }
   ]
 }

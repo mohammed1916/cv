@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "DFS reachability",
-      "text": "Visit rooms using collected keys.",
-      "subpatterns": []
+      "text": "Start from room zero and repeatedly enter any room whose key has been collected, exploring like a graph search.",
+      "subpatterns": [
+        {
+          "name": "Iterative stack",
+          "text": "Push keys found in each room onto a stack to avoid recursion depth limits."
+        },
+        {
+          "name": "BFS alternative",
+          "text": "A queue works equally well because only reachability matters, not order."
+        }
+      ]
     },
     {
       "name": "Visited set",
-      "text": "All rooms visited means success.",
-      "subpatterns": []
+      "text": "Mark rooms as soon as they are entered so they are never processed twice, then compare the visited count with the room total.",
+      "subpatterns": [
+        {
+          "name": "Count check",
+          "text": "Success means the number of visited rooms equals the number of rooms."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Explore rooms",
-      "text": "Use DFS."
+      "text": "Modelling keys as edges turns the question into whether every node is reachable from room zero."
     },
     {
       "name": "Visited set",
-      "text": "Avoid revisits."
+      "text": "Marking entered rooms stops repeated work and lets a single count decide the answer."
     }
   ]
 }

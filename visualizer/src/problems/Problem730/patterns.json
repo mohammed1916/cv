@@ -4,32 +4,50 @@
   "patterns": [
     {
       "name": "Interval DP",
-      "text": "Count distinct palindromes inside s[i..j] by the outer character choice.",
+      "text": "Count distinct palindromic subsequences inside every substring range by deciding which letter forms the outer pair.",
       "subpatterns": [
         {
           "name": "Range by outer letter",
-          "text": "Split counts by which letter bounds the subsequence."
+          "text": "Split counts by which of the four letters bounds the subsequence so distinctness is tracked per letter."
+        },
+        {
+          "name": "Inner occurrence search",
+          "text": "Locate the first and last inner copies of the boundary letter to decide which correction case applies."
         }
       ]
     },
     {
       "name": "Duplicate correction",
-      "text": "Use inner occurrences of the same letter to subtract double counts.",
+      "text": "When the ends match, use the inner occurrences of the same letter to subtract palindromes that would otherwise be counted twice.",
+      "subpatterns": [
+        {
+          "name": "Zero, one or many inner copies",
+          "text": "No inner copy adds two new palindromes, one copy adds one, and two or more require subtracting the doubly counted middle range."
+        }
+      ]
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Reduce every count modulo the large prime and add the modulus after subtractions so intermediate values never go negative.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Enumerate subsequences",
-      "text": "Listing them all is exponential."
+      "text": "Listing every subsequence is exponential and also needs a set to remove duplicates."
     },
     {
-      "name": "Interval DP",
-      "text": "Count over ranges using matching end characters."
+      "name": "Range DP on ends",
+      "text": "Define the count over each substring and combine results from smaller ranges when the end characters differ."
     },
     {
-      "name": "Fix duplicates",
-      "text": "Subtract inner counts when the same letter appears inside."
+      "name": "Matching-end cases",
+      "text": "When ends match, branch on how many inner copies of that letter exist to avoid double counting."
+    },
+    {
+      "name": "Modular bottom-up table",
+      "text": "Fill the table by increasing length with modular corrections for a quadratic time solution."
     }
   ]
 }

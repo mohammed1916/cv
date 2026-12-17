@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3298",
+  "patterns": [
+    {
+      "name": "Linear sliding window",
+      "text": "Use the same coverage window but keep updates O(1) so the long input finishes in linear time.",
+      "subpatterns": [
+        {
+          "name": "Deficit counter",
+          "text": "A single counter of unmet letters avoids rescanning the alphabet."
+        }
+      ]
+    },
+    {
+      "name": "Count by left end",
+      "text": "For each left end the smallest valid right end makes all longer substrings valid."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Part I approach",
+      "text": "Alphabet scans per step may be too slow at this size."
+    },
+    {
+      "name": "Deficit counter",
+      "text": "Tracking unmet letters keeps each move constant time."
+    }
+  ]
+}

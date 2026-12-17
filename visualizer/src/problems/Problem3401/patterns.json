@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3401",
+  "patterns": [
+    {
+      "name": "Recursive CTE walk",
+      "text": "Start a recursive query at every giver and repeatedly join to the person they give to, carrying the path and running totals.",
+      "subpatterns": [
+        {
+          "name": "Path tracking",
+          "text": "Keep the visited chain as text or an array so the recursion stops when it returns to the start."
+        },
+        {
+          "name": "Cycle closure",
+          "text": "Accept a row only when the next receiver equals the original starting giver."
+        }
+      ]
+    },
+    {
+      "name": "Cycle deduplication",
+      "text": "Each cycle is discovered once from every member, so keep only the version that starts at its smallest member before ranking."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Follow one chain by hand",
+      "text": "Joining the table to itself a fixed number of times only works when the cycle length is known in advance."
+    },
+    {
+      "name": "Recurse until return",
+      "text": "A recursive CTE follows chains of any length and records when the walk reaches its start again."
+    },
+    {
+      "name": "Keep one copy per cycle",
+      "text": "Filtering by the minimum member removes rotations so totals and lengths are counted once."
+    },
+    {
+      "name": "Rank the cycles",
+      "text": "A window rank over length and total value then assigns the final chain identifiers."
+    }
+  ]
+}

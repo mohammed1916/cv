@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3204",
+  "patterns": [
+    {
+      "name": "Bitwise aggregation in SQL",
+      "text": "Use aggregate bitwise functions such as BIT_AND and BIT_OR over the permissions column to compute common and any-held permissions.",
+      "subpatterns": [
+        {
+          "name": "Bitwise AND aggregate",
+          "text": "Combining all rows with AND keeps only bits every user holds."
+        },
+        {
+          "name": "Bitwise OR aggregate",
+          "text": "Combining all rows with OR keeps bits held by at least one user."
+        }
+      ]
+    },
+    {
+      "name": "Single-row summary output",
+      "text": "Aggregating without GROUP BY collapses the whole table into one result row with both computed columns named as required.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Decode bits manually",
+      "text": "Splitting each permission integer into separate flags works but is verbose and error-prone in SQL."
+    },
+    {
+      "name": "Use aggregate bit functions",
+      "text": "Built-in BIT_AND and BIT_OR fold all rows in one pass and return integers directly."
+    }
+  ]
+}

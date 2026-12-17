@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3362",
+  "patterns": [
+    {
+      "name": "Greedy sweep with a max-heap",
+      "text": "Scan indices left to right, pushing query ends that start here into a max-heap and taking the farthest-reaching ones only when coverage is short.",
+      "subpatterns": [
+        {
+          "name": "Prefer the farthest end",
+          "text": "A query extending further right helps more future indices, so it is chosen first."
+        }
+      ]
+    },
+    {
+      "name": "Difference array for active decrements",
+      "text": "Chosen queries are recorded with an end marker so the current coverage is maintained in amortised constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets of queries",
+      "text": "Removing every subset is exponential."
+    },
+    {
+      "name": "Greedy by reach",
+      "text": "When an index needs coverage, using the available query with the farthest end is never worse."
+    },
+    {
+      "name": "Heap plus difference array",
+      "text": "A heap selects queries and a difference array tracks coverage, giving an n log n solution."
+    }
+  ]
+}

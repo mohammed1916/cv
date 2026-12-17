@@ -4,28 +4,46 @@
   "patterns": [
     {
       "name": "Distinct-songs DP",
-      "text": "State is length and number of distinct songs used.",
+      "text": "Let the state be the playlist length and the number of distinct songs used so far.",
       "subpatterns": [
         {
           "name": "Distinct-songs table",
-          "text": "Rows by length, columns by distinct songs used."
+          "text": "Rows by length and columns by distinct songs used, filled from shorter playlists."
+        },
+        {
+          "name": "New song transition",
+          "text": "Adding an unused song multiplies by the number of songs not yet played."
         }
       ]
     },
     {
       "name": "Cooldown factor",
-      "text": "Replaying is allowed only from songs older than k.",
+      "text": "Replaying is allowed only for songs not among the last k played, giving a factor of used songs minus k.",
+      "subpatterns": [
+        {
+          "name": "Floor at zero",
+          "text": "When fewer than k songs are used, no replay is possible."
+        }
+      ]
+    },
+    {
+      "name": "Modular counting",
+      "text": "Take results modulo the prime at each step to keep counts bounded.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All playlists."
+      "name": "Enumerate playlists",
+      "text": "Generating all playlists is exponential."
     },
     {
-      "name": "DP",
-      "text": "Track songs."
+      "name": "Recursion on length and distinct",
+      "text": "Defining the count by length and songs used captures all needed state."
+    },
+    {
+      "name": "Bottom-up DP",
+      "text": "Filling the table with new-song and replay transitions under modulo gives the answer in goal times n."
     }
   ]
 }

@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Max minus min",
-      "text": "Only the extremes matter.",
-      "subpatterns": []
+      "text": "Only the largest and smallest values matter, because every other value can be moved within their range.",
+      "subpatterns": [
+        {
+          "name": "Single scan",
+          "text": "Find the maximum and minimum in one pass without sorting."
+        }
+      ]
     },
     {
       "name": "Clamp gap",
-      "text": "Each side can move k, so the result is the gap minus 2k floored at zero.",
-      "subpatterns": []
+      "text": "Each value can move by up to k, so the result is the gap minus 2k, floored at zero when the ranges overlap.",
+      "subpatterns": [
+        {
+          "name": "Zero floor",
+          "text": "When the adjusted ranges overlap, all values can meet and the answer is zero."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Compute",
-      "text": "Max minus min."
+      "name": "Try adjustments",
+      "text": "Trying different shifts for each value is exponential and unnecessary."
     },
     {
-      "name": "Clamp",
-      "text": "Adjust gap."
+      "name": "Focus on extremes",
+      "text": "Realising only the maximum and minimum constrain the score reduces the problem to two numbers."
+    },
+    {
+      "name": "Clamp the gap",
+      "text": "Subtracting 2k from the gap and flooring at zero gives the answer in constant time after the scan."
     }
   ]
 }

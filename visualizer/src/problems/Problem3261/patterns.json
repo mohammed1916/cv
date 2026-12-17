@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3261",
+  "patterns": [
+    {
+      "name": "Leftmost valid start per index",
+      "text": "A two-pointer pass records, for every right end, the furthest-left start that keeps the substring valid.",
+      "subpatterns": [
+        {
+          "name": "Monotone left pointer",
+          "text": "The left boundary never moves backward as the right end advances."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums with binary search",
+      "text": "For a query, binary search where the recorded left start enters the range, then sum fully contained parts in closed form and the rest from prefix sums.",
+      "subpatterns": [
+        {
+          "name": "Split point",
+          "text": "Indices whose left bound is below the query start contribute a simple arithmetic series."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-query sliding window",
+      "text": "Rerunning the window for each query is too slow with many queries."
+    },
+    {
+      "name": "Precompute left bounds",
+      "text": "One pass gives the left limit for each right end."
+    },
+    {
+      "name": "Split with binary search and prefix sums",
+      "text": "Answering each query in logarithmic time handles the full query load."
+    }
+  ]
+}

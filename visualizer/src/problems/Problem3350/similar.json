@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3350",
+  "similar": [
+    {
+      "number": 3349,
+      "title": "Adjacent Increasing Subarrays Detection I",
+      "relation": "variation_of",
+      "pattern": "the decision version for a fixed k"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3271",
+  "similar": [
+    {
+      "number": 2138,
+      "title": "Divide a String Into Groups of Size k",
+      "relation": "similar_to",
+      "pattern": "split a string into fixed-size chunks"
+    }
+  ]
+}

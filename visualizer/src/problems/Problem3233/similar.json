@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3233",
+  "similar": [
+    {
+      "number": 1952,
+      "title": "Three Divisors",
+      "relation": "similar_to",
+      "pattern": "exactly three divisors means square of a prime"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "sieve of Eratosthenes"
+    }
+  ]
+}

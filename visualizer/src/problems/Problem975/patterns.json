@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Sorted next-jump via stack",
-      "text": "Sort indices by value and use a monotonic stack to find each jump target.",
-      "subpatterns": []
+      "text": "Sort indices by value, then sweep with a monotonic stack to find for each index the smallest larger-or-equal target to its right, and similarly the largest smaller-or-equal.",
+      "subpatterns": [
+        {
+          "name": "Ties by index",
+          "text": "Sorting by value then index ensures equal values jump to the nearest right position."
+        },
+        {
+          "name": "Ordered map alternative",
+          "text": "Scanning from the right with a sorted map gives ceiling and floor lookups directly."
+        }
+      ]
     },
     {
       "name": "Backward reachability DP",
-      "text": "Track whether odd and even jumps from each index reach the end.",
-      "subpatterns": []
+      "text": "Process indices from right to left, marking whether an odd jump and whether an even jump from each index can reach the end.",
+      "subpatterns": [
+        {
+          "name": "Alternating states",
+          "text": "odd[i] depends on even at its odd target, and even[i] on odd at its even target."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate jumps",
-      "text": "Repeated scans."
+      "text": "Simulating jumps from every start with linear scans for targets costs quadratic time or more."
     },
     {
       "name": "Next jump",
-      "text": "Use sorted stacks."
+      "text": "Precomputing each index's odd and even target with sorting and a stack removes the repeated searches."
     },
     {
       "name": "Reachability DP",
-      "text": "Fill backwards."
+      "text": "Filling odd and even reachability backwards answers every start in one pass, counting good starts."
     }
   ]
 }

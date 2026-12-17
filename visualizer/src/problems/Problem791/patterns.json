@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Counting by order",
-      "text": "Count characters, emit in the given order, then append the rest.",
-      "subpatterns": []
+      "text": "Count each character of the string, emit them following the given order, then append characters that the order does not mention.",
+      "subpatterns": [
+        {
+          "name": "Frequency array",
+          "text": "A 26-entry count array replaces any sorting."
+        }
+      ]
     },
     {
       "name": "Rank-key sort",
-      "text": "Alternatively sort by each character's rank.",
+      "text": "Alternatively sort characters by their rank in the order string, giving unmentioned characters any fixed rank.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Custom comparator",
-      "text": "Sort by order rank."
+      "text": "Sorting by each character's order rank is correct but costs a logarithmic factor."
     },
     {
       "name": "Count and emit",
-      "text": "Count letters and output them in the given order."
+      "text": "Counting letters and writing them out in order rank produces the result in linear time."
     }
   ]
 }

@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Postorder state machine",
-      "text": "Each node reports covered, has camera, or needs coverage to its parent.",
-      "subpatterns": []
+      "text": "Each node returns one of three states to its parent: covered without camera, holding a camera, or still needing coverage.",
+      "subpatterns": [
+        {
+          "name": "Three-state return",
+          "text": "Children are resolved first, so a parent sees both child states before deciding its own."
+        },
+        {
+          "name": "Root fix-up",
+          "text": "If the root still needs coverage after the traversal, add one final camera there."
+        }
+      ]
     },
     {
       "name": "Greedy at leaves parent",
-      "text": "Place cameras at parents of uncovered leaves, never on leaves.",
-      "subpatterns": []
+      "text": "Never put a camera on a leaf; placing it on the leaf's parent covers at least as many nodes, so cameras go wherever a child needs coverage.",
+      "subpatterns": [
+        {
+          "name": "Null as covered",
+          "text": "Treating missing children as covered keeps leaves in the needs-coverage state."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Place cameras greedily",
-      "text": "Top-down choices are hard."
+      "text": "Choosing camera spots top-down is hard because a node's best choice depends on its unseen subtree."
     },
     {
       "name": "Postorder states",
-      "text": "Return covered, camera or needs-cover."
+      "text": "Returning covered, camera or needs-cover from each subtree lets every parent decide with full child information."
     },
     {
       "name": "Greedy at parents",
-      "text": "Place a camera when a child needs one."
+      "text": "Placing a camera exactly when a child needs one, and fixing the root last, yields the minimum count."
     }
   ]
 }

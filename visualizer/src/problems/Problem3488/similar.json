@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3488",
+  "similar": [
+    {
+      "number": 2121,
+      "title": "Intervals Between Identical Elements",
+      "relation": "similar_to",
+      "pattern": "group indices by equal value"
+    }
+  ]
+}

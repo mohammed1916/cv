@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3444",
+  "patterns": [
+    {
+      "name": "Bitmask DP",
+      "text": "The state is the set of targets already covered, and each number can cover a subset of them.",
+      "subpatterns": [
+        {
+          "name": "LCM per subset",
+          "text": "Raising a number to the next multiple of a subset's lcm covers every target in that subset."
+        }
+      ]
+    },
+    {
+      "name": "Precompute subset costs",
+      "text": "For each number and subset, the increment to the next multiple of the lcm is computed once."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Assign targets individually",
+      "text": "Treating targets independently misses shared multiples."
+    },
+    {
+      "name": "Subset LCMs",
+      "text": "Computing lcm per subset captures one number satisfying several targets."
+    },
+    {
+      "name": "DP over masks",
+      "text": "Processing numbers with a mask DP gives the minimum total increments."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3321",
+  "patterns": [
+    {
+      "name": "Two ordered sets with a running sum",
+      "text": "A top set holds the best x (frequency, value) pairs and a rest set holds the others, with the top sum updated on every move.",
+      "subpatterns": [
+        {
+          "name": "Rebalance after updates",
+          "text": "After each change, move the best of the rest into the top or the worst of the top out until the top holds x elements."
+        },
+        {
+          "name": "Update by remove and reinsert",
+          "text": "Changing a value's frequency means removing its old pair and inserting the new pair."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window frequency map",
+      "text": "A hash map tracks frequencies so each window step changes just two values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort each window",
+      "text": "Ranking frequencies per window is too slow for large inputs."
+    },
+    {
+      "name": "Slide the frequency map",
+      "text": "Maintaining counts incrementally is cheap but ranking is still the bottleneck."
+    },
+    {
+      "name": "Balanced top and rest sets",
+      "text": "Two ordered sets with a running sum give logarithmic updates per step."
+    }
+  ]
+}

@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Two pointers by parity",
-      "text": "One pointer walks even slots, another odd slots, swapping misplaced pairs.",
-      "subpatterns": []
+      "text": "One pointer walks even slots and another walks odd slots, swapping whenever both find misplaced values.",
+      "subpatterns": [
+        {
+          "name": "Advance to misplaced",
+          "text": "Each pointer jumps by two until it sits on a wrong-parity value."
+        }
+      ]
     },
     {
       "name": "In place",
-      "text": "No extra storage.",
+      "text": "The swaps happen inside the input array, so no extra storage is needed beyond two indices.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "By parity."
+      "name": "Split into buckets",
+      "text": "Collecting evens and odds into lists and interleaving them uses linear extra space."
     },
     {
-      "name": "Two pointers",
-      "text": "Swap."
+      "name": "Fix even slots",
+      "text": "Scanning even slots and searching for an odd-slot partner works but can rescan."
+    },
+    {
+      "name": "Two parity pointers",
+      "text": "Pairing an even-slot pointer with an odd-slot pointer fixes every mismatch in one pass."
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3463",
+  "patterns": [
+    {
+      "name": "Binomial coefficient weights",
+      "text": "After n minus two reductions, each final digit is a sum of original digits weighted by binomial coefficients, taken modulo ten.",
+      "subpatterns": [
+        {
+          "name": "Lucas theorem modulo primes",
+          "text": "Binomials modulo two and five are computed digit by digit in their bases."
+        },
+        {
+          "name": "Chinese remainder combination",
+          "text": "Combine the results modulo two and five into a value modulo ten."
+        }
+      ]
+    },
+    {
+      "name": "Difference of two weighted sums",
+      "text": "Compare the two final digits by computing both weighted sums, which differ only by a one-position shift.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate rounds",
+      "text": "Repeated adjacent sums are quadratic and too slow for long strings."
+    },
+    {
+      "name": "Use Pascal weights",
+      "text": "Recognising binomial weights reduces the work to one pass per final digit."
+    },
+    {
+      "name": "Handle non-prime modulus",
+      "text": "Ten is not prime, so Lucas modulo two and five plus recombination is needed instead of modular inverses."
+    }
+  ]
+}

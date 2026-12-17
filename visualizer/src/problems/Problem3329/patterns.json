@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3329",
+  "patterns": [
+    {
+      "name": "Sliding window with complement counting",
+      "text": "For each right end, find the smallest left boundary where some character reaches k, and every earlier start also qualifies.",
+      "subpatterns": [
+        {
+          "name": "Count by left starts",
+          "text": "Once the window becomes valid, add the number of start positions to its left."
+        }
+      ]
+    },
+    {
+      "name": "Frequency array maintenance",
+      "text": "A 26-entry counter updated on every expansion and contraction tracks whether any character has reached k occurrences.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all substrings",
+      "text": "Counting every substring directly is quadratic and too slow for the large version."
+    },
+    {
+      "name": "Use monotonic validity",
+      "text": "A valid substring stays valid when extended, so a two-pointer window applies."
+    },
+    {
+      "name": "Count starts at once",
+      "text": "Adding the left pointer index per step counts all valid substrings in linear time."
+    }
+  ]
+}

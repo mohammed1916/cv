@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3232",
+  "patterns": [
+    {
+      "name": "Partition sums",
+      "text": "Split the numbers into single-digit and double-digit groups and compare their sums.",
+      "subpatterns": [
+        {
+          "name": "Two totals",
+          "text": "Accumulate both totals in one pass by checking whether each value is below ten."
+        }
+      ]
+    },
+    {
+      "name": "Strict inequality check",
+      "text": "Alice wins when either group sum differs from the other, since she can pick the larger group; only equal sums lose."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try both choices",
+      "text": "Compute Alice's total and Bob's total for each choice separately."
+    },
+    {
+      "name": "Symmetry",
+      "text": "Note that one choice wins exactly when the two group sums are not equal."
+    },
+    {
+      "name": "One-pass compare",
+      "text": "Sum both groups once and return whether they differ."
+    }
+  ]
+}

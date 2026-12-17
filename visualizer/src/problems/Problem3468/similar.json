@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3468",
+  "similar": [
+    {
+      "number": 2145,
+      "title": "Count the Hidden Sequences",
+      "relation": "similar_to",
+      "pattern": "fixed differences with bounded values"
+    }
+  ]
+}

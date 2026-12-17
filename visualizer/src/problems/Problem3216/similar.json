@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3216",
+  "similar": [
+    {
+      "number": 670,
+      "title": "Maximum Swap",
+      "relation": "similar_to",
+      "pattern": "one swap chosen greedily for best order"
+    }
+  ]
+}

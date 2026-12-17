@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3507",
+  "patterns": [
+    {
+      "name": "Direct simulation",
+      "text": "Repeatedly find the adjacent pair with the smallest sum, replace it with its sum, and count steps until the array is non-decreasing.",
+      "subpatterns": [
+        {
+          "name": "Leftmost tie-break",
+          "text": "When several pairs share the minimum sum, the leftmost one is merged."
+        }
+      ]
+    },
+    {
+      "name": "Sortedness check",
+      "text": "After each merge, scan the array to test whether it is already non-decreasing, stopping immediately when it is."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check before merging",
+      "text": "An already sorted array needs zero operations, so test first."
+    },
+    {
+      "name": "Rebuild after each merge",
+      "text": "Replacing the pair and rescanning is quadratic but fine for small arrays."
+    },
+    {
+      "name": "Respect the tie rule",
+      "text": "Choosing the leftmost minimal pair keeps the simulation faithful to the defined process."
+    }
+  ]
+}

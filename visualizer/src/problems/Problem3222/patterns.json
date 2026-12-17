@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3222",
+  "patterns": [
+    {
+      "name": "Forced-move counting",
+      "text": "Each turn must take exactly one 75 coin and four 10 coins, so the number of turns is min(x, y // 4).",
+      "subpatterns": [
+        {
+          "name": "Bottleneck resource",
+          "text": "Whichever coin type runs out first decides how many turns occur."
+        }
+      ]
+    },
+    {
+      "name": "Parity decides the winner",
+      "text": "Alice wins when the number of possible turns is odd, otherwise Bob wins.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate turns",
+      "text": "Looping while coins remain works and is easy to verify."
+    },
+    {
+      "name": "Closed form",
+      "text": "Computing the turn count directly gives a constant-time answer."
+    }
+  ]
+}

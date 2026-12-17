@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3508",
+  "patterns": [
+    {
+      "name": "FIFO queue with dedup set",
+      "text": "Store packets in arrival order in a queue and keep a set of their tuples so duplicates are rejected and eviction drops the oldest.",
+      "subpatterns": [
+        {
+          "name": "Capacity eviction",
+          "text": "When the memory limit is hit, the front packet is removed from both the queue and the set."
+        }
+      ]
+    },
+    {
+      "name": "Per-destination timestamp lists",
+      "text": "Keep sorted timestamp lists per destination and count packets in a time range with binary search.",
+      "subpatterns": [
+        {
+          "name": "Lazy front pointer",
+          "text": "Track how many timestamps have been forwarded so removals from the front are constant time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Single list scans",
+      "text": "Scanning one list for duplicates and counts is linear per call."
+    },
+    {
+      "name": "Hash set for duplicates",
+      "text": "A tuple set makes duplicate detection constant time."
+    },
+    {
+      "name": "Indexed timestamp lists",
+      "text": "Per-destination sorted lists with binary search answer range counts in logarithmic time."
+    }
+  ]
+}

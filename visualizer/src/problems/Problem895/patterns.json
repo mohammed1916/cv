@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Frequency stacks",
-      "text": "Keep a stack per frequency level.",
-      "subpatterns": []
+      "text": "Keep a map from frequency level to a stack of values that reached that level. A value with frequency f appears in every stack from one to f.",
+      "subpatterns": [
+        {
+          "name": "Push into level",
+          "text": "Each push increments the value's count and pushes it onto the stack for the new count."
+        }
+      ]
     },
     {
       "name": "Track max frequency",
-      "text": "Pop from the highest frequency stack and lower it when empty.",
+      "text": "Pop from the stack at the current maximum frequency, which returns the most recent most-frequent value. When that stack empties, lower the maximum by one.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Track counts",
-      "text": "Frequency map."
+      "name": "Scan on pop",
+      "text": "Searching all values for the most frequent and most recent on each pop is linear per operation."
     },
     {
-      "name": "Stacks",
-      "text": "Per frequency."
+      "name": "Frequency map",
+      "text": "Counting occurrences per value tells which frequency is highest but not recency."
+    },
+    {
+      "name": "Stacks per frequency",
+      "text": "Keeping a stack per level breaks ties by recency and makes every operation constant time."
     }
   ]
 }

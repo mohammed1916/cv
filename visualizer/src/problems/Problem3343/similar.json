@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3343",
+  "similar": [
+    {
+      "number": 3340,
+      "title": "Check Balanced String",
+      "relation": "similar_to",
+      "pattern": "the same even-odd digit sum balance"
+    }
+  ]
+}

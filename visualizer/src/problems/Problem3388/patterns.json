@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3388",
+  "patterns": [
+    {
+      "name": "Longest common prefix table",
+      "text": "A quadratic table of LCP lengths between suffixes lets any prefix check between adjacent parts be answered in constant time.",
+      "subpatterns": [
+        {
+          "name": "Bottom-up LCP fill",
+          "text": "Each entry is one plus the entry diagonally after it when the two elements match."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate split points",
+      "text": "Two cut positions define the three parts, and the split is counted when either the first part prefixes the second or the second prefixes the third.",
+      "subpatterns": [
+        {
+          "name": "Length guard",
+          "text": "A part can be a prefix only when it is not longer than the part it should start."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare slices directly",
+      "text": "Checking each split by slicing costs linear time per split, giving cubic work."
+    },
+    {
+      "name": "Precompute LCP",
+      "text": "The LCP table makes each prefix test a single lookup."
+    },
+    {
+      "name": "Count with the OR rule",
+      "text": "Evaluating both conditions per split pair without double counting gives quadratic total time."
+    }
+  ]
+}

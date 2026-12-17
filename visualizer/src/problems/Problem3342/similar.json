@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3342",
+  "similar": [
+    {
+      "number": 3341,
+      "title": "Find Minimum Time to Reach Last Room I",
+      "relation": "variation_of",
+      "pattern": "same waiting model with unit moves"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3340",
+  "patterns": [
+    {
+      "name": "Alternating index sums",
+      "text": "Add digits at even indices to one total and odd indices to another in a single scan.",
+      "subpatterns": [
+        {
+          "name": "Signed sum",
+          "text": "Equivalently add and subtract alternately and check the result is zero."
+        }
+      ]
+    },
+    {
+      "name": "Digit character conversion",
+      "text": "Convert each character to its numeric value before summing rather than using character codes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build two lists",
+      "text": "Splitting digits into two separate lists then summing works but uses extra memory."
+    },
+    {
+      "name": "Single signed pass",
+      "text": "Accumulating a signed sum in one pass answers with constant extra space."
+    }
+  ]
+}

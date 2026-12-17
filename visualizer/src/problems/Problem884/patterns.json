@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Combined word count",
-      "text": "Count words across both sentences together.",
-      "subpatterns": []
+      "text": "Split both sentences and count every word in one shared frequency map. A word uncommon to the pair is exactly one that appears once across both sentences together.",
+      "subpatterns": [
+        {
+          "name": "Shared map",
+          "text": "Counting both sentences together avoids separate per-sentence checks."
+        }
+      ]
     },
     {
       "name": "Keep count one",
-      "text": "Words seen exactly once overall are the answer.",
+      "text": "Filter the map for words with frequency one. Words repeated within a single sentence are excluded automatically because their count exceeds one.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Split",
-      "text": "Count words."
+      "name": "Check each word pairwise",
+      "text": "Testing each word against both sentences separately is correct but needs repeated scans."
     },
     {
-      "name": "Filter",
-      "text": "Keep unique."
+      "name": "Count words together",
+      "text": "One frequency map over both sentences captures every occurrence at once."
+    },
+    {
+      "name": "Filter singletons",
+      "text": "Selecting the words whose count is exactly one produces the answer directly."
     }
   ]
 }

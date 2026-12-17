@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "Stack of depth scores",
-      "text": "Push a fresh score when opening and fold the inner score into the parent on closing.",
-      "subpatterns": []
+      "text": "Push a fresh score when an opening bracket appears and, on closing, fold the inner score into the parent as either one or double the inner value.",
+      "subpatterns": [
+        {
+          "name": "Empty pair rule",
+          "text": "A closing bracket with an empty inner score contributes exactly one to its parent."
+        },
+        {
+          "name": "Doubling rule",
+          "text": "A closing bracket with a positive inner score doubles that score before adding it upward."
+        }
+      ]
     },
     {
       "name": "Depth counting",
-      "text": "Each innermost pair contributes a power of two based on its nesting depth.",
-      "subpatterns": []
+      "text": "Each innermost pair contributes a power of two determined by its nesting depth, so the total is a sum over those core pairs.",
+      "subpatterns": [
+        {
+          "name": "Constant-space scan",
+          "text": "Track current depth and add two to that depth whenever an open bracket is immediately closed."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Parse nested pairs."
+      "name": "Recursive parsing",
+      "text": "Splitting the string into balanced groups and recursing is clear but repeatedly scans the same substrings."
     },
     {
-      "name": "Stack depth",
-      "text": "Accumulate scores."
+      "name": "Stack of scores",
+      "text": "A stack lets one left-to-right pass combine inner scores into their parents."
+    },
+    {
+      "name": "Count core pairs by depth",
+      "text": "Noticing that only innermost pairs matter reduces the work to a depth counter and constant memory."
     }
   ]
 }

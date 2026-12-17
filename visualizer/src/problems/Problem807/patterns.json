@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Row and column maxima",
-      "text": "Precompute both; each cell may rise to the smaller of its two maxima.",
-      "subpatterns": []
+      "text": "Precompute the maximum of each row and each column; a cell may rise to the smaller of its row and column maxima without changing either skyline.",
+      "subpatterns": [
+        {
+          "name": "Independent caps",
+          "text": "Each cell's limit depends only on two precomputed values, so cells can be raised independently."
+        }
+      ]
     },
     {
       "name": "Sum increases",
-      "text": "Add the difference per cell.",
+      "text": "Add the difference between each cell's cap and its current height to obtain the total possible increase.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Raise each building",
-      "text": "Check each height separately."
+      "text": "Testing heights cell by cell against the whole grid repeats the same row and column scans many times."
     },
     {
       "name": "Row and column maxima",
-      "text": "Each cell can rise to the smaller skyline."
+      "text": "Precomputing both maxima once tells every cell its allowed height in constant time."
     },
     {
       "name": "Sum gains",
-      "text": "Add the differences."
+      "text": "Summing cap minus height over all cells gives the total gain in one final pass."
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3391",
+  "patterns": [
+    {
+      "name": "Per-layer counters",
+      "text": "Keeping a count of ones for each x layer and the cell set makes setting and unsetting a cell update one counter.",
+      "subpatterns": [
+        {
+          "name": "Idempotent updates",
+          "text": "Setting a cell already set or clearing one already clear must leave the count unchanged."
+        }
+      ]
+    },
+    {
+      "name": "Ordered best layer",
+      "text": "A heap or sorted set keyed by count then larger index answers the query, with stale heap entries discarded on read.",
+      "subpatterns": [
+        {
+          "name": "Lazy deletion",
+          "text": "A heap entry is valid only if its stored count matches the current count."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all layers per query",
+      "text": "Recounting each layer on every query is cubic in the side length."
+    },
+    {
+      "name": "Maintain counts",
+      "text": "Updating counts on each change makes the layer totals immediate."
+    },
+    {
+      "name": "Keep an ordered structure",
+      "text": "A heap with lazy deletion returns the best layer in logarithmic time."
+    }
+  ]
+}

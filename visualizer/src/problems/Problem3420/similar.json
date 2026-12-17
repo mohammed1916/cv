@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3420",
+  "similar": [
+    {
+      "number": 2398,
+      "title": "Maximum Number of Robots Within Budget",
+      "relation": "similar_to",
+      "pattern": "Sliding window with deque and cost"
+    },
+    {
+      "number": 1438,
+      "title": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+      "relation": "similar_to",
+      "pattern": "Window maintained with monotonic deques"
+    }
+  ]
+}

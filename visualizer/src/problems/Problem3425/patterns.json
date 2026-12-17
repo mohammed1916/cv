@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3425",
+  "patterns": [
+    {
+      "name": "DFS with path window",
+      "text": "Walk the tree with DFS, keeping the current root-to-node path as a window of distinct values.",
+      "subpatterns": [
+        {
+          "name": "Last-seen depth map",
+          "text": "Store each value's latest depth on the path to move the window top when a value repeats."
+        },
+        {
+          "name": "Backtracking restore",
+          "text": "Restore the previous depth on leaving a node so sibling branches see the right state."
+        }
+      ]
+    },
+    {
+      "name": "Prefix distances",
+      "text": "Keep prefix lengths by depth so the window length is a subtraction, with ties broken by fewer nodes."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every path",
+      "text": "Testing each downward path for distinct values is quadratic or worse."
+    },
+    {
+      "name": "Sliding window on DFS path",
+      "text": "Treating the path as an array lets the distinct-window idea apply."
+    },
+    {
+      "name": "Iterative DFS",
+      "text": "An explicit stack avoids recursion depth limits on long chains."
+    }
+  ]
+}

@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Pointer into runs",
-      "text": "Keep an index into the encoding and the remaining count of the current run.",
-      "subpatterns": []
+      "text": "Keep an index into the encoding and how much of the current run has been consumed. The decoded sequence is never expanded.",
+      "subpatterns": [
+        {
+          "name": "Remaining count",
+          "text": "Store the remaining count of the current run instead of a consumed offset."
+        }
+      ]
     },
     {
       "name": "Consume across runs",
-      "text": "Subtract from runs and move on when one is exhausted.",
+      "text": "Each request subtracts from runs, advancing past exhausted ones until the request fits. Return the value of the run where the request ends, or minus one if the encoding runs out.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Expand",
-      "text": "Too large."
+      "name": "Expand sequence",
+      "text": "Expanding the full sequence fails because run counts can be extremely large."
     },
     {
-      "name": "Pointer",
-      "text": "Track runs."
+      "name": "Run pointer",
+      "text": "Tracking the current run and remaining count answers requests without expansion."
+    },
+    {
+      "name": "Consume across runs",
+      "text": "Skipping whole runs in one step makes each request cost only the runs it passes."
     }
   ]
 }

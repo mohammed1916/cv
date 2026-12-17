@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3486",
+  "patterns": [
+    {
+      "name": "DFS with a sliding window on the root path",
+      "text": "Walk the tree keeping the current root-to-node path and a left boundary that ensures values are distinct except for at most one repeated value.",
+      "subpatterns": [
+        {
+          "name": "Last depth per value",
+          "text": "Store the most recent depth of each value to move the boundary when a value repeats."
+        },
+        {
+          "name": "Two-boundary tracking",
+          "text": "Keep the earliest second occurrence position so that allowing one duplicate is handled by taking the larger of two cuts."
+        }
+      ]
+    },
+    {
+      "name": "Prefix distances for path length",
+      "text": "Store cumulative edge weights along the path so any window's length is a subtraction."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every downward path",
+      "text": "Enumerating all ancestor-descendant pairs and validating them is too slow."
+    },
+    {
+      "name": "Distinct-only window",
+      "text": "The earlier problem's window over the DFS stack handles strictly distinct values."
+    },
+    {
+      "name": "Allow one duplicate",
+      "text": "Tracking the second-latest repeat boundary relaxes the rule to permit exactly one value twice."
+    },
+    {
+      "name": "Backtrack state",
+      "text": "Restoring per-value depths when returning from a child keeps the window correct for siblings."
+    }
+  ]
+}

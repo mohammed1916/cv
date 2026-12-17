@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Contribution counting",
-      "text": "Each element adds its value times the number of subarrays where it is the minimum.",
-      "subpatterns": []
+      "text": "Each element adds its value times the number of subarrays in which it is the minimum, so sum contributions instead of enumerating subarrays.",
+      "subpatterns": [
+        {
+          "name": "Left times right span",
+          "text": "The count of such subarrays is the distance to the previous smaller times the distance to the next smaller."
+        }
+      ]
     },
     {
       "name": "Monotonic stack bounds",
-      "text": "Find previous and next smaller elements, breaking ties on one side.",
-      "subpatterns": []
+      "text": "Find previous and next smaller elements with an increasing stack, breaking ties strictly on one side and non-strictly on the other.",
+      "subpatterns": [
+        {
+          "name": "Tie breaking",
+          "text": "Using strict on one side prevents equal minimums from being counted twice."
+        },
+        {
+          "name": "Single-pass pops",
+          "text": "Bounds for both sides can be computed when an element is popped in one pass."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All subarrays."
+      "name": "Brute force subarrays",
+      "text": "Enumerating every subarray and its minimum costs quadratic time even with a running minimum."
     },
     {
-      "name": "Contribution",
-      "text": "Count mins."
+      "name": "Count contributions",
+      "text": "Reframing the sum as each value times how many subarrays it dominates changes what must be computed."
     },
     {
-      "name": "Stack",
-      "text": "Find bounds."
+      "name": "Stack-based bounds",
+      "text": "A monotonic stack finds every element's nearest smaller neighbours in linear time to finish the sum."
     }
   ]
 }

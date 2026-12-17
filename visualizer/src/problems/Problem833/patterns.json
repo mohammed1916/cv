@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Mark valid replacements",
-      "text": "Record matches by original index.",
-      "subpatterns": []
+      "text": "Check every requested replacement against the original string and remember the matching ones by their starting index.",
+      "subpatterns": [
+        {
+          "name": "Index map",
+          "text": "Store the operation id for each matching start position so lookups during building are constant time."
+        },
+        {
+          "name": "Unsorted operations",
+          "text": "Indexing by position means the operations need not be sorted beforehand."
+        }
+      ]
     },
     {
       "name": "Build left to right",
-      "text": "Copy or replace while scanning.",
-      "subpatterns": []
+      "text": "Scan the original string once, emitting a replacement and skipping its source length at marked indices, otherwise copying one character.",
+      "subpatterns": [
+        {
+          "name": "List of pieces",
+          "text": "Append pieces to a list and join at the end to avoid repeated string copies."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Replace while scanning",
-      "text": "Shifts break indices."
+      "text": "Editing the string directly changes its length, so later indices no longer point to the right characters."
     },
     {
       "name": "Mark matches",
-      "text": "Record valid replacements."
+      "text": "Validating every operation against the untouched original avoids any index shifting problems."
     },
     {
       "name": "Build output",
-      "text": "Assemble left to right."
+      "text": "A single left-to-right pass then assembles the answer from copies and replacements in linear time."
     }
   ]
 }

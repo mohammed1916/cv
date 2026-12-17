@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3457",
+  "similar": [
+    {
+      "number": 1561,
+      "title": "Maximum Number of Coins You Can Get",
+      "relation": "similar_to",
+      "pattern": "sorted greedy picking from groups"
+    }
+  ]
+}

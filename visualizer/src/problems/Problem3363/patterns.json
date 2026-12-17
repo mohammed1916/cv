@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3363",
+  "patterns": [
+    {
+      "name": "Diagonal collector is fixed",
+      "text": "The corner child starting on the diagonal must walk the diagonal exactly, so its harvest is just the diagonal sum.",
+      "subpatterns": [
+        {
+          "name": "Step count forces the path",
+          "text": "With exactly n minus one moves, the only way to reach the far corner is the main diagonal."
+        }
+      ]
+    },
+    {
+      "name": "Triangle-restricted grid DP",
+      "text": "The other two children stay strictly on their side of the diagonal, so each is a separate path DP over a triangular region.",
+      "subpatterns": [
+        {
+          "name": "Transposed reuse",
+          "text": "The second off-diagonal child is the first one mirrored, so transposing the grid reuses the same DP."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all joint paths",
+      "text": "Exploring three paths together is exponential."
+    },
+    {
+      "name": "Separate the children",
+      "text": "The diagonal and triangle constraints mean the three paths never overlap and can be solved independently."
+    },
+    {
+      "name": "Row-by-row DP per triangle",
+      "text": "Each off-diagonal child needs only a quadratic DP, giving quadratic total time."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3400",
+  "similar": [
+    {
+      "number": 796,
+      "title": "Rotate String",
+      "relation": "similar_to",
+      "pattern": "comparing a sequence against its rotations"
+    },
+    {
+      "number": 189,
+      "title": "Rotate Array",
+      "relation": "similar_to",
+      "pattern": "cyclic shifting of indices"
+    }
+  ]
+}

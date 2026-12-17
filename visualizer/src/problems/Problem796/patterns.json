@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Doubling",
-      "text": "goal is a rotation if equal length and contained in s+s.",
-      "subpatterns": []
+      "text": "A string is a rotation of another exactly when they have equal length and it appears as a substring of the original doubled.",
+      "subpatterns": [
+        {
+          "name": "Length guard",
+          "text": "Unequal lengths must be rejected before the substring test."
+        }
+      ]
     },
     {
       "name": "KMP search",
-      "text": "Use linear substring search for guaranteed speed.",
+      "text": "Use a linear-time substring search such as KMP to guarantee speed on the doubled string.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try rotations",
-      "text": "Rotate and compare each time."
+      "text": "Rotating and comparing for every shift is correct but quadratic."
     },
     {
       "name": "Doubling",
-      "text": "A rotation is a substring of the string doubled."
+      "text": "Every rotation is a window of the doubled string, so one substring search suffices."
     },
     {
       "name": "KMP",
-      "text": "Search in linear time."
+      "text": "A linear substring algorithm removes the worst-case quadratic cost of naive matching."
     }
   ]
 }

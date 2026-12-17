@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3284",
+  "patterns": [
+    {
+      "name": "Maximal run decomposition",
+      "text": "Split the array into maximal runs that step by +1 or by -1, because every valid subarray lies inside one run.",
+      "subpatterns": [
+        {
+          "name": "Contribution per element",
+          "text": "Within a run of length L, the element at position i appears in (i+1)(L-i) subarrays."
+        }
+      ]
+    },
+    {
+      "name": "Single elements counted once",
+      "text": "Length-one subarrays belong to both directions, so they must not be added twice."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Enumerating all subarrays and testing them is quadratic or worse."
+    },
+    {
+      "name": "Find runs",
+      "text": "Valid subarrays live inside maximal increasing or decreasing unit runs."
+    },
+    {
+      "name": "Sum contributions",
+      "text": "Weighting each value by its subarray count inside the run gives a linear total, with care for overlaps."
+    }
+  ]
+}

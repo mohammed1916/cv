@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Manhattan distance race",
-      "text": "You escape if every ghost is strictly farther from the target than you.",
-      "subpatterns": []
+      "text": "You can escape only if your Manhattan distance to the target is strictly smaller than every ghost's distance.",
+      "subpatterns": [
+        {
+          "name": "Distance comparison",
+          "text": "Compute each ghost's distance once and compare it with yours."
+        }
+      ]
     },
     {
       "name": "Intercept argument",
-      "text": "A ghost that can reach the target first can wait there.",
-      "subpatterns": []
+      "text": "Any ghost that can reach the target no later than you can simply wait there, so intermediate positions never matter.",
+      "subpatterns": [
+        {
+          "name": "Ties lose",
+          "text": "Arriving at the same time as a ghost counts as being caught."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate chase",
-      "text": "Simulating moves is unnecessary."
+      "text": "Simulating every move of every ghost is unnecessary and hard to reason about."
     },
     {
       "name": "Distance race",
-      "text": "Compare Manhattan distances to the target."
+      "text": "Comparing Manhattan distances to the target captures who can arrive first."
     },
     {
       "name": "Intercept argument",
-      "text": "A ghost that arrives first can wait at the target."
+      "text": "Seeing that a faster ghost can wait at the target proves the distance comparison is sufficient."
     }
   ]
 }

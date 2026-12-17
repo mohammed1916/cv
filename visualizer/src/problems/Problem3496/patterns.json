@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3496",
+  "patterns": [
+    {
+      "name": "Think about what remains",
+      "text": "Removing pairs from the ends always leaves a contiguous remainder, so maximise the removed sum by minimising what stays.",
+      "subpatterns": [
+        {
+          "name": "Odd length",
+          "text": "One element stays, so subtract the minimum element from the total."
+        },
+        {
+          "name": "Even length",
+          "text": "Two adjacent elements stay, so subtract the minimum sum of an adjacent pair."
+        }
+      ]
+    },
+    {
+      "name": "Total minus minimum",
+      "text": "The score equals the array total minus the smallest allowed leftover."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive choices",
+      "text": "Exploring each removal option recursively is exponential."
+    },
+    {
+      "name": "Interval DP",
+      "text": "A DP over remaining intervals works but is quadratic."
+    },
+    {
+      "name": "Leftover insight",
+      "text": "Recognising that any single element or adjacent pair can be the remainder gives a linear answer."
+    }
+  ]
+}

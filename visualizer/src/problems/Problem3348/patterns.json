@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "3348",
+  "patterns": [
+    {
+      "name": "Prime factor requirement",
+      "text": "t must factor into 2, 3, 5 and 7, and digits contribute exponents of those primes.",
+      "subpatterns": [
+        {
+          "name": "Impossible targets",
+          "text": "Any other prime factor makes the answer impossible."
+        }
+      ]
+    },
+    {
+      "name": "Greedy suffix construction",
+      "text": "Keep the longest prefix of the input, raise one digit, and fill the suffix with the smallest digits covering remaining prime needs.",
+      "subpatterns": [
+        {
+          "name": "Minimal suffix",
+          "text": "Remaining needs are packed into the fewest large digits, placed in ascending order and padded with ones."
+        },
+        {
+          "name": "Zero handling",
+          "text": "Digits after the first zero in the input must be replaced, since zero is not allowed."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Increment and test",
+      "text": "Scanning integers fails because the input is a huge string."
+    },
+    {
+      "name": "Check prime feasibility",
+      "text": "Reducing t to exponents of 2, 3, 5 and 7 rules out impossible cases."
+    },
+    {
+      "name": "Greedy from the right",
+      "text": "Trying to bump digits from the right and filling the suffix minimally finds the smallest valid number."
+    },
+    {
+      "name": "Lengthen if needed",
+      "text": "If no position works, a longer number made of ones and the needed digits is the answer."
+    }
+  ]
+}

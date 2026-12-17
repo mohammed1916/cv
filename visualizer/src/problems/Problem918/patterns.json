@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "Kadane both ways",
-      "text": "Compute the best and worst subarray sums.",
-      "subpatterns": []
+      "text": "Run Kadane's algorithm for both the best and the worst subarray sum in the same pass.",
+      "subpatterns": [
+        {
+          "name": "Max Kadane",
+          "text": "Track the best sum ending here and the best overall for the non-wrapping case."
+        },
+        {
+          "name": "Min Kadane",
+          "text": "Track the smallest sum ending here to find the segment to cut out for wrapping."
+        }
+      ]
     },
     {
       "name": "Wrap answer",
-      "text": "The wrap case is total minus minimum; fall back when all negative.",
-      "subpatterns": []
+      "text": "A wrapping subarray equals the total minus the minimum subarray, but fall back to the plain maximum when every value is negative.",
+      "subpatterns": [
+        {
+          "name": "All-negative guard",
+          "text": "If the minimum subarray is the whole array, the wrap would be empty, so use the plain maximum."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Kadane",
-      "text": "Max subarray."
+      "name": "Check every start",
+      "text": "Running Kadane from every starting point or doubling the array costs quadratic time."
     },
     {
-      "name": "Wrap",
-      "text": "Use total minus min."
+      "name": "Prefix sums with deque",
+      "text": "A monotonic deque over doubled prefix sums handles the circular window in linear time but is more complex."
+    },
+    {
+      "name": "Kadane both ways",
+      "text": "Comparing the plain maximum with total minus minimum, guarding all negatives, solves it in one pass."
     }
   ]
 }

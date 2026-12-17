@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3303",
+  "patterns": [
+    {
+      "name": "Z-function on prefix and suffix",
+      "text": "Computing the longest prefix match ending forward and the longest suffix match backward at each position tells whether a window differs in at most one character.",
+      "subpatterns": [
+        {
+          "name": "Forward Z array",
+          "text": "The Z-function of pattern plus separator plus text gives the prefix match length at every start."
+        },
+        {
+          "name": "Reversed Z array",
+          "text": "Running the same on reversed strings gives the suffix match length ending at each window end."
+        }
+      ]
+    },
+    {
+      "name": "Window acceptance test",
+      "text": "A window is almost equal when the prefix match length plus the suffix match length covers at least the pattern length minus one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every window directly",
+      "text": "Counting mismatches for every window costs the product of the two lengths, which is too slow."
+    },
+    {
+      "name": "Exact match with Z-function",
+      "text": "Linear prefix matching finds exact occurrences but cannot tolerate one differing character."
+    },
+    {
+      "name": "Combine forward and backward matches",
+      "text": "Adding the prefix and suffix match lengths at each start checks the one-mismatch condition in linear time."
+    }
+  ]
+}

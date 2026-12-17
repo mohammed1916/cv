@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3341",
+  "patterns": [
+    {
+      "name": "Dijkstra with waiting",
+      "text": "Arrival time at a neighbour is the later of the current time and the room's opening time, plus the move cost.",
+      "subpatterns": [
+        {
+          "name": "Monotone edge cost",
+          "text": "Waiting never helps reach a cell earlier, so greedy extraction of the earliest time stays valid."
+        }
+      ]
+    },
+    {
+      "name": "Grid as implicit graph",
+      "text": "Neighbours are generated on the fly from the four directions without building an adjacency list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Breadth-first search assumes equal costs and fails once waiting changes arrival times."
+    },
+    {
+      "name": "Use a priority queue",
+      "text": "Dijkstra pops the earliest reachable room and correctly handles waits."
+    }
+  ]
+}

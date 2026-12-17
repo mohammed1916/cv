@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Ordered seat set",
-      "text": "Keep occupied seats sorted and scan gaps to find the best new seat.",
-      "subpatterns": []
+      "text": "Keep occupied seats in sorted order and scan consecutive gaps to find the seat that maximises distance to the closest person.",
+      "subpatterns": [
+        {
+          "name": "Sorted list insertion",
+          "text": "Insert each chosen seat at its sorted position and delete leaving seats directly."
+        },
+        {
+          "name": "Heap of gaps",
+          "text": "A priority queue of intervals with lazy deletion speeds up repeated seat choices."
+        }
+      ]
     },
     {
       "name": "Gap evaluation",
-      "text": "Edge gaps score their full length while interior gaps score half their length.",
-      "subpatterns": []
+      "text": "Edge gaps at either end score their full length while interior gaps score half their length, and ties break toward the lowest seat index.",
+      "subpatterns": [
+        {
+          "name": "Lowest index tie-break",
+          "text": "Scanning left to right and only replacing on strictly better distance keeps the smallest seat."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Scan seats",
-      "text": "Linear search."
+      "name": "Scan every seat",
+      "text": "Checking each seat against all occupied ones is correct but wastes time on seats far from any gap."
     },
     {
-      "name": "Ordered set",
-      "text": "Track occupied seats."
+      "name": "Keep seats ordered",
+      "text": "Maintaining occupied seats in sorted order means only adjacent pairs define candidate gaps."
     },
     {
-      "name": "Best gap",
-      "text": "Choose max distance."
+      "name": "Score gaps directly",
+      "text": "Evaluating each gap by its midpoint, with special handling for the two ends, picks the best seat in one pass."
     }
   ]
 }

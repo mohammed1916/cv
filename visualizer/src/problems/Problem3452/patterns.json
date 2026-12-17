@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3452",
+  "patterns": [
+    {
+      "name": "Neighbour comparison at a fixed offset",
+      "text": "Each element is good when it is strictly larger than the elements exactly k positions before and after it, whenever those exist.",
+      "subpatterns": [
+        {
+          "name": "Missing neighbour counts as pass",
+          "text": "An index without a partner k steps away simply skips that comparison."
+        }
+      ]
+    },
+    {
+      "name": "Single-pass accumulation",
+      "text": "Walk the array once and add qualifying values to a running sum, so no extra storage is needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every index directly",
+      "text": "For each index compare against both offset partners, which is already linear time."
+    },
+    {
+      "name": "Handle boundaries carefully",
+      "text": "Indices near either end need their out-of-range comparison skipped rather than failed."
+    }
+  ]
+}

@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Backtracking by rows",
-      "text": "Build each next row cell by cell from allowed triples, then recurse upward.",
-      "subpatterns": []
+      "text": "Build each next row cell by cell from allowed triples, then recurse upward once the row is complete.",
+      "subpatterns": [
+        {
+          "name": "Pair to tops map",
+          "text": "Precompute, for each bottom pair, the set of blocks allowed on top of it."
+        }
+      ]
     },
     {
       "name": "Memoize failed rows",
-      "text": "Cache rows that cannot reach the top to prune repeated work.",
-      "subpatterns": []
+      "text": "Cache rows that cannot reach the top so repeated arrangements are pruned immediately.",
+      "subpatterns": [
+        {
+          "name": "Row string as key",
+          "text": "Use the row string itself as the memo key since rows are short."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all tops",
-      "text": "Choose a block for every pair recursively."
+      "text": "Choosing a block for every pair recursively without structure repeats huge amounts of work."
     },
     {
       "name": "Row by row",
-      "text": "Build the next row fully before moving up."
+      "text": "Build the next row fully before moving up, so each level has a clear base."
     },
     {
-      "name": "Memoise rows",
-      "text": "Cache rows known to fail."
+      "name": "Memoize rows",
+      "text": "Remember rows proven to fail so identical rows are never explored twice."
     }
   ]
 }

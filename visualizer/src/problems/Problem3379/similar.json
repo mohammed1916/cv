@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3379",
+  "similar": [
+    {
+      "number": 457,
+      "title": "Circular Array Loop",
+      "relation": "similar_to",
+      "pattern": "moving by an element's value around a circular array"
+    },
+    {
+      "number": 1920,
+      "title": "Build Array from Permutation",
+      "relation": "similar_to",
+      "pattern": "building a result array by indexing into the input"
+    }
+  ]
+}

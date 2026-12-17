@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3305",
+  "similar": [
+    {
+      "number": 3306,
+      "title": "Count of Substrings Containing Every Vowel and K Consonants II",
+      "relation": "variation_of",
+      "pattern": "same counting with larger input needing a linear window"
+    },
+    {
+      "number": 1358,
+      "title": "Number of Substrings Containing All Three Characters",
+      "relation": "similar_to",
+      "pattern": "count substrings that contain every required character"
+    }
+  ]
+}

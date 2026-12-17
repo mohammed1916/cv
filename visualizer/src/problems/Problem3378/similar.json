@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3378",
+  "similar": [
+    {
+      "number": 952,
+      "title": "Largest Component Size by Common Factor",
+      "relation": "similar_to",
+      "pattern": "union numbers through shared multiples"
+    },
+    {
+      "number": 1627,
+      "title": "Graph Connectivity With Threshold",
+      "relation": "similar_to",
+      "pattern": "union-find over multiples of each base"
+    }
+  ]
+}

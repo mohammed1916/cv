@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3271",
+  "patterns": [
+    {
+      "name": "Fixed-size chunking",
+      "text": "Walk the string in steps of k and handle each chunk independently.",
+      "subpatterns": [
+        {
+          "name": "Chunk summary",
+          "text": "Each chunk is reduced to one character from the sum of letter positions modulo 26."
+        }
+      ]
+    },
+    {
+      "name": "Alphabet modular arithmetic",
+      "text": "Convert letters to 0 to 25, add them, take the result modulo 26, and convert back."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Slice substrings",
+      "text": "Creating substrings per chunk is clear but allocates extra strings."
+    },
+    {
+      "name": "Index arithmetic",
+      "text": "Accumulating sums by index while tracking chunk boundaries avoids allocations."
+    }
+  ]
+}

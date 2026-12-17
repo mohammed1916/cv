@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3346",
+  "patterns": [
+    {
+      "name": "Difference array over values",
+      "text": "Each element can reach an interval of values, and a sweep counts how many intervals cover each target.",
+      "subpatterns": [
+        {
+          "name": "Candidate targets",
+          "text": "Check every value in the range, counting existing equal elements separately."
+        }
+      ]
+    },
+    {
+      "name": "Limited operations cap",
+      "text": "The frequency at a target is the existing count plus the minimum of the operation limit and the other covering elements.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every target naively",
+      "text": "Counting reachable elements per target is quadratic."
+    },
+    {
+      "name": "Sweep with differences",
+      "text": "Range additions over values give coverage counts in linear time."
+    },
+    {
+      "name": "Apply the operation cap",
+      "text": "Combining coverage with exact counts and the limit yields the correct frequency."
+    }
+  ]
+}

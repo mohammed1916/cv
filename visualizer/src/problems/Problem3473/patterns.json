@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3473",
+  "patterns": [
+    {
+      "name": "Layered DP over subarray count",
+      "text": "For each number of chosen subarrays and each prefix length, store the best total using that many disjoint subarrays.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums",
+          "text": "Subarray sums are obtained in constant time from prefix sums."
+        },
+        {
+          "name": "Running best start",
+          "text": "Track the best previous-layer value minus prefix to extend a subarray of length at least m."
+        }
+      ]
+    },
+    {
+      "name": "Extend or close",
+      "text": "A subarray ending at position i can extend the previous position's open subarray or start a new one of exact length m.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all boundaries",
+      "text": "Enumerating start and end of every subarray is prohibitive."
+    },
+    {
+      "name": "Quadratic transitions",
+      "text": "DP over count and end position with an inner loop on start is correct but slow."
+    },
+    {
+      "name": "Running maximum",
+      "text": "Maintaining the best earlier value turns each transition into constant time."
+    }
+  ]
+}

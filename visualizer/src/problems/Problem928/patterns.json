@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Remove then explore",
-      "text": "Search clean nodes ignoring infected ones.",
-      "subpatterns": []
+      "text": "Explore from each clean node while treating infected nodes as walls to find which infected nodes reach each clean region.",
+      "subpatterns": [
+        {
+          "name": "Search from infected",
+          "text": "Alternatively BFS from each infected node through clean nodes only and record which clean nodes it reaches."
+        }
+      ]
     },
     {
       "name": "Credit unique source",
-      "text": "A clean region reached by exactly one infected node counts toward that node.",
-      "subpatterns": []
+      "text": "A clean region reached by exactly one infected node counts toward that node, since removing it saves the region.",
+      "subpatterns": [
+        {
+          "name": "Tie to smallest",
+          "text": "Pick the node with the largest credit, breaking ties by smallest index."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Remove",
-      "text": "Simulate infection."
+      "name": "Remove and simulate",
+      "text": "Removing each infected node and simulating the spread costs a full traversal per candidate."
     },
     {
-      "name": "Unique",
-      "text": "Credit source."
+      "name": "Clean components",
+      "text": "Exploring clean nodes with infected nodes as walls groups savable nodes."
+    },
+    {
+      "name": "Unique source credit",
+      "text": "Crediting regions reached by only one infected node picks the best removal in one pass."
     }
   ]
 }

@@ -4,27 +4,50 @@
   "patterns": [
     {
       "name": "Merge sort",
-      "text": "Split in halves, sort each and merge for guaranteed n log n.",
-      "subpatterns": []
+      "text": "Split the array in halves, sort each recursively, and merge them to guarantee n log n time regardless of input.",
+      "subpatterns": [
+        {
+          "name": "Top-down recursion",
+          "text": "Recursive halving with a shared buffer keeps allocations low."
+        },
+        {
+          "name": "Bottom-up merging",
+          "text": "Iteratively merge runs of width one, two, four and so on to avoid recursion."
+        }
+      ]
     },
     {
       "name": "Heap sort",
-      "text": "Build a heap and repeatedly extract to sort in place.",
+      "text": "Build a max heap in place and repeatedly move the root to the end to sort with constant extra space.",
+      "subpatterns": [
+        {
+          "name": "Sift down build",
+          "text": "Heapify from the last parent backwards builds the heap in linear time."
+        }
+      ]
+    },
+    {
+      "name": "Counting sort",
+      "text": "When values lie in a small bounded range, count occurrences and rewrite the array in linear time.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Simple sort",
-      "text": "Quadratic."
+      "name": "Simple quadratic sort",
+      "text": "Insertion or bubble sort is easy but times out on large arrays."
+    },
+    {
+      "name": "Plain quicksort",
+      "text": "Quicksort is fast on average but degrades on sorted or repeated inputs without random pivots."
     },
     {
       "name": "Merge sort",
-      "text": "Divide and conquer."
+      "text": "Divide and conquer with merging guarantees n log n on every input."
     },
     {
-      "name": "Heap sort",
-      "text": "In place."
+      "name": "Heap or counting sort",
+      "text": "Heap sort removes merge sort's extra buffer, and counting sort exploits a bounded value range."
     }
   ]
 }

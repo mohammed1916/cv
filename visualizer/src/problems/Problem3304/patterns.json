@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3304",
+  "patterns": [
+    {
+      "name": "Doubling string simulation",
+      "text": "Each round appends a shifted copy of the current word, so the length doubles and simulation stops once it reaches k characters.",
+      "subpatterns": [
+        {
+          "name": "Direct construction",
+          "text": "For small k, building the string until it has k characters is perfectly fast."
+        }
+      ]
+    },
+    {
+      "name": "Bit counting shortcut",
+      "text": "The k-th character is shifted once for each set bit in k minus one, because every set bit means that position lies in an appended half.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate until long enough",
+      "text": "Appending shifted copies until the word has k characters directly gives the answer for small limits."
+    },
+    {
+      "name": "Trace back through halves",
+      "text": "Walking from position k back to the start and counting how often it lands in a second half avoids building the string."
+    },
+    {
+      "name": "Popcount of k minus one",
+      "text": "Recognising that each second-half step corresponds to a set bit reduces the answer to counting bits."
+    }
+  ]
+}

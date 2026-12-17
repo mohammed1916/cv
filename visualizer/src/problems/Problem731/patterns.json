@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Overlap list",
-      "text": "Store pairwise overlaps; a new booking fails if it hits any of them.",
-      "subpatterns": []
+      "text": "Store pairwise overlaps of accepted bookings separately; a new booking fails if it intersects any stored overlap because that would create a triple booking.",
+      "subpatterns": [
+        {
+          "name": "Intersection interval",
+          "text": "The overlap of two intervals runs from the larger start to the smaller end when that range is nonempty."
+        }
+      ]
     },
     {
       "name": "Sweep line",
-      "text": "Alternatively add +1/-1 events and check the running maximum.",
-      "subpatterns": []
+      "text": "Alternatively record +1 at each start and -1 at each end in an ordered map and check whether the running count ever reaches three.",
+      "subpatterns": [
+        {
+          "name": "Tentative insert and rollback",
+          "text": "Insert the new booking, sweep, and undo the change if the maximum depth exceeds two."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "List of bookings",
-      "text": "Store bookings and overlaps separately."
+      "text": "Store bookings and their pairwise overlaps in two separate lists."
     },
     {
       "name": "Reject double overlaps",
-      "text": "A booking fails if it hits a stored overlap."
+      "text": "A new booking fails if it intersects any stored overlap, otherwise its overlaps with single bookings are added."
     },
     {
-      "name": "Sweep line view",
-      "text": "A difference map with a running count generalises the check."
+      "name": "Sweep line variant",
+      "text": "Use a difference map with a running sum to generalise the check to any allowed booking depth."
     }
   ]
 }

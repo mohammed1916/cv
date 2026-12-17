@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Probability DP",
-      "text": "dp[i] is average of previous maxPts values.",
-      "subpatterns": []
+      "text": "Let dp[i] be the probability of ever having exactly score i; it equals the sum of the reachable previous scores divided by the number of card values.",
+      "subpatterns": [
+        {
+          "name": "Stopping states",
+          "text": "Scores at or above the stop threshold no longer draw, so they do not feed later states."
+        },
+        {
+          "name": "Answer range",
+          "text": "Add up the probabilities of final scores between the threshold and the limit."
+        }
+      ]
     },
     {
       "name": "Sliding window sum",
-      "text": "Maintain the sum of active states.",
-      "subpatterns": []
+      "text": "Keep a running sum of the last maxPts drawable probabilities so each dp value is computed in constant time.",
+      "subpatterns": [
+        {
+          "name": "Window maintenance",
+          "text": "Add dp[i] when it is below the threshold and subtract the value that leaves the window."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Simulate draws."
+      "text": "Simulating every sequence of draws explodes exponentially and repeats the same scores."
     },
     {
       "name": "Probability DP",
-      "text": "Compute by score."
+      "text": "Computing the probability of each score once removes repetition but still sums a range per state."
     },
     {
       "name": "Sliding window",
-      "text": "Maintain window sums."
+      "text": "Maintaining the window sum incrementally makes the whole computation linear in the score limit."
     }
   ]
 }

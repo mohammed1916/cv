@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Pair-ending DP",
-      "text": "State is the last two chosen indices; extend with the value that equals their sum.",
-      "subpatterns": []
+      "text": "Let the state be the last two chosen indices and extend it whenever an earlier value equals their difference.",
+      "subpatterns": [
+        {
+          "name": "Length table by pair",
+          "text": "Store the best sequence length ending in each ordered pair of indices."
+        }
+      ]
     },
     {
       "name": "Value index map",
-      "text": "Look up the needed previous value in a hash map in constant time.",
-      "subpatterns": []
+      "text": "Look up the needed earlier value in a hash map from value to index so each extension takes constant time.",
+      "subpatterns": [
+        {
+          "name": "Set-based brute force",
+          "text": "Alternatively start from every pair and keep stepping forward with a value set."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Check sequences."
+      "name": "Enumerate subsequences",
+      "text": "Checking every subsequence is exponential."
     },
     {
-      "name": "Pair DP",
-      "text": "Track lengths."
+      "name": "Extend from each pair",
+      "text": "Starting at every pair and following sums with a set is correct but repeats work."
     },
     {
-      "name": "Map",
-      "text": "Find previous."
+      "name": "Pair DP with a map",
+      "text": "Storing lengths per ending pair and finding predecessors by value gives a quadratic solution."
     }
   ]
 }

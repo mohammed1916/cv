@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3215",
+  "similar": [
+    {
+      "number": 3199,
+      "title": "Count Triplets with Even XOR Set Bits I",
+      "relation": "variation_of",
+      "pattern": "same rule with small arrays"
+    }
+  ]
+}

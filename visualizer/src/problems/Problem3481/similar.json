@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3481",
+  "similar": [
+    {
+      "number": 1807,
+      "title": "Evaluate the Bracket Pairs of a String",
+      "relation": "similar_to",
+      "pattern": "replace placeholders using a key-value map"
+    }
+  ]
+}

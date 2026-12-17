@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3359",
+  "patterns": [
+    {
+      "name": "Per-cell run lengths",
+      "text": "For each cell, compute how far a non-increasing valid run extends to the right while all values stay within the bound.",
+      "subpatterns": [
+        {
+          "name": "Row-wise right extent",
+          "text": "Scanning each row from the right gives the run length that can start at every cell."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic stack per column",
+      "text": "Going down a column, a monotonic stack tracks the minimum run widths so the count of submatrices ending at each cell accumulates in amortised constant time.",
+      "subpatterns": [
+        {
+          "name": "Histogram counting",
+          "text": "This mirrors counting rectangles in a histogram, where the stack stores widths with their accumulated contribution."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all submatrices",
+      "text": "Checking every rectangle is polynomially large and too slow."
+    },
+    {
+      "name": "Fix the bottom-left corner",
+      "text": "Using run lengths reduces each corner to a minimum over rows above."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Maintaining minima with a stack counts all submatrices in time linear in the grid size."
+    }
+  ]
+}

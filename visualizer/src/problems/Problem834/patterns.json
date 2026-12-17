@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Rerooting",
-      "text": "Compute root answer, then shift root across edges.",
-      "subpatterns": []
+      "text": "Compute the total distance for one root with a post-order pass, then move the root to each child in a pre-order pass using an O(1) update.",
+      "subpatterns": [
+        {
+          "name": "Two DFS passes",
+          "text": "The first pass gathers subtree sizes and the root's sum, the second propagates answers downward."
+        },
+        {
+          "name": "Edge transition",
+          "text": "Moving the root from a parent to a child changes the total by n minus twice the child's subtree size."
+        }
+      ]
     },
     {
       "name": "Subtree counts",
-      "text": "Moving the root changes distance by n - 2*size.",
-      "subpatterns": []
+      "text": "The number of nodes below each vertex tells how many nodes get one step closer when the root moves across an edge.",
+      "subpatterns": [
+        {
+          "name": "Post-order accumulation",
+          "text": "Each node's size is one plus the sizes of its children, computed after visiting them."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "BFS per node",
-      "text": "Repeat for every root."
+      "text": "Running a full traversal from every node gives correct sums but costs quadratic time."
     },
     {
       "name": "Subtree counts",
-      "text": "Compute sizes."
+      "text": "Computing subtree sizes once reveals how distances change when crossing a single edge."
     },
     {
       "name": "Reroot",
-      "text": "Move the root using counts."
+      "text": "Applying the n minus two times size update along every edge yields all answers in linear time."
     }
   ]
 }

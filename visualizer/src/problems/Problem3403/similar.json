@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3403",
+  "similar": [
+    {
+      "number": 3406,
+      "title": "Find the Lexicographically Largest String From the Box II",
+      "relation": "variation_of",
+      "pattern": "Same split question with a faster last-substring search"
+    },
+    {
+      "number": 1163,
+      "title": "Last Substring in Lexicographical Order",
+      "relation": "similar_to",
+      "pattern": "Find the largest suffix of a string"
+    }
+  ]
+}

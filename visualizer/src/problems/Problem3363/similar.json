@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3363",
+  "similar": [
+    {
+      "number": 1463,
+      "title": "Cherry Pickup II",
+      "relation": "similar_to",
+      "pattern": "grid DP for multiple collectors"
+    },
+    {
+      "number": 741,
+      "title": "Cherry Pickup",
+      "relation": "similar_to",
+      "pattern": "multiple paths sharing collected cells"
+    }
+  ]
+}

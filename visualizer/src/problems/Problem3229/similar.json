@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3229",
+  "similar": [
+    {
+      "number": 1526,
+      "title": "Minimum Number of Increments on Subarrays to Form a Target Array",
+      "relation": "variation_of",
+      "pattern": "sum of positive rises in a difference array"
+    }
+  ]
+}

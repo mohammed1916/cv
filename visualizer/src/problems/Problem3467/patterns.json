@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3467",
+  "patterns": [
+    {
+      "name": "Parity mapping",
+      "text": "Replace each value by zero if even and one if odd, keeping only the parity information.",
+      "subpatterns": [
+        {
+          "name": "Bitwise parity",
+          "text": "The lowest bit gives the parity directly."
+        }
+      ]
+    },
+    {
+      "name": "Counting sort",
+      "text": "Count the zeros and write them first, followed by the ones, instead of a comparison sort.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Map then sort",
+      "text": "Transforming and calling a general sort works in n log n time."
+    },
+    {
+      "name": "Count instead",
+      "text": "Counting even values and filling the output yields linear time."
+    }
+  ]
+}

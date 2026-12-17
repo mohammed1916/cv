@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "Queue of open parents",
-      "text": "Keep nodes missing a child in BFS order.",
-      "subpatterns": []
+      "text": "Keep nodes that are missing a child in breadth-first order, so the front is always the next parent to receive a node.",
+      "subpatterns": [
+        {
+          "name": "Pop when full",
+          "text": "Remove a parent from the queue once its right child is filled."
+        },
+        {
+          "name": "Enqueue new nodes",
+          "text": "Every inserted node joins the back because it can become a parent later."
+        }
+      ]
     },
     {
       "name": "Array indexing",
-      "text": "Alternatively store nodes in an array so the parent of i is (i-1)/2.",
-      "subpatterns": []
+      "text": "Store nodes in an array in level order so the parent of index i is at (i-1)/2.",
+      "subpatterns": [
+        {
+          "name": "Index arithmetic",
+          "text": "The new node's parent and side follow directly from its index."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Rebuild",
-      "text": "Insert slowly."
+      "name": "Rebuild on insert",
+      "text": "Scanning the tree level by level on every insert to find a gap costs linear time per call."
     },
     {
-      "name": "Queue",
-      "text": "Track parents."
+      "name": "Queue of parents",
+      "text": "A queue of incomplete nodes gives each insert in constant time."
+    },
+    {
+      "name": "Array alternative",
+      "text": "Level-order array indexing achieves the same constant time with simple arithmetic."
     }
   ]
 }

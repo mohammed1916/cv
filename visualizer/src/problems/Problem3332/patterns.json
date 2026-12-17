@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3332",
+  "patterns": [
+    {
+      "name": "Layered dynamic programming over days",
+      "text": "The best score ending in each city after a given day depends only on the previous day's scores.",
+      "subpatterns": [
+        {
+          "name": "Stay or move transition",
+          "text": "Each state takes the better of staying for the stay score or arriving from another city with a travel score."
+        }
+      ]
+    },
+    {
+      "name": "Rolling arrays",
+      "text": "Only two layers of city scores are needed at once, so memory stays linear in the number of cities.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate itineraries",
+      "text": "Trying all city sequences grows exponentially with the number of days."
+    },
+    {
+      "name": "Define day-city states",
+      "text": "Storing the best total per city per day captures all needed history."
+    },
+    {
+      "name": "Roll the table",
+      "text": "Keeping only the previous day's row reduces memory without changing the transitions."
+    }
+  ]
+}

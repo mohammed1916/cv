@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3390",
+  "patterns": [
+    {
+      "name": "Gaps and islands",
+      "text": "Ordering each team's passes by time, the difference between two row numbers stays constant across a run of successful passes.",
+      "subpatterns": [
+        {
+          "name": "Row number difference",
+          "text": "Subtracting a success-only row number from the overall row number labels each streak."
+        }
+      ]
+    },
+    {
+      "name": "Classify passes by team",
+      "text": "Joining both passer and receiver to their teams marks each pass as successful or broken before streaks are computed."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan rows procedurally",
+      "text": "A cursor-like loop is hard to express in SQL."
+    },
+    {
+      "name": "Label each pass",
+      "text": "Joins decide success, which defines the streak boundaries."
+    },
+    {
+      "name": "Group islands",
+      "text": "Window row numbers turn streaks into groups whose counts give the longest run per team."
+    }
+  ]
+}

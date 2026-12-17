@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3433",
+  "patterns": [
+    {
+      "name": "Event simulation",
+      "text": "Events are sorted by time with offline events handled before messages at the same timestamp.",
+      "subpatterns": [
+        {
+          "name": "Tie ordering",
+          "text": "At equal timestamps offline status must change first so the message sees the correct online set."
+        }
+      ]
+    },
+    {
+      "name": "Token parsing",
+      "text": "Message content is parsed into user ids, the ALL keyword, or the HERE keyword, each updating counts differently.",
+      "subpatterns": [
+        {
+          "name": "Online-until times",
+          "text": "Each user stores the time they return online, so HERE checks compare against it."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Naive replay",
+      "text": "Processing events in input order mis-handles same-time offline events."
+    },
+    {
+      "name": "Sort with tie rule",
+      "text": "Sorting by time and putting offline events first fixes the ordering."
+    },
+    {
+      "name": "Track return times",
+      "text": "Storing each user's online-again time makes HERE mentions a simple comparison."
+    }
+  ]
+}

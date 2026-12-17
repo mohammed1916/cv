@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Sort then split",
-      "text": "After sorting, the optimal choice raises a prefix and lowers the suffix.",
-      "subpatterns": []
+      "text": "After sorting, an optimal choice raises a prefix by k and lowers the remaining suffix by k.",
+      "subpatterns": [
+        {
+          "name": "Exchange argument",
+          "text": "Swapping any raised value with a smaller lowered value never improves the score, so a prefix split suffices."
+        }
+      ]
     },
     {
       "name": "Try every split",
-      "text": "For each split compute new extremes from four candidates.",
-      "subpatterns": []
+      "text": "For each split point, the new maximum and minimum come from four candidates at the split boundaries and array ends.",
+      "subpatterns": [
+        {
+          "name": "Boundary candidates",
+          "text": "Maximum is the larger of the last raised value and the last value lowered; minimum is the smaller of the first raised and the first lowered."
+        },
+        {
+          "name": "Baseline case",
+          "text": "Also include the case of shifting everything the same way, which keeps the original gap."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try all",
-      "text": "Brute."
+      "name": "Try all sign choices",
+      "text": "Choosing plus or minus k for each value independently is exponential."
     },
     {
-      "name": "Sort",
-      "text": "Order values."
+      "name": "Sort the values",
+      "text": "Sorting reveals that the best choice is monotone in value."
     },
     {
-      "name": "Split",
-      "text": "Check partitions."
+      "name": "Check partitions",
+      "text": "Evaluating every prefix-suffix split from four boundary values finds the minimum score in linear time after sorting."
     }
   ]
 }

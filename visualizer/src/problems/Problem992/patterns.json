@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Exactly equals difference",
-      "text": "Count windows with at most K distinct minus at most K-1.",
-      "subpatterns": []
+      "text": "The number of subarrays with exactly K distinct values equals the count with at most K distinct minus the count with at most K-1.",
+      "subpatterns": [
+        {
+          "name": "Monotone helper",
+          "text": "A helper counting subarrays with at most a given number of distinct values is easy because that property shrinks safely."
+        }
+      ]
     },
     {
       "name": "Sliding window frequency map",
-      "text": "Shrink the left end whenever distinct count exceeds the limit.",
-      "subpatterns": []
+      "text": "Expand the right end, update a frequency map, and move the left end while the distinct count exceeds the limit, adding the window length each step.",
+      "subpatterns": [
+        {
+          "name": "Count windows ending here",
+          "text": "Each right index contributes right minus left plus one valid subarrays."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All subarrays."
+      "name": "Enumerate subarrays",
+      "text": "Checking every subarray with a set is quadratic or worse."
     },
     {
-      "name": "At most",
-      "text": "Subtract counts."
+      "name": "Direct exact window",
+      "text": "A single window for exactly K fails because shrinking can skip valid starts."
+    },
+    {
+      "name": "At-most subtraction",
+      "text": "Two at-most-window passes subtracted give the exact count in linear time."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3293",
+  "similar": [
+    {
+      "number": 1251,
+      "title": "Average Selling Price",
+      "relation": "similar_to",
+      "pattern": "left join with default value"
+    }
+  ]
+}

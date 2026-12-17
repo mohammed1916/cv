@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3428",
+  "patterns": [
+    {
+      "name": "Sort and contribution counting",
+      "text": "After sorting, an element is the maximum of subsequences chosen from smaller-indexed elements, so its contribution is its value times a count of such choices.",
+      "subpatterns": [
+        {
+          "name": "Bounded combination sums",
+          "text": "Only subsequences of size up to k count, so the multiplier is a sum of binomials C(i, j) for j below k."
+        }
+      ]
+    },
+    {
+      "name": "Symmetry of min and max",
+      "text": "The minimum role mirrors the maximum role from the other end of the sorted array, so the same counts are reused in reverse."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Generating every small subsequence is exponential and only illustrates the definition."
+    },
+    {
+      "name": "Sort to fix roles",
+      "text": "Sorting means an element's max role depends only on how many elements precede it."
+    },
+    {
+      "name": "Binomial multipliers",
+      "text": "Summing C(i, j) for j up to k-1 with precomputed factorials gives each element's count."
+    },
+    {
+      "name": "Mirror for minimum",
+      "text": "Applying the same count from the right end handles the minimum contributions without extra work."
+    }
+  ]
+}

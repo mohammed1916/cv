@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3357",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Guess the maximum allowed adjacent difference and test whether two filler values can satisfy every gap.",
+      "subpatterns": [
+        {
+          "name": "Choose fillers from boundary neighbours",
+          "text": "The two fill values are placed near the smallest and largest known neighbours of missing positions."
+        }
+      ]
+    },
+    {
+      "name": "Gap classification",
+      "text": "Each run of missing values is checked differently depending on its length and whether it touches an array end, since long runs may need both fillers.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try value pairs",
+      "text": "Enumerating filler pairs over the value range is far too slow."
+    },
+    {
+      "name": "Fix the maximum difference",
+      "text": "Binary searching the answer turns optimisation into a yes-or-no feasibility test."
+    },
+    {
+      "name": "Greedy filler placement",
+      "text": "Placing fillers relative to the minimum and maximum neighbours makes each test linear."
+    }
+  ]
+}

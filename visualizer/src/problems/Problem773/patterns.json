@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Board encoding",
-      "text": "Serialize the board to a string for visited checks.",
-      "subpatterns": []
+      "text": "Serialise the board to a string so states can be stored in a visited set and compared cheaply.",
+      "subpatterns": [
+        {
+          "name": "Neighbour index table",
+          "text": "Precompute, for each blank position in the flattened board, the indices it can swap with."
+        }
+      ]
     },
     {
       "name": "BFS by blank moves",
-      "text": "Neighbors are boards where the blank swaps with an adjacent tile.",
+      "text": "Neighbours are boards where the blank swaps with an adjacent tile, and BFS gives the fewest moves to the solved board.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try moves",
-      "text": "Blind search can loop."
+      "text": "Blind search over move sequences can loop forever."
     },
     {
       "name": "Encode boards",
-      "text": "Turn the board into a string state."
+      "text": "Turn the board into a string so each state is hashable."
     },
     {
       "name": "BFS on blank",
-      "text": "Move the zero to neighbours level by level."
+      "text": "Move the zero to its neighbours level by level, returning the depth of the solved state or -1."
     }
   ]
 }

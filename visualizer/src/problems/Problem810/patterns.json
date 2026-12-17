@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "XOR invariant",
-      "text": "Starting XOR zero wins immediately.",
-      "subpatterns": []
+      "text": "If the XOR of all numbers is already zero at the start of a turn, the player to move wins immediately.",
+      "subpatterns": [
+        {
+          "name": "Starting-state check",
+          "text": "Test the total XOR before any move because that alone settles the first player's win."
+        }
+      ]
     },
     {
       "name": "Parity argument",
-      "text": "With even length the first player can always avoid losing.",
+      "text": "With an even count and nonzero XOR, some element differs from the total XOR, so the mover can always remove a number without making the XOR zero.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Game tree",
-      "text": "Search is exponential."
+      "text": "Searching all removal sequences is exponential in the number of elements."
     },
     {
       "name": "XOR invariant",
-      "text": "A zero XOR wins immediately."
+      "text": "Noticing that a zero XOR at your turn means victory settles one case instantly."
     },
     {
       "name": "Parity",
-      "text": "With even length the first player always wins."
+      "text": "Proving that an even count always leaves a safe removal shows the first player wins exactly when XOR is zero or length is even."
     }
   ]
 }

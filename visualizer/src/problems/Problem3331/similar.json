@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3331",
+  "similar": [
+    {
+      "number": 1519,
+      "title": "Number of Nodes in the Sub-Tree With the Same Label",
+      "relation": "similar_to",
+      "pattern": "DFS with per-character ancestor tracking"
+    }
+  ]
+}

@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Case split",
-      "text": "With one move allowed only rotations are reachable; otherwise any permutation is.",
-      "subpatterns": []
+      "text": "With one front character allowed, the only reachable strings are rotations. With two or more, any two adjacent characters can be swapped, so every permutation is reachable.",
+      "subpatterns": [
+        {
+          "name": "Rotation minimum",
+          "text": "For one allowed position, compare all rotations and take the smallest."
+        }
+      ]
     },
     {
       "name": "Sorting",
-      "text": "When k exceeds one the answer is the sorted string.",
+      "text": "When more than one choice is allowed, the smallest reachable string is simply the sorted string. No simulation is needed in that case.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Try moves",
-      "text": "Brute."
+      "name": "Search all moves",
+      "text": "Exploring states by BFS over moves is correct but explodes with string length."
     },
     {
       "name": "Case split",
-      "text": "k>1 sorts."
+      "text": "Realising one choice gives rotations while more gives any permutation removes the search."
+    },
+    {
+      "name": "Sort or rotate",
+      "text": "Return the sorted string for larger choices and the minimum rotation otherwise."
     }
   ]
 }

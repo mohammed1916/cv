@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3520",
+  "patterns": [
+    {
+      "name": "Binary search on threshold",
+      "text": "The number of qualifying pairs grows with the threshold, so binary search for the smallest threshold reaching k.",
+      "subpatterns": [
+        {
+          "name": "Monotone predicate",
+          "text": "Raising the threshold can only add pairs."
+        }
+      ]
+    },
+    {
+      "name": "Pair counting with sorted structure",
+      "text": "For a fixed threshold, scan left to right and count earlier larger values within the threshold using a sorted list or Fenwick tree."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each threshold",
+      "text": "Testing every candidate with quadratic counting is too slow."
+    },
+    {
+      "name": "Binary search",
+      "text": "Monotonicity reduces the number of thresholds tested to logarithmic."
+    },
+    {
+      "name": "Fast counting",
+      "text": "Ordered-structure range counts make each check near linear."
+    }
+  ]
+}

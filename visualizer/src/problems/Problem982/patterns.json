@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Pair AND table",
-      "text": "Count every pairwise AND result, then match with a third value.",
-      "subpatterns": []
+      "text": "Count the result of every ordered pair's bitwise AND in a frequency table, then combine with each third value.",
+      "subpatterns": [
+        {
+          "name": "Ordered pairs",
+          "text": "Counting ordered pairs, including an element with itself, matches the index-triple definition."
+        }
+      ]
     },
     {
       "name": "Submask enumeration",
-      "text": "For each value, iterate submasks of its complement to sum matching counts.",
-      "subpatterns": []
+      "text": "For each third value, iterate the submasks of its complement to sum counts of pair results that AND with it to zero.",
+      "subpatterns": [
+        {
+          "name": "Direct table scan",
+          "text": "With sixteen-bit values, scanning the whole table per element is an alternative when submask enumeration is not used."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Triples",
-      "text": "Cubic."
+      "text": "Checking every index triple directly is cubic and far too slow for large arrays."
     },
     {
       "name": "Pair table",
-      "text": "Count pair ANDs."
+      "text": "Precomputing counts of pairwise ANDs reduces the problem to matching one value against a table."
     },
     {
       "name": "Submasks",
-      "text": "Match complements."
+      "text": "Enumerating submasks of each complement sums only compatible pair results, keeping the work manageable."
     }
   ]
 }

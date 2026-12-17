@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Brute force triples",
-      "text": "With few points, check every triple.",
-      "subpatterns": []
+      "text": "With few points, checking every unordered triple of points is fast enough and guarantees the maximum is found.",
+      "subpatterns": [
+        {
+          "name": "Convex hull pruning",
+          "text": "For larger inputs the best triangle uses hull vertices, so triples can be restricted to the hull."
+        }
+      ]
     },
     {
       "name": "Shoelace formula",
-      "text": "Area from half the absolute cross product.",
+      "text": "Compute triangle area as half the absolute value of the cross product of two edge vectors, avoiding square roots.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "All triples",
-      "text": "Check every triangle."
+      "text": "Enumerate every combination of three points as a candidate triangle."
     },
     {
       "name": "Shoelace",
-      "text": "Compute each area with the formula."
+      "text": "Evaluate each candidate with the cross-product formula and keep the largest area."
     }
   ]
 }

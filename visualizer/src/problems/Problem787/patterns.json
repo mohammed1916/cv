@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Bellman-Ford limited rounds",
-      "text": "Relax edges k+1 times using a copy of last round's distances.",
-      "subpatterns": []
+      "text": "Relax every flight k plus one times, reading from a copy of the previous round's costs so each round adds at most one edge.",
+      "subpatterns": [
+        {
+          "name": "Round snapshot",
+          "text": "Copying the distance array prevents chaining several flights in one round."
+        }
+      ]
     },
     {
       "name": "State with stops",
-      "text": "BFS or Dijkstra on (node, stops used).",
-      "subpatterns": []
+      "text": "Search over states made of city and stops used, using BFS or Dijkstra so the stop limit becomes part of the state.",
+      "subpatterns": [
+        {
+          "name": "Pruned Dijkstra",
+          "text": "Skip a state when a cheaper or fewer-stop arrival at that city was already seen."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Plain Dijkstra",
-      "text": "Ignoring stops gives invalid routes."
+      "text": "Ignoring the stop limit finds cheap routes that may use too many stops."
     },
     {
       "name": "Limited Bellman-Ford",
-      "text": "Relax edges k+1 times using last round's costs."
+      "text": "Restricting relaxation to k plus one snapshot rounds enforces the stop limit exactly."
     },
     {
       "name": "State with stops",
-      "text": "Alternatively track stops in the search state."
+      "text": "Tracking stops inside the search state offers an alternative that also respects the limit."
     }
   ]
 }

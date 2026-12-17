@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3319",
+  "patterns": [
+    {
+      "name": "Postorder perfect-subtree check",
+      "text": "Each node returns its subtree size if both children are perfect with equal sizes, otherwise a marker saying it is not perfect.",
+      "subpatterns": [
+        {
+          "name": "Leaf base case",
+          "text": "A leaf is a perfect subtree of size one."
+        },
+        {
+          "name": "Equal child sizes",
+          "text": "A node is perfect only when both children are perfect and the same size."
+        }
+      ]
+    },
+    {
+      "name": "Select the k-th largest size",
+      "text": "Collecting all perfect sizes and sorting in descending order, or using a heap, gives the k-th largest or minus one if too few exist.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each subtree separately",
+      "text": "Verifying perfection from every node repeats work and is quadratic."
+    },
+    {
+      "name": "Bottom-up size return",
+      "text": "A single postorder pass reports perfection and size for every node in linear time."
+    },
+    {
+      "name": "Sort the collected sizes",
+      "text": "Sorting the gathered sizes answers the k-th query directly."
+    }
+  ]
+}

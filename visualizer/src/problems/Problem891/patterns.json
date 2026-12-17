@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Sort first",
-      "text": "Order does not matter for width, so sort the values.",
-      "subpatterns": []
+      "text": "A subsequence's width depends only on its maximum and minimum, not on order. Sorting lets each position know how many elements lie below and above it.",
+      "subpatterns": [
+        {
+          "name": "Rank reveals counts",
+          "text": "After sorting, index i has exactly i smaller elements and n-1-i larger ones."
+        }
+      ]
     },
     {
       "name": "Power contribution",
-      "text": "Each value is the maximum in 2^i subsets and minimum in 2^(n-1-i) subsets.",
-      "subpatterns": []
+      "text": "Each value is the maximum in two to the power of its index subsequences and the minimum in two to the power of the count after it. Sum value times the difference of those counts, using precomputed powers modulo the given prime.",
+      "subpatterns": [
+        {
+          "name": "Precomputed powers",
+          "text": "Build an array of powers of two modulo the prime before summing contributions."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All subsets."
+      "name": "Brute subsets",
+      "text": "Enumerating every subsequence and its width is exponential."
     },
     {
-      "name": "Sort",
-      "text": "Order values."
+      "name": "Sort values",
+      "text": "Sorting shows that only rank decides how often a value is a maximum or minimum."
     },
     {
-      "name": "Contribution",
-      "text": "Use powers."
+      "name": "Contribution sum",
+      "text": "Adding each value's signed power-of-two contribution gives the answer in linear time after sorting."
     }
   ]
 }

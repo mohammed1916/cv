@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Seen set",
-      "text": "Return the first value encountered twice.",
-      "subpatterns": []
+      "text": "Scan the array once and return the first value that has already been placed in a hash set.",
+      "subpatterns": [
+        {
+          "name": "Early exit",
+          "text": "Since only one value repeats, the first duplicate encountered is guaranteed to be the answer."
+        }
+      ]
     },
     {
       "name": "Short-distance check",
-      "text": "The repeated value must appear within a small window, so compare near neighbours.",
-      "subpatterns": []
+      "text": "With half the array occupied by one value, two of its copies must lie within a gap of at most three positions, so comparing near neighbours suffices.",
+      "subpatterns": [
+        {
+          "name": "Offsets one to three",
+          "text": "Compare each element with the next three positions, which finds the repeat with constant extra memory."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Count everything",
-      "text": "Frequency counting works."
+      "text": "Building a full frequency map works but uses memory proportional to the number of distinct values."
+    },
+    {
+      "name": "Seen set",
+      "text": "Stopping at the first repeated value avoids completing the count and usually finishes early."
     },
     {
       "name": "Short-distance check",
-      "text": "The repeated value must appear close to another copy."
+      "text": "The density of the repeated value forces two copies close together, giving a constant-space linear scan."
     }
   ]
 }

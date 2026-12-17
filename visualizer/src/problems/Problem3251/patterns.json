@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "number": "3251",
+  "patterns": [
+    {
+      "name": "Dynamic programming over values",
+      "text": "Track how many valid ways end with the first array taking each value at the current index, carrying the monotonic constraints forward.",
+      "subpatterns": [
+        {
+          "name": "Value-indexed state",
+          "text": "The state is indexed by the chosen value for the non-decreasing array at position i."
+        },
+        {
+          "name": "Shifted lower bound",
+          "text": "The allowed previous values shrink by the increase between consecutive input numbers."
+        }
+      ]
+    },
+    {
+      "name": "Prefix-sum transitions",
+      "text": "Replace the inner loop over every earlier value with a running prefix sum so each transition is constant time.",
+      "subpatterns": [
+        {
+          "name": "Cumulative counts",
+          "text": "Accumulate the previous row so a range of compatible values is read in one step."
+        }
+      ]
+    },
+    {
+      "name": "Modular counting",
+      "text": "Keep every count reduced modulo the large prime so totals stay bounded even with many positions."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all pairs",
+      "text": "Trying every split of each number into two parts explodes exponentially with the array length."
+    },
+    {
+      "name": "Value DP with inner loop",
+      "text": "Storing counts per ending value makes it polynomial but costs a full scan of earlier values per state."
+    },
+    {
+      "name": "Prefix-sum rows",
+      "text": "Summing the previous row cumulatively turns each transition into one lookup, fitting the larger value bound."
+    },
+    {
+      "name": "Rolling arrays",
+      "text": "Keeping only the previous and current rows reduces memory to linear in the value range."
+    }
+  ]
+}

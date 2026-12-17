@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3288",
+  "similar": [
+    {
+      "number": 354,
+      "title": "Russian Doll Envelopes",
+      "relation": "similar_to",
+      "pattern": "2D LIS by sorting"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "patience sorting"
+    }
+  ]
+}

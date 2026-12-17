@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3498",
+  "patterns": [
+    {
+      "name": "Weighted character sum",
+      "text": "Map each letter to its reversed alphabet rank and multiply by its one-based position before summing.",
+      "subpatterns": [
+        {
+          "name": "Reverse rank formula",
+          "text": "Compute 26 minus the letter's offset from 'a'."
+        }
+      ]
+    },
+    {
+      "name": "Single pass",
+      "text": "One loop with an accumulator handles the whole string without extra storage."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Lookup table",
+      "text": "Building a dictionary of letter ranks works but is unnecessary."
+    },
+    {
+      "name": "Arithmetic rank",
+      "text": "Using character codes gives reversed ranks directly."
+    },
+    {
+      "name": "Accumulate",
+      "text": "Multiplying by position in the same loop produces the answer in linear time."
+    }
+  ]
+}

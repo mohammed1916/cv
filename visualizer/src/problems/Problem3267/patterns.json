@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3267",
+  "patterns": [
+    {
+      "name": "Two-swap variant generation",
+      "text": "For each number, generate all values reachable with at most two digit swaps and store them in a set.",
+      "subpatterns": [
+        {
+          "name": "Nested swaps",
+          "text": "Apply a second swap on every one-swap result, dedupe, and restore."
+        },
+        {
+          "name": "Padding to max length",
+          "text": "Pad digits with zeros so leading-zero results compare correctly."
+        }
+      ]
+    },
+    {
+      "name": "Frequency map in length order",
+      "text": "Sort numbers and count how many previous numbers equal any variant of the current one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise check",
+      "text": "Testing every pair against two swaps is quadratic and slow at this size."
+    },
+    {
+      "name": "One-swap variants",
+      "text": "The approach from the easier version misses pairs needing two swaps."
+    },
+    {
+      "name": "Two-swap variant sets with counting",
+      "text": "Enumerating bounded variants per number and hashing gives near-linear behaviour."
+    }
+  ]
+}

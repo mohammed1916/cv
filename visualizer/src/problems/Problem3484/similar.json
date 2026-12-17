@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3484",
+  "similar": [
+    {
+      "number": 631,
+      "title": "Design Excel Sum Formula",
+      "relation": "similar_to",
+      "pattern": "spreadsheet cell storage with formulas"
+    }
+  ]
+}

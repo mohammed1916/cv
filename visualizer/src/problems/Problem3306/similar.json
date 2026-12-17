@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3306",
+  "similar": [
+    {
+      "number": 3305,
+      "title": "Count of Substrings Containing Every Vowel and K Consonants I",
+      "relation": "variation_of",
+      "pattern": "small-input version solvable by enumeration"
+    },
+    {
+      "number": 992,
+      "title": "Subarrays with K Different Integers",
+      "relation": "similar_to",
+      "pattern": "exactly-k via at-least or at-most difference"
+    },
+    {
+      "number": 2062,
+      "title": "Count Vowel Substrings of a String",
+      "relation": "similar_to",
+      "pattern": "substrings containing all five vowels"
+    }
+  ]
+}

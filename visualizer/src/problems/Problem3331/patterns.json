@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3331",
+  "patterns": [
+    {
+      "name": "DFS with nearest-ancestor stacks",
+      "text": "During DFS keep, for each character, the deepest ancestor bearing it so the new parent is known instantly.",
+      "subpatterns": [
+        {
+          "name": "Per-letter stack",
+          "text": "Push on entry and pop on exit so the top is always the nearest ancestor with that letter."
+        }
+      ]
+    },
+    {
+      "name": "Subtree sizes on the rebuilt tree",
+      "text": "After reparenting, a second post-order pass sums child sizes to get every subtree size.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk ancestors per node",
+      "text": "Climbing parents to find the matching letter is quadratic on chain-like trees."
+    },
+    {
+      "name": "Track letters on the path",
+      "text": "Per-letter stacks give the nearest matching ancestor in constant time."
+    },
+    {
+      "name": "Recount sizes",
+      "text": "Building the new parent array and summing sizes bottom-up finishes in linear time."
+    }
+  ]
+}

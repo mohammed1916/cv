@@ -4,28 +4,41 @@
   "patterns": [
     {
       "name": "Interval minimax DP",
-      "text": "Score difference for a range is the best of taking either end minus the opponent's best.",
+      "text": "The best score difference for a range is the better of taking either end minus the opponent's best difference on what remains.",
       "subpatterns": [
         {
           "name": "Range minimax table",
-          "text": "Best score difference for each interval."
+          "text": "Fill a table over interval lengths so each range reuses smaller ranges."
+        },
+        {
+          "name": "One-dimensional rolling array",
+          "text": "Only the previous length is needed, so a single array suffices."
         }
       ]
     },
     {
       "name": "Parity argument",
-      "text": "The first player can always take all even or all odd positions, guaranteeing a win.",
-      "subpatterns": []
+      "text": "With an even number of piles the first player can always take all even-indexed or all odd-indexed piles, guaranteeing a win.",
+      "subpatterns": [
+        {
+          "name": "Choose the larger class",
+          "text": "Compare the two parity sums and commit to the bigger one."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Game DP",
-      "text": "Interval search."
+      "name": "Game recursion",
+      "text": "Exploring every move sequence is exponential without caching."
     },
     {
-      "name": "Parity",
-      "text": "First player wins."
+      "name": "Interval DP",
+      "text": "Memoising score differences per range makes the game solvable in quadratic time."
+    },
+    {
+      "name": "Parity insight",
+      "text": "Observing the first player can control parity shows the answer is always true."
     }
   ]
 }

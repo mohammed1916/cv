@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3343",
+  "patterns": [
+    {
+      "name": "Counting DP over digits",
+      "text": "Process each digit value, choosing how many copies go to even positions, tracking the even-position sum and slots used.",
+      "subpatterns": [
+        {
+          "name": "Target half-sum",
+          "text": "The total must be even and the even positions must sum to exactly half."
+        },
+        {
+          "name": "Slot counts",
+          "text": "Even positions number ceil(n/2) and odd positions floor(n/2), bounding the copies placed."
+        }
+      ]
+    },
+    {
+      "name": "Multinomial arrangement",
+      "text": "Multiply by factorials of slot counts and inverse factorials of copies to count orderings of repeated digits.",
+      "subpatterns": [
+        {
+          "name": "Modular inverses",
+          "text": "Precompute factorials and inverse factorials modulo the prime."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate permutations",
+      "text": "Enumerating distinct permutations is factorial in length."
+    },
+    {
+      "name": "Split digits between parities",
+      "text": "Only how many copies of each digit land on even positions matters for balance."
+    },
+    {
+      "name": "Count arrangements",
+      "text": "Multinomial coefficients turn each split into a count of distinct permutations."
+    }
+  ]
+}

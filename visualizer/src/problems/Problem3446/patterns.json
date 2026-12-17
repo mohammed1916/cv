@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3446",
+  "patterns": [
+    {
+      "name": "Diagonal grouping",
+      "text": "Cells with equal row minus column share a diagonal, so each diagonal is extracted, sorted and written back.",
+      "subpatterns": [
+        {
+          "name": "Direction by half",
+          "text": "Bottom-left diagonals sort descending while top-right diagonals sort ascending."
+        }
+      ]
+    },
+    {
+      "name": "In-place rewrite",
+      "text": "After sorting, values are written back along the same diagonal order."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect per diagonal",
+      "text": "Gathering each diagonal into a list makes sorting straightforward."
+    },
+    {
+      "name": "Pick direction",
+      "text": "Choosing ascending or descending by which side of the main diagonal it lies on finishes the task."
+    }
+  ]
+}

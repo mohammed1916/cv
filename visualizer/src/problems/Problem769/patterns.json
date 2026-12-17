@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Prefix max equals index",
-      "text": "For a permutation, a chunk ends wherever the running max equals the position.",
-      "subpatterns": []
+      "text": "For a permutation of 0..n-1, a chunk can end wherever the running maximum equals the current position.",
+      "subpatterns": [
+        {
+          "name": "Why it works",
+          "text": "If the maximum of the prefix is i, the prefix contains exactly the values 0 through i."
+        }
+      ]
     },
     {
       "name": "Greedy cuts",
-      "text": "Cut as early as possible to maximize the number of chunks.",
+      "text": "Cut as early as possible, since every valid cut point is independent and taking all of them maximises the count.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Sort and compare",
-      "text": "Sorting chunks repeatedly is wasteful."
+      "text": "Sorting each candidate chunk and comparing is wasteful."
+    },
+    {
+      "name": "Prefix sets",
+      "text": "Check whether each prefix holds exactly the smallest values, which still needs extra work."
     },
     {
       "name": "Prefix max",
-      "text": "A cut is valid when the running max equals the index."
+      "text": "A cut is valid when the running max equals the index, so count those positions in one pass."
     }
   ]
 }

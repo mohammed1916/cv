@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3519",
+  "patterns": [
+    {
+      "name": "Digit DP with tight flag",
+      "text": "Count numbers up to a bound digit by digit, tracking the last digit and whether the prefix still equals the bound.",
+      "subpatterns": [
+        {
+          "name": "Last-digit state",
+          "text": "Each next digit must be at least the previous one."
+        }
+      ]
+    },
+    {
+      "name": "Base conversion",
+      "text": "Convert the decimal string bounds into base b first, which needs big-number division."
+    },
+    {
+      "name": "Range by subtraction",
+      "text": "Count up to the upper bound minus count up to one below the lower bound."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate the range",
+      "text": "Checking every number fails for huge bounds."
+    },
+    {
+      "name": "Convert to base b",
+      "text": "Digit DP needs the bounds as base-b digit lists."
+    },
+    {
+      "name": "Tight-flag digit DP",
+      "text": "Memoising position, last digit and tightness counts valid numbers efficiently."
+    },
+    {
+      "name": "Prefix difference",
+      "text": "Subtracting two prefix counts gives the range answer."
+    }
+  ]
+}

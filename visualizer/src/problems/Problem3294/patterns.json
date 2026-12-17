@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3294",
+  "patterns": [
+    {
+      "name": "Walk back to head",
+      "text": "Follow prev pointers from the given node until none remains to reach the first node.",
+      "subpatterns": [
+        {
+          "name": "Null prev stop",
+          "text": "The head is the node whose prev pointer is empty."
+        }
+      ]
+    },
+    {
+      "name": "Forward collection",
+      "text": "Then traverse next pointers, appending each value to the output list."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Start at given node",
+      "text": "Reading forward from the given node alone misses every node that comes before it."
+    },
+    {
+      "name": "Rewind first",
+      "text": "Going back to the head ensures every value is collected in order."
+    }
+  ]
+}

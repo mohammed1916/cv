@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3279",
+  "patterns": [
+    {
+      "name": "Event-based simulation",
+      "text": "Each piston's height changes linearly until it hits a boundary and reverses, so the total area changes slope only at a limited set of times.",
+      "subpatterns": [
+        {
+          "name": "Turn-time events",
+          "text": "Record the time each piston reaches 0 or the maximum height and adjust the running slope there."
+        }
+      ]
+    },
+    {
+      "name": "Slope sweep",
+      "text": "Maintain the current total and the count of pistons moving up versus down, then advance between sorted events to track the maximum total."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every second",
+      "text": "Stepping all pistons one second at a time works only for small time limits."
+    },
+    {
+      "name": "Area is piecewise linear",
+      "text": "The total rises or falls at a constant rate between direction changes, so only change points matter."
+    },
+    {
+      "name": "Sweep sorted events",
+      "text": "Processing reversal times in order with a running slope finds the maximum in near linear time."
+    }
+  ]
+}

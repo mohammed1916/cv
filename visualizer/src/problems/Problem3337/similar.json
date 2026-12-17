@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3337",
+  "similar": [
+    {
+      "number": 3335,
+      "title": "Total Characters in String After Transformations I",
+      "relation": "variation_of",
+      "pattern": "special case with a single fixed rule"
+    },
+    {
+      "number": 1220,
+      "title": "Count Vowels Permutation",
+      "relation": "similar_to",
+      "pattern": "letter-transition counting as a linear map"
+    }
+  ]
+}

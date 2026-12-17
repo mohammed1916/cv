@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3322",
+  "patterns": [
+    {
+      "name": "Points and ranking per season",
+      "text": "Points are computed from wins and draws, and a rank window partitioned by season orders teams by points, goal difference and name.",
+      "subpatterns": [
+        {
+          "name": "Goal difference expression",
+          "text": "Goals for minus goals against is computed as a derived column for ordering."
+        }
+      ]
+    },
+    {
+      "name": "Tier categorisation",
+      "text": "A CASE expression labels each team based on its points relative to the season's thresholds.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie handling",
+      "text": "Teams tied on all criteria share a rank, so RANK is used and the output is sorted by season, rank and team name.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute points",
+      "text": "Deriving points from wins and draws builds the base standings."
+    },
+    {
+      "name": "Rank inside each season",
+      "text": "Partitioning the window by season keeps rankings independent."
+    },
+    {
+      "name": "Add tie-breakers and tiers",
+      "text": "Ordering by goal difference and name and then labelling tiers produces the final table."
+    }
+  ]
+}

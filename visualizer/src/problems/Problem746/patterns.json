@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Linear DP",
-      "text": "Cost to reach step i is its cost plus the cheaper of the two previous steps.",
-      "subpatterns": []
+      "text": "The cost to reach step i is its own cost plus the cheaper of the two previous steps, because you arrive from one or two steps below.",
+      "subpatterns": [
+        {
+          "name": "Free start",
+          "text": "Starting at index zero or one costs nothing extra, so both base cases equal their own step cost."
+        }
+      ]
     },
     {
       "name": "Rolling variables",
-      "text": "Only two previous values are needed.",
+      "text": "Only the two previous values are needed, so two variables replace the whole table and memory becomes constant.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Exploring both step sizes recomputes subproblems."
+      "text": "Exploring both step sizes recursively recomputes the same subproblems exponentially many times."
+    },
+    {
+      "name": "Memoisation",
+      "text": "Caching the cost per step index cuts the recursion to linear time."
     },
     {
       "name": "Linear DP",
-      "text": "Cost to reach a step is its cost plus the cheaper of the two before."
+      "text": "Fill costs bottom-up as each step's cost plus the cheaper of the two before."
     },
     {
       "name": "Rolling variables",
-      "text": "Keep just the last two values."
+      "text": "Keep only the last two costs and answer with the cheaper of them past the top."
     }
   ]
 }

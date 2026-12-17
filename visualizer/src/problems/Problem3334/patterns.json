@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3334",
+  "patterns": [
+    {
+      "name": "Prefix and suffix aggregates",
+      "text": "Prefix and suffix GCD and LCM arrays give the score with any single element removed in constant time.",
+      "subpatterns": [
+        {
+          "name": "Combine around a gap",
+          "text": "Merge the prefix ending before i with the suffix starting after i."
+        }
+      ]
+    },
+    {
+      "name": "Edge cases of removal",
+      "text": "Consider removing nothing as well, and treat an empty array as having score zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per removal",
+      "text": "Recalculating gcd and lcm for each removal is quadratic but acceptable only for tiny inputs."
+    },
+    {
+      "name": "Precompute prefixes and suffixes",
+      "text": "Storing running gcd and lcm from both ends makes every removal query constant time."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3242",
+  "patterns": [
+    {
+      "name": "Value to position index",
+      "text": "Store each value's row and column in a map during construction so queries locate the cell in constant time.",
+      "subpatterns": [
+        {
+          "name": "Precomputed lookup",
+          "text": "Build the index once in the constructor."
+        }
+      ]
+    },
+    {
+      "name": "Direction offsets",
+      "text": "Use fixed direction arrays for side and diagonal neighbours and skip out-of-bounds cells when summing."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan per query",
+      "text": "Search the grid for the value on every call, costing the grid size each time."
+    },
+    {
+      "name": "Position map",
+      "text": "Precompute positions so each query starts immediately."
+    },
+    {
+      "name": "Offset sums",
+      "text": "Sum four neighbours using offset arrays with bounds checks."
+    }
+  ]
+}

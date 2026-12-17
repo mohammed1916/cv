@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Balance counter",
-      "text": "Track open count; unmatched closes need an insertion.",
-      "subpatterns": []
+      "text": "Track how many opens are pending; a close with no open to match needs an inserted open.",
+      "subpatterns": [
+        {
+          "name": "Never go negative",
+          "text": "Instead of letting balance drop below zero, count an insertion and keep it at zero."
+        }
+      ]
     },
     {
       "name": "Leftover opens",
-      "text": "Any open count remaining at the end also needs closes.",
+      "text": "Any opens still pending at the end each need a matching close, which adds to the answer.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Count",
-      "text": "Track balance."
+      "name": "Stack matching",
+      "text": "Pushing opens and popping on closes counts unmatched brackets but uses extra space."
     },
     {
-      "name": "Leftover",
-      "text": "Add opens."
+      "name": "Balance counter",
+      "text": "Replacing the stack with an integer gives the same unmatched-close count in constant space."
+    },
+    {
+      "name": "Add leftovers",
+      "text": "Adding remaining opens to the insertion count completes the answer."
     }
   ]
 }

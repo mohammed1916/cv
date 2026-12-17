@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3395",
+  "patterns": [
+    {
+      "name": "Fix the middle element",
+      "text": "For each middle index the two left and two right picks are counted using frequencies of values on each side.",
+      "subpatterns": [
+        {
+          "name": "Left and right frequency maps",
+          "text": "Running counts before and after the middle give how many choices of each value exist."
+        },
+        {
+          "name": "Combinations of pairs",
+          "text": "Choosing two elements from a side uses n choose 2 style counts."
+        }
+      ]
+    },
+    {
+      "name": "Complement counting",
+      "text": "It is easier to count all size-five subsequences and subtract those where the middle value is not the unique mode.",
+      "subpatterns": [
+        {
+          "name": "Cases by middle occurrences",
+          "text": "Splitting by how many extra copies of the middle value appear separates valid from invalid cases."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Choosing five indices directly is far too slow."
+    },
+    {
+      "name": "Fix the middle",
+      "text": "Anchoring the middle reduces each count to choices on two sides."
+    },
+    {
+      "name": "Count with complements",
+      "text": "Subtracting invalid patterns using frequency sums gives the answer in near-linear time."
+    }
+  ]
+}

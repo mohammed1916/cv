@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3428",
+  "similar": [
+    {
+      "number": 891,
+      "title": "Sum of Subsequence Widths",
+      "relation": "similar_to",
+      "pattern": "sort then count element as min or max via combinations"
+    }
+  ]
+}

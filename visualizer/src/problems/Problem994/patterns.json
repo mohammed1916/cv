@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Multi-source BFS",
-      "text": "Start from all rotten cells at once; each layer is one minute.",
-      "subpatterns": []
+      "text": "Seed the queue with every rotten orange at once so each BFS layer corresponds to one minute of spreading.",
+      "subpatterns": [
+        {
+          "name": "Layer counting",
+          "text": "Process the queue one full layer at a time and increment minutes only when a layer rots something."
+        }
+      ]
     },
     {
       "name": "Fresh counter",
-      "text": "Track remaining fresh cells to detect impossibility.",
-      "subpatterns": []
+      "text": "Count fresh oranges at the start and decrement on each infection so leftovers after BFS reveal an impossible case.",
+      "subpatterns": [
+        {
+          "name": "No fresh initially",
+          "text": "When no fresh oranges exist the answer is zero minutes."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Repeat spread."
+      "name": "Repeated grid simulation",
+      "text": "Rescanning the whole grid each minute costs time proportional to grid size times minutes."
+    },
+    {
+      "name": "Single-source BFS",
+      "text": "Running BFS from each rotten orange separately overcounts and misses simultaneous spreading."
     },
     {
       "name": "Multi-source BFS",
-      "text": "Process all rotten."
+      "text": "Starting from all rotten cells together gives correct minutes in one linear traversal."
     }
   ]
 }

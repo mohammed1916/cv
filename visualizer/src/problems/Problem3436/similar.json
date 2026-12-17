@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3436",
+  "similar": [
+    {
+      "number": 1517,
+      "title": "Find Users With Valid E-Mails",
+      "relation": "variation_of",
+      "pattern": "regex validation of email strings"
+    }
+  ]
+}

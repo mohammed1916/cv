@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Two pointers from ends",
-      "text": "Largest squares sit at the ends; fill the result from the back.",
-      "subpatterns": []
+      "text": "The largest squares are at the two ends of the sorted array, so compare their absolute values and fill the result from the back.",
+      "subpatterns": [
+        {
+          "name": "Write index from the end",
+          "text": "Place the larger square at the last free slot and move that side's pointer inward."
+        }
+      ]
     },
     {
       "name": "Merge view",
-      "text": "Negative and non-negative halves are two sorted lists to merge.",
-      "subpatterns": []
+      "text": "The negative part reversed and the non-negative part are two sorted lists of squares that can be merged like in merge sort.",
+      "subpatterns": [
+        {
+          "name": "Split at first non-negative",
+          "text": "Find the boundary between negatives and non-negatives and merge outward from it."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Square then sort",
-      "text": "Extra sort."
+      "text": "Squaring every value and sorting again is simple but needs an extra n log n sort."
     },
     {
       "name": "Two pointers",
-      "text": "Fill from ends."
+      "text": "Filling from the ends with two pointers uses the existing order to produce the result in linear time."
     }
   ]
 }

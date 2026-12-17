@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "DFS with path",
-      "text": "Extend the path along edges and record when the target is hit.",
-      "subpatterns": []
+      "text": "Extend a path along outgoing edges from the source and record a copy whenever the target is reached, backtracking afterwards.",
+      "subpatterns": [
+        {
+          "name": "Backtracking list",
+          "text": "Append a node before recursing and remove it after returning."
+        }
+      ]
     },
     {
       "name": "DAG no visited set",
-      "text": "Acyclicity means no visited bookkeeping is needed.",
+      "text": "Because the graph has no cycles, a path can never revisit a node, so no visited bookkeeping is needed.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Search with visited",
-      "text": "Visited marks are unneeded in a DAG."
+      "text": "A visited set would wrongly block nodes shared by different paths and is unneeded in a DAG."
     },
     {
       "name": "DFS with path",
-      "text": "Record the path and copy it at the target."
+      "text": "Recording the current path and copying it at the target lists every route exactly once."
     }
   ]
 }

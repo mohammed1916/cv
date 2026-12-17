@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3377",
+  "patterns": [
+    {
+      "name": "Dijkstra on implicit number graph",
+      "text": "Every integer with the same digit count is a node, and changing one digit by one is an edge whose cost is the value being entered.",
+      "subpatterns": [
+        {
+          "name": "Node-weighted path",
+          "text": "The cost of a path is the sum of all values visited, so the relaxation adds the neighbour's value."
+        },
+        {
+          "name": "Implicit neighbours",
+          "text": "Neighbours are generated on the fly by incrementing or decrementing each non-boundary digit."
+        }
+      ]
+    },
+    {
+      "name": "Prime sieve filter",
+      "text": "A sieve marks primes up to the largest value so that prime states can be rejected in constant time, including the start and target themselves."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS by step count",
+      "text": "Counting steps ignores that each visited value adds a different cost, so it finds the wrong optimum."
+    },
+    {
+      "name": "Weighted shortest path",
+      "text": "Dijkstra with the entered value as the edge weight handles varying costs correctly."
+    },
+    {
+      "name": "Prune primes with a sieve",
+      "text": "Precomputing primality keeps the inner loop cheap and handles the impossible cases up front."
+    }
+  ]
+}

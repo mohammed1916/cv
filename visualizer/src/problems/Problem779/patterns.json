@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Parent tracing",
-      "text": "Each symbol comes from its parent at index/2, flipped when odd.",
-      "subpatterns": []
+      "text": "Each symbol in a row comes from the symbol at half its index in the previous row, and it is flipped exactly when it is a right child.",
+      "subpatterns": [
+        {
+          "name": "Recursive halving",
+          "text": "Recurse on the parent position until reaching the first row, which is always zero."
+        }
+      ]
     },
     {
       "name": "Popcount parity",
-      "text": "The answer is the parity of set bits in k-1.",
-      "subpatterns": []
+      "text": "Since each right-child step flips the bit, the answer equals the parity of the number of set bits in the zero-based index.",
+      "subpatterns": [
+        {
+          "name": "Bit trick",
+          "text": "Counting ones in k minus one and taking it modulo two gives the symbol in constant time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Build rows",
-      "text": "Generating all rows explodes."
+      "text": "Generating every row doubles the length each time and quickly becomes infeasible."
     },
     {
       "name": "Trace parents",
-      "text": "Each symbol comes from a parent and flips on right children."
+      "text": "Following the single parent chain upward needs only one step per row instead of building the rows."
     },
     {
       "name": "Popcount parity",
-      "text": "The answer is the parity of set bits in the index."
+      "text": "Recognising that each flip corresponds to a set bit collapses the trace into a bit count."
     }
   ]
 }

@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Suffix sum",
-      "text": "Each letter shifts by the sum of later shift values.",
-      "subpatterns": []
+      "text": "Each letter is shifted by the total of its own shift value and all later ones, so a running sum from the right gives every amount.",
+      "subpatterns": [
+        {
+          "name": "Right-to-left scan",
+          "text": "Accumulate the shift total while walking backwards and apply it to the current letter."
+        }
+      ]
     },
     {
       "name": "Modulo 26",
-      "text": "Reduce sums to avoid overflow.",
-      "subpatterns": []
+      "text": "Reduce the running total modulo twenty-six so it never overflows and wraps letters correctly.",
+      "subpatterns": [
+        {
+          "name": "Character arithmetic",
+          "text": "Convert each letter to an offset, add the shift, take modulo, and convert back."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Shift each",
-      "text": "Repeated shifts are slow."
+      "text": "Applying every shift instruction to its whole prefix is quadratic."
     },
     {
       "name": "Suffix sums",
-      "text": "Accumulate shifts."
+      "text": "A backward running total gives each letter's combined shift in one pass."
     },
     {
       "name": "Modulo",
-      "text": "Wrap letters."
+      "text": "Reducing totals modulo twenty-six keeps numbers small and wraps past z correctly."
     }
   ]
 }

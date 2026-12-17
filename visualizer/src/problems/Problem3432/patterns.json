@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3432",
+  "patterns": [
+    {
+      "name": "Prefix and suffix sums",
+      "text": "At each split point the left and right totals come from a running sum and the overall total.",
+      "subpatterns": [
+        {
+          "name": "Parity only",
+          "text": "Only whether the difference is even matters, so it reduces to the parity of the full total."
+        }
+      ]
+    },
+    {
+      "name": "Split enumeration",
+      "text": "Each of the n-1 split points is checked independently, and the count of passing splits is the answer."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute both sides",
+      "text": "Summing each side from scratch per split is quadratic but obviously correct."
+    },
+    {
+      "name": "Running sum",
+      "text": "Maintaining the left sum and subtracting from the total makes each check constant time."
+    },
+    {
+      "name": "Parity insight",
+      "text": "Since left minus right has the parity of the total, either every split qualifies or none does."
+    }
+  ]
+}

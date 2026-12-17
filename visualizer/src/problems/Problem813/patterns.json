@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Partition DP",
-      "text": "dp over prefix and group count with prefix sums.",
-      "subpatterns": []
+      "text": "Let dp[i][k] be the best score splitting the first i elements into k groups, choosing the start of the last group in each transition.",
+      "subpatterns": [
+        {
+          "name": "Last-group transition",
+          "text": "Try every split point j and add the average of the segment from j to i to dp[j][k-1]."
+        },
+        {
+          "name": "Rolling dimension",
+          "text": "Only the previous group count row is needed, so memory can be reduced to one array."
+        }
+      ]
     },
     {
       "name": "Prefix sums",
-      "text": "Compute segment averages in O(1).",
+      "text": "Precompute prefix sums so the average of any contiguous segment is available in constant time.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try partitions",
-      "text": "Exponential choices."
+      "text": "Enumerating every way to cut the array into at most k groups is exponential."
     },
     {
       "name": "Partition DP",
-      "text": "Best average with k groups ending at i."
+      "text": "Storing the best score per prefix and group count reuses overlapping subproblems."
     },
     {
       "name": "Prefix sums",
-      "text": "Get segment averages quickly."
+      "text": "Prefix sums make each segment average constant time, giving cubic-or-better total work."
     }
   ]
 }

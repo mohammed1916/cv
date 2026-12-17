@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3510",
+  "patterns": [
+    {
+      "name": "Ordered set of pair sums",
+      "text": "Keep adjacent pair sums in an ordered set keyed by sum and index so the next merge is always the minimum leftmost pair.",
+      "subpatterns": [
+        {
+          "name": "Lazy deletion heap",
+          "text": "A heap with validity checks can replace the ordered set."
+        }
+      ]
+    },
+    {
+      "name": "Doubly linked neighbours",
+      "text": "Simulate merges on a linked list so removing an element and updating its neighbours is constant time."
+    },
+    {
+      "name": "Count of bad adjacencies",
+      "text": "Maintain how many adjacent pairs are decreasing and stop as soon as that count reaches zero."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Naive simulation",
+      "text": "Rescanning the array for each merge is quadratic and too slow."
+    },
+    {
+      "name": "Priority structure for sums",
+      "text": "An ordered structure finds the minimum pair quickly."
+    },
+    {
+      "name": "Linked list updates",
+      "text": "Neighbour pointers make each merge local and constant time."
+    },
+    {
+      "name": "Incremental inversion count",
+      "text": "Tracking decreasing pairs avoids rescanning to test sortedness."
+    }
+  ]
+}

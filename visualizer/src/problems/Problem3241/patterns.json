@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3241",
+  "patterns": [
+    {
+      "name": "Rerooting DP",
+      "text": "Compute for each node the farthest marking time downward, then push the best upward value into children to get answers for every root.",
+      "subpatterns": [
+        {
+          "name": "Top two children",
+          "text": "Keep the best and second best downward values so a child can exclude itself."
+        },
+        {
+          "name": "Weighted edges",
+          "text": "Entering an odd node costs one and an even node costs two."
+        }
+      ]
+    },
+    {
+      "name": "Tree DP on downward paths",
+      "text": "The first pass is a post-order DFS that records the maximum weighted path length into each subtree."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS from each node",
+      "text": "Running a weighted search from every start is quadratic."
+    },
+    {
+      "name": "Downward DP",
+      "text": "Compute the longest weighted path into each subtree once."
+    },
+    {
+      "name": "Reroot",
+      "text": "Combine the parent side with the top-two children to answer all nodes in linear time."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3258",
+  "patterns": [
+    {
+      "name": "Sliding window counting",
+      "text": "Extend the right end and move the left end until the window has at most k zeros or at most k ones, then every substring ending here and starting inside the window is valid.",
+      "subpatterns": [
+        {
+          "name": "Count by window length",
+          "text": "Add the window length to the total for each right end."
+        }
+      ]
+    },
+    {
+      "name": "Monotone validity",
+      "text": "Shrinking a valid substring keeps it valid, which is why a two-pointer window works."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Counting zeros and ones for every substring is cubic or quadratic."
+    },
+    {
+      "name": "Prefix counts",
+      "text": "Prefix sums make each substring check constant but still quadratic overall."
+    },
+    {
+      "name": "Two-pointer window",
+      "text": "Using monotone validity counts all valid substrings in one linear pass."
+    }
+  ]
+}

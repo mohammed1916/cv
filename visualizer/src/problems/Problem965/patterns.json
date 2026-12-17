@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "DFS value check",
-      "text": "Every node must equal the root value; stop at the first mismatch.",
-      "subpatterns": []
+      "text": "Visit every node recursively and compare its value with the root, returning false at the first mismatch.",
+      "subpatterns": [
+        {
+          "name": "Short-circuit recursion",
+          "text": "Combining child results with logical AND stops exploring once a mismatch is found."
+        }
+      ]
     },
     {
       "name": "Iterative BFS",
-      "text": "A queue walk works equally well and avoids deep recursion.",
-      "subpatterns": []
+      "text": "A queue-based walk performs the same comparison level by level and avoids recursion depth limits on skewed trees.",
+      "subpatterns": [
+        {
+          "name": "Null and single-node handling",
+          "text": "An empty child is simply skipped, so a lone root is trivially univalued."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "DFS",
-      "text": "Compare every node with the root."
+      "text": "A recursive traversal comparing every node with the root value solves the problem in linear time."
     },
     {
       "name": "BFS",
-      "text": "Iterative check."
+      "text": "An iterative queue walk gives the same answer while protecting against stack overflow on very deep trees."
     }
   ]
 }

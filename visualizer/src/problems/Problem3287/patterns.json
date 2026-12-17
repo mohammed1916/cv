@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3287",
+  "patterns": [
+    {
+      "name": "Reachable OR sets",
+      "text": "Because values are small, track which OR results are achievable using exactly j chosen elements from a prefix, and likewise for suffixes.",
+      "subpatterns": [
+        {
+          "name": "Prefix table",
+          "text": "pre[i][j] is the set of ORs from picking j elements among the first i."
+        },
+        {
+          "name": "Suffix table",
+          "text": "suf[i][j] is the same from the right end."
+        }
+      ]
+    },
+    {
+      "name": "Split point combination",
+      "text": "For each split, combine every left OR with every right OR and take the maximum XOR."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Generating every subsequence and testing whether it is consecutive is exponential in the array length."
+    },
+    {
+      "name": "Small value domain",
+      "text": "OR results fit in 7 bits, so sets of reachable values are tiny."
+    },
+    {
+      "name": "Prefix and suffix DP",
+      "text": "Building both reachable-OR tables makes the left and right halves independent of each other."
+    },
+    {
+      "name": "Combine at splits",
+      "text": "Pairing the two sets at each split point gives the maximum."
+    }
+  ]
+}

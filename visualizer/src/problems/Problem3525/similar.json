@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3525",
+  "similar": [
+    {
+      "number": 3524,
+      "title": "Find X Value of Array I",
+      "relation": "variation_of",
+      "pattern": "static remainder counting"
+    },
+    {
+      "number": 307,
+      "title": "Range Sum Query - Mutable",
+      "relation": "similar_to",
+      "pattern": "segment tree with point updates"
+    }
+  ]
+}
