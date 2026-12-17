@@ -271,17 +271,13 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   }))} index={position} onSeek={seek} /> : <p role="status">Enter valid input to see the timeline.</p>
   const labItems = [
     { id: 'problem', title: 'Problem', content: views.notes },
-    { id: 'input', title: `Learning input${run?.input?.s !== undefined ? ` · ${run.input.s.length > 24 ? `${run.input.s.slice(0, 24)}… (${run.input.s.length})` : run.input.s}` : ''}`, content: inputPanel },
-    { id: 'timeline', title: `Timeline${run ? ` · step ${position + 1} / ${total}` : ''}`, content: labTimeline },
+    { id: 'input', title: 'Edit input', content: inputPanel },
+    { id: 'timeline', title: 'Timeline', content: labTimeline },
   ]
   const labOpenItem = labItems.find(item => item.id === labOpen)
   const labStack = labTop && !directed && <div className="lab-stack" ref={labStackRef}>
-    <div className="lab-stack__rows" role="group" aria-label="Problem, learning input and timeline">
-      {labItems.map((item, i) => <button type="button" key={item.id} className="lab-stack__row" style={{ '--stack': i + 1 }} aria-expanded={labOpen === item.id}
-        onClick={() => setLabOpen(current => (current === item.id ? null : item.id))}>
-        <span className="lab-stack__title">{item.title}</span><span className="lab-stack__chevron" aria-hidden="true" />
-      </button>)}
-    </div>
+    <LearningModeSwitch className="lab-stack__tabs" variant="tabs" label="Problem, edit input and timeline" value={labOpen}
+      onChange={id => setLabOpen(current => (current === id ? null : id))} options={labItems.map(item => ({ value: item.id, label: item.title }))} />
     {labOpenItem && <div className={`lab-stack__panel lab-stack__panel--${labOpenItem.id} ui-popover`} role="region" aria-label={labOpenItem.title}>
       <div className="lab-stack__panel-head"><strong>{labOpenItem.title}</strong>
         <button type="button" className="ui-close" aria-label={`Close ${labOpenItem.title}`} onClick={() => setLabOpen(null)}>×</button></div>

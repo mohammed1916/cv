@@ -30,7 +30,7 @@ const lastValue = new Map();
 
 // Segmented selector for the two learning modes. Arrow keys move between modes and select them,
 // Home and End jump to the ends. Each button carries a tooltip with its subtitle.
-export default function LearningModeSwitch({ label = 'Learning mode', options, value, onChange, className = '' }) {
+export default function LearningModeSwitch({ label = 'Learning mode', options, value, onChange, className = '', variant = '' }) {
   const buttons = useRef([]);
   const [thumb, setThumb] = useState(null);
   const thumbRef = useRef(null);
@@ -47,7 +47,8 @@ export default function LearningModeSwitch({ label = 'Learning mode', options, v
     const target = rectOf(value);
     const previous = lastValue.get(label);
     lastValue.set(label, value);
-    if (!target) return undefined;
+    // Nothing selected: no indicator at all, so no stale highlight is left behind.
+    if (!target) { place(null); return undefined; }
     const from = thumbRef.current ?? (previous !== undefined && previous !== value ? rectOf(previous) : null);
     if (!from || from.x === target.x) { place({ ...target, phase: 'rest', animate: false }); return undefined; }
     const dir = target.x > from.x ? 'right' : 'left';
@@ -92,7 +93,7 @@ export default function LearningModeSwitch({ label = 'Learning mode', options, v
   }
 
   return (
-    <div className={`learning-mode-switch${thumb ? ' has-thumb' : ''} ${className}`.trim()} role="tablist" aria-label={label}>
+    <div className={`learning-mode-switch${variant ? ` learning-mode-switch--${variant}` : ''}${thumb ? ' has-thumb' : ''} ${className}`.trim()} role="tablist" aria-label={label}>
       {thumb && <span className={`mode-thumb${thumb.animate ? ' is-animated' : ''}`} data-phase={thumb.phase} data-dir={thumb.dir}
         aria-hidden="true" style={{ width: thumb.width, transform: `translateX(${thumb.x}px)` }} />}
       {options.map((option, index) => {
@@ -114,7 +115,7 @@ export default function LearningModeSwitch({ label = 'Learning mode', options, v
             {ICONS[option.icon] || null}
             <span className="mode-content">
               <span className="mode-title">{option.label}</span>
-              <span className="mode-description">{option.subtitle}</span>
+              {option.subtitle && <span className="mode-description">{option.subtitle}</span>}
             </span>
           </button>
         );

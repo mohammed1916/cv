@@ -172,3 +172,48 @@
   .learning-mode-switch .mode-thumb.is-animated { transition: none; }
   .learning-mode-switch.has-thumb .mode-button:not(.active):hover { transform: none; }
 }
+
+/* Tabs variant: headings only, square-ish corners, no icon or subtitle. Used by the lab panel switch. */
+.learning-mode-switch--tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.learning-mode-switch--tabs .mode-button,
+.learning-mode-switch--tabs.has-thumb .mode-button {
+  flex: 1 1 0;
+  justify-content: center;
+  min-height: 0;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.learning-mode-switch--tabs .mode-button svg,
+.learning-mode-switch--tabs .mode-description {
+  display: none;
+}
+
+.learning-mode-switch--tabs .mode-content {
+  gap: 0;
+}
+
+.learning-mode-switch--tabs .mode-title {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.learning-mode-switch--tabs.has-thumb {
+  border-radius: 6px;
+}
+
+.learning-mode-switch--tabs .mode-thumb {
+  top: 3px;
+  bottom: 3px;
+  border-radius: 4px;
+}
