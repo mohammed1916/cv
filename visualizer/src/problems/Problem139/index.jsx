@@ -2,6 +2,8 @@ import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspa
 import { getExamples } from "../../config/examplesRegistry";
 import WordBreakStory from "./WordBreakStory";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
+import WordBreakTreeView from "./WordBreakTreeView";
+import WordBreakOrderView from "./WordBreakOrderView";
 import "./WordBreakVisualizer.css";
 
 const definition = {
@@ -34,9 +36,16 @@ export default function WordBreakVisualizer() {
     <GuidedProblemWorkspace
       definition={definition}
       renderVisual={({ run, step }) => (
-        <WordBreakStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />
+        <>
+          <WordBreakStory story={run} step={step} stepIndex={Math.max(0, run.frames.indexOf(step))} />
+          <WordBreakOrderView s={run.s} wordDict={run.wordDict} />
+        </>
       )}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
+      renderPatterns={() => {
+        const sample = parseInput(definition.examples[0].input);
+        return <WordBreakTreeView s={sample.s} wordDict={sample.wordDict} />;
+      }}
     />
   );
 }

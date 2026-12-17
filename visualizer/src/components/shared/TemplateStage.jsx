@@ -591,22 +591,14 @@ function pairSummary(problemNumber, number) {
 function PatternsScene({ template, problemNumber }) {
   const { compare } = useCompare();
   const comparison = compare && problemNumber !== undefined ? comparisons[`${problemNumber}-${compare.number}`] : null;
-  const changed = comparison ? comparison.sections.filter(item => item.status !== 'shared') : [];
+  // Visual only: one tile per section (changed sections are highlighted) and one tile per shared pattern.
   return <div className="template-stage__patterns-scene" data-compare={compare?.number ?? ''}>
-    {comparison
-      ? <>
-          <h5 className="template-stage__patterns-head">What changes from {compare.number} {compare.title}</h5>
-          {changed.length
-            ? <dl className="template-stage__patterns">
-                {changed.map(item => <div key={item.id} data-section={item.id}><dt>{item.title}</dt><dd>{item.tag}</dd></div>)}
-              </dl>
-            : <p>The two solutions have the same steps, so nothing changes in meaning.</p>}
-        </>
-      : <p className="template-stage__patterns-hint">Choose a similar problem to see what changes in meaning for that pair.</p>}
-    <h5 className="template-stage__patterns-head">Shared pattern</h5>
-    <dl className="template-stage__patterns">
-      {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
-    </dl>
+    {comparison && <div className="template-stage__pattern-tiles" data-view="changes" aria-label="Sections that change">
+      {comparison.sections.map(item => <span key={item.id} className="template-stage__pattern-tile" data-section={item.id} data-status={item.status === 'shared' ? 'shared' : 'changed'} title={item.title}>{item.title}</span>)}
+    </div>}
+    <div className="template-stage__pattern-tiles" data-view="shared" aria-label="Shared patterns">
+      {(template.patterns ?? []).map(item => <span key={item.name} className="template-stage__pattern-tile" data-status="shared" title={item.name}>{item.name}</span>)}
+    </div>
   </div>;
 }
 

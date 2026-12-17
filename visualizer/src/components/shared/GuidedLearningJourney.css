@@ -137,23 +137,26 @@
   margin: 0;
 }
 
+/* Step preview: a fixed popover above the track, portalled to <body>, so no scroll box can clip it. Light and dark
+   themes both come from the theme variables. It scrolls inside a capped height. */
 .chapter-timeline__preview {
-  position: absolute;
-  bottom: 100%;
-  transform: translateX(-50%);
-  width: 280px;
-  max-width: 75vw;
-  padding: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface2);
-  color: var(--text);
-  border-radius: 10px;
-  box-shadow: 0 8px 30px #0005;
+  position: fixed;
+  transform: translate(-50%, calc(-100% - 10px));
+  z-index: 1000;
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 16px));
+  max-height: min(40vh, 240px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   gap: 6px;
-  z-index: 20;
-  pointer-events: none;
-  left: clamp(140px, var(--preview-position, 50%), calc(100% - 140px)) !important;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 10px 28px rgb(15 23 42 / .18);
+  pointer-events: auto;
 }
 
 .chapter-timeline__marks {

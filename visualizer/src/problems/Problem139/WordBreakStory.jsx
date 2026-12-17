@@ -270,7 +270,7 @@ export default function WordBreakStory({ story, step }) {
               </span>
             </div>
 
-            <div className="formula-op">and</div>
+            <div className="formula-op" aria-hidden="true"><span className="formula-bridge" /><span className="formula-op__label">and</span><span className="formula-bridge" /></div>
 
             {/* Right condition: s[j:i] in words */}
             <div className={`formula-box ${inDict ? "box-true" : "box-false"}`}>

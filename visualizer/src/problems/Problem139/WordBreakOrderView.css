@@ -1,0 +1,8 @@
+.wb-order { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.wb-order__row h5 { margin: 0 0 4px; font-size: 13px; }
+.wb-order__cells { display: flex; flex-wrap: wrap; gap: 4px; }
+.wb-order__cell { min-width: 28px; padding: 4px 6px; text-align: center; border-radius: 6px; border: 1px solid var(--border, #cbd5e1); font-weight: 700; }
+.wb-order__cell small { display: block; font-size: 10px; font-weight: 400; opacity: .7; }
+.wb-order__cell.is-true { background: rgba(34, 197, 94, .14); border-color: rgba(34, 197, 94, .5); }
+.wb-order__cell.is-false { opacity: .7; border-style: dashed; }
+.wb-order__cell.is-visit { background: rgba(99, 102, 241, .1); }

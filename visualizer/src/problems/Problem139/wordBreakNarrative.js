@@ -1,3 +1,22 @@
+export const whyNotTree = [
+  {
+    question: "Why does the search look like a tree?",
+    answer: "From each position, every dictionary word that starts there is one branch. Each branch lands on a new position and branches again, so the whole search is a tree of ways to cut the string.",
+  },
+  {
+    question: "Why is that tree wasteful?",
+    answer: "Different cut sequences can land on the same position. The answer for the rest of the string from that position is the same however we got there, yet a plain tree re-solves it every time it appears.",
+  },
+  {
+    question: "Why memoize it?",
+    answer: "Remember each position's answer the first time it is solved. Repeats become instant lookups, so the tree collapses into at most n + 1 distinct positions, each checked against the dictionary once.",
+  },
+  {
+    question: "Why not keep the tree and use DP?",
+    answer: "The memoized search and prefix DP do the same work. DP fills dp[i] from left to right in a loop, which avoids recursion depth and makes the reuse explicit: dp[i] only reads earlier entries.",
+  },
+];
+
 export const wordBreakNarrative = {
   edgeCases: [
     "A single character found in the dictionary can be segmented: \"a\" with [\"a\"] is True.",

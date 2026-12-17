@@ -432,3 +432,8 @@
 .tpl-scene__pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
 .tpl-scene__relation, .tpl-scene__summary { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #fffbeb; color: #92400e; }
 .tpl-scene__summary { background: #f1f5f9; color: #334155; }
+
+/* Patterns stage: visual tiles only, no prose. Changed sections stand out from shared ones. */
+.template-stage__pattern-tiles { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+.template-stage__pattern-tile { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border, #cbd5e1); font-size: 13px; background: var(--surface2, #f1f5f9); }
+.template-stage__pattern-tile[data-status="changed"] { background: rgba(234, 179, 8, .18); border-color: #ca8a04; font-weight: 700; }

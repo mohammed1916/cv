@@ -7,8 +7,7 @@ export const TEMPLATE_SECTIONS = [
     summary: 'Problems that use the same idea, with the pattern each one shares with this template. Compare one to see its solution against the template.' },
   { section: 'code', stageId: 'template-code', label: 'Template', title: 'Compare with a similar problem',
     summary: 'This problem beside a similar one, grouped into boxes by step. Select a problem on the right to compare; the steps that are the same and the steps that change show side by side.' },
-  { section: 'patterns', stageId: 'template-patterns', label: 'Patterns', title: 'What changes in meaning',
-    summary: 'The shared pattern, and what the update steps change in meaning between this problem and the one you compared.' },
+  { section: 'patterns', stageId: 'template-patterns', label: 'Patterns', title: 'What changes in meaning' },
 ];
 
 // The template's section names for each trace phase, so the trace reads with the same tags as the Template stage.

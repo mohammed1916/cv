@@ -13,7 +13,7 @@ import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } fro
 // edgeCases (optional): { requirements, strategy, tags, build(input) -> run, renderVisual(item, run) } adds an edge-cases stage.
 // Legacy walkthrough props (tutorial, visuals, narration, storyguide, getLearningSteps, renderLearningScene) are accepted too:
 // a caller's own version replaces the generated one, so problems with bespoke walkthroughs can use this wrapper.
-export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual = () => null, renderReasoning, traceNarration, edgeCases, renderOverview, storyguide: customStoryguide, getLearningSteps: customSteps, renderLearningScene: customScene, ...passThrough }) {
+export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual = () => null, renderReasoning, traceNarration, edgeCases, renderOverview, renderPatterns, storyguide: customStoryguide, getLearningSteps: customSteps, renderLearningScene: customScene, ...passThrough }) {
   // Every step explains itself: the solver's own `why`, else the phase's description, then the step's message.
   // The problem's own reasoning (renderReasoning) follows as the longer explanation.
   const reasoningWithWhy = ({ run, step }) => {
@@ -27,6 +27,8 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
   const renderLearningScene = ({ scene, beat, run, approach }) => {
     // The overview is a visual, not a sentence: the input preset draws the example's data unless the problem overrides it.
     if (scene.id === 'overview') return <div className="template-stage" data-scene="overview">{renderOverview ? renderOverview() : (presetOverview(definition) ?? <p>{definition.question}</p>)}</div>;
+    // A problem can supply its own Patterns content (for example a visual of its own mechanic); the template's patterns stay the default.
+    if (scene.id === 'patterns' && renderPatterns) return <div className="template-stage" data-section="patterns">{renderPatterns()}</div>;
     if (scene.id.startsWith('alt-')) {
       if (scene.id === 'alt-main') return <GuidedAlternativeScene name={definition.approaches?.[0]?.name} intuition={definition.approaches?.[0]?.intuition}
         time={definition.approaches?.[0]?.time} space={definition.approaches?.[0]?.space} code={definition.python} />;
