@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Derangement recurrence",
-      "text": "D(n) = (n-1)(D(n-1)+D(n-2)).",
-      "subpatterns": []
+      "text": "The count of arrangements with no fixed point satisfies D(n) = (n-1)(D(n-1) + D(n-2)), derived from where the first element goes.",
+      "subpatterns": [
+        {
+          "name": "Swap or chain case",
+          "text": "Either element one swaps with the element it displaced, or that element is forbidden from one slot only."
+        },
+        {
+          "name": "Base values",
+          "text": "D(1) is zero and D(2) is one, which seeds the recurrence."
+        }
+      ]
     },
     {
       "name": "Modular arithmetic",
-      "text": "Reduce each step modulo the given prime.",
-      "subpatterns": []
+      "text": "Reduce every intermediate product and sum modulo the prime so values stay bounded.",
+      "subpatterns": [
+        {
+          "name": "Rolling two values",
+          "text": "Only the two previous counts are needed, giving constant space."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Permutations",
-      "text": "Factorial."
+      "text": "Listing every permutation and checking fixed points is factorial time."
     },
     {
       "name": "Recurrence",
-      "text": "Derangements."
+      "text": "Case analysis on the first element's destination gives a linear recurrence."
     },
     {
       "name": "Modulo",
-      "text": "Large."
+      "text": "Applying the modulus at each step and keeping two rolling values makes large n fast and safe."
     }
   ]
 }

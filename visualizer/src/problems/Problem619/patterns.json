@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Filter singles",
-      "text": "Group by number and keep those with count one.",
-      "subpatterns": []
+      "text": "Group by number and keep only values whose count is one. Duplicates are discarded entirely, not reduced.",
+      "subpatterns": [
+        {
+          "name": "HAVING filter",
+          "text": "Apply COUNT equals one in HAVING after grouping."
+        }
+      ]
     },
     {
       "name": "Max with null fallback",
-      "text": "Taking MAX of an empty set naturally yields NULL.",
+      "text": "Taking MAX over an empty set naturally yields NULL, which is the required empty answer. Wrapping in an outer select ensures one row is always returned.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Filter singles",
-      "text": "Count once."
+      "text": "Grouping and keeping count-one values isolates candidates."
     },
     {
       "name": "Max",
-      "text": "Fallback null."
+      "text": "Taking MAX of the subquery picks the largest single number."
+    },
+    {
+      "name": "Null fallback",
+      "text": "An outer aggregate returns NULL instead of no rows when none qualify."
     }
   ]
 }

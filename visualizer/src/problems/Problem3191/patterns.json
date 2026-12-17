@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3191",
+  "patterns": [
+    {
+      "name": "Greedy leftmost flip",
+      "text": "Scan from the left and flip the three-cell window starting at any zero, since nothing else can fix that position later.",
+      "subpatterns": [
+        {
+          "name": "Window fits check",
+          "text": "If a zero remains where fewer than three cells are left, the task is impossible."
+        }
+      ]
+    },
+    {
+      "name": "In-place flipping",
+      "text": "With window size three, flipping cells directly costs constant time per operation."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search flip sets",
+      "text": "Trying all subsets of windows is exponential."
+    },
+    {
+      "name": "Leftmost zero forced",
+      "text": "The first zero can only be fixed by the window starting there."
+    },
+    {
+      "name": "Single greedy pass",
+      "text": "Flip each forced window while scanning and check the tail."
+    }
+  ]
+}

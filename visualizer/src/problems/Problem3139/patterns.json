@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "number": "3139",
+  "patterns": [
+    {
+      "name": "Greedy pairing cost",
+      "text": "Raising all values to a target needs a total of increments, and paired operations should be used as much as the largest deficit allows.",
+      "subpatterns": [
+        {
+          "name": "Max deficit bound",
+          "text": "Pairs are limited when one element's deficit exceeds the sum of all others."
+        },
+        {
+          "name": "Odd leftover",
+          "text": "An odd total leaves one increment that must use the single operation."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate target values",
+      "text": "The optimal target lies between the maximum and roughly twice the maximum, so try each candidate.",
+      "subpatterns": [
+        {
+          "name": "Bounded search range",
+          "text": "Targets beyond about twice the maximum cannot improve the cost."
+        },
+        {
+          "name": "Cheaper single case",
+          "text": "When a pair costs at least twice a single, use singles only."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Target is the maximum",
+      "text": "Raising to the maximum alone can be suboptimal when one element dominates the deficit."
+    },
+    {
+      "name": "Compute cost per target",
+      "text": "A closed form gives the cost for any target from the sum and largest deficit."
+    },
+    {
+      "name": "Scan a bounded range",
+      "text": "Trying targets up to about twice the maximum guarantees finding the minimum."
+    }
+  ]
+}

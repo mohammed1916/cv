@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3184",
+  "patterns": [
+    {
+      "name": "Remainder complement counting",
+      "text": "Two hours form a full day when their remainders modulo 24 add to 0 or 24, so pairs can be counted by remainder.",
+      "subpatterns": [
+        {
+          "name": "Running remainder counts",
+          "text": "For each value, add the count of earlier values with the complementary remainder, then record its own."
+        }
+      ]
+    },
+    {
+      "name": "Zero remainder edge case",
+      "text": "Remainder zero pairs with itself, so the complement must be computed as (24 minus r) mod 24."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair",
+      "text": "Testing all pairs is quadratic but fine for small input."
+    },
+    {
+      "name": "Group by remainder",
+      "text": "Only remainders modulo 24 matter for a pair's sum."
+    },
+    {
+      "name": "One-pass counting",
+      "text": "Maintain counts while scanning to count each pair exactly once in linear time."
+    }
+  ]
+}

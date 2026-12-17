@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Position match",
-      "text": "Count exact matches in one pass.",
+      "text": "Walk both strings together and count positions where the digits are identical as bulls.",
       "subpatterns": [
         {
           "name": "Exact matches",
-          "text": "Count same positions first."
+          "text": "Count same-position digits first so they are not reused as cows."
         }
       ]
     },
     {
       "name": "Shared counts",
-      "text": "Use digit counts for both strings; the min sums minus exact matches give partial matches.",
-      "subpatterns": []
+      "text": "Tally digit frequencies of unmatched positions in both strings, then sum the minimum count per digit to get cows.",
+      "subpatterns": [
+        {
+          "name": "Single count array",
+          "text": "One array incremented for the secret and decremented for the guess finds cows in a single pass."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Brute",
-      "text": "Pairwise."
+      "text": "Pairing every guess digit with every secret digit double-counts and needs careful marking."
     },
     {
       "name": "Position match",
-      "text": "Bulls."
+      "text": "One pass identifies bulls by comparing aligned digits."
     },
     {
       "name": "Shared counts",
-      "text": "Cows from counts."
+      "text": "Frequency counts over non-bull positions give cows without any pairwise matching."
     }
   ]
 }

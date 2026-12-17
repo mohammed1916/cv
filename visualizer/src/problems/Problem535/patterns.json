@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Hash map of ids",
-      "text": "Map a generated short key to the original URL and back.",
-      "subpatterns": []
+      "text": "Store a mapping from each generated short key to its original URL so decoding is a direct lookup.",
+      "subpatterns": [
+        {
+          "name": "Reverse map",
+          "text": "A second map from long URL to key returns the same short link for repeated inputs."
+        }
+      ]
     },
     {
       "name": "Counter or random keys",
-      "text": "Use an incrementing id in a compact base or random keys checked for collisions.",
-      "subpatterns": []
+      "text": "Generate keys either from an incrementing counter written in a compact base or from random characters retried on collision.",
+      "subpatterns": [
+        {
+          "name": "Base-62 counter",
+          "text": "Encoding a counter with letters and digits keeps keys short and guaranteed unique."
+        },
+        {
+          "name": "Random with retry",
+          "text": "Random keys hide the creation order but must be checked against existing keys."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Store full URLs",
-      "text": "Map keys."
+      "text": "Using the URL itself as the key gives no shortening, so a separate generated key is needed."
     },
     {
       "name": "Counter keys",
-      "text": "Simple ids."
+      "text": "An incrementing id yields unique short keys but makes them easy to predict."
     },
     {
       "name": "Random keys",
-      "text": "Hard to guess."
+      "text": "Random fixed-length keys are hard to guess and remain short when collisions are retried."
     }
   ]
 }

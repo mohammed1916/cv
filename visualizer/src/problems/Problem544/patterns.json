@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Pair ends each round",
-      "text": "Pair the first with the last, second with second-to-last, and halve the list.",
-      "subpatterns": []
+      "text": "Pair the first team with the last, the second with the second-to-last and so on, halving the list each round.",
+      "subpatterns": [
+        {
+          "name": "In-place halving",
+          "text": "Writing combined strings into the first half of the array reuses storage across rounds."
+        }
+      ]
     },
     {
       "name": "String building",
-      "text": "Wrap each pair in parentheses so the nesting records the rounds.",
+      "text": "Wrap each pair in parentheses with a comma so the nesting records which round each match belongs to.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Recursive pairing",
-      "text": "Simple."
+      "text": "Recursing on the list of pairs expresses the bracket naturally but creates many lists."
     },
     {
       "name": "Pair ends each round",
-      "text": "Halve."
+      "text": "Pairing ends and halving repeats until one string remains after log n rounds."
     },
     {
       "name": "String building",
-      "text": "Parentheses."
+      "text": "Building parenthesised strings during pairing produces the required nested output directly."
     }
   ]
 }

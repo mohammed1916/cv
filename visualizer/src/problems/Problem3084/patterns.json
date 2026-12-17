@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3084",
+  "patterns": [
+    {
+      "name": "Combinatorial counting",
+      "text": "If the character appears m times, every ordered choice of a start and an end occurrence gives a valid substring, totalling m times m plus one over two.",
+      "subpatterns": [
+        {
+          "name": "Include single characters",
+          "text": "Each lone occurrence counts as a substring that starts and ends on the same character."
+        }
+      ]
+    },
+    {
+      "name": "Running count alternative",
+      "text": "Scanning left to right and adding the number of occurrences seen so far gives the same total without a formula.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Testing every substring's endpoints is quadratic and unnecessary."
+    },
+    {
+      "name": "Count occurrences",
+      "text": "Only the number of occurrences of the given character matters for the answer."
+    },
+    {
+      "name": "Apply the pair formula",
+      "text": "Return m times m plus one over two, which counts all start and end pairs including equal ones."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3160",
+  "similar": [
+    {
+      "number": 2672,
+      "title": "Number of Adjacent Elements With the Same Color",
+      "relation": "similar_to",
+      "pattern": "maintaining a colour statistic under point updates"
+    }
+  ]
+}

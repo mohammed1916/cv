@@ -4,32 +4,36 @@
   "patterns": [
     {
       "name": "Line counters",
-      "text": "Keep a signed counter per row, column, and both diagonals.",
+      "text": "Keep a signed counter per row, per column, and for both diagonals, adding plus one for one player and minus one for the other.",
       "subpatterns": [
         {
           "name": "Line counters",
-          "text": "Track counts per line."
+          "text": "Each move updates at most four counters."
+        },
+        {
+          "name": "Anti-diagonal test",
+          "text": "A cell is on the anti-diagonal when row plus column equals n minus one."
         }
       ]
     },
     {
       "name": "Constant-time win check",
-      "text": "A move wins when any touched counter's magnitude reaches n.",
+      "text": "A move wins when any counter it touched reaches magnitude n, since only one player filled that line.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Scan board",
-      "text": "Linear per move."
+      "name": "Scan the board",
+      "text": "Checking the full row, column and diagonals after each move costs linear time per move."
     },
     {
-      "name": "Counters",
-      "text": "Constant."
+      "name": "Per-player counters",
+      "text": "Counting marks per line per player avoids scanning the board."
     },
     {
-      "name": "Diagonals",
-      "text": "Special counters."
+      "name": "Signed counters",
+      "text": "Using one signed counter per line halves memory and keeps each move constant time."
     }
   ]
 }

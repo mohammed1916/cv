@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3120",
+  "patterns": [
+    {
+      "name": "Case presence sets",
+      "text": "Record which letters appear lowercase and which appear uppercase, then count letters present in both.",
+      "subpatterns": [
+        {
+          "name": "Boolean arrays",
+          "text": "Two 26-sized arrays avoid hashing overhead."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate occurrences",
+      "text": "Repeated letters do not change the count since only presence matters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested search",
+      "text": "Searching for each letter's other case is quadratic."
+    },
+    {
+      "name": "Presence arrays",
+      "text": "Marking cases in one pass gives a linear count."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3109",
+  "patterns": [
+    {
+      "name": "Permutation rank",
+      "text": "The index equals the sum over positions of the count of smaller unused values times the factorial of remaining positions.",
+      "subpatterns": [
+        {
+          "name": "Factorial weights",
+          "text": "Each position's choices weight later arrangements by factorial of the remaining length."
+        }
+      ]
+    },
+    {
+      "name": "Fenwick tree counting",
+      "text": "A binary indexed tree counts how many smaller values are still unused in logarithmic time.",
+      "subpatterns": [
+        {
+          "name": "Modular arithmetic",
+          "text": "Factorials and sums are reduced modulo the given prime to stay bounded."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate permutations in order",
+      "text": "Listing permutations until reaching the target is factorial time."
+    },
+    {
+      "name": "Count smaller unused values",
+      "text": "Rank formula reduces the problem to counting smaller unused values per position."
+    },
+    {
+      "name": "Use a Fenwick tree",
+      "text": "A BIT makes each count logarithmic, giving an n log n solution."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2964",
+  "patterns": [
+    {
+      "name": "Remainder complement counting",
+      "text": "Fix the third index and look up how many earlier pairs have a sum whose remainder complements the current value's remainder modulo d.",
+      "subpatterns": [
+        {
+          "name": "Pair remainder map",
+          "text": "Maintain counts of (a_i + a_j) mod d for all pairs i<j that end before the current index."
+        }
+      ]
+    },
+    {
+      "name": "Ordered index enumeration",
+      "text": "Iterate k as the last index and add pairs ending at k-1 after processing, which ensures i<j<k without double counting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Checking every triplet is cubic and too slow for larger arrays."
+    },
+    {
+      "name": "Hash on remainders",
+      "text": "Storing pair-sum remainders allows the third element to find matches in constant time."
+    },
+    {
+      "name": "Incremental pair insertion",
+      "text": "Adding new pairs as the scan advances keeps the order constraint and yields quadratic time overall."
+    }
+  ]
+}

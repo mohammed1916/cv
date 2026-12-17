@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3186",
+  "similar": [
+    {
+      "number": 740,
+      "title": "Delete and Earn",
+      "relation": "variation_of",
+      "pattern": "skip nearby values DP"
+    },
+    {
+      "number": 198,
+      "title": "House Robber",
+      "relation": "similar_to",
+      "pattern": "take or skip DP"
+    }
+  ]
+}

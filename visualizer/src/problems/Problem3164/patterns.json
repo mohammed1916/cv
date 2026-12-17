@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3164",
+  "patterns": [
+    {
+      "name": "Divisor enumeration",
+      "text": "For each qualifying first-array value divided by k, enumerate its divisors and look them up in a frequency map of the second array.",
+      "subpatterns": [
+        {
+          "name": "Square-root divisor loop",
+          "text": "Pair divisors d and q/d while d squared is at most q to list all divisors in square-root time."
+        }
+      ]
+    },
+    {
+      "name": "Multiple enumeration",
+      "text": "Alternatively, for each distinct second-array value, step through its multiples up to the maximum and add the counts found there.",
+      "subpatterns": [
+        {
+          "name": "Harmonic bound",
+          "text": "Summing max over v across distinct values is bounded by a harmonic series, giving near-linear total work."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Double loop",
+      "text": "Testing all pairs is quadratic and too slow when both arrays are large."
+    },
+    {
+      "name": "Reduce by k",
+      "text": "Only first-array values divisible by k matter, and dividing them by k removes k from the condition."
+    },
+    {
+      "name": "Frequency plus multiples",
+      "text": "Counting values and walking multiples of each distinct divisor gives a harmonic-sum bound."
+    }
+  ]
+}

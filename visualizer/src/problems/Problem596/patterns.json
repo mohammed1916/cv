@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Group by having",
-      "text": "Group by class and keep those with enough students.",
-      "subpatterns": []
+      "text": "Group rows by class and use HAVING to keep only groups whose student count reaches the threshold.",
+      "subpatterns": [
+        {
+          "name": "Filter after aggregation",
+          "text": "HAVING applies to aggregated counts, unlike WHERE which filters rows before grouping."
+        }
+      ]
     },
     {
       "name": "Distinct counting",
-      "text": "Count distinct students if duplicates may exist.",
+      "text": "Count distinct students so that repeated enrolment rows do not inflate a class size.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Count students",
-      "text": "Group."
+      "text": "Grouping by class gives a count per class as the starting point."
     },
     {
       "name": "Distinct",
-      "text": "Avoid duplicates."
+      "text": "Counting distinct students protects the result against duplicate rows."
     },
     {
       "name": "Having",
-      "text": "Filter."
+      "text": "Filtering the grouped counts returns only the classes that meet the size requirement."
     }
   ]
 }

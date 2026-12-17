@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Odd count rule",
-      "text": "At most one character may have an odd count.",
+      "text": "A string can be rearranged into a palindrome exactly when at most one character appears an odd number of times.",
       "subpatterns": [
         {
           "name": "At most one odd",
-          "text": "A palindrome allows one odd count."
+          "text": "The single odd character, if any, sits in the middle of the palindrome."
         }
       ]
     },
     {
       "name": "Parity set",
-      "text": "Toggle characters in a set; its final size is the odd count.",
-      "subpatterns": []
+      "text": "Toggle each character in a set as it is seen; the final set size equals the number of odd counts.",
+      "subpatterns": [
+        {
+          "name": "Bitmask parity",
+          "text": "For a small alphabet, flipping bits in an integer tracks parities without a set."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Permutations",
-      "text": "Factorial."
+      "text": "Generating every rearrangement and testing it takes factorial time and is never needed."
     },
     {
       "name": "Count map",
-      "text": "Check parities."
+      "text": "Counting characters and checking parities answers the question in linear time."
     },
     {
       "name": "Parity set",
-      "text": "Toggle membership."
+      "text": "Toggling set membership tracks only parity, removing the need to store full counts."
     }
   ]
 }

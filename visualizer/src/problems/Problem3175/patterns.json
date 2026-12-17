@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "3175",
+  "patterns": [
+    {
+      "name": "Champion-run simulation",
+      "text": "Keep a current champion and compare it with each next player, resetting the win streak when it loses.",
+      "subpatterns": [
+        {
+          "name": "Early stop",
+          "text": "Return as soon as the champion's streak reaches k."
+        }
+      ]
+    },
+    {
+      "name": "Maximum guarantees victory",
+      "text": "After one pass the strongest player is champion and wins forever, so a large k needs no further rounds.",
+      "subpatterns": [
+        {
+          "name": "Cap k",
+          "text": "If k is at least the number of players, the answer is simply the strongest player's index."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate the queue",
+      "text": "Moving losers to the back of a queue literally can take k rounds, which is too many for large k."
+    },
+    {
+      "name": "Single pass with streak",
+      "text": "Scanning once with a champion and counter finds the winner, falling back to the strongest player."
+    }
+  ]
+}

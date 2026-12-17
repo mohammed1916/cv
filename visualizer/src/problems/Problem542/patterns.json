@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Multi-source BFS",
-      "text": "Start BFS from all zero cells at once so each cell gets its nearest distance.",
-      "subpatterns": []
+      "text": "Seed the queue with every zero cell at once so the BFS wave reaches each cell first along its shortest route.",
+      "subpatterns": [
+        {
+          "name": "Distance as visited marker",
+          "text": "Initialising ones to infinity lets the distance array also act as the visited set."
+        }
+      ]
     },
     {
       "name": "Two-pass DP",
-      "text": "Sweep top-left then bottom-right, taking the minimum of neighbours plus one.",
+      "text": "Sweep from top-left using up and left neighbours, then from bottom-right using down and right, keeping the minimum plus one.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "BFS from each cell",
-      "text": "Slow."
+      "text": "Running a separate search from every one cell repeats work and is far too slow."
     },
     {
       "name": "Multi-source BFS",
-      "text": "From all zeros."
+      "text": "Starting from all zeros together gives every cell its nearest distance in one linear pass."
     },
     {
       "name": "Two-pass DP",
-      "text": "Alternative."
+      "text": "Two directional sweeps compute the same distances without a queue."
     }
   ]
 }

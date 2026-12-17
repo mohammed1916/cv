@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3085",
+  "similar": [
+    {
+      "number": 1647,
+      "title": "Minimum Deletions to Make Character Frequencies Unique",
+      "relation": "similar_to",
+      "pattern": "Adjusting letter frequencies by deletions"
+    }
+  ]
+}

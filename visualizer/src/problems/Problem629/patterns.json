@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Insertion DP",
-      "text": "Inserting the largest value at position j adds j inverse pairs.",
-      "subpatterns": []
+      "text": "Build permutations by inserting the largest number last; placing it j slots from the end creates exactly j new inverse pairs.",
+      "subpatterns": [
+        {
+          "name": "Row-by-row table",
+          "text": "Let dp[n][k] count permutations of 1..n with k inverse pairs, derived from the previous row."
+        },
+        {
+          "name": "Bounded contribution",
+          "text": "The new element can add at most n-1 pairs, so each cell sums a window of the previous row."
+        }
+      ]
     },
     {
       "name": "Prefix sums",
-      "text": "Window sums of the previous row make each transition O(1).",
-      "subpatterns": []
+      "text": "Replace the window sum of the previous row with a difference of prefix sums so each cell costs constant time.",
+      "subpatterns": [
+        {
+          "name": "Sliding window subtraction",
+          "text": "dp[n][k] equals dp[n][k-1] plus dp[n-1][k] minus the term that falls out of the window."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Permutations",
-      "text": "Factorial."
+      "text": "Enumerating every permutation and counting its inversions is factorial time and unusable beyond tiny n."
     },
     {
       "name": "Insertion DP",
-      "text": "New element."
+      "text": "Inserting the largest value at each position turns counting into a table where each cell sums up to n earlier cells."
     },
     {
       "name": "Prefix sums",
-      "text": "Fast."
+      "text": "Maintaining a running window sum removes the inner loop, giving O(n*k) with modular arithmetic throughout."
     }
   ]
 }

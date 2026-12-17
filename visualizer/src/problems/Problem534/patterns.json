@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Running total window",
-      "text": "SUM over a window partitioned by player and ordered by date gives a cumulative count.",
-      "subpatterns": []
+      "text": "A SUM over a window partitioned by player and ordered by date gives each row the cumulative games played so far.",
+      "subpatterns": [
+        {
+          "name": "Default frame",
+          "text": "With ORDER BY the default frame runs from the first row to the current one, which is exactly a running total."
+        }
+      ]
     },
     {
       "name": "Self join fallback",
-      "text": "Join each row to earlier rows of the same player and sum them.",
+      "text": "Join each row to all rows of the same player on or before its date, then group and sum the joined amounts.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Self join",
-      "text": "Sum earlier rows."
+      "text": "Joining earlier rows and summing works on any SQL engine but grows quadratically per player."
     },
     {
       "name": "Running total window",
-      "text": "Window sum."
+      "text": "A window sum computes every cumulative value in one ordered pass without the extra join."
     }
   ]
 }

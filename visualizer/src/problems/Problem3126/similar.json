@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3126",
+  "similar": [
+    {
+      "number": 1661,
+      "title": "Average Time of Process per Machine",
+      "relation": "similar_to",
+      "pattern": "pair start and end events per machine"
+    }
+  ]
+}

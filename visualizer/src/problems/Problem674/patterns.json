@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Run length scan",
-      "text": "Extend the current run while values increase, otherwise reset to one.",
-      "subpatterns": []
+      "text": "Extend the current run while each value is strictly larger than the previous one, and reset the run length to one otherwise.",
+      "subpatterns": [
+        {
+          "name": "Strictness",
+          "text": "Equal neighbours break the run because increase must be strict."
+        }
+      ]
     },
     {
       "name": "Track maximum",
-      "text": "Keep the best run length seen.",
-      "subpatterns": []
+      "text": "Keep the best run length seen so far, which also handles an empty array by returning zero.",
+      "subpatterns": [
+        {
+          "name": "Single pass",
+          "text": "Updating the maximum after each step needs no second scan."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check subarrays",
-      "text": "Quadratic."
+      "text": "Test every subarray for increasing order, which is quadratic or worse."
     },
     {
       "name": "Run scan",
-      "text": "Length."
+      "text": "Notice runs never overlap, so one pass with a counter suffices."
     },
     {
       "name": "Track max",
-      "text": "Best."
+      "text": "Record the largest run during the scan for linear time and constant space."
     }
   ]
 }

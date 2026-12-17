@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Write pointer",
-      "text": "Copy nonzero values forward, then fill zeros.",
+      "text": "Copy each nonzero value to a write pointer that moves forward, then fill the remaining positions with zeros.",
       "subpatterns": [
         {
           "name": "Write pointer",
-          "text": "Write nonzero values forward."
+          "text": "The write pointer always marks where the next nonzero value belongs."
         }
       ]
     },
     {
       "name": "Swap partition",
-      "text": "Swap nonzeros into place to keep relative order in one pass.",
-      "subpatterns": []
+      "text": "Swap each nonzero value with the write position so zeros drift right while nonzero order is kept in one pass.",
+      "subpatterns": [
+        {
+          "name": "Stable partition",
+          "text": "Because nonzeros are written in scan order their relative order is preserved."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Extra array",
-      "text": "Space."
+      "text": "Building a new array of nonzeros then zeros is easy but uses linear extra space."
     },
     {
       "name": "Write pointer",
-      "text": "Then fill zeros."
+      "text": "A write pointer compacts nonzeros in place, followed by a second pass that fills zeros."
     },
     {
       "name": "Swap partition",
-      "text": "One pass."
+      "text": "Swapping instead of copying finishes in a single pass with fewer writes of zeros."
     }
   ]
 }

@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Union-find cycle detection",
-      "text": "Union edge endpoints; the first edge joining already connected nodes is redundant.",
-      "subpatterns": []
+      "text": "Process edges in order and union their endpoints; the first edge whose endpoints already share a root closes the cycle and is redundant.",
+      "subpatterns": [
+        {
+          "name": "Find before union",
+          "text": "Check roots first so the detecting edge is never merged."
+        }
+      ]
     },
     {
       "name": "Path compression",
-      "text": "Compress paths and union by rank to keep operations nearly constant.",
+      "text": "Compress paths during find and union by rank to keep each operation nearly constant.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "DFS per edge",
-      "text": "Slow."
+      "text": "Checking connectivity with a DFS before adding each edge is quadratic in the number of edges."
     },
     {
       "name": "Union-find",
-      "text": "Cycle."
+      "text": "Disjoint sets answer the same connectivity question incrementally as edges arrive."
     },
     {
       "name": "Path compression",
-      "text": "Fast."
+      "text": "Compression and rank keep the union-find amortised near constant per edge."
     }
   ]
 }

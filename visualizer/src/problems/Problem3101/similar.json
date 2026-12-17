@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3101",
+  "similar": [
+    {
+      "number": 2110,
+      "title": "Number of Smooth Descent Periods of a Stock",
+      "relation": "similar_to",
+      "pattern": "count runs ending at each index"
+    },
+    {
+      "number": 3208,
+      "title": "Alternating Groups II",
+      "relation": "similar_to",
+      "pattern": "alternating run length"
+    }
+  ]
+}

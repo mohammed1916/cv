@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Counting buckets",
-      "text": "Cap counts at n and scan from high to low accumulating papers.",
+      "text": "Because the h-index never exceeds n, count papers per citation value with counts capped at n, then scan from high to low.",
       "subpatterns": [
         {
           "name": "Count buckets",
-          "text": "Cap counts at n."
+          "text": "Any citation above n is placed in bucket n because it behaves the same."
+        },
+        {
+          "name": "Accumulate from top",
+          "text": "The first h where accumulated papers reach h is the answer."
         }
       ]
     },
     {
       "name": "Sort and scan",
-      "text": "After descending sort, find the last index where value covers rank.",
-      "subpatterns": []
+      "text": "After sorting citations in descending order, find the last rank whose citation count still covers that rank.",
+      "subpatterns": [
+        {
+          "name": "Rank comparison",
+          "text": "At zero-based index i the paper supports h = i + 1 if its citations are at least i + 1."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Brute check",
-      "text": "Quadratic."
+      "text": "Testing each candidate h by counting qualifying papers takes quadratic time."
     },
     {
       "name": "Sort and scan",
-      "text": "n log n."
+      "text": "Sorting makes the qualifying papers a prefix, reducing the search to one scan."
     },
     {
       "name": "Counting buckets",
-      "text": "Linear."
+      "text": "Capped buckets avoid sorting and compute the h-index in linear time."
     }
   ]
 }

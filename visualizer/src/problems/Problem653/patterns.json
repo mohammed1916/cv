@@ -5,26 +5,40 @@
     {
       "name": "Seen-set traversal",
       "text": "Walk the tree and check whether target minus the current value was already seen.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Any traversal order",
+          "text": "The hash set approach works with DFS or BFS since order does not matter."
+        }
+      ]
     },
     {
       "name": "Inorder plus two pointers",
       "text": "Inorder gives a sorted list, so pointers from both ends can find the pair.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "BST iterators",
+          "text": "Forward and reverse inorder iterators avoid storing the whole list."
+        },
+        {
+          "name": "Distinct nodes",
+          "text": "The two pointers must refer to different nodes, so stop when they meet."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check pairs",
-      "text": "Quadratic."
+      "text": "Testing every pair of nodes is quadratic."
     },
     {
       "name": "Seen set",
-      "text": "Complement."
+      "text": "A hash set of visited values finds the complement in linear time."
     },
     {
       "name": "Inorder pointers",
-      "text": "Sorted."
+      "text": "Using BST order with two pointers or iterators finds the pair with less hashing and optional height-bounded memory."
     }
   ]
 }

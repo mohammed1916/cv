@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3066",
+  "patterns": [
+    {
+      "name": "Min-heap simulation",
+      "text": "Keep values in a min-heap and repeatedly combine the two smallest until the smallest meets the threshold.",
+      "subpatterns": [
+        {
+          "name": "Pop two, push one",
+          "text": "Each operation removes the two smallest and inserts their combined value."
+        },
+        {
+          "name": "Stop condition at top",
+          "text": "Check only the heap top because it is the current minimum."
+        }
+      ]
+    },
+    {
+      "name": "Overflow awareness",
+      "text": "Combined values can grow large, so use wide integers or cap values once they exceed the threshold."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Re-sort each step",
+      "text": "Sorting after every operation is correct but slow."
+    },
+    {
+      "name": "Use a min-heap",
+      "text": "A heap gives both smallest values in logarithmic time per operation."
+    },
+    {
+      "name": "Guard large values",
+      "text": "Using 64-bit integers keeps the combination formula from overflowing."
+    }
+  ]
+}

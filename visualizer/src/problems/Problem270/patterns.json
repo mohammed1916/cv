@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Guided descent",
-      "text": "Move left or right by comparing to the target, recording the best value seen.",
+      "text": "Walk down the BST, moving left or right by comparing the target with the node, recording the closest value seen.",
       "subpatterns": [
         {
           "name": "Guided descent",
-          "text": "Move toward the target value."
+          "text": "The BST order guarantees the closest value lies on the search path."
+        },
+        {
+          "name": "Floating-point target",
+          "text": "Compare absolute differences as floats because the target may be fractional."
         }
       ]
     },
     {
       "name": "Tie handling",
-      "text": "Break equal distances consistently, such as by smaller value.",
-      "subpatterns": []
+      "text": "When two values are equally close, break the tie consistently, such as by preferring the smaller value.",
+      "subpatterns": [
+        {
+          "name": "Prefer smaller",
+          "text": "Update the best only when strictly closer, or equally close and smaller."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Full traversal",
-      "text": "Linear."
+      "text": "Visiting every node and tracking the closest value ignores the BST ordering and costs linear time."
     },
     {
       "name": "BST descent",
-      "text": "Logarithmic."
+      "text": "Following one root-to-leaf path reduces the work to the height of the tree."
     },
     {
       "name": "Tie handling",
-      "text": "Prefer the smaller."
+      "text": "An explicit tie rule makes the answer deterministic when two values are equally close."
     }
   ]
 }

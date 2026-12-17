@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3067",
+  "patterns": [
+    {
+      "name": "Rooted DFS per server",
+      "text": "Treat each server as a root and run a DFS into each neighbour branch counting nodes whose path distance is divisible by the signal speed.",
+      "subpatterns": [
+        {
+          "name": "Branch-local counts",
+          "text": "Each neighbour subtree produces its own count of qualifying nodes."
+        }
+      ]
+    },
+    {
+      "name": "Pairs across branches",
+      "text": "Combine branch counts with a running sum so that each pair from different branches is counted once.",
+      "subpatterns": [
+        {
+          "name": "Running product trick",
+          "text": "Add the current count times the sum of previous counts for each new branch."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every triple",
+      "text": "Testing all pairs and paths through every root is cubic."
+    },
+    {
+      "name": "DFS per branch",
+      "text": "Counting qualifying nodes per branch from each root reduces work to a DFS per root."
+    },
+    {
+      "name": "Running sum pairing",
+      "text": "Accumulating cross-branch products counts valid pairs without double counting."
+    }
+  ]
+}

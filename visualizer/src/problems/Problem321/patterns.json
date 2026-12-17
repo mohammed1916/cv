@@ -4,37 +4,47 @@
   "patterns": [
     {
       "name": "Best subsequence of length k",
-      "text": "Use a monotonic stack that drops smaller digits while enough remain.",
+      "text": "Use a monotonic stack that drops smaller digits while enough digits remain to reach the length.",
       "subpatterns": [
         {
-          "name": "Best subsequence",
-          "text": "Pick k digits greedily."
+          "name": "Drop budget",
+          "text": "The number of allowed pops equals the array length minus the target length."
         }
       ]
     },
     {
       "name": "Greedy merge",
-      "text": "Merge two sequences by comparing remaining suffixes lexicographically.",
-      "subpatterns": []
+      "text": "Merge two sequences by comparing their remaining suffixes lexicographically at every step.",
+      "subpatterns": [
+        {
+          "name": "Suffix tie-break",
+          "text": "When the front digits tie, the longer winning suffix decides which array to take from."
+        }
+      ]
     },
     {
       "name": "Split enumeration",
-      "text": "Try every split of k between the two arrays and keep the largest result.",
-      "subpatterns": []
+      "text": "Try every split of k between the two arrays and keep the largest merged result.",
+      "subpatterns": [
+        {
+          "name": "Valid split bounds",
+          "text": "Each part must fit within its own array, which limits the split range."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Huge."
+      "name": "Try all digit choices",
+      "text": "Choosing digits from both arrays in every way is exponential and quickly infeasible."
     },
     {
-      "name": "Per-array best",
-      "text": "Stack greedy."
+      "name": "Fix the split",
+      "text": "Deciding how many digits come from each array separates the problem into two simpler ones."
     },
     {
-      "name": "Merge",
-      "text": "Split enumeration."
+      "name": "Stack and suffix merge",
+      "text": "Best single-array picks plus a suffix-compare merge give the maximum for each split."
     }
   ]
 }

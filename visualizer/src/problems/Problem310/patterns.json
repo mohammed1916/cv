@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Leaf trimming",
-      "text": "Repeatedly remove all current leaves; the last one or two nodes are the centres.",
+      "text": "Repeatedly remove all current leaves in layers; the last one or two remaining nodes are the centres.",
       "subpatterns": [
         {
           "name": "Leaf trimming",
-          "text": "Remove leaves layer by layer."
+          "text": "Track degrees and push new leaves to the next layer as neighbours lose edges."
+        },
+        {
+          "name": "Single node case",
+          "text": "A tree with one node is its own centre."
         }
       ]
     },
     {
       "name": "Tree centre",
-      "text": "Minimum-height roots lie at the middle of the longest path.",
-      "subpatterns": []
+      "text": "Minimum-height roots lie at the middle of the longest path, so there are at most two of them.",
+      "subpatterns": [
+        {
+          "name": "Diameter approach",
+          "text": "Two searches find the diameter, and its middle one or two nodes are the answer."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "BFS per root",
-      "text": "Quadratic."
+      "text": "Measuring height from every node is quadratic on large trees."
     },
     {
       "name": "Leaf trimming",
-      "text": "Linear."
+      "text": "Peeling leaves layer by layer finds the centres in linear time."
     },
     {
       "name": "Centre",
-      "text": "One or two roots."
+      "text": "Knowing the centre lies on the diameter explains why only one or two roots ever remain."
     }
   ]
 }

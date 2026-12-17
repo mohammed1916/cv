@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3152",
+  "patterns": [
+    {
+      "name": "Prefix count of bad pairs",
+      "text": "Mark every adjacent pair with equal parity as bad and build a prefix sum of these marks so any range can be tested in constant time.",
+      "subpatterns": [
+        {
+          "name": "Pair-indexed prefix",
+          "text": "Index the prefix by the right element of each pair so a query from l to r counts pairs strictly inside the range."
+        },
+        {
+          "name": "Last-break pointer",
+          "text": "Alternatively store for each index the leftmost start of its alternating run and compare it with l."
+        }
+      ]
+    },
+    {
+      "name": "Offline-free query answering",
+      "text": "Because the array never changes, all preprocessing happens once and every query is just a subtraction or comparison.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan each query",
+      "text": "Rechecking each range independently costs the range length per query and becomes too slow for many queries."
+    },
+    {
+      "name": "Precompute bad pairs",
+      "text": "Recording where parity breaks turns the question into whether any break lies inside the range."
+    },
+    {
+      "name": "Prefix sums over breaks",
+      "text": "Accumulating break counts answers every query with one subtraction in constant time."
+    }
+  ]
+}

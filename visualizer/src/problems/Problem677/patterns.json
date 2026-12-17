@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Trie with prefix sums",
-      "text": "Each node stores the sum of values below it; update with the delta on overwrite.",
-      "subpatterns": []
+      "text": "Each trie node stores the sum of all values whose keys pass through it, so a prefix query is a single walk down the trie.",
+      "subpatterns": [
+        {
+          "name": "Node score field",
+          "text": "Every node keeps one integer total updated during insert."
+        }
+      ]
     },
     {
       "name": "Delta updates",
-      "text": "Remember old values so reinserting a key adjusts totals correctly.",
-      "subpatterns": []
+      "text": "Remember each key's current value so reinserting a key adds only the difference to every node on its path.",
+      "subpatterns": [
+        {
+          "name": "Value map",
+          "text": "A hash map from key to value supplies the old value for the delta."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Scan all keys",
-      "text": "Slow."
+      "text": "Sum values of every key starting with the prefix, linear in the number of keys."
     },
     {
       "name": "Trie sums",
-      "text": "Prefix."
+      "text": "Store running totals in trie nodes for prefix-length queries."
     },
     {
       "name": "Delta updates",
-      "text": "Replace."
+      "text": "Apply the difference on overwrites so totals stay correct."
     }
   ]
 }

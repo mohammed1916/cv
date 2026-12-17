@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Binary search on value",
-      "text": "Search the answer range and count entries not exceeding mid.",
-      "subpatterns": []
+      "text": "Binary search the answer between 1 and m times n, counting how many table entries are at most mid and moving toward the smallest value whose count reaches k.",
+      "subpatterns": [
+        {
+          "name": "Lower-bound search",
+          "text": "Keep the smallest mid whose count is at least k, which is guaranteed to appear in the table."
+        }
+      ]
     },
     {
       "name": "Row-wise counting",
-      "text": "Row i contributes min(mid/i, n) entries.",
-      "subpatterns": []
+      "text": "Row i contains multiples of i, so it contributes min(mid / i, n) entries not exceeding mid.",
+      "subpatterns": [
+        {
+          "name": "Linear count",
+          "text": "Summing over m rows gives the count in O(m) per guess."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Generate table",
-      "text": "Huge."
+      "text": "Build and sort all m times n entries, which is far too large."
+    },
+    {
+      "name": "Heap of rows",
+      "text": "Pop the smallest entry k times with a heap, still too slow for big k."
     },
     {
       "name": "Binary search value",
-      "text": "Count."
-    },
-    {
-      "name": "Row counting",
-      "text": "Fast."
+      "text": "Search the value range and count entries below mid by rows for O(m log(mn)) time."
     }
   ]
 }

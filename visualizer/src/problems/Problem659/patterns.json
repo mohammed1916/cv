@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Greedy extend first",
-      "text": "Prefer appending a number to an existing run ending just before it over starting a new run.",
-      "subpatterns": []
+      "text": "When a number arrives, prefer appending it to an existing run that ends just before it rather than starting a new run, because extending never hurts.",
+      "subpatterns": [
+        {
+          "name": "Start needs three",
+          "text": "A new run is only allowed if the next two consecutive values are still available."
+        }
+      ]
     },
     {
       "name": "Count and need maps",
-      "text": "Track remaining counts and how many runs are waiting for each next value.",
-      "subpatterns": []
+      "text": "Keep one map of remaining counts and another of how many runs are waiting for each next value, updating both as numbers are consumed.",
+      "subpatterns": [
+        {
+          "name": "Need map shift",
+          "text": "Extending a run moves one waiting slot from value v to value v+1."
+        },
+        {
+          "name": "Immediate failure",
+          "text": "If a number can neither extend a run nor start one, the split is impossible."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try groups",
-      "text": "Exponential."
+      "name": "Try groupings",
+      "text": "Search all ways to assign numbers to runs, which is exponential."
     },
     {
       "name": "Count maps",
-      "text": "Need."
+      "text": "Track remaining frequency so each value's availability is known in constant time."
     },
     {
       "name": "Greedy extend",
-      "text": "First."
+      "text": "Extend existing runs first and start new runs only when three consecutive values exist, giving a linear pass."
     }
   ]
 }

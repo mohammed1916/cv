@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Two queues of indices",
-      "text": "Compare front indices; the winner re-enters with index plus n.",
-      "subpatterns": []
+      "text": "Keep one queue of indices per party; the smaller front index acts first, bans the other, and rejoins with its index plus n.",
+      "subpatterns": [
+        {
+          "name": "Index plus n",
+          "text": "Adding n places the survivor in the next round while preserving order."
+        }
+      ]
     },
     {
       "name": "Round simulation",
-      "text": "Continue until one party queue empties.",
-      "subpatterns": []
+      "text": "Repeat the duel of fronts until one queue is empty, and that party wins.",
+      "subpatterns": [
+        {
+          "name": "Greedy ban",
+          "text": "Each senator bans the next opposing senator, which is optimal since they would act soonest."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate",
-      "text": "Slow."
+      "text": "Scanning the string repeatedly and marking banned senators is slow."
     },
     {
       "name": "Index queues",
-      "text": "Two sides."
+      "text": "Two queues capture who acts next for each party."
     },
     {
       "name": "Rounds",
-      "text": "Re-enqueue."
+      "text": "Re-enqueuing winners with shifted indices simulates all rounds in linear time overall."
     }
   ]
 }

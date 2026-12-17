@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Skip zeros",
-      "text": "Only multiply nonzero entries, iterating over the nonzero cells of the left matrix.",
+      "text": "Only multiply nonzero entries by iterating over the nonzero cells of the left matrix and skipping every zero factor.",
       "subpatterns": [
         {
-          "name": "Skip zeros",
-          "text": "Ignore zero entries."
+          "name": "Zero row guard",
+          "text": "When a left entry is zero, its whole inner loop over the right row is skipped."
+        },
+        {
+          "name": "Loop reordering",
+          "text": "Ordering the loops as i, k, j lets one nonzero left value scale an entire right row at once."
         }
       ]
     },
     {
       "name": "Sparse representation",
-      "text": "Store each row as a list of nonzero column-value pairs.",
-      "subpatterns": []
+      "text": "Store each row as a list of nonzero column-value pairs so the work scales with the number of nonzero entries.",
+      "subpatterns": [
+        {
+          "name": "Compressed rows",
+          "text": "Precompute the nonzero pairs of every right-matrix row once and reuse them for each left row."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Naive",
-      "text": "Cubic."
+      "name": "Naive triple loop",
+      "text": "Multiplying every row by every column costs cubic time even when almost all products are zero."
     },
     {
-      "name": "Skip zeros",
-      "text": "Faster."
+      "name": "Skip zero left entries",
+      "text": "Reordering loops and skipping zero left values removes most wasted multiplications in sparse inputs."
     },
     {
-      "name": "Sparse lists",
-      "text": "Store nonzeros."
+      "name": "Compressed right rows",
+      "text": "Prebuilding nonzero lists for the right matrix also avoids scanning its zero entries repeatedly."
     }
   ]
 }

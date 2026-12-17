@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Row and column counts",
-      "text": "Precount black cells per row and column, then a cell is lonely when both counts are one.",
-      "subpatterns": []
+      "text": "Precount black cells in every row and every column, then a black cell is lonely exactly when both of its counts equal one.",
+      "subpatterns": [
+        {
+          "name": "Count arrays",
+          "text": "Two small arrays sized by rows and columns hold all the counts needed."
+        },
+        {
+          "name": "In-grid marking",
+          "text": "The first row and column can be reused as counters to save space."
+        }
+      ]
     },
     {
       "name": "Two-pass scan",
-      "text": "One pass to count, one pass to check.",
+      "text": "Scan the grid once to fill the counters and a second time to test each black cell against them.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check each pixel",
-      "text": "Slow."
+      "text": "Scanning the full row and column for every black cell repeats the same work and costs cubic time."
     },
     {
       "name": "Row and column counts",
-      "text": "Precompute."
+      "text": "Counting each row and column once lets every later lonely test run in constant time."
     },
     {
       "name": "Two-pass scan",
-      "text": "Count lonely."
+      "text": "A counting pass followed by a checking pass finishes the whole grid in time proportional to its size."
     }
   ]
 }

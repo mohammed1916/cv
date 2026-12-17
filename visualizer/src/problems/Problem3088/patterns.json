@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3088",
+  "patterns": [
+    {
+      "name": "Sort for smallest order",
+      "text": "Sorting the string gives the lexicographically smallest arrangement and is usually already anti-palindromic.",
+      "subpatterns": [
+        {
+          "name": "Middle conflict check",
+          "text": "Problems arise only when the character at the centre spans across both halves."
+        }
+      ]
+    },
+    {
+      "name": "Swap repair",
+      "text": "When mirrored positions match, swap the conflicting second-half character with the next larger character to its right.",
+      "subpatterns": [
+        {
+          "name": "Impossible case",
+          "text": "If no larger character exists to swap in, no valid arrangement exists."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Enumerating arrangements is factorial and hopeless."
+    },
+    {
+      "name": "Start from sorted",
+      "text": "Sorted order is the smallest candidate, so only minimal fixes should follow."
+    },
+    {
+      "name": "Repair the middle",
+      "text": "Find the first second-half position that mirrors an equal character and swap in the nearest larger one, or report failure."
+    }
+  ]
+}

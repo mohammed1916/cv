@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Greedy digit factors",
-      "text": "Divide by 9 down to 2 and place larger digits last.",
-      "subpatterns": []
+      "text": "Divide the number by digits from 9 down to 2 as often as possible. Using large digits minimises the digit count, and sorting them ascending minimises the value.",
+      "subpatterns": [
+        {
+          "name": "Build from the back",
+          "text": "Collected digits are placed with smaller ones at the front."
+        },
+        {
+          "name": "Small input case",
+          "text": "Numbers below 10 are their own answer."
+        }
+      ]
     },
     {
       "name": "Overflow check",
-      "text": "Return 0 if the built number exceeds 32-bit range.",
+      "text": "Return 0 if the remaining value is not 1 or the built number exceeds the 32-bit range. A leftover prime factor above 7 makes it impossible.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Try numbers",
-      "text": "Slow."
+      "text": "Testing increasing numbers for digit product is far too slow."
     },
     {
       "name": "Greedy digits",
-      "text": "Largest first."
+      "text": "Dividing by the largest digits first gives the fewest, smallest digits."
     },
     {
       "name": "Overflow check",
-      "text": "Limit."
+      "text": "Validating leftover factors and range handles impossible cases."
     }
   ]
 }

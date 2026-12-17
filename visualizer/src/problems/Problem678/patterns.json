@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Open-count range",
-      "text": "Track the minimum and maximum possible open counts as wildcards may be either side.",
-      "subpatterns": []
+      "text": "Track the lowest and highest possible number of unmatched open brackets, since each star can act as open, close or nothing.",
+      "subpatterns": [
+        {
+          "name": "Star widens the range",
+          "text": "A star decreases the low bound and increases the high bound."
+        }
+      ]
     },
     {
       "name": "Early failure",
-      "text": "Fail if the max drops below zero; clamp the min at zero; succeed if min is zero at the end.",
-      "subpatterns": []
+      "text": "Fail as soon as the high bound drops below zero, clamp the low bound at zero, and succeed only if the low bound is zero at the end.",
+      "subpatterns": [
+        {
+          "name": "Clamp at zero",
+          "text": "Negative low values are impossible states and must be discarded."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try stars",
-      "text": "Exponential."
+      "text": "Replace each star with all three choices, which is exponential."
+    },
+    {
+      "name": "Interval DP",
+      "text": "Check validity of every substring with DP, which is cubic."
     },
     {
       "name": "Open range",
-      "text": "Min max."
+      "text": "Track only the min and max open counts in one linear pass."
     },
     {
       "name": "Early fail",
-      "text": "Negative."
+      "text": "Add the negative-high check and zero clamp to make the greedy exact."
     }
   ]
 }

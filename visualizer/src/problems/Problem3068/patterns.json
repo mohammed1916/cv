@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3068",
+  "patterns": [
+    {
+      "name": "XOR parity argument",
+      "text": "Applying the operation along a path toggles only its two ends, so any even-sized set of nodes can be flipped.",
+      "subpatterns": [
+        {
+          "name": "Even flip count",
+          "text": "The number of nodes that receive the XOR must be even."
+        }
+      ]
+    },
+    {
+      "name": "Greedy gain selection",
+      "text": "Compute each node's gain from flipping, take all positive gains, and fix parity by dropping or adding the smallest-magnitude gain.",
+      "subpatterns": [
+        {
+          "name": "DP over parity",
+          "text": "A two-state dynamic program over even and odd flip counts gives the same result."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try edge subsets",
+      "text": "Enumerating which edges to operate on is exponential."
+    },
+    {
+      "name": "Reduce to even sets",
+      "text": "Realising edges only matter through parity turns it into choosing an even set of nodes."
+    },
+    {
+      "name": "Greedy with fix-up",
+      "text": "Taking positive gains and adjusting by the smallest loss gives the optimum in linear time."
+    }
+  ]
+}

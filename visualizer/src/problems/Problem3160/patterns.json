@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3160",
+  "patterns": [
+    {
+      "name": "Two hash maps for recolouring",
+      "text": "Keep one map from ball to its current colour and another counting how many balls hold each colour.",
+      "subpatterns": [
+        {
+          "name": "Undo old colour",
+          "text": "Before assigning a new colour, decrement the old colour's count and delete it when it reaches zero."
+        }
+      ]
+    },
+    {
+      "name": "Distinct count as map size",
+      "text": "The number of distinct colours is exactly the number of keys in the count map, so each query answer is read in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount after each query",
+      "text": "Scanning all balls after every update is too slow because labels can be huge and queries many."
+    },
+    {
+      "name": "Track ball colours",
+      "text": "Mapping only touched balls avoids allocating space for the full label range."
+    },
+    {
+      "name": "Maintain colour counts",
+      "text": "Updating a count map incrementally gives the distinct total in constant time per query."
+    }
+  ]
+}

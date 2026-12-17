@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Relative shape signature",
-      "text": "Record cell offsets from the start cell during DFS.",
-      "subpatterns": []
+      "text": "During DFS record each cell's offset from the island's starting cell, giving a translation-invariant key.",
+      "subpatterns": [
+        {
+          "name": "Path signature",
+          "text": "Recording move directions plus backtrack markers is an alternative canonical encoding."
+        }
+      ]
     },
     {
       "name": "Set of shapes",
-      "text": "Insert each signature into a set and count unique ones.",
+      "text": "Insert each signature into a hash set and report the set's size as the number of distinct islands.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Compare islands",
-      "text": "Slow."
+      "text": "Pairwise comparing island cell lists is slow and needs alignment work."
     },
     {
       "name": "Relative shape",
-      "text": "Signature."
+      "text": "Normalising by the first visited cell makes identical shapes produce identical keys."
     },
     {
       "name": "Set",
-      "text": "Count."
+      "text": "Hashing the keys counts distinct shapes in linear total time."
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2962",
+  "patterns": [
+    {
+      "name": "At-least-k sliding window",
+      "text": "Track how many times the global maximum appears in the window; while it is at least k, every extension to the right end also qualifies, so add the count of valid starts.",
+      "subpatterns": [
+        {
+          "name": "Count left starts",
+          "text": "After shrinking until the count drops below k, the left pointer equals the number of valid starting positions for this right end."
+        }
+      ]
+    },
+    {
+      "name": "Global maximum focus",
+      "text": "Only the array's overall maximum matters, so compute it first and treat the problem as counting occurrences of a single value.",
+      "subpatterns": [
+        {
+          "name": "Occurrence index list",
+          "text": "Alternatively store positions of the maximum and, for each right end, use the k-th last position to count starts."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subarrays",
+      "text": "Counting maximum occurrences for every subarray is quadratic."
+    },
+    {
+      "name": "Fix the target value",
+      "text": "Realising the maximum is global turns it into counting one value's occurrences."
+    },
+    {
+      "name": "Two-pointer counting",
+      "text": "Moving a left pointer once and adding it per right end gives a linear count."
+    }
+  ]
+}

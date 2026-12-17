@@ -5,26 +5,40 @@
     {
       "name": "Postorder serialization",
       "text": "Build a canonical string for each subtree from its children so identical shapes give identical keys.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Null markers",
+          "text": "Include placeholders for missing children so different shapes never collide."
+        },
+        {
+          "name": "Id compression",
+          "text": "Map each serialization to a small integer id to keep keys short."
+        }
+      ]
     },
     {
       "name": "Hash map counting",
       "text": "Count each key and report a subtree the moment its count reaches two.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Report once",
+          "text": "Adding only on the second occurrence avoids duplicate entries in the answer."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Compare all subtrees",
-      "text": "Slow."
+      "text": "Comparing every pair of subtrees directly is quadratic or worse."
     },
     {
       "name": "Serialize",
-      "text": "Signatures."
+      "text": "A postorder signature gives each subtree a comparable key in one pass."
     },
     {
-      "name": "Count map",
-      "text": "Duplicates."
+      "name": "Count",
+      "text": "Counting keys in a hash map and compressing them to ids finds duplicates in near linear time."
     }
   ]
 }

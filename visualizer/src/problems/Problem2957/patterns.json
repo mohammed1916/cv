@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2957",
+  "patterns": [
+    {
+      "name": "Greedy skip after a change",
+      "text": "Scan left to right; when a character is almost-equal to its predecessor, count one change and jump two positions, since the changed character can break both adjacent conflicts.",
+      "subpatterns": [
+        {
+          "name": "Almost-equal test",
+          "text": "Two characters conflict when they are equal or adjacent in the alphabet, i.e. their code difference is at most one."
+        }
+      ]
+    },
+    {
+      "name": "Run-length reasoning",
+      "text": "Within a maximal run of consecutive conflicting pairs of length L characters, exactly floor(L/2) changes are needed, which the skip greedy computes implicitly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every replacement",
+      "text": "Searching over replacement letters with dynamic programming is valid but heavier than necessary."
+    },
+    {
+      "name": "Observe free choice of letter",
+      "text": "Because a replaced letter can always be chosen to conflict with neither neighbour, each change fixes both of its pairs."
+    },
+    {
+      "name": "Skip-two greedy",
+      "text": "Counting a change and advancing by two yields the minimum in one pass."
+    }
+  ]
+}

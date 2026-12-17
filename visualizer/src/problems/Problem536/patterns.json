@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Recursive descent parser",
-      "text": "Read a number, then parse an optional left and right parenthesised subtree with a shared index.",
-      "subpatterns": []
+      "text": "Read a possibly negative number, then parse an optional left and right parenthesised subtree while sharing one index across calls.",
+      "subpatterns": [
+        {
+          "name": "Shared cursor",
+          "text": "A single moving index means each character is consumed exactly once."
+        },
+        {
+          "name": "Signed values",
+          "text": "A leading minus sign must be read before the digits of a node value."
+        }
+      ]
     },
     {
       "name": "Stack parsing",
-      "text": "Push nodes on open parentheses and attach to the parent on close.",
+      "text": "Push each new node and attach it to the node on top of the stack, popping when a closing parenthesis ends a subtree.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Stack parsing",
-      "text": "Track parents."
+      "text": "An explicit stack tracks the current parent but needs care to decide left versus right children."
     },
     {
       "name": "Recursive descent",
-      "text": "Parse value and children."
+      "text": "Recursion mirrors the nested grammar so value, left child and right child parse naturally in order."
     }
   ]
 }

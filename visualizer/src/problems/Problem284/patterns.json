@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Cached lookahead",
-      "text": "Pre-fetch one element so peek does not consume it.",
+      "text": "Pre-fetch one element from the underlying iterator so peek can return it without consuming anything.",
       "subpatterns": [
         {
           "name": "Cached next",
-          "text": "Store the next item ahead of time."
+          "text": "Store the next item ahead of time and refill the cache after each next call."
         }
       ]
     },
     {
       "name": "Consistent hasNext",
-      "text": "Base hasNext on whether a cached value exists.",
-      "subpatterns": []
+      "text": "Base hasNext on whether a cached value exists rather than on the underlying iterator.",
+      "subpatterns": [
+        {
+          "name": "Null versus sentinel",
+          "text": "Use a separate flag when null could be a valid element."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Wrap list",
-      "text": "Extra copy."
+      "text": "Copying all elements into a list supports peek but defeats the purpose of an iterator."
     },
     {
       "name": "Cache",
-      "text": "Peek without advancing."
+      "text": "Caching one lookahead element lets peek work without advancing the stream."
     },
     {
       "name": "Consistent hasNext",
-      "text": "Uses the cache."
+      "text": "Answering hasNext from the cache keeps peek, next and hasNext in agreement."
     }
   ]
 }

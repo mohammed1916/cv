@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Trie of words",
-      "text": "Insert all words and mark terminal nodes.",
+      "text": "Insert all words into a trie and mark nodes where a word ends.",
       "subpatterns": []
     },
     {
       "name": "Buildable chain",
-      "text": "Explore only through terminal nodes so every prefix is itself a word.",
-      "subpatterns": []
+      "text": "Explore only through terminal nodes so every prefix along the path is itself a word.",
+      "subpatterns": [
+        {
+          "name": "Lexicographic tiebreak",
+          "text": "Visit children in alphabetical order and update only on strictly longer words."
+        },
+        {
+          "name": "Sorted set alternative",
+          "text": "Sorting words and keeping a set of buildable words gives the same answer without a trie."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check every prefix",
-      "text": "For each word, test all its prefixes in a set."
+      "text": "For each word, testing all its prefixes in a set is correct but repeats prefix work."
     },
     {
       "name": "Sort first",
-      "text": "Processing shorter words first lets each word extend a known chain."
+      "text": "Processing shorter words first lets each word extend a known buildable chain."
     },
     {
-      "name": "Trie walk",
-      "text": "Only traverse nodes that end a word to find the longest buildable word."
+      "name": "Trie DFS",
+      "text": "A trie walk through terminal nodes finds the longest buildable word in one traversal."
     }
   ]
 }

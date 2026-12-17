@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2969",
+  "patterns": [
+    {
+      "name": "Suffix dynamic programming",
+      "text": "Let dp[i] be the cost to obtain fruits from i onward when buying fruit i; it equals price i plus the minimum dp[j] over the free range i+1 to 2i+1.",
+      "subpatterns": [
+        {
+          "name": "Free-range transition",
+          "text": "Buying fruit i makes the next i fruits free, so the next purchase lies within a window determined by i."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic deque range minimum",
+      "text": "Maintain a deque of indices with increasing dp values so each window minimum is available in amortised constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive choice",
+      "text": "Trying every next purchase recursively is exponential."
+    },
+    {
+      "name": "Quadratic DP",
+      "text": "Memoising the cost per index and scanning its whole window works for small inputs only."
+    },
+    {
+      "name": "Deque-optimised DP",
+      "text": "Using a monotonic deque for window minima makes the DP linear."
+    }
+  ]
+}

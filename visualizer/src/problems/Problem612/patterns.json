@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "Cross self-join",
-      "text": "Pair every point with every other distinct point.",
-      "subpatterns": []
+      "text": "Pair every point with every other distinct point by joining the table to itself. Excluding identical rows avoids zero distances from self-pairs.",
+      "subpatterns": [
+        {
+          "name": "Distinct pair filter",
+          "text": "Exclude rows where both coordinates match the same point."
+        },
+        {
+          "name": "Half the pairs",
+          "text": "Order the pair to avoid computing each distance twice."
+        }
+      ]
     },
     {
       "name": "Aggregate minimum",
-      "text": "Compute distances and take MIN, rounding the result.",
-      "subpatterns": []
+      "text": "Compute the Euclidean distance for each pair and take the minimum, rounding the result. The square root can be applied after the minimum to save work.",
+      "subpatterns": [
+        {
+          "name": "Root after min",
+          "text": "Minimise squared distance first, then take one square root."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Cross join",
-      "text": "All pairs."
+      "text": "Joining all pairs enumerates every candidate distance."
+    },
+    {
+      "name": "Exclude self-pairs",
+      "text": "Filtering identical points prevents a false zero minimum."
     },
     {
       "name": "Minimum distance",
-      "text": "Aggregate."
+      "text": "Aggregating MIN of the distance and rounding gives the answer."
     }
   ]
 }

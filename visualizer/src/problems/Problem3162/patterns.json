@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3162",
+  "patterns": [
+    {
+      "name": "Nested pair check",
+      "text": "For every pair of elements from the two arrays, test whether the first is divisible by the second multiplied by k.",
+      "subpatterns": [
+        {
+          "name": "Early divisibility filter",
+          "text": "A value can only qualify if it is itself divisible by k, which skips many checks."
+        }
+      ]
+    },
+    {
+      "name": "Counting with duplicates",
+      "text": "Each index pair counts separately, so repeated values contribute once per occurrence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute-force pairs",
+      "text": "With small arrays the double loop over both arrays is fast enough and clearly correct."
+    },
+    {
+      "name": "Filter by k first",
+      "text": "Dividing qualifying values by k first prepares the idea used by the larger version of the problem."
+    }
+  ]
+}

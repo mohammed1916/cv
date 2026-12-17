@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Half generation",
-      "text": "Permute half of the characters and mirror around the middle.",
+      "text": "Since a palindrome is fixed by its first half, permute half of each character count and mirror it around the optional middle character.",
       "subpatterns": [
         {
           "name": "Half generation",
-          "text": "Generate half and mirror it."
+          "text": "Build only the left half and append its reverse to form each palindrome."
+        },
+        {
+          "name": "Middle character",
+          "text": "The one odd-count character, if present, is placed once in the centre."
         }
       ]
     },
     {
       "name": "Duplicate-safe backtracking",
-      "text": "Use counts to avoid repeating permutations.",
-      "subpatterns": []
+      "text": "Backtrack over a count map instead of positions so equal characters are never chosen in two orders.",
+      "subpatterns": [
+        {
+          "name": "Count-based choices",
+          "text": "Choosing from distinct characters with remaining counts yields each permutation exactly once."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Full permutations",
-      "text": "Wasteful."
+      "text": "Permuting the whole string and filtering palindromes repeats work and produces duplicates."
     },
     {
       "name": "Half generation",
-      "text": "Smaller search."
+      "text": "Permuting only half the characters shrinks the search space dramatically."
     },
     {
       "name": "Duplicate-safe",
-      "text": "Skip repeats."
+      "text": "Backtracking over character counts removes duplicate results without a deduplication set."
     }
   ]
 }

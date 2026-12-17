@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3194",
+  "similar": [
+    {
+      "number": 2465,
+      "title": "Number of Distinct Averages",
+      "relation": "similar_to",
+      "pattern": "pair smallest with largest after sorting"
+    }
+  ]
+}

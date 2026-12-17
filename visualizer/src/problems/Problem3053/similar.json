@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3053",
+  "similar": [
+    {
+      "number": 610,
+      "title": "Triangle Judgement",
+      "relation": "similar_to",
+      "pattern": "triangle inequality check per row"
+    },
+    {
+      "number": 3024,
+      "title": "Type of Triangle",
+      "relation": "similar_to",
+      "pattern": "classify triangle by equal sides"
+    }
+  ]
+}

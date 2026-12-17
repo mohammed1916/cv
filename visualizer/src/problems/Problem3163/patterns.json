@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3163",
+  "patterns": [
+    {
+      "name": "Run-length encoding",
+      "text": "Walk the string grouping consecutive equal characters and emit each group as its length followed by the character.",
+      "subpatterns": [
+        {
+          "name": "Capped run length",
+          "text": "Stop a run at nine characters and start a new one so each count stays a single digit."
+        }
+      ]
+    },
+    {
+      "name": "String building",
+      "text": "Accumulate output pieces in a list or builder and join at the end to avoid repeated string copying.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count whole runs",
+      "text": "Plain run-length encoding can produce counts above nine, which breaks the single-digit format."
+    },
+    {
+      "name": "Cap each run",
+      "text": "Splitting runs at nine keeps the encoding valid while still scanning the string only once."
+    }
+  ]
+}

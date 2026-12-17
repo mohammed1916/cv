@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Frequency formula",
-      "text": "The most frequent tasks define frames of length n+1; answer is max of that and total tasks.",
-      "subpatterns": []
+      "text": "The most frequent tasks define frames of length n plus one, giving a lower bound. The answer is the larger of that bound and the total task count.",
+      "subpatterns": [
+        {
+          "name": "Count top ties",
+          "text": "Tasks sharing the maximum frequency all occupy the final partial frame."
+        },
+        {
+          "name": "Idle slots",
+          "text": "Idle time is only needed when other tasks cannot fill the frames."
+        }
+      ]
     },
     {
       "name": "Greedy with heap",
-      "text": "Always run the most frequent available task, cooling others in a queue.",
-      "subpatterns": []
+      "text": "Always run the most frequent available task and park it in a cooldown queue. Idle when nothing is available.",
+      "subpatterns": [
+        {
+          "name": "Cooldown queue",
+          "text": "Store tasks with the time they become available again."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate",
-      "text": "Slow."
+      "text": "Stepping time unit by unit with naive selection is slow and error-prone."
     },
     {
       "name": "Greedy heap",
-      "text": "Schedule."
+      "text": "Picking the most frequent ready task via a heap schedules correctly."
     },
     {
       "name": "Frequency formula",
-      "text": "Closed form."
+      "text": "Counting frames from the maximum frequency gives a closed form in linear time."
     }
   ]
 }

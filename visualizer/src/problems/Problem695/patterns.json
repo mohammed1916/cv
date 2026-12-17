@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Flood fill area",
-      "text": "DFS or BFS from each unvisited land cell, counting cells.",
-      "subpatterns": []
+      "text": "Run DFS or BFS from each unvisited land cell, counting cells in its component and keeping the maximum.",
+      "subpatterns": [
+        {
+          "name": "Iterative stack",
+          "text": "An explicit stack avoids recursion depth limits on large islands."
+        }
+      ]
     },
     {
       "name": "Mark visited",
-      "text": "Sink visited land in place to avoid recounting.",
+      "text": "Sink visited land in place or keep a visited grid so every cell is counted exactly once.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "DFS",
-      "text": "Area."
+      "name": "DFS from each cell",
+      "text": "Flooding without marking would recount cells and could loop forever."
     },
     {
       "name": "Mark visited",
-      "text": "Avoid repeat."
+      "text": "Marking cells guarantees each is processed once, giving linear time over the grid."
     }
   ]
 }

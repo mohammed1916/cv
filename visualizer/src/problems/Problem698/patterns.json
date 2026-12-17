@@ -4,27 +4,40 @@
   "patterns": [
     {
       "name": "Bucket backtracking",
-      "text": "Place large items first into buckets that stay under the target.",
-      "subpatterns": []
+      "text": "Sort numbers descending and place each into one of k buckets that stays at or below the target sum.",
+      "subpatterns": [
+        {
+          "name": "Early infeasibility",
+          "text": "Return false immediately if the total is not divisible by k or the largest item exceeds the target."
+        },
+        {
+          "name": "Bitmask memo",
+          "text": "Alternatively memoise on the used-items mask and current partial sum."
+        }
+      ]
     },
     {
       "name": "Symmetry pruning",
-      "text": "Skip trying another empty bucket after one empty bucket failed.",
+      "text": "If placing an item into an empty bucket fails, trying another empty bucket is identical, so stop that branch.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Assign each",
-      "text": "Exponential."
+      "text": "Trying every bucket for every item is k^n and explores many equivalent assignments."
     },
     {
       "name": "Bucket backtracking",
-      "text": "Fill."
+      "text": "Large-first ordering with capacity checks fails fast on bad partial fills."
     },
     {
       "name": "Symmetry pruning",
-      "text": "Skip."
+      "text": "Skipping equivalent empty buckets removes factorial duplication."
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Memoising on used subsets bounds the work at 2^n times n."
     }
   ]
 }

@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Two pointers",
-      "text": "Move a from 0 and b from sqrt(c) toward each other.",
-      "subpatterns": []
+      "text": "Start a at zero and b at the integer square root of c, then move a up when the sum is too small and b down when it is too large.",
+      "subpatterns": [
+        {
+          "name": "Monotone search",
+          "text": "Because squares grow with their base, each move safely discards one candidate."
+        },
+        {
+          "name": "Overflow care",
+          "text": "Use wide integers since a squared plus b squared can exceed 32 bits."
+        }
+      ]
     },
     {
       "name": "Perfect square check",
-      "text": "Iterate a and test whether c - a^2 is a square.",
-      "subpatterns": []
+      "text": "Loop a over all values with a squared at most c and test whether the remainder is an exact square.",
+      "subpatterns": [
+        {
+          "name": "Integer root verification",
+          "text": "Round the square root and verify by squaring to avoid floating-point errors."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check pairs",
-      "text": "Slow."
+      "text": "Trying every pair of a and b up to the square root is quadratic in the root of c."
     },
     {
       "name": "Square check",
-      "text": "One loop."
+      "text": "Fixing a and testing the remainder for squareness removes one loop."
     },
     {
       "name": "Two pointers",
-      "text": "Linear."
+      "text": "Moving two bounds inward finds a pair in linear time in the root without square root calls in the loop."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3099",
+  "patterns": [
+    {
+      "name": "Digit sum",
+      "text": "Extract digits with modulo ten and integer division to compute their sum.",
+      "subpatterns": [
+        {
+          "name": "Loop until zero",
+          "text": "Repeatedly peel the last digit until the number becomes zero."
+        }
+      ]
+    },
+    {
+      "name": "Divisibility check",
+      "text": "Return the digit sum when it divides the number evenly, and minus one otherwise.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String conversion",
+      "text": "Summing characters of a string version works but is indirect."
+    },
+    {
+      "name": "Arithmetic digits",
+      "text": "Use modulo and division to compute the digit sum directly."
+    },
+    {
+      "name": "Test divisibility",
+      "text": "Check the remainder of the number by the digit sum to decide the result."
+    }
+  ]
+}

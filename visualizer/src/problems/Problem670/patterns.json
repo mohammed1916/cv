@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Last-occurrence table",
-      "text": "Record the last index of each digit.",
-      "subpatterns": []
+      "text": "Record the last index of each digit 0 to 9 so any later larger digit can be found instantly.",
+      "subpatterns": [
+        {
+          "name": "Prefer the last copy",
+          "text": "Swapping with the rightmost copy of a digit gives the larger result."
+        }
+      ]
     },
     {
       "name": "Leftmost improving swap",
-      "text": "Scan left to right and swap with the largest later digit bigger than the current one.",
-      "subpatterns": []
+      "text": "Scan left to right and, at the first position where a larger digit appears later, swap with the last occurrence of the largest such digit.",
+      "subpatterns": [
+        {
+          "name": "Digit descent",
+          "text": "Check digits from 9 down to current plus one to find the best candidate."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try swaps",
-      "text": "Quadratic."
+      "name": "Try all swaps",
+      "text": "Swap every pair and keep the maximum, which is quadratic in the digit count."
     },
     {
       "name": "Last occurrence",
-      "text": "Digits."
+      "text": "Precompute where each digit last appears."
     },
     {
       "name": "Leftmost swap",
-      "text": "Best."
+      "text": "Make the single best swap at the leftmost improvable position in linear time."
     }
   ]
 }

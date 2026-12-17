@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3158",
+  "patterns": [
+    {
+      "name": "Seen-set duplicate detection",
+      "text": "Mark each value the first time it appears, and when a value is met again it is a duplicate to include.",
+      "subpatterns": [
+        {
+          "name": "Fixed-size flag array",
+          "text": "Small value ranges allow a boolean array or bitmask instead of a hash set."
+        }
+      ]
+    },
+    {
+      "name": "XOR accumulation",
+      "text": "Combine all duplicate values with XOR, starting from zero so that no duplicates naturally yields zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count with a map",
+      "text": "Counting every value and then XORing those with count two is correct but uses two passes."
+    },
+    {
+      "name": "Single pass with seen flags",
+      "text": "XORing a value at the moment it is seen the second time finishes in one pass with constant per-step work."
+    }
+  ]
+}

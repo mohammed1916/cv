@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "Hash by content",
-      "text": "Map file content to the list of full paths that share it.",
-      "subpatterns": []
+      "text": "Map each file's content string to the list of full paths that share it. Groups with two or more paths are the duplicates.",
+      "subpatterns": [
+        {
+          "name": "Filter singletons",
+          "text": "Return only groups whose list has at least two paths."
+        }
+      ]
     },
     {
       "name": "String parsing",
-      "text": "Split each entry into directory and name(content) parts.",
-      "subpatterns": []
+      "text": "Split each directory entry on spaces, then split each file token at the opening parenthesis into name and content. The directory is joined to the name with a slash to form the full path.",
+      "subpatterns": [
+        {
+          "name": "Token split",
+          "text": "The first token is the directory and the rest are file tokens."
+        }
+      ]
     }
   ],
   "mastery": [
     {
+      "name": "Compare all pairs",
+      "text": "Comparing every file with every other is quadratic in file count."
+    },
+    {
       "name": "Parse paths",
-      "text": "Split."
+      "text": "Splitting entries into directory, name and content prepares keys."
     },
     {
       "name": "Hash by content",
-      "text": "Group."
+      "text": "Grouping by content in a hash map finds duplicates in linear time."
+    },
+    {
+      "name": "Filter groups",
+      "text": "Dropping groups of size one leaves exactly the duplicate sets."
     }
   ]
 }

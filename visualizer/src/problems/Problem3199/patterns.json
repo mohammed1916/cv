@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3199",
+  "patterns": [
+    {
+      "name": "Set-bit parity",
+      "text": "The parity of set bits in a XOR equals the XOR of the parities of the operands, so only each number's popcount parity matters.",
+      "subpatterns": [
+        {
+          "name": "Even and odd counts",
+          "text": "Count values with even and odd popcount in each array."
+        }
+      ]
+    },
+    {
+      "name": "Combinatorial counting",
+      "text": "Count triplets with even total parity: all three even, or exactly two odd, multiplying counts."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop",
+      "text": "Testing every triplet is cubic."
+    },
+    {
+      "name": "Parity reduction",
+      "text": "Replace each number by its popcount parity."
+    },
+    {
+      "name": "Multiply counts",
+      "text": "Combine even and odd counts of the three arrays with the valid parity patterns."
+    }
+  ]
+}

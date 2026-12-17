@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "2952",
+  "patterns": [
+    {
+      "name": "Reachable prefix greedy",
+      "text": "Sort the coins and maintain the largest value r such that every amount from 1 to r is formable; a coin at most r+1 extends the range to r+coin.",
+      "subpatterns": [
+        {
+          "name": "Gap patch with r+1",
+          "text": "When the next coin exceeds r+1, adding a coin of value r+1 doubles the reachable range with one addition."
+        },
+        {
+          "name": "Stop at target",
+          "text": "The loop ends as soon as r reaches the target, so later coins are irrelevant."
+        }
+      ]
+    },
+    {
+      "name": "Sorting before sweeping",
+      "text": "Processing coins in ascending order guarantees that each coin is either usable immediately or exposes a gap that only a patch can fill.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subset-sum table",
+      "text": "A boolean reachability table over all amounts works but costs time proportional to target times coins."
+    },
+    {
+      "name": "Sort and track range",
+      "text": "Recognising that formable amounts form a contiguous prefix replaces the table with a single number r."
+    },
+    {
+      "name": "Greedy patching",
+      "text": "Inserting r+1 whenever a gap appears is optimal because it is the largest coin that still closes the gap."
+    }
+  ]
+}

@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "CASE classification",
-      "text": "Label each row Root, Inner or Leaf using CASE conditions.",
-      "subpatterns": []
+      "text": "Label each node as Root, Inner or Leaf with a CASE expression evaluated in priority order. The root test must come first because the root may also have children.",
+      "subpatterns": [
+        {
+          "name": "Ordered branches",
+          "text": "Check null parent first, then presence of children, else leaf."
+        }
+      ]
     },
     {
       "name": "Existence check",
-      "text": "Decide inner vs leaf by checking whether any row lists it as parent.",
-      "subpatterns": []
+      "text": "Decide inner versus leaf by checking whether any row names this node as its parent. An IN subquery or a left self-join both answer that question.",
+      "subpatterns": [
+        {
+          "name": "IN subquery",
+          "text": "Test id IN the set of non-null parent ids."
+        },
+        {
+          "name": "Self left join",
+          "text": "Join the table to itself on child.parent equals id and check for matches."
+        }
+      ]
     }
   ],
   "mastery": [
     {
+      "name": "Separate queries",
+      "text": "Three queries unioned together work but repeat scans and logic."
+    },
+    {
       "name": "CASE",
-      "text": "Classify."
+      "text": "One CASE expression classifies all nodes in a single pass."
     },
     {
       "name": "Existence check",
-      "text": "Children."
+      "text": "A subquery on parent ids distinguishes inner nodes from leaves, guarding against NULL parents."
     }
   ]
 }

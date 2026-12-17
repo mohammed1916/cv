@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Row filtering",
-      "text": "Combine an odd-id test with a description inequality.",
-      "subpatterns": []
+      "text": "Combine an odd-id test with a description inequality in the WHERE clause. Both conditions must hold for a row to remain.",
+      "subpatterns": [
+        {
+          "name": "Modulo parity",
+          "text": "Use id modulo 2 equals 1 to test oddness."
+        }
+      ]
     },
     {
       "name": "Ordering",
-      "text": "Sort the result by rating descending.",
+      "text": "Sort the remaining rows by rating in descending order. Ordering happens after filtering.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Filter rows",
-      "text": "Odd and not boring."
+      "text": "Selecting odd ids and non-boring descriptions keeps the right rows."
     },
     {
       "name": "Order",
-      "text": "Rating."
+      "text": "Sorting by rating descending yields the required output."
     }
   ]
 }

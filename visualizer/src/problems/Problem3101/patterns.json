@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3101",
+  "patterns": [
+    {
+      "name": "Run length counting",
+      "text": "Track the length of the current alternating run ending at each index; every run of length L contributes L subarrays ending there.",
+      "subpatterns": [
+        {
+          "name": "Reset on equal neighbours",
+          "text": "When two adjacent values match, the run restarts at length one."
+        },
+        {
+          "name": "Sum of run endings",
+          "text": "Adding the running length per index counts all valid subarrays without enumerating them."
+        }
+      ]
+    },
+    {
+      "name": "Single pass with constant state",
+      "text": "Only the previous value and the current run length are needed, so the scan uses constant extra memory.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all subarrays",
+      "text": "Checking every subarray for alternation is quadratic or worse and too slow for large inputs."
+    },
+    {
+      "name": "Extend from each start",
+      "text": "Stopping at the first equal pair prunes work but still degrades to quadratic on alternating arrays."
+    },
+    {
+      "name": "Count by run ending",
+      "text": "Adding the current run length at each index counts every valid subarray in one linear pass."
+    }
+  ]
+}

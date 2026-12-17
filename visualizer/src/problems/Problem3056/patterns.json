@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3056",
+  "patterns": [
+    {
+      "name": "Join then conditional sums",
+      "text": "Join activity rows to user age buckets and sum time spent separately for sending and opening within each bucket.",
+      "subpatterns": [
+        {
+          "name": "SUM of CASE",
+          "text": "Wrap each activity type in a CASE inside SUM to get two totals per group."
+        },
+        {
+          "name": "Percentage with rounding",
+          "text": "Divide each total by the group sum and round the percentage to two decimals."
+        }
+      ]
+    },
+    {
+      "name": "Safe division",
+      "text": "Guard the denominator so groups with zero total time do not produce division errors or nulls."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate queries per activity",
+      "text": "Computing send and open totals in two queries forces an extra join to combine them."
+    },
+    {
+      "name": "Conditional aggregation",
+      "text": "One grouped query with CASE sums produces both totals together per age bucket."
+    },
+    {
+      "name": "Convert to percentages",
+      "text": "Dividing by the combined total and rounding gives the final share for each activity."
+    }
+  ]
+}

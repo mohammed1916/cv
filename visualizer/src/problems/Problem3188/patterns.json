@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3188",
+  "patterns": [
+    {
+      "name": "Conditional aggregation per student",
+      "text": "Join students to their major's mandatory and elective courses and count grades meeting each condition.",
+      "subpatterns": [
+        {
+          "name": "Mandatory all A",
+          "text": "Require the count of A grades in mandatory courses to equal the number of mandatory courses."
+        },
+        {
+          "name": "Elective threshold",
+          "text": "Require enough electives with grade B or better."
+        }
+      ]
+    },
+    {
+      "name": "Average GPA filter",
+      "text": "Compute each student's average GPA across all their courses with a HAVING clause and keep those at or above the threshold."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate subqueries",
+      "text": "Write one subquery per condition and intersect results, which is clear but verbose."
+    },
+    {
+      "name": "Grouped conditional counts",
+      "text": "Use CASE sums in one grouped query to evaluate each rule."
+    },
+    {
+      "name": "Combined HAVING",
+      "text": "Filter in HAVING on all conditions together and order by student id."
+    }
+  ]
+}

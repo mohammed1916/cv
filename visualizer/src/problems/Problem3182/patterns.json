@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3182",
+  "patterns": [
+    {
+      "name": "Join and count per student",
+      "text": "Join students to the courses of their major and to their enrolments, then count how many required courses each student has an A in.",
+      "subpatterns": [
+        {
+          "name": "Required course count",
+          "text": "Compare a student's count of A grades in major courses with the total number of courses in that major."
+        }
+      ]
+    },
+    {
+      "name": "Missing enrolment handling",
+      "text": "A student lacking any major course fails, so equality of counts rather than presence of some rows decides inclusion; results are ordered by student id."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-student check",
+      "text": "Checking each student with nested subqueries is readable but repetitive."
+    },
+    {
+      "name": "Grouped join",
+      "text": "Join and group by student to count A grades in major courses at once."
+    },
+    {
+      "name": "Compare with major total",
+      "text": "Keep only students whose count equals the number of courses offered in their major."
+    }
+  ]
+}

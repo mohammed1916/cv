@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Sort targets",
-      "text": "Visit trees in increasing height order.",
-      "subpatterns": []
+      "text": "Trees must be cut in increasing height order, so sort all tree cells by height to fix the visiting sequence.",
+      "subpatterns": [
+        {
+          "name": "Fixed itinerary",
+          "text": "Sorting turns the problem into a sum of independent point-to-point walks."
+        }
+      ]
     },
     {
       "name": "Repeated BFS",
-      "text": "Sum BFS distances between consecutive targets; fail if any is unreachable.",
-      "subpatterns": []
+      "text": "Sum shortest grid distances between consecutive targets with breadth-first search, failing immediately if any target is unreachable.",
+      "subpatterns": [
+        {
+          "name": "Obstacle-aware BFS",
+          "text": "Cells with value zero are walls and are never entered."
+        },
+        {
+          "name": "A-star option",
+          "text": "A heuristic search can speed up each pairwise distance query."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Search each pair",
-      "text": "Slow."
+      "name": "Search each pair blindly",
+      "text": "Try arbitrary walks between targets, which is wasteful."
     },
     {
       "name": "Sort targets",
-      "text": "Order."
+      "text": "Fix the order by height so only consecutive distances matter."
     },
     {
       "name": "BFS repeat",
-      "text": "Distances."
+      "text": "Run BFS between each consecutive pair and add the distances, returning -1 on any failure."
     }
   ]
 }

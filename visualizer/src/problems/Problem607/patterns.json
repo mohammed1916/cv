@@ -4,23 +4,41 @@
   "patterns": [
     {
       "name": "Anti-join",
-      "text": "Exclude entities that have any matching row using NOT IN or NOT EXISTS.",
-      "subpatterns": []
+      "text": "Exclude people who have any matching row by using NOT IN or NOT EXISTS against the bad set. This returns those with zero qualifying orders, including people with no orders at all.",
+      "subpatterns": [
+        {
+          "name": "NOT EXISTS",
+          "text": "A correlated subquery stops at the first match and handles NULLs safely."
+        },
+        {
+          "name": "LEFT JOIN null check",
+          "text": "Left join to the bad set and keep rows where the joined key is NULL."
+        }
+      ]
     },
     {
       "name": "Multi-table join",
-      "text": "Join orders to companies to find the excluded set.",
-      "subpatterns": []
+      "text": "Join orders to companies to identify the salespeople linked to the excluded company. Filtering by company name happens inside this subquery.",
+      "subpatterns": [
+        {
+          "name": "Name filter in subquery",
+          "text": "Restrict to the target company before collecting salesperson ids."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Join sales",
-      "text": "Find buyers."
+      "text": "Joining orders with companies finds salespeople who sold to the target company."
+    },
+    {
+      "name": "Inverse filter",
+      "text": "Selecting people not in that set gives the answer, but NOT IN breaks if the set holds NULLs."
     },
     {
       "name": "Anti-join",
-      "text": "Exclude."
+      "text": "NOT EXISTS or a left join with a null check is NULL-safe and clear."
     }
   ]
 }

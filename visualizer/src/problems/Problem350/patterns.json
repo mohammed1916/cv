@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Count map",
-      "text": "Count one array and decrement on matches from the other.",
+      "text": "Count values of one array, then for each value of the other emit it and decrement when its count is still positive.",
       "subpatterns": [
         {
           "name": "Count map",
-          "text": "Counts allow repeats."
+          "text": "Counts preserve multiplicity so repeated values appear as often as in both arrays."
+        },
+        {
+          "name": "Count the smaller array",
+          "text": "Building the map from the smaller array keeps memory low."
         }
       ]
     },
     {
       "name": "Sorted two pointers",
-      "text": "With sorted input walk both arrays, emitting equal pairs.",
-      "subpatterns": []
+      "text": "With sorted input walk both arrays together, emitting equal pairs and advancing the smaller side otherwise.",
+      "subpatterns": [
+        {
+          "name": "Streaming large input",
+          "text": "When one array is on disk, a count map of the small array lets the large one be streamed."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Quadratic."
+      "name": "Compare every pair",
+      "text": "Matching each value against the other array with removal is quadratic."
     },
     {
-      "name": "Sort",
-      "text": "Two pointers."
+      "name": "Sort and two pointers",
+      "text": "Sorting allows a linear walk that respects repeated values."
     },
     {
       "name": "Count map",
-      "text": "Linear."
+      "text": "A frequency map gives linear time without sorting and preserves multiplicity."
     }
   ]
 }

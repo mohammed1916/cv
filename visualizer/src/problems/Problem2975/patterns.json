@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2975",
+  "patterns": [
+    {
+      "name": "Pairwise gap sets",
+      "text": "Add the field borders to each fence list and record every pairwise distance between horizontal positions in a hash set.",
+      "subpatterns": [
+        {
+          "name": "Include borders",
+          "text": "Positions 1 and the field size are fixed fences, so they join the lists before computing gaps."
+        }
+      ]
+    },
+    {
+      "name": "Largest common side",
+      "text": "Compute pairwise vertical gaps and keep the largest that also appears in the horizontal set; square it under the modulus, or return -1 if none.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every rectangle",
+      "text": "Enumerating all fence pairs on both axes jointly is quartic."
+    },
+    {
+      "name": "Separate axes",
+      "text": "A square only needs one equal gap on each axis, so the axes can be processed independently."
+    },
+    {
+      "name": "Hash intersection",
+      "text": "Storing one axis's gaps in a set makes the matching quadratic in the fence count."
+    }
+  ]
+}

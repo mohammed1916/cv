@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Inorder adjacency",
-      "text": "In sorted order the minimum difference is always between neighbours.",
-      "subpatterns": []
+      "text": "An inorder traversal of a BST visits values in sorted order, so the minimum difference is always between neighbours.",
+      "subpatterns": [
+        {
+          "name": "Iterative inorder",
+          "text": "A stack-based traversal avoids recursion depth on skewed trees."
+        }
+      ]
     },
     {
       "name": "Track previous node",
-      "text": "Keep the previously visited value during the walk and update the best gap.",
-      "subpatterns": []
+      "text": "Keep the previously visited value during the walk and update the best gap at each node.",
+      "subpatterns": [
+        {
+          "name": "No previous yet",
+          "text": "The first visited node has no predecessor and only sets the previous value."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Compare pairs",
-      "text": "Quadratic."
+      "name": "Compare all pairs",
+      "text": "Checking every pair of nodes takes quadratic time."
     },
     {
-      "name": "Inorder adjacency",
-      "text": "Sorted order."
+      "name": "Collect sorted values",
+      "text": "Gathering inorder values into a list and comparing neighbours is linear but uses extra space."
     },
     {
       "name": "Track previous",
-      "text": "Min difference."
+      "text": "Comparing each node with the previous one during inorder needs only height-sized space."
     }
   ]
 }

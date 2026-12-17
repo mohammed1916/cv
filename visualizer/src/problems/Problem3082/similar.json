@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3082",
+  "similar": [
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "similar_to",
+      "pattern": "Subset-sum counting DP"
+    }
+  ]
+}

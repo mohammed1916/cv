@@ -4,32 +4,50 @@
   "patterns": [
     {
       "name": "Backtracking segmentation",
-      "text": "Try every substring for an unmapped pattern letter.",
+      "text": "For each pattern letter, try every possible substring at the current position when unmapped, or verify the fixed substring when already mapped, undoing choices on failure.",
       "subpatterns": [
         {
           "name": "Try each split",
-          "text": "Assign substrings to pattern letters."
+          "text": "An unmapped letter tries every prefix of the remaining string as its assigned word."
+        },
+        {
+          "name": "Mapped letter check",
+          "text": "A letter already mapped must match its word exactly at the current position or the branch dies."
         }
       ]
     },
     {
       "name": "Bijection set",
-      "text": "Track used substrings so two letters never share one.",
+      "text": "Keep a set of substrings already assigned so two different letters never claim the same piece.",
+      "subpatterns": [
+        {
+          "name": "Undo on return",
+          "text": "Remove the mapping and set entry when backtracking so sibling branches start clean."
+        }
+      ]
+    },
+    {
+      "name": "Length pruning",
+      "text": "Stop a branch when the remaining string is too short for the remaining letters to each take at least one character.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Brute",
-      "text": "Exponential."
+      "text": "Enumerating every way to cut the string and then checking the pattern explodes exponentially."
     },
     {
       "name": "Backtracking",
-      "text": "Prune on conflict."
+      "text": "Assigning substrings letter by letter prunes a branch as soon as a mapping conflicts."
     },
     {
       "name": "Bijection set",
-      "text": "Prevent reuse."
+      "text": "Tracking used substrings stops two letters sharing a word, which the forward map alone allows."
+    },
+    {
+      "name": "Length pruning",
+      "text": "Cutting branches whose remaining text cannot cover the remaining letters removes many hopeless searches."
     }
   ]
 }

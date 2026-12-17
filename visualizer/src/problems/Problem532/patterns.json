@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Frequency map",
-      "text": "Count values; for k > 0 count keys whose value + k exists, for k = 0 count keys appearing twice or more.",
-      "subpatterns": []
+      "text": "Count each distinct value, then for positive k count keys whose value plus k is also a key, and for zero k count keys seen at least twice.",
+      "subpatterns": [
+        {
+          "name": "Distinct keys only",
+          "text": "Iterating keys rather than elements ensures each unique pair is counted once."
+        },
+        {
+          "name": "Zero difference case",
+          "text": "When k is zero the pair is a value with itself, so the frequency must reach two."
+        }
+      ]
     },
     {
       "name": "Sort and two pointers",
-      "text": "Alternatively sort and slide two pointers while skipping duplicates.",
+      "text": "Sort the array and move two pointers so their difference approaches k, skipping repeated values to keep pairs unique.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check pairs",
-      "text": "Quadratic."
+      "text": "Testing every pair with a set of seen pairs works but takes quadratic time."
     },
     {
       "name": "Sort and two pointers",
-      "text": "Linear after sort."
+      "text": "Sorting lets two pointers find each difference in one sweep after the sort."
     },
     {
       "name": "Frequency map",
-      "text": "Handle k=0."
+      "text": "A hash of counts answers each lookup directly and handles the zero-difference case cleanly."
     }
   ]
 }

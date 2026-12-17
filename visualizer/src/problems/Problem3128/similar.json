@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3128",
+  "similar": [
+    {
+      "number": 2482,
+      "title": "Difference Between Ones and Zeros in Row and Column",
+      "relation": "similar_to",
+      "pattern": "precompute per-row and per-column counts"
+    }
+  ]
+}

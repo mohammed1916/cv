@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Dependency graph",
-      "text": "Store formulas as references and recompute on read or propagate.",
-      "subpatterns": []
+      "text": "Store each formula cell as a map from referenced cells to multiplicities and compute its value from those references.",
+      "subpatterns": [
+        {
+          "name": "Recompute on read",
+          "text": "Evaluate a formula recursively when its value is requested so updates never go stale."
+        },
+        {
+          "name": "Clear on overwrite",
+          "text": "Setting a plain value removes any formula previously stored in that cell."
+        }
+      ]
     },
     {
       "name": "Range expansion",
-      "text": "Expand A1:B2 ranges into weighted cell counts.",
-      "subpatterns": []
+      "text": "Expand each range reference such as a rectangular block into the individual cells it covers, counting a cell twice if it appears twice.",
+      "subpatterns": [
+        {
+          "name": "Weighted references",
+          "text": "Multiplicities let overlapping ranges contribute correctly without duplicating logic."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recompute all",
-      "text": "Slow."
+      "text": "Recomputing the entire sheet after each change is wasteful and harder to keep correct with chained formulas."
     },
     {
       "name": "Dependency graph",
-      "text": "Track."
+      "text": "Recording which cells each formula reads lets a value be derived on demand from its sources."
     },
     {
       "name": "Range expansion",
-      "text": "Cells."
+      "text": "Parsing ranges into weighted cell counts handles overlaps and single cells uniformly."
     }
   ]
 }

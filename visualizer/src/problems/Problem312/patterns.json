@@ -4,32 +4,45 @@
   "patterns": [
     {
       "name": "Interval DP",
-      "text": "Solve every subrange from short to long, combining smaller ranges.",
+      "text": "Solve every subrange from short to long, combining answers of smaller ranges inside fixed boundaries.",
       "subpatterns": [
         {
           "name": "Last balloon",
-          "text": "Choose the last balloon in a range."
+          "text": "Choose which balloon bursts last in a range, so its neighbours are the range boundaries."
+        },
+        {
+          "name": "Padded borders",
+          "text": "Add value-one balloons at both ends so boundary products need no special case."
         }
       ]
     },
     {
       "name": "Last element chosen",
-      "text": "Pick which balloon bursts last in a range so its neighbours are the fixed boundaries.",
-      "subpatterns": []
+      "text": "Thinking about the last burst instead of the first keeps the two sides independent subproblems.",
+      "subpatterns": [
+        {
+          "name": "Independent halves",
+          "text": "Once the last balloon is fixed, the left and right parts never touch each other."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Factorial."
+      "name": "Try every burst order",
+      "text": "Enumerating all orders is factorial and repeats the same leftover configurations many times."
     },
     {
-      "name": "Interval DP",
-      "text": "Cubic."
+      "name": "Memoise by first burst",
+      "text": "Choosing the first burst fails because the neighbours change, so states cannot be split cleanly."
     },
     {
-      "name": "Last chosen",
-      "text": "Independent halves."
+      "name": "Choose the last burst",
+      "text": "Fixing the last balloon makes each interval depend only on its boundaries, enabling memoisation."
+    },
+    {
+      "name": "Bottom-up interval table",
+      "text": "Filling intervals by increasing length gives a cubic iterative solution without recursion."
     }
   ]
 }

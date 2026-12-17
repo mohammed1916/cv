@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Call stack",
-      "text": "Push on start, pop on end, crediting elapsed time to the top.",
-      "subpatterns": []
+      "text": "Push a function id on start and pop it on end, crediting elapsed time to whichever function is on top of the stack.",
+      "subpatterns": [
+        {
+          "name": "End is inclusive",
+          "text": "An end mark covers its whole unit, so add one to the duration and move the previous time past it."
+        },
+        {
+          "name": "Nested calls",
+          "text": "Only the top of the stack is running, so nested calls naturally get their own time."
+        }
+      ]
     },
     {
       "name": "Pause parent",
-      "text": "Track previous timestamp so nested calls pause the caller.",
-      "subpatterns": []
+      "text": "Track the previous event time so that when a child starts, the parent receives the time elapsed up to that point and then pauses.",
+      "subpatterns": [
+        {
+          "name": "Resume after child",
+          "text": "After a pop, the next stack top resumes from the time just after the child's end."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Interval tracking",
-      "text": "Hard."
+      "text": "Recording raw intervals and subtracting nested children afterwards is error prone."
     },
     {
       "name": "Call stack",
-      "text": "Nesting."
+      "text": "A stack mirrors the call nesting so only one function is credited at any moment."
     },
     {
       "name": "Pause parent",
-      "text": "Exclusive time."
+      "text": "A previous-time pointer credits exact exclusive spans while handling the inclusive end convention."
     }
   ]
 }

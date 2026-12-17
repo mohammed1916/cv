@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Reverse inorder",
-      "text": "Visit right, node, left so values come in descending order.",
-      "subpatterns": []
+      "text": "Visit the right subtree, then the node, then the left subtree so BST values arrive in descending order.",
+      "subpatterns": [
+        {
+          "name": "Iterative stack",
+          "text": "An explicit stack performs the same traversal without recursion."
+        },
+        {
+          "name": "Morris traversal",
+          "text": "Temporary threaded links allow the walk in constant extra space."
+        }
+      ]
     },
     {
       "name": "Running suffix sum",
-      "text": "Accumulate seen values and write the total into each node.",
+      "text": "Keep a running total of values already visited and write that total into each node as it is reached.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Collect sums",
-      "text": "Extra space."
+      "text": "Copying values into a list and computing suffix sums works but needs extra memory and a second pass."
     },
     {
       "name": "Reverse inorder",
-      "text": "Large to small."
+      "text": "Walking from largest to smallest means all greater values are seen before each node."
     },
     {
       "name": "Running suffix",
-      "text": "Add to node."
+      "text": "Adding each value to one running total updates every node in a single traversal."
     }
   ]
 }

@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "One-off neighbours",
-      "text": "Check words of equal length differing in exactly one position.",
-      "subpatterns": []
+      "text": "A search succeeds when some stored word has the same length and differs in exactly one position.",
+      "subpatterns": [
+        {
+          "name": "Exactly one mismatch",
+          "text": "A word identical to the query does not count, so a mismatch is required."
+        }
+      ]
     },
     {
       "name": "Wildcard keys",
-      "text": "Index each word with one character masked to look up neighbours quickly.",
-      "subpatterns": []
+      "text": "Index each stored word under every version with one character masked, counting words per key so a query can look up its own masked forms.",
+      "subpatterns": [
+        {
+          "name": "Self-match exclusion",
+          "text": "If the only word under a key is the query itself, it must be ignored."
+        },
+        {
+          "name": "Length buckets",
+          "text": "Grouping by length is a cheaper alternative to masking."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Compare all words",
-      "text": "Slow."
+      "text": "Check the query against every stored word, which is linear per query."
     },
     {
-      "name": "Neighbours",
-      "text": "Change one."
+      "name": "Length buckets",
+      "text": "Limit comparisons to words of equal length."
     },
     {
       "name": "Wildcard keys",
-      "text": "Fast."
+      "text": "Use masked keys for near constant-time lookups while excluding exact self matches."
     }
   ]
 }

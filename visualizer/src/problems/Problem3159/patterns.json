@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3159",
+  "patterns": [
+    {
+      "name": "Precompute occurrence positions",
+      "text": "Scan the array once and record, in order, every index where the target value appears.",
+      "subpatterns": [
+        {
+          "name": "Ordered index list",
+          "text": "Appending indices during a left-to-right scan keeps the k-th occurrence at list position k minus one."
+        }
+      ]
+    },
+    {
+      "name": "Out-of-range queries",
+      "text": "Return minus one for any query asking for more occurrences than the list contains.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan per query",
+      "text": "Walking the array for each query costs the array length every time and is too slow for many queries."
+    },
+    {
+      "name": "Store positions once",
+      "text": "Collecting positions up front answers every query with direct list indexing in constant time."
+    }
+  ]
+}

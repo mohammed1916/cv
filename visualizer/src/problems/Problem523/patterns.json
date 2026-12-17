@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Prefix remainder",
-      "text": "Two equal prefix remainders mod k mean the subarray between them sums to a multiple of k.",
-      "subpatterns": []
+      "text": "Two equal prefix sums modulo k mean the subarray between them sums to a multiple of k.",
+      "subpatterns": [
+        {
+          "name": "Seed remainder zero",
+          "text": "Storing remainder zero at index minus one lets a prefix from the start count."
+        }
+      ]
     },
     {
       "name": "First occurrence map",
-      "text": "Store the earliest index of each remainder to enforce a minimum subarray length.",
-      "subpatterns": []
+      "text": "Store the earliest index of each remainder so that a later match can check the subarray length is at least two.",
+      "subpatterns": [
+        {
+          "name": "Do not overwrite",
+          "text": "Keeping only the first index maximises the span and makes the length check reliable."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all subarrays",
-      "text": "Quadratic."
+      "text": "Summing every subarray and testing divisibility takes quadratic time."
     },
     {
-      "name": "Prefix remainder",
-      "text": "Equal remainders mean divisible."
+      "name": "Prefix remainders",
+      "text": "Noticing that equal remainders imply a divisible difference reduces the check to a lookup."
     },
     {
-      "name": "First occurrence",
-      "text": "Ensure length two."
+      "name": "Earliest index map",
+      "text": "Storing first occurrences with a seeded zero gives a linear-time answer that respects the minimum length."
     }
   ]
 }

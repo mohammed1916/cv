@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3086",
+  "similar": [
+    {
+      "number": 1703,
+      "title": "Minimum Adjacent Swaps for K Consecutive Ones",
+      "relation": "similar_to",
+      "pattern": "Gathering ones toward a median with prefix sums"
+    }
+  ]
+}

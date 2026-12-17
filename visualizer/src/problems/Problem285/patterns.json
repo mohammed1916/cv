@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "BST descent",
-      "text": "Going left records a candidate successor; going right does not.",
+      "text": "Walk from the root: going left records the current node as a candidate successor, while going right does not.",
       "subpatterns": [
         {
           "name": "Smallest larger",
-          "text": "The successor is the smallest value above the target."
+          "text": "The successor is the smallest value strictly greater than the target node."
         }
       ]
     },
     {
       "name": "Right subtree minimum",
-      "text": "With a right child, the successor is its leftmost node.",
-      "subpatterns": []
+      "text": "When the target has a right child, its successor is the leftmost node of that right subtree.",
+      "subpatterns": [
+        {
+          "name": "Leftmost walk",
+          "text": "Follow left children from the right child until none remain."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Inorder list",
-      "text": "Linear."
+      "text": "Recording a full inorder traversal and finding the next element costs linear time and space."
     },
     {
       "name": "Right subtree min",
-      "text": "Common case."
+      "text": "The common case with a right child is solved by walking to its leftmost node."
     },
     {
       "name": "BST descent",
-      "text": "Track candidate."
+      "text": "A root descent that tracks the last left turn handles every case in height time."
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "3131",
+  "patterns": [
+    {
+      "name": "Invariant shift via extremes",
+      "text": "Adding the same integer to every element shifts the minimum by that integer, so the difference of minimums is the answer.",
+      "subpatterns": [
+        {
+          "name": "Min difference",
+          "text": "Return min of the second array minus min of the first."
+        }
+      ]
+    },
+    {
+      "name": "Order-independent aggregate",
+      "text": "Any statistic preserved under uniform shifting, such as sum divided by length, also reveals the added value.",
+      "subpatterns": [
+        {
+          "name": "Sum difference",
+          "text": "The difference of sums divided by the length gives the same answer."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort and compare",
+      "text": "Sorting both arrays and subtracting the first pair works in n log n time."
+    },
+    {
+      "name": "Single aggregate",
+      "text": "Using minimums or sums avoids sorting and finds the shift in linear time."
+    }
+  ]
+}

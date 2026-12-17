@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3110",
+  "similar": [
+    {
+      "number": 1784,
+      "title": "Check if Binary String Has at Most One Segment of Ones",
+      "relation": "similar_to",
+      "pattern": "adjacent character scan"
+    }
+  ]
+}

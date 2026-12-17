@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3072",
+  "patterns": [
+    {
+      "name": "Counting greater elements dynamically",
+      "text": "Each array needs fast counts of elements greater than a value while it grows, which a Fenwick tree provides.",
+      "subpatterns": [
+        {
+          "name": "Coordinate compression",
+          "text": "Map values to ranks so a Fenwick tree indexed by rank can be used."
+        },
+        {
+          "name": "One tree per array",
+          "text": "Keep a separate tree for each array and update it on each append."
+        }
+      ]
+    },
+    {
+      "name": "Tie-breaking rules",
+      "text": "When counts tie, fall back to array length and then to the first array, applied in order."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan to count",
+      "text": "Counting greater elements by scanning each array is quadratic."
+    },
+    {
+      "name": "Compress values",
+      "text": "Ranking values allows a bounded index structure."
+    },
+    {
+      "name": "Fenwick queries",
+      "text": "Two Fenwick trees give logarithmic counts and updates so the simulation runs fast."
+    }
+  ]
+}

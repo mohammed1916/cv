@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Queue of iterators",
-      "text": "Pop an iterator, read one value, and push it back if it has more.",
+      "text": "Keep a queue of non-empty iterators; pop one, read one value, and push it back if it still has values.",
       "subpatterns": [
         {
           "name": "Queue of iterators",
-          "text": "Rotate between active iterators."
+          "text": "Exhausted iterators simply leave the queue, so no index arithmetic is needed."
         }
       ]
     },
     {
       "name": "Round robin",
-      "text": "Alternating fairly generalizes to k lists.",
-      "subpatterns": []
+      "text": "Fair alternation between two lists generalises naturally to k lists using the same rotation.",
+      "subpatterns": [
+        {
+          "name": "Uneven lengths",
+          "text": "When one list runs out, the rest of the other list is returned in order."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Merge upfront",
-      "text": "Extra memory."
+      "text": "Building the full zigzag list in the constructor works but uses extra memory and is not lazy."
     },
     {
       "name": "Alternate flag",
-      "text": "Two lists."
+      "text": "A toggle between two indices handles two lists but needs care when one ends."
     },
     {
       "name": "Queue",
-      "text": "Generalises to k."
+      "text": "A queue of iterators is lazy and generalises to any number of lists."
     }
   ]
 }

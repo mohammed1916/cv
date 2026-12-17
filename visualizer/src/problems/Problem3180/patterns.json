@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3180",
+  "patterns": [
+    {
+      "name": "Sort then reachable-sum DP",
+      "text": "Sort values ascending and track which totals are reachable; a value can be added only when it exceeds the current total.",
+      "subpatterns": [
+        {
+          "name": "Boolean reachable table",
+          "text": "Mark totals below twice the largest value, since the final total never reaches that bound."
+        },
+        {
+          "name": "Restricted transition",
+          "text": "For value v, only totals smaller than v can be extended to total plus v."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate removal",
+      "text": "Equal values can never both be taken, so deduplicating them shrinks the work without changing the answer."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all orders",
+      "text": "Brute force over subsets and orders is exponential."
+    },
+    {
+      "name": "Sort ascending",
+      "text": "Taking values in increasing order is always optimal, turning the search into a subset problem."
+    },
+    {
+      "name": "Reachable totals table",
+      "text": "A boolean DP over totals below twice the maximum finds the best reachable total."
+    }
+  ]
+}

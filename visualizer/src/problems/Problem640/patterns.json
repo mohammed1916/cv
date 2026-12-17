@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Coefficient accumulation",
-      "text": "Collect x coefficient and constant on each side.",
-      "subpatterns": []
+      "text": "Reduce each side to a total x coefficient and a constant, then move everything to one side to get a times x equals b.",
+      "subpatterns": [
+        {
+          "name": "Infinite or none",
+          "text": "When the x coefficient is zero, the equation has infinite solutions if the constant is zero and none otherwise."
+        }
+      ]
     },
     {
       "name": "Token parsing",
-      "text": "Split into signed terms and handle bare x.",
-      "subpatterns": []
+      "text": "Split each side into signed terms and treat a bare x as coefficient one with the correct sign.",
+      "subpatterns": [
+        {
+          "name": "Sign-led split",
+          "text": "Insert breaks before plus and minus so each term carries its own sign."
+        },
+        {
+          "name": "Zero coefficient term",
+          "text": "A term like 0x must count as zero rather than defaulting to one."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Parse equation",
-      "text": "Tokens."
+      "text": "First split the string at the equals sign and break each side into signed terms."
     },
     {
       "name": "Coefficients",
-      "text": "Sides."
+      "text": "Summing x coefficients and constants per side turns the equation into a single linear form."
     },
     {
       "name": "Solve",
-      "text": "Result."
+      "text": "Dividing the constant by the coefficient, with special cases for zero, produces the answer."
     }
   ]
 }

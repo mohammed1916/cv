@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3062",
+  "similar": [
+    {
+      "number": 3063,
+      "title": "Linked List Frequency",
+      "relation": "similar_to",
+      "pattern": "single linked-list traversal with tallying"
+    }
+  ]
+}

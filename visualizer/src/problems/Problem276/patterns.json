@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Same/different states",
-      "text": "Track ways ending with two same colors versus a new color.",
+      "text": "Track the number of ways where the last two posts share a colour and where they differ, since three equal in a row is forbidden.",
       "subpatterns": [
         {
           "name": "Same and different states",
-          "text": "Track whether the last two posts match."
+          "text": "A same-coloured ending can only follow a different-coloured ending."
         }
       ]
     },
     {
       "name": "Recurrence",
-      "text": "Total(i) = (k-1)(Total(i-1) + Total(i-2)).",
-      "subpatterns": []
+      "text": "The total ways satisfy Total(i) = (k-1) times the sum of Total(i-1) and Total(i-2).",
+      "subpatterns": [
+        {
+          "name": "Base cases",
+          "text": "One post has k ways and two posts have k squared ways."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Brute",
-      "text": "Exponential."
+      "text": "Enumerating every colouring and rejecting triples is exponential in the number of posts."
     },
     {
       "name": "Two states",
-      "text": "Linear."
+      "text": "Two rolling counts for same and different endings give a linear-time DP."
     },
     {
       "name": "Recurrence",
-      "text": "One formula."
+      "text": "Combining the states yields one recurrence that needs only the previous two totals."
     }
   ]
 }

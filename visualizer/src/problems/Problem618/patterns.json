@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Pivot by row number",
-      "text": "Number students within each continent and group by that number.",
-      "subpatterns": []
+      "text": "Number students within each continent in name order and group by that number. Each row number becomes one output row.",
+      "subpatterns": [
+        {
+          "name": "ROW_NUMBER per partition",
+          "text": "Partition by continent and order by name."
+        }
+      ]
     },
     {
       "name": "Conditional aggregation",
-      "text": "Use MAX(CASE ...) to place each continent in its own column.",
+      "text": "Use MAX of CASE per continent to place each name in its own column. Missing entries become NULL for shorter continents.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
+      "name": "Separate lists",
+      "text": "Querying each continent alone gives columns but no way to align them."
+    },
+    {
       "name": "Row numbers",
-      "text": "By continent."
+      "text": "Numbering within each continent creates a shared alignment key."
     },
     {
       "name": "Pivot",
-      "text": "Conditional max."
+      "text": "Conditional MAX grouped by row number builds the side-by-side table."
     }
   ]
 }

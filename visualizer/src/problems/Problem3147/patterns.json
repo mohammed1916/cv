@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "3147",
+  "patterns": [
+    {
+      "name": "Suffix sums with a fixed stride",
+      "text": "The energy from a start is the sum of every k-th element until the end, which is a suffix sum along stride k.",
+      "subpatterns": [
+        {
+          "name": "Right-to-left fill",
+          "text": "Set dp[i] = energy[i] + dp[i+k] when i+k is in range."
+        }
+      ]
+    },
+    {
+      "name": "Take the overall maximum",
+      "text": "Every start is allowed, so the answer is the largest stride suffix sum across all positions.",
+      "subpatterns": [
+        {
+          "name": "Negative values",
+          "text": "Include negatives in the comparison since every option may be negative."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each start",
+      "text": "Walking from every start is quadratic when k is small."
+    },
+    {
+      "name": "Reuse later results",
+      "text": "Computing from the right reuses each later sum to reach linear time."
+    }
+  ]
+}

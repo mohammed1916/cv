@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3098",
+  "patterns": [
+    {
+      "name": "Sort then DP over differences",
+      "text": "After sorting, the power of a subsequence is the minimum gap between consecutive chosen elements, which makes ordered DP possible.",
+      "subpatterns": [
+        {
+          "name": "State with last element and length",
+          "text": "Track the last chosen index and how many elements are chosen."
+        },
+        {
+          "name": "Gap as a key",
+          "text": "Store counts keyed by the current minimum gap value."
+        }
+      ]
+    },
+    {
+      "name": "Count by threshold",
+      "text": "Alternatively count subsequences whose minimum gap is at least d for each candidate d and sum differences of counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Listing all subsequences of length k is exponential."
+    },
+    {
+      "name": "Sort the array",
+      "text": "Sorting makes the minimum absolute difference come from adjacent chosen elements."
+    },
+    {
+      "name": "DP with minimum gap",
+      "text": "Extend subsequences by index while maintaining the running minimum gap and summing contributions modulo a prime."
+    }
+  ]
+}

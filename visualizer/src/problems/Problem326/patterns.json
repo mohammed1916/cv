@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Repeated division",
-      "text": "Divide by three while divisible and check the remainder is one.",
+      "text": "Divide by three while the number stays divisible and then check whether the remainder is one.",
       "subpatterns": [
         {
-          "name": "Divide by three",
-          "text": "Repeatedly divide."
+          "name": "Non-positive guard",
+          "text": "Zero and negative numbers are rejected before any division begins."
         }
       ]
     },
     {
       "name": "Largest power divisibility",
-      "text": "A positive number is a power of three iff it divides the largest such power in range.",
-      "subpatterns": []
+      "text": "A positive number is a power of three exactly when it divides the largest power of three in range.",
+      "subpatterns": [
+        {
+          "name": "Prime base property",
+          "text": "This works because three is prime, so its powers have no other divisors."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Loop",
-      "text": "Logarithmic."
+      "name": "Division loop",
+      "text": "Dividing repeatedly by three is correct and runs in logarithmic time."
     },
     {
-      "name": "Repeated division",
-      "text": "Simple."
+      "name": "Logarithm check",
+      "text": "Using logarithms avoids a loop but risks floating-point rounding errors."
     },
     {
-      "name": "Largest power",
-      "text": "Constant."
+      "name": "Largest power test",
+      "text": "One modulo against the largest in-range power gives a constant-time integer answer."
     }
   ]
 }

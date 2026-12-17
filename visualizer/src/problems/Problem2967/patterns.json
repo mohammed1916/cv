@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2967",
+  "patterns": [
+    {
+      "name": "Median target",
+      "text": "The sum of absolute differences is minimised at the median, so the best palindrome lies near the median value.",
+      "subpatterns": [
+        {
+          "name": "Sorted median",
+          "text": "Sorting the array exposes the middle element in O(n log n)."
+        }
+      ]
+    },
+    {
+      "name": "Nearest palindrome search",
+      "text": "Find the closest palindromic numbers below and above the median, evaluate the total cost for each, and keep the smaller.",
+      "subpatterns": [
+        {
+          "name": "Mirror construction",
+          "text": "Mirror the first half of the median and adjust the half by plus or minus one to produce candidate palindromes."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test every palindrome",
+      "text": "Evaluating cost for all palindromes under 10^9 is too slow."
+    },
+    {
+      "name": "Use the median",
+      "text": "Convexity of the cost shows only palindromes nearest the median matter."
+    },
+    {
+      "name": "Two candidates",
+      "text": "Checking the closest palindrome on each side of the median gives the optimal cost."
+    }
+  ]
+}

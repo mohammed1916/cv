@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3167",
+  "patterns": [
+    {
+      "name": "Parse letter and number tokens",
+      "text": "Scan the compressed string reading a letter followed by its multi-digit count.",
+      "subpatterns": [
+        {
+          "name": "Accumulate digits",
+          "text": "Build the count with value times ten plus digit until a letter or the end is reached."
+        }
+      ]
+    },
+    {
+      "name": "Fixed alphabet counting",
+      "text": "Add each count into an array of 26 totals, then output letters in alphabetical order with their summed counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Decompress fully",
+      "text": "Expanding the string can create enormous output and is unnecessary."
+    },
+    {
+      "name": "Sum counts per letter",
+      "text": "Keeping only totals per letter and emitting them in order gives a compact canonical form."
+    }
+  ]
+}

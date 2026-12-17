@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Chunk by thousands",
-      "text": "Process three-digit groups and attach scale words.",
+      "text": "Split the number into three-digit groups and name each group followed by its scale word, such as thousand or million.",
       "subpatterns": [
         {
           "name": "Thousand chunks",
-          "text": "Each three-digit chunk gets a scale word."
+          "text": "One helper converts any number below one thousand and is reused for every group."
+        },
+        {
+          "name": "Skip zero chunks",
+          "text": "A group that is zero contributes neither words nor its scale word."
         }
       ]
     },
     {
       "name": "Lookup tables",
-      "text": "Use word tables for under twenty and for tens.",
-      "subpatterns": []
+      "text": "Small fixed tables provide words for numbers below twenty and for each tens value.",
+      "subpatterns": [
+        {
+          "name": "Teens exception",
+          "text": "Numbers from ten to nineteen have unique names and need their own table."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Hardcode",
-      "text": "Impossible."
+      "text": "Writing out every possible number is impossible because the range is in the billions."
     },
     {
       "name": "Chunk by thousands",
-      "text": "Reuse small helper."
+      "text": "Every number is a sequence of three-digit groups, so one small helper handles them all."
     },
     {
       "name": "Lookup tables",
-      "text": "Words for parts."
+      "text": "Tables for units, teens and tens keep the helper short and handle the irregular names."
     }
   ]
 }

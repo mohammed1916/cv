@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3123",
+  "patterns": [
+    {
+      "name": "Dijkstra from both ends",
+      "text": "Compute shortest distances from source and from target; an edge lies on a shortest path if the two sides plus its weight equal the total.",
+      "subpatterns": [
+        {
+          "name": "Check both directions",
+          "text": "Undirected edges must be tested with each endpoint as the source side."
+        }
+      ]
+    },
+    {
+      "name": "Unreachable target",
+      "text": "If the target is unreachable every edge answers false.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate shortest paths",
+      "text": "Listing all shortest paths can be exponential."
+    },
+    {
+      "name": "Single Dijkstra with backtracking",
+      "text": "Walking back from the target along tight edges works but needs care."
+    },
+    {
+      "name": "Two Dijkstras",
+      "text": "Distances from both ends classify each edge in constant time."
+    }
+  ]
+}

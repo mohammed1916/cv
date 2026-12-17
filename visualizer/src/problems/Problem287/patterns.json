@@ -4,32 +4,45 @@
   "patterns": [
     {
       "name": "Floyd cycle detection",
-      "text": "Treat value as next index; the cycle entry is the duplicate.",
+      "text": "Treat each value as a pointer to the next index; the repeated value is where two pointers enter the same cycle, found with slow and fast pointers.",
       "subpatterns": [
         {
           "name": "Index as pointer",
-          "text": "Values form a linked list with a cycle."
+          "text": "Because values lie in the index range, following value-to-index jumps forms a linked list that must loop."
+        },
+        {
+          "name": "Cycle entrance",
+          "text": "After slow and fast meet, restart one pointer from the start and advance both one step to land on the entry, which is the duplicate."
         }
       ]
     },
     {
       "name": "Binary search on count",
-      "text": "Count values at most mid to decide which half holds the duplicate.",
-      "subpatterns": []
+      "text": "Search over the value range, counting how many elements are at most mid; a count larger than mid means the duplicate lies in the lower half.",
+      "subpatterns": [
+        {
+          "name": "Pigeonhole test",
+          "text": "More values than slots in a range proves the repeated value is inside that range."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort",
-      "text": "Modifies input."
+      "text": "Sorting and checking neighbours works but modifies the array, which the problem forbids."
+    },
+    {
+      "name": "Hash set",
+      "text": "A seen set finds the repeat in one pass but uses linear extra memory."
     },
     {
       "name": "Count search",
-      "text": "n log n."
+      "text": "Binary searching on value counts keeps the array untouched and uses constant space at n log n time."
     },
     {
       "name": "Floyd",
-      "text": "Linear constant space."
+      "text": "Viewing the array as a linked list lets cycle detection find the duplicate in linear time and constant space."
     }
   ]
 }

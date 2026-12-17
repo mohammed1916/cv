@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "3137",
+  "patterns": [
+    {
+      "name": "Fixed-size chunk frequency",
+      "text": "Split the word into blocks of length k and count how often each block appears.",
+      "subpatterns": [
+        {
+          "name": "Hash map of chunks",
+          "text": "Use the block string as a key in a counter."
+        }
+      ]
+    },
+    {
+      "name": "Keep the most common block",
+      "text": "Every block must become the same, so keeping the most frequent one minimises replacements.",
+      "subpatterns": [
+        {
+          "name": "Answer formula",
+          "text": "Return the number of blocks minus the highest frequency."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each block as target",
+      "text": "Comparing every block against every other block is quadratic in the block count."
+    },
+    {
+      "name": "Count with a map",
+      "text": "A frequency table shows the best target directly as the most common block."
+    }
+  ]
+}

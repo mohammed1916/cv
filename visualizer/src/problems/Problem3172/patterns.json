@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3172",
+  "patterns": [
+    {
+      "name": "Join emails with texts",
+      "text": "Join each email to its texts and filter to verification texts sent exactly one day after signup.",
+      "subpatterns": [
+        {
+          "name": "Date difference",
+          "text": "Compare calendar dates of signup and action rather than raw timestamps."
+        }
+      ]
+    },
+    {
+      "name": "Deduplication and ordering",
+      "text": "Return each qualifying user once and sort the output by user id.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Join all texts",
+      "text": "An unfiltered join returns every text, including non-verifications and other days."
+    },
+    {
+      "name": "Filter type and date",
+      "text": "Restricting to verified texts on the second day isolates the required users."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3054",
+  "patterns": [
+    {
+      "name": "Node role classification",
+      "text": "Decide each node's role by whether it has a parent and whether it appears as some other node's parent.",
+      "subpatterns": [
+        {
+          "name": "Null parent means root",
+          "text": "A node whose parent column is empty is the root of the tree."
+        },
+        {
+          "name": "Existence as parent",
+          "text": "A node that appears in the parent column of any row has children and is inner."
+        }
+      ]
+    },
+    {
+      "name": "Subquery or self-join membership",
+      "text": "Use IN with a subquery or a left self-join to test whether a node has children, taking care that NULL values in the subquery do not break NOT IN."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Find the root",
+      "text": "Checking for a missing parent identifies the root but does not separate inner nodes from leaves."
+    },
+    {
+      "name": "Test for children",
+      "text": "Looking up whether a node appears as a parent separates inner nodes from leaves."
+    },
+    {
+      "name": "Combine in one CASE",
+      "text": "Ordering the root test before the children test labels every node correctly in one query."
+    }
+  ]
+}

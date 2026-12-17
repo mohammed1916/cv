@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Granularity prefix",
-      "text": "Truncate timestamps to the chosen unit before comparing.",
-      "subpatterns": []
+      "text": "Cut each timestamp down to the prefix that matches the requested unit, so finer fields are ignored when comparing.",
+      "subpatterns": [
+        {
+          "name": "Pad the end bound",
+          "text": "Fill trailing fields of the end bound with maximum values to keep the range inclusive."
+        }
+      ]
     },
     {
       "name": "Lexicographic compare",
-      "text": "Fixed-width timestamps compare correctly as strings.",
-      "subpatterns": []
+      "text": "Fixed-width zero-padded timestamps sort the same as strings and as times, so ranges can be tested with plain string comparison.",
+      "subpatterns": [
+        {
+          "name": "Linear scan of logs",
+          "text": "Check each stored log's truncated stamp against the truncated bounds."
+        },
+        {
+          "name": "Sorted storage option",
+          "text": "Keeping logs sorted would allow binary search for the range ends."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Parse times",
-      "text": "Complex."
+      "text": "Converting every stamp into numeric fields works but adds parsing for each comparison."
     },
     {
       "name": "Granularity prefix",
-      "text": "Truncate."
+      "text": "Truncating to the unit's prefix makes coarser comparisons trivial."
     },
     {
       "name": "Compare strings",
-      "text": "Range."
+      "text": "Because the format is fixed width, truncated strings compare directly to answer each range query."
     }
   ]
 }

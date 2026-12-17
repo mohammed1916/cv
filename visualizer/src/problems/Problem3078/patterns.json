@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3078",
+  "patterns": [
+    {
+      "name": "Window matching",
+      "text": "Slide the pattern over every top-left position of the grid and test whether the covered block matches.",
+      "subpatterns": [
+        {
+          "name": "Fixed digit cells",
+          "text": "Pattern digits must equal the grid cell exactly at that position."
+        }
+      ]
+    },
+    {
+      "name": "Bijective letter mapping",
+      "text": "Each pattern letter must map to one digit and no two letters may share a digit, so two maps are checked together.",
+      "subpatterns": [
+        {
+          "name": "Two-direction maps",
+          "text": "Store letter-to-digit and digit-to-letter maps to catch conflicts from either side."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every placement",
+      "text": "Try every top-left corner because the pattern may appear anywhere in the larger grid."
+    },
+    {
+      "name": "Validate digits and letters",
+      "text": "Within one placement, compare digits directly and record letter assignments as you scan."
+    },
+    {
+      "name": "Enforce one-to-one mapping",
+      "text": "A second reverse map is needed because one-way consistency still allows two letters to share a digit."
+    }
+  ]
+}

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Repeated division",
-      "text": "Divide out 2, 3 and 5 fully; only 1 should remain.",
+      "text": "Divide the number by 2, 3 and 5 for as long as each divides it; only 1 should remain if no other prime factor exists.",
       "subpatterns": [
         {
           "name": "Divide out factors",
-          "text": "Remove 2, 3 and 5 repeatedly."
+          "text": "Each allowed prime is removed completely before moving to the next one."
         }
       ]
     },
     {
       "name": "Guard non-positive",
-      "text": "Zero and negatives are never valid.",
-      "subpatterns": []
+      "text": "Zero and negative numbers can never be products of the allowed primes, so they must be rejected first.",
+      "subpatterns": [
+        {
+          "name": "Zero loop trap",
+          "text": "Without the guard, dividing zero by two loops forever because zero stays divisible."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Prime factorise",
-      "text": "Too general."
+      "text": "Full prime factorisation answers the question but does far more work than this check needs."
     },
     {
       "name": "Repeated division",
-      "text": "Simple."
+      "text": "Only three primes matter, so dividing them out and checking for 1 is enough."
     },
     {
       "name": "Guard non-positive",
-      "text": "Reject zero and negatives."
+      "text": "Rejecting zero and negatives first prevents an infinite loop and wrong answers on those inputs."
     }
   ]
 }

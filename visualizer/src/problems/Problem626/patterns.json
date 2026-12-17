@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Parity-based id swap",
-      "text": "Map odd ids up and even ids down, leaving a trailing odd row.",
-      "subpatterns": []
+      "text": "Map odd ids up by one and even ids down by one, keeping a trailing odd id in place. Ordering by the new id gives the swapped seating.",
+      "subpatterns": [
+        {
+          "name": "Last odd row",
+          "text": "If the odd id equals the row count, it has no partner and stays."
+        }
+      ]
     },
     {
       "name": "CASE expression",
-      "text": "Compute the new id with CASE on parity and row count.",
-      "subpatterns": []
+      "text": "Compute the new id with CASE on parity and on the total row count. A subquery supplies the count.",
+      "subpatterns": [
+        {
+          "name": "Window alternative",
+          "text": "Use LEAD and LAG to fetch the neighbour's name instead."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Self join",
-      "text": "Pairs."
+      "text": "Joining rows to neighbours works but needs care at the end."
     },
     {
       "name": "Parity swap",
-      "text": "CASE."
+      "text": "A CASE on id parity swaps pairs in one expression."
+    },
+    {
+      "name": "Trailing row",
+      "text": "Checking against the row count keeps the last odd seat in place."
     }
   ]
 }

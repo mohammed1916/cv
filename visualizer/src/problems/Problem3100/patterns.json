@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3100",
+  "patterns": [
+    {
+      "name": "Exchange simulation",
+      "text": "Drink all full bottles, then repeatedly trade empties for one new bottle while you have enough, raising the exchange rate after each trade.",
+      "subpatterns": [
+        {
+          "name": "Rate grows per trade",
+          "text": "Each exchange increases the required number of empties by one."
+        }
+      ]
+    },
+    {
+      "name": "Tracking empties",
+      "text": "Keep a counter of empty bottles, subtracting the rate on trade and adding one after drinking the new bottle.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Batch exchange",
+      "text": "Trading many bottles at one rate, as in the simpler version, is wrong because the rate rises after every trade."
+    },
+    {
+      "name": "One trade at a time",
+      "text": "Simulate single exchanges so the increasing rate is applied correctly."
+    },
+    {
+      "name": "Stop when short",
+      "text": "End the loop once empties fall below the current rate and return the total drunk."
+    }
+  ]
+}

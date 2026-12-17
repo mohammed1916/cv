@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "DP on bits",
-      "text": "Bits of i equal bits of i shifted right plus its lowest bit.",
+      "text": "Reuse answers for smaller numbers because every number's bit count is derived from a smaller number already computed.",
       "subpatterns": [
         {
           "name": "Drop lowest bit",
-          "text": "Bits of i equal bits of i shifted plus last bit."
+          "text": "bits[i] equals bits[i >> 1] plus the lowest bit i & 1."
+        },
+        {
+          "name": "Clear lowest set bit",
+          "text": "bits[i] equals bits[i & (i - 1)] plus one, since that expression removes exactly one set bit."
         }
       ]
     },
     {
       "name": "Clear lowest bit",
-      "text": "Alternatively bits of i is one plus bits of i AND (i-1).",
+      "text": "The operation i AND (i-1) removes the lowest set bit, giving a smaller index whose count is already known.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fill in increasing order",
+      "text": "Computing indices from zero upward guarantees every referenced smaller entry is ready, with bits[0] equal to zero as the base.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Count each",
-      "text": "n log n."
+      "name": "Count bits of each number",
+      "text": "Counting each number's bits separately works but costs a logarithmic factor per number."
     },
     {
-      "name": "DP",
-      "text": "Linear."
+      "name": "Relate to half",
+      "text": "Noticing that shifting right drops one bit lets each answer reuse the answer for i / 2."
     },
     {
-      "name": "Clear lowest",
-      "text": "Alternative."
+      "name": "Single-pass table",
+      "text": "Filling the table in increasing order with either recurrence gives a linear-time answer with constant work per entry."
     }
   ]
 }

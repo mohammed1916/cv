@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Two-pointer subsequence",
-      "text": "Advance through the source and the word together to test if the word can be formed by deletions.",
-      "subpatterns": []
+      "text": "Advance through the source string and the word together; the word is formable by deletions when its pointer reaches the end.",
+      "subpatterns": [
+        {
+          "name": "Greedy matching",
+          "text": "Matching each word character at its earliest possible position is always safe."
+        }
+      ]
     },
     {
       "name": "Tie-break ordering",
-      "text": "Prefer longer words, then the lexicographically smaller one.",
-      "subpatterns": []
+      "text": "Prefer a longer word, and among equal lengths prefer the lexicographically smaller one.",
+      "subpatterns": [
+        {
+          "name": "Pre-sort dictionary",
+          "text": "Sorting by length descending then lexicographically lets the first match be returned."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Generate subsequences",
-      "text": "Exponential."
+      "text": "Enumerating subsequences of the source string is exponential."
     },
     {
-      "name": "Two-pointer test",
-      "text": "Check each word."
+      "name": "Test each word",
+      "text": "A two-pointer test per dictionary word checks formability in linear time per word."
     },
     {
-      "name": "Tie-break ordering",
-      "text": "Lexicographic."
+      "name": "Apply tie-breaks",
+      "text": "Comparing length then lexicographic order, or pre-sorting the dictionary, picks the required answer."
     }
   ]
 }

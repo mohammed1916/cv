@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3157",
+  "patterns": [
+    {
+      "name": "Level-order traversal",
+      "text": "Process the tree one depth at a time with a queue and accumulate the sum of node values on each level.",
+      "subpatterns": [
+        {
+          "name": "Queue size snapshot",
+          "text": "Record the queue length at the start of each level so exactly that many nodes are summed together."
+        }
+      ]
+    },
+    {
+      "name": "Tie-aware minimum tracking",
+      "text": "Keep the smallest sum seen so far and update only on a strictly smaller value so the earliest level wins ties.",
+      "subpatterns": [
+        {
+          "name": "Wide sums",
+          "text": "Level sums can be large, so use 64-bit arithmetic when accumulating."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect all levels",
+      "text": "Storing every level's node list first works but keeps extra memory for the whole tree."
+    },
+    {
+      "name": "Sum during BFS",
+      "text": "Adding values while each level is dequeued computes the sums in one pass."
+    },
+    {
+      "name": "Track minimum on the fly",
+      "text": "Comparing each finished level with the current best gives the answer without storing all sums."
+    }
+  ]
+}

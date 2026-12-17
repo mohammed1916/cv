@@ -4,32 +4,54 @@
   "patterns": [
     {
       "name": "Reversed word map",
-      "text": "Store reversed words so complementary partners can be looked up.",
+      "text": "Store every word's reverse in a hash map from string to index so that a complementary partner can be found in constant time per lookup.",
       "subpatterns": [
         {
-          "name": "Reverse map",
-          "text": "Look up reversed pieces."
+          "name": "Whole-word reverse",
+          "text": "A word whose full reverse exists in the map forms a pair in both orders, excluding pairing a word with itself."
+        },
+        {
+          "name": "Empty-string partner",
+          "text": "An empty word pairs with every word that is itself a palindrome, which the split loop covers at split zero."
         }
       ]
     },
     {
       "name": "Split each word",
-      "text": "For every split, if one side is a palindrome look up the reverse of the other side.",
+      "text": "Try every split of a word into prefix and suffix; when one side is a palindrome, the reverse of the other side must exist as a separate word.",
+      "subpatterns": [
+        {
+          "name": "Palindromic prefix",
+          "text": "If the prefix is a palindrome, a word equal to the reversed suffix can be placed in front."
+        },
+        {
+          "name": "Palindromic suffix",
+          "text": "If the suffix is a palindrome, a word equal to the reversed prefix can be placed after."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate pair guard",
+      "text": "Skip the empty-side split in one direction so that the same ordered pair is not reported twice when both halves are tested.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Quadratic."
+      "name": "Check every ordered pair",
+      "text": "Concatenating each pair and testing it is correct but costs quadratic pairs times word length."
     },
     {
-      "name": "Reverse map",
-      "text": "Faster."
+      "name": "Reverse lookup for full words",
+      "text": "A reverse map finds exact mirror partners instantly but misses pairs of different lengths."
     },
     {
-      "name": "Split words",
-      "text": "Check splits."
+      "name": "Split and look up",
+      "text": "Testing each split for a palindromic side and looking up the reversed remainder catches pairs of unequal length."
+    },
+    {
+      "name": "Deduplicate empty splits",
+      "text": "Guarding the empty split on one side removes duplicate pairs and gives the final near-linear-per-word solution."
     }
   ]
 }

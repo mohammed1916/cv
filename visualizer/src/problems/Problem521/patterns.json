@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "Brain-teaser reasoning",
-      "text": "If the strings differ the longer one cannot be a subsequence of the other, so its length is the answer.",
-      "subpatterns": []
+      "text": "If the strings differ, the longer one cannot be a subsequence of the other, so its full length is the answer.",
+      "subpatterns": [
+        {
+          "name": "Equal length, different content",
+          "text": "Even with equal lengths, either whole string is not a subsequence of the other."
+        }
+      ]
     },
     {
       "name": "Equal case",
-      "text": "Identical strings have no uncommon subsequence.",
+      "text": "Identical strings share every subsequence, so no uncommon subsequence exists and the answer is minus one.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Enumerate subsequences",
-      "text": "Unneeded."
+      "text": "Listing all subsequences of both strings is exponential and unnecessary."
     },
     {
-      "name": "Reasoning",
-      "text": "Different strings answer longest."
+      "name": "Whole-string insight",
+      "text": "Realising a whole string is never a subsequence of a different string of equal or smaller length removes the search."
+    },
+    {
+      "name": "Constant check",
+      "text": "Comparing the strings and returning the larger length or minus one finishes in linear time."
     }
   ]
 }

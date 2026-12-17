@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3161",
+  "similar": [
+    {
+      "number": 2213,
+      "title": "Longest Substring of One Repeating Character",
+      "relation": "similar_to",
+      "pattern": "segment tree maintaining the largest gap under point updates"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3061",
+  "patterns": [
+    {
+      "name": "Left and right running maxima",
+      "text": "Compute the tallest bar to the left and to the right of each position, and the water above it is the smaller of those minus its height.",
+      "subpatterns": [
+        {
+          "name": "Window MAX frames",
+          "text": "Use MAX over frames that run from the start to the current row and from the current row to the end."
+        },
+        {
+          "name": "Clamp at zero",
+          "text": "The formula never goes negative because both maxima include the current bar."
+        }
+      ]
+    },
+    {
+      "name": "Sum per-position water",
+      "text": "Add the water held at every position to get the total trapped volume."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan both sides per bar",
+      "text": "Searching left and right for each bar is quadratic."
+    },
+    {
+      "name": "Prefix and suffix maxima",
+      "text": "Precomputing running maxima from both ends gives each bound in constant time."
+    },
+    {
+      "name": "Window functions in SQL",
+      "text": "Expressing both maxima as window frames lets one query sum the trapped water."
+    }
+  ]
+}

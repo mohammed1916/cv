@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3070",
+  "patterns": [
+    {
+      "name": "2D prefix sums",
+      "text": "Build the sum of every top-left anchored rectangle with inclusion and exclusion of overlapping parts.",
+      "subpatterns": [
+        {
+          "name": "Inclusion-exclusion recurrence",
+          "text": "Add the left and top sums and subtract the shared corner once."
+        }
+      ]
+    },
+    {
+      "name": "Counting under a bound",
+      "text": "Count every cell whose prefix sum stays within the limit, since all submatrices share the top-left corner."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum each rectangle",
+      "text": "Recomputing each anchored rectangle is quartic in the grid size."
+    },
+    {
+      "name": "Prefix table",
+      "text": "A 2D prefix table yields each sum in constant time."
+    },
+    {
+      "name": "Count while building",
+      "text": "Checking the bound as each prefix value is computed finishes in one pass."
+    }
+  ]
+}

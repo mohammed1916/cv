@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3122",
+  "patterns": [
+    {
+      "name": "Column-wise DP",
+      "text": "Each column must be uniform with a single digit, so choose a digit per column with adjacent columns differing.",
+      "subpatterns": [
+        {
+          "name": "Cost per column digit",
+          "text": "Changes needed equal rows minus the count of that digit in the column."
+        }
+      ]
+    },
+    {
+      "name": "Best and second best tracking",
+      "text": "Keep the two cheapest previous digit choices to transition each column in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all digit assignments",
+      "text": "Enumerating digits for all columns is exponential."
+    },
+    {
+      "name": "DP with digit state",
+      "text": "Tracking the previous column's digit makes it ten-squared per column."
+    },
+    {
+      "name": "Top-two optimisation",
+      "text": "Keeping best and second best costs reduces transitions to linear per column."
+    }
+  ]
+}

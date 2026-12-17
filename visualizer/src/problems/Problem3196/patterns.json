@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3196",
+  "patterns": [
+    {
+      "name": "Two-state sign DP",
+      "text": "Track the best total where the current element is added and where it is subtracted, as subtracted elements must follow an added one.",
+      "subpatterns": [
+        {
+          "name": "Added state",
+          "text": "An added element can start a new subarray or continue after either state."
+        },
+        {
+          "name": "Subtracted state",
+          "text": "A subtracted element must continue the subarray after an added element."
+        }
+      ]
+    },
+    {
+      "name": "Constant-space rolling",
+      "text": "Only the previous two states are needed, so they can be kept in two variables."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all splits",
+      "text": "Enumerating partitions is exponential."
+    },
+    {
+      "name": "Sign alternation insight",
+      "text": "A split only resets the sign to plus, so each element is either added or subtracted with no two subtractions adjacent."
+    },
+    {
+      "name": "Two-variable DP",
+      "text": "Roll the two states forward in one pass."
+    }
+  ]
+}

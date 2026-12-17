@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2959",
+  "similar": [
+    {
+      "number": 1334,
+      "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+      "relation": "similar_to",
+      "pattern": "Floyd-Warshall with distance threshold"
+    }
+  ]
+}

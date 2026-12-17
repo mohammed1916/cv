@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Case analysis of crossing",
-      "text": "Only a few local patterns of the last four to six moves can cause a crossing.",
+      "text": "Only a few local patterns among the last four to six moves can cause a crossing.",
       "subpatterns": [
         {
           "name": "Crossing cases",
-          "text": "Check three crossing patterns."
+          "text": "Check the fourth-line cross, the fifth-line overlap and the sixth-line cross."
+        },
+        {
+          "name": "Spiral shapes",
+          "text": "Growing or shrinking spirals never cross, and only transitions between them can."
         }
       ]
     },
     {
       "name": "Constant window",
-      "text": "Check each new segment against a fixed number of previous ones.",
-      "subpatterns": []
+      "text": "Check each new segment against a fixed number of previous segments instead of all of them.",
+      "subpatterns": [
+        {
+          "name": "Rolling indices",
+          "text": "Only moves i minus one through i minus five are ever compared."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Slow."
+      "name": "Simulate all segments",
+      "text": "Comparing each new segment with every earlier one is quadratic in the number of moves."
     },
     {
-      "name": "Case analysis",
-      "text": "Constant cases."
+      "name": "Spiral reasoning",
+      "text": "Observing that crossings only occur near the turn limits which segments matter."
     },
     {
-      "name": "Window",
-      "text": "Last few moves."
+      "name": "Three-case check",
+      "text": "Testing three fixed local cases per move gives a constant-space linear solution."
     }
   ]
 }

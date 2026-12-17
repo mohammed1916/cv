@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Memoized DFS",
-      "text": "State is remaining needs vector; try each offer or buy singly.",
-      "subpatterns": []
+      "text": "Use the vector of remaining needs as the state and take the minimum over applying each valid offer or paying for everything at single prices.",
+      "subpatterns": [
+        {
+          "name": "Buy rest singly",
+          "text": "The baseline cost of a state is the remaining needs times unit prices."
+        },
+        {
+          "name": "Needs-tuple key",
+          "text": "Encode the remaining needs as a tuple or string to memoise repeated states."
+        }
+      ]
     },
     {
       "name": "Pruning offers",
-      "text": "Skip offers that exceed any need.",
-      "subpatterns": []
+      "text": "Discard any offer that would exceed a remaining need or that costs more than buying its items singly.",
+      "subpatterns": [
+        {
+          "name": "Worthless offers",
+          "text": "Offers not cheaper than unit pricing can be dropped before the search."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all buys",
-      "text": "Exponential."
+      "text": "Trying every combination of offers without caching repeats the same remaining-needs states."
     },
     {
       "name": "Memoized DFS",
-      "text": "Needs."
+      "text": "Caching by the needs vector makes each state solved once."
     },
     {
       "name": "Prune offers",
-      "text": "Skip."
+      "text": "Removing invalid or unprofitable offers shrinks the branching factor further."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3198",
+  "similar": [
+    {
+      "number": 1484,
+      "title": "Group Sold Products By The Date",
+      "relation": "similar_to",
+      "pattern": "GROUP_CONCAT with ordering"
+    }
+  ]
+}

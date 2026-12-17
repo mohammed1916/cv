@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3151",
+  "similar": [
+    {
+      "number": 3152,
+      "title": "Special Array II",
+      "relation": "similar_to",
+      "pattern": "parity of adjacent pairs, answered per range"
+    }
+  ]
+}

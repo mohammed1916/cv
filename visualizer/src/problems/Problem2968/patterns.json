@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2968",
+  "patterns": [
+    {
+      "name": "Sorted sliding window with budget",
+      "text": "Sort the values and find the longest window whose cost to move every element to its median is at most k.",
+      "subpatterns": [
+        {
+          "name": "Median cost via prefix sums",
+          "text": "Prefix sums give the cost of shifting the left half up and right half down to the median in constant time."
+        }
+      ]
+    },
+    {
+      "name": "Two-pointer feasibility",
+      "text": "Expand the right end and advance the left end while the window cost exceeds the budget, tracking the maximum window length.",
+      "subpatterns": [
+        {
+          "name": "Binary search alternative",
+          "text": "Binary searching the window length and checking every window of that size is also valid."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every target",
+      "text": "Computing costs for each target and each set is quadratic or worse."
+    },
+    {
+      "name": "Sort and use windows",
+      "text": "After sorting, the best elements to equalise are a contiguous block."
+    },
+    {
+      "name": "Median cost with prefix sums",
+      "text": "Constant-time window costs let a two-pointer scan finish in linear time after sorting."
+    }
+  ]
+}

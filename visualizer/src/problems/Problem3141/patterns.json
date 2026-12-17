@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3141",
+  "patterns": [
+    {
+      "name": "Multi-source BFS on the hypercube",
+      "text": "Treat every m-bit mask as a node joined to masks differing in one bit and run BFS from all array values at once.",
+      "subpatterns": [
+        {
+          "name": "Distance to nearest value",
+          "text": "BFS gives each mask its minimum Hamming distance to any input value."
+        }
+      ]
+    },
+    {
+      "name": "Complement reduction",
+      "text": "The farthest distance from x equals m minus the nearest distance from the complement of x.",
+      "subpatterns": [
+        {
+          "name": "Flip all bits",
+          "text": "Look up the BFS distance of x XOR (2^m minus 1)."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Computing Hamming distance for every pair is quadratic in the array size."
+    },
+    {
+      "name": "Max becomes min",
+      "text": "Using the complement converts a maximum distance query into a nearest-neighbour query."
+    },
+    {
+      "name": "BFS over all masks",
+      "text": "One multi-source BFS answers every query in 2^m times m work."
+    }
+  ]
+}

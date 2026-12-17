@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3094",
+  "patterns": [
+    {
+      "name": "Bit-by-bit probing",
+      "text": "Query one bit at a time so each response reveals whether that bit of the hidden number is set.",
+      "subpatterns": [
+        {
+          "name": "Single-bit masks",
+          "text": "Use a power of two as the query to isolate one position."
+        }
+      ]
+    },
+    {
+      "name": "Interpreting XOR answers",
+      "text": "Responses involve the hidden number combined with a fixed unknown, so compare answers to cancel the unknown part.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Guess values",
+      "text": "Guessing numbers directly is unbounded and wastes queries."
+    },
+    {
+      "name": "Isolate bits",
+      "text": "Use single-bit queries to learn each position independently."
+    },
+    {
+      "name": "Cancel the shared unknown",
+      "text": "Combine responses so the fixed interference drops out and the hidden bits remain."
+    }
+  ]
+}

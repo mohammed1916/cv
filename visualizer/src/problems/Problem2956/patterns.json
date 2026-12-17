@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2956",
+  "patterns": [
+    {
+      "name": "Hash set membership",
+      "text": "Build a set of each array's values, then count positions in the other array whose value belongs to that set.",
+      "subpatterns": [
+        {
+          "name": "Count positions, not distinct values",
+          "text": "Duplicates in an array each count separately, so iterate over every element rather than over the set."
+        }
+      ]
+    },
+    {
+      "name": "Symmetric two-direction count",
+      "text": "Compute the same count in both directions independently and return the two numbers as a pair.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested loops",
+      "text": "Comparing each element against the whole other array works but is quadratic."
+    },
+    {
+      "name": "Set lookup",
+      "text": "Replacing the inner scan with a hash set makes each membership check constant time and the whole task linear."
+    }
+  ]
+}

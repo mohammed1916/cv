@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Triangle inequality",
-      "text": "Every pair of sides must sum to more than the third.",
-      "subpatterns": []
+      "text": "Three lengths form a triangle exactly when every pair of sides sums to more than the third. All three checks are needed, though sorting reduces it to one.",
+      "subpatterns": [
+        {
+          "name": "Strict comparison",
+          "text": "Equality gives a degenerate flat triangle, so use strictly greater."
+        }
+      ]
     },
     {
       "name": "CASE output",
-      "text": "Return a yes/no label per row with CASE.",
+      "text": "Return a Yes or No label per row using a CASE expression on the inequality. The source columns pass through unchanged.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check sides",
-      "text": "Simple."
+      "text": "Testing only one pair of sides misses cases where another side is too long."
     },
     {
       "name": "Triangle inequality",
-      "text": "Rule."
+      "text": "Requiring all three pair sums to exceed the remaining side is exact."
     },
     {
       "name": "CASE output",
-      "text": "Label."
+      "text": "Wrapping the test in CASE yields the label column in one query."
     }
   ]
 }

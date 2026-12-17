@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3062",
+  "patterns": [
+    {
+      "name": "Paired node traversal",
+      "text": "Walk the list two nodes at a time, comparing the even-indexed node with the following odd-indexed node.",
+      "subpatterns": [
+        {
+          "name": "Step by two",
+          "text": "Advance the pointer by two nodes after each comparison."
+        }
+      ]
+    },
+    {
+      "name": "Score tally and verdict",
+      "text": "Count points for each side and return the winner, or a tie when the counts are equal."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy to an array",
+      "text": "Copying values into an array first makes pairing easy but uses extra memory."
+    },
+    {
+      "name": "Pair in place",
+      "text": "Reading each node and its next directly removes the extra array."
+    },
+    {
+      "name": "Compare tallies",
+      "text": "Keeping two counters and comparing them at the end decides the outcome including ties."
+    }
+  ]
+}

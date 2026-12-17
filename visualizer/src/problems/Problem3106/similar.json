@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3106",
+  "similar": [
+    {
+      "number": 1663,
+      "title": "Smallest String With A Given Numeric Value",
+      "relation": "similar_to",
+      "pattern": "greedy lexicographic with budget"
+    }
+  ]
+}

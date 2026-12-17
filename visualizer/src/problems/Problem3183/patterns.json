@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3183",
+  "patterns": [
+    {
+      "name": "Unbounded coin combination DP",
+      "text": "Count ordered-insensitive ways using coins 1, 2 and 6 with a DP where each coin's outer loop prevents counting permutations.",
+      "subpatterns": [
+        {
+          "name": "Coin-outer loop",
+          "text": "Iterating coins outside the amount loop counts each multiset once."
+        }
+      ]
+    },
+    {
+      "name": "Limited coin enumeration",
+      "text": "The coin of value 4 is used at most twice, so add the DP answers for n, n minus 4 and n minus 8."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all counts",
+      "text": "Try every count of each coin, which is far too slow for large n."
+    },
+    {
+      "name": "Unbounded DP",
+      "text": "Build combinations for the unlimited coins with a one-dimensional table."
+    },
+    {
+      "name": "Add limited coin cases",
+      "text": "Combine the table at three offsets for zero, one or two fours, taking the modulus."
+    }
+  ]
+}

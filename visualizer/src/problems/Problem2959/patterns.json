@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "2959",
+  "patterns": [
+    {
+      "name": "Subset enumeration with bitmasks",
+      "text": "With at most ten branches, iterate over all 2^n masks of branches to keep and test each kept set independently.",
+      "subpatterns": [
+        {
+          "name": "Skip removed nodes",
+          "text": "Edges touching a removed branch are ignored when building that mask's distance matrix."
+        }
+      ]
+    },
+    {
+      "name": "All-pairs shortest paths",
+      "text": "Run Floyd-Warshall on the kept nodes and accept the mask if every pair is within the allowed distance.",
+      "subpatterns": [
+        {
+          "name": "Keep minimum parallel edge",
+          "text": "Multiple roads between two branches collapse to the smallest weight before relaxation."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force paths per subset",
+      "text": "Running separate searches for each pair in each subset works but repeats a lot of work."
+    },
+    {
+      "name": "Bitmask enumeration",
+      "text": "Representing kept branches as a mask systematically covers every possible closing set."
+    },
+    {
+      "name": "Floyd-Warshall per mask",
+      "text": "A cubic all-pairs pass per mask is cheap at this size and checks the distance condition directly."
+    }
+  ]
+}

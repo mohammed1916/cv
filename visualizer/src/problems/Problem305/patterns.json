@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Online union-find",
-      "text": "Add land cells one by one and merge with land neighbours, adjusting the component count.",
+      "text": "Add land cells one by one and union each with its existing land neighbours, so connectivity is maintained incrementally.",
       "subpatterns": [
         {
           "name": "Online union-find",
-          "text": "Add land and merge neighbours."
+          "text": "Initialise a cell's parent only when it becomes land."
+        },
+        {
+          "name": "Path compression and rank",
+          "text": "Both optimisations keep every operation nearly constant."
         }
       ]
     },
     {
       "name": "Count adjustment",
-      "text": "Each new cell adds one component and each successful union removes one.",
-      "subpatterns": []
+      "text": "Each new land cell adds one island and each union that joins two different roots removes one.",
+      "subpatterns": [
+        {
+          "name": "Repeated positions",
+          "text": "Adding the same cell twice must not change the count."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recount each time",
-      "text": "Slow."
+      "text": "Running a full flood fill after each addition costs the whole grid per operation."
     },
     {
       "name": "Union-find",
-      "text": "Fast merges."
+      "text": "Merging only around the new cell makes each step nearly constant time."
     },
     {
       "name": "Count adjustment",
-      "text": "Track islands."
+      "text": "Incrementing on add and decrementing on successful union keeps the island count without any scan."
     }
   ]
 }

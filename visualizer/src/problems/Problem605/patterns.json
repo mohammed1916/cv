@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Greedy placement",
-      "text": "Place as early as possible whenever both neighbours are empty.",
-      "subpatterns": []
+      "text": "Scan left to right and plant a flower whenever the current plot and both neighbours are empty. Planting as early as possible never blocks a better arrangement, so the greedy count is maximal.",
+      "subpatterns": [
+        {
+          "name": "Early exit",
+          "text": "Stop as soon as the planted count reaches the required number."
+        },
+        {
+          "name": "Mutate while scanning",
+          "text": "Mark the plot planted so the next position sees it as occupied."
+        }
+      ]
     },
     {
       "name": "Boundary padding",
-      "text": "Treat positions outside the array as empty to avoid special cases.",
-      "subpatterns": []
+      "text": "Treat positions before the first and after the last plot as empty so edge plots need no special case. This keeps the neighbour test identical for every index.",
+      "subpatterns": [
+        {
+          "name": "Virtual sentinels",
+          "text": "Check index bounds inline instead of copying the array with padding."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try placements",
-      "text": "Exponential."
+      "text": "Trying every subset of plots is exponential and unnecessary."
     },
     {
       "name": "Greedy placement",
-      "text": "Earliest."
+      "text": "Planting at the earliest legal spot gives the maximum count in one pass."
     },
     {
       "name": "Padding",
-      "text": "Edges."
+      "text": "Treating out-of-range neighbours as empty removes edge-case branches."
+    },
+    {
+      "name": "Early exit",
+      "text": "Stopping once enough flowers are planted saves work on long inputs."
     }
   ]
 }

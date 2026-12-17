@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3080",
+  "patterns": [
+    {
+      "name": "Sorted order with marking",
+      "text": "Process values from smallest to largest, breaking ties by index, while skipping elements that were already marked.",
+      "subpatterns": [
+        {
+          "name": "Sorted index list",
+          "text": "Sort indices once by value then index and move a pointer past marked entries."
+        },
+        {
+          "name": "Min-heap alternative",
+          "text": "A heap of value-index pairs gives the same order lazily."
+        }
+      ]
+    },
+    {
+      "name": "Running unmarked sum",
+      "text": "Maintain the sum of unmarked elements and subtract each value at the moment it becomes marked so each query answer is immediate.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan per query",
+      "text": "Searching the whole array for the smallest unmarked values on every query is quadratic."
+    },
+    {
+      "name": "Sort once",
+      "text": "Sorting indices by value and index lets each query continue from where the previous one stopped."
+    },
+    {
+      "name": "Keep a live sum",
+      "text": "Subtracting values as they are marked avoids recomputing the unmarked total after every query."
+    }
+  ]
+}

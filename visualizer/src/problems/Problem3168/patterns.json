@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3168",
+  "patterns": [
+    {
+      "name": "Running occupancy",
+      "text": "Simulate the events in order, adding one for each entry and subtracting one for each exit.",
+      "subpatterns": [
+        {
+          "name": "Peak as answer",
+          "text": "The number of chairs needed equals the maximum value the running count reaches."
+        }
+      ]
+    },
+    {
+      "name": "Initial empty state",
+      "text": "Start from zero occupants so the first exit cannot occur before an entry in a valid sequence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count entries only",
+      "text": "Counting all entries overestimates because chairs freed by leavers can be reused."
+    },
+    {
+      "name": "Track running maximum",
+      "text": "Updating a counter and its maximum per event gives the minimum chairs in one pass."
+    }
+  ]
+}

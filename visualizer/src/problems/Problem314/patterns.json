@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "BFS with column index",
-      "text": "Carry a column offset with each node; left is minus one, right plus one.",
+      "text": "Carry a column offset with each node, using minus one for left children and plus one for right children.",
       "subpatterns": [
         {
-          "name": "Column index",
-          "text": "Track column with each node."
+          "name": "Column tracking",
+          "text": "Every queued node stores its column so grouping needs no extra pass."
+        },
+        {
+          "name": "Top-to-bottom order",
+          "text": "Breadth-first order guarantees higher rows appear before lower rows within a column."
         }
       ]
     },
     {
       "name": "Bucket by column",
-      "text": "Group values per column and output from the minimum to maximum column.",
-      "subpatterns": []
+      "text": "Group values per column and output the buckets from the minimum column to the maximum column.",
+      "subpatterns": [
+        {
+          "name": "Min max range",
+          "text": "Tracking the smallest and largest column avoids sorting the column keys at the end."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "DFS",
-      "text": "Needs sorting."
+      "name": "DFS with sorting",
+      "text": "Depth-first traversal needs extra row data and sorting because it visits deep nodes too early."
     },
     {
-      "name": "BFS",
-      "text": "Preserves order."
+      "name": "BFS with columns",
+      "text": "Breadth-first traversal records nodes in the correct row order directly within each column."
     },
     {
-      "name": "Buckets",
-      "text": "Group columns."
+      "name": "Range-based output",
+      "text": "Keeping column bounds lets the buckets be emitted in order without sorting keys."
     }
   ]
 }

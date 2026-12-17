@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Carry run length",
-      "text": "Pass the current run down; extend when child is parent plus one, else reset.",
+      "text": "Pass the current consecutive run down the tree; extend it when a child equals its parent plus one, otherwise reset to one.",
       "subpatterns": [
         {
           "name": "Carry run",
-          "text": "Pass current length downward."
+          "text": "Each call receives the parent's value and run length, so no path needs recomputing."
         }
       ]
     },
     {
       "name": "Global max",
-      "text": "Update the best length at every node.",
-      "subpatterns": []
+      "text": "Update the best length seen at every node because the longest run may end anywhere in the tree.",
+      "subpatterns": [
+        {
+          "name": "Bottom-up alternative",
+          "text": "Returning the longest run starting at each node also works when combined at the parent."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check each path",
-      "text": "Slow."
+      "text": "Starting a fresh walk from every node repeats work and becomes quadratic on deep trees."
     },
     {
       "name": "Carry run",
-      "text": "Linear."
+      "text": "Passing the run length downward lets one depth-first traversal handle every path in linear time."
     },
     {
       "name": "Global max",
-      "text": "Track best."
+      "text": "Recording the best value at each visited node captures runs that end in the middle of the tree."
     }
   ]
 }

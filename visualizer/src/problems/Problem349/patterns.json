@@ -4,32 +4,42 @@
   "patterns": [
     {
       "name": "Set intersection",
-      "text": "Put one array into a set and collect members of the other.",
+      "text": "Put one array into a set and collect members of the other array that appear in it.",
       "subpatterns": [
         {
-          "name": "Set intersection",
-          "text": "Unique common values."
+          "name": "Result set",
+          "text": "Store matches in a second set so each common value is reported once."
         }
       ]
     },
     {
       "name": "Sort and two pointers",
-      "text": "Sort both and advance the smaller side, recording distinct matches.",
+      "text": "Sort both arrays and advance the smaller side, recording a match only when it differs from the previous one.",
+      "subpatterns": [
+        {
+          "name": "Binary search variant",
+          "text": "Sort one array and binary search each value of the other."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate suppression",
+      "text": "Output must contain each value once, regardless of how many times it repeats in either input.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Quadratic."
+      "name": "Compare every pair",
+      "text": "Nested loops find common values but cost quadratic time and need deduplication."
     },
     {
-      "name": "Sort",
-      "text": "Two pointers."
+      "name": "Sort and walk",
+      "text": "Sorting both arrays lets two pointers find common values in n log n time."
     },
     {
-      "name": "Sets",
-      "text": "Linear."
+      "name": "Hash sets",
+      "text": "Using sets gives expected linear time and removes duplicates automatically."
     }
   ]
 }

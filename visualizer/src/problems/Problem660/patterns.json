@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Base 9 conversion",
-      "text": "Numbers without digit 9 are exactly base-9 numerals, so write n in base 9.",
-      "subpatterns": []
+      "text": "Numbers that avoid the digit 9 are exactly the numerals of base 9 read in decimal, so the n-th such number is n written in base 9.",
+      "subpatterns": [
+        {
+          "name": "Repeated division",
+          "text": "Divide by nine repeatedly and collect remainders to build the base-9 digits."
+        }
+      ]
     },
     {
       "name": "Digit restriction mapping",
-      "text": "Treat a forbidden digit as removing one symbol from the numeral system.",
-      "subpatterns": []
+      "text": "Removing one forbidden digit shrinks the numeral system by one symbol, which turns a counting question into a base change.",
+      "subpatterns": [
+        {
+          "name": "Generalised forbidden digit",
+          "text": "Other forbidden digits need a remapping of symbols, but the counting idea is the same."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate",
-      "text": "Slow."
+      "text": "Count upward and skip numbers containing a nine, which is far too slow for large n."
     },
     {
-      "name": "Base 9",
-      "text": "Conversion."
+      "name": "Spot the bijection",
+      "text": "Notice that the allowed numbers in order correspond one to one with base-9 numerals."
+    },
+    {
+      "name": "Base 9 conversion",
+      "text": "Convert n to base 9 directly in logarithmic time."
     }
   ]
 }

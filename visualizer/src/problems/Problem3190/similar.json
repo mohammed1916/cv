@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3190",
+  "similar": [
+    {
+      "number": 1262,
+      "title": "Greatest Sum Divisible by Three",
+      "relation": "similar_to",
+      "pattern": "remainders modulo three"
+    }
+  ]
+}

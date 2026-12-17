@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Probability DP by step",
-      "text": "Spread each cell probability to eight knight moves, divided by eight.",
-      "subpatterns": []
+      "text": "Spread each on-board cell probability to its eight knight destinations, each weighted by one eighth, for k rounds.",
+      "subpatterns": [
+        {
+          "name": "Off-board mass dropped",
+          "text": "Moves leaving the board are simply not added, so total remaining probability is the answer."
+        }
+      ]
     },
     {
       "name": "Rolling grids",
-      "text": "Keep only the current and next board.",
+      "text": "Only the current and next boards are needed, so memory stays proportional to the board size.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Exponential."
+      "name": "Simulate paths",
+      "text": "Enumerating all 8^k move sequences is exponential."
     },
     {
       "name": "Probability DP",
-      "text": "Steps."
+      "text": "Aggregating probability per cell per step merges identical states into n*n*k work."
     },
     {
       "name": "Rolling grids",
-      "text": "Memory."
+      "text": "Swapping two boards removes the extra k dimension of memory."
     }
   ]
 }

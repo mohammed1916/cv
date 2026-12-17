@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3171",
+  "patterns": [
+    {
+      "name": "Distinct OR values per end",
+      "text": "The ORs of subarrays ending at an index take at most about thirty distinct values, so maintain that small set while moving right.",
+      "subpatterns": [
+        {
+          "name": "Set extension",
+          "text": "The new set is the current value plus each old value ORed with it, with duplicates removed."
+        }
+      ]
+    },
+    {
+      "name": "Closest-value tracking",
+      "text": "For each candidate OR value, update the best absolute difference from k, stopping early if it becomes zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sliding window with bit counts",
+      "text": "Alternatively, keep per-bit counts in a window and shrink while the OR exceeds k, since OR only grows when extended.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Computing every subarray OR is quadratic and too slow."
+    },
+    {
+      "name": "Monotone OR insight",
+      "text": "OR values only gain bits as a subarray extends, limiting how many distinct values occur."
+    },
+    {
+      "name": "Small set per index",
+      "text": "Keeping the distinct OR set for each end gives roughly n times thirty total work."
+    }
+  ]
+}

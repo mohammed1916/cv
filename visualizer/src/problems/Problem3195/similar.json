@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3195",
+  "similar": [
+    {
+      "number": 3197,
+      "title": "Find the Minimum Area to Cover All Ones II",
+      "relation": "variation_of",
+      "pattern": "cover with three rectangles"
+    },
+    {
+      "number": 302,
+      "title": "Smallest Rectangle Enclosing Black Pixels",
+      "relation": "similar_to",
+      "pattern": "bounding box of ones"
+    }
+  ]
+}

@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Self join on adjacency",
-      "text": "Join a row to its id plus or minus one to check a neighbour.",
-      "subpatterns": []
+      "text": "Join each free seat to free seats whose id differs by one to confirm a free neighbour.",
+      "subpatterns": [
+        {
+          "name": "Absolute difference",
+          "text": "Using ABS of the id difference covers both neighbours in one join condition."
+        }
+      ]
     },
     {
       "name": "Window lag/lead",
-      "text": "Compare each row with its neighbours using LAG and LEAD.",
+      "text": "Compare each row's free flag with the previous and next rows using LAG and LEAD.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Self join",
-      "text": "Neighbours."
+      "text": "A join on adjacent ids finds seats with a free neighbour but needs DISTINCT to remove repeats."
     },
     {
       "name": "Window lag/lead",
-      "text": "Adjacent."
+      "text": "Looking at neighbouring rows directly avoids the join and keeps the output naturally ordered."
     }
   ]
 }

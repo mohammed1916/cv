@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3153",
+  "similar": [
+    {
+      "number": 477,
+      "title": "Total Hamming Distance",
+      "relation": "similar_to",
+      "pattern": "per-position contribution counting over all pairs"
+    }
+  ]
+}

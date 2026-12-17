@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Window sums",
-      "text": "Precompute sums of all length-k windows.",
-      "subpatterns": []
+      "text": "Precompute the sum of every length-k window with a sliding sum or prefix sums.",
+      "subpatterns": [
+        {
+          "name": "Prefix difference",
+          "text": "Each window sum is prefix[i+k] minus prefix[i]."
+        }
+      ]
     },
     {
       "name": "Best left and right",
-      "text": "Track the best index to the left and right of each middle window.",
-      "subpatterns": []
+      "text": "For each middle window, combine it with the best window ending before it and the best starting after it.",
+      "subpatterns": [
+        {
+          "name": "Leftmost tie rule",
+          "text": "Update the left best only on strict improvement and the right best on ties to get the lexicographically smallest indices."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try triples",
-      "text": "Cubic."
+      "text": "Checking all triples of windows is cubic."
     },
     {
       "name": "Window sums",
-      "text": "Precompute."
+      "text": "Precomputing window sums makes each triple constant time but still cubic."
     },
     {
       "name": "Best left/right",
-      "text": "Combine."
+      "text": "Prefix and suffix argmax arrays reduce the search to a linear scan over the middle window."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2963",
+  "patterns": [
+    {
+      "name": "Last-occurrence merging",
+      "text": "Record each value's last index; scanning left to right, extend the current block's end to cover every value seen, and close a block when the scan reaches that end.",
+      "subpatterns": [
+        {
+          "name": "Block count",
+          "text": "Count the minimal mandatory blocks m that no cut may split."
+        }
+      ]
+    },
+    {
+      "name": "Power-of-two counting",
+      "text": "Each of the m-1 boundaries between mandatory blocks can independently be cut or not, so the answer is 2^(m-1) modulo a prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every cut set",
+      "text": "Enumerating subsets of cut positions is exponential."
+    },
+    {
+      "name": "Find mandatory blocks",
+      "text": "Merging values by their last occurrence reveals which boundaries are legal cut points."
+    },
+    {
+      "name": "Count cut choices",
+      "text": "Recognising independent binary choices at each legal boundary gives a closed-form power of two."
+    }
+  ]
+}

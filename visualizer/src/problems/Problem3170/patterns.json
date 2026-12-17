@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3170",
+  "patterns": [
+    {
+      "name": "Greedy smallest deletion",
+      "text": "Each star should delete the smallest earlier letter still present, choosing its rightmost occurrence to keep the result lexicographically small.",
+      "subpatterns": [
+        {
+          "name": "Buckets of indices per letter",
+          "text": "Keep a stack of positions for each of the 26 letters and pop from the smallest nonempty one."
+        }
+      ]
+    },
+    {
+      "name": "Deferred reconstruction",
+      "text": "Mark deleted positions and build the answer at the end from surviving letters in their original order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan for each star",
+      "text": "Searching all earlier letters per star is quadratic in the string length."
+    },
+    {
+      "name": "Heap of letters",
+      "text": "A heap keyed by letter then by negated index finds the target in logarithmic time."
+    },
+    {
+      "name": "Per-letter stacks",
+      "text": "With only 26 letters, scanning stacks in alphabetical order gives constant work per star."
+    }
+  ]
+}

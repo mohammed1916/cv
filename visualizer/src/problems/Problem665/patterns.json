@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Single violation repair",
-      "text": "On the first drop, decide whether to lower the earlier value or raise the current one.",
-      "subpatterns": []
+      "text": "At the first place where a value drops below its predecessor, lower the predecessor if the value before it allows, otherwise raise the current value to match.",
+      "subpatterns": [
+        {
+          "name": "Lower the earlier value",
+          "text": "Prefer lowering nums[i-1] because that leaves more room for later elements."
+        },
+        {
+          "name": "Raise the current value",
+          "text": "If nums[i-2] is larger than nums[i], the current value must be raised instead."
+        }
+      ]
     },
     {
       "name": "Violation counting",
-      "text": "More than one needed fix means the answer is false.",
-      "subpatterns": []
+      "text": "Count the repairs needed while scanning, and return false as soon as a second one is required.",
+      "subpatterns": [
+        {
+          "name": "Early exit",
+          "text": "Stop the scan once two violations are seen."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Try changes",
-      "text": "Slow."
+      "name": "Try each change",
+      "text": "Modify each position and test whether the array becomes sorted, which is quadratic."
     },
     {
       "name": "Count violations",
-      "text": "More than one fails."
+      "text": "Count descents, but this alone misses cases where one repair is impossible."
     },
     {
-      "name": "Repair",
-      "text": "Choose fix."
+      "name": "Repair choice",
+      "text": "Apply the correct lower-or-raise fix at each descent so a single linear pass is exact."
     }
   ]
 }

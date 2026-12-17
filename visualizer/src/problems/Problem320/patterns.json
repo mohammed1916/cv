@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Binary choice backtracking",
-      "text": "For each character either keep it or fold it into a running count.",
+      "text": "For each character either keep it or fold it into a running count of abbreviated letters.",
       "subpatterns": [
         {
           "name": "Count runs",
-          "text": "Abbreviate by counting skipped letters."
+          "text": "Consecutive abbreviated letters merge into one number rather than separate digits."
+        },
+        {
+          "name": "Bitmask enumeration",
+          "text": "Each of the two to the n masks describes one keep or abbreviate choice per letter."
         }
       ]
     },
     {
       "name": "Flush counters",
-      "text": "Emit the pending count before appending a kept character.",
-      "subpatterns": []
+      "text": "Emit the pending count before appending a kept character and again at the end.",
+      "subpatterns": [
+        {
+          "name": "Final flush",
+          "text": "A trailing count must be written after the last character is processed."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All masks."
+      "name": "Enumerate all masks",
+      "text": "Building every mask and converting it works but repeats string assembly for shared prefixes."
     },
     {
-      "name": "Backtracking",
-      "text": "Choices."
+      "name": "Backtracking with count",
+      "text": "Recursing with a pending count shares prefix work and naturally merges adjacent abbreviations."
     },
     {
-      "name": "Flush counters",
-      "text": "Format."
+      "name": "Builder with undo",
+      "text": "Appending to one buffer and truncating on return avoids copying strings at every step."
     }
   ]
 }

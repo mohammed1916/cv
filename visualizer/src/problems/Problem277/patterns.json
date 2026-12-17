@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Candidate elimination",
-      "text": "Each knows query rules out one person, leaving one candidate in n-1 calls.",
+      "text": "Each knows query rules out one person: if a knows b, a is not the celebrity, otherwise b is not.",
       "subpatterns": [
         {
           "name": "Eliminate candidates",
-          "text": "Each query rules out one person."
+          "text": "A single pass with n-1 queries leaves exactly one possible candidate."
         }
       ]
     },
     {
       "name": "Verification pass",
-      "text": "Confirm the candidate against everyone.",
-      "subpatterns": []
+      "text": "Confirm that the candidate knows nobody and that everybody else knows the candidate.",
+      "subpatterns": [
+        {
+          "name": "Skip self",
+          "text": "Do not query the candidate against themselves during verification."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check everyone",
-      "text": "Quadratic."
+      "text": "Checking every person against everyone else uses a quadratic number of knows calls."
     },
     {
       "name": "Candidate elimination",
-      "text": "Linear."
+      "text": "Elimination reduces the field to one candidate with only n-1 calls."
     },
     {
       "name": "Verification",
-      "text": "Confirm the candidate."
+      "text": "A final linear check is needed because the surviving candidate may not be a celebrity."
     }
   ]
 }

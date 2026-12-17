@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Losing positions",
-      "text": "Multiples of four are losses for the player to move.",
+      "text": "A position is losing when every move leads to a winning position for the opponent, and here exactly the multiples of four are losing.",
       "subpatterns": [
         {
           "name": "Multiples of four lose",
-          "text": "Those positions always lose."
+          "text": "Whatever one to three stones you take, the opponent can restore a multiple of four."
         }
       ]
     },
     {
       "name": "Pattern from small cases",
-      "text": "Tabulate win/lose for small n to spot periodicity.",
-      "subpatterns": []
+      "text": "Tabulate win or loss for small pile sizes with the game recurrence to spot a repeating period before proving it.",
+      "subpatterns": [
+        {
+          "name": "Win-lose recurrence",
+          "text": "A pile wins if some legal move reaches a losing pile."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Game tree",
-      "text": "Exponential."
+      "text": "Exploring every sequence of moves recursively is exponential in the pile size."
     },
     {
       "name": "Small cases",
-      "text": "Find the pattern."
+      "text": "A bottom-up table of winning and losing sizes is linear and reveals the period of four."
     },
     {
       "name": "Modulo rule",
-      "text": "Constant time."
+      "text": "Proving the period lets the answer come from a single remainder check in constant time."
     }
   ]
 }

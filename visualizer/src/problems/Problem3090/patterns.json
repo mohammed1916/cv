@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3090",
+  "patterns": [
+    {
+      "name": "Sliding window with counts",
+      "text": "Expand the right edge and shrink the left edge whenever a character exceeds two occurrences in the window.",
+      "subpatterns": [
+        {
+          "name": "Count array",
+          "text": "A 26-slot array tracks occurrences in the current window."
+        },
+        {
+          "name": "Shrink until valid",
+          "text": "Move the left edge forward until the offending character's count drops to two."
+        }
+      ]
+    },
+    {
+      "name": "Track best length",
+      "text": "Record the window size after each expansion since every valid window is a candidate.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Testing all substrings with fresh counts is cubic or quadratic."
+    },
+    {
+      "name": "Grow and shrink a window",
+      "text": "Maintain counts incrementally so each character enters and leaves once."
+    },
+    {
+      "name": "Record the maximum",
+      "text": "Keep the largest valid window length seen during the scan."
+    }
+  ]
+}

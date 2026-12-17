@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2954",
+  "patterns": [
+    {
+      "name": "Multinomial interleaving",
+      "text": "Gaps between initially infected children are independent; the total count interleaves their infection orders using a multinomial coefficient over gap lengths.",
+      "subpatterns": [
+        {
+          "name": "Factorials and inverses",
+          "text": "Precompute factorials and modular inverse factorials to evaluate multinomials quickly modulo a prime."
+        }
+      ]
+    },
+    {
+      "name": "Per-gap ordering count",
+      "text": "An interior gap of length g can spread from either end, giving 2^(g-1) orders, while edge gaps can only spread one way and contribute a single order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate all orders",
+      "text": "Enumerating every infection sequence is exponential and only useful to discover the structure on tiny cases."
+    },
+    {
+      "name": "Count each gap separately",
+      "text": "Seeing that interior gaps have 2^(g-1) internal orders and edge gaps have one isolates the local contributions."
+    },
+    {
+      "name": "Combine with multinomial",
+      "text": "Multiplying the gap counts by the number of ways to interleave gap sequences gives the final modular answer."
+    }
+  ]
+}

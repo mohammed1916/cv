@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3091",
+  "patterns": [
+    {
+      "name": "Increment then duplicate",
+      "text": "It is best to first raise the single element to some value v and then copy it, so the cost is v minus one plus copies needed.",
+      "subpatterns": [
+        {
+          "name": "Ceiling division",
+          "text": "Copies needed equal the ceiling of k over v minus one."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate or balance",
+      "text": "Try each v up to k, or pick v near the square root of k, and take the minimum total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search operation orders",
+      "text": "Exploring sequences of increments and duplicates is a large search."
+    },
+    {
+      "name": "Increments before copies",
+      "text": "Show that raising before duplicating is never worse, fixing a simple shape."
+    },
+    {
+      "name": "Minimise over v",
+      "text": "Evaluate the cost formula for each target value and keep the smallest."
+    }
+  ]
+}

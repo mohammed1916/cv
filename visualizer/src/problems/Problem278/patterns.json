@@ -4,32 +4,32 @@
   "patterns": [
     {
       "name": "Lower-bound search",
-      "text": "Find the first index where the predicate becomes true.",
+      "text": "The versions form a good prefix followed by a bad suffix, so binary search finds the first index where the predicate becomes true.",
       "subpatterns": [
         {
           "name": "Lower bound",
-          "text": "The first bad version is a boundary."
+          "text": "Keep hi at mid when mid is bad so the first bad version stays in range."
         }
       ]
     },
     {
       "name": "Overflow-safe midpoint",
-      "text": "Compute lo + (hi - lo) / 2.",
+      "text": "Compute the midpoint as lo plus half the distance to hi so large indices do not overflow.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Linear check",
-      "text": "Too many calls."
+      "text": "Calling the API on every version until the first bad one uses too many calls."
     },
     {
       "name": "Binary search",
-      "text": "Logarithmic."
+      "text": "Halving the range each step finds the boundary in logarithmic calls."
     },
     {
       "name": "Safe midpoint",
-      "text": "Avoid overflow."
+      "text": "An overflow-safe midpoint keeps the search correct near the maximum integer value."
     }
   ]
 }

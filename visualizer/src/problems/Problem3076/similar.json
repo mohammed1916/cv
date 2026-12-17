@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3076",
+  "similar": [
+    {
+      "number": 522,
+      "title": "Longest Uncommon Subsequence II",
+      "relation": "similar_to",
+      "pattern": "Uniqueness of a piece against all other strings"
+    }
+  ]
+}

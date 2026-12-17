@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Track extremes",
-      "text": "Keep top three maxima and two minima.",
-      "subpatterns": []
+      "text": "Keep the top three maxima and the two smallest minima in one pass. Only these five values can form the best product.",
+      "subpatterns": [
+        {
+          "name": "Sorting variant",
+          "text": "Sort and read the same candidates from both ends."
+        }
+      ]
     },
     {
       "name": "Negative pair",
-      "text": "Two most negative times the largest may beat the top three.",
+      "text": "Two most negative numbers times the largest can beat the top three. Compare both candidate products and take the larger.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "Slow."
+      "name": "Triple loops",
+      "text": "Trying every triple is cubic."
     },
     {
-      "name": "Track extremes",
-      "text": "Linear."
+      "name": "Sort",
+      "text": "Sorting exposes the candidates at both ends in n log n."
     },
     {
       "name": "Negatives",
-      "text": "Two smallest."
+      "text": "Considering the two smallest times the largest handles negative pairs."
+    },
+    {
+      "name": "Track extremes",
+      "text": "Tracking five extremes in one pass gives linear time."
     }
   ]
 }

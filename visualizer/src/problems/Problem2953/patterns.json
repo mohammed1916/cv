@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2953",
+  "patterns": [
+    {
+      "name": "Fixed window per distinct count",
+      "text": "For each possible number of distinct letters c from 1 to 26, a complete substring must have length c*k, so slide a window of exactly that length and check counts.",
+      "subpatterns": [
+        {
+          "name": "Count of letters with frequency k",
+          "text": "Track how many letters currently occur exactly k times; the window is valid when that number equals c and no other letter appears."
+        }
+      ]
+    },
+    {
+      "name": "Segment splitting on adjacency rule",
+      "text": "Cut the word wherever adjacent characters differ by more than two in the alphabet, since no valid substring can cross such a boundary, and process each segment independently.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all substrings",
+      "text": "Checking every substring for counts and adjacency is cubic and too slow for long words."
+    },
+    {
+      "name": "Split into safe segments",
+      "text": "Breaking at forbidden adjacent pairs removes the adjacency condition from inner checks."
+    },
+    {
+      "name": "Fixed windows per c",
+      "text": "Trying the 26 possible window lengths with incremental counts makes each segment linear times 26."
+    }
+  ]
+}

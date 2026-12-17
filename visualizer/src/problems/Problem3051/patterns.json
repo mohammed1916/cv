@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3051",
+  "patterns": [
+    {
+      "name": "Conditional aggregation",
+      "text": "Group skill rows by candidate and count how many of the required skills each candidate holds, keeping only those who match all of them.",
+      "subpatterns": [
+        {
+          "name": "Filter then count",
+          "text": "Restrict rows to the required skills with IN before counting per candidate."
+        },
+        {
+          "name": "HAVING equality",
+          "text": "Require the per-candidate count to equal the number of required skills."
+        }
+      ]
+    },
+    {
+      "name": "Duplicate-safe ordering",
+      "text": "Count distinct skills so repeated rows cannot inflate a candidate, then sort the identifiers as requested."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-skill lookups",
+      "text": "Checking each skill with separate subqueries works but repeats scans of the table."
+    },
+    {
+      "name": "Group by candidate",
+      "text": "Grouping filtered rows counts matching skills for every candidate in one pass."
+    },
+    {
+      "name": "HAVING with distinct count",
+      "text": "Comparing a distinct count to the required total removes partial matches and duplicate rows safely."
+    }
+  ]
+}

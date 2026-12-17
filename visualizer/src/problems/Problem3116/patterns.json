@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3116",
+  "patterns": [
+    {
+      "name": "Binary search on the answer",
+      "text": "Search for the smallest value whose count of reachable amounts is at least k.",
+      "subpatterns": [
+        {
+          "name": "Monotone count",
+          "text": "The number of amounts at most x only grows with x."
+        }
+      ]
+    },
+    {
+      "name": "Inclusion-exclusion over subsets",
+      "text": "Count multiples of any coin by adding and subtracting floor divisions by lcms of coin subsets.",
+      "subpatterns": [
+        {
+          "name": "Subset lcm precompute",
+          "text": "Store each subset's lcm and parity sign once before searching."
+        },
+        {
+          "name": "Cap large lcms",
+          "text": "Lcms exceeding the search bound contribute zero and can be skipped."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate amounts with a heap",
+      "text": "Merging multiples via a heap works but k can be enormous."
+    },
+    {
+      "name": "Binary search the value",
+      "text": "Counting amounts up to x turns the problem into a monotone search."
+    },
+    {
+      "name": "Inclusion-exclusion count",
+      "text": "Subset lcms give an exact count, making each search step fast."
+    }
+  ]
+}

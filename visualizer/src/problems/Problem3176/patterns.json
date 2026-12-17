@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3176",
+  "patterns": [
+    {
+      "name": "Dynamic programming on last value and changes",
+      "text": "Track the best subsequence length ending at each index while allowing at most k adjacent value changes, extending from every earlier index.",
+      "subpatterns": [
+        {
+          "name": "Quadratic transition",
+          "text": "For each pair of earlier and current index, extend with zero cost if values match or one change otherwise."
+        },
+        {
+          "name": "Change-count layer",
+          "text": "Keep a separate table layer for each number of changes used so far."
+        }
+      ]
+    },
+    {
+      "name": "Answer over all end states",
+      "text": "The final answer is the largest length found across every ending index and every allowed change count, since the subsequence may end anywhere."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsequences",
+      "text": "Enumerating every subsequence and counting changes is exponential and only works for tiny arrays."
+    },
+    {
+      "name": "Index and changes state",
+      "text": "Store best length per ending index and change count so each subsequence prefix is solved once."
+    },
+    {
+      "name": "Pairwise transitions",
+      "text": "Fill the table by checking every earlier index, giving cubic-ish work that fits the small limits."
+    }
+  ]
+}

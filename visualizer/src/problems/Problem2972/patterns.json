@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2972",
+  "patterns": [
+    {
+      "name": "Increasing prefix and suffix",
+      "text": "Find the longest strictly increasing prefix ending at index i and the longest increasing suffix starting at index j; the kept parts must come from these.",
+      "subpatterns": [
+        {
+          "name": "Whole array increasing",
+          "text": "If the entire array is increasing, every non-empty subarray is removable, giving n*(n+1)/2."
+        }
+      ]
+    },
+    {
+      "name": "Two-pointer counting",
+      "text": "For each prefix end, advance a suffix pointer to the first suffix element larger than the prefix's last value and add the number of valid suffix starts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Testing every removed range is quadratic or cubic."
+    },
+    {
+      "name": "Restrict to prefix and suffix",
+      "text": "Only increasing prefixes and suffixes can remain, limiting candidate splits."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Matching prefix ends with suffix starts in monotone order gives a linear count."
+    }
+  ]
+}

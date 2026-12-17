@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3106",
+  "patterns": [
+    {
+      "name": "Greedy left-to-right minimisation",
+      "text": "Spend budget on the earliest characters first, since earlier positions dominate lexicographic order.",
+      "subpatterns": [
+        {
+          "name": "Cyclic distance",
+          "text": "The cost to turn a letter into 'a' is the smaller of forward and backward distance on the alphabet circle."
+        },
+        {
+          "name": "Partial decrease",
+          "text": "When budget cannot reach 'a', lower the letter as far as the remaining budget allows and stop."
+        }
+      ]
+    },
+    {
+      "name": "Budget accounting",
+      "text": "Subtract each change's cost from the remaining budget so later positions only use what is left.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all strings",
+      "text": "Enumerating candidate strings within the distance budget is exponential."
+    },
+    {
+      "name": "Greedy toward 'a'",
+      "text": "Making each early character as small as possible is optimal because earlier letters decide order."
+    },
+    {
+      "name": "Handle leftover budget",
+      "text": "Applying the leftover to partially lower one letter completes the smallest result."
+    }
+  ]
+}

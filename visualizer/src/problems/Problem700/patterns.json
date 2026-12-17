@@ -4,23 +4,23 @@
   "patterns": [
     {
       "name": "BST descent",
-      "text": "Compare with node value and go left or right.",
+      "text": "Compare the target with the node value and go left or right, discarding the other subtree each time.",
       "subpatterns": []
     },
     {
       "name": "Iterative search",
-      "text": "A loop replaces recursion with constant extra space.",
+      "text": "A while loop replaces recursion so extra space stays constant; reaching null means the value is absent.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Recursive search",
-      "text": "Simple."
+      "text": "Recursion directly mirrors the BST property but uses stack space proportional to height."
     },
     {
       "name": "Iterative descent",
-      "text": "Constant space."
+      "text": "A loop gives the same O(h) time with constant extra space."
     }
   ]
 }

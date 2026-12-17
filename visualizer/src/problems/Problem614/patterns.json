@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Two-hop join",
-      "text": "Join the follow table to itself to find users who both follow and are followed.",
-      "subpatterns": []
+      "text": "Join the follow table to itself so that a followee in one row matches a follower in another. Those matched users both follow someone and are followed.",
+      "subpatterns": [
+        {
+          "name": "Semi-join filter",
+          "text": "Keep followees that also appear in the follower column."
+        }
+      ]
     },
     {
       "name": "Group count",
-      "text": "Count followers for each qualifying user.",
-      "subpatterns": []
+      "text": "Group qualifying users and count their distinct followers. Ordering by user name gives the required output order.",
+      "subpatterns": [
+        {
+          "name": "Distinct count",
+          "text": "Use COUNT DISTINCT to avoid inflation from duplicate rows."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Join twice",
-      "text": "Two hops."
+      "text": "A self-join links followee to follower to find second-degree users."
+    },
+    {
+      "name": "Semi-join",
+      "text": "Using EXISTS instead of a join avoids multiplying rows."
     },
     {
       "name": "Group count",
-      "text": "Followers."
+      "text": "Grouping and counting distinct followers produces the final numbers."
     }
   ]
 }

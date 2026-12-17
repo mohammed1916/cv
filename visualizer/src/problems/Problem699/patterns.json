@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Interval max update",
-      "text": "Each square lands on the tallest overlap in its range and raises it.",
-      "subpatterns": []
+      "text": "Each square lands on the tallest height within its covered range and sets that range to the new top.",
+      "subpatterns": [
+        {
+          "name": "Running global maximum",
+          "text": "Report after each drop the maximum of the previous answer and the new top."
+        }
+      ]
     },
     {
       "name": "Coordinate compression",
-      "text": "Compress edges then use a segment tree or simple scan.",
-      "subpatterns": []
+      "text": "Compress square edges so a segment tree with range-max query and range-assign update works on few points.",
+      "subpatterns": [
+        {
+          "name": "Half-open intervals",
+          "text": "Treat each square as covering [left, left+size) so touching squares do not stack."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Track heights",
-      "text": "Slow."
+      "text": "Comparing each new square against all previous ones is quadratic but simple."
     },
     {
       "name": "Compression",
-      "text": "Coordinates."
+      "text": "Mapping endpoints to indices bounds the structure size by the number of squares."
     },
     {
       "name": "Interval max",
-      "text": "Update."
+      "text": "A lazy segment tree answers each drop in logarithmic time."
     }
   ]
 }

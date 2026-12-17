@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Median partition",
-      "text": "Find the median and place larger values at odd slots, smaller at even.",
+      "text": "Find the median and place larger values at odd slots and smaller values at even slots.",
       "subpatterns": [
         {
           "name": "Median split",
-          "text": "Place small and large values alternately."
+          "text": "Values above the median go to peaks, values below go to valleys."
+        },
+        {
+          "name": "Virtual indexing",
+          "text": "Mapping indices to odd positions first enables an in-place three-way partition."
         }
       ]
     },
     {
       "name": "Reverse interleave",
-      "text": "Sort, then fill from the end of each half to keep equal values apart.",
-      "subpatterns": []
+      "text": "Sort the array, then fill from the end of each half so equal values stay apart.",
+      "subpatterns": [
+        {
+          "name": "Duplicate separation",
+          "text": "Taking halves in reverse order prevents median copies from becoming neighbours."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Sort and interleave",
-      "text": "n log n."
-    },
-    {
-      "name": "Median partition",
-      "text": "Linear."
+      "name": "Sort and interleave forward",
+      "text": "Interleaving sorted halves from the front can place equal median values next to each other."
     },
     {
       "name": "Reverse interleave",
-      "text": "Avoid ties."
+      "text": "Filling slots from the ends of both halves separates duplicates at sort cost."
+    },
+    {
+      "name": "Quickselect with virtual index",
+      "text": "Finding the median in linear time and partitioning in place avoids sorting entirely."
     }
   ]
 }

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Two chains",
-      "text": "Build odd and even chains by alternately advancing pointers.",
+      "text": "Build odd and even chains by alternately advancing two pointers through the list.",
       "subpatterns": [
         {
-          "name": "Two chains",
-          "text": "Odd and even chains."
+          "name": "Alternate relinking",
+          "text": "Each pointer skips one node by linking to its successor's next node."
+        },
+        {
+          "name": "Stop condition",
+          "text": "The loop ends when the even pointer or its next node becomes null."
         }
       ]
     },
     {
       "name": "Splice",
-      "text": "Attach the even chain head after the odd chain tail.",
-      "subpatterns": []
+      "text": "Attach the saved head of the even chain after the tail of the odd chain.",
+      "subpatterns": [
+        {
+          "name": "Save even head",
+          "text": "The even head must be stored first because relinking loses its position."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Copy",
-      "text": "Extra space."
+      "name": "Copy into arrays",
+      "text": "Collecting nodes into lists and relinking works but needs linear extra space."
     },
     {
-      "name": "Two chains",
-      "text": "In place."
+      "name": "Two chains in place",
+      "text": "Relinking alternate nodes into two chains keeps constant extra space."
     },
     {
-      "name": "Splice",
-      "text": "Join chains."
+      "name": "Splice at the end",
+      "text": "Joining the odd tail to the saved even head completes the reorder in one pass."
     }
   ]
 }

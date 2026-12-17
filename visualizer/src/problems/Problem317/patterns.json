@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "BFS from every source",
-      "text": "Run BFS from each building and accumulate distances in each empty cell.",
+      "text": "Run a breadth-first search from each building and accumulate distances in every reachable empty cell.",
       "subpatterns": [
         {
-          "name": "BFS from each building",
-          "text": "Sum distances from every building."
+          "name": "Distance accumulation",
+          "text": "Each building adds its shortest distance into a shared total grid."
+        },
+        {
+          "name": "Shrinking empty marker",
+          "text": "Reusing grid values as a visit marker prunes cells unreachable by earlier buildings."
         }
       ]
     },
     {
       "name": "Reach counting",
-      "text": "Track how many buildings reach each cell; only cells reached by all qualify.",
-      "subpatterns": []
+      "text": "Track how many buildings reach each cell, since only cells reached by all of them qualify.",
+      "subpatterns": [
+        {
+          "name": "Full coverage filter",
+          "text": "A cell is a candidate only when its reach count equals the number of buildings."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "BFS from each cell",
-      "text": "Too slow."
+      "name": "BFS from each empty cell",
+      "text": "Searching from every empty land cell is slow when empty cells greatly outnumber buildings."
     },
     {
-      "name": "From buildings",
-      "text": "Better."
+      "name": "BFS from each building",
+      "text": "Starting from buildings and summing distances reduces the number of searches needed."
     },
     {
-      "name": "Reach counts",
-      "text": "Valid cells."
+      "name": "Reach counts and pruning",
+      "text": "Counting reaches and skipping cells missed by earlier buildings removes invalid candidates early."
     }
   ]
 }

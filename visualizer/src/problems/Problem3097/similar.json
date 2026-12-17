@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3097",
+  "similar": [
+    {
+      "number": 3095,
+      "title": "Shortest Subarray With OR at Least K I",
+      "relation": "variation_of",
+      "pattern": "Small-limit version solvable by brute force"
+    },
+    {
+      "number": 862,
+      "title": "Shortest Subarray with Sum at Least K",
+      "relation": "similar_to",
+      "pattern": "Shortest window meeting a threshold"
+    },
+    {
+      "number": 3171,
+      "title": "Find Subarray With Bitwise OR Closest to K",
+      "relation": "similar_to",
+      "pattern": "Bitwise OR over subarrays with bit counts"
+    }
+  ]
+}

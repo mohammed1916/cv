@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3187",
+  "similar": [
+    {
+      "number": 307,
+      "title": "Range Sum Query - Mutable",
+      "relation": "similar_to",
+      "pattern": "Fenwick tree with point updates"
+    }
+  ]
+}

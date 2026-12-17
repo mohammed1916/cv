@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Backward DP",
-      "text": "Compute the cheapest cost from each index to the end so ties can choose the lexicographically smallest next step.",
-      "subpatterns": []
+      "text": "Compute the cheapest cost from every index to the last one by scanning right to left, so that each index can choose its best next jump with ties already resolved.",
+      "subpatterns": [
+        {
+          "name": "Blocked cells",
+          "text": "Indices marked as blocked keep infinite cost and are never chosen as a next step."
+        },
+        {
+          "name": "Smallest index on ties",
+          "text": "Scanning candidate next indices in increasing order and only replacing on strictly smaller cost yields the lexicographically smallest path."
+        }
+      ]
     },
     {
       "name": "Path reconstruction",
-      "text": "Store the chosen next index and follow pointers from the start.",
-      "subpatterns": []
+      "text": "Store the chosen next index for each position, then follow those pointers from the start to produce the full path.",
+      "subpatterns": [
+        {
+          "name": "Next-pointer array",
+          "text": "A single array of successors turns the cost table into a concrete path in linear time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try all paths",
-      "text": "Exponential."
+      "text": "Enumerate every jump sequence, which is exponential and still needs care with lexicographic ties."
+    },
+    {
+      "name": "Forward DP",
+      "text": "Compute minimum costs from the start, but forward parent pointers make lexicographic tie breaking awkward."
     },
     {
       "name": "Backward DP",
-      "text": "Cost."
+      "text": "Compute cost to the end instead so each index picks the smallest-index best successor directly."
     },
     {
       "name": "Reconstruct",
-      "text": "Path."
+      "text": "Follow the successor pointers from index one to output the path, or return empty if unreachable."
     }
   ]
 }

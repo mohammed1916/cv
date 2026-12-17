@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3102",
+  "patterns": [
+    {
+      "name": "Manhattan to Chebyshev transform",
+      "text": "Map each point to (x+y, x-y) so the maximum Manhattan distance becomes the larger of the two coordinate ranges.",
+      "subpatterns": [
+        {
+          "name": "Range of sums and differences",
+          "text": "The farthest pair is the larger spread among x+y values or x-y values."
+        }
+      ]
+    },
+    {
+      "name": "Remove one element and re-evaluate",
+      "text": "Try removing each candidate extreme point and recompute the maximum spread using sorted containers or top-two extremes.",
+      "subpatterns": [
+        {
+          "name": "Only extremes matter",
+          "text": "Removing a non-extreme point cannot shrink the maximum, so only points attaining a min or max need testing."
+        },
+        {
+          "name": "Sorted multiset",
+          "text": "A multiset of sums and differences lets each removal be evaluated in logarithmic time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every removal brute force",
+      "text": "Recomputing all pairwise distances for each removed point costs cubic time."
+    },
+    {
+      "name": "Rotate coordinates",
+      "text": "Using x+y and x-y turns each maximum-distance query into a linear min-max scan."
+    },
+    {
+      "name": "Test only extreme points",
+      "text": "Since only the few points at an extreme can change the answer, a handful of candidate removals suffice."
+    }
+  ]
+}

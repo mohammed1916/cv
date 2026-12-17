@@ -4,32 +4,42 @@
   "patterns": [
     {
       "name": "Filtered two pointers",
-      "text": "Advance each pointer past non-vowels, then swap the pair.",
+      "text": "Advance each pointer past non-vowel characters, then swap the vowel pair and move both inward.",
       "subpatterns": [
         {
           "name": "Vowel pointers",
-          "text": "Skip non-vowels."
+          "text": "Each pointer stops only on a vowel, so consonants never move."
         }
       ]
     },
     {
       "name": "Set membership",
-      "text": "Use a vowel set covering both cases for constant-time checks.",
+      "text": "Use a vowel set that covers both upper and lower case so each check is constant time.",
+      "subpatterns": [
+        {
+          "name": "Case handling",
+          "text": "Forgetting capital vowels is the most common mistake here."
+        }
+      ]
+    },
+    {
+      "name": "Immutable string",
+      "text": "Convert the string to a character array before swapping, then join it back.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Collect vowels",
-      "text": "Extra space."
+      "text": "Extracting the vowels and writing them back reversed works but uses extra space."
     },
     {
       "name": "Two pointers",
-      "text": "In place."
+      "text": "Moving pointers from both ends and swapping only vowels does the job in one pass."
     },
     {
-      "name": "Set membership",
-      "text": "Fast tests."
+      "name": "Case-aware set",
+      "text": "Including uppercase vowels in the set makes the solution correct for mixed-case input."
     }
   ]
 }

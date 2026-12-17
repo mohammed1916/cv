@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Subtree sum collection",
-      "text": "A postorder pass records every subtree sum except the whole tree.",
-      "subpatterns": []
+      "text": "A postorder pass computes every subtree sum and records each one except the sum of the whole tree, since cutting above the root is not a real edge.",
+      "subpatterns": [
+        {
+          "name": "Exclude the root sum",
+          "text": "Removing the root's own sum avoids a false positive when the total is zero."
+        }
+      ]
     },
     {
       "name": "Half-total check",
-      "text": "Partition exists if total is even and some proper subtree sum equals half.",
-      "subpatterns": []
+      "text": "A valid partition exists exactly when the total is even and some proper subtree sum equals half of it.",
+      "subpatterns": [
+        {
+          "name": "Multiset of sums",
+          "text": "Store sums in a set or counter so the half lookup is constant time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try each edge",
-      "text": "Slow."
+      "text": "Cut every edge and recompute both halves, which is quadratic."
     },
     {
       "name": "Subtree sums",
-      "text": "Collect."
+      "text": "Compute all subtree sums in one postorder pass."
     },
     {
       "name": "Half total",
-      "text": "Check."
+      "text": "Check whether half the total appears among the proper subtree sums, handling the zero-total edge case."
     }
   ]
 }

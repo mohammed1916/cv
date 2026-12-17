@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Slot counting",
-      "text": "Each node uses one slot and real nodes open two; slots must never go negative.",
+      "text": "Each node uses one slot and each real node opens two; slots must never go negative.",
       "subpatterns": [
         {
           "name": "Slot counting",
-          "text": "Each node uses and creates slots."
+          "text": "Start with one slot and finish with exactly zero for a valid serialization."
+        },
+        {
+          "name": "Early failure",
+          "text": "If slots reach zero before tokens run out, the string is invalid."
         }
       ]
     },
     {
       "name": "Stack collapse",
-      "text": "Replace a node followed by two nulls with a null until one remains.",
-      "subpatterns": []
+      "text": "Replace a node followed by two null markers with a single null until one null remains.",
+      "subpatterns": [
+        {
+          "name": "Leaf reduction",
+          "text": "Collapsing completed leaves mimics finishing subtrees bottom up."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Build tree",
-      "text": "Extra work."
+      "name": "Build the tree",
+      "text": "Reconstructing the tree validates the string but does extra allocation work."
     },
     {
       "name": "Stack collapse",
-      "text": "Reduce leaves."
+      "text": "Reducing completed leaves on a stack checks validity without building nodes."
     },
     {
-      "name": "Slot counting",
-      "text": "Constant space."
+      "name": "Slot counter",
+      "text": "Tracking open slots with one integer gives a linear check with constant space."
     }
   ]
 }

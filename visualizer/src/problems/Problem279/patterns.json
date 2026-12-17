@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Unbounded DP",
-      "text": "dp[i] is one plus the minimum over dp[i - s] for squares s.",
+      "text": "dp[i] is one plus the minimum of dp[i - s] over every perfect square s not exceeding i.",
       "subpatterns": [
         {
           "name": "Square steps",
-          "text": "Each step subtracts a square."
+          "text": "Each square may be reused any number of times, like coin change."
+        },
+        {
+          "name": "Precomputed squares",
+          "text": "List the squares up to n once to avoid recomputing roots."
         }
       ]
     },
     {
       "name": "BFS by layers",
-      "text": "Each layer subtracts one square; first reach of zero is optimal.",
-      "subpatterns": []
+      "text": "Treat each number as a node and each square subtraction as an edge; the first layer reaching zero gives the minimum count.",
+      "subpatterns": [
+        {
+          "name": "Visited set",
+          "text": "Marking values as visited stops BFS from expanding the same remainder twice."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Exponential."
+      "text": "Plain recursion over every square subtraction recomputes the same remainders exponentially."
     },
     {
       "name": "Unbounded DP",
-      "text": "n root n."
+      "text": "Storing the best count for each value gives an n times root n solution."
     },
     {
       "name": "BFS layers",
-      "text": "Shortest steps."
+      "text": "Layered BFS stops as soon as zero is reached, often exploring fewer states."
     }
   ]
 }

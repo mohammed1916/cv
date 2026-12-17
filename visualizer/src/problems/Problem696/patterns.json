@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Run lengths",
-      "text": "Compress the string into lengths of equal-character runs.",
-      "subpatterns": []
+      "text": "Compress the binary string into lengths of consecutive equal-character runs.",
+      "subpatterns": [
+        {
+          "name": "Only previous run needed",
+          "text": "Tracking just the previous and current run lengths uses constant space."
+        }
+      ]
     },
     {
       "name": "Adjacent minima",
-      "text": "Add the smaller of each pair of neighbouring runs.",
+      "text": "Each pair of neighbouring runs contributes the smaller of their lengths as valid substrings centred on their boundary.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check substrings",
-      "text": "Slow."
+      "text": "Testing every substring for balanced grouping is at least quadratic."
     },
     {
       "name": "Run lengths",
-      "text": "Groups."
+      "text": "Grouping equal characters shows that valid substrings always straddle one boundary."
     },
     {
       "name": "Adjacent minima",
-      "text": "Count."
+      "text": "Summing min(prev, cur) over boundaries counts them all in one pass."
     }
   ]
 }

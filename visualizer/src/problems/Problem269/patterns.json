@@ -4,37 +4,46 @@
   "patterns": [
     {
       "name": "Edges from adjacent words",
-      "text": "The first differing character of neighbouring words gives an ordering edge.",
+      "text": "Comparing each pair of neighbouring words, the first differing character gives one ordering edge between two letters.",
       "subpatterns": [
         {
           "name": "Adjacent word edges",
-          "text": "Compare neighbours to get letter orders."
+          "text": "Only the first difference matters because later characters are not ordered by the dictionary."
+        },
+        {
+          "name": "Include every letter",
+          "text": "All letters that appear must be nodes even if they have no edges."
         }
       ]
     },
     {
       "name": "Topological sort",
-      "text": "Kahn's algorithm orders letters; leftovers mean a cycle.",
-      "subpatterns": []
+      "text": "Kahn's algorithm emits letters with no remaining incoming edges; any letters left over mean the constraints contain a cycle.",
+      "subpatterns": [
+        {
+          "name": "In-degree queue",
+          "text": "Repeatedly remove zero in-degree letters and decrement their neighbours."
+        }
+      ]
     },
     {
       "name": "Prefix check",
-      "text": "A longer word before its own prefix is invalid.",
+      "text": "If a longer word appears before its own prefix, no alphabet can explain the order, so the answer is invalid.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Brute orders",
-      "text": "Factorial."
+      "text": "Trying every permutation of the alphabet is factorial and infeasible for twenty-six letters."
     },
     {
       "name": "Edge building",
-      "text": "First difference only."
+      "text": "Extracting one edge per adjacent word pair captures exactly the ordering information available."
     },
     {
       "name": "Topological sort",
-      "text": "Plus prefix check."
+      "text": "A topological sort orders the letters, and with the prefix check it also detects invalid inputs."
     }
   ]
 }

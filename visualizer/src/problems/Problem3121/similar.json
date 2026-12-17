@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3121",
+  "similar": [
+    {
+      "number": 3120,
+      "title": "Count the Number of Special Characters I",
+      "relation": "variation_of",
+      "pattern": "case-pair counting"
+    }
+  ]
+}

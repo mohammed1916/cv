@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Gauss sum",
-      "text": "Subtract the array sum from the expected total.",
+      "text": "The numbers zero through n sum to n(n+1)/2, so subtracting the array sum leaves the missing value.",
       "subpatterns": [
         {
           "name": "Expected sum",
-          "text": "Missing value is expected minus actual."
+          "text": "The missing value is the expected total minus the actual total."
         }
       ]
     },
     {
       "name": "XOR indices",
-      "text": "XOR all indices and values; the missing one remains.",
-      "subpatterns": []
+      "text": "XOR every index and every value together; paired numbers cancel and the missing one remains.",
+      "subpatterns": [
+        {
+          "name": "Overflow-free variant",
+          "text": "XOR never overflows, which makes it safer than summation in fixed-width languages."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort",
-      "text": "n log n."
+      "text": "Sorting and finding the first index that does not match its value costs n log n time."
     },
     {
       "name": "Set",
-      "text": "Linear space."
+      "text": "A hash set finds the gap in linear time but needs linear extra memory."
     },
     {
       "name": "Sum or XOR",
-      "text": "Constant space."
+      "text": "An expected sum or XOR identity finds the missing number in constant extra space."
     }
   ]
 }

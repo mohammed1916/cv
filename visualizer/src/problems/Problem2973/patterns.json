@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2973",
+  "patterns": [
+    {
+      "name": "Subtree extreme tracking",
+      "text": "Run a DFS that returns for each subtree its three largest and two smallest costs, since the best product uses only these.",
+      "subpatterns": [
+        {
+          "name": "Merge child summaries",
+          "text": "Combine children's small lists and the node's own cost, then keep only the needed extremes."
+        }
+      ]
+    },
+    {
+      "name": "Maximum triple product",
+      "text": "The answer for a node is the larger of the top three product and the largest value times the two most negative values, or 0 if negative, or 1 for subtrees under three nodes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect every subtree",
+      "text": "Gathering all costs for each subtree is quadratic."
+    },
+    {
+      "name": "Keep only extremes",
+      "text": "Only five values per subtree can influence the best product."
+    },
+    {
+      "name": "DFS merging",
+      "text": "Merging those short summaries bottom-up computes every node in linear time."
+    }
+  ]
+}

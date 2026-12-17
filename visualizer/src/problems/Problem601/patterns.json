@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Window functions",
-      "text": "Use ROW_NUMBER differences to group consecutive ids into runs.",
-      "subpatterns": []
+      "text": "Subtract ROW_NUMBER from id among the qualifying rows so consecutive ids share a constant group key.",
+      "subpatterns": [
+        {
+          "name": "Gaps and islands",
+          "text": "Equal id minus row number marks each run of consecutive ids."
+        }
+      ]
     },
     {
       "name": "Group filter",
-      "text": "Keep only groups whose size meets the threshold with HAVING.",
+      "text": "Count rows per group key and keep only rows in groups whose size meets the threshold.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Self joins",
-      "text": "Complex."
+      "text": "Joining three copies of the table for each possible position works but is verbose and error-prone."
     },
     {
       "name": "Window functions",
-      "text": "Group runs."
+      "text": "Row-number differences group consecutive qualifying rows in one pass."
     },
     {
       "name": "Group filter",
-      "text": "Size check."
+      "text": "Counting each run and keeping long ones returns exactly the required rows in order."
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3110",
+  "patterns": [
+    {
+      "name": "Adjacent pair sum",
+      "text": "Iterate over neighbouring characters and add the absolute difference of their ASCII codes.",
+      "subpatterns": [
+        {
+          "name": "Character codes",
+          "text": "Converting letters to numeric codes makes the difference computation direct."
+        }
+      ]
+    },
+    {
+      "name": "Edge cases with short input",
+      "text": "A string of length two yields one pair, and the loop naturally handles the minimum length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Manual pair listing",
+      "text": "Writing out pairs by hand clarifies the operation but does not scale."
+    },
+    {
+      "name": "Single loop over neighbours",
+      "text": "One pass summing absolute code differences solves it in linear time."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3163",
+  "similar": [
+    {
+      "number": 443,
+      "title": "String Compression",
+      "relation": "similar_to",
+      "pattern": "run-length encoding of consecutive characters"
+    },
+    {
+      "number": 38,
+      "title": "Count and Say",
+      "relation": "similar_to",
+      "pattern": "describing runs as count followed by character"
+    }
+  ]
+}

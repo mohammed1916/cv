@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3154",
+  "similar": [
+    {
+      "number": 70,
+      "title": "Climbing Stairs",
+      "relation": "similar_to",
+      "pattern": "counting move sequences that reach a stair"
+    }
+  ]
+}

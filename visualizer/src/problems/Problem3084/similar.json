@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3084",
+  "similar": [
+    {
+      "number": 2083,
+      "title": "Substrings That Begin and End With the Same Letter",
+      "relation": "variation_of",
+      "pattern": "Counting pairs of equal endpoints"
+    }
+  ]
+}

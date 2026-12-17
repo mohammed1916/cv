@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3115",
+  "similar": [
+    {
+      "number": 2523,
+      "title": "Closest Prime Numbers in Range",
+      "relation": "similar_to",
+      "pattern": "prime detection over a range"
+    }
+  ]
+}

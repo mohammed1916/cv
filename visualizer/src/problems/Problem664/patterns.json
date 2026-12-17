@@ -4,27 +4,49 @@
   "patterns": [
     {
       "name": "Interval DP",
-      "text": "dp[i][j] is the fewest turns for the range; the first character can share a turn with a later equal character.",
-      "subpatterns": []
+      "text": "Let dp[i][j] be the fewest turns to print the substring from i to j; the first character can share a turn with any later equal character k, splitting into dp[i][k-1] and dp[k][j].",
+      "subpatterns": [
+        {
+          "name": "Base cost",
+          "text": "Printing character i alone and then the rest costs one plus dp[i+1][j]."
+        },
+        {
+          "name": "Merge with equal character",
+          "text": "When s[k] equals s[i], printing them together removes one turn from the split."
+        },
+        {
+          "name": "Length-ordered filling",
+          "text": "Fill the table by increasing substring length so smaller intervals are ready."
+        }
+      ]
     },
     {
       "name": "Duplicate compression",
-      "text": "Collapse runs of equal characters first since they cost the same.",
-      "subpatterns": []
+      "text": "Collapse runs of equal adjacent characters first, because a run always costs the same as a single character.",
+      "subpatterns": [
+        {
+          "name": "Shorter state space",
+          "text": "Compression reduces the interval table size without changing the answer."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Exponential."
+      "name": "Plain recursion",
+      "text": "Recursively try every way to choose the next printed block, which repeats work exponentially."
     },
     {
       "name": "Compress duplicates",
-      "text": "Shorter."
+      "text": "Remove adjacent repeats to shrink the input with no effect on the answer."
     },
     {
-      "name": "Interval DP",
-      "text": "Turns."
+      "name": "Memoised intervals",
+      "text": "Cache results by interval to avoid recomputation."
+    },
+    {
+      "name": "Bottom-up interval DP",
+      "text": "Fill dp by length with the merge-with-equal-character rule for cubic time."
     }
   ]
 }

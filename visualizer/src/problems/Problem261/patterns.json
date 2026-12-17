@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Edge count check",
-      "text": "A tree on n nodes has exactly n-1 edges.",
+      "text": "A connected acyclic graph on n nodes always has exactly n-1 edges, so any other count rejects the input immediately.",
       "subpatterns": [
         {
           "name": "Edges equal nodes minus one",
-          "text": "A tree needs exactly that edge count."
+          "text": "If the edge count differs from n-1 the graph cannot be a tree, so no traversal is needed."
         }
       ]
     },
     {
       "name": "Union-find",
-      "text": "A union of two already-joined nodes reveals a cycle.",
-      "subpatterns": []
+      "text": "Union the endpoints of every edge; finding both endpoints already in one set reveals a cycle.",
+      "subpatterns": [
+        {
+          "name": "Path compression",
+          "text": "Compressing find paths keeps each union-find operation close to constant time."
+        },
+        {
+          "name": "Component count",
+          "text": "With n-1 edges and no cycle the graph is automatically a single component."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "DFS check",
-      "text": "Detect cycles."
+      "text": "Build adjacency lists and run DFS to check both that no cycle exists and every node is reached."
     },
     {
       "name": "Edge count",
-      "text": "Quick reject."
+      "text": "Rejecting any graph without exactly n-1 edges reduces the remaining check to connectivity alone."
     },
     {
       "name": "Union-find",
-      "text": "Detect cycles fast."
+      "text": "Union-find detects a cycle edge by edge without building adjacency lists or recursing."
     }
   ]
 }

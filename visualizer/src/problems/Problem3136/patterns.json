@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3136",
+  "patterns": [
+    {
+      "name": "Character classification scan",
+      "text": "Walk the string once, classifying each character as digit, vowel letter, consonant letter or invalid.",
+      "subpatterns": [
+        {
+          "name": "Vowel set",
+          "text": "Compare lowercase forms against a fixed set of five vowels."
+        },
+        {
+          "name": "Reject other symbols",
+          "text": "Return false immediately for any character that is not a letter or digit."
+        }
+      ]
+    },
+    {
+      "name": "Flag-based validation",
+      "text": "Track booleans for vowel and consonant presence and combine them with a length check at the end.",
+      "subpatterns": [
+        {
+          "name": "Early length check",
+          "text": "Reject strings shorter than three characters before scanning."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate passes per rule",
+      "text": "Checking each condition with its own loop works but scans the string several times."
+    },
+    {
+      "name": "Single pass with flags",
+      "text": "Recording vowel and consonant presence while rejecting bad characters handles all rules in one scan."
+    }
+  ]
+}

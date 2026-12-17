@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2970",
+  "similar": [
+    {
+      "number": 2972,
+      "title": "Count the Number of Incremovable Subarrays II",
+      "relation": "variation_of",
+      "pattern": "same count at larger constraints"
+    }
+  ]
+}

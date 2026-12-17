@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3135",
+  "patterns": [
+    {
+      "name": "Longest common substring",
+      "text": "Removing only from the ends keeps a contiguous substring, so the best result keeps the longest substring shared by both strings.",
+      "subpatterns": [
+        {
+          "name": "Ending-index DP",
+          "text": "dp[i][j] stores the common run length ending at positions i and j."
+        },
+        {
+          "name": "Rolling row",
+          "text": "Keep one previous row to cut memory to linear."
+        }
+      ]
+    },
+    {
+      "name": "Convert overlap to operations",
+      "text": "The operation count equals both lengths minus twice the shared substring length.",
+      "subpatterns": [
+        {
+          "name": "Deletion arithmetic",
+          "text": "Each kept character avoids one deletion in each string."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all substring pairs",
+      "text": "Comparing every substring of one string with every substring of the other is far too slow."
+    },
+    {
+      "name": "DP on ending positions",
+      "text": "Extending matches from the previous diagonal cell gives quadratic time."
+    },
+    {
+      "name": "Translate to cost",
+      "text": "Subtracting the doubled overlap from the total length gives the minimum operations."
+    }
+  ]
+}

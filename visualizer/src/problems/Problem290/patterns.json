@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Bijection maps",
-      "text": "Keep forward and reverse maps and reject conflicts.",
+      "text": "Keep a forward map from letters to words and a reverse map from words to letters, rejecting any pair that conflicts with either.",
       "subpatterns": [
         {
           "name": "Two-way maps",
-          "text": "Pattern and words both map one-to-one."
+          "text": "One map alone lets two letters map to the same word, so the reverse direction is needed for a true bijection."
         }
       ]
     },
     {
       "name": "Length guard",
-      "text": "Different token counts fail immediately.",
-      "subpatterns": []
+      "text": "Split the string into words first and fail immediately when the word count differs from the pattern length.",
+      "subpatterns": [
+        {
+          "name": "Split on spaces",
+          "text": "Tokenising by single spaces gives the word list compared position by position."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "One map",
-      "text": "Misses collisions."
+      "text": "Mapping letters to words alone misses the case where two different letters claim the same word."
     },
     {
       "name": "Two maps",
-      "text": "Bijection."
+      "text": "Checking both directions enforces a one-to-one correspondence between letters and words."
     },
     {
       "name": "Length guard",
-      "text": "Reject mismatched counts."
+      "text": "Rejecting mismatched counts first prevents index errors and catches extra or missing words."
     }
   ]
 }

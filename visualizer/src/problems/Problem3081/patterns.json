@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3081",
+  "patterns": [
+    {
+      "name": "Greedy letter choice by count",
+      "text": "Each placed letter adds cost equal to earlier occurrences, so filling wildcards with the currently least-frequent letters minimises total cost.",
+      "subpatterns": [
+        {
+          "name": "Min-heap of counts",
+          "text": "Pop the letter with smallest count, ties by alphabet, and push it back after incrementing."
+        }
+      ]
+    },
+    {
+      "name": "Sort chosen letters",
+      "text": "The total cost depends only on the multiset of chosen letters, so sorting them and placing them left to right gives the smallest string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Fill left to right greedily",
+      "text": "Choosing the best letter at each position fixes the cost but may not yield the smallest string."
+    },
+    {
+      "name": "Separate cost from order",
+      "text": "Note that cost depends only on letter counts, not where the chosen letters go."
+    },
+    {
+      "name": "Choose multiset then sort",
+      "text": "Pick letters with a count heap, sort them, then write them into the wildcard positions in order."
+    }
+  ]
+}

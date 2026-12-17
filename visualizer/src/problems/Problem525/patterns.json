@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Map 0 to -1",
-      "text": "Replacing zeros with -1 turns equal counts into a zero-sum subarray.",
-      "subpatterns": []
+      "text": "Replacing zeros with minus one turns equal counts of zeros and ones into a zero-sum subarray.",
+      "subpatterns": [
+        {
+          "name": "Running balance",
+          "text": "A single running sum tracks the difference between ones and zeros."
+        }
+      ]
     },
     {
       "name": "Earliest prefix index",
-      "text": "Record the first index of each running sum; a repeat gives a balanced span.",
-      "subpatterns": []
+      "text": "Record the first index of each running sum; a repeated sum gives a balanced span between the two indices.",
+      "subpatterns": [
+        {
+          "name": "Seed balance zero",
+          "text": "Mapping balance zero to index minus one counts balanced prefixes from the start."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all subarrays",
-      "text": "Quadratic."
+      "text": "Counting zeros and ones for every subarray takes quadratic time."
     },
     {
       "name": "Map 0 to -1",
-      "text": "Sum zero."
+      "text": "Converting the problem into finding a zero-sum subarray enables prefix sums."
     },
     {
-      "name": "Earliest index",
-      "text": "Longest span."
+      "name": "Earliest index map",
+      "text": "Keeping the first index of each balance gives the longest balanced span in linear time."
     }
   ]
 }

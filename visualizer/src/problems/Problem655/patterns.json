@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Height-sized grid",
-      "text": "Grid width is 2^h - 1, so compute height first.",
-      "subpatterns": []
+      "text": "The output grid has one row per tree level and 2^h - 1 columns, so the tree height must be computed before any value is placed.",
+      "subpatterns": [
+        {
+          "name": "Height first pass",
+          "text": "A simple recursive depth calculation fixes both grid dimensions up front."
+        }
+      ]
     },
     {
       "name": "Midpoint recursion",
-      "text": "Place each node at the middle of its column range and split the range for children.",
-      "subpatterns": []
+      "text": "Place each node in the middle column of its assigned range, then give the left half of the range to the left child and the right half to the right child.",
+      "subpatterns": [
+        {
+          "name": "Halving offset",
+          "text": "At depth r the child sits 2^(h-r-2) columns away from its parent, which is the same as halving the range."
+        },
+        {
+          "name": "Empty placeholders",
+          "text": "Cells never reached by a node stay as empty strings."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Compute height",
-      "text": "Size."
+      "text": "Measure the tree depth first, because without it the grid width and row count are unknown."
     },
     {
-      "name": "Grid",
-      "text": "Width."
+      "name": "Allocate the grid",
+      "text": "Create a rows-by-columns grid of empty strings sized from that height."
     },
     {
       "name": "Midpoint recursion",
-      "text": "Place."
+      "text": "Recursively write each value at the middle of its column range and split the range for the children."
     }
   ]
 }

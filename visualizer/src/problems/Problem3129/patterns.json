@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3129",
+  "patterns": [
+    {
+      "name": "Dynamic programming on counts and last bit",
+      "text": "Track how many zeros and ones have been placed along with the value of the last element to count valid arrays.",
+      "subpatterns": [
+        {
+          "name": "Three-dimensional state",
+          "text": "State dp[i][j][b] counts arrays using i zeros, j ones and ending in bit b."
+        },
+        {
+          "name": "Memoised recursion tree",
+          "text": "A top-down version explores remaining counts and caches results per state."
+        }
+      ]
+    },
+    {
+      "name": "Bounded run length via subtraction",
+      "text": "Runs longer than the limit are excluded by subtracting the states that would create one run too long.",
+      "subpatterns": [
+        {
+          "name": "Inclusion-exclusion on runs",
+          "text": "Remove dp[i-limit-1][j][other bit] which counts arrays whose last limit+1 entries are equal."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate all arrays",
+      "text": "Enumerating every arrangement of zeros and ones is exponential."
+    },
+    {
+      "name": "DP with explicit run length",
+      "text": "Adding the current run length to the state is correct but multiplies work by the limit."
+    },
+    {
+      "name": "Subtract overlong runs",
+      "text": "Removing the single bad transition keeps the state to counts and last bit, giving quadratic time."
+    }
+  ]
+}

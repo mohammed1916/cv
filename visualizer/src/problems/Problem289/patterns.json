@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Neighbour count",
-      "text": "Count live cells among eight neighbours.",
+      "text": "For each cell, count live cells among its eight neighbours and apply the survival and birth rules to that count.",
       "subpatterns": [
         {
-          "name": "Two-bit encoding",
-          "text": "Store next state in a second bit."
+          "name": "Boundary checks",
+          "text": "Skip neighbour positions that fall outside the board instead of wrapping around."
         }
       ]
     },
     {
       "name": "Two-bit encoding",
-      "text": "Store next state in a spare bit so updates happen in place.",
-      "subpatterns": []
+      "text": "Store the next state in a spare bit of each cell so updates happen in place while the original state remains readable in the low bit.",
+      "subpatterns": [
+        {
+          "name": "Read low bit",
+          "text": "Neighbour counts must use only the current-state bit so earlier updates do not leak in."
+        },
+        {
+          "name": "Shift to finish",
+          "text": "After the pass, shift every cell right by one to promote the next state."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Copy board",
-      "text": "Extra space."
+      "text": "Computing the next generation into a copy is simple but uses a second full-size board."
     },
     {
       "name": "Neighbour count",
-      "text": "Per cell."
+      "text": "Counting live neighbours per cell defines each new state, yet writing results directly would corrupt later counts."
     },
     {
       "name": "Two-bit",
-      "text": "In place."
+      "text": "Encoding the next state in a second bit lets the whole update run in place with constant extra space."
     }
   ]
 }

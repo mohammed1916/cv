@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Multi-pointer merge",
-      "text": "Keep one pointer per prime into the result list and take the minimum candidate each step.",
+      "text": "Keep one pointer per prime into the result list and take the minimum candidate product at each step.",
       "subpatterns": [
         {
-          "name": "Multi pointers",
-          "text": "One pointer per prime."
+          "name": "One pointer per prime",
+          "text": "Each pointer marks the smallest result whose product with that prime is not yet used."
+        },
+        {
+          "name": "Heap of candidates",
+          "text": "A min-heap of candidate products is an alternative when the prime list is long."
         }
       ]
     },
     {
       "name": "Deduplicate by advancing",
-      "text": "Advance every pointer that produced the chosen value to avoid repeats.",
-      "subpatterns": []
+      "text": "Advance every pointer whose product equals the chosen value so the same number is never emitted twice.",
+      "subpatterns": [
+        {
+          "name": "Equal candidates",
+          "text": "Several primes can produce the same value, so all matching pointers must move together."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Check each number",
-      "text": "Slow."
+      "name": "Check each integer",
+      "text": "Testing every integer for allowed prime factors is far too slow because valid numbers become sparse."
     },
     {
-      "name": "Heap",
-      "text": "Works."
+      "name": "Heap generation",
+      "text": "Pushing every product into a heap works but needs duplicate removal and extra logarithmic cost."
     },
     {
-      "name": "Multi-pointer",
-      "text": "Linear in k."
+      "name": "Pointer per prime",
+      "text": "Merging the implicit sorted streams with one pointer per prime generates each value exactly once."
     }
   ]
 }

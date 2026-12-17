@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3170",
+  "similar": [
+    {
+      "number": 2390,
+      "title": "Removing Stars From a String",
+      "relation": "similar_to",
+      "pattern": "each star deletes an earlier character"
+    }
+  ]
+}

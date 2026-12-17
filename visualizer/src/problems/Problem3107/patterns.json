@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3107",
+  "patterns": [
+    {
+      "name": "Sort and fix the median",
+      "text": "After sorting, the median position is known, and only elements on the wrong side of k need to move.",
+      "subpatterns": [
+        {
+          "name": "Left side caps",
+          "text": "Elements before the median that exceed k must drop to k."
+        },
+        {
+          "name": "Right side floors",
+          "text": "Elements after the median that are below k must rise to k."
+        }
+      ]
+    },
+    {
+      "name": "Greedy minimal adjustments",
+      "text": "Each forced change moves a value exactly to k, which is the cheapest way to restore the median condition.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Adjust only the median",
+      "text": "Changing just the middle value fails when neighbours then cross over it."
+    },
+    {
+      "name": "Sort to locate median",
+      "text": "Sorting reveals which elements sit on each side of the median position."
+    },
+    {
+      "name": "Fix violating sides",
+      "text": "Pulling every violating element to k on both sides gives the minimal total cost."
+    }
+  ]
+}

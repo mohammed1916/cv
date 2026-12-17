@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Binary search on answer",
-      "text": "Guess an average and test feasibility.",
-      "subpatterns": []
+      "text": "Binary search on the average value and test whether some subarray of length at least k reaches it.",
+      "subpatterns": [
+        {
+          "name": "Real-valued bounds",
+          "text": "Search between the array minimum and maximum until the interval is narrower than the required precision."
+        }
+      ]
     },
     {
       "name": "Shifted prefix sums",
-      "text": "Subtract the guess; check for a length>=k subarray with nonnegative sum using min prefix.",
-      "subpatterns": []
+      "text": "Subtract the guess from every element; a qualifying subarray exists if some prefix minus the smallest prefix at least k earlier is nonnegative.",
+      "subpatterns": [
+        {
+          "name": "Running minimum prefix",
+          "text": "Track the minimum prefix ending k positions back while scanning."
+        },
+        {
+          "name": "Monotone feasibility",
+          "text": "If a guess is reachable, every smaller guess is too."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all",
-      "text": "Quadratic."
+      "text": "Trying every subarray of length at least k is quadratic."
     },
     {
       "name": "Binary search answer",
-      "text": "Average."
+      "text": "Searching on the average turns optimisation into a yes or no question."
     },
     {
       "name": "Shifted prefix",
-      "text": "Feasibility."
+      "text": "Subtracting the guess and using a running minimum prefix answers each check in linear time."
     }
   ]
 }

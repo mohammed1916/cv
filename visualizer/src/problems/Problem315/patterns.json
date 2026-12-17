@@ -4,37 +4,51 @@
   "patterns": [
     {
       "name": "Fenwick over ranks",
-      "text": "Scan right to left, query how many smaller ranks were seen, then insert the current rank.",
+      "text": "Scan from right to left, query how many smaller ranks were seen, then insert the current rank.",
       "subpatterns": [
         {
-          "name": "Count via BIT",
-          "text": "Insert ranks from the right."
+          "name": "Prefix count query",
+          "text": "A prefix sum over ranks below the current value gives the count of smaller elements."
+        },
+        {
+          "name": "Right-to-left scan",
+          "text": "Processing from the end means the tree holds exactly the elements to the right."
         }
       ]
     },
     {
       "name": "Merge sort counting",
       "text": "While merging, count how many right-half elements move before each left element.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Index sorting",
+          "text": "Sort indices rather than values so counts can be credited to original positions."
+        }
+      ]
     },
     {
       "name": "Coordinate compression",
-      "text": "Map values to dense ranks so tree indices stay small.",
-      "subpatterns": []
+      "text": "Map values to dense ranks so a Fenwick tree can index them, including negatives.",
+      "subpatterns": [
+        {
+          "name": "Duplicate ranks",
+          "text": "Equal values share one rank so they are not counted as smaller than each other."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Quadratic."
+      "name": "Compare every pair",
+      "text": "Checking each later element for every position is quadratic and too slow for large input."
     },
     {
-      "name": "Merge sort",
-      "text": "Count inversions."
+      "name": "Sorted insertion",
+      "text": "Binary inserting into a sorted list finds counts quickly but insertion still shifts elements."
     },
     {
-      "name": "Fenwick",
-      "text": "With compression."
+      "name": "Compressed Fenwick tree",
+      "text": "Ranking values and using a Fenwick tree makes both query and insert logarithmic."
     }
   ]
 }

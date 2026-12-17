@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Inorder sliding window",
-      "text": "Traverse in sorted order with a deque of size k, evicting the farther end.",
+      "text": "Traverse the BST in sorted order with a window of size k, evicting the end farther from the target as new values arrive.",
       "subpatterns": [
         {
           "name": "Window of k",
-          "text": "Keep k closest in sorted order."
+          "text": "The k closest values are always a contiguous run in sorted order."
+        },
+        {
+          "name": "Early stop",
+          "text": "Once a new value is farther than the window's front, later values can only be farther."
         }
       ]
     },
     {
       "name": "Two stacks",
-      "text": "Predecessor and successor stacks merge outward from the target.",
-      "subpatterns": []
+      "text": "Predecessor and successor stacks yield values just below and above the target, which are merged outward like two pointers.",
+      "subpatterns": [
+        {
+          "name": "Merge outward",
+          "text": "Take whichever stack top is closer to the target until k values are collected."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort by distance",
-      "text": "n log n."
+      "text": "Collecting all values and sorting them by distance costs n log n time."
     },
     {
       "name": "Inorder window",
-      "text": "Linear."
+      "text": "A sorted traversal with a k-sized window finds the answer in linear time."
     },
     {
       "name": "Two stacks",
-      "text": "Expand from the target."
+      "text": "Expanding from the target with two stacks costs about height plus k for balanced trees."
     }
   ]
 }

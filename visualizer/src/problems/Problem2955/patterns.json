@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2955",
+  "patterns": [
+    {
+      "name": "Per-letter prefix counts",
+      "text": "Store a prefix count array for each of the 26 letters so any range can report how often a letter appears in constant time.",
+      "subpatterns": [
+        {
+          "name": "26 x (n+1) table",
+          "text": "Each row is a cumulative count of one letter, and a range count is a difference of two entries."
+        }
+      ]
+    },
+    {
+      "name": "Combinatorial pair counting",
+      "text": "A letter appearing f times in the range yields f*(f+1)/2 substrings that start and end with it, including single-character ones; summing over letters answers each query.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan each query",
+      "text": "Counting letters per query by scanning the range costs too much when many queries hit long ranges."
+    },
+    {
+      "name": "Prefix counts",
+      "text": "Precomputing per-letter prefix sums turns each letter count into an O(1) lookup."
+    },
+    {
+      "name": "Sum the pair formula",
+      "text": "Applying f*(f+1)/2 for all 26 letters gives each query answer in constant alphabet time."
+    }
+  ]
+}

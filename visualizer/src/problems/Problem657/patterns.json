@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Displacement counting",
-      "text": "Track net horizontal and vertical change; return true only if both are zero.",
-      "subpatterns": []
+      "text": "Track the net horizontal and vertical change while reading each move, and report a return to origin only when both totals end at zero.",
+      "subpatterns": [
+        {
+          "name": "Coordinate update",
+          "text": "Each letter adds or subtracts one from either the x or the y coordinate."
+        }
+      ]
     },
     {
       "name": "Character tally",
-      "text": "Equal counts of opposite moves cancel out.",
-      "subpatterns": []
+      "text": "Because opposite moves cancel exactly, it is enough to check that the number of up moves equals down moves and left moves equals right moves.",
+      "subpatterns": [
+        {
+          "name": "Counter comparison",
+          "text": "Counting the four letters once and comparing pairs avoids explicit coordinates."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate moves",
-      "text": "Track."
+      "text": "Walk the robot step by step and check the final position, which is already linear time."
     },
     {
       "name": "Character tally",
-      "text": "Balanced."
+      "text": "Recognise that order does not matter and compare opposite-direction counts directly for a shorter solution."
     }
   ]
 }

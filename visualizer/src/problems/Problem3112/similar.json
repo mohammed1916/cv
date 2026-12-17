@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3112",
+  "similar": [
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "Dijkstra shortest times"
+    },
+    {
+      "number": 1976,
+      "title": "Number of Ways to Arrive at Destination",
+      "relation": "similar_to",
+      "pattern": "Dijkstra with constraints"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2970",
+  "patterns": [
+    {
+      "name": "Brute-force removal check",
+      "text": "For each subarray, test whether the remaining elements form a strictly increasing sequence, which is affordable at small sizes.",
+      "subpatterns": [
+        {
+          "name": "Concatenated check",
+          "text": "Verify the prefix, the suffix, and the junction between them without building new arrays."
+        }
+      ]
+    },
+    {
+      "name": "Prefix and suffix increasing bounds",
+      "text": "Precomputing the longest strictly increasing prefix and suffix prepares the faster two-pointer counting used in the harder version.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild and check",
+      "text": "Constructing each remaining array and testing it is cubic but acceptable for tiny inputs."
+    },
+    {
+      "name": "Check in place",
+      "text": "Comparing elements across the gap without copying reduces overhead."
+    },
+    {
+      "name": "Prefix-suffix two pointers",
+      "text": "Counting via increasing prefix and suffix bounds scales the solution to linear time."
+    }
+  ]
+}

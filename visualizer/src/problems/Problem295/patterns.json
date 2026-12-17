@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Two heaps",
-      "text": "A max-heap holds the lower half and a min-heap the upper half.",
+      "text": "A max-heap holds the lower half of the numbers and a min-heap holds the upper half, so the middle values sit at the two tops.",
       "subpatterns": [
         {
           "name": "Two heaps",
-          "text": "Lower max-heap and upper min-heap."
+          "text": "Insert into the lower heap first, then move its top across so ordering between halves holds."
         }
       ]
     },
     {
       "name": "Rebalance",
-      "text": "Keep sizes within one so the median sits at the heap tops.",
-      "subpatterns": []
+      "text": "After each insert keep the heap sizes within one so the median is one top or the average of both tops.",
+      "subpatterns": [
+        {
+          "name": "Odd and even counts",
+          "text": "With an odd total the bigger heap's top is the median; with an even total average both tops."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort each time",
-      "text": "Slow."
+      "text": "Sorting the whole list on every median query costs n log n per query."
     },
     {
       "name": "Insertion list",
-      "text": "Linear inserts."
+      "text": "Keeping a sorted list with binary search makes queries constant but each insert still shifts linear elements."
     },
     {
       "name": "Two heaps",
-      "text": "Log time."
+      "text": "Splitting values into two balanced heaps gives logarithmic inserts and constant-time median queries."
     }
   ]
 }

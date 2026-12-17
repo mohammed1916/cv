@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3175",
+  "similar": [
+    {
+      "number": 1535,
+      "title": "Find the Winner of an Array Game",
+      "relation": "similar_to",
+      "pattern": "queue of contests where the winner stays on"
+    }
+  ]
+}

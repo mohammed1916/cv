@@ -4,32 +4,46 @@
   "patterns": [
     {
       "name": "Tree DP pair",
-      "text": "Each node returns best totals with and without taking itself.",
+      "text": "Each node returns two totals: the best loot when that house is robbed and the best when it is skipped.",
       "subpatterns": [
         {
           "name": "Rob or skip pair",
-          "text": "Each node returns two values."
+          "text": "Returning both values at once removes the need to revisit grandchildren."
+        },
+        {
+          "name": "Memoised recursion tree",
+          "text": "A simpler intermediate memoises the best value per node in a hash map keyed by node."
         }
       ]
     },
     {
       "name": "Post-order combine",
-      "text": "Taking a node forces children skipped; skipping lets each child choose its best.",
+      "text": "Children are solved before the parent: robbing a node forces both children skipped, while skipping lets each child pick its own better value.",
+      "subpatterns": [
+        {
+          "name": "Combine rule",
+          "text": "rob = node value + skip(left) + skip(right), and skip = max(left pair) + max(right pair)."
+        }
+      ]
+    },
+    {
+      "name": "Null base case",
+      "text": "An empty child contributes zero for both choices, which keeps leaves and single-child nodes uniform.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Exponential."
+      "name": "Plain recursion",
+      "text": "Trying rob or skip at each node and recursing into grandchildren repeats work exponentially."
     },
     {
-      "name": "Memo",
-      "text": "Linear."
+      "name": "Memoise each node",
+      "text": "Caching each node's best value removes repeated subtrees and makes the recursion linear."
     },
     {
-      "name": "Pair DP",
-      "text": "Constant per node."
+      "name": "Return a pair",
+      "text": "Returning rob and skip values together needs no hash map and finishes in one post-order pass."
     }
   ]
 }

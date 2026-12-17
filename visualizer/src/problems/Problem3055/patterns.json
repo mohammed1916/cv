@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3055",
+  "patterns": [
+    {
+      "name": "Per-group percentile ranking",
+      "text": "Rank claims inside each state by fraud score and keep those that fall within the top percentile band.",
+      "subpatterns": [
+        {
+          "name": "PERCENT_RANK window",
+          "text": "Compute a percentile position partitioned by state and ordered by descending score."
+        },
+        {
+          "name": "Threshold filter in outer query",
+          "text": "Filter on the computed percentile in an outer query because window results cannot be used in WHERE directly."
+        }
+      ]
+    },
+    {
+      "name": "Ties and ordering",
+      "text": "Ties share the same rank so equal scores are kept or dropped together, and the final output is sorted as specified."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Global sort",
+      "text": "Sorting all claims together ignores that the cutoff must apply within each state."
+    },
+    {
+      "name": "Partition by state",
+      "text": "A window partition computes the percentile separately for every state."
+    },
+    {
+      "name": "Filter in a wrapper",
+      "text": "Wrapping the window query lets the percentile cutoff be applied cleanly with stable tie handling."
+    }
+  ]
+}

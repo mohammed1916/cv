@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Two pointers",
-      "text": "Move inward while ends match.",
-      "subpatterns": []
+      "text": "Move pointers inward from both ends while the characters match, since matched ends never need deletion.",
+      "subpatterns": [
+        {
+          "name": "Palindrome range check",
+          "text": "A helper verifies whether s[i..j] reads the same both ways with its own inward scan."
+        }
+      ]
     },
     {
       "name": "One skip branch",
-      "text": "On mismatch, test both inner ranges for being a palindrome.",
+      "text": "At the first mismatch, the single allowed deletion must remove one of the two mismatched characters, so test both inner ranges.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Try removals",
-      "text": "Quadratic."
+      "name": "Try every removal",
+      "text": "Deleting each index and testing the rest is quadratic and repeats almost identical checks."
     },
     {
       "name": "Two pointers",
-      "text": "Compare."
+      "text": "Matching ends from outside in finds the only place where a deletion could matter."
     },
     {
-      "name": "One skip",
-      "text": "Branch."
+      "name": "One skip branch",
+      "text": "Branching just once into two linear checks keeps the whole algorithm linear."
     }
   ]
 }

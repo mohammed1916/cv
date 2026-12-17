@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Parse parts",
-      "text": "Split each string into real and imaginary integers.",
-      "subpatterns": []
+      "text": "Split each input at the plus sign and strip the trailing i to obtain the real and imaginary integers.",
+      "subpatterns": [
+        {
+          "name": "Negative parts",
+          "text": "Either part may be negative, so integer parsing must accept a sign after the plus."
+        }
+      ]
     },
     {
       "name": "Expand the product",
-      "text": "Apply (a+bi)(c+di) = (ac-bd) + (ad+bc)i and format the result.",
+      "text": "Apply (a+bi)(c+di) = (ac-bd) + (ad+bc)i, using i squared equals minus one, and format the result in the same style.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Parse parts",
-      "text": "Real and imaginary."
+      "text": "Extracting the two integers from each string is the first step before any arithmetic is possible."
     },
     {
       "name": "Expand product",
-      "text": "Apply formula."
+      "text": "Multiplying out the four terms and folding i squared into the real part gives the final answer."
     }
   ]
 }

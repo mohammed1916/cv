@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Prefix sums",
-      "text": "Store running totals so any range sum is a difference of two prefix entries.",
+      "text": "Store running totals so any range sum is the difference of two prefix entries.",
       "subpatterns": [
         {
           "name": "Prefix array",
-          "text": "Range sum is a prefix difference."
+          "text": "Use a leading zero so the range from i to j equals prefix[j+1] minus prefix[i]."
         }
       ]
     },
     {
       "name": "Precompute for queries",
-      "text": "Pay linear setup once so each later query is constant time.",
-      "subpatterns": []
+      "text": "Pay linear setup once because the array never changes, so each later query is constant time.",
+      "subpatterns": [
+        {
+          "name": "Immutable input",
+          "text": "No updates means the prefix table never needs rebuilding."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sum per query",
-      "text": "Linear each."
+      "text": "Adding the range directly costs linear time for every query."
     },
     {
       "name": "Prefix sums",
-      "text": "Constant query."
+      "text": "Storing cumulative totals turns each query into one subtraction."
     },
     {
       "name": "Precompute",
-      "text": "One pass."
+      "text": "Building the table in one pass at construction makes repeated queries cheap."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2961",
+  "patterns": [
+    {
+      "name": "Modular fast exponentiation",
+      "text": "Compute powers with repeated squaring under a modulus, which keeps intermediate numbers small and runs in logarithmic time.",
+      "subpatterns": [
+        {
+          "name": "Nested moduli",
+          "text": "Evaluate ((a^b mod 10)^c) mod m by applying two separate modular powers in sequence."
+        }
+      ]
+    },
+    {
+      "name": "Index filtering",
+      "text": "Collect indices whose formula result equals the target, preserving the input order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Direct powering",
+      "text": "Computing huge powers directly overflows or becomes slow."
+    },
+    {
+      "name": "Reduce modulo each step",
+      "text": "Taking the modulus after each multiplication keeps values bounded."
+    },
+    {
+      "name": "Binary exponentiation",
+      "text": "Squaring and halving the exponent brings each power to logarithmic time, as Python's three-argument pow does."
+    }
+  ]
+}

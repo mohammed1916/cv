@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3067",
+  "similar": [
+    {
+      "number": 2316,
+      "title": "Count Unreachable Pairs of Nodes in an Undirected Graph",
+      "relation": "similar_to",
+      "pattern": "count pairs across groups via running size product"
+    }
+  ]
+}

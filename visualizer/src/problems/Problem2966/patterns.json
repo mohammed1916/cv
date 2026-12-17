@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2966",
+  "patterns": [
+    {
+      "name": "Sort and chunk",
+      "text": "Sort the array and cut it into consecutive groups of three; any valid grouping exists only if these sorted triples each span at most k.",
+      "subpatterns": [
+        {
+          "name": "Check group span",
+          "text": "Within a sorted triple only the first and last elements need comparison."
+        }
+      ]
+    },
+    {
+      "name": "Early failure",
+      "text": "Return an empty result as soon as one triple exceeds k, since no rearrangement can do better than adjacent sorted grouping.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try groupings",
+      "text": "Searching over partitions into triples is combinatorial."
+    },
+    {
+      "name": "Sort first",
+      "text": "Sorting places close values together so the tightest possible triples are consecutive."
+    },
+    {
+      "name": "Greedy consecutive triples",
+      "text": "Taking triples in order and checking their spans decides and builds the answer in O(n log n)."
+    }
+  ]
+}

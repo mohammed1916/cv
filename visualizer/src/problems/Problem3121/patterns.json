@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3121",
+  "patterns": [
+    {
+      "name": "Last lowercase and first uppercase",
+      "text": "Store each letter's last lowercase index and first uppercase index; the letter counts if both exist and the lowercase comes first.",
+      "subpatterns": [
+        {
+          "name": "Ordering check",
+          "text": "Comparing these two positions verifies every lowercase precedes every uppercase."
+        }
+      ]
+    },
+    {
+      "name": "Single pass bookkeeping",
+      "text": "Updating positions in one scan gives linear time with constant memory.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Presence only",
+      "text": "Checking both cases exist ignores the required order."
+    },
+    {
+      "name": "Track extreme positions",
+      "text": "Last lowercase and first uppercase indices settle the order condition directly."
+    }
+  ]
+}

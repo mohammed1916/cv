@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Filtered joins",
-      "text": "Join the users table twice and keep rows where both sides are unbanned.",
+      "text": "Join the trips table to the users table twice, once for the client and once for the driver, keeping only trips where both are unbanned.",
       "subpatterns": [
         {
           "name": "Filter banned users",
-          "text": "Exclude trips with banned riders or drivers."
+          "text": "Both the client join and the driver join must require the banned flag to be No."
+        },
+        {
+          "name": "Date range filter",
+          "text": "Restrict trips to the requested date window before grouping by day."
         }
       ]
     },
     {
       "name": "Conditional average",
-      "text": "Average a 0/1 cancellation flag per day to get a rate.",
-      "subpatterns": []
+      "text": "Turn each trip into a 1 if it was cancelled and 0 otherwise, then average per day to get the cancellation rate.",
+      "subpatterns": [
+        {
+          "name": "Rounding the rate",
+          "text": "Round the average to two decimals in the select so the output format matches."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Manual logic",
-      "text": "Complex."
+      "text": "Counting cancelled and total trips in separate queries and dividing them by hand is error-prone and verbose."
     },
     {
       "name": "Filtered joins",
-      "text": "Join with users."
+      "text": "Joining users twice removes banned participants in one place, so later aggregation sees only valid trips."
     },
     {
       "name": "Conditional average",
-      "text": "Average a cancel flag."
+      "text": "Averaging a cancellation flag per day computes the rate in a single grouped aggregate."
     }
   ]
 }

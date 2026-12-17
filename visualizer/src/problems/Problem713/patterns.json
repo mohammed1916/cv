@@ -4,12 +4,17 @@
   "patterns": [
     {
       "name": "Sliding window",
-      "text": "Grow the right end and shrink the left while the product is too large.",
-      "subpatterns": []
+      "text": "Grow the right end and shrink the left while the product reaches k, which works because all values are positive.",
+      "subpatterns": [
+        {
+          "name": "k at most one",
+          "text": "When k is at most one no product can be smaller, so return zero immediately."
+        }
+      ]
     },
     {
       "name": "Count by right end",
-      "text": "Each valid window contributes its length as new subarrays ending at the right index.",
+      "text": "Each valid window contributes its length, the number of new subarrays ending at the right index.",
       "subpatterns": []
     }
   ],
@@ -20,11 +25,11 @@
     },
     {
       "name": "Sliding window",
-      "text": "Positive values let the window shrink from the left once the product is too big."
+      "text": "Positive values let the window shrink from the left monotonically, giving a linear pass."
     },
     {
-      "name": "Count per right end",
-      "text": "Each right end adds window-length new subarrays."
+      "name": "Count by right end",
+      "text": "Adding the window length per step counts each valid subarray exactly once."
     }
   ]
 }

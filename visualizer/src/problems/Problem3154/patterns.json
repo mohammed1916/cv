@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3154",
+  "patterns": [
+    {
+      "name": "Combinatorial counting of jumps",
+      "text": "After j up-jumps of growing size, the position is fixed, so only the placement of down-steps between jumps needs to be counted.",
+      "subpatterns": [
+        {
+          "name": "Non-adjacent down-steps",
+          "text": "Down-steps cannot be consecutive, so with j jumps there are j plus one slots and choosing d of them gives a binomial count."
+        }
+      ]
+    },
+    {
+      "name": "Memoised state search",
+      "text": "A recursion over stair, jump count and whether the last move was down, cached on those values, also counts paths because the reachable stairs stay small.",
+      "subpatterns": [
+        {
+          "name": "Bounded exploration",
+          "text": "Stop expanding once the stair exceeds k plus one, since down-steps can only lower it by one at a time."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate all move sequences",
+      "text": "Exploring every sequence blindly explodes because jumps double and paths can bounce forever near the target."
+    },
+    {
+      "name": "Memoise on state",
+      "text": "Caching on stair, jump count and last-move flag collapses repeated subproblems into a small table."
+    },
+    {
+      "name": "Closed-form counting",
+      "text": "Observing that j jumps reach 2^j minus 1 plus one lets you count down-step placements with a binomial coefficient directly."
+    }
+  ]
+}

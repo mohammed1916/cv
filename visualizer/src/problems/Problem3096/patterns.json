@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3096",
+  "patterns": [
+    {
+      "name": "Prefix versus suffix scores",
+      "text": "Convert levels to plus one or minus one, then compare the prefix score of the first player with the remaining suffix score.",
+      "subpatterns": [
+        {
+          "name": "Total minus prefix",
+          "text": "The second player's score is the total minus the first player's prefix."
+        }
+      ]
+    },
+    {
+      "name": "Minimum split",
+      "text": "Scan split points from left to right and return the first where the prefix beats the suffix, with each side getting at least one level.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each split",
+      "text": "Summing both sides afresh for every split is quadratic."
+    },
+    {
+      "name": "Compute the total once",
+      "text": "With the total known, each split's suffix is a subtraction."
+    },
+    {
+      "name": "First winning prefix",
+      "text": "Return the earliest valid split or minus one when none exists."
+    }
+  ]
+}

@@ -4,23 +4,50 @@
   "patterns": [
     {
       "name": "Mark then merge",
-      "text": "Mark each covered character, then wrap maximal marked runs.",
-      "subpatterns": []
+      "text": "Mark every character covered by any dictionary match, then wrap each maximal marked run in a single bold tag. This merges overlapping and adjacent matches automatically.",
+      "subpatterns": [
+        {
+          "name": "Boolean mask",
+          "text": "Keep one flag per character set by every match occurrence."
+        },
+        {
+          "name": "Longest match per start",
+          "text": "At each index only the longest matching word extends coverage."
+        }
+      ]
     },
     {
       "name": "Interval merging",
-      "text": "Matches form intervals that merge when overlapping or touching.",
+      "text": "Matches form intervals that merge when they overlap or touch. Sorting and sweeping intervals is an alternative to the mask.",
+      "subpatterns": [
+        {
+          "name": "Touching counts",
+          "text": "Intervals that end exactly where another starts merge too."
+        }
+      ]
+    },
+    {
+      "name": "Trie matching",
+      "text": "A trie of the words finds all matches starting at an index in one walk. This avoids testing every word at every position.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
+      "name": "Check every word",
+      "text": "Testing each word at each index is slow but finds all matches."
+    },
+    {
       "name": "Mark characters",
-      "text": "Bold mask."
+      "text": "A bold mask records coverage without worrying about overlaps."
     },
     {
       "name": "Merge intervals",
-      "text": "Build tags."
+      "text": "Emitting tags around maximal runs merges touching matches."
+    },
+    {
+      "name": "Trie",
+      "text": "A trie speeds matching when the dictionary is large."
     }
   ]
 }

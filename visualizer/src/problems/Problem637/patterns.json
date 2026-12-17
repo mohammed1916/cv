@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "BFS by level",
-      "text": "Process one queue level at a time.",
-      "subpatterns": []
+      "text": "Process the queue one full level at a time by recording its size before popping.",
+      "subpatterns": [
+        {
+          "name": "Level-size snapshot",
+          "text": "Reading the queue length first separates this level from the children being enqueued."
+        }
+      ]
     },
     {
       "name": "Level aggregation",
-      "text": "Sum each level and divide by its size.",
-      "subpatterns": []
+      "text": "Add up the values of each level and divide by the number of nodes on it.",
+      "subpatterns": [
+        {
+          "name": "Wide sums",
+          "text": "Use a wide or floating type so large node values do not overflow the sum."
+        },
+        {
+          "name": "DFS alternative",
+          "text": "A depth-indexed array of sums and counts gives the same averages with recursion."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "DFS sums",
-      "text": "Depth."
+      "text": "A depth-first walk with per-depth sum and count arrays works but needs extra bookkeeping."
     },
     {
       "name": "BFS levels",
-      "text": "Average."
+      "text": "Level-order traversal yields each level's nodes together, so averages are computed in one pass."
     }
   ]
 }

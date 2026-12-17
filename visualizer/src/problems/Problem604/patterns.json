@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Lazy decoding",
-      "text": "Keep a pointer and remaining count instead of expanding the whole string.",
-      "subpatterns": []
+      "text": "Keep a pointer into the compressed string and a remaining count instead of expanding everything up front. The full expansion could be enormous, so characters are produced only when asked for.",
+      "subpatterns": [
+        {
+          "name": "Parse on demand",
+          "text": "Read the next letter and its digit run only after the current count reaches zero."
+        },
+        {
+          "name": "Pre-parsed pairs",
+          "text": "Tokenise once into (char, count) pairs and walk them with an index."
+        }
+      ]
     },
     {
       "name": "Iterator state",
-      "text": "Store the current char and count so next and hasNext stay O(1).",
-      "subpatterns": []
+      "text": "Store the current character and how many copies remain so next and hasNext each run in constant time. An exhausted iterator must return a blank character rather than failing.",
+      "subpatterns": [
+        {
+          "name": "Exhaustion guard",
+          "text": "Return a space from next when no characters remain."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Decode fully",
-      "text": "Memory."
+      "text": "Expanding the whole string is simple but counts can be huge, so memory explodes."
+    },
+    {
+      "name": "Pre-parse pairs",
+      "text": "Storing letter-count pairs keeps memory proportional to the compressed length."
     },
     {
       "name": "Lazy decoding",
-      "text": "On demand."
+      "text": "Parsing the next pair only when needed avoids even the pair list."
     },
     {
       "name": "Iterator state",
-      "text": "Track."
+      "text": "Tracking current char and remaining count makes both operations constant time."
     }
   ]
 }

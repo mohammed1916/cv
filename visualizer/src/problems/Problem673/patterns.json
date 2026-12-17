@@ -4,27 +4,45 @@
   "patterns": [
     {
       "name": "Length plus count DP",
-      "text": "Track best length and number of ways for each ending index.",
-      "subpatterns": []
+      "text": "For each ending index store the longest increasing length ending there and how many subsequences achieve that length.",
+      "subpatterns": [
+        {
+          "name": "Quadratic transitions",
+          "text": "Each index looks back at every earlier smaller value to extend."
+        },
+        {
+          "name": "Segment tree speedup",
+          "text": "A segment tree over values can merge length and count pairs in log time."
+        }
+      ]
     },
     {
       "name": "Merge on ties",
-      "text": "When an equal length is reached again add counts; when exceeded, reset.",
-      "subpatterns": []
+      "text": "When a predecessor reaches a strictly longer length, reset the count to its count; when it reaches an equal length, add its count.",
+      "subpatterns": [
+        {
+          "name": "Global total",
+          "text": "Sum counts of all indices whose length equals the overall maximum."
+        }
+      ]
     }
   ],
   "mastery": [
     {
+      "name": "Enumerate subsequences",
+      "text": "List all increasing subsequences, which is exponential."
+    },
+    {
       "name": "LIS lengths",
-      "text": "DP."
+      "text": "Compute longest length ending at each index with the standard quadratic DP."
     },
     {
       "name": "Counts",
-      "text": "Ways."
+      "text": "Track number of ways alongside each length."
     },
     {
       "name": "Merge ties",
-      "text": "Add."
+      "text": "Reset or add counts correctly and sum over indices achieving the maximum length."
     }
   ]
 }

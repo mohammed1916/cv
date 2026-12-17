@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2965",
+  "patterns": [
+    {
+      "name": "Frequency counting",
+      "text": "Flatten the grid and count occurrences of each value from 1 to n^2; the value seen twice is repeated and the one never seen is missing.",
+      "subpatterns": [
+        {
+          "name": "Boolean seen array",
+          "text": "A visited array of size n^2+1 finds both values in one pass."
+        }
+      ]
+    },
+    {
+      "name": "Sum equations",
+      "text": "Using the expected sum and sum of squares gives two equations that determine both values without extra memory.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search for each value",
+      "text": "Scanning the grid for every number is quadratic in the number of cells."
+    },
+    {
+      "name": "Counting array",
+      "text": "A frequency array reveals both numbers in linear time."
+    },
+    {
+      "name": "Arithmetic identity",
+      "text": "Sum and square-sum differences solve the pair with constant extra space."
+    }
+  ]
+}

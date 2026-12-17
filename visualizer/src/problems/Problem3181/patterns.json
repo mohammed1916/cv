@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3181",
+  "patterns": [
+    {
+      "name": "Bitset reachable sums",
+      "text": "Represent reachable totals as bits of a big integer and add value v by shifting only the low v bits left by v.",
+      "subpatterns": [
+        {
+          "name": "Mask low bits",
+          "text": "Keep the bits below v with a mask before shifting, enforcing that the current total must be smaller than v."
+        },
+        {
+          "name": "Word-parallel OR",
+          "text": "Combining shifted bits with OR updates many totals at once."
+        }
+      ]
+    },
+    {
+      "name": "Sort and deduplicate",
+      "text": "Processing distinct values in increasing order keeps the transition valid and removes repeated work."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Boolean table DP",
+      "text": "The version I table is correct but too slow for large values."
+    },
+    {
+      "name": "Bitset representation",
+      "text": "Pack the table into machine words so each value updates many totals in one operation."
+    },
+    {
+      "name": "Masked shift",
+      "text": "Shift only totals below v so the strict rule is respected, then read the highest set bit."
+    }
+  ]
+}

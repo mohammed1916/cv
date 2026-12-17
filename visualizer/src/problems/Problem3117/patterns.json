@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3117",
+  "patterns": [
+    {
+      "name": "DP over index, segment and running AND",
+      "text": "State is position, segments used, and the AND of the current open segment; few distinct AND values keep it tractable.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion",
+          "text": "Cache states keyed by index, segment count and current AND."
+        },
+        {
+          "name": "AND value sparsity",
+          "text": "Running AND can change at most about log of the value times, bounding states."
+        }
+      ]
+    },
+    {
+      "name": "Close or extend a segment",
+      "text": "At each element either continue the current segment or close it when its AND equals the target and add that element's value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all splits",
+      "text": "Trying every partition is exponential."
+    },
+    {
+      "name": "Recursion with choices",
+      "text": "Deciding to extend or close per element exposes overlapping states."
+    },
+    {
+      "name": "Memoise sparse states",
+      "text": "Caching by index, count and AND makes the recursion efficient."
+    }
+  ]
+}

@@ -4,23 +4,36 @@
   "patterns": [
     {
       "name": "Counting map",
-      "text": "Count each word.",
+      "text": "Count each word's frequency with a hash map in one pass.",
       "subpatterns": []
     },
     {
       "name": "Heap with tiebreak",
-      "text": "Keep k best by frequency then alphabetical order.",
-      "subpatterns": []
+      "text": "Keep the best k words ordered by higher frequency first and alphabetical order to break ties.",
+      "subpatterns": [
+        {
+          "name": "Min-heap of size k",
+          "text": "Use a reversed comparator so the worst candidate is evicted once the heap exceeds k."
+        },
+        {
+          "name": "Bucket by frequency",
+          "text": "Buckets indexed by count, each sorted alphabetically, give another near-linear option."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "Counts."
+      "name": "Sort counts",
+      "text": "Sorting all distinct words by (frequency desc, word asc) is correct in n log n time."
     },
     {
       "name": "Heap",
-      "text": "Tiebreak."
+      "text": "A size-k heap reduces the cost to n log k when k is small."
+    },
+    {
+      "name": "Tiebreak care",
+      "text": "The comparator must invert alphabetical order inside a min-heap so equal-count words come out correctly."
     }
   ]
 }

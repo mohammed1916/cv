@@ -4,32 +4,42 @@
   "patterns": [
     {
       "name": "Depth-carrying DFS",
-      "text": "Recurse with the current depth and multiply integers by it.",
+      "text": "Recurse through the nested structure while passing the current depth, multiplying each integer by that depth as it is met.",
       "subpatterns": [
         {
           "name": "Depth DFS",
-          "text": "Multiply by depth."
+          "text": "Entering a nested list increases the depth argument by one for everything inside it."
         }
       ]
     },
     {
       "name": "Level BFS",
-      "text": "Process one nesting level at a time, adding values times the level.",
+      "text": "Process one nesting level at a time with a queue, adding every integer at that level times the level number.",
+      "subpatterns": [
+        {
+          "name": "Queue per level",
+          "text": "Lists found at the current level are unpacked into the queue for the next level."
+        }
+      ]
+    },
+    {
+      "name": "Empty list handling",
+      "text": "Empty nested lists contribute nothing but still must be traversed safely without assuming an integer is present.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Flatten",
-      "text": "Lose depth."
+      "name": "Flatten the list",
+      "text": "Flattening collects every integer but loses the depth information needed for the weights."
     },
     {
-      "name": "DFS",
-      "text": "Carry depth."
+      "name": "Depth-aware DFS",
+      "text": "Passing depth through recursion gives each integer its correct weight in one traversal."
     },
     {
-      "name": "BFS",
-      "text": "Level by level."
+      "name": "Iterative BFS alternative",
+      "text": "Walking level by level with a queue gives the same sum without deep recursion on heavily nested input."
     }
   ]
 }

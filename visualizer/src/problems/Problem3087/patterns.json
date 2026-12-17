@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3087",
+  "patterns": [
+    {
+      "name": "Hashtag extraction",
+      "text": "Pull the first hashtag out of each tweet text with a regular expression or string function.",
+      "subpatterns": [
+        {
+          "name": "Pattern match",
+          "text": "Match a hash sign followed by word characters to isolate the tag."
+        }
+      ]
+    },
+    {
+      "name": "Grouped ranking",
+      "text": "Filter to the requested month, group by hashtag, count, and order by count then tag before limiting.",
+      "subpatterns": [
+        {
+          "name": "Deterministic ties",
+          "text": "Break equal counts by tag in descending order so output is stable."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Extract the tag",
+      "text": "Isolate one hashtag per tweet so it can be grouped."
+    },
+    {
+      "name": "Filter the date range",
+      "text": "Keep only tweets inside the target month before counting."
+    },
+    {
+      "name": "Rank and limit",
+      "text": "Order by count and tie-break, then keep the top three rows."
+    }
+  ]
+}

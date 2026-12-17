@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "2960",
+  "patterns": [
+    {
+      "name": "Running decrement counter",
+      "text": "Instead of decrementing every later device, keep the number of tested devices so far; a device is testable when its battery exceeds that count.",
+      "subpatterns": [
+        {
+          "name": "Lazy subtraction",
+          "text": "The effective battery of device i equals its original value minus the tested count, so no array updates are needed."
+        }
+      ]
+    },
+    {
+      "name": "Single pass simulation",
+      "text": "Process devices left to right once, incrementing the counter on each successful test.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Literal simulation",
+      "text": "Decrementing all following batteries after each test is quadratic."
+    },
+    {
+      "name": "Lazy counter",
+      "text": "Replacing the updates with a running count of tests gives the same decisions in linear time."
+    }
+  ]
+}

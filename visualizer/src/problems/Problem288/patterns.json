@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Canonical key",
-      "text": "Map each word to first letter, middle length and last letter.",
+      "text": "Reduce each word to its abbreviation of first letter, middle length and last letter, so words sharing a key collide in one map entry.",
       "subpatterns": [
         {
-          "name": "Owner word",
-          "text": "Track which word owns each abbreviation."
+          "name": "Short words",
+          "text": "Words of length two or less are their own abbreviation and need no length in the middle."
         }
       ]
     },
     {
       "name": "Owner tracking",
-      "text": "Store which word owns each key, or mark keys shared by distinct words.",
-      "subpatterns": []
+      "text": "Store which word owns each key, or mark keys shared by distinct words, so a lookup is unique only when no other word claims it.",
+      "subpatterns": [
+        {
+          "name": "Owner word",
+          "text": "Record the single dictionary word for a key, so a query matching that same word still counts as unique."
+        },
+        {
+          "name": "Duplicate dictionary words",
+          "text": "Repeated copies of one word must not mark the key as shared."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all words",
-      "text": "Slow."
+      "text": "Comparing the query's abbreviation against every dictionary word works but costs linear time per lookup."
     },
     {
       "name": "Canonical key",
-      "text": "Map abbreviation."
+      "text": "Mapping abbreviations to words turns each lookup into a single hash access."
     },
     {
       "name": "Owner tracking",
-      "text": "Handle repeats."
+      "text": "Storing one owner or a shared marker per key correctly handles the query itself being in the dictionary and repeated entries."
     }
   ]
 }

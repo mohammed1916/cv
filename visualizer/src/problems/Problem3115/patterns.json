@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3115",
+  "patterns": [
+    {
+      "name": "Prime test per element",
+      "text": "Mark each value as prime using a small sieve or trial division bounded by the value limit.",
+      "subpatterns": [
+        {
+          "name": "Precomputed sieve",
+          "text": "A sieve up to the maximum value answers primality in constant time."
+        }
+      ]
+    },
+    {
+      "name": "First and last index",
+      "text": "The answer is the distance between the first and last prime index, found by scanning from both ends.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all prime pairs",
+      "text": "Checking every pair of prime indices is quadratic and unnecessary."
+    },
+    {
+      "name": "First and last only",
+      "text": "The maximum distance always uses the outermost primes, so two scans suffice."
+    }
+  ]
+}

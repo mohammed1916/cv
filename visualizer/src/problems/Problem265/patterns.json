@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Best and second-best",
-      "text": "Track the two smallest previous costs so each color reads a valid predecessor in O(1).",
+      "text": "Track the smallest and second-smallest costs of the previous row so each colour finds its best compatible predecessor in constant time.",
       "subpatterns": [
         {
           "name": "Best and second best",
-          "text": "Only two previous minima matter."
+          "text": "Use the best cost unless it shares the current colour, in which case use the second best."
+        },
+        {
+          "name": "Store the best index",
+          "text": "Remember which colour gave the minimum so the conflict check is a single comparison."
         }
       ]
     },
     {
       "name": "Row DP",
-      "text": "Each row depends only on the row above.",
-      "subpatterns": []
+      "text": "The cost of painting house i a given colour depends only on the costs of house i-1, so one row of state suffices.",
+      "subpatterns": [
+        {
+          "name": "Rolling row",
+          "text": "Overwriting a single row of k values keeps memory independent of the number of houses."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try every colour",
-      "text": "Cubic."
+      "text": "Enumerating all colour assignments grows exponentially with the number of houses."
     },
     {
       "name": "Row DP",
-      "text": "Quadratic per row."
+      "text": "A row-by-row DP that scans all previous colours costs k squared per house."
     },
     {
       "name": "Two minima",
-      "text": "Linear per row."
+      "text": "Keeping only the two smallest previous costs drops each house to linear time in k."
     }
   ]
 }

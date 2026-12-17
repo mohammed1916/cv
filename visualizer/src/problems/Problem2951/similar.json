@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2951",
+  "similar": [
+    {
+      "number": 162,
+      "title": "Find Peak Element",
+      "relation": "similar_to",
+      "pattern": "strict local maximum test"
+    },
+    {
+      "number": 852,
+      "title": "Peak Index in a Mountain Array",
+      "relation": "similar_to",
+      "pattern": "peak against both neighbours"
+    }
+  ]
+}

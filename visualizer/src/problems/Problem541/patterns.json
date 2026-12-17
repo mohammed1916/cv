@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Fixed-size blocks",
-      "text": "Step through the string in blocks of 2k.",
-      "subpatterns": []
+      "text": "Step through the string in blocks of 2k characters, handling each block independently.",
+      "subpatterns": [
+        {
+          "name": "Short final block",
+          "text": "The last block may hold fewer than k characters, in which case all of them are reversed."
+        }
+      ]
     },
     {
       "name": "Two-pointer reversal",
-      "text": "Reverse the first k characters of each block, clipped to the end of the string.",
+      "text": "Reverse the first k characters of each block in place with two pointers, clipping the right pointer to the string end.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Build pieces",
-      "text": "Simple."
+      "text": "Slicing and concatenating reversed pieces is simple but creates many temporary strings."
     },
     {
       "name": "Fixed blocks",
-      "text": "Step 2k."
+      "text": "Advancing the start by 2k each time identifies exactly which ranges must be reversed."
     },
     {
       "name": "Two-pointer reversal",
-      "text": "In place."
+      "text": "Swapping inward on a character array reverses each range in place with no extra copies."
     }
   ]
 }

@@ -4,37 +4,51 @@
   "patterns": [
     {
       "name": "Monotonic stack",
-      "text": "Pop larger characters from the stack when they appear again later.",
+      "text": "Pop larger characters from the stack when they appear again later, keeping the result as small as possible.",
       "subpatterns": [
         {
           "name": "Pop if later",
-          "text": "Remove a larger letter that appears later."
+          "text": "A larger top character is removed only when another copy of it still lies ahead."
+        },
+        {
+          "name": "Lexicographic greed",
+          "text": "Placing a smaller character earlier always beats any change made further right."
         }
       ]
     },
     {
       "name": "Last occurrence table",
-      "text": "Know each character's final index to decide if popping is safe.",
-      "subpatterns": []
+      "text": "Record each character's final index to decide whether popping it is safe.",
+      "subpatterns": [
+        {
+          "name": "Safety check",
+          "text": "If the current index passes a character's last index, that character must stay."
+        }
+      ]
     },
     {
       "name": "Seen set",
-      "text": "Skip characters already in the stack to keep each exactly once.",
-      "subpatterns": []
+      "text": "Skip characters already in the stack so each letter appears exactly once.",
+      "subpatterns": [
+        {
+          "name": "In-stack flags",
+          "text": "A boolean per letter marks presence and is cleared when the letter is popped."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Exponential."
+      "name": "Try all subsequences",
+      "text": "Enumerating unique-letter subsequences is exponential and impractical beyond tiny inputs."
     },
     {
-      "name": "Monotonic stack",
-      "text": "Greedy."
+      "name": "Greedy per position",
+      "text": "Repeatedly picking the smallest safe letter works but rescans the string each time."
     },
     {
-      "name": "Last occurrence",
-      "text": "Safe pops."
+      "name": "Stack with last index",
+      "text": "A monotonic stack with last occurrences builds the answer in a single linear pass."
     }
   ]
 }

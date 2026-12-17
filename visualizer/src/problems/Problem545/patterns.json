@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Three parts",
-      "text": "Collect the left boundary top-down, all leaves left to right, then the right boundary bottom-up.",
-      "subpatterns": []
+      "text": "Collect the left boundary top-down, then all leaves from left to right, then the right boundary bottom-up.",
+      "subpatterns": [
+        {
+          "name": "Left boundary walk",
+          "text": "Go left when possible, otherwise right, stopping before a leaf."
+        },
+        {
+          "name": "Right boundary reversed",
+          "text": "Gather the right edge top-down and reverse it before appending."
+        }
+      ]
     },
     {
       "name": "Exclude duplicates",
-      "text": "Skip leaves when walking boundaries so each node appears once.",
+      "text": "Skip leaves while walking the boundaries and treat the root separately so each node appears exactly once.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Traverse all",
-      "text": "Messy."
+      "text": "A single generic traversal makes it hard to decide which nodes are boundary nodes."
     },
     {
       "name": "Three parts",
-      "text": "Left, leaves, right."
+      "text": "Splitting the boundary into left edge, leaves and right edge makes each part easy to collect."
     },
     {
       "name": "Exclude duplicates",
-      "text": "Avoid overlaps."
+      "text": "Handling the root and leaves carefully prevents nodes from appearing in two parts."
     }
   ]
 }

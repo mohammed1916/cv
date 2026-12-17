@@ -4,32 +4,42 @@
   "patterns": [
     {
       "name": "Single set bit",
-      "text": "A power of four is a power of two, so n AND (n-1) is zero.",
+      "text": "A power of four is a power of two, so n must be positive and n AND (n-1) must be zero.",
       "subpatterns": [
         {
           "name": "Single bit",
-          "text": "One bit in an even position."
+          "text": "Exactly one bit is set, and it must sit in an even position."
         }
       ]
     },
     {
       "name": "Even position mask",
-      "text": "The set bit must sit on an even position, checked with a fixed mask.",
+      "text": "The single set bit must be on an even position, checked with the mask 0x55555555.",
+      "subpatterns": [
+        {
+          "name": "Modulo three alternative",
+          "text": "A power of two that leaves remainder one when divided by three is a power of four."
+        }
+      ]
+    },
+    {
+      "name": "Non-positive input",
+      "text": "Zero and negative numbers are never powers of four and must be rejected first.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Loop",
-      "text": "Logarithmic."
+      "name": "Divide by four repeatedly",
+      "text": "Dividing while the number is divisible by four works in logarithmic time."
     },
     {
-      "name": "Single bit",
-      "text": "Power of two."
+      "name": "Power of two test",
+      "text": "Checking that only one bit is set narrows the candidates but also accepts powers like two and eight."
     },
     {
-      "name": "Mask",
-      "text": "Even positions."
+      "name": "Mask the bit position",
+      "text": "Adding the even-position mask or modulo-three test isolates powers of four in constant time."
     }
   ]
 }

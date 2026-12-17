@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "First, last and count",
-      "text": "Record first index, last index and count for each value.",
+      "text": "Record each value's first index, last index and occurrence count in a single pass.",
       "subpatterns": []
     },
     {
       "name": "Span of most frequent",
-      "text": "Answer is the smallest span among values with maximal count.",
-      "subpatterns": []
+      "text": "The answer is the shortest last-first+1 span among values whose count equals the array's degree.",
+      "subpatterns": [
+        {
+          "name": "Ties on degree",
+          "text": "When several values share the maximum count, keep the minimum span among them."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check subarrays",
-      "text": "Slow."
+      "text": "Computing the degree of every subarray is far too slow."
     },
     {
       "name": "First/last count",
-      "text": "Track."
+      "text": "Any optimal subarray must contain all copies of a top value, so only its first and last positions matter."
     },
     {
       "name": "Span",
-      "text": "Min."
+      "text": "Taking the minimum span among top-frequency values gives the answer in linear time."
     }
   ]
 }

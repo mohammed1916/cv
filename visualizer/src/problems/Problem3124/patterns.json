@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3124",
+  "patterns": [
+    {
+      "name": "Ranking within groups",
+      "text": "Use a window function partitioned by call type ordered by duration descending to pick the top calls.",
+      "subpatterns": [
+        {
+          "name": "Row number versus rank",
+          "text": "Choose the window function that matches tie requirements."
+        }
+      ]
+    },
+    {
+      "name": "Formatting durations",
+      "text": "Convert seconds to hh:mm:ss with time formatting functions and order the final output.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate queries per type",
+      "text": "Writing one query per type works but is repetitive."
+    },
+    {
+      "name": "Window function ranking",
+      "text": "Partitioned ranking picks top rows per type in one pass."
+    },
+    {
+      "name": "Format and order",
+      "text": "Converting durations and sorting completes the required output."
+    }
+  ]
+}

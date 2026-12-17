@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3063",
+  "similar": [
+    {
+      "number": 3062,
+      "title": "Winner of the Linked List Game",
+      "relation": "similar_to",
+      "pattern": "single linked-list traversal with tallying"
+    }
+  ]
+}

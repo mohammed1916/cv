@@ -4,32 +4,45 @@
   "patterns": [
     {
       "name": "Multi-source BFS",
-      "text": "Start from all gates at once so first visits give shortest distances.",
+      "text": "Start one breadth-first search from every gate at once, so the first time a room is reached its distance is already the shortest to any gate.",
       "subpatterns": [
         {
           "name": "All gates at once",
-          "text": "Start BFS from every gate."
+          "text": "Seed the queue with every gate at distance zero instead of searching from each gate separately."
+        },
+        {
+          "name": "Walls as barriers",
+          "text": "Never enqueue wall cells, so paths route around obstacles naturally."
         }
       ]
     },
     {
       "name": "In-place distances",
-      "text": "Write distances into the grid to double as visited marks.",
-      "subpatterns": []
+      "text": "Write each room's distance straight into the grid so the filled value doubles as the visited mark and no extra set is needed.",
+      "subpatterns": [
+        {
+          "name": "Empty-room sentinel",
+          "text": "Only rooms still holding the large sentinel value are unvisited and may be updated."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "BFS per room",
-      "text": "Too slow."
+      "text": "Running a separate search from every empty room repeats the same exploration and costs far too much on large grids."
+    },
+    {
+      "name": "BFS per gate",
+      "text": "Searching from each gate and keeping the minimum is better but still repeats work once per gate."
     },
     {
       "name": "Multi-source BFS",
-      "text": "Linear."
+      "text": "Seeding all gates together visits every cell once, giving linear time in the grid size."
     },
     {
       "name": "In place",
-      "text": "Distances in the grid."
+      "text": "Storing distances in the grid itself removes the separate visited structure and keeps extra space to the queue."
     }
   ]
 }

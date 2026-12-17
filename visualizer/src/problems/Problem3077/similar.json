@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3077",
+  "similar": [
+    {
+      "number": 689,
+      "title": "Maximum Sum of 3 Non-Overlapping Subarrays",
+      "relation": "similar_to",
+      "pattern": "DP over a fixed number of disjoint subarrays"
+    }
+  ]
+}

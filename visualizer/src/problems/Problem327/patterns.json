@@ -4,37 +4,51 @@
   "patterns": [
     {
       "name": "Prefix sums",
-      "text": "Range sums become differences of prefix values, turning the task into pair counting.",
+      "text": "Range sums become differences of prefix values, turning the task into counting qualifying prefix pairs.",
       "subpatterns": [
         {
           "name": "Prefix ranges",
-          "text": "Count earlier prefixes in a range."
+          "text": "For each prefix, count earlier prefixes lying in a window shifted by the bounds."
+        },
+        {
+          "name": "Wide integers",
+          "text": "Prefix sums can overflow 32 bits, so they need a larger type."
         }
       ]
     },
     {
       "name": "Merge sort window",
-      "text": "During merging, two moving pointers count right prefixes within the bounds.",
-      "subpatterns": []
+      "text": "During merging, two monotone pointers count right-half prefixes within the bounds for each left prefix.",
+      "subpatterns": [
+        {
+          "name": "Sorted halves",
+          "text": "Sorted halves let the window pointers only move forward."
+        }
+      ]
     },
     {
       "name": "Fenwick with compression",
-      "text": "Count earlier prefixes in a value window using ranked indices.",
-      "subpatterns": []
+      "text": "Count earlier prefixes in a value window using a Fenwick tree over compressed values.",
+      "subpatterns": [
+        {
+          "name": "Bound compression",
+          "text": "Compress prefix values together with their shifted bounds for exact lookups."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Quadratic."
+      "name": "Check every range",
+      "text": "Summing all ranges is quadratic and too slow for large arrays."
     },
     {
-      "name": "Merge sort",
-      "text": "n log n."
+      "name": "Prefix pair counting",
+      "text": "Recasting as prefix pairs shows each count is a window query over earlier values."
     },
     {
-      "name": "Fenwick",
-      "text": "With compression."
+      "name": "Merge sort or Fenwick",
+      "text": "Counting during merges or with a compressed Fenwick tree reaches n log n time."
     }
   ]
 }

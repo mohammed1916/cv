@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3197",
+  "patterns": [
+    {
+      "name": "Enumerate cut layouts",
+      "text": "Three non-overlapping rectangles can be separated by two cuts, giving six layouts of horizontal and vertical splits.",
+      "subpatterns": [
+        {
+          "name": "Two parallel cuts",
+          "text": "Split the grid into three strips horizontally or vertically."
+        },
+        {
+          "name": "One cut then sub-cut",
+          "text": "Split once, then split one of the two parts the other way."
+        }
+      ]
+    },
+    {
+      "name": "Bounding box per region",
+      "text": "Each region's cost is the bounding box area of its ones, reusing the version I routine."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "One rectangle",
+      "text": "The version I bounding box handles a single region."
+    },
+    {
+      "name": "Enumerate splits",
+      "text": "Try every pair of cut positions for each of the six layouts."
+    },
+    {
+      "name": "Sum region boxes",
+      "text": "Add the bounding box areas of the three regions and keep the minimum."
+    }
+  ]
+}

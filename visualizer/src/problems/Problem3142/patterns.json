@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3142",
+  "patterns": [
+    {
+      "name": "Neighbour comparison scan",
+      "text": "Check each cell against the cell below and the cell to its right in one pass.",
+      "subpatterns": [
+        {
+          "name": "Vertical equality",
+          "text": "Each cell must equal the cell directly beneath it."
+        },
+        {
+          "name": "Horizontal difference",
+          "text": "Each cell must differ from the cell to its right."
+        }
+      ]
+    },
+    {
+      "name": "Boundary-aware iteration",
+      "text": "Skip comparisons that would go past the last row or column so edge cells are handled safely.",
+      "subpatterns": [
+        {
+          "name": "Guarded indices",
+          "text": "Compare only when the neighbour index is inside the grid."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check rules separately",
+      "text": "Two separate full-grid scans work but duplicate traversal."
+    },
+    {
+      "name": "Single guarded pass",
+      "text": "Checking both neighbours per cell with boundary guards validates the grid in one sweep."
+    }
+  ]
+}

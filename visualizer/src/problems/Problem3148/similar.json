@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3148",
+  "similar": [
+    {
+      "number": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "relation": "similar_to",
+      "pattern": "best gain against the minimum seen earlier"
+    }
+  ]
+}

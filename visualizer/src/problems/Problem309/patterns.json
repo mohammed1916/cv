@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "State machine DP",
-      "text": "Track best profit while holding, just sold, and resting, with transitions per day.",
+      "text": "Track the best profit while holding, after just selling, and while resting, with fixed transitions each day.",
       "subpatterns": [
         {
           "name": "Cooldown state",
-          "text": "A rest state after selling."
+          "text": "A sale forces one rest day before the next purchase, so buys read from the resting state only."
         }
       ]
     },
     {
       "name": "Rolling variables",
-      "text": "Only the previous day's states are needed, so constant space suffices.",
-      "subpatterns": []
+      "text": "Each day's states depend only on the previous day's, so three variables replace the full table.",
+      "subpatterns": [
+        {
+          "name": "Simultaneous update",
+          "text": "Save old values before overwriting so transitions use yesterday's states."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Brute",
-      "text": "Exponential."
+      "text": "Trying buy, sell or wait on every day explores exponentially many plans."
     },
     {
       "name": "State DP",
-      "text": "Three states."
+      "text": "Three states per day capture the cooldown rule in linear time."
     },
     {
       "name": "Rolling",
-      "text": "Constant space."
+      "text": "Keeping only yesterday's three values reduces memory to constant."
     }
   ]
 }

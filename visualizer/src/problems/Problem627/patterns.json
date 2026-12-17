@@ -4,23 +4,32 @@
   "patterns": [
     {
       "name": "CASE update",
-      "text": "Flip each value in one UPDATE with CASE.",
-      "subpatterns": []
+      "text": "Flip each value in one UPDATE with a CASE expression. Every row is rewritten based on its own current value.",
+      "subpatterns": [
+        {
+          "name": "Arithmetic trick",
+          "text": "Use a character code sum to flip without CASE."
+        }
+      ]
     },
     {
       "name": "Single statement",
-      "text": "Avoid temporary tables by swapping in place.",
+      "text": "Swap in place without temporary tables or SELECT. Doing it in one statement avoids a second update undoing the first.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Two updates",
-      "text": "Conflict."
+      "text": "Updating one value then the other merges them into the same value."
+    },
+    {
+      "name": "Placeholder value",
+      "text": "A three-step update via a temporary marker works but is clumsy."
     },
     {
       "name": "CASE update",
-      "text": "One statement."
+      "text": "One CASE-based UPDATE swaps correctly in a single statement."
     }
   ]
 }

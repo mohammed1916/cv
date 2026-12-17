@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3093",
+  "patterns": [
+    {
+      "name": "Reversed trie",
+      "text": "Insert every container word reversed so a common suffix becomes a common prefix path in the trie.",
+      "subpatterns": [
+        {
+          "name": "Best index per node",
+          "text": "Store at each node the index of the shortest word, breaking ties by smaller index."
+        }
+      ]
+    },
+    {
+      "name": "Query by walking",
+      "text": "Walk each reversed query down the trie as far as it matches and return the best index stored at the last node.",
+      "subpatterns": [
+        {
+          "name": "Root default",
+          "text": "The root holds the overall best word for queries sharing no suffix."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare each pair",
+      "text": "Checking every query against every word is too slow for large inputs."
+    },
+    {
+      "name": "Reverse to prefixes",
+      "text": "Reversing strings turns suffix questions into prefix questions suitable for a trie."
+    },
+    {
+      "name": "Store answers in nodes",
+      "text": "Keep the best candidate at each node so a query ends with a direct lookup."
+    }
+  ]
+}

@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Linear DP with wildcard",
-      "text": "Count options for single and pair decodings including star cases.",
-      "subpatterns": []
+      "text": "Count decodings ending at each position by combining a single-character step and a two-character step, where a star stands for any digit one to nine.",
+      "subpatterns": [
+        {
+          "name": "Single step count",
+          "text": "A star gives nine ways, zero gives none, and other digits give one."
+        },
+        {
+          "name": "Pair step count",
+          "text": "Count valid two-character codes for each combination of digit and star, such as a star after one giving nine."
+        }
+      ]
     },
     {
       "name": "Rolling variables",
-      "text": "Keep only last two DP values.",
-      "subpatterns": []
+      "text": "Each position depends only on the previous two counts, so keep two variables and apply the modulus each step.",
+      "subpatterns": [
+        {
+          "name": "Modular updates",
+          "text": "Large multiplicities from stars require reducing after every multiplication."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Exponential."
+      "text": "Branching on one or two characters at each position with stars expanding to many digits is exponential."
     },
     {
       "name": "Linear DP",
-      "text": "Ways."
+      "text": "Counting ways per prefix with explicit star cases gives linear time."
     },
     {
       "name": "Rolling variables",
-      "text": "Constant space."
+      "text": "Keeping only the last two values reduces memory to constant."
     }
   ]
 }

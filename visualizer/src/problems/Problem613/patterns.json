@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Sort and adjacent diff",
-      "text": "On a line, the closest pair is adjacent after sorting.",
-      "subpatterns": []
+      "text": "On a line, the closest pair is always adjacent after sorting. So only consecutive differences need examining.",
+      "subpatterns": [
+        {
+          "name": "Correlated next value",
+          "text": "Find the smallest larger value with a subquery if windows are unavailable."
+        }
+      ]
     },
     {
       "name": "Window LAG",
-      "text": "Use LAG over sorted values to get neighbour differences.",
-      "subpatterns": []
+      "text": "Use LAG over the values ordered ascending to get each value's predecessor. The minimum of the differences is the answer.",
+      "subpatterns": [
+        {
+          "name": "Ignore first row",
+          "text": "The first row's LAG is NULL and MIN skips it automatically."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Cross join",
-      "text": "All pairs."
+      "text": "Comparing all pairs works but is quadratic."
     },
     {
       "name": "Sort and diff",
-      "text": "Adjacent."
+      "text": "Sorting reveals that only neighbours can be closest."
     },
     {
       "name": "Window lag",
-      "text": "SQL."
+      "text": "LAG computes neighbour gaps in one ordered pass in SQL."
     }
   ]
 }

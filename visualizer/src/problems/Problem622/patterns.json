@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Ring buffer",
-      "text": "Use a fixed array with head index and size, wrapping by modulo.",
-      "subpatterns": []
+      "text": "Use a fixed array with a head index and size, wrapping indices by modulo. Enqueue writes at head plus size, dequeue advances head.",
+      "subpatterns": [
+        {
+          "name": "Tail from head",
+          "text": "Compute the tail as head plus size minus one modulo capacity."
+        }
+      ]
     },
     {
       "name": "Full vs empty",
-      "text": "Track the count to distinguish full from empty.",
-      "subpatterns": []
+      "text": "Track the element count to distinguish a full queue from an empty one. Head and tail alone are ambiguous when they coincide.",
+      "subpatterns": [
+        {
+          "name": "Spare slot alternative",
+          "text": "Leave one slot unused so full means tail is just behind head."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "List",
-      "text": "Shifts."
+      "text": "A dynamic list shifts elements on every dequeue, costing linear time."
     },
     {
       "name": "Ring buffer",
-      "text": "Indices."
+      "text": "Modular indices make enqueue and dequeue constant time."
     },
     {
       "name": "Full vs empty",
-      "text": "Count."
+      "text": "A size counter resolves the head-equals-tail ambiguity."
     }
   ]
 }

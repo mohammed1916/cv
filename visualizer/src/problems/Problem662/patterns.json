@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Heap-style indexing",
-      "text": "Give children positions 2i and 2i+1; width is last minus first index on a level.",
-      "subpatterns": []
+      "text": "Give each node a position where children of i are 2i and 2i+1, so a level's width is its last index minus its first index plus one, including missing nodes between them.",
+      "subpatterns": [
+        {
+          "name": "Level-order BFS",
+          "text": "Processing one level at a time makes the first and last indices easy to read."
+        }
+      ]
     },
     {
       "name": "Index normalisation",
-      "text": "Subtract the first index of each level to prevent overflow.",
-      "subpatterns": []
+      "text": "Subtract the first index of each level before computing children so positions stay small and do not overflow on deep, skewed trees.",
+      "subpatterns": [
+        {
+          "name": "DFS alternative",
+          "text": "A depth-first traversal can store the first index seen per depth and compare later nodes against it."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "BFS levels",
-      "text": "Width."
+      "text": "Count only real nodes per level, which misses the gaps that must be included in the width."
     },
     {
       "name": "Heap index",
-      "text": "Position."
+      "text": "Assign heap-style positions so gaps are measured between the leftmost and rightmost nodes."
     },
     {
       "name": "Normalise",
-      "text": "Avoid overflow."
+      "text": "Offset indices by each level's first position to avoid integer overflow on deep trees."
     }
   ]
 }

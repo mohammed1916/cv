@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3082",
+  "patterns": [
+    {
+      "name": "Subset-sum counting DP",
+      "text": "Count subsets reaching each sum up to k, which reveals how many subsequences contain a subset summing to k.",
+      "subpatterns": [
+        {
+          "name": "Contribution weighting",
+          "text": "A subset of size c summing to k lies inside 2 to the power of n minus c subsequences."
+        },
+        {
+          "name": "Halve instead of track size",
+          "text": "Multiplying by one half per chosen element avoids an extra size dimension."
+        }
+      ]
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Large counts are kept modulo a prime, using a modular inverse of two or equivalent doubling for skipped elements.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequence pairs",
+      "text": "Listing every subsequence and every subset of it is exponential twice over."
+    },
+    {
+      "name": "Count by subset contribution",
+      "text": "Swap the order: each target-sum subset contributes a power of two based on the elements left out."
+    },
+    {
+      "name": "Fold into one DP",
+      "text": "Let each element either join the subset or double the count by being optional outside it, giving an n times k table."
+    }
+  ]
+}

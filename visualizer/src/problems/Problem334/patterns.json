@@ -8,28 +8,37 @@
       "subpatterns": [
         {
           "name": "Two smallest",
-          "text": "Track first and second."
+          "text": "Update the first tracker on smaller values and the second on in-between values."
+        },
+        {
+          "name": "Strict comparisons",
+          "text": "Using less-or-equal updates prevents equal values from counting as increasing."
         }
       ]
     },
     {
       "name": "Greedy threshold",
-      "text": "Lower thresholds whenever possible so later elements have the best chance.",
-      "subpatterns": []
+      "text": "Lower thresholds whenever possible so later elements have the best chance to finish a triple.",
+      "subpatterns": [
+        {
+          "name": "Stale first value",
+          "text": "The first tracker may move after the second, yet the second still certifies a valid pair."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Cubic."
+      "name": "Check all triples",
+      "text": "Testing every triple is cubic and far too slow for large arrays."
     },
     {
-      "name": "Prefix and suffix",
-      "text": "Linear space."
+      "name": "Prefix min and suffix max",
+      "text": "Precomputing left minimums and right maximums gives linear time with extra arrays."
     },
     {
       "name": "Two trackers",
-      "text": "Constant space."
+      "text": "Maintaining two thresholds finds a triple in one pass with constant space."
     }
   ]
 }

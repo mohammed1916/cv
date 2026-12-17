@@ -4,23 +4,45 @@
   "patterns": [
     {
       "name": "Preorder serialization",
-      "text": "Emit the node value then recurse into children inside parentheses.",
-      "subpatterns": []
+      "text": "Emit the node value, then each child's encoding inside parentheses, in preorder. Recursion naturally mirrors the nested parenthesis structure.",
+      "subpatterns": [
+        {
+          "name": "Recursive concatenation",
+          "text": "Return the string for each subtree and join them at the parent."
+        },
+        {
+          "name": "Shared builder",
+          "text": "Append into one string builder to avoid quadratic copying."
+        }
+      ]
     },
     {
       "name": "Empty-child marker",
-      "text": "Keep an empty pair only when a missing left child precedes a right child.",
-      "subpatterns": []
+      "text": "Omit empty parentheses except when a left child is missing but a right child exists. Keeping that pair preserves which side the lone child belongs to.",
+      "subpatterns": [
+        {
+          "name": "Leaf shortcut",
+          "text": "A leaf emits only its value with no parentheses at all."
+        }
+      ]
     }
   ],
   "mastery": [
     {
+      "name": "Full parentheses",
+      "text": "Wrapping every child including nulls is unambiguous but produces many useless pairs."
+    },
+    {
       "name": "Recursive string",
-      "text": "Build."
+      "text": "Preorder recursion with parentheses per child produces the correct shape."
     },
     {
       "name": "Empty marker",
-      "text": "Missing left."
+      "text": "Dropping empty pairs except a missing left before a right child gives the minimal form."
+    },
+    {
+      "name": "Shared builder",
+      "text": "Appending into one buffer avoids repeated string copies on deep trees."
     }
   ]
 }

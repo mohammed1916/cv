@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Hierholzer's algorithm",
-      "text": "Walk edges greedily and append nodes on backtrack, then reverse.",
+      "text": "Walk edges greedily and append airports on backtrack, then reverse the collected route.",
       "subpatterns": [
         {
           "name": "Euler path",
-          "text": "Use every ticket once."
+          "text": "Every ticket is one edge that must be used exactly once."
+        },
+        {
+          "name": "Post-order append",
+          "text": "Adding airports after exhausting edges places dead ends correctly at the route's end."
         }
       ]
     },
     {
       "name": "Lexical order",
-      "text": "Keep destinations sorted so the smallest valid route is found first.",
-      "subpatterns": []
+      "text": "Keep destinations sorted so the smallest valid itinerary is found first.",
+      "subpatterns": [
+        {
+          "name": "Min-heap adjacency",
+          "text": "A heap or reverse-sorted list pops the smallest destination each time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Backtracking",
-      "text": "Slow."
+      "name": "Backtracking search",
+      "text": "Trying destinations in order and undoing dead ends is correct but can be slow."
     },
     {
-      "name": "Hierholzer",
-      "text": "Linear."
+      "name": "Sorted greedy walk",
+      "text": "Taking the smallest destination alone can strand unused tickets in a dead end."
     },
     {
-      "name": "Lexical order",
-      "text": "Sorted adjacency."
+      "name": "Hierholzer post-order",
+      "text": "Appending on backtrack and reversing fixes dead ends and uses each edge once."
     }
   ]
 }

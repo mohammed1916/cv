@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3149",
+  "patterns": [
+    {
+      "name": "Bitmask DP over permutations",
+      "text": "Treat the permutation as a cycle, fix zero first, and use dp over visited masks and the last chosen value.",
+      "subpatterns": [
+        {
+          "name": "Fix the first element",
+          "text": "The cyclic cost lets the permutation start at zero without loss."
+        },
+        {
+          "name": "Memoised recursion tree",
+          "text": "Recursion on (mask, last) caches the best remaining cost."
+        }
+      ]
+    },
+    {
+      "name": "Lexicographic reconstruction",
+      "text": "After computing costs, rebuild the permutation greedily choosing the smallest next value that keeps the optimal cost.",
+      "subpatterns": [
+        {
+          "name": "Forward-cost table",
+          "text": "Store cost-to-finish so forward greedy choices respect optimality."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all permutations",
+      "text": "Enumerating all n factorial orders is too slow even for small n."
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Sharing results across masks reduces the cost to n squared times 2^n."
+    },
+    {
+      "name": "Greedy rebuild",
+      "text": "Walking the table forward with smallest valid choices yields the lexicographically smallest answer."
+    }
+  ]
+}

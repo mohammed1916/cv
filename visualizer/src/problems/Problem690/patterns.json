@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Id lookup map",
-      "text": "Map ids to records for constant-time access.",
+      "text": "Map each employee id to its record so subordinates can be fetched in constant time.",
       "subpatterns": []
     },
     {
       "name": "DFS sum",
-      "text": "Add the importance of an employee and all reachable subordinates.",
-      "subpatterns": []
+      "text": "Total the importance of the target and recursively all subordinates, which form a tree so no visited set is required.",
+      "subpatterns": [
+        {
+          "name": "BFS alternative",
+          "text": "A queue-based traversal gives the same sum without recursion depth concerns."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Search list",
-      "text": "Slow."
+      "text": "Scanning the list to find each subordinate makes the traversal quadratic."
     },
     {
       "name": "Id map",
-      "text": "Lookup."
+      "text": "A hash map turns each lookup into constant time."
     },
     {
       "name": "DFS sum",
-      "text": "Total."
+      "text": "A single traversal from the target accumulates the full importance in linear time."
     }
   ]
 }

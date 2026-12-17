@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Arm length return",
-      "text": "Each call returns the longest same-value arm going down.",
-      "subpatterns": []
+      "text": "Each recursive call returns the longest downward path from the node whose values all equal the node's value.",
+      "subpatterns": [
+        {
+          "name": "Reset on value change",
+          "text": "A child arm counts only when the child's value matches, otherwise it contributes zero."
+        }
+      ]
     },
     {
       "name": "Combine at node",
-      "text": "Join left and right arms at the node to update the global best.",
+      "text": "The longest path through a node joins its matching left and right arms, updating a global best measured in edges.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check all paths",
-      "text": "Slow."
+      "text": "Starting a search at every node repeats work and is quadratic."
     },
     {
       "name": "Arm length",
-      "text": "Return."
+      "text": "Returning one-sided arm lengths lets each node reuse its children's results."
     },
     {
       "name": "Combine at node",
-      "text": "Best."
+      "text": "Adding left and right arms at each node captures paths that bend, in one post-order pass."
     }
   ]
 }

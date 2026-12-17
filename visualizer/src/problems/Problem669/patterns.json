@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "BST pruning recursion",
-      "text": "If a node is below the range, return its trimmed right side; if above, its trimmed left side.",
-      "subpatterns": []
+      "text": "If a node is below the range its whole left side is too, so return the trimmed right subtree; if it is above, return the trimmed left subtree.",
+      "subpatterns": [
+        {
+          "name": "Ordering prune",
+          "text": "The BST property lets one comparison discard an entire subtree."
+        }
+      ]
     },
     {
       "name": "Rebuild children",
-      "text": "Otherwise keep the node and trim both subtrees.",
-      "subpatterns": []
+      "text": "When the node lies inside the range, keep it and replace its left and right children with their own trimmed results.",
+      "subpatterns": [
+        {
+          "name": "In-place relinking",
+          "text": "Children pointers are reassigned rather than copying nodes."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Rebuild",
-      "text": "Copy."
+      "name": "Collect and rebuild",
+      "text": "Gather in-range values and build a new BST, losing the original structure."
     },
     {
       "name": "Pruning recursion",
-      "text": "Skip."
+      "text": "Use the BST order to skip out-of-range nodes along with one whole side."
     },
     {
       "name": "Rebuild children",
-      "text": "Attach."
+      "text": "Relink trimmed subtrees in place for linear time without extra nodes."
     }
   ]
 }

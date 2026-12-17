@@ -4,37 +4,51 @@
   "patterns": [
     {
       "name": "Level-order BFS over edits",
-      "text": "Explore strings by number of deletions so the first valid level gives the minimum removals.",
+      "text": "Explore strings by number of deletions so the first level that contains a valid string gives all answers with minimum removals.",
       "subpatterns": [
         {
           "name": "Minimum removals",
-          "text": "Count extra opens and closes first."
+          "text": "Stop expanding after the first level containing a valid string."
+        },
+        {
+          "name": "Visited set",
+          "text": "Skip strings already generated, since different deletion orders produce the same result."
         }
       ]
     },
     {
       "name": "Balance counter",
-      "text": "Track open minus close; a negative balance or leftover opens means the string is invalid.",
-      "subpatterns": []
+      "text": "Track open minus close while scanning; a negative balance or leftover opens means the string is invalid.",
+      "subpatterns": [
+        {
+          "name": "Extra counts",
+          "text": "A single scan yields how many unmatched closes and opens must be removed."
+        }
+      ]
     },
     {
       "name": "Pruned backtracking",
-      "text": "Precompute how many of each bracket must go, then skip duplicate choices while deleting.",
-      "subpatterns": []
+      "text": "Precompute how many of each bracket must go, then delete only those while skipping duplicate choices among equal adjacent characters.",
+      "subpatterns": [
+        {
+          "name": "Skip duplicates",
+          "text": "Removing the first of a run of identical brackets is enough to avoid repeated outputs."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "BFS levels",
-      "text": "Generate edits."
+      "text": "Generating every one-deletion edit level by level finds the minimum but creates many redundant strings."
     },
     {
       "name": "Counters",
-      "text": "Know how many to remove."
+      "text": "A balance scan tells exactly how many opens and closes to remove, bounding the search."
     },
     {
       "name": "Pruned backtracking",
-      "text": "Remove only needed."
+      "text": "Deleting only the required brackets and skipping equal neighbours produces each answer once with far less work."
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3105",
+  "patterns": [
+    {
+      "name": "Two running run lengths",
+      "text": "Track the current strictly increasing and strictly decreasing run lengths simultaneously and keep the best of either.",
+      "subpatterns": [
+        {
+          "name": "Reset on ties",
+          "text": "Equal neighbours reset both runs to one since strictness is broken."
+        }
+      ]
+    },
+    {
+      "name": "Linear scan with maximum tracking",
+      "text": "A single pass updating counters and a global maximum handles the whole array in linear time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Testing each subarray for monotonicity is quadratic but works for tiny arrays."
+    },
+    {
+      "name": "Separate passes",
+      "text": "Scanning once for increasing and once for decreasing runs gives a linear solution."
+    },
+    {
+      "name": "Merge into one pass",
+      "text": "Maintaining both counters together finds the answer in a single scan."
+    }
+  ]
+}

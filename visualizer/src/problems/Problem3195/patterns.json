@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3195",
+  "patterns": [
+    {
+      "name": "Bounding box scan",
+      "text": "Track the minimum and maximum row and column of all ones; the rectangle between them is the smallest cover.",
+      "subpatterns": [
+        {
+          "name": "Area from extents",
+          "text": "Area is the row span plus one times the column span plus one."
+        }
+      ]
+    },
+    {
+      "name": "Single pass",
+      "text": "Every cell is visited once, so the solution is linear in the grid size."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all rectangles",
+      "text": "Checking every rectangle is polynomial but slow."
+    },
+    {
+      "name": "Extremes define the cover",
+      "text": "Any covering rectangle must include the outermost ones."
+    },
+    {
+      "name": "Track four extents",
+      "text": "Update bounds while scanning and compute the area at the end."
+    }
+  ]
+}

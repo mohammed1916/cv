@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3053",
+  "patterns": [
+    {
+      "name": "Ordered CASE classification",
+      "text": "Use a CASE expression whose branches run in priority order so the invalid check comes first and equal-side checks follow.",
+      "subpatterns": [
+        {
+          "name": "Triangle inequality first",
+          "text": "Reject rows where any two sides do not sum to more than the third before classifying."
+        },
+        {
+          "name": "Equality cascade",
+          "text": "Test all three equal, then any two equal, and fall through to the scalene label."
+        }
+      ]
+    },
+    {
+      "name": "Row-wise predicate logic",
+      "text": "Each row is judged independently from its three columns, so no grouping or joins are needed."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Classify by equality only",
+      "text": "Checking equal sides alone mislabels impossible side lengths as triangles."
+    },
+    {
+      "name": "Add the inequality guard",
+      "text": "Placing the triangle inequality test first ensures invalid rows get their own label."
+    },
+    {
+      "name": "Single CASE expression",
+      "text": "Ordering all branches in one CASE yields exactly one correct label per row."
+    }
+  ]
+}

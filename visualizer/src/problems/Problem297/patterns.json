@@ -4,32 +4,42 @@
   "patterns": [
     {
       "name": "Preorder with null markers",
-      "text": "Record nulls so the shape is unambiguous.",
+      "text": "Write node values in preorder and emit a marker for every missing child so the exact shape can be recovered.",
       "subpatterns": [
         {
           "name": "Null markers",
-          "text": "Write a marker for missing children."
+          "text": "Without markers different shapes with the same values would serialise identically."
         }
       ]
     },
     {
       "name": "Recursive rebuild",
-      "text": "Consume tokens in the same order they were written.",
+      "text": "Read tokens in the same preorder they were written, creating a node and recursively building its left then right subtree.",
+      "subpatterns": [
+        {
+          "name": "Shared token cursor",
+          "text": "Use one iterator or index across all recursive calls so each token is consumed exactly once."
+        }
+      ]
+    },
+    {
+      "name": "Level-order alternative",
+      "text": "A breadth-first encoding with null markers also works and mirrors common tree display formats.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Level order",
-      "text": "Works too."
+      "text": "Breadth-first serialisation with nulls is a valid starting point and matches how trees are usually printed."
     },
     {
       "name": "Preorder",
-      "text": "With nulls."
+      "text": "Preorder with explicit null markers gives a compact unambiguous encoding through simple recursion."
     },
     {
       "name": "Recursive rebuild",
-      "text": "Consume tokens."
+      "text": "Consuming tokens in the same order with a shared cursor reconstructs the tree in linear time."
     }
   ]
 }

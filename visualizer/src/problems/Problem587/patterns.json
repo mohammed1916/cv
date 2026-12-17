@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Monotone chain hull",
-      "text": "Sort points and build lower and upper hulls with a stack.",
-      "subpatterns": []
+      "text": "Sort points by x then y and build lower and upper hulls with a stack, popping points that break the turn direction.",
+      "subpatterns": [
+        {
+          "name": "Deduplicate result",
+          "text": "Collinear points can enter both chains, so the final set removes repeats."
+        }
+      ]
     },
     {
       "name": "Cross product orientation",
-      "text": "Pop while the turn is clockwise, keeping collinear boundary points.",
+      "text": "Use the sign of the cross product to tell left turns from right turns, popping only strict clockwise turns so collinear fence points stay.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Gift wrapping",
-      "text": "Slow."
+      "text": "Wrapping around the points one edge at a time works but can take quadratic time."
     },
     {
       "name": "Cross product",
-      "text": "Orientation."
+      "text": "An orientation test decides turns exactly with integer arithmetic and no angles."
     },
     {
       "name": "Monotone chain",
-      "text": "Hull."
+      "text": "Sorting once and building two chains gives the hull, including collinear edge points, in n log n time."
     }
   ]
 }

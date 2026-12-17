@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3060",
+  "patterns": [
+    {
+      "name": "Consecutive session gap",
+      "text": "Compare each session to the user's next session using LEAD to measure the time between them.",
+      "subpatterns": [
+        {
+          "name": "Partitioned LEAD",
+          "text": "Partition by user and order by start time so each row sees the following session."
+        },
+        {
+          "name": "Same-type check",
+          "text": "Require both sessions to have the same type before checking the gap."
+        }
+      ]
+    },
+    {
+      "name": "Time difference threshold",
+      "text": "Compute the difference in hours between one session's end and the next session's start and keep users within the bound, deduplicating the result."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self-join all pairs",
+      "text": "Joining every session with every other session per user is quadratic and includes non-adjacent pairs."
+    },
+    {
+      "name": "Use LEAD for neighbours",
+      "text": "A window function pairs each session only with its successor."
+    },
+    {
+      "name": "Filter and deduplicate",
+      "text": "Applying the gap rule and selecting distinct users gives the final list."
+    }
+  ]
+}

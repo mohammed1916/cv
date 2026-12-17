@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Minimal repeats",
-      "text": "Repeat until length covers b, then try one extra copy.",
-      "subpatterns": []
+      "text": "Repeat a until its length is at least b's length; the answer, if any, is that count or one more.",
+      "subpatterns": [
+        {
+          "name": "Ceiling division",
+          "text": "The base count is ceil(len(b)/len(a)), computed directly."
+        }
+      ]
     },
     {
       "name": "Substring test",
-      "text": "Check containment after each candidate count.",
-      "subpatterns": []
+      "text": "Check whether b is contained in the repeated string for the two candidate counts, returning -1 if neither works.",
+      "subpatterns": [
+        {
+          "name": "Rolling hash alternative",
+          "text": "Rabin-Karp can replace the built-in containment for guaranteed linear time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Repeat until long",
-      "text": "Simple."
+      "text": "Appending copies indefinitely needs a stopping rule or it never terminates for impossible inputs."
     },
     {
       "name": "Minimal repeats",
-      "text": "Bound."
+      "text": "Any match must start inside the first copy, so one extra copy beyond the cover length is enough."
     },
     {
       "name": "Substring test",
-      "text": "Check."
+      "text": "Two containment checks decide the answer exactly."
     }
   ]
 }

@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Index map",
-      "text": "Store one list's strings with indices for O(1) lookups.",
-      "subpatterns": []
+      "text": "Store each string from one list with its index in a hash map for constant-time lookup while scanning the other list.",
+      "subpatterns": [
+        {
+          "name": "Early stop",
+          "text": "Once the current index alone exceeds the best sum, the scan can stop."
+        }
+      ]
     },
     {
       "name": "Track min sum with ties",
-      "text": "Reset the answer on a smaller sum, append on equal.",
+      "text": "When a smaller index sum appears reset the answer list, and when an equal sum appears append to it.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Compare pairs",
-      "text": "Quadratic."
+      "text": "Checking every pair of strings across both lists is quadratic."
     },
     {
       "name": "Index map",
-      "text": "Lookup."
+      "text": "Mapping one list lets each string from the other find its partner immediately."
     },
     {
       "name": "Min sum ties",
-      "text": "Collect."
+      "text": "Maintaining the best sum and a list of ties returns every string with the least index sum."
     }
   ]
 }

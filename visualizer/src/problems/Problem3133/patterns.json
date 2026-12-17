@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3133",
+  "patterns": [
+    {
+      "name": "Bit deposit into free positions",
+      "text": "All numbers must contain the bits of x, so the remaining choice lives only in the zero bits of x.",
+      "subpatterns": [
+        {
+          "name": "Write n-1 into zero bits",
+          "text": "Spread the binary digits of n-1 across the unset bit positions of x from low to high."
+        }
+      ]
+    },
+    {
+      "name": "Smallest strictly increasing sequence",
+      "text": "The minimal last element comes from taking the n smallest values that are supersets of x, which are counted in binary order.",
+      "subpatterns": [
+        {
+          "name": "Supersets in order",
+          "text": "The k-th superset of x equals x with k deposited into its free bits."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate step by step",
+      "text": "Repeatedly computing (cur+1) OR x is correct but takes n steps."
+    },
+    {
+      "name": "See the counting pattern",
+      "text": "The superset sequence counts in binary across the free bits of x."
+    },
+    {
+      "name": "Direct bit deposit",
+      "text": "Placing n-1 into the free bits yields the answer in logarithmic time."
+    }
+  ]
+}

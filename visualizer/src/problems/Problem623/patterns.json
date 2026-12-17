@@ -4,27 +4,36 @@
   "patterns": [
     {
       "name": "Depth-targeted BFS",
-      "text": "Walk to depth d-1 and splice in new nodes.",
-      "subpatterns": []
+      "text": "Walk level by level to depth d minus one, then splice in new nodes under every node there. Depth one is a special case where a new root is created.",
+      "subpatterns": [
+        {
+          "name": "New root case",
+          "text": "At depth one, the old tree becomes the left child of a new root."
+        },
+        {
+          "name": "DFS alternative",
+          "text": "Recurse with a depth counter and act when it reaches d minus one."
+        }
+      ]
     },
     {
       "name": "Rewire children",
-      "text": "New left node takes old left subtree, new right takes old right.",
+      "text": "The new left node takes the old left subtree and the new right node takes the old right subtree. Saving pointers before rewiring prevents losing them.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Depth."
+      "text": "A depth-tracking DFS finds parent level nodes naturally."
     },
     {
       "name": "BFS to depth",
-      "text": "Find level."
+      "text": "Level-order traversal stops exactly at the target layer."
     },
     {
       "name": "Rewire children",
-      "text": "Insert."
+      "text": "Inserting nodes while preserving old subtrees completes the change."
     }
   ]
 }

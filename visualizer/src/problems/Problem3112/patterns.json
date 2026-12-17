@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3112",
+  "patterns": [
+    {
+      "name": "Dijkstra with deadlines",
+      "text": "Run Dijkstra but only accept arrival at a node if it happens strictly before that node disappears.",
+      "subpatterns": [
+        {
+          "name": "Reject late relaxations",
+          "text": "A tentative distance at or after the deadline is discarded instead of pushed."
+        }
+      ]
+    },
+    {
+      "name": "Lazy priority queue",
+      "text": "Skip stale heap entries whose distance exceeds the best recorded value.",
+      "subpatterns": [
+        {
+          "name": "Unreachable marking",
+          "text": "Nodes never finalised report minus one."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Plain BFS",
+      "text": "Ignoring weights gives wrong times on weighted edges."
+    },
+    {
+      "name": "Standard Dijkstra",
+      "text": "Shortest arrival times are correct but may visit nodes after they vanish."
+    },
+    {
+      "name": "Deadline-aware relaxation",
+      "text": "Only relaxing to times before disappearance gives correct reachable times."
+    }
+  ]
+}

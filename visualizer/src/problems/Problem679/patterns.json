@@ -4,27 +4,40 @@
   "patterns": [
     {
       "name": "Pairwise reduction",
-      "text": "Pick two numbers, combine with each operator, and recurse on the smaller list.",
-      "subpatterns": []
+      "text": "Pick any two remaining numbers, replace them with the result of one operator, and recurse on the shorter list until one value remains.",
+      "subpatterns": [
+        {
+          "name": "Ordered pairs for non-commutative ops",
+          "text": "Try both a-b and b-a, and both divisions, because subtraction and division depend on order."
+        },
+        {
+          "name": "Skip division by zero",
+          "text": "Only divide when the divisor is not effectively zero to avoid invalid branches."
+        }
+      ]
     },
     {
       "name": "Float tolerance",
-      "text": "Compare with a small epsilon because division gives fractions.",
+      "text": "Division produces fractions, so compare the final value with 24 using a small epsilon instead of exact equality.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Permutations",
-      "text": "All."
+      "name": "Permute numbers and operators",
+      "text": "Enumerating orderings with fixed parentheses misses groupings like (a+b)*(c+d), so it is incomplete."
     },
     {
       "name": "Pairwise reduction",
-      "text": "Combine."
+      "text": "Combining any two numbers into one covers every bracket shape because each step is one binary operation."
+    },
+    {
+      "name": "Prune symmetric pairs",
+      "text": "Trying a+b and a*b only once per unordered pair cuts duplicated branches without losing answers."
     },
     {
       "name": "Float tolerance",
-      "text": "Division."
+      "text": "Using an epsilon comparison makes fractional intermediate results like 8/3 still reach 24 correctly."
     }
   ]
 }

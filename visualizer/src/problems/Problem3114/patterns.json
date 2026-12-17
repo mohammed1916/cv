@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3114",
+  "patterns": [
+    {
+      "name": "Greedy digit filling",
+      "text": "Fill each unknown position with the largest digit allowed by the clock rules and the neighbouring known digits.",
+      "subpatterns": [
+        {
+          "name": "Hour tens depends on units",
+          "text": "The first hour digit can be 1 only if the second is unknown or at most 1."
+        },
+        {
+          "name": "Minute tens limit",
+          "text": "The minute tens digit is at most 5."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate valid times",
+      "text": "Alternatively scan times from 11:59 downward and return the first that matches the pattern.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all replacements",
+      "text": "Brute force over digit choices works for four positions but is clumsy."
+    },
+    {
+      "name": "Scan times downward",
+      "text": "Iterating valid times from latest gives a simple correct match."
+    },
+    {
+      "name": "Position-wise greedy",
+      "text": "Choosing the largest legal digit per slot with dependency rules gives constant time."
+    }
+  ]
+}

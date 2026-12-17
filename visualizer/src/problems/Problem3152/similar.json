@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3152",
+  "similar": [
+    {
+      "number": 3151,
+      "title": "Special Array I",
+      "relation": "variation_of",
+      "pattern": "whole-array parity check extended to range queries"
+    }
+  ]
+}

@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Reachable range",
-      "text": "Track the smallest sum not yet coverable; any value up to it extends the range.",
+      "text": "Track the smallest sum not yet coverable; any array value up to it extends the covered range.",
       "subpatterns": [
         {
-          "name": "Reachable range",
-          "text": "Track sums covered so far."
+          "name": "Covered prefix",
+          "text": "All sums from one up to miss minus one can already be formed."
+        },
+        {
+          "name": "Sorted consumption",
+          "text": "Values are consumed in order while they do not exceed the missing sum."
         }
       ]
     },
     {
       "name": "Greedy patch",
-      "text": "When stuck, add the missing value itself, doubling the covered range.",
-      "subpatterns": []
+      "text": "When stuck, add the missing value itself, which doubles the covered range at minimum cost.",
+      "subpatterns": [
+        {
+          "name": "Doubling growth",
+          "text": "Each patch at least doubles coverage, so patches are logarithmic in n."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Exponential."
+      "name": "Try subsets",
+      "text": "Checking which sums subsets can form is exponential and cannot choose patches well."
     },
     {
-      "name": "Reachable range",
-      "text": "Greedy."
+      "name": "Track covered range",
+      "text": "Maintaining the first unreachable sum summarises all subset sums in one number."
     },
     {
-      "name": "Patch",
-      "text": "Add the gap value."
+      "name": "Patch the gap",
+      "text": "Adding the missing value whenever the next element is too large is provably optimal."
     }
   ]
 }

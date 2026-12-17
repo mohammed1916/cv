@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3150",
+  "patterns": [
+    {
+      "name": "Row filtering with string functions",
+      "text": "Compute measures per tweet such as length and counts of mentions and hashtags, then filter invalid rows.",
+      "subpatterns": [
+        {
+          "name": "Count by length difference",
+          "text": "Count a character as length minus length after removing it."
+        }
+      ]
+    },
+    {
+      "name": "Combined conditions and ordering",
+      "text": "Combine the rules with OR so any violation marks the tweet, then order the result by id.",
+      "subpatterns": [
+        {
+          "name": "Separate predicates",
+          "text": "Write each limit as its own predicate for clarity."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Single rule filter",
+      "text": "Checking only length misses tweets that break the mention or hashtag limits."
+    },
+    {
+      "name": "Count tokens with REPLACE",
+      "text": "Length differences count symbols without regular expressions."
+    },
+    {
+      "name": "Combine with OR",
+      "text": "Joining all predicates catches every invalid tweet in one query."
+    }
+  ]
+}

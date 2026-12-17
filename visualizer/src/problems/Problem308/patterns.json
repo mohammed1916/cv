@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "2D Fenwick tree",
-      "text": "Nest lowbit loops over rows and columns for logarithmic updates and prefix sums.",
+      "text": "Nest lowbit loops over rows and columns so point updates and prefix sums run in log-squared time.",
       "subpatterns": [
         {
           "name": "2D Fenwick",
-          "text": "Update and query in two dimensions."
+          "text": "Apply the delta between new and old value at every affected row and column node."
         }
       ]
     },
     {
       "name": "Inclusion-exclusion",
       "text": "Combine four prefix queries to get any rectangle sum.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Corner padding",
+          "text": "One-based indexing makes the corner subtraction safe at the edges."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Naive",
-      "text": "Slow."
+      "text": "Updating a cell is cheap but summing a rectangle costs its area every time."
     },
     {
       "name": "Row Fenwick",
-      "text": "Linear rows."
+      "text": "A Fenwick tree per row gives logarithmic updates but queries still scan every row."
     },
     {
       "name": "2D Fenwick",
-      "text": "Log squared."
+      "text": "Nesting the tree over both axes makes updates and queries log-squared."
     }
   ]
 }

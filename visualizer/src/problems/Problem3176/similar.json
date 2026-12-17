@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3176",
+  "similar": [
+    {
+      "number": 3177,
+      "title": "Find the Maximum Length of a Good Subsequence II",
+      "relation": "variation_of",
+      "pattern": "same DP with larger limits"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "subsequence DP over previous element"
+    }
+  ]
+}

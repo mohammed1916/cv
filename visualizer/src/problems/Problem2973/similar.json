@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2973",
+  "similar": [
+    {
+      "number": 628,
+      "title": "Maximum Product of Three Numbers",
+      "relation": "similar_to",
+      "pattern": "top three and bottom two values"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3186",
+  "patterns": [
+    {
+      "name": "Sorted distinct values DP",
+      "text": "Group equal damages into total value, sort distinct values, and choose a subset where chosen values differ by more than two.",
+      "subpatterns": [
+        {
+          "name": "Binary search previous compatible",
+          "text": "Find the latest distinct value at most v minus 3 to extend from."
+        },
+        {
+          "name": "Pointer for compatibility",
+          "text": "Since values are sorted, a moving pointer can replace the binary search."
+        }
+      ]
+    },
+    {
+      "name": "Frequency aggregation",
+      "text": "Casting one damage value allows all equal values, so each distinct value contributes value times its count."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Enumerating subsets of distinct values is exponential."
+    },
+    {
+      "name": "Aggregate equal damages",
+      "text": "Combining duplicates turns the problem into a weighted choice over distinct values."
+    },
+    {
+      "name": "Take-or-skip DP",
+      "text": "For each distinct value take its total plus the best compatible earlier state or skip it."
+    }
+  ]
+}

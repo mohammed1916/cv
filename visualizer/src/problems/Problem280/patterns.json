@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Local swap",
-      "text": "Swap a neighbour whenever the alternating condition fails at an index.",
+      "text": "Scan once and swap with the next element whenever the required up-down relation fails at the current index.",
       "subpatterns": [
         {
           "name": "Local swap",
-          "text": "Swap when a pair breaks the wiggle rule."
+          "text": "Even indices should not exceed the next value and odd indices should not be below it."
         }
       ]
     },
     {
       "name": "Single pass",
-      "text": "Fixing one pair never breaks the previous one.",
-      "subpatterns": []
+      "text": "A swap that fixes the current pair keeps the previous pair valid, so one left-to-right pass suffices.",
+      "subpatterns": [
+        {
+          "name": "In-place order",
+          "text": "No extra array is needed because every fix is a swap of neighbours."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort and swap",
-      "text": "n log n."
+      "text": "Sorting and swapping adjacent pairs produces a wiggle order but costs n log n."
     },
     {
       "name": "Local swap",
-      "text": "Linear."
+      "text": "Fixing each adjacent pair greedily achieves the order without sorting."
     },
     {
       "name": "Single pass",
-      "text": "In place."
+      "text": "Seeing that a swap never breaks the earlier pair proves one pass is enough."
     }
   ]
 }

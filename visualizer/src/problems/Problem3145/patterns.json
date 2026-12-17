@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "number": "3145",
+  "patterns": [
+    {
+      "name": "Counting set bits in a prefix of integers",
+      "text": "The big array concatenates powers of two from each integer, so its length up to n is the total number of set bits from 1 to n.",
+      "subpatterns": [
+        {
+          "name": "Per-bit counting",
+          "text": "Count how often each bit position is set among numbers up to n with a cycle formula."
+        }
+      ]
+    },
+    {
+      "name": "Binary search for position",
+      "text": "Find the integer containing a given index by binary searching on the cumulative set-bit count.",
+      "subpatterns": [
+        {
+          "name": "Partial last number",
+          "text": "Take only the lowest needed set bits of the boundary integer."
+        }
+      ]
+    },
+    {
+      "name": "Exponent sums with modular power",
+      "text": "Products of powers of two become sums of exponents, so compute total exponent and apply fast modular exponentiation.",
+      "subpatterns": [
+        {
+          "name": "Prefix difference",
+          "text": "Answer a range as the exponent sum to the right end minus the sum before the left end."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the array",
+      "text": "Materialising the big array is impossible at the given index scale."
+    },
+    {
+      "name": "Count bits up to n",
+      "text": "A per-bit formula gives the array length contributed by all integers up to n."
+    },
+    {
+      "name": "Binary search and exponent sums",
+      "text": "Locating indices by binary search and summing exponents answers each query in polylog time."
+    }
+  ]
+}

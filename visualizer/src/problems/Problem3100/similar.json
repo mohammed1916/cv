@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3100",
+  "similar": [
+    {
+      "number": 1518,
+      "title": "Water Bottles",
+      "relation": "variation_of",
+      "pattern": "Simulating exchange of empty bottles"
+    }
+  ]
+}

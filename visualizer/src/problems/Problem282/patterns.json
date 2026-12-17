@@ -4,37 +4,42 @@
   "patterns": [
     {
       "name": "Backtracking over splits",
-      "text": "Choose each operand length and operator recursively.",
+      "text": "Recursively choose the length of the next operand and the operator placed before it, evaluating as you go.",
       "subpatterns": [
         {
           "name": "Track last term",
-          "text": "Undo the last term for multiplication."
+          "text": "Remember the last added term so multiplication can undo and rescale it."
         }
       ]
     },
     {
       "name": "Track last term",
-      "text": "Keep the last multiplied term to undo it when applying *.",
-      "subpatterns": []
+      "text": "Keep the last multiplied term so applying * can subtract it and add it times the new operand, respecting precedence.",
+      "subpatterns": [
+        {
+          "name": "Negative last term",
+          "text": "After subtraction the last term is negative, so multiplication keeps the sign."
+        }
+      ]
     },
     {
       "name": "Leading zero rule",
-      "text": "Operands with a leading zero must be single digits.",
+      "text": "Operands with a leading zero are only valid as the single digit zero.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Evaluate each expression",
-      "text": "Slow."
+      "text": "Building every expression string and evaluating it afterwards repeats parsing work."
     },
     {
       "name": "Backtracking",
-      "text": "Build expressions."
+      "text": "Backtracking builds expressions incrementally and prunes nothing invalid yet."
     },
     {
       "name": "Last term",
-      "text": "Handle precedence inline."
+      "text": "Tracking the running value and last term handles precedence inline without parsing."
     }
   ]
 }

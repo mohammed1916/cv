@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Stack of scores",
-      "text": "Push values and pop to cancel or combine recent entries.",
-      "subpatterns": []
+      "text": "Push each new score and use the top entries to cancel the last score, double it or add the previous two.",
+      "subpatterns": [
+        {
+          "name": "Peek two from top",
+          "text": "The sum operation reads the two most recent valid scores without removing them."
+        }
+      ]
     },
     {
       "name": "Final sum",
-      "text": "Total the stack contents at the end.",
+      "text": "After all operations, the answer is the sum of the scores still on the stack, and an empty stack gives zero.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Array."
+      "name": "Simulate on a list",
+      "text": "A plain list with deletions works but invalidation must always affect the latest kept score."
     },
     {
       "name": "Stack",
-      "text": "Scores."
+      "text": "A stack exactly models that every operation only touches the most recent valid scores."
     },
     {
-      "name": "Sum",
-      "text": "Final."
+      "name": "Sum at end",
+      "text": "Summing the remaining stack after processing gives the total in one final linear pass."
     }
   ]
 }

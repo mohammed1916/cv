@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Row signature",
-      "text": "Rows can be compared as strings so identical rows are counted quickly.",
-      "subpatterns": []
+      "text": "Represent each row as a string so identical rows can be counted in a map and compared in constant time.",
+      "subpatterns": [
+        {
+          "name": "Signature counts",
+          "text": "Store how many times each row pattern occurs to test the required number of matching rows."
+        }
+      ]
     },
     {
       "name": "Column count check",
-      "text": "A column qualifies when its black count equals the target and all its black rows share one signature.",
-      "subpatterns": []
+      "text": "A column qualifies when its black count equals the target and every row holding a black cell there has the same signature appearing exactly target times.",
+      "subpatterns": [
+        {
+          "name": "First black row reference",
+          "text": "Comparing against the signature of the first black row in a column avoids comparing all pairs."
+        },
+        {
+          "name": "Count whole column",
+          "text": "A qualifying column contributes all of its black cells at once."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check each pixel",
-      "text": "Slow."
+      "text": "Testing both rules for every black cell by rescanning rows is slow and repetitive."
     },
     {
       "name": "Column count",
-      "text": "Must equal N."
+      "text": "Precounting rows and columns filters out cells whose counts do not equal the target."
     },
     {
       "name": "Row signature",
-      "text": "Rows must match."
+      "text": "Grouping identical rows by signature confirms the matching-row rule without pairwise row comparisons."
     }
   ]
 }

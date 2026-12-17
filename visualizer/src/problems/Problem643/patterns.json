@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Fixed sliding window",
-      "text": "Slide a window of size k updating the sum in O(1).",
-      "subpatterns": []
+      "text": "Slide a window of length k across the array, adding the entering element and subtracting the leaving one.",
+      "subpatterns": [
+        {
+          "name": "Initial window",
+          "text": "Sum the first k elements before sliding."
+        }
+      ]
     },
     {
       "name": "Track maximum",
-      "text": "Record the best sum and divide once.",
-      "subpatterns": []
+      "text": "Keep the best window sum seen and divide by k only once at the end.",
+      "subpatterns": [
+        {
+          "name": "Negative values",
+          "text": "Initialise the best from the first window, not zero, since sums may be negative."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Each window",
-      "text": "Slow."
+      "text": "Recomputing each window's sum from scratch costs O(n*k)."
     },
     {
       "name": "Sliding window",
-      "text": "Linear."
+      "text": "Updating the sum in constant time per shift gives a linear pass."
     }
   ]
 }

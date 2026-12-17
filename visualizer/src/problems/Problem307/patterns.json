@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Fenwick tree",
-      "text": "Point updates and prefix queries both run in logarithmic time using lowbit jumps.",
+      "text": "Point updates and prefix queries both run in logarithmic time by jumping with the lowest set bit.",
       "subpatterns": [
         {
           "name": "Fenwick tree",
-          "text": "Prefix sums with updates."
+          "text": "Store deltas so an update adds the difference between new and old values."
+        },
+        {
+          "name": "Range by subtraction",
+          "text": "A range sum is two prefix queries subtracted."
         }
       ]
     },
     {
       "name": "Segment tree",
-      "text": "Each node keeps its segment sum; updates and queries walk one root-to-leaf path.",
-      "subpatterns": []
+      "text": "Each node keeps its segment's sum; updates and queries walk one root-to-leaf path or a few covering nodes.",
+      "subpatterns": [
+        {
+          "name": "Iterative layout",
+          "text": "A bottom-up array-based tree avoids recursion overhead."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recompute",
-      "text": "Linear updates."
+      "text": "Summing ranges directly makes queries linear, while a static prefix array makes updates linear."
     },
     {
       "name": "Fenwick",
-      "text": "Log updates."
+      "text": "A binary indexed tree balances both operations at logarithmic time with tiny code."
     },
     {
       "name": "Segment tree",
-      "text": "Alternative."
+      "text": "A segment tree achieves the same bounds and extends to other range operations like minimum."
     }
   ]
 }

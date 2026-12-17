@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3135",
+  "similar": [
+    {
+      "number": 718,
+      "title": "Maximum Length of Repeated Subarray",
+      "relation": "similar_to",
+      "pattern": "longest common contiguous block"
+    }
+  ]
+}

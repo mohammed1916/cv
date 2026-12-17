@@ -4,32 +4,42 @@
   "patterns": [
     {
       "name": "Running window sum",
-      "text": "Add the incoming value and subtract the one leaving the window.",
+      "text": "Add each incoming value and subtract the value leaving the window so the average costs constant time.",
       "subpatterns": [
         {
           "name": "Running sum",
-          "text": "Add new and subtract expired."
+          "text": "Only the new value and the expired value change the sum."
         }
       ]
     },
     {
       "name": "Queue buffer",
-      "text": "A queue holds exactly the current window values.",
+      "text": "A queue holds exactly the current window values, so the oldest value is known when it must leave.",
+      "subpatterns": [
+        {
+          "name": "Circular array",
+          "text": "A fixed-size ring buffer with a moving head avoids queue allocation."
+        }
+      ]
+    },
+    {
+      "name": "Partial window",
+      "text": "Before the window fills, divide by the number of values seen rather than the window size.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Recompute",
-      "text": "Linear."
+      "name": "Recompute each time",
+      "text": "Summing the whole window on every call costs time proportional to the window size."
     },
     {
       "name": "Queue buffer",
-      "text": "Window."
+      "text": "Keeping the window in a queue makes it clear which value expires next."
     },
     {
       "name": "Running sum",
-      "text": "Constant."
+      "text": "Maintaining the sum incrementally gives constant time per call, dividing by the current count."
     }
   ]
 }

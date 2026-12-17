@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3113",
+  "patterns": [
+    {
+      "name": "Monotonic decreasing stack",
+      "text": "Keep a stack of values with counts; pop smaller values since they can no longer be a maximum boundary for later elements.",
+      "subpatterns": [
+        {
+          "name": "Equal value counting",
+          "text": "When the top equals the current value, its count gives the number of valid left boundaries."
+        }
+      ]
+    },
+    {
+      "name": "Counting pairs of equal boundaries",
+      "text": "Each element contributes one for itself plus the number of earlier equal values not blocked by a larger value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Testing both ends and the maximum for each subarray is cubic or quadratic."
+    },
+    {
+      "name": "Fix the right end",
+      "text": "For each right end, count earlier equal values with no larger value between."
+    },
+    {
+      "name": "Monotonic stack with counts",
+      "text": "Popping smaller values and counting equals answers each right end in amortised constant time."
+    }
+  ]
+}

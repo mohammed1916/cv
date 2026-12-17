@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3188",
+  "similar": [
+    {
+      "number": 3182,
+      "title": "Find Top Scoring Students",
+      "relation": "variation_of",
+      "pattern": "simpler all-A requirement"
+    }
+  ]
+}

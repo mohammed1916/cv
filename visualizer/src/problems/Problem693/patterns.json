@@ -4,27 +4,27 @@
   "patterns": [
     {
       "name": "Shift xor trick",
-      "text": "n xor (n>>1) is all ones exactly for alternating bits.",
+      "text": "n xor (n >> 1) produces all ones exactly when adjacent bits always differ.",
       "subpatterns": []
     },
     {
       "name": "Power of two test",
-      "text": "Check x & (x+1) == 0 for an all-ones value.",
+      "text": "A value x is all ones when x & (x + 1) equals zero, which finishes the check in constant time.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Check bits",
-      "text": "Loop."
+      "text": "Looping over bits and comparing each with the previous one works in logarithmic time."
     },
     {
       "name": "Shift xor",
-      "text": "Trick."
+      "text": "Xoring with a shifted copy marks every differing adjacent pair as a one bit."
     },
     {
       "name": "Power test",
-      "text": "All ones."
+      "text": "Testing for an all-ones result with x & (x+1) avoids any loop."
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3063",
+  "patterns": [
+    {
+      "name": "Frequency counting by hash map",
+      "text": "Traverse the list once and count how often each value appears in a hash map.",
+      "subpatterns": [
+        {
+          "name": "Counter during traversal",
+          "text": "Increment the count of each node value while walking the list."
+        }
+      ]
+    },
+    {
+      "name": "Building an output list",
+      "text": "Create a new linked list whose nodes hold the collected counts, using a dummy head to simplify appends."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count with a map",
+      "text": "One traversal collects frequency for every distinct value."
+    },
+    {
+      "name": "Emit counts",
+      "text": "Iterating the map values gives the frequencies to output."
+    },
+    {
+      "name": "Dummy head construction",
+      "text": "Appending to a dummy head builds the result list without special-casing the first node."
+    }
+  ]
+}

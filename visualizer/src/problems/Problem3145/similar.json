@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3145",
+  "similar": [
+    {
+      "number": 3007,
+      "title": "Maximum Number That Sum of the Prices Is Less Than or Equal to K",
+      "relation": "similar_to",
+      "pattern": "count set bits over a range of integers"
+    }
+  ]
+}

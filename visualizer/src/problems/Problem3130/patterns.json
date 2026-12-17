@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3130",
+  "patterns": [
+    {
+      "name": "Dynamic programming on counts and last bit",
+      "text": "Count arrays by zeros used, ones used and the final bit, building each from shorter prefixes.",
+      "subpatterns": [
+        {
+          "name": "Bottom-up table",
+          "text": "Fill dp[i][j][b] iteratively to avoid recursion depth at large sizes."
+        },
+        {
+          "name": "Base runs",
+          "text": "Initialise pure-zero and pure-one prefixes only up to the limit length."
+        }
+      ]
+    },
+    {
+      "name": "Run-limit correction by subtraction",
+      "text": "Subtract the count of arrays whose final limit+1 elements are identical so no run exceeds the limit.",
+      "subpatterns": [
+        {
+          "name": "Modular subtraction",
+          "text": "Add the modulus before taking the remainder to keep values non-negative."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Track run length in state",
+      "text": "Storing the current run length is correct but too slow for the larger bounds."
+    },
+    {
+      "name": "Sum over last run length",
+      "text": "Summing over possible last-run lengths is cleaner yet still costs an extra factor."
+    },
+    {
+      "name": "Constant-time correction",
+      "text": "Using one subtraction per state yields quadratic time that fits the larger constraints."
+    }
+  ]
+}

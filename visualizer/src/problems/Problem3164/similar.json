@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3164",
+  "similar": [
+    {
+      "number": 3162,
+      "title": "Find the Number of Good Pairs I",
+      "relation": "variation_of",
+      "pattern": "same count with large arrays needing a frequency approach"
+    }
+  ]
+}

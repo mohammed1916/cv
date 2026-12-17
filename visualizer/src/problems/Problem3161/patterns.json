@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3161",
+  "patterns": [
+    {
+      "name": "Largest gap with a segment tree",
+      "text": "Store for each obstacle position the gap to the previous obstacle and maintain range maxima so a prefix maximum gap can be queried quickly.",
+      "subpatterns": [
+        {
+          "name": "Point update on insertion",
+          "text": "Inserting an obstacle splits one gap, so update the new point and its successor's gap in the tree."
+        },
+        {
+          "name": "Prefix query plus tail",
+          "text": "The usable gap before x is the tree maximum up to the last obstacle before x combined with the distance from that obstacle to x."
+        }
+      ]
+    },
+    {
+      "name": "Ordered set of obstacles",
+      "text": "Keep obstacle positions in a sorted structure to find the predecessor and successor of any coordinate in logarithmic time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Offline reverse processing",
+      "text": "Alternatively insert all obstacles first and process queries backwards, turning insertions into deletions that merge gaps.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan obstacles per query",
+      "text": "Checking all gaps up to x for each query is quadratic over many queries."
+    },
+    {
+      "name": "Sorted obstacle set",
+      "text": "Finding neighbours quickly lets each insertion update only the gaps it affects."
+    },
+    {
+      "name": "Segment tree of gaps",
+      "text": "Range maximum over gaps keyed by position answers each placement query in logarithmic time."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "number": "3200",
+  "patterns": [
+    {
+      "name": "Greedy row simulation",
+      "text": "Build rows of size 1, 2, 3 and so on, alternating colours, until the needed colour runs out.",
+      "subpatterns": [
+        {
+          "name": "Two starting colours",
+          "text": "Try both choices of the first row's colour and keep the taller triangle."
+        }
+      ]
+    },
+    {
+      "name": "Closed form by parity sums",
+      "text": "Odd rows sum to a square and even rows to a pronic number, so heights can also be found with square roots."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate one start",
+      "text": "Build rows greedily from one colour, which can miss a better start."
+    },
+    {
+      "name": "Try both starts",
+      "text": "Simulate with each colour first and take the maximum."
+    }
+  ]
+}

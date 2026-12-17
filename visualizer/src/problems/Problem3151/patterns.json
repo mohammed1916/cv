@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3151",
+  "patterns": [
+    {
+      "name": "Adjacent pair scan",
+      "text": "Walk the array once and compare each element with its neighbour, failing as soon as two neighbours share the same parity.",
+      "subpatterns": [
+        {
+          "name": "Parity via low bit",
+          "text": "Two numbers share parity exactly when the lowest bit of their XOR is zero."
+        }
+      ]
+    },
+    {
+      "name": "Trivial-size handling",
+      "text": "A single element has no neighbours, so the check must return true without entering the loop.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every pair",
+      "text": "Checking all pairs of positions works but repeats far more comparisons than the property needs."
+    },
+    {
+      "name": "Only neighbours matter",
+      "text": "The alternating property is local, so a single pass over adjacent pairs is sufficient and linear."
+    }
+  ]
+}

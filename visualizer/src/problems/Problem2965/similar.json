@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2965",
+  "similar": [
+    {
+      "number": 645,
+      "title": "Set Mismatch",
+      "relation": "variation_of",
+      "pattern": "find duplicated and missing number"
+    }
+  ]
+}

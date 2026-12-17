@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2974",
+  "patterns": [
+    {
+      "name": "Sort then swap pairs",
+      "text": "Sort the numbers and output each consecutive pair in reversed order, which reproduces the game of removing the two minimums alternately.",
+      "subpatterns": [
+        {
+          "name": "Pairwise swap",
+          "text": "After sorting, swapping elements 0 and 1, 2 and 3, and so on gives the result in place."
+        }
+      ]
+    },
+    {
+      "name": "Min-heap simulation",
+      "text": "A priority queue can simulate the rounds directly by popping two minimums per round and appending them in the opposite order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Literal simulation",
+      "text": "Repeatedly searching for minimums is quadratic."
+    },
+    {
+      "name": "Heap simulation",
+      "text": "A min-heap reduces each removal to logarithmic time."
+    },
+    {
+      "name": "Sort and swap",
+      "text": "Seeing that rounds consume sorted pairs lets one sort and swap pass produce the answer."
+    }
+  ]
+}

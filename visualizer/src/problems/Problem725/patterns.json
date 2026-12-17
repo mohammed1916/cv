@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Length then divide",
-      "text": "Count nodes, then give each part a base size plus one for the first remainder parts.",
-      "subpatterns": []
+      "text": "Count nodes, then give each of k parts the base size n // k, plus one for the first n % k parts.",
+      "subpatterns": [
+        {
+          "name": "More parts than nodes",
+          "text": "When k exceeds the length, the trailing parts are simply empty lists."
+        }
+      ]
     },
     {
       "name": "Cut and detach",
-      "text": "Walk each part's size and break the next pointer.",
+      "text": "Walk each part's size and set the last node's next pointer to null to split the list in place.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Count length",
-      "text": "First measure the list."
+      "text": "Measuring the list first is required because part sizes depend on the total."
     },
     {
       "name": "Divide evenly",
-      "text": "Each part gets the quotient, the first few get one extra."
+      "text": "Quotient plus remainder distribution keeps sizes within one and larger parts first."
     },
     {
-      "name": "Cut links",
-      "text": "Detach each part from the next as you go."
+      "name": "Cut in place",
+      "text": "Detaching at each boundary produces the parts without copying nodes."
     }
   ]
 }

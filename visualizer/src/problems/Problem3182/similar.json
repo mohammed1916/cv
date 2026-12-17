@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3182",
+  "similar": [
+    {
+      "number": 3188,
+      "title": "Find Top Scoring Students II",
+      "relation": "variation_of",
+      "pattern": "stricter grade conditions"
+    }
+  ]
+}

@@ -4,27 +4,42 @@
   "patterns": [
     {
       "name": "Eight-neighbour count",
-      "text": "Count mines around a cell to decide between a digit and an empty reveal.",
-      "subpatterns": []
+      "text": "Count mines among the eight neighbours of a revealed cell to decide between showing a digit and an empty reveal.",
+      "subpatterns": [
+        {
+          "name": "Bounds check",
+          "text": "Neighbours outside the board are skipped."
+        }
+      ]
     },
     {
       "name": "Flood reveal",
-      "text": "Recursively reveal neighbours only from cells with zero adjacent mines.",
+      "text": "Reveal neighbours recursively or with a queue, but only continue from cells with zero adjacent mines.",
+      "subpatterns": [
+        {
+          "name": "Mark before enqueue",
+          "text": "Marking a cell revealed when it is queued prevents duplicates."
+        }
+      ]
+    },
+    {
+      "name": "Clicked mine",
+      "text": "Clicking a mine ends the game by marking it, with no further reveal.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Reveal single cell",
-      "text": "Incomplete."
+      "name": "Reveal one cell",
+      "text": "Revealing only the clicked cell misses the cascade required for empty regions."
     },
     {
       "name": "Count neighbours",
-      "text": "Mines nearby."
+      "text": "Counting adjacent mines decides whether a cell shows a digit or opens further."
     },
     {
-      "name": "Flood reveal",
-      "text": "Expand empties."
+      "name": "Flood fill",
+      "text": "DFS or BFS from zero-count cells reveals the whole region while digit cells stop the spread."
     }
   ]
 }

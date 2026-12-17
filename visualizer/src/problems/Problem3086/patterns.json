@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3086",
+  "patterns": [
+    {
+      "name": "Free versus paid ones",
+      "text": "Ones at or beside the standing index cost little, created ones cost two moves each, and remaining ones must be dragged along the array.",
+      "subpatterns": [
+        {
+          "name": "Created ones first",
+          "text": "Use the allowed changes when that is cheaper than pulling a distant one."
+        }
+      ]
+    },
+    {
+      "name": "Median gathering with prefix sums",
+      "text": "For a fixed number of existing ones, the cheapest group is a window of consecutive ones whose cost is minimised around its median.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums of positions",
+          "text": "Window cost to the median is computed in constant time from prefix sums."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each standing index",
+      "text": "Trying every position and every collection order is far too slow."
+    },
+    {
+      "name": "Split by source",
+      "text": "Separate ones created by changes, costing two each, from existing ones that must be moved."
+    },
+    {
+      "name": "Window of existing ones",
+      "text": "Choose how many existing ones to use and slide a window, pricing it by distance to its median."
+    },
+    {
+      "name": "Prefix-sum costs",
+      "text": "Evaluate each window in constant time so the whole search is linear."
+    }
+  ]
+}

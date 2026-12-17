@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3199",
+  "similar": [
+    {
+      "number": 2425,
+      "title": "Bitwise XOR of All Pairings",
+      "relation": "similar_to",
+      "pattern": "XOR parity reasoning"
+    }
+  ]
+}

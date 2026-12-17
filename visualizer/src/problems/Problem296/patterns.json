@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Separable dimensions",
-      "text": "Manhattan distance splits into independent row and column sums.",
+      "text": "Manhattan distance is the sum of row distance and column distance, so the best row and best column can be chosen independently.",
       "subpatterns": [
         {
           "name": "Median per axis",
-          "text": "Rows and columns are independent."
+          "text": "Collect all people's rows and columns separately and optimise each list on its own."
         }
       ]
     },
     {
       "name": "Median optimum",
-      "text": "The median minimizes the sum of absolute deviations.",
-      "subpatterns": []
+      "text": "The sum of absolute deviations is minimised at the median, so the meeting row and column are the medians.",
+      "subpatterns": [
+        {
+          "name": "Sorted collection",
+          "text": "Scanning rows in order and columns in order yields both lists already sorted without an extra sort."
+        },
+        {
+          "name": "Two-pointer sum",
+          "text": "Summing outer-minus-inner pairs from both ends gives the total distance without computing the median explicitly."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try every cell",
-      "text": "Slow."
+      "text": "Evaluating total distance from every grid cell multiplies grid size by the number of people."
     },
     {
       "name": "Separable",
-      "text": "Each axis alone."
+      "text": "Splitting distance into row and column parts reduces the problem to two one-dimensional ones."
     },
     {
       "name": "Median",
-      "text": "Optimal point."
+      "text": "Choosing the median on each axis gives the optimum directly in linear time after collection."
     }
   ]
 }

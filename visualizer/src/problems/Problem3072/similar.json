@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3072",
+  "similar": [
+    {
+      "number": 3069,
+      "title": "Distribute Elements Into Two Arrays I",
+      "relation": "variation_of",
+      "pattern": "simpler last-element comparison"
+    },
+    {
+      "number": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "relation": "similar_to",
+      "pattern": "Fenwick tree counting of greater values"
+    }
+  ]
+}

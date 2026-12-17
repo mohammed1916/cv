@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3171",
+  "similar": [
+    {
+      "number": 1521,
+      "title": "Find a Value of a Mysterious Function Closest to Target",
+      "relation": "similar_to",
+      "pattern": "few distinct bitwise results over subarrays ending at a point"
+    },
+    {
+      "number": 898,
+      "title": "Bitwise ORs of Subarrays",
+      "relation": "similar_to",
+      "pattern": "set of OR values for subarrays ending at each index"
+    }
+  ]
+}

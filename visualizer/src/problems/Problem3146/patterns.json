@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "3146",
+  "patterns": [
+    {
+      "name": "Index lookup by character",
+      "text": "Record each character's position in one string so its position in the other can be compared instantly.",
+      "subpatterns": [
+        {
+          "name": "Fixed-size array",
+          "text": "Use a 26-slot array since characters are lowercase and unique."
+        }
+      ]
+    },
+    {
+      "name": "Sum of absolute differences",
+      "text": "Add the absolute difference of the two positions for every character.",
+      "subpatterns": [
+        {
+          "name": "Single pass over t",
+          "text": "Iterate the second string and look up positions from the first."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search for each character",
+      "text": "Finding each character with a linear search is quadratic."
+    },
+    {
+      "name": "Precompute positions",
+      "text": "A position table turns each lookup into constant time for a linear total."
+    }
+  ]
+}

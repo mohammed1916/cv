@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3095",
+  "patterns": [
+    {
+      "name": "Brute-force OR scan",
+      "text": "For each start index, extend right while accumulating OR and stop at the first length reaching k.",
+      "subpatterns": [
+        {
+          "name": "Early stop",
+          "text": "OR only grows, so the first qualifying end is the shortest for that start."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic OR",
+      "text": "Bitwise OR never decreases as a subarray grows, which justifies stopping early and enables the sliding window in the larger version.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays from scratch",
+      "text": "Recomputing OR for each subarray is cubic."
+    },
+    {
+      "name": "Accumulate per start",
+      "text": "Extend from each start with a running OR, which is quadratic and fine for small limits."
+    },
+    {
+      "name": "Stop at first success",
+      "text": "Break as soon as the OR meets k because longer subarrays from that start are not shorter."
+    }
+  ]
+}

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "2D prefix sums",
-      "text": "Each cell stores the sum of the rectangle from the origin to it.",
+      "text": "Each cell stores the sum of the rectangle from the origin to it, built from its top, left and diagonal neighbours.",
       "subpatterns": [
         {
           "name": "2D prefix",
-          "text": "Rectangle sums from four corners."
+          "text": "Pad with an extra zero row and column so edge rectangles need no special cases."
         }
       ]
     },
     {
       "name": "Inclusion-exclusion",
-      "text": "Region sum equals the big corner minus two strips plus the doubly removed corner.",
-      "subpatterns": []
+      "text": "A region sum equals the big corner minus the strip above and the strip to the left, plus the corner removed twice.",
+      "subpatterns": [
+        {
+          "name": "Four corners",
+          "text": "Every query reads exactly four prefix values."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sum per query",
-      "text": "Slow."
+      "text": "Summing every cell inside the rectangle costs its area per query."
     },
     {
       "name": "Row prefixes",
-      "text": "Linear per query."
+      "text": "Prefix sums per row reduce each query to linear in its height."
     },
     {
       "name": "2D prefix",
-      "text": "Constant."
+      "text": "A full two-dimensional prefix table answers each query in constant time."
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3129",
+  "similar": [
+    {
+      "number": 3130,
+      "title": "Find All Possible Stable Binary Arrays II",
+      "relation": "variation_of",
+      "pattern": "same counting DP with larger limits"
+    }
+  ]
+}

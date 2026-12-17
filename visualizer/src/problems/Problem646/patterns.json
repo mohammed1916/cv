@@ -4,23 +4,33 @@
   "patterns": [
     {
       "name": "Sort by end",
-      "text": "Greedily take the pair ending earliest.",
-      "subpatterns": []
+      "text": "Sort the pairs by second element and greedily take each pair whose start is after the last taken end.",
+      "subpatterns": [
+        {
+          "name": "Strict comparison",
+          "text": "A pair can follow only if its start is strictly greater than the previous end."
+        }
+      ]
     },
     {
       "name": "Interval scheduling",
-      "text": "Maximum non-overlapping set via earliest finish.",
-      "subpatterns": []
+      "text": "This is the classic maximum non-overlapping set, where finishing earliest leaves the most room for later pairs.",
+      "subpatterns": [
+        {
+          "name": "LIS-style DP alternative",
+          "text": "Sorting by start and computing the longest chain ending at each pair also works in quadratic time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "DP",
-      "text": "Quadratic."
+      "text": "A longest-chain DP over pairs sorted by start is correct but quadratic."
     },
     {
       "name": "Sort by end",
-      "text": "Greedy."
+      "text": "The earliest-finish greedy gives the optimum in O(n log n)."
     }
   ]
 }

@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Step simulation",
-      "text": "Advance minute by minute and accept the first time built from allowed digits.",
-      "subpatterns": []
+      "text": "Advance the clock one minute at a time with wraparound and accept the first time whose digits all come from the original set.",
+      "subpatterns": [
+        {
+          "name": "Minutes-of-day arithmetic",
+          "text": "Convert to total minutes modulo 1440 so wrapping past midnight is automatic."
+        }
+      ]
     },
     {
       "name": "Digit set check",
-      "text": "Precompute the allowed digit set for fast validation.",
+      "text": "Store the allowed digits in a set so each candidate time is validated in constant time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Enumerate digit combinations",
+      "text": "Alternatively build all valid times from the four allowed digits and pick the one with the smallest positive forward gap.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
-      "name": "Generate times",
-      "text": "Brute."
+      "name": "Generate all times",
+      "text": "Building every HH:MM from the digits works but requires care with validity and wraparound distance."
     },
     {
       "name": "Step simulation",
-      "text": "Minute."
+      "text": "Walking forward minute by minute naturally finds the nearest later time within at most 1440 steps."
     },
     {
-      "name": "Digit check",
-      "text": "Valid."
+      "name": "Digit set check",
+      "text": "A precomputed digit set makes each step's validity test cheap and simple."
     }
   ]
 }

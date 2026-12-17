@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "UNION ALL both sides",
-      "text": "Treat each undirected edge as two directed rows before counting.",
-      "subpatterns": []
+      "text": "Treat each accepted friendship as two rows, one per person, before counting friends.",
+      "subpatterns": [
+        {
+          "name": "Keep duplicates",
+          "text": "UNION ALL must be used so each person's rows are not collapsed."
+        }
+      ]
     },
     {
       "name": "Top by count",
-      "text": "Order the grouped counts descending and take the first row.",
+      "text": "Group the combined ids, order counts descending and take the first row.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Count requests",
-      "text": "One side."
+      "text": "Counting only requesters or accepters misses half of each person's friendships."
     },
     {
       "name": "Union all",
-      "text": "Both sides."
+      "text": "Stacking both columns counts every friendship for both participants."
     },
     {
       "name": "Top count",
-      "text": "Order."
+      "text": "Sorting grouped counts and limiting to one row returns the person with the most friends."
     }
   ]
 }

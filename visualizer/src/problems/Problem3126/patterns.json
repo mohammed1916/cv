@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3126",
+  "patterns": [
+    {
+      "name": "Pair start and stop events",
+      "text": "Each start event is matched with the next stop event on the same server using a window function such as LEAD ordered by time.",
+      "subpatterns": [
+        {
+          "name": "LEAD over server partition",
+          "text": "Partition by server id and order by timestamp so the following row is the matching stop."
+        },
+        {
+          "name": "Filter to start rows",
+          "text": "Keep only rows whose status is start after attaching the next timestamp."
+        }
+      ]
+    },
+    {
+      "name": "Aggregate durations into whole days",
+      "text": "Sum all running intervals in seconds and convert to complete days by integer division, discarding partial days.",
+      "subpatterns": [
+        {
+          "name": "Floor of total seconds",
+          "text": "Divide the summed seconds by 86400 and round down to report full days only."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self-join every start to stops",
+      "text": "Joining each start to all later stops works but needs a minimum per start, which is clumsy and slow."
+    },
+    {
+      "name": "Use LEAD for the next event",
+      "text": "A window function pairs each start with its immediate successor in a single ordered pass."
+    },
+    {
+      "name": "Sum then floor to days",
+      "text": "Adding all durations first and flooring once avoids losing time from rounding each interval separately."
+    }
+  ]
+}

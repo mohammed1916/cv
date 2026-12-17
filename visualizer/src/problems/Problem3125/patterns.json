@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3125",
+  "patterns": [
+    {
+      "name": "Highest set bit",
+      "text": "The AND of 0..n reaches zero only after crossing below the highest power of two in n, so the answer is that power minus one.",
+      "subpatterns": [
+        {
+          "name": "Bit length",
+          "text": "Compute the bit length of n to find its top power of two."
+        }
+      ]
+    },
+    {
+      "name": "Range AND reasoning",
+      "text": "A consecutive range ANDs to zero once it includes a number and its predecessor differing in the top bit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate downward",
+      "text": "ANDing from n downward until zero is linear in n."
+    },
+    {
+      "name": "Spot the power-of-two boundary",
+      "text": "The first number with a lower top bit zeros the AND."
+    },
+    {
+      "name": "Closed form",
+      "text": "Return two to the bit length minus one, minus one."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3191",
+  "similar": [
+    {
+      "number": 3192,
+      "title": "Minimum Operations to Make Binary Array Elements Equal to One II",
+      "relation": "variation_of",
+      "pattern": "flip suffix instead of window"
+    },
+    {
+      "number": 995,
+      "title": "Minimum Number of K Consecutive Bit Flips",
+      "relation": "variation_of",
+      "pattern": "greedy fixed-window flips"
+    }
+  ]
+}

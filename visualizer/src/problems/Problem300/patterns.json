@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Quadratic DP",
-      "text": "dp[i] is one plus the best dp[j] for smaller earlier values.",
+      "text": "Let dp[i] be the longest increasing subsequence ending at i, equal to one plus the best dp[j] over earlier smaller values.",
       "subpatterns": [
         {
-          "name": "Tails array",
-          "text": "Smallest tail for each length."
+          "name": "Ending-at-index state",
+          "text": "Fixing the last element makes the extension rule a simple comparison with earlier values."
         }
       ]
     },
     {
       "name": "Patience tails",
-      "text": "Keep the smallest tail per length and binary-search placement.",
-      "subpatterns": []
+      "text": "Keep the smallest possible tail for each subsequence length and binary-search where each new value goes.",
+      "subpatterns": [
+        {
+          "name": "Tails array",
+          "text": "The tails list stays sorted, so a lower-bound search finds which tail to replace."
+        },
+        {
+          "name": "Replace not append",
+          "text": "Replacing a larger tail keeps future options open without changing the current best length."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Recursion",
-      "text": "Exponential."
+      "text": "Trying include-or-skip for every element explores exponentially many subsequences."
     },
     {
       "name": "Quadratic DP",
-      "text": "Each end."
+      "text": "Storing the best length ending at each index cuts the work to quadratic time."
     },
     {
       "name": "Patience tails",
-      "text": "n log n."
+      "text": "Maintaining the sorted tails array with binary search gives n log n time."
     }
   ]
 }

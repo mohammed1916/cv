@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Union-find",
-      "text": "Start with n components and decrement on each successful union.",
+      "text": "Start with n components and decrement the count on each union that joins two different sets.",
       "subpatterns": [
         {
-          "name": "Union-find",
-          "text": "Merge edges into components."
+          "name": "Path compression",
+          "text": "Pointing nodes directly to their root keeps later finds nearly constant time."
+        },
+        {
+          "name": "Union by size",
+          "text": "Attaching the smaller tree under the larger keeps trees shallow."
         }
       ]
     },
     {
       "name": "DFS sweep",
-      "text": "Start a traversal from each unvisited node and count the starts.",
-      "subpatterns": []
+      "text": "Start a traversal from each unvisited node and count how many traversals were started.",
+      "subpatterns": [
+        {
+          "name": "Adjacency list",
+          "text": "Building neighbour lists first makes each traversal linear in its component size."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "DFS per node",
-      "text": "Works."
+      "name": "Search between pairs",
+      "text": "Testing connectivity for every node pair repeats traversals and wastes time."
     },
     {
       "name": "DFS sweep",
-      "text": "Linear."
+      "text": "One traversal per unvisited node counts components in linear time overall."
     },
     {
-      "name": "Union-find",
-      "text": "Alternative."
+      "name": "Union-find on edges",
+      "text": "Processing edges with union-find counts components without building an adjacency list."
     }
   ]
 }

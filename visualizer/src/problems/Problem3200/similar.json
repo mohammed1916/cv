@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3200",
+  "similar": [
+    {
+      "number": 441,
+      "title": "Arranging Coins",
+      "relation": "similar_to",
+      "pattern": "build rows of increasing size"
+    }
+  ]
+}

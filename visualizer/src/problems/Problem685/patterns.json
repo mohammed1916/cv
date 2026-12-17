@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Two-parent detection",
-      "text": "Find a node with two parents and keep both candidate edges.",
-      "subpatterns": []
+      "text": "In a directed graph the extra edge either gives some node two parents or creates a cycle, so first look for a node with in-degree two.",
+      "subpatterns": [
+        {
+          "name": "Keep both candidate edges",
+          "text": "Record the earlier and later parent edges as the two candidates to remove."
+        }
+      ]
     },
     {
       "name": "Union-find with skip",
-      "text": "Run union-find skipping one candidate to decide which edge to drop.",
-      "subpatterns": []
+      "text": "Run union-find while ignoring the later candidate; if a cycle still appears the earlier candidate is the culprit, otherwise the later one is.",
+      "subpatterns": [
+        {
+          "name": "No two-parent case",
+          "text": "Without a double parent, the answer is simply the edge that closes the cycle."
+        },
+        {
+          "name": "Root ignoring direction",
+          "text": "Union-find tracks undirected connectivity, which suffices once parent conflicts are handled."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Undirected approach",
-      "text": "Fails."
+      "text": "Reusing the undirected cycle trick fails because a node with two parents may not form a cycle."
     },
     {
       "name": "Two parents",
-      "text": "Detect."
+      "text": "Detecting the in-degree-two node narrows the removable edge to two candidates."
     },
     {
       "name": "Union-find skip",
-      "text": "Test."
+      "text": "Testing connectivity with one candidate skipped decides which of the three cases applies."
     }
   ]
 }

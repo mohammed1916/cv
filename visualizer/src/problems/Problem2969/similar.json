@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2969",
+  "similar": [
+    {
+      "number": 2944,
+      "title": "Minimum Number of Coins for Fruits",
+      "relation": "variation_of",
+      "pattern": "same DP at larger scale"
+    },
+    {
+      "number": 239,
+      "title": "Sliding Window Maximum",
+      "relation": "similar_to",
+      "pattern": "monotonic deque over a moving range"
+    }
+  ]
+}

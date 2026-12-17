@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Paired recursion",
-      "text": "Recurse on both trees at once, summing overlapping nodes.",
-      "subpatterns": []
+      "text": "Recurse on both trees at once, summing values where both nodes exist. Each call returns the merged subtree root.",
+      "subpatterns": [
+        {
+          "name": "Iterative stack",
+          "text": "Push node pairs onto a stack to avoid deep recursion."
+        }
+      ]
     },
     {
       "name": "Reuse subtrees",
-      "text": "When one side is missing, return the other subtree directly.",
-      "subpatterns": []
+      "text": "When one side is missing, return the other subtree directly instead of copying it. This saves work proportional to the unmatched part.",
+      "subpatterns": [
+        {
+          "name": "In-place merge",
+          "text": "Write sums into the first tree to avoid allocating new nodes."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "New tree",
-      "text": "Copy."
+      "text": "Copying both trees into a fresh one is correct but allocates every node."
     },
     {
       "name": "Paired recursion",
-      "text": "Merge."
+      "text": "Walking both trees together merges overlapping nodes."
     },
     {
       "name": "Reuse subtrees",
-      "text": "Save work."
+      "text": "Returning the lone subtree directly skips copying unmatched parts."
     }
   ]
 }

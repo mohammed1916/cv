@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Height plus global best",
-      "text": "Return height upward while updating the best left+right height sum at every node.",
-      "subpatterns": []
+      "text": "Return each subtree height upward while updating the best left height plus right height seen at any node.",
+      "subpatterns": [
+        {
+          "name": "Edges versus nodes",
+          "text": "The diameter counts edges, so it equals the sum of the two child heights."
+        }
+      ]
     },
     {
       "name": "Post-order traversal",
-      "text": "Children are solved before their parent combines them.",
+      "text": "Children are solved before their parent combines them, so each node is processed once.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Height per node",
-      "text": "Quadratic."
+      "text": "Recomputing heights separately for every node repeats work and costs quadratic time."
     },
     {
       "name": "Post-order",
-      "text": "Compute heights once."
+      "text": "Computing heights bottom-up returns each height once to its parent."
     },
     {
       "name": "Global best",
-      "text": "Update diameter."
+      "text": "Updating a shared maximum at every node captures paths that do not pass through the root."
     }
   ]
 }

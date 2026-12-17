@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3092",
+  "patterns": [
+    {
+      "name": "Frequency map updates",
+      "text": "Keep a running count per ID and update it by the signed change at each step.",
+      "subpatterns": [
+        {
+          "name": "Count of counts",
+          "text": "A sorted multiset of frequencies gives the current maximum directly."
+        }
+      ]
+    },
+    {
+      "name": "Lazy max-heap",
+      "text": "Push each new frequency with its ID and discard heap tops whose stored frequency no longer matches the map.",
+      "subpatterns": [
+        {
+          "name": "Stale entry check",
+          "text": "Compare the heap top with the live count before trusting it."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan all IDs",
+      "text": "Finding the maximum frequency by scanning every ID after each step is too slow."
+    },
+    {
+      "name": "Maintain counts",
+      "text": "Update one ID's frequency per step in a hash map."
+    },
+    {
+      "name": "Heap with lazy removal",
+      "text": "Use a max-heap and pop outdated entries so each answer is quick in amortised terms."
+    }
+  ]
+}

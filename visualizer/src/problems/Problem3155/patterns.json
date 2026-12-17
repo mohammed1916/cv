@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3155",
+  "patterns": [
+    {
+      "name": "Per-server arithmetic bound",
+      "text": "Each data center is solved independently by finding the largest number of upgrades whose cost can be paid by the budget plus money from selling the remaining servers.",
+      "subpatterns": [
+        {
+          "name": "Linear inequality",
+          "text": "Upgrading x servers is affordable when x times the upgrade price is at most budget plus (count minus x) times the sell price, which rearranges to a closed form for x."
+        }
+      ]
+    },
+    {
+      "name": "Clamping the result",
+      "text": "The formula's value must be capped at the server count so that no more servers are upgraded than exist.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every upgrade count",
+      "text": "Testing each possible number of upgrades works but is linear in the server count per center."
+    },
+    {
+      "name": "Binary search on x",
+      "text": "Affordability is monotone in x, so a binary search finds the largest feasible count in logarithmic time."
+    },
+    {
+      "name": "Solve the inequality",
+      "text": "Rearranging the affordability condition gives x directly with one division, followed by a clamp to the count."
+    }
+  ]
+}

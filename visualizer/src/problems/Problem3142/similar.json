@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3142",
+  "similar": [
+    {
+      "number": 766,
+      "title": "Toeplitz Matrix",
+      "relation": "similar_to",
+      "pattern": "compare each cell with an adjacent neighbour"
+    }
+  ]
+}

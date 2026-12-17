@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Sign marking",
-      "text": "Negate values at seen indices to find the duplicate and missing one.",
-      "subpatterns": []
+      "text": "Use each value as an index and flip that slot negative; a slot already negative reveals the duplicate and a slot left positive reveals the missing number.",
+      "subpatterns": [
+        {
+          "name": "Second pass for missing",
+          "text": "After marking, the index still positive is the missing value."
+        }
+      ]
     },
     {
       "name": "Sum equations",
-      "text": "Use sum and sum of squares differences.",
-      "subpatterns": []
+      "text": "Compare the actual sum and sum of squares with the expected ones to get two equations in the duplicate and missing values.",
+      "subpatterns": [
+        {
+          "name": "Difference and sum",
+          "text": "The sum difference gives dup minus missing and the squares difference divided by it gives dup plus missing."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Sort",
-      "text": "Slow."
+      "text": "Sorting and scanning neighbours finds both values but costs O(n log n)."
     },
     {
       "name": "Sign marking",
-      "text": "Duplicate."
+      "text": "Marking slots in place finds both values in linear time with no extra memory."
     },
     {
       "name": "Sum equations",
-      "text": "Math."
+      "text": "Two arithmetic identities solve for the pair directly without modifying the input."
     }
   ]
 }

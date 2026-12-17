@@ -4,37 +4,47 @@
   "patterns": [
     {
       "name": "Frequency count",
-      "text": "Count occurrences with a hash map first.",
+      "text": "Count occurrences of each value with a hash map before choosing the top k.",
       "subpatterns": [
         {
           "name": "Bucket by count",
-          "text": "Index buckets by frequency."
+          "text": "Index buckets by frequency so values are grouped by how often they appear."
         }
       ]
     },
     {
       "name": "Bucket by frequency",
-      "text": "Index buckets by count and read from the highest down.",
-      "subpatterns": []
+      "text": "Frequencies are at most n, so an array of buckets indexed by count can be read from the highest index down.",
+      "subpatterns": [
+        {
+          "name": "Stop at k",
+          "text": "Stop collecting once k values have been gathered."
+        }
+      ]
     },
     {
       "name": "Size-k heap",
-      "text": "Keep a min-heap of k entries, evicting the least frequent.",
-      "subpatterns": []
+      "text": "Keep a min-heap of at most k entries keyed by frequency, evicting the least frequent when it grows too large.",
+      "subpatterns": [
+        {
+          "name": "Quickselect alternative",
+          "text": "Partitioning unique values by frequency finds the top k in average linear time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "n log n."
+      "name": "Sort by frequency",
+      "text": "Counting and sorting all distinct values works in n log n time."
     },
     {
-      "name": "Heap",
-      "text": "n log k."
+      "name": "Size-k heap",
+      "text": "A min-heap of size k reduces the cost to n log k."
     },
     {
-      "name": "Buckets",
-      "text": "Linear."
+      "name": "Bucket sort",
+      "text": "Bucketing by frequency gives a linear-time solution since counts are bounded by n."
     }
   ]
 }

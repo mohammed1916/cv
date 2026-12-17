@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3108",
+  "similar": [
+    {
+      "number": 1697,
+      "title": "Checking Existence of Edge Length Limited Paths",
+      "relation": "similar_to",
+      "pattern": "union-find over graph components"
+    },
+    {
+      "number": 1971,
+      "title": "Find if Path Exists in Graph",
+      "relation": "similar_to",
+      "pattern": "connected components"
+    }
+  ]
+}

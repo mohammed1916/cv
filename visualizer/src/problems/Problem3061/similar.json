@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3061",
+  "similar": [
+    {
+      "number": 42,
+      "title": "Trapping Rain Water",
+      "relation": "variation_of",
+      "pattern": "water above each bar bounded by both side maxima"
+    }
+  ]
+}

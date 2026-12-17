@@ -4,27 +4,32 @@
   "patterns": [
     {
       "name": "Running extremes",
-      "text": "Keep the global min and max seen from previous arrays only.",
-      "subpatterns": []
+      "text": "Keep the global minimum and maximum seen across previous arrays only. Each array is sorted, so its ends are its own extremes.",
+      "subpatterns": [
+        {
+          "name": "Use array ends",
+          "text": "Only the first and last elements of each array matter."
+        }
+      ]
     },
     {
       "name": "Exclude same array",
-      "text": "Compare current array ends against earlier extremes before updating.",
+      "text": "Compare the current array's ends against earlier extremes before updating them. This guarantees the two values come from different arrays.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Pairs of arrays",
-      "text": "Quadratic."
+      "text": "Comparing every pair of arrays is quadratic."
     },
     {
       "name": "Running extremes",
-      "text": "Linear."
+      "text": "Tracking the best min and max so far gives a linear scan."
     },
     {
       "name": "Exclude same",
-      "text": "Order."
+      "text": "Comparing before updating enforces the different-arrays rule."
     }
   ]
 }

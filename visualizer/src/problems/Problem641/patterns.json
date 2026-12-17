@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Ring buffer both ends",
-      "text": "Move front and rear indices with modulo on both sides.",
-      "subpatterns": []
+      "text": "Store elements in a fixed array and move the front and rear indices with modulo arithmetic so both ends wrap around.",
+      "subpatterns": [
+        {
+          "name": "Front moves backward",
+          "text": "Inserting at the front decrements the front index modulo capacity."
+        },
+        {
+          "name": "Rear moves forward",
+          "text": "Inserting at the rear writes at the rear index then advances it."
+        }
+      ]
     },
     {
       "name": "Size tracking",
-      "text": "Keep a count for full and empty checks.",
-      "subpatterns": []
+      "text": "Keep an explicit element count so emptiness and fullness are unambiguous even when the indices coincide.",
+      "subpatterns": [
+        {
+          "name": "Guarded operations",
+          "text": "Reject inserts when full and deletes or peeks when empty."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "List",
-      "text": "Shifts."
+      "text": "A dynamic list with front insertions shifts every element and costs linear time."
     },
     {
       "name": "Ring buffer",
-      "text": "Ends."
+      "text": "A circular array makes every end operation constant time."
     },
     {
       "name": "Size tracking",
-      "text": "Simple."
+      "text": "A separate counter resolves the ambiguity between full and empty buffers."
     }
   ]
 }

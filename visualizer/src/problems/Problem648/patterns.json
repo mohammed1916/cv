@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Trie shortest root",
-      "text": "Walk the trie and stop at the first word end.",
-      "subpatterns": []
+      "text": "Insert all roots into a trie, then walk each word through it and stop at the first node marking a root end.",
+      "subpatterns": [
+        {
+          "name": "Keep word if no root",
+          "text": "If the walk falls off the trie, the original word stays."
+        }
+      ]
     },
     {
       "name": "Prefix set",
-      "text": "Alternatively test prefixes in increasing length against a set.",
-      "subpatterns": []
+      "text": "Store the roots in a hash set and test the word's prefixes in increasing length, taking the first match.",
+      "subpatterns": [
+        {
+          "name": "Length bound",
+          "text": "Only prefixes up to the longest root length need checking."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check each root",
-      "text": "Slow."
+      "text": "Comparing every root against every word is slow when both lists are large."
     },
     {
       "name": "Prefix set",
-      "text": "Lengths."
+      "text": "Hashing prefixes by increasing length finds the shortest root directly."
     },
     {
       "name": "Trie",
-      "text": "Shortest root."
+      "text": "A trie walks each word once and stops at the shortest root without rebuilding substrings."
     }
   ]
 }

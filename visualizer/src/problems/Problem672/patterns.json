@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Pattern collapse",
-      "text": "Only the first few bulbs determine the full state, so reduce n to at most 3.",
-      "subpatterns": []
+      "text": "The four button actions repeat with period six, and the first three bulbs determine all others, so n can be reduced to at most 3.",
+      "subpatterns": [
+        {
+          "name": "Small-state enumeration",
+          "text": "With three bulbs there are at most eight states, which is easy to list."
+        }
+      ]
     },
     {
       "name": "Operation parity",
-      "text": "Each button only matters by odd or even usage, so few distinct outcomes exist.",
-      "subpatterns": []
+      "text": "Pressing a button twice cancels, so only whether each button is used an odd or even number of times matters, subject to the total press count.",
+      "subpatterns": [
+        {
+          "name": "Feasible parity masks",
+          "text": "A mask is reachable if its popcount has the same parity as presses and does not exceed them."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate",
-      "text": "Exponential."
+      "text": "Try every press sequence, which grows exponentially with the number of presses."
     },
     {
       "name": "Pattern collapse",
-      "text": "Few lights."
+      "text": "Reduce the light count to three since the rest repeat."
     },
     {
       "name": "Parity",
-      "text": "Operations."
+      "text": "Enumerate sixteen parity masks and count distinct resulting states."
     }
   ]
 }

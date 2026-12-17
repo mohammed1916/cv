@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "number": "3177",
+  "patterns": [
+    {
+      "name": "DP keyed by value with per-layer maximum",
+      "text": "Replace the scan over earlier indices with a hash map from value to best length plus a running best per change layer.",
+      "subpatterns": [
+        {
+          "name": "Same-value extension",
+          "text": "Extending from the same value costs no change, so look up the map entry for the current value."
+        },
+        {
+          "name": "Global layer best",
+          "text": "Extending from any value with one change uses the best length recorded in the previous change layer."
+        }
+      ]
+    },
+    {
+      "name": "Layer update order",
+      "text": "Process change counts from high to low for each element so updates of the current element are not reused within the same step."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Index-pair DP",
+      "text": "The version I approach compares every earlier index and is too slow for large arrays."
+    },
+    {
+      "name": "Hash map per change count",
+      "text": "Keying states by value lets matching extensions be found in constant time."
+    },
+    {
+      "name": "Running best per layer",
+      "text": "Keeping the best of each layer turns a changing extension into one lookup, giving O(n times k) time."
+    }
+  ]
+}

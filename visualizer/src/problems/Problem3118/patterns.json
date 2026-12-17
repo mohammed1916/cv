@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3118",
+  "patterns": [
+    {
+      "name": "Date filtering by weekday",
+      "text": "Select purchases made on Fridays in the target month using weekday and date functions.",
+      "subpatterns": [
+        {
+          "name": "Week of month",
+          "text": "Compute which week a date falls in from its day number."
+        }
+      ]
+    },
+    {
+      "name": "Fill missing groups",
+      "text": "Generate every Friday and membership group combination, then left join purchases so missing totals show zero.",
+      "subpatterns": [
+        {
+          "name": "Cross join of calendar and categories",
+          "text": "A generated calendar crossed with groups ensures all rows appear."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Group existing purchases",
+      "text": "Aggregating only existing rows drops weeks and groups with no sales."
+    },
+    {
+      "name": "Generate calendar rows",
+      "text": "Building all Fridays first guarantees every week is present."
+    },
+    {
+      "name": "Cross with groups and left join",
+      "text": "Combining calendar with membership categories and coalescing gives complete output."
+    }
+  ]
+}

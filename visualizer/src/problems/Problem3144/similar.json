@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3144",
+  "similar": [
+    {
+      "number": 132,
+      "title": "Palindrome Partitioning II",
+      "relation": "similar_to",
+      "pattern": "minimum cuts DP over prefixes"
+    },
+    {
+      "number": 139,
+      "title": "Word Break",
+      "relation": "similar_to",
+      "pattern": "prefix DP choosing the last segment"
+    }
+  ]
+}

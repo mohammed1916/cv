@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3177",
+  "similar": [
+    {
+      "number": 3176,
+      "title": "Find the Maximum Length of a Good Subsequence I",
+      "relation": "variation_of",
+      "pattern": "same problem with small limits"
+    },
+    {
+      "number": 1218,
+      "title": "Longest Arithmetic Subsequence of Given Difference",
+      "relation": "similar_to",
+      "pattern": "DP keyed by value with hash map"
+    }
+  ]
+}

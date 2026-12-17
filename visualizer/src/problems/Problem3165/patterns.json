@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3165",
+  "patterns": [
+    {
+      "name": "Segment tree with boundary states",
+      "text": "Each node stores four best sums depending on whether its leftmost and rightmost elements are taken, so combining children respects the no-adjacent rule.",
+      "subpatterns": [
+        {
+          "name": "Merge rule",
+          "text": "Two halves combine only if the left half's last element and the right half's first element are not both taken."
+        },
+        {
+          "name": "Point update",
+          "text": "Changing one value updates its leaf and recomputes the four states along the path to the root."
+        }
+      ]
+    },
+    {
+      "name": "House Robber recurrence",
+      "text": "Without updates, a linear DP chooses at each element between skipping it and adding it to the best sum two steps back.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular total of answers",
+      "text": "Sum the answer after every query and reduce modulo the given prime, keeping per-query values exact before reduction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rerun DP per query",
+      "text": "Recomputing the linear DP after each update is quadratic overall."
+    },
+    {
+      "name": "Divide into segments",
+      "text": "Splitting the array lets a change affect only a logarithmic number of segment results."
+    },
+    {
+      "name": "Four-state merges",
+      "text": "Tracking taken or not at both ends makes segment results combinable in constant time."
+    }
+  ]
+}

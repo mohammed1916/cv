@@ -4,27 +4,40 @@
   "patterns": [
     {
       "name": "Two-level averages",
-      "text": "Compute monthly company and department averages separately and join them.",
-      "subpatterns": []
+      "text": "Compute monthly company-wide averages and monthly per-department averages separately, then join them on month. Each level needs its own GROUP BY.",
+      "subpatterns": [
+        {
+          "name": "Month key",
+          "text": "Format the pay date to a year-month string for grouping."
+        },
+        {
+          "name": "Join on employee",
+          "text": "Attach department to salary rows before department averaging."
+        }
+      ]
     },
     {
       "name": "Comparison label",
-      "text": "Use CASE to output higher, lower or same.",
+      "text": "Use CASE to output higher, lower or same by comparing the two averages. Equal averages must map to same, not fall through.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Department averages",
-      "text": "Group."
+      "text": "Grouping by month and department gives one side of the comparison."
     },
     {
       "name": "Company average",
-      "text": "Compare."
+      "text": "A separate monthly average gives the baseline for comparison."
+    },
+    {
+      "name": "Join levels",
+      "text": "Joining both on month lines up each department with its company figure."
     },
     {
       "name": "Label",
-      "text": "Result."
+      "text": "A CASE comparison turns the numbers into the required label."
     }
   ]
 }

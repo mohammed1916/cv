@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3085",
+  "patterns": [
+    {
+      "name": "Frequency enumeration",
+      "text": "Count each letter, then try every frequency as the minimum kept value and compute deletions needed for all letters.",
+      "subpatterns": [
+        {
+          "name": "Drop small letters",
+          "text": "Letters with frequency below the chosen minimum are deleted entirely."
+        },
+        {
+          "name": "Trim large letters",
+          "text": "Letters above the minimum plus k are cut down to that cap."
+        }
+      ]
+    },
+    {
+      "name": "Small alphabet bound",
+      "text": "There are at most 26 distinct frequencies, so trying each as the base is cheap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search deletions directly",
+      "text": "Trying which characters to delete individually explodes combinatorially."
+    },
+    {
+      "name": "Fix the minimum frequency",
+      "text": "Choosing the smallest surviving frequency determines every other letter's best action."
+    },
+    {
+      "name": "Take the best base",
+      "text": "Evaluate each candidate base among existing frequencies and keep the minimum deletion total."
+    }
+  ]
+}

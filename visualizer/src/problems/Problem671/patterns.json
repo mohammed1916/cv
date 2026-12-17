@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Root is minimum",
-      "text": "Every parent equals the smaller child, so the root holds the global minimum.",
-      "subpatterns": []
+      "text": "Every parent equals the smaller of its two children, so the root holds the global minimum and the answer is the smallest value strictly greater than it.",
+      "subpatterns": [
+        {
+          "name": "Special tree property",
+          "text": "The parent-equals-min-child rule is what makes pruning safe."
+        }
+      ]
     },
     {
       "name": "Pruned DFS",
-      "text": "Stop descending once a value exceeds the root; it is a candidate for second minimum.",
-      "subpatterns": []
+      "text": "Stop descending once a node's value exceeds the root, because that value is already a candidate and everything below it is at least as large.",
+      "subpatterns": [
+        {
+          "name": "Candidate minimum",
+          "text": "Keep the smallest candidate seen and return -1 if none exists."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Collect values",
-      "text": "Sort."
+      "text": "Gather all values, deduplicate and sort, which ignores the tree's special structure."
     },
     {
       "name": "Root minimum",
-      "text": "Insight."
+      "text": "Use the parent rule to know the global minimum is at the root."
     },
     {
       "name": "Pruned DFS",
-      "text": "Second."
+      "text": "Search only subtrees still equal to the root value to find the second minimum quickly."
     }
   ]
 }

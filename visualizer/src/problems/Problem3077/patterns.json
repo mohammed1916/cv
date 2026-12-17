@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "number": "3077",
+  "patterns": [
+    {
+      "name": "Dynamic programming over segments",
+      "text": "Track the best strength after choosing a number of subarrays while deciding whether each element extends the current subarray or starts a new one.",
+      "subpatterns": [
+        {
+          "name": "Open versus closed state",
+          "text": "Keep separate values for the case where the current element belongs to the latest subarray and the case where it does not."
+        },
+        {
+          "name": "Alternating sign weights",
+          "text": "Multiply each subarray sum by its weight, which depends on the subarray's ordinal and alternates sign."
+        }
+      ]
+    },
+    {
+      "name": "Space compression",
+      "text": "Only the previous element's layer is needed, so the table can be rolled into arrays indexed by subarray count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all splits",
+      "text": "Enumerating every placement of k disjoint subarrays is exponential and quickly impossible."
+    },
+    {
+      "name": "Index and count DP",
+      "text": "Define a state by position and number of subarrays used, which captures all needed history."
+    },
+    {
+      "name": "Add the open flag",
+      "text": "Distinguishing whether the latest subarray is still open lets an element extend it without a separate inner loop."
+    },
+    {
+      "name": "Roll the table",
+      "text": "Keep only the previous layer so memory stays linear in k while time stays n times k."
+    }
+  ]
+}

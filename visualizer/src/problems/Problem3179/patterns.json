@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3179",
+  "patterns": [
+    {
+      "name": "Repeated prefix sums",
+      "text": "Each second replaces the array by its prefix sums, so applying the update k times gives the answer at the last index.",
+      "subpatterns": [
+        {
+          "name": "In-place running sum",
+          "text": "Update each position by adding the new value of its left neighbour in one pass."
+        }
+      ]
+    },
+    {
+      "name": "Modular arithmetic and binomial form",
+      "text": "Values grow quickly so every addition is reduced modulo the prime, and the last value equals a binomial coefficient of n plus k minus one."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate k rounds",
+      "text": "Apply k prefix-sum passes over n cells, which costs n times k operations."
+    },
+    {
+      "name": "Reduce modulo each step",
+      "text": "Take the modulus after each addition to keep the numbers small and correct."
+    },
+    {
+      "name": "Binomial shortcut",
+      "text": "Recognise the result as a binomial coefficient and compute it with factorials for a direct answer."
+    }
+  ]
+}

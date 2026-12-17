@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Divisor parity",
-      "text": "A position is toggled once per divisor; only perfect squares have an odd count.",
+      "text": "A position is toggled once for each of its divisors, and only perfect squares have an odd count.",
       "subpatterns": [
         {
+          "name": "Paired divisors",
+          "text": "Divisors pair up as d and n over d, except when both are the same root."
+        },
+        {
           "name": "Perfect squares",
-          "text": "Only squares stay on."
+          "text": "Exactly the square-numbered bulbs end up switched on."
         }
       ]
     },
     {
       "name": "Count squares",
-      "text": "The answer is the integer square root of n.",
-      "subpatterns": []
+      "text": "The answer equals the integer square root of n, which counts squares up to n.",
+      "subpatterns": [
+        {
+          "name": "Exact integer root",
+          "text": "Compute the floor root carefully to avoid floating-point rounding errors."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Quadratic."
+      "name": "Simulate every round",
+      "text": "Toggling bulbs round by round costs quadratic time and cannot handle large n."
     },
     {
-      "name": "Divisor parity",
-      "text": "Odd divisors."
+      "name": "Count divisors per bulb",
+      "text": "Counting each bulb's divisors shows the parity rule but is still slow overall."
     },
     {
-      "name": "Square count",
-      "text": "Square root."
+      "name": "Count perfect squares",
+      "text": "Recognising that only squares stay on reduces the answer to one square root."
     }
   ]
 }

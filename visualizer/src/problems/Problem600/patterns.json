@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Fibonacci on bit lengths",
-      "text": "Count of length-k binary strings without adjacent ones follows Fibonacci.",
-      "subpatterns": []
+      "text": "The number of length-k binary strings without adjacent ones follows the Fibonacci sequence, since a string ends in 0 or in 01.",
+      "subpatterns": [
+        {
+          "name": "Precomputed table",
+          "text": "Store counts for every length up to the bit width once before scanning."
+        }
+      ]
     },
     {
       "name": "Digit DP on binary",
-      "text": "Walk bits from high to low, adding counts when a 1 can become 0, stopping at two consecutive ones.",
-      "subpatterns": []
+      "text": "Walk the bits of n from high to low, adding the count for the remaining length whenever a 1 could be replaced by 0, and stop if two ones appear consecutively.",
+      "subpatterns": [
+        {
+          "name": "Tight prefix",
+          "text": "Following n's own bits keeps the prefix equal to n until a 1 is lowered."
+        },
+        {
+          "name": "Include n itself",
+          "text": "If the walk finishes without consecutive ones, n itself is valid and adds one."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check each number",
-      "text": "Slow."
+      "text": "Testing every value up to n for adjacent ones is far too slow for large n."
     },
     {
       "name": "Fibonacci counts",
-      "text": "By length."
+      "text": "Counting valid strings by length turns each free suffix into a table lookup."
     },
     {
       "name": "Digit DP",
-      "text": "Walk bits."
+      "text": "Walking n's bits and summing those lookups counts all valid numbers in logarithmic time."
     }
   ]
 }

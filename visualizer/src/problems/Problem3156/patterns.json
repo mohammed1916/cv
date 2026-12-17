@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "number": "3156",
+  "patterns": [
+    {
+      "name": "Interval overlap per employee",
+      "text": "Merge each employee's possibly overlapping task intervals so their total working time counts every moment only once.",
+      "subpatterns": [
+        {
+          "name": "Sort and merge",
+          "text": "Order tasks by start time and extend the current block while the next task starts before it ends."
+        }
+      ]
+    },
+    {
+      "name": "Maximum concurrency sweep",
+      "text": "Turn starts into plus one events and ends into minus one events, then a running sum over sorted events gives the peak number of simultaneous tasks.",
+      "subpatterns": [
+        {
+          "name": "Tie ordering",
+          "text": "Process ends before starts at the same instant so touching tasks are not counted as concurrent."
+        }
+      ]
+    },
+    {
+      "name": "Unit conversion and grouping",
+      "text": "Report durations in whole hours by flooring total minutes, grouping results per employee and ordering by employee id.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum raw durations",
+      "text": "Adding task lengths directly double-counts any overlapping time."
+    },
+    {
+      "name": "Merge intervals",
+      "text": "Merging overlaps per employee gives the true busy duration."
+    },
+    {
+      "name": "Event sweep for concurrency",
+      "text": "A separate sweep over start and end events finds the maximum concurrent tasks for each employee."
+    }
+  ]
+}

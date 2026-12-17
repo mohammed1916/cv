@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3095",
+  "similar": [
+    {
+      "number": 3097,
+      "title": "Shortest Subarray With OR at Least K II",
+      "relation": "variation_of",
+      "pattern": "Same task with larger limits"
+    },
+    {
+      "number": 862,
+      "title": "Shortest Subarray with Sum at Least K",
+      "relation": "similar_to",
+      "pattern": "Shortest window meeting a threshold"
+    }
+  ]
+}

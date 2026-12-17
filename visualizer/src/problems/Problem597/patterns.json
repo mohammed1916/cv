@@ -4,23 +4,28 @@
   "patterns": [
     {
       "name": "Distinct pair counts",
-      "text": "Count unique request and accept pairs separately.",
-      "subpatterns": []
+      "text": "Count unique sender and receiver pairs in the request table and in the accept table separately.",
+      "subpatterns": [
+        {
+          "name": "Pair distinct",
+          "text": "COUNT over a distinct pair of columns ignores repeated requests or acceptances."
+        }
+      ]
     },
     {
       "name": "Safe division",
-      "text": "Return zero when there are no requests and round the ratio.",
+      "text": "Divide accepted by requested, return zero when there are no requests, and round the ratio to two decimals.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Count pairs",
-      "text": "Distinct."
+      "text": "Distinct counts in each table remove duplicates that would distort the rate."
     },
     {
       "name": "Safe division",
-      "text": "Avoid zero."
+      "text": "Guarding against a zero denominator and rounding yields the required rate in every case."
     }
   ]
 }

@@ -5,26 +5,40 @@
     {
       "name": "DP over keystrokes",
       "text": "Let best[i] be the most characters after i presses; the last block is a select-copy followed by repeated pastes.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Type one more",
+          "text": "One option is always best[i-1] plus one typed character."
+        }
+      ]
     },
     {
       "name": "Enumerate break point",
       "text": "For each i try every position where the copy happened and multiply the buffer by the number of pastes.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Multiplier form",
+          "text": "Copying at j yields best[j-2] times (i-j+1) characters."
+        },
+        {
+          "name": "Short search window",
+          "text": "Only break points a few presses back can be optimal, which bounds the inner loop."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate",
-      "text": "Exponential."
+      "text": "Exploring every sequence of keys is exponential."
     },
     {
       "name": "Keystroke DP",
-      "text": "Best."
+      "text": "A table of best counts per press number captures the optimal substructure."
     },
     {
-      "name": "Break point",
-      "text": "Copy."
+      "name": "Break point search",
+      "text": "Trying where the final copy happened, and limiting that search, gives a fast solution."
     }
   ]
 }

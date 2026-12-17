@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Zigzag construction",
-      "text": "Alternate taking from low and high ends for k steps to create k distinct gaps.",
-      "subpatterns": []
+      "text": "Alternate taking values from the low and high ends for the first k+1 positions, which produces differences k, k-1, down to 1.",
+      "subpatterns": [
+        {
+          "name": "Shrinking gaps",
+          "text": "Each alternating pick reduces the gap by one, generating exactly k distinct differences."
+        }
+      ]
     },
     {
       "name": "Tail with gap one",
-      "text": "Fill the remainder monotonically so no new gap sizes appear.",
-      "subpatterns": []
+      "text": "Fill the remaining positions in monotonic order continuing from the last value, so every new difference is one and no new distinct value appears.",
+      "subpatterns": [
+        {
+          "name": "Direction of tail",
+          "text": "The tail continues in whichever direction the zigzag ended so it stays adjacent."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Permutations",
-      "text": "Slow."
+      "name": "Search permutations",
+      "text": "Generate permutations and count distinct differences, which is factorial time."
     },
     {
       "name": "Zigzag",
-      "text": "Differences."
+      "text": "Build k distinct differences with alternating low and high picks."
     },
     {
       "name": "Tail",
-      "text": "Gap one."
+      "text": "Append the rest with difference one to keep the count exactly k in linear time."
     }
   ]
 }

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Length prefix",
-      "text": "Write each string's length and a delimiter before it, so content can hold any character.",
+      "text": "Write each string's length and a separator before its content, so the content itself may contain any character.",
       "subpatterns": [
         {
           "name": "Length prefix",
-          "text": "Prefix each string with its length."
+          "text": "The decoder trusts the length, so delimiters inside content cause no confusion."
         }
       ]
     },
     {
       "name": "Cursor parsing",
-      "text": "Read the length, then slice exactly that many characters.",
-      "subpatterns": []
+      "text": "Decode with a moving cursor: read digits up to the separator, then slice exactly that many characters.",
+      "subpatterns": [
+        {
+          "name": "Empty strings",
+          "text": "A length of zero yields an empty string without special handling."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Delimiter",
-      "text": "Breaks on special characters."
+      "text": "Joining with a plain delimiter breaks as soon as a string contains that delimiter."
     },
     {
       "name": "Escaping",
-      "text": "Messy."
+      "text": "Escaping delimiters works but complicates both encoding and decoding with special cases."
     },
     {
       "name": "Length prefix",
-      "text": "Robust."
+      "text": "Length prefixes make decoding unambiguous for any content with a simple cursor."
     }
   ]
 }

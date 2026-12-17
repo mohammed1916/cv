@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Prefix sum hash map",
-      "text": "Store the first index of each prefix sum; a match with sum minus k gives a subarray.",
+      "text": "Store the first index of each prefix sum; finding sum minus k marks a subarray totalling k.",
       "subpatterns": [
         {
           "name": "Earliest prefix",
-          "text": "Store first index of each prefix sum."
+          "text": "Only the first index of a prefix value matters for the longest subarray."
+        },
+        {
+          "name": "Zero sentinel",
+          "text": "Seeding prefix zero at index minus one handles subarrays starting at the beginning."
         }
       ]
     },
     {
       "name": "Keep earliest index",
-      "text": "Never overwrite an existing prefix entry so subarrays stay as long as possible.",
-      "subpatterns": []
+      "text": "Never overwrite an existing prefix entry, so every match yields the longest possible subarray.",
+      "subpatterns": [
+        {
+          "name": "Insert after query",
+          "text": "Checking before inserting keeps the logic correct when k is zero."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Quadratic."
+      "name": "Check all subarrays",
+      "text": "Summing every start and end pair is quadratic even with running sums."
     },
     {
-      "name": "Prefix map",
-      "text": "Linear."
+      "name": "Prefix differences",
+      "text": "Writing subarray sums as prefix differences turns the search into a lookup problem."
     },
     {
-      "name": "Earliest index",
-      "text": "Longest length."
+      "name": "Earliest-index hash map",
+      "text": "Storing first occurrences in a map finds the longest match in one linear pass."
     }
   ]
 }

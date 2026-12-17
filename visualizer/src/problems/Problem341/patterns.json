@@ -4,32 +4,46 @@
   "patterns": [
     {
       "name": "Lazy stack iterator",
-      "text": "Keep a stack of positions and only expand lists when the next integer is needed.",
+      "text": "Keep a stack of list positions and only expand nested lists when the next integer is actually requested.",
       "subpatterns": [
         {
           "name": "Lazy stack",
-          "text": "Expand only on demand."
+          "text": "Push a nested list's iterator when it is reached instead of flattening everything upfront."
+        },
+        {
+          "name": "Reverse push variant",
+          "text": "Pushing elements in reverse order lets the top of the stack always be the next element."
         }
       ]
     },
     {
       "name": "hasNext does the work",
-      "text": "Advance in hasNext until an integer is on top so next is trivial.",
+      "text": "Advance inside hasNext until an integer is on top so that next only has to pop it.",
+      "subpatterns": [
+        {
+          "name": "Skip empty lists",
+          "text": "hasNext must discard empty nested lists, otherwise it would wrongly report another element."
+        }
+      ]
+    },
+    {
+      "name": "Eager flatten",
+      "text": "A simpler alternative flattens the whole structure into an array in the constructor with recursive DFS.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Flatten upfront",
-      "text": "Extra space."
+      "text": "Recursively collecting all integers in the constructor is simple but uses memory for the whole list."
     },
     {
-      "name": "Stack",
-      "text": "Lazy."
+      "name": "Stack of iterators",
+      "text": "Using a stack of positions defers work and uses memory proportional to nesting depth only."
     },
     {
-      "name": "hasNext work",
-      "text": "Prepare next."
+      "name": "hasNext normalises",
+      "text": "Making hasNext skip empty lists and expand nested ones keeps next trivial and handles every edge case."
     }
   ]
 }

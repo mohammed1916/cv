@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Inverted array",
-      "text": "Store the day each slot blooms, then look for windows of length k+2.",
-      "subpatterns": []
+      "text": "Convert bloom order into days[position] so we can reason about positions directly instead of time.",
+      "subpatterns": [
+        {
+          "name": "Position to day mapping",
+          "text": "Each slot stores the day it blooms, turning a timeline into a static array."
+        }
+      ]
     },
     {
       "name": "Window validation",
-      "text": "A window works if every inside day is later than both endpoints.",
-      "subpatterns": []
+      "text": "A window of length k+2 is valid when every interior day is later than both endpoint days, meaning its interior is still empty then.",
+      "subpatterns": [
+        {
+          "name": "Restart on violation",
+          "text": "When an interior day is earlier, restart the window at that position since no earlier left end can succeed."
+        },
+        {
+          "name": "Answer from endpoints",
+          "text": "A valid window's answer is the later of its two endpoint days."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Simulate days",
-      "text": "Slow."
+      "text": "Turning flowers on daily and scanning neighbours each day costs quadratic time."
     },
     {
       "name": "Inverted array",
-      "text": "Day by position."
+      "text": "Recording each position's bloom day lets us inspect windows without replaying time."
     },
     {
-      "name": "Window check",
-      "text": "Gaps."
+      "name": "Sliding window check",
+      "text": "Jumping the window start to any violator gives a single linear pass with the earliest valid day."
     }
   ]
 }

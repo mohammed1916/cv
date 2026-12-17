@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Letter bitmask",
-      "text": "Encode each word's letter set as a 26-bit integer.",
+      "text": "Encode each word's letter set as a 26-bit integer so set comparisons become single operations.",
       "subpatterns": [
         {
-          "name": "Letter masks",
-          "text": "Disjoint words share no bits."
+          "name": "Bit per letter",
+          "text": "Setting bit c for each letter c records presence while ignoring repeated letters."
+        },
+        {
+          "name": "Mask deduplication",
+          "text": "Keeping only the longest word for each mask shrinks the pairs to compare."
         }
       ]
     },
     {
       "name": "Disjoint test",
-      "text": "Two words share no letters when the AND of their masks is zero.",
-      "subpatterns": []
+      "text": "Two words share no letters exactly when the bitwise AND of their masks equals zero.",
+      "subpatterns": [
+        {
+          "name": "Pairwise product",
+          "text": "For every disjoint pair, the product of their lengths updates the best answer."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Compare letters",
-      "text": "Slow."
+      "name": "Compare letters directly",
+      "text": "Checking shared characters for each pair costs time proportional to the word lengths."
     },
     {
-      "name": "Bitmasks",
-      "text": "Fast test."
+      "name": "Precomputed bitmasks",
+      "text": "Encoding words once turns each overlap check into a single constant-time AND."
     },
     {
-      "name": "Disjoint test",
-      "text": "AND equals zero."
+      "name": "Best length per mask",
+      "text": "Merging words with equal masks keeps only useful candidates and reduces comparisons."
     }
   ]
 }

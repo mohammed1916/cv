@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3138",
+  "similar": [
+    {
+      "number": 459,
+      "title": "Repeated Substring Pattern",
+      "relation": "similar_to",
+      "pattern": "test divisor lengths for a repeating unit"
+    }
+  ]
+}

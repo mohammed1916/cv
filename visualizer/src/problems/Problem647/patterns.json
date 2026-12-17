@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Expand around center",
-      "text": "Grow from each center and count palindromes.",
-      "subpatterns": []
+      "text": "Treat every character and every gap as a center and grow outward while both ends match, counting each successful step.",
+      "subpatterns": [
+        {
+          "name": "Odd and even centers",
+          "text": "Use 2n-1 centers so both odd and even lengths are covered."
+        }
+      ]
     },
     {
       "name": "Palindrome DP",
-      "text": "dp[i][j] true if ends match and inner is palindrome.",
-      "subpatterns": []
+      "text": "Mark a substring palindromic when its ends match and its inner part is palindromic or shorter than two characters.",
+      "subpatterns": [
+        {
+          "name": "Fill by length",
+          "text": "Process substrings by increasing length so inner results are ready."
+        },
+        {
+          "name": "Manacher option",
+          "text": "Manacher's algorithm counts all palindromes in linear time."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Check all substrings",
-      "text": "Cubic."
+      "text": "Testing each substring separately costs cubic time."
     },
     {
       "name": "Palindrome DP",
-      "text": "Quadratic."
+      "text": "Reusing inner results reduces the work to quadratic time and space."
     },
     {
       "name": "Expand around centre",
-      "text": "Simple."
+      "text": "Growing from centers keeps quadratic time with constant extra space."
     }
   ]
 }

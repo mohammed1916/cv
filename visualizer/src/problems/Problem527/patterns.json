@@ -4,27 +4,42 @@
   "patterns": [
     {
       "name": "Group by abbreviation",
-      "text": "Start with the shortest abbreviation and repeatedly lengthen the prefix of words that collide.",
-      "subpatterns": []
+      "text": "Start every word at the shortest abbreviation and repeatedly lengthen the kept prefix of words whose abbreviations collide.",
+      "subpatterns": [
+        {
+          "name": "Collision rounds",
+          "text": "Each round increases the prefix only for words still sharing an abbreviation."
+        }
+      ]
     },
     {
       "name": "Trie by group",
-      "text": "Words with the same length and last letter can share a trie to find the needed prefix length.",
+      "text": "Words with the same length and last letter can share a trie, where each word's needed prefix is the depth where its path becomes unique.",
+      "subpatterns": [
+        {
+          "name": "Sorted neighbours",
+          "text": "Sorting a group and comparing adjacent words gives the longest common prefix without a trie."
+        }
+      ]
+    },
+    {
+      "name": "No shorter rule",
+      "text": "If an abbreviation is not shorter than the word, the original word is kept instead.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Naive abbreviations",
-      "text": "Collide."
+      "text": "Abbreviating every word with a one-letter prefix produces collisions."
     },
     {
-      "name": "Group by abbreviation",
-      "text": "Resolve conflicts."
+      "name": "Iterative lengthening",
+      "text": "Repeatedly extending prefixes of colliding words resolves conflicts but may take many rounds."
     },
     {
-      "name": "Trie by group",
-      "text": "Find prefixes."
+      "name": "Group and common prefix",
+      "text": "Grouping by length and last letter and using a trie or sorted neighbours finds each prefix length directly."
     }
   ]
 }

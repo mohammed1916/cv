@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "number": "3166",
+  "patterns": [
+    {
+      "name": "Per-car aggregation",
+      "text": "Group parking records by car to sum fees and durations, then derive the hourly rate as total fee over total hours.",
+      "subpatterns": [
+        {
+          "name": "Duration from timestamps",
+          "text": "Compute each stay's length in hours from its entry and exit times before summing."
+        }
+      ]
+    },
+    {
+      "name": "Argmax lot per car",
+      "text": "Total time per car and lot, then keep the lot with the largest time, using a ranking window to pick one row per car.",
+      "subpatterns": [
+        {
+          "name": "Window ranking",
+          "text": "Rank lots within each car by total time descending and keep rank one."
+        }
+      ]
+    },
+    {
+      "name": "Rounding and ordering",
+      "text": "Round the rate to two decimals and order the output by car id as required.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Single grouping",
+      "text": "Grouping by car alone gives totals but loses which lot was used most."
+    },
+    {
+      "name": "Two-level grouping",
+      "text": "Aggregating by car and lot first, then ranking, identifies the most used lot alongside the totals."
+    }
+  ]
+}

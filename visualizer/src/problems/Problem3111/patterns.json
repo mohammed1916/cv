@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3111",
+  "patterns": [
+    {
+      "name": "Greedy covering on sorted coordinates",
+      "text": "Sort the x coordinates and start a rectangle at the leftmost uncovered point, extending it by the allowed width.",
+      "subpatterns": [
+        {
+          "name": "Ignore y entirely",
+          "text": "Rectangle height is unlimited, so only x positions determine coverage."
+        }
+      ]
+    },
+    {
+      "name": "Count new starts",
+      "text": "Each time a point falls beyond the current rectangle's right edge, open a new rectangle.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all placements",
+      "text": "Searching rectangle positions exhaustively is unnecessary and slow."
+    },
+    {
+      "name": "Project onto x",
+      "text": "Since height is free, the problem becomes covering points on a line."
+    },
+    {
+      "name": "Greedy leftmost start",
+      "text": "Starting each rectangle at the first uncovered point is optimal and needs only a sort."
+    }
+  ]
+}

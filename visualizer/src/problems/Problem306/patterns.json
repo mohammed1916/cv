@@ -4,32 +4,42 @@
   "patterns": [
     {
       "name": "Choose first two numbers",
-      "text": "Once the first two pieces are fixed the whole sequence is determined, so just try all splits.",
+      "text": "Once the first two pieces are fixed the whole sequence is determined, so try every split for them and verify the rest.",
       "subpatterns": [
         {
           "name": "First two numbers",
-          "text": "They fix the whole sequence."
+          "text": "Each next number must equal the sum of the previous two and match the string prefix."
         }
       ]
     },
     {
       "name": "Leading zero pruning",
-      "text": "Reject multi-digit pieces starting with zero to keep the search valid.",
+      "text": "Reject multi-digit pieces starting with zero, since they are not valid numbers.",
+      "subpatterns": [
+        {
+          "name": "Single zero allowed",
+          "text": "A piece that is exactly zero is still valid."
+        }
+      ]
+    },
+    {
+      "name": "Big number addition",
+      "text": "Use string addition or arbitrary-precision integers so long inputs do not overflow.",
       "subpatterns": []
     }
   ],
   "mastery": [
     {
       "name": "Brute splits",
-      "text": "Many."
+      "text": "Trying every way to cut the string into pieces explodes combinatorially."
     },
     {
       "name": "Choose first two",
-      "text": "Then check."
+      "text": "Fixing only the first two lengths and checking greedily needs quadratic choices with linear verification."
     },
     {
       "name": "Leading zeros",
-      "text": "Prune invalid."
+      "text": "Pruning pieces with leading zeros removes invalid sequences and saves work."
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3058",
+  "patterns": [
+    {
+      "name": "Symmetric friendship edges",
+      "text": "Treat each friendship as two directed edges so neighbours can be found from either side with a union.",
+      "subpatterns": [
+        {
+          "name": "UNION ALL both directions",
+          "text": "Duplicate each pair with swapped columns to get a full adjacency list."
+        }
+      ]
+    },
+    {
+      "name": "Mutual friend anti-join",
+      "text": "For each friend pair, check that no third user is adjacent to both using NOT EXISTS on the adjacency list.",
+      "subpatterns": [
+        {
+          "name": "Self-join on shared neighbour",
+          "text": "Join the adjacency list to itself on the common neighbour to detect mutual friends."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise scan",
+      "text": "Checking every pair against every user is cubic and hard to express cleanly."
+    },
+    {
+      "name": "Build adjacency",
+      "text": "Making edges symmetric lets one join find neighbours of any user."
+    },
+    {
+      "name": "Anti-join on common neighbour",
+      "text": "NOT EXISTS on a shared neighbour keeps only pairs with no mutual friend."
+    }
+  ]
+}

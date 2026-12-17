@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3184",
+  "similar": [
+    {
+      "number": 3185,
+      "title": "Count Pairs That Form a Complete Day II",
+      "relation": "variation_of",
+      "pattern": "same count with large input"
+    },
+    {
+      "number": 1010,
+      "title": "Pairs of Songs With Total Durations Divisible by 60",
+      "relation": "similar_to",
+      "pattern": "remainder complement counting"
+    }
+  ]
+}

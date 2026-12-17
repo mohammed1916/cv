@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3122",
+  "similar": [
+    {
+      "number": 256,
+      "title": "Paint House",
+      "relation": "similar_to",
+      "pattern": "DP over colour choices with neighbour constraint"
+    }
+  ]
+}

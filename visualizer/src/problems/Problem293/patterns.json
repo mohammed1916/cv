@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Adjacent scan",
-      "text": "Look for each pair of adjacent plus signs.",
+      "text": "Slide over the string and stop at each index where two consecutive characters are both plus signs.",
       "subpatterns": [
         {
           "name": "Adjacent pair",
-          "text": "Flip each double plus."
+          "text": "Each double plus is one legal move, and overlapping pairs count separately."
         }
       ]
     },
     {
       "name": "Generate states",
-      "text": "Produce a new string per flippable pair.",
-      "subpatterns": []
+      "text": "For each flippable pair, build a new string with those two characters turned into minus signs and collect it.",
+      "subpatterns": [
+        {
+          "name": "Immutable copy",
+          "text": "Build each result from a fresh copy so earlier moves do not leak into later ones."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Brute",
-      "text": "Scan pairs."
+      "text": "Trying every pair of positions wastes work on non-adjacent pairs that are never legal moves."
     },
     {
       "name": "Adjacent scan",
-      "text": "Linear."
+      "text": "Checking only consecutive pairs finds all legal moves in one linear pass."
     },
     {
       "name": "Generate states",
-      "text": "Collect results."
+      "text": "Producing a modified copy per move yields the full list of next states."
     }
   ]
 }

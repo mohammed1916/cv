@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Memoised DFS",
-      "text": "Cache the longest path from each cell; strict increase makes the graph acyclic.",
+      "text": "Cache the longest path from each cell; strict increase makes the neighbour graph acyclic.",
       "subpatterns": [
         {
-          "name": "Memoised DFS",
-          "text": "Cache longest path from each cell."
+          "name": "No visited set",
+          "text": "A cycle is impossible, so caching alone prevents repeated work."
+        },
+        {
+          "name": "Four-direction expansion",
+          "text": "Each cell tries only neighbours with strictly larger values."
         }
       ]
     },
     {
       "name": "Topological peeling",
-      "text": "Alternatively peel cells by outdegree layers; the layer count is the answer.",
-      "subpatterns": []
+      "text": "Alternatively peel cells in layers of zero outdegree; the number of layers is the answer.",
+      "subpatterns": [
+        {
+          "name": "Outdegree counts",
+          "text": "Each cell's count of larger neighbours decides when it joins a layer."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "DFS each cell",
-      "text": "Exponential."
+      "name": "DFS from each cell",
+      "text": "Exploring from every cell without caching repeats paths and becomes exponential."
     },
     {
-      "name": "Memoised",
-      "text": "Linear in cells."
+      "name": "Memoise each cell",
+      "text": "Storing the best path length per cell makes total work linear in the grid size."
     },
     {
-      "name": "Topological",
-      "text": "Peel layers."
+      "name": "Layered topological order",
+      "text": "Peeling sinks layer by layer gives the same answer iteratively without recursion depth."
     }
   ]
 }

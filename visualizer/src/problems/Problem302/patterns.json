@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Binary search on projections",
-      "text": "A row or column contains black iff its projection is nonempty, which is monotone on each side of the seed.",
+      "text": "Whether a row or column contains black is monotone on each side of the given black pixel, because the black region is connected.",
       "subpatterns": [
         {
           "name": "Projections",
-          "text": "Black rows and columns are contiguous."
+          "text": "The set of rows holding black is one contiguous band, and the same holds for columns."
         }
       ]
     },
     {
       "name": "Boundary search",
       "text": "Find the first and last rows and columns that hold a black pixel to frame the rectangle.",
-      "subpatterns": []
+      "subpatterns": [
+        {
+          "name": "Four searches",
+          "text": "Search left, right, top and bottom boundaries separately, each with a full row or column scan per probe."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Full scan",
-      "text": "Linear in area."
+      "text": "Scanning every cell for black pixels is linear in the grid area and ignores the given seed."
     },
     {
       "name": "Binary search",
-      "text": "On rows and columns."
+      "text": "Using the seed and connectivity, each boundary can be binary searched instead of scanned."
     },
     {
       "name": "Boundary search",
-      "text": "Four searches."
+      "text": "Four boundary searches with row or column checks give m log n plus n log m time."
     }
   ]
 }

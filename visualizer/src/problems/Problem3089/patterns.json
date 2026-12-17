@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3089",
+  "patterns": [
+    {
+      "name": "Weekly window counting",
+      "text": "For each post, count the same user's posts within the following seven days to find their busiest week.",
+      "subpatterns": [
+        {
+          "name": "Self-join on date range",
+          "text": "Join posts to posts of the same user whose date falls inside the window."
+        }
+      ]
+    },
+    {
+      "name": "Average comparison",
+      "text": "Compare each user's busiest week against twice their average weekly posts over the month to flag bursty behaviour.",
+      "subpatterns": [
+        {
+          "name": "Monthly average",
+          "text": "Divide the user's monthly total by the number of weeks in the month."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per user",
+      "text": "Start with total posts per user in the month to get their average rate."
+    },
+    {
+      "name": "Compute rolling windows",
+      "text": "Add a window count per post to find each user's maximum seven-day activity."
+    },
+    {
+      "name": "Filter and order",
+      "text": "Keep users whose maximum is at least twice the average and sort as required."
+    }
+  ]
+}

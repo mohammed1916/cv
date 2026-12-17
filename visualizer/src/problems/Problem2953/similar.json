@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2953",
+  "similar": [
+    {
+      "number": 2067,
+      "title": "Number of Equal Count Substrings",
+      "relation": "similar_to",
+      "pattern": "fixed-length window per distinct-letter count"
+    }
+  ]
+}

@@ -4,32 +4,37 @@
   "patterns": [
     {
       "name": "Binary search on predicate",
-      "text": "Find the first index where value is at least the count of papers to its right.",
+      "text": "In sorted citations, find the first index whose value is at least the number of papers from that index to the end.",
       "subpatterns": [
         {
           "name": "Predicate search",
-          "text": "Search the first position meeting the citation rule."
+          "text": "The answer is n minus the first index meeting the citation condition."
         }
       ]
     },
     {
       "name": "Monotone condition",
-      "text": "The predicate flips once, enabling log-time search.",
-      "subpatterns": []
+      "text": "As the index grows, citations rise and remaining papers fall, so the predicate flips from false to true exactly once.",
+      "subpatterns": [
+        {
+          "name": "Empty answer",
+          "text": "If no index qualifies, the h-index is zero."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Linear scan",
-      "text": "Linear."
+      "text": "Scanning the sorted array for the boundary works but ignores the logarithmic requirement."
     },
     {
       "name": "Binary search",
-      "text": "Logarithmic."
+      "text": "Binary searching the boundary uses the sorted order to find it in logarithmic time."
     },
     {
       "name": "Monotone predicate",
-      "text": "Clear boundary."
+      "text": "Recognising the single flip point explains why binary search returns the correct boundary."
     }
   ]
 }

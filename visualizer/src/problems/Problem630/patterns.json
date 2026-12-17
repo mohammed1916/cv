@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Sort by deadline",
-      "text": "Process courses in increasing last-day order.",
-      "subpatterns": []
+      "text": "Process courses in increasing order of their last allowed day, because a feasible schedule can always be rearranged to follow deadline order.",
+      "subpatterns": [
+        {
+          "name": "Exchange argument",
+          "text": "Swapping two adjacent courses into deadline order never breaks feasibility."
+        }
+      ]
     },
     {
       "name": "Swap out longest",
-      "text": "Use a max-heap; if over time, drop the longest taken course.",
-      "subpatterns": []
+      "text": "Keep the chosen durations in a max-heap and, whenever the running total exceeds the current deadline, drop the longest course taken so far.",
+      "subpatterns": [
+        {
+          "name": "Regret greedy",
+          "text": "Removing the largest duration keeps the count while freeing the most time for later courses."
+        },
+        {
+          "name": "Replace instead of reject",
+          "text": "A new course may replace a longer earlier one, which keeps the same count with a smaller total."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Try orders",
-      "text": "Exponential."
+      "text": "Trying every subset and order of courses is exponential and cannot scale."
     },
     {
       "name": "Sort by deadline",
-      "text": "Order."
+      "text": "Fixing deadline order reduces the problem to choosing which courses to keep, but a simple first-fit choice can still be wrong."
     },
     {
       "name": "Swap out longest",
-      "text": "Heap."
+      "text": "A max-heap of durations lets each overflow be repaired by evicting the longest course, giving an O(n log n) greedy."
     }
   ]
 }

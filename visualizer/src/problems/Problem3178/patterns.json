@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3178",
+  "patterns": [
+    {
+      "name": "Periodic simulation by modulo",
+      "text": "The ball moves back and forth, so its position repeats with period twice the length minus two; reduce the time by that period.",
+      "subpatterns": [
+        {
+          "name": "Direction from phase",
+          "text": "If the reduced time is within the first half the ball moves forward; otherwise it returns from the end."
+        }
+      ]
+    },
+    {
+      "name": "Direct small simulation",
+      "text": "With small limits a step-by-step simulation that flips direction at either end is also correct and easy to verify."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Step simulation",
+      "text": "Move the ball one second at a time and reverse at the ends, which is simple but linear in k."
+    },
+    {
+      "name": "Reduce by period",
+      "text": "Notice the motion cycles every 2(n-1) seconds and take k modulo that value."
+    },
+    {
+      "name": "Closed form",
+      "text": "Compute the position directly from the reduced time and which half of the cycle it falls in."
+    }
+  ]
+}

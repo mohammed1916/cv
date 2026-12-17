@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3153",
+  "patterns": [
+    {
+      "name": "Per-digit-position contribution",
+      "text": "Treat each digit position independently and count how many pairs disagree there, then sum over positions.",
+      "subpatterns": [
+        {
+          "name": "Frequency of each digit",
+          "text": "With counts of digits 0 to 9 at a position, pairs that differ equal all pairs minus pairs sharing a digit."
+        }
+      ]
+    },
+    {
+      "name": "Pair counting by complement",
+      "text": "Counting agreeing pairs with c choose 2 and subtracting from the total avoids enumerating the quadratic number of pairs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare every pair",
+      "text": "Looping over all pairs and digits is quadratic in the number of values and too slow for large input."
+    },
+    {
+      "name": "Split by position",
+      "text": "Since differences are summed per position, each position can be handled on its own."
+    },
+    {
+      "name": "Count digits per position",
+      "text": "Ten counters per position give the number of differing pairs in linear total time."
+    }
+  ]
+}

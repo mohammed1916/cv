@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "number": "3076",
+  "patterns": [
+    {
+      "name": "Substring frequency map",
+      "text": "Enumerate every substring of every string and count how many distinct strings contain it, so uniqueness can be checked quickly.",
+      "subpatterns": [
+        {
+          "name": "Per-string deduplication",
+          "text": "Insert each substring into a set per string first so one string never counts twice."
+        },
+        {
+          "name": "Shortest then smallest",
+          "text": "Scan candidates by length and then lexicographic order to choose the required answer."
+        }
+      ]
+    },
+    {
+      "name": "Brute-force feasibility",
+      "text": "Short strings and a small array make enumerating all substrings affordable, which keeps the solution simple and safe.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare against each string",
+      "text": "Check each candidate substring with a containment test against every other string, which is correct but repetitive."
+    },
+    {
+      "name": "Precount substring owners",
+      "text": "Build a global count of how many strings contain each substring so each check becomes a single lookup."
+    },
+    {
+      "name": "Pick by length and order",
+      "text": "For each string, take the shortest owned-once substring, breaking ties lexicographically, or an empty string when none exist."
+    }
+  ]
+}

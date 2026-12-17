@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2951",
+  "patterns": [
+    {
+      "name": "Neighbour comparison scan",
+      "text": "Walk every interior index once and keep it when its value is strictly greater than both the left and right neighbours.",
+      "subpatterns": [
+        {
+          "name": "Strict inequality",
+          "text": "Equal neighbours disqualify a position, so plateaus never produce a peak."
+        },
+        {
+          "name": "Interior-only range",
+          "text": "The first and last indices are skipped because they lack one neighbour."
+        }
+      ]
+    },
+    {
+      "name": "Index collection",
+      "text": "Append qualifying positions to a result list in increasing order so the output needs no later sorting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every index",
+      "text": "Comparing each position with its neighbours is the direct idea but must guard against out-of-range reads at the ends."
+    },
+    {
+      "name": "Restrict to interior",
+      "text": "Looping from the second to the second-to-last index removes boundary checks and the endpoints that can never qualify."
+    }
+  ]
+}

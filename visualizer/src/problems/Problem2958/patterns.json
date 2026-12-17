@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "2958",
+  "patterns": [
+    {
+      "name": "Variable sliding window",
+      "text": "Expand the right end and record frequencies; whenever the newly added value exceeds k occurrences, advance the left end until it drops back to k.",
+      "subpatterns": [
+        {
+          "name": "Shrink only on the offending value",
+          "text": "Only the value just added can break the limit, so the while-loop condition checks that single count."
+        }
+      ]
+    },
+    {
+      "name": "Hash map frequency tracking",
+      "text": "Keep counts of values inside the window in a dictionary so additions and removals update in constant time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Testing every subarray's frequencies is quadratic or worse."
+    },
+    {
+      "name": "Two-pointer window",
+      "text": "Noting that validity is monotone under shrinking lets a left pointer move forward only, giving linear time."
+    },
+    {
+      "name": "Track maximum length",
+      "text": "Recording right-left+1 after each repair gives the answer without a second pass."
+    }
+  ]
+}

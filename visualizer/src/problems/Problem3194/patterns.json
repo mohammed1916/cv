@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "number": "3194",
+  "patterns": [
+    {
+      "name": "Sort and two pointers",
+      "text": "After sorting, repeatedly pair the smallest and largest remaining elements using pointers from both ends.",
+      "subpatterns": [
+        {
+          "name": "Compare sums instead of averages",
+          "text": "Track the minimum pair sum and halve once at the end to avoid repeated division."
+        }
+      ]
+    },
+    {
+      "name": "Even-length pairing",
+      "text": "The array length is even so every element is paired exactly once."
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated removal",
+      "text": "Searching for min and max each round is quadratic."
+    },
+    {
+      "name": "Sort once",
+      "text": "Sorting places paired elements at opposite ends."
+    },
+    {
+      "name": "Two-pointer minimum",
+      "text": "Walk pointers inward and keep the smallest average."
+    }
+  ]
+}

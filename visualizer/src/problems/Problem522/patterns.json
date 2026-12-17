@@ -4,27 +4,37 @@
   "patterns": [
     {
       "name": "Whole strings as candidates",
-      "text": "The best uncommon subsequence is always one of the given strings in full.",
-      "subpatterns": []
+      "text": "The best uncommon subsequence is always one of the given strings in full, because extending a candidate never makes it common.",
+      "subpatterns": [
+        {
+          "name": "Sort by length",
+          "text": "Checking candidates from longest to shortest allows returning the first valid one."
+        }
+      ]
     },
     {
       "name": "Two-pointer subsequence test",
-      "text": "Check each candidate against every other string and keep the longest that fits none.",
-      "subpatterns": []
+      "text": "Check each candidate against every other string with a two-pointer subsequence test and keep the longest that fits none.",
+      "subpatterns": [
+        {
+          "name": "Duplicate strings",
+          "text": "A string that appears twice is a subsequence of its copy and can never be the answer."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Generate subsequences",
-      "text": "Exponential."
+      "text": "Enumerating every subsequence of every string is exponential."
     },
     {
-      "name": "Whole strings as candidates",
-      "text": "Only full strings matter."
+      "name": "Whole strings only",
+      "text": "Restricting candidates to the full strings shrinks the search to n strings."
     },
     {
-      "name": "Subsequence test",
-      "text": "Two pointers."
+      "name": "Pairwise subsequence checks",
+      "text": "Testing each candidate against all others with two pointers gives a polynomial solution, best done longest first."
     }
   ]
 }

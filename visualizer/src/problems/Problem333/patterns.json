@@ -4,32 +4,41 @@
   "patterns": [
     {
       "name": "Post-order summary",
-      "text": "Each subtree reports whether it is a BST, its size, min, and max.",
+      "text": "Each subtree reports whether it is a BST together with its size, minimum and maximum.",
       "subpatterns": [
         {
           "name": "Post-order summary",
-          "text": "Return size and bounds."
+          "text": "Children are summarised first so the parent decides in constant time."
+        },
+        {
+          "name": "Empty sentinels",
+          "text": "Null subtrees report infinite bounds so leaves pass the check naturally."
         }
       ]
     },
     {
       "name": "Bound propagation",
-      "text": "A node forms a BST if left max is below it and right min is above it.",
-      "subpatterns": []
+      "text": "A node forms a BST only if the left maximum is below it and the right minimum above it.",
+      "subpatterns": [
+        {
+          "name": "Invalid marker",
+          "text": "A failed subtree returns bounds that force every ancestor to fail too."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Check each subtree",
-      "text": "Quadratic."
+      "name": "Validate each subtree",
+      "text": "Running a full BST check at every node repeats work and becomes quadratic."
     },
     {
-      "name": "Summary",
-      "text": "Linear."
+      "name": "Bottom-up summaries",
+      "text": "Returning size and bounds from children lets each node decide in constant time."
     },
     {
-      "name": "Bounds",
-      "text": "Validate."
+      "name": "Single post-order pass",
+      "text": "Tracking the best size during the same traversal yields a linear solution."
     }
   ]
 }

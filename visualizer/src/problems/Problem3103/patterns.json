@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3103",
+  "patterns": [
+    {
+      "name": "String extraction with regular expressions",
+      "text": "Pull every hashtag token out of each tweet with a pattern match, producing one row per hashtag occurrence.",
+      "subpatterns": [
+        {
+          "name": "Multiple tags per row",
+          "text": "A recursive CTE or regexp table function splits tweets containing several hashtags into separate rows."
+        }
+      ]
+    },
+    {
+      "name": "Group, count and order",
+      "text": "Count occurrences per hashtag for the requested period, then sort by count and tag to pick the top few.",
+      "subpatterns": [
+        {
+          "name": "Deterministic ties",
+          "text": "A secondary sort on the hashtag text keeps tied counts in a stable order."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count first hashtag only",
+      "text": "Taking only the first tag per tweet misses tweets that contain several hashtags."
+    },
+    {
+      "name": "Split every occurrence",
+      "text": "Extracting each hashtag into its own row makes all occurrences countable."
+    },
+    {
+      "name": "Filter, aggregate and rank",
+      "text": "Restricting the date range, grouping, and ordering with a tie-break produces the required top list."
+    }
+  ]
+}

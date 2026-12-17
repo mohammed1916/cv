@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3108",
+  "patterns": [
+    {
+      "name": "Bitwise AND over components",
+      "text": "Repeated AND never increases, so walking every edge in a component gives the minimal cost for any query inside it.",
+      "subpatterns": [
+        {
+          "name": "Revisiting edges is free",
+          "text": "A walk may reuse edges, so all component edges can be included at no penalty."
+        }
+      ]
+    },
+    {
+      "name": "Union-find components",
+      "text": "Merge endpoints with a disjoint set and store the AND of all edge weights per root.",
+      "subpatterns": [
+        {
+          "name": "Same-node and cross-component queries",
+          "text": "Identical endpoints cost zero and disconnected endpoints answer minus one."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search paths per query",
+      "text": "Exploring walks for each query separately is expensive and misses the reuse insight."
+    },
+    {
+      "name": "Notice AND only shrinks",
+      "text": "Since AND is monotone, including every edge in the component is optimal."
+    },
+    {
+      "name": "Precompute per component",
+      "text": "Union-find with per-root AND answers every query in near-constant time."
+    }
+  ]
+}

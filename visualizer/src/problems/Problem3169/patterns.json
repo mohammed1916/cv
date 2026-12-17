@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3169",
+  "patterns": [
+    {
+      "name": "Sort and merge intervals",
+      "text": "Sort meetings by start day and merge overlaps so the covered days are counted once.",
+      "subpatterns": [
+        {
+          "name": "Track covered end",
+          "text": "Keep the furthest end seen so far and count only the part of each meeting beyond it."
+        }
+      ]
+    },
+    {
+      "name": "Complement counting",
+      "text": "Free days equal total days minus the number of distinct covered days, avoiding a per-day array.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Mark every day",
+      "text": "An array of days works only if the day range is small enough to allocate."
+    },
+    {
+      "name": "Merge after sorting",
+      "text": "Sorting intervals and merging handles huge day ranges in n log n time."
+    },
+    {
+      "name": "Count gaps directly",
+      "text": "Summing the gaps between merged blocks gives free days without a separate subtraction."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3113",
+  "similar": [
+    {
+      "number": 907,
+      "title": "Sum of Subarray Minimums",
+      "relation": "similar_to",
+      "pattern": "monotonic stack over subarrays"
+    },
+    {
+      "number": 2444,
+      "title": "Count Subarrays With Fixed Bounds",
+      "relation": "similar_to",
+      "pattern": "boundary-based subarray counting"
+    }
+  ]
+}

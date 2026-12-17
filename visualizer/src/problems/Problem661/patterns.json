@@ -4,23 +4,37 @@
   "patterns": [
     {
       "name": "Neighbour averaging",
-      "text": "For each cell sum valid neighbours inside bounds and divide by their count.",
-      "subpatterns": []
+      "text": "For each cell, sum the values in its three-by-three neighbourhood that lie inside the grid and divide by how many cells were included, rounding down.",
+      "subpatterns": [
+        {
+          "name": "Fixed offsets",
+          "text": "Loop over row and column offsets from minus one to one for every cell."
+        }
+      ]
     },
     {
       "name": "Bounds clipping",
-      "text": "Skip offsets that fall outside the grid rather than padding.",
-      "subpatterns": []
+      "text": "Skip offsets that fall outside the grid instead of padding, so edge and corner cells average over fewer neighbours.",
+      "subpatterns": [
+        {
+          "name": "Separate output",
+          "text": "Write results into a new grid so later cells still read original values."
+        }
+      ]
     }
   ],
   "mastery": [
     {
       "name": "Direct average",
-      "text": "Neighbours."
+      "text": "Compute each neighbourhood sum independently, which is linear because each cell checks at most nine neighbours."
     },
     {
-      "name": "Bounds",
-      "text": "Clip."
+      "name": "Bounds clipping",
+      "text": "Add explicit range checks so edges and corners use the correct counts."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "For larger kernels a two-dimensional prefix sum gives each window sum in constant time."
     }
   ]
 }

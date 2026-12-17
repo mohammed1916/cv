@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3074",
+  "similar": [
+    {
+      "number": 1710,
+      "title": "Maximum Units on a Truck",
+      "relation": "similar_to",
+      "pattern": "greedy fill using largest capacities first"
+    }
+  ]
+}

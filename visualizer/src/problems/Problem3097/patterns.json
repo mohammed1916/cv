@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "number": "3097",
+  "patterns": [
+    {
+      "name": "Sliding window with bit counts",
+      "text": "Maintain how many window elements set each bit so the window OR can be recomputed after removing the left element.",
+      "subpatterns": [
+        {
+          "name": "Rebuild OR from counts",
+          "text": "A bit is in the OR exactly when its count is positive."
+        }
+      ]
+    },
+    {
+      "name": "Shrink while valid",
+      "text": "Once the OR reaches k, record the length and move the left edge as long as the condition still holds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quadratic scan",
+      "text": "Accumulating OR from each start is too slow for the larger limits."
+    },
+    {
+      "name": "Two pointers",
+      "text": "OR is monotone in length, so a window can expand and shrink like a sum window."
+    },
+    {
+      "name": "Bit counts for removal",
+      "text": "OR cannot be undone directly, so per-bit counts make removing elements possible."
+    }
+  ]
+}

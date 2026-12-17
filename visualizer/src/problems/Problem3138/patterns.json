@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "number": "3138",
+  "patterns": [
+    {
+      "name": "Divisor length enumeration",
+      "text": "The unit length must divide the string length, so try each divisor from smallest upward.",
+      "subpatterns": [
+        {
+          "name": "Smallest first",
+          "text": "Return the first divisor whose blocks all agree."
+        }
+      ]
+    },
+    {
+      "name": "Block frequency comparison",
+      "text": "Each block of the candidate length must have the same letter counts as the first block.",
+      "subpatterns": [
+        {
+          "name": "26-letter count vector",
+          "text": "Compare fixed-size arrays of character counts per block."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every length",
+      "text": "Testing all lengths including non-divisors wastes work on impossible candidates."
+    },
+    {
+      "name": "Only divisors",
+      "text": "Restricting to divisors keeps the candidate list small."
+    },
+    {
+      "name": "Count-vector check",
+      "text": "Comparing letter counts verifies a candidate in linear time."
+    }
+  ]
+}

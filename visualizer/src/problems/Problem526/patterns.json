@@ -4,27 +4,41 @@
   "patterns": [
     {
       "name": "Position-by-position backtracking",
-      "text": "Place a number at each position only if it satisfies the divisibility rule, then recurse.",
-      "subpatterns": []
+      "text": "Place a number at each position only if it satisfies the divisibility rule with that position, then recurse to the next.",
+      "subpatterns": [
+        {
+          "name": "Prune early",
+          "text": "Rejecting a number as soon as the rule fails cuts most branches."
+        },
+        {
+          "name": "Fill from the end",
+          "text": "Filling high positions first prunes even faster since fewer numbers divide them."
+        }
+      ]
     },
     {
       "name": "Bitmask DP",
-      "text": "Memoise on the set of used numbers since the position equals the count used.",
-      "subpatterns": []
+      "text": "Memoise on the set of used numbers, since the current position always equals how many numbers are used.",
+      "subpatterns": [
+        {
+          "name": "Memoised recursion tree",
+          "text": "Caching counts per mask merges identical subtrees of the backtracking tree."
+        }
+      ]
     }
   ],
   "mastery": [
     {
-      "name": "Permutations",
-      "text": "Factorial."
+      "name": "All permutations",
+      "text": "Generating every permutation and checking it costs factorial time."
     },
     {
-      "name": "Position-by-position backtracking",
-      "text": "Prune."
+      "name": "Backtracking with pruning",
+      "text": "Checking the rule as each number is placed discards invalid prefixes early."
     },
     {
-      "name": "Bitmask DP",
-      "text": "Count per mask."
+      "name": "Bitmask memo",
+      "text": "Memoising on the used-number mask bounds work to n times two to the n."
     }
   ]
 }

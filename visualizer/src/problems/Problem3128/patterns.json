@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "number": "3128",
+  "patterns": [
+    {
+      "name": "Row and column counting",
+      "text": "Precompute how many ones each row and each column holds so every cell can be scored in constant time.",
+      "subpatterns": [
+        {
+          "name": "Two count arrays",
+          "text": "Store one array of row totals and one of column totals in a first pass."
+        }
+      ]
+    },
+    {
+      "name": "Count triangles per right-angle cell",
+      "text": "Every one cell acts as the corner, pairing any other one in its row with any other one in its column.",
+      "subpatterns": [
+        {
+          "name": "Product of neighbours",
+          "text": "Add (rowCount minus one) times (colCount minus one) for each one cell."
+        },
+        {
+          "name": "Exclude the cell itself",
+          "text": "Subtract one from each count so the corner is not paired with itself."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Triple loop over three cells",
+      "text": "Checking every triple of ones for a right angle is cubic in the number of ones and too slow."
+    },
+    {
+      "name": "Fix the corner cell",
+      "text": "Choosing the right-angle vertex first reduces the problem to counting partners in its row and column."
+    },
+    {
+      "name": "Precomputed counts",
+      "text": "Storing row and column totals makes each corner contribute a product in constant time, giving linear work."
+    }
+  ]
+}
