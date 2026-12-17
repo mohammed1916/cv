@@ -4,19 +4,8 @@ import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedW
 import { definitions } from '../families/collectionStories/definitionGroups/bitsAndTextBatch.js';
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import { code, python, LINE_MAP } from './algorithm';
+import { parseInput, buildTrace, phases, code, python } from './visualAlgorithm';
 
-const base = definitions[609];
-const definition = {
-  ...base,
-  examples: authoredExamples0,
-  code,
-  python,
-  pythonStages: undefined,
-  build: raw => {
-    const trace = base.build(raw);
-    return { ...trace, frames: trace.frames.map(frame => ({ ...frame, activeLine: LINE_MAP[frame.activeLine] ?? frame.activeLine })) };
-  },
-};
+const definition = { ...definitions[609], examples: authoredExamples0, parse: parseInput, build: buildTrace, phases, code, python, pythonStages: undefined };
 function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
 export default withProblemStory(Visualizer, storyGuide);

@@ -4,19 +4,9 @@ import SequenceGuidedWorkspace from '../families/sequenceStories/SequenceGuidedW
 import { definitions } from '../families/collectionStories/definitionGroups/intervalAndBudgetBatch.js';
 import withProblemStory from '../../components/shared/withProblemStory';
 import storyGuide from './storyGuide.json';
-import { code, python, familyLine } from './algorithm';
+import { parseInput, buildTrace, phases, code, python } from './algorithm';
 
 const base = definitions[629];
-const definition = {
-  ...base,
-  examples: authoredExamples0,
-  code,
-  python,
-  pythonStages: undefined,
-  build: raw => {
-    const trace = base.build(raw);
-    return { ...trace, frames: trace.frames.map(frame => ({ ...frame, activeLine: familyLine(frame) })) };
-  },
-};
+const definition = { ...base, examples: authoredExamples0, parse: parseInput, build: buildTrace, phases, code, python, pythonStages: undefined };
 function Visualizer() { return <SequenceGuidedWorkspace definition={definition} />; }
 export default withProblemStory(Visualizer, storyGuide);
