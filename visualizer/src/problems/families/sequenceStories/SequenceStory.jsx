@@ -82,14 +82,17 @@ export function renderSequenceVisual(step, definition) {
         )}
         {step.sourceRecords ? (
           <RecordStateTable {...step.sourceRecords} />
-        ) : matrix?.length && matrix[0]?.length ? (
-          <Matrix
-            values={matrix}
-            label={step.matrixLabel ?? "Source matrix"}
-            cell={step.cell}
-            otherCell={step.otherCell}
-          />
         ) : (
+          <>
+          {matrix?.length && matrix[0]?.length && (
+            <Matrix
+              values={matrix}
+              label={step.matrixLabel ?? "Source matrix"}
+              cell={step.cell}
+              otherCell={step.otherCell}
+            />
+          )}
+          {(!(matrix?.length && matrix[0]?.length) || (sequence.length > 0 && !Array.isArray(sequence[0]))) && (
           <IndexedSequence
             label="Input / working sequence"
             length={sequence.length}
@@ -102,6 +105,8 @@ export function renderSequenceVisual(step, definition) {
                 : "")
             }
           />
+          )}
+          </>
         )}
         {step.outputMatrix?.length && step.outputMatrix[0]?.length && (
           <Matrix
