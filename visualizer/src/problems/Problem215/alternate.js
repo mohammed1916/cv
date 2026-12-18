@@ -1,0 +1,12 @@
+import { quickselect, quickselectPython } from '../families/quickselect/quickselect.js';
+
+// Alternate method: quickselect. The k-th largest is the element of ascending rank len-k.
+export const alternate = {
+  method: 'Quickselect',
+  summary: 'Partition around a pivot and keep only the side that contains the target rank. On average the work halves each round, so the whole search is linear in expectation.',
+  python: quickselectPython.replace('def quickselect(a, k):', 'def kth_largest(nums, k):\n    a = list(nums)\n    k = len(a) - k') + '\n',
+};
+
+export function solveAlternate({ nums, k }) {
+  return quickselect(nums, nums.length - k)[nums.length - k];
+}
