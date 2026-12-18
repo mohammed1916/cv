@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3711",
+  "similar": [
+    {
+      "number": 630,
+      "title": "Course Schedule III",
+      "relation": "similar_to",
+      "pattern": "scheduling with a heap of chosen tasks"
+    },
+    {
+      "number": 621,
+      "title": "Task Scheduler",
+      "relation": "similar_to",
+      "pattern": "greedy choice with a priority queue"
+    },
+    {
+      "number": 1834,
+      "title": "Single-Threaded CPU",
+      "relation": "similar_to",
+      "pattern": "greedy removal with a heap"
+    }
+  ]
+}

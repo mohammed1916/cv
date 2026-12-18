@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3716",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Churn by inactivity",
+      "text": "Customers at churn risk have been inactive for a window, which compares last activity to a date.",
+      "subpatterns": [
+        {
+          "name": "Latest activity",
+          "text": "Use the most recent date per customer."
+        }
+      ]
+    },
+    {
+      "name": "Aggregation and filter",
+      "text": "Group per customer, then filter by the rule.",
+      "subpatterns": []
+    },
+    {
+      "name": "Date arithmetic",
+      "text": "Compare dates with a day count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare each row",
+      "text": "Check every order against the reference date."
+    },
+    {
+      "name": "Group max then filter",
+      "text": "Take the latest date per customer once."
+    }
+  ]
+}

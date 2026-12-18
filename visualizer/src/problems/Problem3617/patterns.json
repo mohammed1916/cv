@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3617",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Window pattern matching in a table",
+      "text": "A spiral pattern is a condition over consecutive rows for each student, so window functions can check it.",
+      "subpatterns": [
+        {
+          "name": "Consecutive rows",
+          "text": "Order rows per student and compare neighbours with LAG or LEAD."
+        }
+      ]
+    },
+    {
+      "name": "Filter then project",
+      "text": "Keep students whose windows all satisfy the condition, then list them.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct output",
+      "text": "Report each student once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self join by position",
+      "text": "Join each row to its neighbours and check each triple."
+    },
+    {
+      "name": "Window lag and lead",
+      "text": "Compute neighbours with window functions and filter once."
+    }
+  ]
+}

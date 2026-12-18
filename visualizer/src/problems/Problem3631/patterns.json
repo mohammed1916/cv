@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3631",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Composite sort key",
+      "text": "Threats are ordered by two fields, so the comparator combines severity and exploitability.",
+      "subpatterns": [
+        {
+          "name": "Tie-breaking",
+          "text": "A secondary key decides equal primary values."
+        }
+      ]
+    },
+    {
+      "name": "Sort then output",
+      "text": "Sort once, then read the order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stable ordering",
+      "text": "Equal keys keep a predictable order when the problem requires it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated selection",
+      "text": "Pick the best item repeatedly; quadratic."
+    },
+    {
+      "name": "Single sort",
+      "text": "Sort with a composite comparator once."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3793",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Threshold over a grouped total",
+      "text": "Users have high usage when their total exceeds a threshold, found with a grouped sum.",
+      "subpatterns": [
+        {
+          "name": "Conditional sum",
+          "text": "Sum only matching token records."
+        }
+      ]
+    },
+    {
+      "name": "Join names",
+      "text": "Attach user details after the threshold.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordering",
+      "text": "Sort by usage with ties broken explicitly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-user subquery",
+      "text": "Sum each user separately."
+    },
+    {
+      "name": "Group and filter",
+      "text": "Group once and filter with HAVING."
+    }
+  ]
+}

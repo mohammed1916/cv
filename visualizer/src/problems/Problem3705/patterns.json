@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3705",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Golden hour filter",
+      "text": "Customers qualify by time windows of their orders, which a window or date check handles.",
+      "subpatterns": [
+        {
+          "name": "Window bounds",
+          "text": "Restrict orders to the defined hour range."
+        }
+      ]
+    },
+    {
+      "name": "Aggregate per customer",
+      "text": "Group the qualifying rows by customer.",
+      "subpatterns": []
+    },
+    {
+      "name": "Join for output",
+      "text": "Attach names last.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subquery per customer",
+      "text": "Check each customer separately."
+    },
+    {
+      "name": "Filter then group",
+      "text": "Filter by the hour condition, then group."
+    }
+  ]
+}

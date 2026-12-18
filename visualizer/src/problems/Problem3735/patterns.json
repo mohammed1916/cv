@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3735",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy reversal choice",
+      "text": "Reversing a chosen segment changes the lexicographic order, so each choice is made to make the earliest character smallest.",
+      "subpatterns": [
+        {
+          "name": "Prefix comparison",
+          "text": "Compare candidate prefixes to decide the reversal length."
+        }
+      ]
+    },
+    {
+      "name": "Limited operations",
+      "text": "A bound on reversals limits how far the greedy choice can go.",
+      "subpatterns": []
+    },
+    {
+      "name": "Result construction",
+      "text": "Build the final string from the chosen segments.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all reversals",
+      "text": "Try every reversal and compare; expensive."
+    },
+    {
+      "name": "Greedy with bound",
+      "text": "Pick the best reversal at each step under the limit."
+    }
+  ]
+}

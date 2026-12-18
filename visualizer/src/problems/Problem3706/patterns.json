@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3706",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum distance by pair scan",
+      "text": "Like the first variant, the answer is the widest span between different words.",
+      "subpatterns": [
+        {
+          "name": "Position extremes",
+          "text": "Track the first and last positions per distinct word."
+        }
+      ]
+    },
+    {
+      "name": "Early termination",
+      "text": "Once the best span is known it cannot be improved by the same ends.",
+      "subpatterns": []
+    },
+    {
+      "name": "Constraint on input size",
+      "text": "The larger input allows only linear scans.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise checks",
+      "text": "Test every pair; quadratic."
+    },
+    {
+      "name": "Extremes per value",
+      "text": "Track first and last positions in one scan."
+    }
+  ]
+}

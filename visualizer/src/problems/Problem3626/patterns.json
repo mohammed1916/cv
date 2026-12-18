@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3626",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Imbalance by comparing to a baseline",
+      "text": "Stores are flagged when inventory differs from a reference per store, which a window or aggregate can compute.",
+      "subpatterns": [
+        {
+          "name": "Per-store aggregate",
+          "text": "Aggregate inventory per store before comparing."
+        }
+      ]
+    },
+    {
+      "name": "Window ranking",
+      "text": "Rank products within a store to find the imbalanced ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Threshold filter",
+      "text": "Keep stores where the imbalance exceeds the threshold.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Correlated comparison",
+      "text": "Compare each row with a nested aggregate."
+    },
+    {
+      "name": "Window aggregate",
+      "text": "Compute group totals with a window and filter in one query."
+    }
+  ]
+}

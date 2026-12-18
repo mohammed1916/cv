@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3758",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Lookup table for words",
+      "text": "Number words map to digits through a fixed table.",
+      "subpatterns": [
+        {
+          "name": "Longest match first",
+          "text": "Match longer words before shorter ones to avoid ambiguity."
+        }
+      ]
+    },
+    {
+      "name": "Left-to-right scan",
+      "text": "The string is scanned once, replacing matches.",
+      "subpatterns": []
+    },
+    {
+      "name": "Edge cases",
+      "text": "Mixed text should keep non-number characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Replace in each pass",
+      "text": "Repeated replacement can create new matches; slower."
+    },
+    {
+      "name": "Single scan with lookup",
+      "text": "Scan once, consuming the longest matching word."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3642",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Filter by polarity of opinions",
+      "text": "Books are polarized when they have both strong positive and negative reviews, which a grouped condition checks.",
+      "subpatterns": [
+        {
+          "name": "Conditional aggregation",
+          "text": "Use CASE inside grouped counts to test both sides."
+        }
+      ]
+    },
+    {
+      "name": "Join to titles",
+      "text": "Attach book details after the grouping.",
+      "subpatterns": []
+    },
+    {
+      "name": "Threshold",
+      "text": "Keep books that meet both counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Separate queries",
+      "text": "Compute positives and negatives in separate subqueries, then intersect."
+    },
+    {
+      "name": "One grouped pass",
+      "text": "Group once with conditional sums."
+    }
+  ]
+}

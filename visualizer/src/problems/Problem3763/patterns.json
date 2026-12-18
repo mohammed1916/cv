@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3763",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy selection with threshold",
+      "text": "Choosing values under a threshold is greedy when larger values are preferred.",
+      "subpatterns": [
+        {
+          "name": "Sorted choices",
+          "text": "Sort descending and take values while the constraint holds."
+        }
+      ]
+    },
+    {
+      "name": "Heap for limits",
+      "text": "A heap tracks chosen values that may need removal.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum output",
+      "text": "Return the total of kept values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Try subsets; exponential."
+    },
+    {
+      "name": "Sort and heap",
+      "text": "Sort once and maintain the constraint with a heap."
+    }
+  ]
+}

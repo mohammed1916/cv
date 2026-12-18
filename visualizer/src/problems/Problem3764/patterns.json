@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3764",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Pair counting on a table",
+      "text": "Course pairs are formed by self-joining the enrollments and counting.",
+      "subpatterns": [
+        {
+          "name": "Ordered pairs",
+          "text": "Use one orientation to avoid double counting."
+        }
+      ]
+    },
+    {
+      "name": "Top results",
+      "text": "Keep the pairs with the highest counts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie-breaking",
+      "text": "Ties need a deterministic order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all rows",
+      "text": "Compare every pair of rows; slow."
+    },
+    {
+      "name": "Self join with counting",
+      "text": "Join once, group, and rank."
+    }
+  ]
+}

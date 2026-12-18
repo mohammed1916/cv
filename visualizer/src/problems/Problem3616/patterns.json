@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3616",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Ordered simulation",
+      "text": "Replacements happen in sequence, so each step changes the state the next step reads.",
+      "subpatterns": [
+        {
+          "name": "Stateful counters",
+          "text": "Keep counts updated as the simulation runs rather than recomputing them."
+        }
+      ]
+    },
+    {
+      "name": "Rule-driven selection",
+      "text": "At each step the rule picks which entry to replace.",
+      "subpatterns": []
+    },
+    {
+      "name": "Final state output",
+      "text": "Only the state after all steps is returned.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy after each step",
+      "text": "Rebuild the whole array every step; simple but repeats work."
+    },
+    {
+      "name": "In-place update",
+      "text": "Update the affected entries in place; one pass per step."
+    }
+  ]
+}

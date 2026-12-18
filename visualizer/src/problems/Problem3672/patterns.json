@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3672",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sliding window of modes",
+      "text": "Each window has a weighted mode, so counts update as the window slides.",
+      "subpatterns": [
+        {
+          "name": "Frequency of frequencies",
+          "text": "Track how many values have each count to find the top weight quickly."
+        }
+      ]
+    },
+    {
+      "name": "Tie-breaking",
+      "text": "Ties in mode need the rule applied consistently.",
+      "subpatterns": []
+    },
+    {
+      "name": "Add and remove updates",
+      "text": "Each slide adds one value and removes one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each window",
+      "text": "Recount values for every window; quadratic."
+    },
+    {
+      "name": "Incremental counts",
+      "text": "Update counts and the maximum weight as the window slides."
+    }
+  ]
+}

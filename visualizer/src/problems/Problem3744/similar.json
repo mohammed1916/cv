@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3744",
+  "similar": [
+    {
+      "number": 394,
+      "title": "Decode String",
+      "relation": "similar_to",
+      "pattern": "decoding nested repeats"
+    },
+    {
+      "number": 443,
+      "title": "String Compression",
+      "relation": "similar_to",
+      "pattern": "run-length compression"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "index lookup over a structure"
+    }
+  ]
+}

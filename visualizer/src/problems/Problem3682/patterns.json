@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3682",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Hash lookup for common elements",
+      "text": "Elements common to both arrays are found by mapping one side's indices.",
+      "subpatterns": [
+        {
+          "name": "Minimum index sum",
+          "text": "Keep the smallest index sum among common values."
+        }
+      ]
+    },
+    {
+      "name": "Two-pass indexing",
+      "text": "Build an index map once, then scan the other side.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie handling",
+      "text": "Equal sums keep the first answer found, when the problem allows.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested scan",
+      "text": "Compare every pair; quadratic."
+    },
+    {
+      "name": "Index map",
+      "text": "Store indices of one array in a map; linear."
+    }
+  ]
+}

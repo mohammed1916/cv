@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3832",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Gaps and islands",
+      "text": "Persistent patterns are runs of consecutive dates, found by subtracting row numbers from dates.",
+      "subpatterns": [
+        {
+          "name": "Group key",
+          "text": "Consecutive dates share a group key."
+        }
+      ]
+    },
+    {
+      "name": "Length filter",
+      "text": "Keep groups longer than the threshold.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct users",
+      "text": "Count each user once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise date checks",
+      "text": "Compare every pair of dates; slow."
+    },
+    {
+      "name": "Gaps and islands",
+      "text": "Use row number differences to group runs."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3632",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Prefix XOR counting",
+      "text": "A subarray's XOR is the XOR of two prefixes, so counting pairs of prefixes with a target relation works.",
+      "subpatterns": [
+        {
+          "name": "Pair lookup",
+          "text": "For each prefix, find earlier prefixes whose XOR with it reaches the threshold."
+        }
+      ]
+    },
+    {
+      "name": "Bit trie",
+      "text": "A binary trie answers how many stored values XOR with a value at least K.",
+      "subpatterns": [
+        {
+          "name": "Bit-by-bit comparison",
+          "text": "Decide each bit from the highest down to compare against K."
+        }
+      ]
+    },
+    {
+      "name": "Counting subarrays",
+      "text": "Each valid pair of prefixes gives one subarray.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Compute every subarray XOR; cubic-ish."
+    },
+    {
+      "name": "Prefix XOR with trie",
+      "text": "Insert prefixes in a bit trie and count matches incrementally."
+    }
+  ]
+}

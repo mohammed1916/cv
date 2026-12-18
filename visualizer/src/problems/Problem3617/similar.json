@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3617",
+  "similar": [
+    {
+      "number": 3580,
+      "title": "Find Consistently Improving Employees",
+      "relation": "similar_to",
+      "pattern": "consecutive-row checks per employee"
+    },
+    {
+      "number": 1174,
+      "title": "Immediate Food Delivery II",
+      "relation": "similar_to",
+      "pattern": "comparing rows within a group in order"
+    },
+    {
+      "number": 1321,
+      "title": "Restaurant Growth",
+      "relation": "similar_to",
+      "pattern": "comparisons across consecutive periods"
+    }
+  ]
+}

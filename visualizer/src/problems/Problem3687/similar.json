@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3687",
+  "similar": [
+    {
+      "number": 1154,
+      "title": "Day of the Year",
+      "relation": "similar_to",
+      "pattern": "date differences in a simulation"
+    },
+    {
+      "number": 1185,
+      "title": "Day of the Week",
+      "relation": "similar_to",
+      "pattern": "day-of-week arithmetic"
+    },
+    {
+      "number": 2028,
+      "title": "Find Missing Observations",
+      "relation": "similar_to",
+      "pattern": "accumulating charges over time"
+    }
+  ]
+}

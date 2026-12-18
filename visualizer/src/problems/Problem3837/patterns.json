@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3837",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Count equal values delayed",
+      "text": "Equal elements are counted with a delay rule, which needs positions of matches.",
+      "subpatterns": [
+        {
+          "name": "Position list",
+          "text": "Store positions per value."
+        }
+      ]
+    },
+    {
+      "name": "Prefix counts",
+      "text": "Counts up to a point come from a running table.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output per query",
+      "text": "Answer each position independently.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per position",
+      "text": "Scan backward for each position; quadratic."
+    },
+    {
+      "name": "Running counts",
+      "text": "Maintain counts while scanning once."
+    }
+  ]
+}

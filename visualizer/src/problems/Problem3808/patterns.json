@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3808",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Consistency across records",
+      "text": "Users are consistent when their emotion records match over time, found by grouping and checking.",
+      "subpatterns": [
+        {
+          "name": "Per-user check",
+          "text": "Compare records in order per user."
+        }
+      ]
+    },
+    {
+      "name": "Aggregate then filter",
+      "text": "Keep users whose checks pass.",
+      "subpatterns": []
+    },
+    {
+      "name": "Join output",
+      "text": "Attach user details last.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Compare every record pair; slow."
+    },
+    {
+      "name": "Group checks",
+      "text": "Group per user and test once."
+    }
+  ]
+}

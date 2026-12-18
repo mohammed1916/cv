@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3822",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Design with lookup maps",
+      "text": "Orders are stored in maps so creation, update and lookup stay fast.",
+      "subpatterns": [
+        {
+          "name": "Id index",
+          "text": "Index orders by id for constant-time access."
+        }
+      ]
+    },
+    {
+      "name": "State transitions",
+      "text": "Each order moves through states.",
+      "subpatterns": []
+    },
+    {
+      "name": "Query support",
+      "text": "Queries read the current state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan lists per operation",
+      "text": "Search a list for each operation."
+    },
+    {
+      "name": "Hash map index",
+      "text": "Use maps for constant-time operations."
+    }
+  ]
+}

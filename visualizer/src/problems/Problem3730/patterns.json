@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3730",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy choice by value",
+      "text": "Jumps are chosen to maximise calories, so the largest feasible values are taken first.",
+      "subpatterns": [
+        {
+          "name": "Sorted order",
+          "text": "Sort candidates so the greedy choice is clear."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility limit",
+      "text": "A limit on jumps caps how many items can be chosen.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum of selected values",
+      "text": "The answer is the sum of the chosen values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Try all selections; exponential."
+    },
+    {
+      "name": "Sort and take",
+      "text": "Sort descending and take the best feasible values."
+    }
+  ]
+}

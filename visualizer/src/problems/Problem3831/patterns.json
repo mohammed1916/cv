@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3831",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Level-order median",
+      "text": "The level's values are extracted with breadth-first search, then the median is taken from the sorted values.",
+      "subpatterns": [
+        {
+          "name": "Sorted level values",
+          "text": "Sort the values in the target level."
+        }
+      ]
+    },
+    {
+      "name": "Tree traversal",
+      "text": "A level-order traversal visits each level in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Median rule",
+      "text": "Even counts use the rule from the problem.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect all levels",
+      "text": "Gather all values then select; more work."
+    },
+    {
+      "name": "Single level BFS",
+      "text": "Stop after the target level and sort it."
+    }
+  ]
+}

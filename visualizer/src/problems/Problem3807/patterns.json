@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3807",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum cost to make edges usable",
+      "text": "Repairing edges to allow traversal is a minimum-cost problem over costs and reachability.",
+      "subpatterns": [
+        {
+          "name": "Binary search on cost",
+          "text": "Test whether a cost threshold makes the graph traversable."
+        }
+      ]
+    },
+    {
+      "name": "Breadth-first feasibility",
+      "text": "Check reachability with a search for each threshold.",
+      "subpatterns": []
+    },
+    {
+      "name": "Edge weight comparison",
+      "text": "Edges above the threshold need repair.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each repair set",
+      "text": "Enumerate repairs; exponential."
+    },
+    {
+      "name": "Binary search with BFS",
+      "text": "Binary search the cost and check with BFS."
+    }
+  ]
+}

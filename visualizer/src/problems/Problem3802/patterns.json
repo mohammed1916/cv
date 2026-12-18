@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3802",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting with recurrence",
+      "text": "Ways to paint sheets follow a recurrence over the number of sheets and colours.",
+      "subpatterns": [
+        {
+          "name": "Modular counting",
+          "text": "Reduce counts modulo the required value."
+        }
+      ]
+    },
+    {
+      "name": "Enumeration of small cases",
+      "text": "Small sizes can be enumerated to find the pattern.",
+      "subpatterns": []
+    },
+    {
+      "name": "Combinatorial product",
+      "text": "Independent choices multiply.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all colourings",
+      "text": "Count every colouring; exponential."
+    },
+    {
+      "name": "Recurrence",
+      "text": "Build counts from smaller sizes."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3656",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Degree sequence test",
+      "text": "A simple graph exists when the degree sequence can be realised without loops or repeated edges.",
+      "subpatterns": [
+        {
+          "name": "Erdos-Gallai condition",
+          "text": "Check prefix sums of sorted degrees against bounds."
+        }
+      ]
+    },
+    {
+      "name": "Greedy construction",
+      "text": "Connect the largest remaining degree to the next largest.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity",
+      "text": "The total degree must be even.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try building edges",
+      "text": "Attempt all edge choices; exponential."
+    },
+    {
+      "name": "Sorted feasibility check",
+      "text": "Use the degree sequence condition in one pass after sorting."
+    }
+  ]
+}

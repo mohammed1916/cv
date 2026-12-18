@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3817",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Digit window scan",
+      "text": "Good indices depend on a window of digits around each position.",
+      "subpatterns": [
+        {
+          "name": "Prefix comparison",
+          "text": "Compare left and right digit windows."
+        }
+      ]
+    },
+    {
+      "name": "Precomputed conditions",
+      "text": "Precompute which positions satisfy each side.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index output",
+      "text": "Return positions in increasing order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check windows directly",
+      "text": "Compare windows at each index; quadratic in window length."
+    },
+    {
+      "name": "Prefix arrays",
+      "text": "Precompute monotone runs and answer in one scan."
+    }
+  ]
+}

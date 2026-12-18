@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3787",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Farthest node by two BFS",
+      "text": "In a tree, the diameter endpoints are found by two breadth-first searches.",
+      "subpatterns": [
+        {
+          "name": "First search",
+          "text": "Find one endpoint from any node."
+        }
+      ]
+    },
+    {
+      "name": "Second search from endpoint",
+      "text": "A second search from that endpoint finds the other.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie among endpoints",
+      "text": "Several answers may exist; the problem's rule decides.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All-pairs distances",
+      "text": "Compute every pair; quadratic."
+    },
+    {
+      "name": "Two BFS sweeps",
+      "text": "Use two traversals to locate endpoints."
+    }
+  ]
+}

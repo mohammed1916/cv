@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3687",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Simulate fees by day",
+      "text": "Late fees accumulate over days, so the simulation follows each book's dates.",
+      "subpatterns": [
+        {
+          "name": "Date difference",
+          "text": "Compute overdue days from dates before applying the rate."
+        }
+      ]
+    },
+    {
+      "name": "Cap or threshold rules",
+      "text": "Fees may have a cap or grace period.",
+      "subpatterns": []
+    },
+    {
+      "name": "Accumulate per item",
+      "text": "Sum fees for each item.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-day loop",
+      "text": "Walk day by day; slower for long periods."
+    },
+    {
+      "name": "Closed-form difference",
+      "text": "Compute overdue days directly and multiply by the rate."
+    }
+  ]
+}

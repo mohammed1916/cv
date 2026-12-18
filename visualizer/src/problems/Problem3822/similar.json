@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3822",
+  "similar": [
+    {
+      "number": 355,
+      "title": "Design Twitter",
+      "relation": "similar_to",
+      "pattern": "design with maps for entities"
+    },
+    {
+      "number": 146,
+      "title": "LRU Cache",
+      "relation": "similar_to",
+      "pattern": "design with cache lookups"
+    },
+    {
+      "number": 706,
+      "title": "Design HashMap",
+      "relation": "similar_to",
+      "pattern": "design with hashed storage"
+    }
+  ]
+}

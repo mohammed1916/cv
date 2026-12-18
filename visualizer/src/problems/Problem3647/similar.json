@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3647",
+  "similar": [
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "similar_to",
+      "pattern": "partitioning values into equal bags"
+    },
+    {
+      "number": 494,
+      "title": "Target Sum",
+      "relation": "similar_to",
+      "pattern": "knapsack with exact sums"
+    },
+    {
+      "number": 474,
+      "title": "Ones and Zeroes",
+      "relation": "similar_to",
+      "pattern": "two-dimensional knapsack constraints"
+    }
+  ]
+}

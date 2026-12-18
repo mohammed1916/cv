@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3673",
+  "similar": [
+    {
+      "number": 1174,
+      "title": "Immediate Food Delivery II",
+      "relation": "similar_to",
+      "pattern": "comparing rows in order per group"
+    },
+    {
+      "number": 3580,
+      "title": "Find Consistently Improving Employees",
+      "relation": "similar_to",
+      "pattern": "consecutive comparisons per entity"
+    },
+    {
+      "number": 1393,
+      "title": "Capital Gain/Loss",
+      "relation": "similar_to",
+      "pattern": "gap checks in time series"
+    }
+  ]
+}

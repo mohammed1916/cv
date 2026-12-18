@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3793",
+  "similar": [
+    {
+      "number": 570,
+      "title": "Managers with at Least 5 Direct Reports",
+      "relation": "similar_to",
+      "pattern": "grouped sums with a threshold"
+    },
+    {
+      "number": 1148,
+      "title": "Article Views I",
+      "relation": "similar_to",
+      "pattern": "aggregate filters"
+    },
+    {
+      "number": 1045,
+      "title": "Customers Who Bought All Products",
+      "relation": "similar_to",
+      "pattern": "per-key aggregation"
+    }
+  ]
+}

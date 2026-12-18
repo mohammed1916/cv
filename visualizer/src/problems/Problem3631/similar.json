@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3631",
+  "similar": [
+    {
+      "number": 179,
+      "title": "Largest Number",
+      "relation": "similar_to",
+      "pattern": "sorting by multiple keys"
+    },
+    {
+      "number": 976,
+      "title": "Largest Perimeter Triangle",
+      "relation": "similar_to",
+      "pattern": "sorting with a custom comparison"
+    },
+    {
+      "number": 164,
+      "title": "Maximum Gap",
+      "relation": "similar_to",
+      "pattern": "ordering values by a computed key"
+    }
+  ]
+}

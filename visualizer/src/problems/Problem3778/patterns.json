@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3778",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest path excluding one edge",
+      "text": "Excluding the heaviest edge on a route changes the best distance, which needs per-edge reasoning.",
+      "subpatterns": [
+        {
+          "name": "Two shortest paths",
+          "text": "Compute shortest paths from both ends to combine them."
+        }
+      ]
+    },
+    {
+      "name": "Priority search",
+      "text": "Weighted shortest paths use a heap.",
+      "subpatterns": []
+    },
+    {
+      "name": "Candidate removal",
+      "text": "Only the maximum weight edge on each route is considered.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove each edge and rerun",
+      "text": "Recompute for every edge; slow."
+    },
+    {
+      "name": "Two-source distances",
+      "text": "Combine distances around the excluded edge."
+    }
+  ]
+}

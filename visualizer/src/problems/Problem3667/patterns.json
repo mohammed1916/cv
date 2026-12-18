@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3667",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sort by a derived key",
+      "text": "Sorting by absolute value uses a key computed from each element.",
+      "subpatterns": [
+        {
+          "name": "Two-pointer merge",
+          "text": "Two sorted sides by sign can be merged by absolute value."
+        }
+      ]
+    },
+    {
+      "name": "Custom comparator",
+      "text": "A key function changes the order without changing values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stable order",
+      "text": "Equal absolute values keep their relative order when required.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort with key",
+      "text": "Sort with a comparator on absolute values."
+    },
+    {
+      "name": "Two-pointer merge",
+      "text": "Merge the negative and positive halves in one pass."
+    }
+  ]
+}

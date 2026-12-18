@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3657",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Loyalty by repeat purchases",
+      "text": "Loyal customers buy repeatedly, so counting purchases per customer identifies them.",
+      "subpatterns": [
+        {
+          "name": "Distinct stores",
+          "text": "Count distinct stores or dates when the rule needs variety."
+        }
+      ]
+    },
+    {
+      "name": "Grouped threshold",
+      "text": "Keep customers whose count meets the threshold.",
+      "subpatterns": []
+    },
+    {
+      "name": "Join for output",
+      "text": "Attach customer details at the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Per-customer subqueries",
+      "text": "Count purchases for each customer separately."
+    },
+    {
+      "name": "Group and filter",
+      "text": "Group once and filter with HAVING."
+    }
+  ]
+}

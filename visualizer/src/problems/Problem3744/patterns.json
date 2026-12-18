@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3744",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Expand run-length text",
+      "text": "Expanded strings are read by index, so a position maps to a run in the compressed form.",
+      "subpatterns": [
+        {
+          "name": "Prefix lengths",
+          "text": "Store cumulative lengths to locate a run in logarithmic time."
+        }
+      ]
+    },
+    {
+      "name": "Digit parsing",
+      "text": "Counts are numbers embedded in the string.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index arithmetic",
+      "text": "Subtract run lengths until the index lands inside one run.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the whole string",
+      "text": "Expand everything; can be huge."
+    },
+    {
+      "name": "Walk runs with prefix sums",
+      "text": "Locate the run containing the index without expanding."
+    }
+  ]
+}

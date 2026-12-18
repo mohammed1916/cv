@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3773",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Run partitioning",
+      "text": "Equal length runs are maximal blocks of equal length, found by a single scan.",
+      "subpatterns": [
+        {
+          "name": "Run lengths",
+          "text": "Measure each run's length with a counter."
+        }
+      ]
+    },
+    {
+      "name": "Hash counting",
+      "text": "Count how many runs have each length.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum equal count",
+      "text": "The answer is the best count over lengths.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per length",
+      "text": "Scan the string once per length; slow."
+    },
+    {
+      "name": "Single run scan",
+      "text": "Record run lengths in one pass."
+    }
+  ]
+}

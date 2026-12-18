@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3792",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Block sums of products",
+      "text": "Increasing product blocks are contiguous and their sums follow arithmetic patterns.",
+      "subpatterns": [
+        {
+          "name": "Closed form per block",
+          "text": "Use a formula for each block instead of expanding the terms."
+        }
+      ]
+    },
+    {
+      "name": "Iterative simulation",
+      "text": "Walk blocks in order and accumulate.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Keep large sums under the required modulus.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Expand every term",
+      "text": "Compute each product; slow for large limits."
+    },
+    {
+      "name": "Block formulas",
+      "text": "Sum each block with a formula."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3641",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sliding window with a relaxed constraint",
+      "text": "A semi-repeating subarray allows at most a bounded number of repeats, which a window can maintain.",
+      "subpatterns": [
+        {
+          "name": "Repeat counter",
+          "text": "Track how many adjacent equal pairs the window contains."
+        }
+      ]
+    },
+    {
+      "name": "Shrink on violation",
+      "text": "Move the left end when the window breaks the constraint.",
+      "subpatterns": []
+    },
+    {
+      "name": "Track the maximum length",
+      "text": "Record the largest valid window seen.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Test each start and end; quadratic."
+    },
+    {
+      "name": "Window with counter",
+      "text": "Slide once, updating the repeat count."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3758",
+  "similar": [
+    {
+      "number": 8,
+      "title": "String to Integer (atoi)",
+      "relation": "similar_to",
+      "pattern": "parsing text into integers"
+    },
+    {
+      "number": 12,
+      "title": "Integer to Roman",
+      "relation": "similar_to",
+      "pattern": "mapping symbols to values"
+    },
+    {
+      "number": 13,
+      "title": "Roman to Integer",
+      "relation": "similar_to",
+      "pattern": "table-driven conversion"
+    }
+  ]
+}

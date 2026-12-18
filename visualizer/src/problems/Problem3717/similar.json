@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3717",
+  "similar": [
+    {
+      "number": 1959,
+      "title": "Minimum Total Space Wasted With K Resizing Operations",
+      "relation": "similar_to",
+      "pattern": "minimum operations to make a sequence valid"
+    },
+    {
+      "number": 746,
+      "title": "Min Cost Climbing Stairs",
+      "relation": "similar_to",
+      "pattern": "minimum cost with a running state"
+    },
+    {
+      "number": 1130,
+      "title": "Minimum Cost Tree From Leaf Values",
+      "relation": "similar_to",
+      "pattern": "dynamic programming over array positions"
+    }
+  ]
+}

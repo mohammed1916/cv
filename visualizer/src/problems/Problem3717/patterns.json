@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3717",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Parity of removals",
+      "text": "Making the array beautiful needs removing values that break the rule, and the cost depends on parity groups.",
+      "subpatterns": [
+        {
+          "name": "Greedy count",
+          "text": "Count adjustments needed per run."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming",
+      "text": "Best cost can be tracked as the array is scanned.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundary handling",
+      "text": "The ends may need separate treatment.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try removal sets",
+      "text": "Try every set of removals; exponential."
+    },
+    {
+      "name": "Linear DP",
+      "text": "Scan with a running best; linear."
+    }
+  ]
+}

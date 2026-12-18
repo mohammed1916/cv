@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3696",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum distance between differing words",
+      "text": "The answer uses the farthest pair of positions whose words differ.",
+      "subpatterns": [
+        {
+          "name": "Endpoints",
+          "text": "The farthest pair uses the first and last positions with different values."
+        }
+      ]
+    },
+    {
+      "name": "Scan from both ends",
+      "text": "Check endpoint candidates instead of all pairs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Equal-word special case",
+      "text": "If all words match the answer is zero.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Compare every pair of positions; quadratic."
+    },
+    {
+      "name": "Endpoint scan",
+      "text": "Compare the ends with the opposite side; linear."
+    }
+  ]
+}

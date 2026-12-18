@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3749",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Stack-based evaluation",
+      "text": "Valid expressions are checked and evaluated with a stack of operands and operators.",
+      "subpatterns": [
+        {
+          "name": "Operator precedence",
+          "text": "Reduce pending operators according to precedence."
+        }
+      ]
+    },
+    {
+      "name": "Recursive descent",
+      "text": "Nested parentheses form a recursive structure.",
+      "subpatterns": []
+    },
+    {
+      "name": "Validity checks",
+      "text": "Reject malformed tokens before evaluation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Re-parse per operator",
+      "text": "Re-scan the expression for each operator; repeated work."
+    },
+    {
+      "name": "Single parse",
+      "text": "One pass with a stack evaluates and validates."
+    }
+  ]
+}

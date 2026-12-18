@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3662",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Frequency filtering",
+      "text": "Keep characters whose frequency satisfies the rule, which needs counts first.",
+      "subpatterns": [
+        {
+          "name": "Count then filter",
+          "text": "Build a frequency map, then rebuild the string from characters that pass."
+        }
+      ]
+    },
+    {
+      "name": "Order preservation",
+      "text": "Output keeps the original order of kept characters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass rebuild",
+      "text": "After counts are known, one pass builds the result.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count inside the loop",
+      "text": "Recount for each character; quadratic."
+    },
+    {
+      "name": "Count then rebuild",
+      "text": "Count once, then filter in order."
+    }
+  ]
+}

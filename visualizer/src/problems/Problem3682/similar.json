@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3682",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "hash map lookups for pairs"
+    },
+    {
+      "number": 349,
+      "title": "Intersection of Two Arrays",
+      "relation": "similar_to",
+      "pattern": "intersection of two arrays"
+    },
+    {
+      "number": 599,
+      "title": "Minimum Index Sum of Two Lists",
+      "relation": "similar_to",
+      "pattern": "minimum index sum of common strings"
+    }
+  ]
+}
