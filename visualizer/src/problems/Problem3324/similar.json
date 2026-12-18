@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3324",
+  "similar": [
+    {
+      "number": 443,
+      "title": "String Compression",
+      "relation": "similar_to",
+      "pattern": "simulate operations on a string and track each intermediate state"
+    }
+  ]
+}

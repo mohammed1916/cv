@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3462",
+  "similar": [
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "select the best k values using sorting or a heap across rows"
+    }
+  ]
+}

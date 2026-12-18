@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3474",
+  "similar": [
+    {
+      "number": 28,
+      "title": "Find First Occurrence",
+      "relation": "similar_to",
+      "pattern": "string matching that checks pattern overlaps"
+    }
+  ]
+}

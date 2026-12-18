@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3204",
+  "similar": [
+    {
+      "number": 1141,
+      "title": "User Activity for the Past 30 Days I",
+      "relation": "similar_to",
+      "pattern": "group rows per user and aggregate a bit-flag column with a conditional count"
+    }
+  ]
+}

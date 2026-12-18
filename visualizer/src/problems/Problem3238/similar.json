@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3238",
+  "similar": [
+    {
+      "number": 169,
+      "title": "Majority Element",
+      "relation": "similar_to",
+      "pattern": "count votes per candidate and compare against a threshold"
+    }
+  ]
+}

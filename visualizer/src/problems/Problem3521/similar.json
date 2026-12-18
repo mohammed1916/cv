@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3521",
+  "similar": [
+    {
+      "number": 1517,
+      "title": "Find Users With Valid E-Mails",
+      "relation": "similar_to",
+      "pattern": "self-join pairs of rows followed by aggregation"
+    }
+  ]
+}

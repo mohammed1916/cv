@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3223",
+  "similar": [
+    {
+      "number": 387,
+      "title": "First Unique Character in String",
+      "relation": "similar_to",
+      "pattern": "count character frequencies, then reduce each count by a fixed step"
+    }
+  ]
+}

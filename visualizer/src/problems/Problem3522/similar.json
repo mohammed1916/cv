@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3522",
+  "similar": [
+    {
+      "number": 136,
+      "title": "Single Number",
+      "relation": "similar_to",
+      "pattern": "bit-level counting of operations on values"
+    }
+  ]
+}

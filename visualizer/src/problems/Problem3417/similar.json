@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3417",
+  "similar": [
+    {
+      "number": 6,
+      "title": "Zigzag Conversion",
+      "relation": "variation_of",
+      "pattern": "zigzag index mapping across rows"
+    }
+  ]
+}

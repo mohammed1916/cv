@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3469",
+  "similar": [
+    {
+      "number": 198,
+      "title": "House Robber",
+      "relation": "similar_to",
+      "pattern": "take-or-skip dynamic programming over array positions"
+    }
+  ]
+}

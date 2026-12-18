@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3495",
+  "similar": [
+    {
+      "number": 1553,
+      "title": "Minimum Number of Days to Eat N Oranges",
+      "relation": "similar_to",
+      "pattern": "greedy reduction where each operation removes the largest possible chunk"
+    }
+  ]
+}

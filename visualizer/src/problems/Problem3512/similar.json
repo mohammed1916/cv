@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3512",
+  "similar": [
+    {
+      "number": 1658,
+      "title": "Minimum Operations to Reduce X to Zero",
+      "relation": "similar_to",
+      "pattern": "greedy modular arithmetic on prefix sums"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3360",
+  "similar": [
+    {
+      "number": 877,
+      "title": "Stone Game",
+      "relation": "similar_to",
+      "pattern": "alternating removals where the winner follows from parity"
+    }
+  ]
+}

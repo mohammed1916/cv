@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3450",
+  "similar": [
+    {
+      "number": 1141,
+      "title": "User Activity for the Past 30 Days I",
+      "relation": "similar_to",
+      "pattern": "group by student and take the maximum with a count"
+    }
+  ]
+}

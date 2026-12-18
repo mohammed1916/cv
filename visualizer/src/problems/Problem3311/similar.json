@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3311",
+  "similar": [
+    {
+      "number": 1091,
+      "title": "Shortest Path in Binary Matrix",
+      "relation": "similar_to",
+      "pattern": "breadth-first layers over a grid to find shortest distances"
+    }
+  ]
+}

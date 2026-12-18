@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3516",
+  "similar": [
+    {
+      "number": 1266,
+      "title": "Minimum Time Visiting All Points",
+      "relation": "similar_to",
+      "pattern": "compare distances on a grid with Manhattan-style moves"
+    }
+  ]
+}

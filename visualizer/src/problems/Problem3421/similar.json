@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3421",
+  "similar": [
+    {
+      "number": 1174,
+      "title": "Immediate Food Delivery II",
+      "relation": "similar_to",
+      "pattern": "compare each row against the earliest row of its group with a window"
+    }
+  ]
+}

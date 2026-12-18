@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3269",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "dynamic programming over two sequences with strictly increasing tails"
+    }
+  ]
+}
