@@ -13,8 +13,28 @@ export const alternate = {
     return even > odd or odd > even`,
 };
 
-export function solveAlternate(piles) {
+export const phases = [
+  { id: 'start', label: 'Split', description: 'Two choices cover the row: every even index, or every odd index.' },
+  { id: 'sums', label: 'Sum each side', description: 'Add the piles on each side.' },
+  { id: 'decide', label: 'Compare', description: 'The total is odd, so the two sums differ; the larger side wins.' },
+  { id: 'done', label: 'Answer', description: 'The first player can take the larger side every turn.' },
+];
+
+export function trace(piles) {
   const even = piles.filter((_, i) => i % 2 === 0).reduce((a, b) => a + b, 0);
   const odd = piles.filter((_, i) => i % 2 === 1).reduce((a, b) => a + b, 0);
-  return even > odd || odd > even;
+  const result = even > odd || odd > even;
+  return {
+    result,
+    frames: [
+      { phase: 'start', message: `${piles.length} piles: even indices and odd indices are the two choices.` },
+      { phase: 'sums', even, odd, message: `Even-index sum ${even}, odd-index sum ${odd}.` },
+      { phase: 'decide', even, odd, message: even > odd ? 'Even side is larger: take it.' : 'Odd side is larger: take it.' },
+      { phase: 'done', result, message: 'The first player wins.' },
+    ],
+  };
+}
+
+export function solveAlternate(piles) {
+  return trace(piles).result;
 }

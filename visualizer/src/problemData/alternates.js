@@ -7,7 +7,7 @@ const alternateFiles = import.meta.glob('../problems/Problem*/alternate.js', { e
 export function getAlternatives(number) {
   const mod = alternateFiles[`../problems/Problem${String(number)}/alternate.js`];
   if (!mod?.alternate) return [];
-  const { alternate, solveAlternate } = mod;
+  const { alternate, solveAlternate, trace, phases } = mod;
   return [{
     id: alternate.id,
     name: alternate.method,
@@ -16,6 +16,9 @@ export function getAlternatives(number) {
     space: alternate.space,
     python: alternate.python,
     solve: solveAlternate,
+    // Stages and a frame-by-frame trace for the interactive view: trace(parsedInput) -> { result, frames }.
+    phases: phases ?? [],
+    trace: trace ?? null,
   }];
 }
 

@@ -1,4 +1,4 @@
-import { quickselect, quickselectPython } from '../families/quickselect/quickselect.js';
+import { quickselect, quickselectPython, quickselectRun, QUICKSELECT_PHASES } from '../families/quickselect/quickselect.js';
 
 // Alternate method: quickselect. The k-th largest is the element of ascending rank len-k.
 export const alternate = {
@@ -10,6 +10,15 @@ export const alternate = {
   python: quickselectPython.replace('def quickselect(a, k):', 'def kth_largest(nums, k):\n    a = list(nums)\n    k = len(a) - k') + '\n',
 };
 
-export function solveAlternate({ nums, k }) {
-  return quickselect(nums, nums.length - k)[nums.length - k];
+export const phases = QUICKSELECT_PHASES;
+export function trace({ nums, k }) {
+  const index = nums.length - k;
+  return quickselectRun(nums, index, undefined, {
+    start: `Find ascending rank ${index}: the ${k}-th largest.`,
+    done: sorted => sorted[index],
+  });
+}
+
+export function solveAlternate(input) {
+  return trace(input).result;
 }

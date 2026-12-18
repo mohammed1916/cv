@@ -1,4 +1,4 @@
-import { quickselect } from '../families/quickselect/quickselect.js';
+import { quickselectRun, QUICKSELECT_PHASES } from '../families/quickselect/quickselect.js';
 
 // Alternate method: quickselect on squared distance, then keep the first k. Only the k smallest
 // need to be in order relative to the rest, so a full sort is unnecessary.
@@ -29,8 +29,17 @@ export const alternate = {
     return a[:k]`,
 };
 
-export function solveAlternate({ points, k }) {
+export const phases = QUICKSELECT_PHASES;
+export function trace({ points, k }) {
   const d = p => p[0] * p[0] + p[1] * p[1];
-  const top = quickselect(points, k - 1, d).slice(0, k);
-  return top.sort((x, y) => d(x) - d(y));
+  const run = quickselectRun(points, k - 1, d, {
+    start: `Find the ${k} closest points by squared distance.`,
+    done: sorted => sorted[k - 1],
+  });
+  const top = run.frames.at(-1).array.slice(0, k).sort((x, y) => d(x) - d(y));
+  return { result: top, frames: [...run.frames.slice(0, -1), { phase: 'done', result: top, message: `${k} closest points kept.` }] };
+}
+
+export function solveAlternate(input) {
+  return trace(input).result;
 }

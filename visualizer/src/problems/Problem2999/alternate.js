@@ -34,18 +34,30 @@ export const alternate = {
     return go(0, True, False)`,
 };
 
-export function solveAlternate({ start, finish, limit, s }) {
+import { digitTrace, DIGIT_PHASES } from '../families/digitDp/digitDp.js';
+
+// The suffix s is fixed, so x = p·10^len(s) + s. Count prefixes p whose digits are at most limit, with the
+// prefix bound taken from finish and from start − 1. zeroCounts: p = 0 gives x = s, a valid number.
+export const phases = DIGIT_PHASES;
+export function trace({ start, finish, limit, s }) {
   const sBig = BigInt(s);
-  const m = BigInt(10 ** s.length);
+  const m = 10n ** BigInt(s.length);
   const sOk = [...s].every(c => Number(c) <= limit);
-  const count = b => {
-    if (!sOk || b < sBig) return 0n;
-    const top = (b - sBig) / m;
-    return countUpTo(digitsOf(top), {
-      init: 0,
-      step: (st, d) => (d > limit ? null : st),
-      accept: () => true,
-    });
-  };
-  return Number(count(BigInt(finish)) - count(BigInt(start) - 1n));
+  const parts = [];
+  if (sOk) {
+    const prefixBound = b => (b < sBig ? null : (b - sBig) / m);
+    const spec = { init: 0, step: (st, d) => (d > limit ? null : st), accept: () => true, zeroCounts: true };
+    const hi = prefixBound(BigInt(finish));
+    const lo = prefixBound(BigInt(start) - 1n);
+    if (hi !== null) parts.push({ label: 'Prefixes up to finish', bound: digitsOf(hi), sign: 1, spec });
+    if (lo !== null) parts.push({ label: 'Prefixes up to start − 1', bound: digitsOf(lo), sign: -1, spec });
+  }
+  if (!parts.length) {
+    return { result: 0n, frames: [{ phase: 'start', message: 'The suffix uses a digit above the limit, so no number qualifies.' }, { phase: 'done', result: 0n, message: 'Total 0.' }] };
+  }
+  return digitTrace(parts);
+}
+
+export function solveAlternate(input) {
+  return Number(trace(input).result);
 }

@@ -30,14 +30,25 @@ export const alternate = {
     return go(0, True, False, 0, 0)`,
 };
 
-export function solveAlternate({ low, high, k }) {
-  const count = b => countUpTo(digitsOf(b), {
+import { digitTrace, DIGIT_PHASES } from '../families/digitDp/digitDp.js';
+
+// The state is (even digits minus odd digits, value mod k). Beautiful = both are zero at the end.
+export const phases = DIGIT_PHASES;
+export function trace({ low, high, k }) {
+  const spec = {
     init: '0,0',
     step: (state, d) => {
       const [bal, rem] = state.split(',').map(Number);
       return `${bal + (d % 2 === 0 ? 1 : -1)},${(rem * 10 + d) % k}`;
     },
-    accept: (state, started) => started && state === '0,0',
-  });
-  return Number(count(BigInt(high)) - count(BigInt(low) - 1n));
+    accept: state => state === '0,0',
+  };
+  return digitTrace([
+    { label: 'Up to high', bound: digitsOf(BigInt(high)), sign: 1, spec },
+    { label: 'Up to low − 1', bound: digitsOf(BigInt(low) - 1n), sign: -1, spec },
+  ]);
+}
+
+export function solveAlternate(input) {
+  return Number(trace(input).result);
 }

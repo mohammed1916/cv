@@ -22,7 +22,7 @@ Every solution that could be checked agrees with brute force on every input the 
 | 810 Chalkboard XOR | 200 agree | Parity argument | Kept (XOR parity is the tag's method) |
 | 754 Reach a Number | 80 agree | Parity argument | Kept (parity of the sum) |
 | 828 Unique Characters of Substrings | 150 agree | Contribution counting | Kept (per-character contribution is the method) |
-| 2818 Maximize Score | 46 accepted inputs agree | Contribution counting | Kept, label flagged: the method is greedy selection, not contribution counting. No alternate written. |
+| 2818 Maximize Score | 46 accepted inputs agree | Contribution counting | Kept. Label is correct: monotonic stacks count the subarrays in which each element is the chosen pick, then elements are taken largest first, weighted by that count. (An earlier verdict called the label wrong; that was mistaken.) |
 | 3426 Manhattan Distances of Arrangements | 24 accepted inputs agree | Contribution counting | Kept (pairwise contribution) |
 | 2777 Date Range Generator | 200 agree | Date arithmetic | Kept |
 | 197 Rising Temperature | 200 agree | Date arithmetic | Kept (day-over-day comparison); the problem is SQL in LeetCode, so an SQL alternate is still open |
@@ -41,6 +41,6 @@ Every solution that could be checked agrees with brute force on every input the 
 ## Not done yet
 
 - The alternates are not shown in the UI. They are data and code only until the visualizer has a place to show a second method.
-- The 2818 label is wrong and should be changed rather than given an alternate.
+- 2818's label was checked again and is correct; no change is needed.
 - 3716 and the SQL problems were not executed against their statements; 2669 and 3716 are the least certain.
 - Brute-force references were written from memory of the statements and checked only on small inputs.

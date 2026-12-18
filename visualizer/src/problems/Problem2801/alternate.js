@@ -1,4 +1,3 @@
-import { countUpTo, digitsOf } from '../families/digitDp/digitDp.js';
 
 // Alternate method: digit DP. The state is the last digit placed; a stepping number changes it by exactly 1.
 export const alternate = {
@@ -31,13 +30,23 @@ export const alternate = {
 
 const MOD = 1000000007n;
 
-export function solveAlternate({ low, high }) {
-  const count = b => countUpTo(digitsOf(b), {
-    init: -1,
-    step: (last, d) => (last === -1 || Math.abs(last - d) === 1 ? d : null),
-    accept: (last, started) => started,
-  });
-  const lowOk = (() => { const ds = [...low].map(Number); return ds.every((d, i) => i === 0 || Math.abs(ds[i - 1] - d) === 1) ? 1n : 0n; })();
-  const total = count(BigInt(high)) - count(BigInt(low)) + lowOk;
-  return Number(((total % MOD) + MOD) % MOD);
+import { digitTrace, DIGIT_PHASES, digitsOf } from '../families/digitDp/digitDp.js';
+
+// The state is the last digit placed; the next digit must differ from it by exactly 1.
+// Stepping numbers in [low, high] = (up to high) − (up to low − 1).
+export const phases = DIGIT_PHASES;
+const spec = {
+  init: -1,
+  step: (last, d) => (last === -1 || Math.abs(last - d) === 1 ? d : null),
+  accept: () => true,
+};
+export function trace({ low, high }) {
+  return digitTrace([
+    { label: 'Up to high', bound: digitsOf(BigInt(high)), sign: 1, spec },
+    { label: 'Up to low − 1', bound: digitsOf(BigInt(low) - 1n), sign: -1, spec },
+  ], { mod: MOD });
+}
+
+export function solveAlternate(input) {
+  return Number(trace(input).result);
 }

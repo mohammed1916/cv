@@ -52,6 +52,23 @@ for (const p of [215, 462, 973, 877]) {
     }
   });
 }
+// Every alternate exposes stages and a trace whose last frame carries the same answer.
+for (const p of [233, 788, 2376, 2801, 2827, 2999, 3519, 215, 462, 973, 877]) {
+  test(`alternate for ${p} has stages and a trace ending in its answer`, async () => {
+    const a = await alt(p);
+    assert.ok(Array.isArray(a.phases) && a.phases.length >= 2, `${p} phases`);
+    assert.equal(typeof a.trace, 'function', `${p} trace`);
+    const d = await load(p);
+    const text = { 233: '13', 788: '10', 2376: '20', 2801: JSON.stringify({ low: '1', high: '50' }), 2827: JSON.stringify({ low: 10, high: 20, k: 3 }), 2999: JSON.stringify({ start: '1', finish: '6000', limit: 4, s: '124' }), 3519: JSON.stringify({ l: '1', r: '100', b: 10 }), 215: JSON.stringify({ nums: [3, 2, 1, 5, 6, 4], k: 2 }), 462: '[1,2,3,10]', 973: JSON.stringify({ points: [[1, 3], [-2, 2], [5, 8]], k: 2 }), 877: '[5,3,4,5]' }[p];
+    const parsed = d.parseInput(text);
+    const run = a.trace(parsed);
+    assert.ok(run.frames.length >= 2);
+    assert.equal(run.frames.at(-1).phase, 'done');
+    const show = v => (typeof v === 'bigint' ? v.toString() : JSON.stringify(v));
+    assert.equal(show(run.result), show(a.solveAlternate(parsed)));
+  });
+}
+
 function normalise(p, v) {
   if (p === 973) return [...v].map(q => q[0] * q[0] + q[1] * q[1]).sort((x, y) => x - y);
   return v;

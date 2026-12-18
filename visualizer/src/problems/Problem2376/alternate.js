@@ -1,4 +1,3 @@
-import { countUpTo, digitsOf } from '../families/digitDp/digitDp.js';
 
 // Alternate method: digit DP. The state is the set of digits already used (a bitmask).
 export const alternate = {
@@ -29,10 +28,19 @@ export const alternate = {
     return go(0, True, False, 0)`,
 };
 
+import { digitTrace, DIGIT_PHASES, digitsOf } from '../families/digitDp/digitDp.js';
+
+// The state is the bitmask of digits already used. A repeated digit ends the branch.
+export const phases = DIGIT_PHASES;
+export function trace(n) {
+  return digitTrace([{
+    label: 'Count distinct-digit numbers up to n',
+    bound: digitsOf(n),
+    sign: 1,
+    spec: { init: 0, step: (mask, d) => ((mask >> d) & 1 ? null : mask | (1 << d)), accept: () => true },
+  }]);
+}
+
 export function solveAlternate(n) {
-  return Number(countUpTo(digitsOf(n), {
-    init: 0,
-    step: (mask, d) => ((mask >> d) & 1 ? null : mask | (1 << d)),
-    accept: () => true,
-  }) - 1n); // 0 is counted as a started-false string; subtract it
+  return Number(trace(n).result);
 }

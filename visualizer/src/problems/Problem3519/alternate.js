@@ -36,13 +36,18 @@ export const alternate = {
 
 const MOD = 1000000007n;
 
-export function solveAlternate({ l, r, b }) {
-  const count = bound => countUpTo(digitsOf(bound, b), {
-    base: b,
-    init: -1,
-    step: (last, d) => (last === -1 || d >= last ? d : null),
-    accept: (last, started) => started,
-  });
-  const total = count(BigInt(r)) - count(BigInt(l) - 1n);
-  return Number(((total % MOD) + MOD) % MOD);
+import { digitTrace, DIGIT_PHASES } from '../families/digitDp/digitDp.js';
+
+// The state is the last digit placed in base b; the next digit may not drop below it.
+export const phases = DIGIT_PHASES;
+export function trace({ l, r, b }) {
+  const spec = { base: b, init: -1, step: (last, d) => (last === -1 || d >= last ? d : null), accept: () => true };
+  return digitTrace([
+    { label: 'Up to r', bound: digitsOf(BigInt(r), b), sign: 1, spec },
+    { label: 'Up to l − 1', bound: digitsOf(BigInt(l) - 1n, b), sign: -1, spec },
+  ], { mod: MOD });
+}
+
+export function solveAlternate(input) {
+  return Number(trace(input).result);
 }

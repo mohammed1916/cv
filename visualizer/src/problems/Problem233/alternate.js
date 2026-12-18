@@ -27,22 +27,20 @@ export const alternate = {
     return go(0, True)[1]`,
 };
 
+import { digitTrace, DIGIT_PHASES, digitsOf } from '../families/digitDp/digitDp.js';
+
+// The state is the number of 1s so far. Each completed string contributes its 1s, so the total is the sum of
+// (ones in the state) times (how many prefixes reach it).
+export const phases = DIGIT_PHASES;
+export function trace(n) {
+  return digitTrace([{
+    label: 'Count 1s up to n',
+    bound: digitsOf(n),
+    sign: 1,
+    spec: { init: 0, step: (ones, d) => ones + (d === 1 ? 1 : 0), accept: () => true, weight: ones => BigInt(ones) },
+  }]);
+}
+
 export function solveAlternate(n) {
-  const digits = String(n).split('').map(Number);
-  const memo = new Map();
-  const go = (pos, tight) => {
-    if (pos === digits.length) return [1, 0];
-    const key = `${pos}|${tight ? 1 : 0}`;
-    if (memo.has(key)) return memo.get(key);
-    const limit = tight ? digits[pos] : 9;
-    let cnt = 0, ones = 0;
-    for (let d = 0; d <= limit; d++) {
-      const [c, o] = go(pos + 1, tight && d === limit);
-      cnt += c;
-      ones += o + (d === 1 ? c : 0);
-    }
-    memo.set(key, [cnt, ones]);
-    return [cnt, ones];
-  };
-  return go(0, true)[1];
+  return Number(trace(n).result);
 }
