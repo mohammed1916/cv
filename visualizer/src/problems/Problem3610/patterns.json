@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3610",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Unbounded coin-style DP",
+      "text": "Sum with primes as coins: the number of primes used is minimised.",
+      "subpatterns": [
+        {
+          "name": "Prime list",
+          "text": "Sieve primes up to the target first."
+        }
+      ]
+    },
+    {
+      "name": "Minimise count",
+      "text": "Track the least number of primes for each sum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Target reachability",
+      "text": "If the target cannot be reached, the answer is a sentinel value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive search",
+      "text": "Try every prime combination recursively; exponential."
+    },
+    {
+      "name": "Table over sums",
+      "text": "Fill a table from zero to target over primes; polynomial."
+    }
+  ]
+}

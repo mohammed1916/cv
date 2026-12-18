@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3554",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Self join of pairs",
+      "text": "Recommendation pairs come from joining a table with itself on a shared key.",
+      "subpatterns": [
+        {
+          "name": "Ordered pair filter",
+          "text": "Keep one orientation of each pair to avoid duplicates."
+        }
+      ]
+    },
+    {
+      "name": "Aggregation with threshold",
+      "text": "Count co-occurrences per pair and keep pairs above a threshold.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ranking output",
+      "text": "Order results by the aggregate and then by key to break ties.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all rows",
+      "text": "Compare every row with every other row; slow."
+    },
+    {
+      "name": "Join then group",
+      "text": "Join on the shared key, group by the pair, filter by count."
+    }
+  ]
+}

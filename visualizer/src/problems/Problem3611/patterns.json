@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3611",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Grouped count against limit",
+      "text": "Employees are overbooked when their count exceeds a limit, found by grouping.",
+      "subpatterns": [
+        {
+          "name": "Having filter",
+          "text": "Filter groups with HAVING on the aggregate."
+        }
+      ]
+    },
+    {
+      "name": "Join to names",
+      "text": "Attach employee details after the count check.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct bookings",
+      "text": "Count each booking once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Correlated count per row",
+      "text": "Count bookings for each employee with a nested query."
+    },
+    {
+      "name": "Group then filter",
+      "text": "Group once, filter with HAVING, then join."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3565",
+  "similar": [
+    {
+      "number": 79,
+      "title": "Word Search",
+      "relation": "similar_to",
+      "pattern": "backtracking across grid cells"
+    },
+    {
+      "number": 980,
+      "title": "Unique Paths III",
+      "relation": "similar_to",
+      "pattern": "counting grid paths that cover all empty cells"
+    },
+    {
+      "number": 212,
+      "title": "Word Search II",
+      "relation": "similar_to",
+      "pattern": "searching paths in a grid"
+    }
+  ]
+}

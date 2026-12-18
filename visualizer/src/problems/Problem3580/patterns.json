@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3580",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Consecutive window comparisons",
+      "text": "Improvement means comparing each record with the previous one for the same employee.",
+      "subpatterns": [
+        {
+          "name": "Lag function",
+          "text": "Use LAG over an ordered partition per employee."
+        }
+      ]
+    },
+    {
+      "name": "Streak filtering",
+      "text": "Keep employees whose every consecutive comparison passes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Join for names",
+      "text": "Attach employee details after the streak check.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Self join by date",
+      "text": "Join rows to their previous rows and check each pair."
+    },
+    {
+      "name": "Window lag",
+      "text": "Compute the previous value with a window and aggregate the result per employee."
+    }
+  ]
+}

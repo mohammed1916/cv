@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3595",
+  "similar": [
+    {
+      "number": 136,
+      "title": "Single Number",
+      "relation": "similar_to",
+      "pattern": "finding values that appear once"
+    },
+    {
+      "number": 137,
+      "title": "Single Number II",
+      "relation": "similar_to",
+      "pattern": "values with unusual counts"
+    },
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "similar_to",
+      "pattern": "frequency detection in an array"
+    }
+  ]
+}

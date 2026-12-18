@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3571",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy merge of strings",
+      "text": "The shortest superstring is built by merging strings with maximum overlap.",
+      "subpatterns": [
+        {
+          "name": "Overlap length",
+          "text": "Overlap is the longest suffix of one string that is a prefix of another."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate orders",
+      "text": "The merge order matters, so small inputs can try permutations.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming over subsets",
+      "text": "Track which strings are used with the last string as state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Concatenate in every order",
+      "text": "Build every ordering and take the shortest; factorial."
+    },
+    {
+      "name": "Bitmask DP on overlaps",
+      "text": "Store the shortest result per used set and last string."
+    }
+  ]
+}

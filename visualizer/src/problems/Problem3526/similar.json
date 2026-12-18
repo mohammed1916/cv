@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3526",
+  "similar": [
+    {
+      "number": 1310,
+      "title": "XOR Queries of a Subarray",
+      "relation": "similar_to",
+      "pattern": "XOR of a range using prefix XOR values"
+    },
+    {
+      "number": 1738,
+      "title": "Find Kth Largest XOR Coordinate Value",
+      "relation": "similar_to",
+      "pattern": "XOR over subrectangles with prefix tables"
+    },
+    {
+      "number": 2220,
+      "title": "Minimum Bit Flips to Convert Number",
+      "relation": "similar_to",
+      "pattern": "bit-wise reasoning over ranges"
+    }
+  ]
+}

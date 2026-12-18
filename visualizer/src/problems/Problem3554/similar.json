@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3554",
+  "similar": [
+    {
+      "number": 1907,
+      "title": "Count Salary Categories",
+      "relation": "similar_to",
+      "pattern": "group and filter with a count threshold"
+    },
+    {
+      "number": 1045,
+      "title": "Customers Who Bought All Products",
+      "relation": "similar_to",
+      "pattern": "per-customer aggregation"
+    },
+    {
+      "number": 1148,
+      "title": "Article Views I",
+      "relation": "similar_to",
+      "pattern": "self join style comparisons"
+    }
+  ]
+}

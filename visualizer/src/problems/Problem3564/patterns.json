@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3564",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Seasonal grouping with joins",
+      "text": "Sales are joined to a season table, then aggregated per season.",
+      "subpatterns": [
+        {
+          "name": "Season boundaries by date",
+          "text": "Assign each sale to a season by comparing dates to season ranges."
+        }
+      ]
+    },
+    {
+      "name": "Window comparisons",
+      "text": "Compare each season's total to a previous or average value with window functions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rounding of rates",
+      "text": "Report averages and percentages with the requested rounding.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Correlated subqueries",
+      "text": "Recompute totals per row with nested queries."
+    },
+    {
+      "name": "Window aggregates",
+      "text": "Use grouped totals with window functions in one pass."
+    }
+  ]
+}

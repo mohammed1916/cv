@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3601",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Improvement by comparison",
+      "text": "Drivers improved when a later fuel-efficiency value beats an earlier one, which is a join on time order.",
+      "subpatterns": [
+        {
+          "name": "Compare first and last",
+          "text": "Use the earliest and latest records per driver."
+        }
+      ]
+    },
+    {
+      "name": "Aggregation per driver",
+      "text": "Aggregate by driver before comparing.",
+      "subpatterns": []
+    },
+    {
+      "name": "Filter output",
+      "text": "Keep drivers meeting the improvement threshold.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise comparisons",
+      "text": "Compare every pair of records per driver."
+    },
+    {
+      "name": "First and last values",
+      "text": "Take first and last values with window functions and compare once."
+    }
+  ]
+}

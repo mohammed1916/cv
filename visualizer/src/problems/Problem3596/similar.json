@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3596",
+  "similar": [
+    {
+      "number": 1631,
+      "title": "Path With Minimum Effort",
+      "relation": "similar_to",
+      "pattern": "shortest path with heap on a grid"
+    },
+    {
+      "number": 787,
+      "title": "Cheapest Flights Within K Stops",
+      "relation": "similar_to",
+      "pattern": "shortest path with limited moves"
+    },
+    {
+      "number": 1368,
+      "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+      "relation": "similar_to",
+      "pattern": "grid costs and shortest path"
+    }
+  ]
+}

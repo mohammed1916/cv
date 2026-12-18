@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3540",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest tour over a graph",
+      "text": "Visiting all houses is a shortest-walk problem where the order of visits matters.",
+      "subpatterns": [
+        {
+          "name": "Bitmask of visited houses",
+          "text": "Track which houses are visited as a mask to represent progress."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming over states",
+      "text": "The best cost to reach a state depends only on the current house and the visited set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Shortest paths between houses",
+      "text": "Precompute distances between houses before searching orders.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every order",
+      "text": "Enumerate visiting orders; factorial in the number of houses."
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Store the best cost per (house, mask); exponential but much smaller than factorial."
+    }
+  ]
+}

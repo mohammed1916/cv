@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3535",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree distances by traversal",
+      "text": "Unit conversions form a tree, so conversion factors compose along root-to-node paths.",
+      "subpatterns": [
+        {
+          "name": "Breadth-first propagation",
+          "text": "Visit nodes in breadth-first order, multiplying each parent's value by the edge factor."
+        }
+      ]
+    },
+    {
+      "name": "Modular products",
+      "text": "Large products are kept modulo a prime at each step.",
+      "subpatterns": []
+    },
+    {
+      "name": "Inverse factors",
+      "text": "Converting from child to root can need a modular inverse when the direction is reversed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk each path",
+      "text": "Multiply factors along each node's path separately; repeated work on shared prefixes."
+    },
+    {
+      "name": "Single traversal",
+      "text": "Propagate values from the root in one breadth-first pass."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3570",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Left join with missing values",
+      "text": "Books with no available copies appear only when left-joined to loans and counted as zero.",
+      "subpatterns": [
+        {
+          "name": "Null handling",
+          "text": "Use COALESCE or conditional counts to treat missing rows as zero."
+        }
+      ]
+    },
+    {
+      "name": "Grouped availability",
+      "text": "Compute copies available per book and filter for zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Set difference",
+      "text": "Books with no matching row can be found with NOT EXISTS.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Subquery per book",
+      "text": "Check each book with a correlated subquery."
+    },
+    {
+      "name": "Left join and aggregate",
+      "text": "Join once, aggregate by book, and keep groups with no availability."
+    }
+  ]
+}

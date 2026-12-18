@@ -22,7 +22,7 @@ for (const p of spec) {
     if (!['variation_of', 'similar_to'].includes(relation)) throw new Error(`bad relation ${relation}`)
     return { number: Number(target), title: titleOf(target), relation, pattern }
   })
-  fs.writeFileSync(path.join(dir, 'patterns.json'), JSON.stringify({ schemaVersion: 1, number: String(p.number), patterns: p.patterns, mastery: p.mastery }, null, 2) + '\n')
+  fs.writeFileSync(path.join(dir, 'patterns.json'), JSON.stringify({ schemaVersion: 1, number: String(p.number), basis: "inferred-from-title-and-tags", patterns: p.patterns, mastery: p.mastery }, null, 2) + '\n')
   fs.writeFileSync(path.join(dir, 'similar.json'), JSON.stringify({ schemaVersion: 1, number: String(p.number), similar }, null, 2) + '\n')
   console.log(`${p.number}: ${p.patterns.length} patterns, ${p.mastery.length} mastery, ${similar.length} similar`)
 }

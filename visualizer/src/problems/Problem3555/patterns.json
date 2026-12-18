@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3555",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sliding window minimum sort range",
+      "text": "For each window the smallest subarray to sort is bounded by the first and last out-of-order elements.",
+      "subpatterns": [
+        {
+          "name": "Compare with sorted copy",
+          "text": "Positions where the window differs from its sorted copy mark the boundaries."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic boundaries",
+      "text": "Prefix and suffix maxima and minima locate the out-of-order region.",
+      "subpatterns": []
+    },
+    {
+      "name": "Incremental update",
+      "text": "Adjacent windows share most elements, so boundaries can be updated incrementally.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort each window",
+      "text": "Sort every window to find its range; costly."
+    },
+    {
+      "name": "Prefix extremes",
+      "text": "Precompute prefix and suffix extremes to find boundaries directly."
+    }
+  ]
+}

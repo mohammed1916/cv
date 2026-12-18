@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3526",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Prefix XOR over ranges",
+      "text": "Range XOR queries become differences of prefix XOR values, so each range answer is constant-time after one scan.",
+      "subpatterns": [
+        {
+          "name": "Reversal as index mapping",
+          "text": "A reversed subarray keeps its multiset, so index mapping can express the effect without moving values."
+        }
+      ]
+    },
+    {
+      "name": "Simulate small operations",
+      "text": "When operations are reversals, simulating them directly is the fallback for small inputs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity of reversals",
+      "text": "Two reversals of the same range cancel, so only the parity of each range's count matters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every query",
+      "text": "Apply each reversal to the array and recompute the XOR; cost is queries times length."
+    },
+    {
+      "name": "Prefix XOR with parity",
+      "text": "Track prefix XOR and reversal parity so each query is answered from precomputed data."
+    }
+  ]
+}

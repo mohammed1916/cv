@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3581",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Frequency of digit characters",
+      "text": "Count how many times each odd letter appears in the number's spelled-out form.",
+      "subpatterns": [
+        {
+          "name": "Lookup table",
+          "text": "Map each digit word to its letters once."
+        }
+      ]
+    },
+    {
+      "name": "Parity filter",
+      "text": "Letters with odd counts are the ones to keep.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash counting",
+      "text": "A hash map gives counts in one pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per letter",
+      "text": "For each letter, scan the whole string."
+    },
+    {
+      "name": "Single counting pass",
+      "text": "Count all letters once and filter by parity."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3596",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest path with direction alternation",
+      "text": "Moves alternate between directions, so the state includes the next required direction.",
+      "subpatterns": [
+        {
+          "name": "Dijkstra with state",
+          "text": "Use a priority queue over (cost, cell, parity)."
+        }
+      ]
+    },
+    {
+      "name": "Costs on cells",
+      "text": "Each step adds the cell cost, so a weighted search is needed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundary checks",
+      "text": "Skip moves that leave the grid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Exhaustive search",
+      "text": "Explore all paths without pruning; exponential."
+    },
+    {
+      "name": "Dijkstra over cell and parity",
+      "text": "Track the cheapest cost per cell and direction state."
+    }
+  ]
+}

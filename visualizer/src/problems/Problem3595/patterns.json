@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3595",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Frequency with two passes",
+      "text": "Elements appearing once or twice are found by counting occurrences.",
+      "subpatterns": [
+        {
+          "name": "Hash count",
+          "text": "Count each value in a map."
+        }
+      ]
+    },
+    {
+      "name": "Bit trick alternative",
+      "text": "XOR cancels pairs but cannot separate two singles directly, so counting is clearer.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output ordering",
+      "text": "Return values in the order the problem requests.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested scans",
+      "text": "For each element count occurrences by scanning; quadratic."
+    },
+    {
+      "name": "Hash count",
+      "text": "Count once and read the answer from the map."
+    }
+  ]
+}

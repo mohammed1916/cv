@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3565",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Path cover by DFS",
+      "text": "A grid path cover visits every cell in order, so a depth-first search explores candidate sequences.",
+      "subpatterns": [
+        {
+          "name": "Backtracking with pruning",
+          "text": "Prune branches that leave an unreachable cell."
+        }
+      ]
+    },
+    {
+      "name": "Parity arguments",
+      "text": "Colouring the grid like a chessboard limits which sequences can exist.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hamiltonian-style search",
+      "text": "Covering all cells in a fixed order is a path search over the grid graph.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all paths",
+      "text": "Enumerate every path from every start; exponential."
+    },
+    {
+      "name": "Pruned search with parity",
+      "text": "Use parity to skip impossible starts and cut the search early."
+    }
+  ]
+}

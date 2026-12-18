@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3570",
+  "similar": [
+    {
+      "number": 570,
+      "title": "Managers with at Least 5 Direct Reports",
+      "relation": "similar_to",
+      "pattern": "filtering groups by an aggregate"
+    },
+    {
+      "number": 584,
+      "title": "Find Customer Referee",
+      "relation": "similar_to",
+      "pattern": "matching rows with NOT EXISTS style reasoning"
+    },
+    {
+      "number": 1378,
+      "title": "Replace Employee ID With The Unique Identifier",
+      "relation": "similar_to",
+      "pattern": "left joins to keep unmatched rows"
+    }
+  ]
+}

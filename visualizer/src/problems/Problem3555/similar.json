@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3555",
+  "similar": [
+    {
+      "number": 581,
+      "title": "Shortest Unsorted Continuous Subarray",
+      "relation": "similar_to",
+      "pattern": "shortest subarray to sort for the whole array"
+    },
+    {
+      "number": 424,
+      "title": "Longest Repeating Character Replacement",
+      "relation": "similar_to",
+      "pattern": "sliding window with a varying value"
+    },
+    {
+      "number": 239,
+      "title": "Sliding Window Maximum",
+      "relation": "similar_to",
+      "pattern": "sliding window extremes with a deque"
+    }
+  ]
+}

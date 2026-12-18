@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3586",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Filter by condition and join",
+      "text": "Patients who recovered are selected by a condition on test results and joined to details.",
+      "subpatterns": [
+        {
+          "name": "Date window",
+          "text": "Restrict to a date range before aggregating."
+        }
+      ]
+    },
+    {
+      "name": "Distinct counting",
+      "text": "Count each patient once even with multiple records.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordering output",
+      "text": "Sort by the requested column with ties broken explicitly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested subqueries",
+      "text": "Compute membership with repeated subqueries."
+    },
+    {
+      "name": "Join and distinct",
+      "text": "Join once, filter, and select distinct rows."
+    }
+  ]
+}

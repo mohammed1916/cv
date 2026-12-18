@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3610",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "minimum coins for a target sum"
+    },
+    {
+      "number": 279,
+      "title": "Perfect Squares",
+      "relation": "similar_to",
+      "pattern": "fewest squares summing to a number"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "sieve of primes"
+    }
+  ]
+}
