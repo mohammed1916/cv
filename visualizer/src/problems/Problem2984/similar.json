@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2984",
+  "similar": [
+    {
+      "number": 201,
+      "title": "Bitwise AND of Numbers Range",
+      "relation": "similar_to",
+      "pattern": "range reasoning over parsed conditions"
+    }
+  ]
+}

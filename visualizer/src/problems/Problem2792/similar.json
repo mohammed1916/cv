@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2792",
+  "similar": [
+    {
+      "number": 1120,
+      "title": "Maximum Average Subtree",
+      "relation": "similar_to",
+      "pattern": "subtree aggregation on a tree"
+    }
+  ]
+}

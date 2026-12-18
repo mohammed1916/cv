@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2672",
+  "similar": [
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "similar_to",
+      "pattern": "frequency counting over updates"
+    }
+  ]
+}

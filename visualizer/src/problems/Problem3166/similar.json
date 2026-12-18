@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3166",
+  "similar": [
+    {
+      "number": 1173,
+      "title": "Immediate Food Delivery I",
+      "relation": "similar_to",
+      "pattern": "time-based fee calculation"
+    }
+  ]
+}

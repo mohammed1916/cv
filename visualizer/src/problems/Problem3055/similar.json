@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3055",
+  "similar": [
+    {
+      "number": 1159,
+      "title": "Market Analysis II",
+      "relation": "similar_to",
+      "pattern": "rolling aggregation over periods"
+    }
+  ]
+}

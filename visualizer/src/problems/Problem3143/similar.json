@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3143",
+  "similar": [
+    {
+      "number": 484,
+      "title": "Find Permutation",
+      "relation": "similar_to",
+      "pattern": "construct a deterministic arrangement from a rule"
+    }
+  ]
+}

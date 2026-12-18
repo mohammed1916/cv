@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2869",
+  "similar": [
+    {
+      "number": 3396,
+      "title": "Minimum Number of Operations to Make Elements in Array Distinct",
+      "relation": "similar_to",
+      "pattern": "count distinct values after removals"
+    }
+  ]
+}

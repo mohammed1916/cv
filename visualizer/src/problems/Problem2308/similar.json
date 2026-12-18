@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2308",
+  "similar": [
+    {
+      "number": 584,
+      "title": "Find Customer Referee",
+      "relation": "similar_to",
+      "pattern": "pivot-like grouping"
+    }
+  ]
+}

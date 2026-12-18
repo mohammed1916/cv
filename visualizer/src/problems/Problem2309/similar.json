@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2309",
+  "similar": [
+    {
+      "number": 2278,
+      "title": "Percentage of Letter in String",
+      "relation": "similar_to",
+      "pattern": "character counting over a string"
+    }
+  ]
+}

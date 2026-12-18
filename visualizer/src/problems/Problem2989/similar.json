@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2989",
+  "similar": [
+    {
+      "number": 570,
+      "title": "Managers with at Least 5 Direct Reports",
+      "relation": "similar_to",
+      "pattern": "group-level ranking with a threshold"
+    }
+  ]
+}

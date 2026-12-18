@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2311",
+  "similar": [
+    {
+      "number": 2432,
+      "title": "The Employee That Worked on the Longest Task",
+      "relation": "similar_to",
+      "pattern": "per-group extremes with a tie-breaking rule"
+    }
+  ]
+}

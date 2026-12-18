@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2210",
+  "similar": [
+    {
+      "number": 26,
+      "title": "Remove Duplicates from Sorted Array",
+      "relation": "similar_to",
+      "pattern": "deduplicating adjacent equal values"
+    }
+  ]
+}

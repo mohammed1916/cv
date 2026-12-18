@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2285",
+  "similar": [
+    {
+      "number": 1090,
+      "title": "Largest Values From Labels",
+      "relation": "similar_to",
+      "pattern": "greedy assignment of the largest values first"
+    }
+  ]
+}

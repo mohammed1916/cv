@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2822",
+  "similar": [
+    {
+      "number": 2794,
+      "title": "Create Object from Two Arrays",
+      "relation": "variation_of",
+      "pattern": "object transformation with keys"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3058",
+  "similar": [
+    {
+      "number": 2480,
+      "title": "Form a Chemical Bond",
+      "relation": "similar_to",
+      "pattern": "pair-set comparison"
+    }
+  ]
+}

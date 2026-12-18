@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3172",
+  "similar": [
+    {
+      "number": 1174,
+      "title": "Immediate Food Delivery II",
+      "relation": "similar_to",
+      "pattern": "check consecutive dates per group"
+    }
+  ]
+}

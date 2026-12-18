@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2347",
+  "similar": [
+    {
+      "number": 2341,
+      "title": "Maximum Number of Pairs in Array",
+      "relation": "similar_to",
+      "pattern": "frequency counting over pairs of values"
+    },
+    {
+      "number": 2404,
+      "title": "Most Frequent Even Element",
+      "relation": "similar_to",
+      "pattern": "counting occurrences and choosing by a rule"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2198",
+  "similar": [
+    {
+      "number": 2644,
+      "title": "Find the Maximum Divisibility Score",
+      "relation": "similar_to",
+      "pattern": "divisor counting"
+    }
+  ]
+}

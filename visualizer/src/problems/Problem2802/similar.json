@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2802",
+  "similar": [
+    {
+      "number": 89,
+      "title": "Gray Code",
+      "relation": "similar_to",
+      "pattern": "bit structure of integers"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2749",
+  "similar": [
+    {
+      "number": 1432,
+      "title": "Max Difference You Can Get From Changing an Integer",
+      "relation": "similar_to",
+      "pattern": "digit-level greedy decisions on an integer"
+    }
+  ]
+}

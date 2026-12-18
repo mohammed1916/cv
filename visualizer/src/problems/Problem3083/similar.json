@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3083",
+  "similar": [
+    {
+      "number": 2564,
+      "title": "Substring XOR Queries",
+      "relation": "similar_to",
+      "pattern": "substring queries over binary-like strings"
+    }
+  ]
+}

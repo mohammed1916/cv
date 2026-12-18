@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2239",
+  "similar": [
+    {
+      "number": 27,
+      "title": "Remove Element",
+      "relation": "similar_to",
+      "pattern": "single linear scan for a target"
+    }
+  ]
+}

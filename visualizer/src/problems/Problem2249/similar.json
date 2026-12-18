@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2249",
+  "similar": [
+    {
+      "number": 149,
+      "title": "Max Points on a Line",
+      "relation": "similar_to",
+      "pattern": "geometric counting over points within a fixed radius"
+    }
+  ]
+}

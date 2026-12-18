@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2298",
+  "similar": [
+    {
+      "number": 1173,
+      "title": "Immediate Food Delivery I",
+      "relation": "similar_to",
+      "pattern": "weekday arithmetic"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2194",
+  "similar": [
+    {
+      "number": 77,
+      "title": "Combinations",
+      "relation": "similar_to",
+      "pattern": "nested enumeration of cell positions"
+    }
+  ]
+}

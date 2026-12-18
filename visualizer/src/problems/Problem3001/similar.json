@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3001",
+  "similar": [
+    {
+      "number": 469,
+      "title": "Convex Polygon",
+      "relation": "similar_to",
+      "pattern": "geometric case analysis on coordinates"
+    }
+  ]
+}

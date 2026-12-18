@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2868",
+  "similar": [
+    {
+      "number": 1563,
+      "title": "Stone Game V",
+      "relation": "similar_to",
+      "pattern": "interval game dynamic programming"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2660",
+  "similar": [
+    {
+      "number": 838,
+      "title": "Push Dominoes",
+      "relation": "similar_to",
+      "pattern": "simulate a deterministic sequence of rule-driven updates"
+    }
+  ]
+}

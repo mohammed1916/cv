@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "2301",
+  "similar": [
+    {
+      "number": 205,
+      "title": "Isomorphic Strings",
+      "relation": "similar_to",
+      "pattern": "character mapping consistency check"
+    },
+    {
+      "number": 249,
+      "title": "Group Shifted Strings",
+      "relation": "similar_to",
+      "pattern": "hash strings by their shifted structure"
+    }
+  ]
+}

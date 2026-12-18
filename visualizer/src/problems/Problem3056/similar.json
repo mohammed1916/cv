@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3056",
+  "similar": [
+    {
+      "number": 1127,
+      "title": "User Purchase Platform",
+      "relation": "similar_to",
+      "pattern": "platform-wise aggregation"
+    }
+  ]
+}

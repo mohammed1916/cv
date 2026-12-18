@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2278",
+  "similar": [
+    {
+      "number": 14,
+      "title": "Longest Common Prefix",
+      "relation": "similar_to",
+      "pattern": "single scan comparing characters across a string"
+    }
+  ]
+}

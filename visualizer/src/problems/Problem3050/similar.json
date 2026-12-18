@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3050",
+  "similar": [
+    {
+      "number": 1132,
+      "title": "Reported Posts II",
+      "relation": "similar_to",
+      "pattern": "rate aggregation over groups"
+    }
+  ]
+}

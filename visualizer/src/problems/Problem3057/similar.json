@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3057",
+  "similar": [
+    {
+      "number": 1127,
+      "title": "User Purchase Platform",
+      "relation": "similar_to",
+      "pattern": "group allocations with aggregates"
+    }
+  ]
+}

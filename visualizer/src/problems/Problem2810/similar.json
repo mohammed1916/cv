@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2810",
+  "similar": [
+    {
+      "number": 344,
+      "title": "Reverse String",
+      "relation": "similar_to",
+      "pattern": "string building with a direction flag"
+    }
+  ]
+}

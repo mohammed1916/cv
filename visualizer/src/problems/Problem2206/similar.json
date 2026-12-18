@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2206",
+  "similar": [
+    {
+      "number": 387,
+      "title": "First Unique Character in String",
+      "relation": "similar_to",
+      "pattern": "counting occurrences to decide a partition"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2820",
+  "similar": [
+    {
+      "number": 1211,
+      "title": "Queries Quality and Percentage",
+      "relation": "similar_to",
+      "pattern": "percentage aggregation per group"
+    }
+  ]
+}

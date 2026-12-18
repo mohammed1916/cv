@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2199",
+  "similar": [
+    {
+      "number": 1149,
+      "title": "Article Views II",
+      "relation": "similar_to",
+      "pattern": "group by topic with distinct counts"
+    }
+  ]
+}

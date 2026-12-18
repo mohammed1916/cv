@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2893",
+  "similar": [
+    {
+      "number": 1322,
+      "title": "Ads Performance",
+      "relation": "similar_to",
+      "pattern": "bucketed counts over intervals"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3071",
+  "similar": [
+    {
+      "number": 3127,
+      "title": "Make a Square with the Same Color",
+      "relation": "similar_to",
+      "pattern": "grid colour counting"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2306",
+  "similar": [
+    {
+      "number": 249,
+      "title": "Group Shifted Strings",
+      "relation": "similar_to",
+      "pattern": "grouping strings by a transformed structure"
+    }
+  ]
+}

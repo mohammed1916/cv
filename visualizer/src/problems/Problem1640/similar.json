@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "1640",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "index lookup by first element, then sequential matching"
+    }
+  ]
+}

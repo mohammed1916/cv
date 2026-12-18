@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2162",
+  "similar": [
+    {
+      "number": 77,
+      "title": "Combinations",
+      "relation": "similar_to",
+      "pattern": "enumeration of candidate choices with a cost check"
+    }
+  ]
+}

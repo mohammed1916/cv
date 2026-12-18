@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "3137",
+  "similar": [
+    {
+      "number": 2283,
+      "title": "Check if Number Has Equal Digit Count and Digit Value",
+      "relation": "similar_to",
+      "pattern": "character frequency comparison"
+    }
+  ]
+}

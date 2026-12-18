@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2782",
+  "similar": [
+    {
+      "number": 1428,
+      "title": "Leftmost Column with at Least a One",
+      "relation": "similar_to",
+      "pattern": "scan a grid for a binary structure"
+    }
+  ]
+}

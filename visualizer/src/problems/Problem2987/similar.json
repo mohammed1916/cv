@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2987",
+  "similar": [
+    {
+      "number": 584,
+      "title": "Find Customer Referee",
+      "relation": "similar_to",
+      "pattern": "filter groups by a rule and project a column"
+    }
+  ]
+}

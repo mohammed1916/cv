@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "number": "2303",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "piecewise accumulation with early termination"
+    }
+  ]
+}
