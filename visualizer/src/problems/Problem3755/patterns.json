@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest balanced xor subarray; this is the baseline to beat."
     },
     {
-      "name": "Prefix XOR with first occurrence",
-      "text": "Linear."
+      "name": "Apply longest balanced xor subarray",
+      "text": "A subarray with zero XOR is a pair of equal prefix XORs, so the longest one is found by first occurrence."
+    },
+    {
+      "name": "Refine with first occurrence of prefix xor",
+      "text": "Store the first index of each prefix value."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build strings",
-      "text": "Convert to strings and count; fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bit-level digit sum; this is the baseline to beat."
     },
     {
-      "name": "Bit loop",
-      "text": "Shift and mask."
+      "name": "Apply bit-level digit sum",
+      "text": "Digit frequency score follows the binary digits of values."
+    },
+    {
+      "name": "Refine with bit counting",
+      "text": "Count set bits per position."
     }
   ]
 }

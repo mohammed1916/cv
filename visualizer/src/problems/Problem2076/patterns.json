@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Rebuild graph per request",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using union-find; this is the baseline to beat."
     },
     {
-      "name": "Union-find",
-      "text": "Fast root lookups."
+      "name": "Apply union-find",
+      "text": "Groups of friends are components."
     },
     {
-      "name": "Restriction scan",
-      "text": "Reject if merge would join a restricted pair."
+      "name": "Refine with tentative union check",
+      "text": "Before merging, check every restriction's roots."
     }
   ]
 }

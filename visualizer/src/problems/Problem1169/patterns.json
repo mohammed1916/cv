@@ -20,12 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "Parse records",
-      "text": "Split each transaction."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using parse records; this is the baseline to beat."
     },
     {
-      "name": "Pairwise check",
-      "text": "Mark records with large amounts or nearby same-name transactions in other cities."
+      "name": "Apply parse records",
+      "text": "Split each entry into name, time, amount and city."
     }
   ]
 }

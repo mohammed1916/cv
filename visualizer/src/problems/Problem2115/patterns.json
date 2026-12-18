@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Repeat scanning",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using topological sort; this is the baseline to beat."
     },
     {
-      "name": "Indegree queue",
-      "text": "Linear."
+      "name": "Apply topological sort",
+      "text": "Ingredients are dependencies of recipes."
+    },
+    {
+      "name": "Refine with kahn's queue",
+      "text": "Start from supplies."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Re-sum each prefix",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix sum; this is the baseline to beat."
     },
     {
-      "name": "Carry total",
-      "text": "One running total."
+      "name": "Apply prefix sum",
+      "text": "Each output is the previous output plus the current element."
     }
   ]
 }

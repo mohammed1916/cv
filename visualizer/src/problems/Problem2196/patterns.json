@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Build links",
-      "text": "Hash map of nodes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using node map; this is the baseline to beat."
     },
     {
-      "name": "Find root",
-      "text": "Set difference of parents and children."
+      "name": "Apply node map",
+      "text": "Create nodes on demand by value."
     }
   ]
 }

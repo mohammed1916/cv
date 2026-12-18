@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Generate and XOR terms."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using xor accumulation; this is the baseline to beat."
     },
     {
-      "name": "Formula",
-      "text": "Use the periodic XOR of 0..n."
+      "name": "Apply xor accumulation",
+      "text": "XOR each generated term."
+    },
+    {
+      "name": "Refine with closed form",
+      "text": "Use XOR prefix patterns for O(1)."
     }
   ]
 }

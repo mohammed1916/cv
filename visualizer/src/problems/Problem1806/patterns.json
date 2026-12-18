@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate array",
-      "text": "n per step."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using track one index; this is the baseline to beat."
     },
     {
-      "name": "Track one element",
-      "text": "Constant per step."
+      "name": "Apply track one index",
+      "text": "Follow index 1 until it returns."
     }
   ]
 }

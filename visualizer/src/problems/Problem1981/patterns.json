@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all choices",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reachable sum dp; this is the baseline to beat."
     },
     {
-      "name": "Set of sums",
-      "text": "Pseudo-polynomial."
+      "name": "Apply reachable sum dp",
+      "text": "Track all sums reachable after each row."
     },
     {
-      "name": "Bitset plus pruning",
-      "text": "Fast."
+      "name": "Refine with bitset",
+      "text": "Use bitsets for speed."
     }
   ]
 }

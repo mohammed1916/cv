@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shortest path with run limits; this is the baseline to beat."
     },
     {
-      "name": "Layered Dijkstra",
-      "text": "Search over cell and run states."
+      "name": "Apply shortest path with run limits",
+      "text": "Limiting consecutive identical characters adds a run counter to the path state."
+    },
+    {
+      "name": "Refine with state with run length",
+      "text": "Track the current run length as part of the state."
     }
   ]
 }

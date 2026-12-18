@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try each target letter by scanning",
-      "text": "Linear per letter."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using delete characters to make equal at minimum cost; this is the baseline to beat."
     },
     {
-      "name": "Sum costs per letter once",
-      "text": "Linear."
+      "name": "Apply delete characters to make equal at minimum cost",
+      "text": "Keeping one letter means deleting every other letter at its cost, so the cheapest kept letter wins."
+    },
+    {
+      "name": "Refine with total cost minus kept maximum",
+      "text": "Keep the letter with the largest total cost."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using running minimum; this is the baseline to beat."
     },
     {
-      "name": "Single pass",
-      "text": "Linear."
+      "name": "Apply running minimum",
+      "text": "Track min so far."
     }
   ]
 }

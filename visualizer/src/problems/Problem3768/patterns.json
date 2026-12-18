@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count inversions per window",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum inversions in fixed windows; this is the baseline to beat."
     },
     {
-      "name": "Sliding Fenwick counts",
-      "text": "n log n."
+      "name": "Apply minimum inversions in fixed windows",
+      "text": "Each window of fixed length needs its inversion count, which slides with insertions and removals."
+    },
+    {
+      "name": "Refine with sliding inversion count",
+      "text": "Update counts by the element leaving and entering."
     }
   ]
 }

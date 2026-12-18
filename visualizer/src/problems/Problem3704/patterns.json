@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate pairs",
-      "text": "Quadratic in n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting no-zero pairs by digit dp; this is the baseline to beat."
     },
     {
-      "name": "Digit DP with carry",
-      "text": "Logarithmic states."
+      "name": "Apply counting no-zero pairs by digit dp",
+      "text": "Pairs with digit sum n and no zero digits are counted by digit DP over the two numbers."
+    },
+    {
+      "name": "Refine with digit dp states",
+      "text": "Track carry and zero-free constraints."
     }
   ]
 }

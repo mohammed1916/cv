@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all partitions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using balanced shipments with prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix sums with greedy",
-      "text": "Linear or n log n."
+      "name": "Apply balanced shipments with prefix sums",
+      "text": "Shipments are contiguous ranges, so prefix sums give their weights and dynamic programming picks the best count."
+    },
+    {
+      "name": "Refine with prefix sums of weights",
+      "text": "Compute any range weight in constant time."
     }
   ]
 }

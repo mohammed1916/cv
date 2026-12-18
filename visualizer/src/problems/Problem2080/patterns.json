@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan range",
-      "text": "Linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using index lists; this is the baseline to beat."
     },
     {
-      "name": "Positions per value",
-      "text": "Bounds give counts in log time."
+      "name": "Apply index lists",
+      "text": "Store sorted positions for each value."
     }
   ]
 }

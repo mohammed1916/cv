@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Try splits",
-      "text": "Searching over partitions is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency cap; this is the baseline to beat."
     },
     {
-      "name": "Count frequencies",
-      "text": "Observing the at-most-two rule reduces the check to a linear pass."
+      "name": "Apply frequency cap",
+      "text": "Each half must have distinct values, so the split is possible only when no value appears more than twice."
+    },
+    {
+      "name": "Refine with count with a map",
+      "text": "Tally occurrences and fail as soon as any count exceeds two."
     }
   ]
 }

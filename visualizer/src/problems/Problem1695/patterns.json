@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sliding window with set; this is the baseline to beat."
     },
     {
-      "name": "Window + set",
-      "text": "O(n)."
+      "name": "Apply sliding window with set",
+      "text": "Shrink until unique."
+    },
+    {
+      "name": "Refine with running sum",
+      "text": "Track window sum alongside."
     }
   ]
 }

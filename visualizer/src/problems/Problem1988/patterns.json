@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Join all",
-      "text": "Scan."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using join with threshold; this is the baseline to beat."
     },
     {
-      "name": "Aggregated min",
-      "text": "Use group by."
+      "name": "Apply join with threshold",
+      "text": "Find min score meeting capacity."
     }
   ]
 }

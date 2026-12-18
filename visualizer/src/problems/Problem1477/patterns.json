@@ -20,16 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs of subarrays",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sliding window on positives; this is the baseline to beat."
     },
     {
-      "name": "Find candidates",
-      "text": "Window gives all target subarrays."
-    },
-    {
-      "name": "Prefix best",
-      "text": "Combine each with the best non-overlapping one to its left."
+      "name": "Apply sliding window on positives",
+      "text": "Find every subarray with sum target."
     }
   ]
 }

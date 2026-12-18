@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using top-two heights; this is the baseline to beat."
     },
     {
-      "name": "Post-order",
-      "text": "Track best two heights."
+      "name": "Apply top-two heights",
+      "text": "Sum two deepest children at each node."
     }
   ]
 }

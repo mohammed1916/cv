@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Try deleting either end."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest palindromic subsequence; this is the baseline to beat."
     },
     {
-      "name": "Interval DP",
-      "text": "Compute the longest palindromic subsequence and compare with k."
+      "name": "Apply longest palindromic subsequence",
+      "text": "Deletions needed equal length minus the LPS length."
+    },
+    {
+      "name": "Refine with palindromic subsequence",
+      "text": "Deletions needed equal length minus the longest palindromic subsequence."
     }
   ]
 }

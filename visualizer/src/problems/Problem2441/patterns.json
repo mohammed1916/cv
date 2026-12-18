@@ -8,7 +8,8 @@
       "subpatterns": [
         {
           "name": "Single pass variant",
-          "text": "Check the opposite sign while inserting, keeping the largest absolute value found."
+          "text": "Check the opposite sign while inserting, keeping the largest absolute value found.",
+          "subpatterns": []
         }
       ]
     },

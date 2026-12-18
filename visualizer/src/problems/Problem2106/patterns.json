@@ -19,12 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all ranges",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sliding window; this is the baseline to beat."
     },
     {
-      "name": "Window",
-      "text": "Shrink when cost exceeds k."
+      "name": "Apply sliding window",
+      "text": "Window of positions reachable within k steps."
+    },
+    {
+      "name": "Refine with turn cost",
+      "text": "Cost is min of going left first or right first."
     }
   ]
 }

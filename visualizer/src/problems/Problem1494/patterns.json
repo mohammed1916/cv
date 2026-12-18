@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Greedy by layers",
-      "text": "Fails; choice of courses matters."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask dp; this is the baseline to beat."
     },
     {
-      "name": "Search over sets",
-      "text": "dp[mask] = fewest terms."
+      "name": "Apply bitmask dp",
+      "text": "State is the set of taken courses."
+    },
+    {
+      "name": "Refine with submask enumeration",
+      "text": "Choose up to k available courses each term."
     }
   ]
 }

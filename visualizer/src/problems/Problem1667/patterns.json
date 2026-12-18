@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Select names",
-      "text": "Raw values."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using string functions; this is the baseline to beat."
     },
     {
-      "name": "Transform case",
-      "text": "Concatenate UPPER(LEFT) and LOWER(SUBSTRING)."
+      "name": "Apply string functions",
+      "text": "Upper the first letter and lower the rest."
     }
   ]
 }

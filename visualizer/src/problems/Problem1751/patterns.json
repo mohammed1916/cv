@@ -25,10 +25,6 @@
   ],
   "mastery": [
     {
-      "name": "Try every subset",
-      "text": "Correct but exponential."
-    },
-    {
       "name": "Memoise index and count",
       "text": "Removes repeated subproblems but scanning for the next event is linear."
     },

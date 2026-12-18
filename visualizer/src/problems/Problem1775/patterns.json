@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Search change sequences",
-      "text": "Explodes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy; this is the baseline to beat."
     },
     {
-      "name": "Largest gain first",
-      "text": "Each operation removes the most difference."
+      "name": "Apply greedy",
+      "text": "Close the gap with the largest possible single change first."
+    },
+    {
+      "name": "Refine with counting buckets",
+      "text": "Gains are 1..5, so counting replaces sorting."
     }
   ]
 }

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Build altitude array",
-      "text": "Prefix sums."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using running prefix with max; this is the baseline to beat."
     },
     {
-      "name": "Inline max",
-      "text": "O(1) space."
+      "name": "Apply running prefix with max",
+      "text": "Accumulate gains and track peak."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Ping-pong",
-      "text": "Two semaphores alternate the threads."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using ping-pong semaphores; this is the baseline to beat."
     },
     {
-      "name": "Loop under guard",
-      "text": "Each iteration waits for its turn then releases the other."
+      "name": "Apply ping-pong semaphores",
+      "text": "Two semaphores alternate permission between threads."
     }
   ]
 }

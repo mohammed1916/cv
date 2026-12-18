@@ -13,10 +13,6 @@
   ],
   "mastery": [
     {
-      "name": "Count words",
-      "text": "Hash map of two-letter words."
-    },
-    {
       "name": "Pair reverses",
       "text": "Add four letters per matched pair."
     },

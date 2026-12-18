@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Check pairs",
-      "text": "Value and divisibility condition per pair."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pair enumeration; this is the baseline to beat."
+    },
+    {
+      "name": "Apply pair enumeration",
+      "text": "Small n allows checking every pair."
     }
   ]
 }

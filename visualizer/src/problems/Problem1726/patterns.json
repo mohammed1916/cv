@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Four loops",
-      "text": "O(n^4)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using product frequency; this is the baseline to beat."
     },
     {
-      "name": "Pair hash",
-      "text": "O(n^2)."
+      "name": "Apply product frequency",
+      "text": "Count pairs by product; each two pairs give 8 tuples."
     }
   ]
 }

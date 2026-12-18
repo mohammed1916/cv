@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Select",
-      "text": "All rows."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using length filter; this is the baseline to beat."
     },
     {
-      "name": "Filter",
-      "text": "WHERE CHAR_LENGTH > limit."
+      "name": "Apply length filter",
+      "text": "Keep rows where content length exceeds the limit."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan all bids per query",
-      "text": "Linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using auction bids with real-time ranking; this is the baseline to beat."
     },
     {
-      "name": "Heap with lazy deletion",
-      "text": "Logarithmic."
+      "name": "Apply auction bids with real-time ranking",
+      "text": "Bids arrive over time and the leader changes, so a heap or ordered structure tracks the best bid per auction."
+    },
+    {
+      "name": "Refine with highest bid structure",
+      "text": "Keep the highest bid with a heap that handles updates."
     }
   ]
 }

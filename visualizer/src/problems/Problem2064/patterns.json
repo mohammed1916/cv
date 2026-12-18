@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every max",
-      "text": "Linear in the largest quantity."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on answer; this is the baseline to beat."
     },
     {
-      "name": "Monotone check",
-      "text": "Feasibility is monotone, so binary search it."
+      "name": "Apply binary search on answer",
+      "text": "Guess the maximum per store and check feasibility."
+    },
+    {
+      "name": "Refine with ceil division check",
+      "text": "Stores needed is the sum of ceil(q/x)."
     }
   ]
 }

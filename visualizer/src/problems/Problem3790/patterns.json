@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try numbers in order",
-      "text": "Can be huge."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using smallest multiple of k with digits 0 and 1; this is the baseline to beat."
     },
     {
-      "name": "Remainder BFS",
-      "text": "Linear in k."
+      "name": "Apply smallest multiple of k with digits 0 and 1",
+      "text": "Building numbers from digits zero and one with remainder states finds the smallest multiple."
+    },
+    {
+      "name": "Refine with remainder bfs",
+      "text": "Search over remainders modulo k, appending digits."
     }
   ]
 }

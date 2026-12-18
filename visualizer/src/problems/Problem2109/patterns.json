@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Insert repeatedly",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two-pointer merge; this is the baseline to beat."
     },
     {
-      "name": "Build once",
-      "text": "Linear builder."
+      "name": "Apply two-pointer merge",
+      "text": "Walk the string and the sorted space indices."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount each prefix",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using residue prefixes of a string; this is the baseline to beat."
     },
     {
-      "name": "Running counts",
-      "text": "Linear."
+      "name": "Apply residue prefixes of a string",
+      "text": "A prefix is a residue when its letters repeat in a fixed pattern, so counts per letter decide the prefix."
+    },
+    {
+      "name": "Refine with letter count per prefix",
+      "text": "Track counts and check equal counts."
     }
   ]
 }

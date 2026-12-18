@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all triples",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using largest triangle area with a side condition; this is the baseline to beat."
     },
     {
-      "name": "Extremes with cross products",
-      "text": "Quadratic or better."
+      "name": "Apply largest triangle area with a side condition",
+      "text": "The area is maximised over point triples, with a side-parallel constraint checked by sorting."
+    },
+    {
+      "name": "Refine with cross product area",
+      "text": "Twice the area is the cross product of two edges."
     }
   ]
 }

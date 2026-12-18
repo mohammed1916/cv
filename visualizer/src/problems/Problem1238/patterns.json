@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Gray code",
-      "text": "Build reflected codes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using gray code; this is the baseline to beat."
     },
     {
-      "name": "Rotate",
-      "text": "Start at the given value."
+      "name": "Apply gray code",
+      "text": "i XOR (i shift right 1) gives adjacent codes differing in one bit."
     }
   ]
 }

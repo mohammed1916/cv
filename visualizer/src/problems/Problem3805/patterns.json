@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using caesar cipher pairs; this is the baseline to beat."
     },
     {
-      "name": "Canonical key grouping",
-      "text": "Linear."
+      "name": "Apply caesar cipher pairs",
+      "text": "Two words form a pair when one is a shift of the other, so each word is normalised by its shift."
+    },
+    {
+      "name": "Refine with canonical shift key",
+      "text": "Shift each word so its first letter is a, then compare keys."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Border flood",
-      "text": "Remove edge-touching land."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using border elimination; this is the baseline to beat."
     },
     {
-      "name": "Count",
-      "text": "Count remaining islands."
+      "name": "Apply border elimination",
+      "text": "Flood the land connected to the border first so it cannot count as closed."
     }
   ]
 }

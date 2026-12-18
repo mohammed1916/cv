@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Two queries",
-      "text": "Split."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using union home and away; this is the baseline to beat."
     },
     {
-      "name": "Union",
-      "text": "Combined."
+      "name": "Apply union home and away",
+      "text": "Stats per team."
     }
   ]
 }

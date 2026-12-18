@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Sort on each query",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using ordered sets; this is the baseline to beat."
     },
     {
-      "name": "Maintain ordered sets",
-      "text": "Updates and queries in log time."
+      "name": "Apply ordered sets",
+      "text": "Per movie sorted unrented copies, plus one sorted rented set."
+    },
+    {
+      "name": "Refine with composite keys",
+      "text": "Order by price, shop and movie."
     }
   ]
 }

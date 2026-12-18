@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Search swap sequences",
-      "text": "Simulating swaps blindly is exponential."
-    },
-    {
       "name": "Compute excess lists",
       "text": "Frequency differences determine exactly which values must change sides."
     },

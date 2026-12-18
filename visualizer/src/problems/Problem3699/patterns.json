@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate arrays",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using zigzag arrays by recurrence; this is the baseline to beat."
     },
     {
-      "name": "DP over value and direction",
-      "text": "Polynomial."
+      "name": "Apply zigzag arrays by recurrence",
+      "text": "A zigzag array alternates up and down, so counts depend on the last value and direction."
+    },
+    {
+      "name": "Refine with last value and direction state",
+      "text": "Track both at each position."
     }
   ]
 }

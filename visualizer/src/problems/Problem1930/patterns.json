@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All triples",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using first and last occurrence; this is the baseline to beat."
     },
     {
-      "name": "Range per letter",
-      "text": "26 ranges with sets."
+      "name": "Apply first and last occurrence",
+      "text": "Each outer letter fixes a range; count distinct middles."
     }
   ]
 }

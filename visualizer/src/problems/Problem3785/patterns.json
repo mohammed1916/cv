@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all swap orders",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using swaps to avoid forbidden values; this is the baseline to beat."
     },
     {
-      "name": "Greedy conflict pairing",
-      "text": "Linear with counts."
+      "name": "Apply swaps to avoid forbidden values",
+      "text": "Each position has forbidden values, so swaps move values to allowed positions with greedy matching."
+    },
+    {
+      "name": "Refine with count conflicts per value",
+      "text": "Track how many positions block each value."
     }
   ]
 }

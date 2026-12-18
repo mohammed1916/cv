@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Sort then sum",
-      "text": "n log n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using difference between top and bottom k sums; this is the baseline to beat."
     },
     {
-      "name": "Heaps for extremes",
-      "text": "n log k."
+      "name": "Apply difference between top and bottom k sums",
+      "text": "Sorting exposes the k largest and k smallest, and their sums give the difference."
+    },
+    {
+      "name": "Refine with sorted extremes",
+      "text": "Take the first and last k values after sorting."
     }
   ]
 }

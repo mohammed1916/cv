@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Chains."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort by length; this is the baseline to beat."
     },
     {
-      "name": "Sort",
-      "text": "Length."
-    },
-    {
-      "name": "DP",
-      "text": "Delete-one."
+      "name": "Apply sort by length",
+      "text": "Process shorter words first."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount for each element",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using first unique even element; this is the baseline to beat."
     },
     {
-      "name": "Count then scan",
-      "text": "Linear."
+      "name": "Apply first unique even element",
+      "text": "Counts of each value are taken first, then the first even value with count one is returned."
+    },
+    {
+      "name": "Refine with frequency map",
+      "text": "Count occurrences per value."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Trial division per piece",
-      "text": "Fine for small inputs."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using complete prime by prefixes and suffixes; this is the baseline to beat."
     },
     {
-      "name": "Sieve based checks",
-      "text": "Constant per piece."
+      "name": "Apply complete prime by prefixes and suffixes",
+      "text": "Every prefix and suffix must be prime, so the number's digits are tested from both ends."
+    },
+    {
+      "name": "Refine with prime check of pieces",
+      "text": "Test each prefix and suffix for primality."
     }
   ]
 }

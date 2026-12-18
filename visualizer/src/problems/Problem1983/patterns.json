@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix difference; this is the baseline to beat."
     },
     {
-      "name": "Hash of differences",
-      "text": "Linear."
+      "name": "Apply prefix difference",
+      "text": "Equal sums mean equal prefix difference."
+    },
+    {
+      "name": "Refine with first occurrence",
+      "text": "Store earliest index per difference."
     }
   ]
 }

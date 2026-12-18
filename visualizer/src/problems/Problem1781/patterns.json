@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Recount every substring",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using fixed-start enumeration; this is the baseline to beat."
     },
     {
-      "name": "Incremental counts",
-      "text": "Update counts as the end extends."
+      "name": "Apply fixed-start enumeration",
+      "text": "Extend each start and update a 26-count table."
     }
   ]
 }

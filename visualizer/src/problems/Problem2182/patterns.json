@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Sort and place",
-      "text": "Ignores the limit."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy largest char; this is the baseline to beat."
     },
     {
-      "name": "Limit runs",
-      "text": "Insert a smaller letter when the run caps."
+      "name": "Apply greedy largest char",
+      "text": "Use the largest available letter up to the limit."
     },
     {
-      "name": "Counts pointer",
-      "text": "O(26n) walk."
+      "name": "Refine with fallback letter",
+      "text": "Insert one next-largest to break a run."
     }
   ]
 }

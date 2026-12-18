@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Pairwise sums",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix sums on sorted data; this is the baseline to beat."
     },
     {
-      "name": "Prefix sums",
-      "text": "O(n)."
+      "name": "Apply prefix sums on sorted data",
+      "text": "Left part contributes i*v - prefix, right part suffix - count*v."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "n log n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using track extremes; this is the baseline to beat."
     },
     {
-      "name": "One pass",
-      "text": "Linear with four variables."
+      "name": "Apply track extremes",
+      "text": "Keep the two largest and two smallest values."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Convert to integer",
-      "text": "Big numbers make conversion impractical."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using carry simulation; this is the baseline to beat."
     },
     {
-      "name": "Carry simulation",
-      "text": "Scan bits from the right counting steps with a carry."
+      "name": "Apply carry simulation",
+      "text": "Scan bits from the right tracking a carry; odd positions cost two steps."
     }
   ]
 }

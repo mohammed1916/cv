@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try permutations",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rearrangement inequality; this is the baseline to beat."
     },
     {
-      "name": "Sort opposite directions",
-      "text": "Sorting proves optimal pairing by exchange argument."
+      "name": "Apply rearrangement inequality",
+      "text": "Pair the largest of one array with the smallest of the other."
+    },
+    {
+      "name": "Refine with counting sort for small values",
+      "text": "Bounded values allow linear-time pairing."
     }
   ]
 }

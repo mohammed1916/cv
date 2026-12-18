@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all placements",
-      "text": "Backtracking is unnecessary."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy matching; this is the baseline to beat."
     },
     {
-      "name": "Earliest greedy match",
-      "text": "Earliest placement never hurts later groups."
+      "name": "Apply greedy matching",
+      "text": "Match each group at the earliest possible position, then continue after it."
+    },
+    {
+      "name": "Refine with kmp matching",
+      "text": "Speeds each group search."
     }
   ]
 }

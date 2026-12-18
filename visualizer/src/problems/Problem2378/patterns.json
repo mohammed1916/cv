@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all edge sets",
-      "text": "Enumerating matchings is exponential."
-    },
-    {
       "name": "Two states per node",
       "text": "Recording whether the parent edge is used makes subproblems independent."
     },

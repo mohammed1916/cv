@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate each operation",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum operations to reach a target array; this is the baseline to beat."
     },
     {
-      "name": "Count differences then group",
-      "text": "Linear."
+      "name": "Apply minimum operations to reach a target array",
+      "text": "Each operation changes values toward the target, so the count is the sum of required changes with grouping."
+    },
+    {
+      "name": "Refine with differences to target",
+      "text": "Count positions where values differ."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using robbery on a circle of houses by dp; this is the baseline to beat."
     },
     {
-      "name": "Take or skip DP",
-      "text": "Linear."
+      "name": "Apply robbery on a circle of houses by dp",
+      "text": "Robbing adjacent houses is forbidden, so DP tracks take or skip with a cost per house."
+    },
+    {
+      "name": "Refine with take or skip with adjacency",
+      "text": "Taking a house forbids the next one."
     }
   ]
 }

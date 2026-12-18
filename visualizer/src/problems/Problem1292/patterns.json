@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Prefix sums",
-      "text": "Square sums in O(1)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using 2d prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Grow side",
-      "text": "Increase when possible."
+      "name": "Apply 2d prefix sums",
+      "text": "Get any square sum in O(1)."
     }
   ]
 }

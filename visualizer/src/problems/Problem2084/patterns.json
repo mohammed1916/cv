@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Union of two cases",
-      "text": "Two queries combined."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using conditional filter; this is the baseline to beat."
     },
     {
-      "name": "Window min",
-      "text": "One pass with per-customer minimum."
+      "name": "Apply conditional filter",
+      "text": "Keep type 0 rows, or all rows of customers who have no type 0."
     }
   ]
 }

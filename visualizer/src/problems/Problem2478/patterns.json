@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Recurse over cuts",
-      "text": "Choosing cuts recursively explodes."
-    },
-    {
       "name": "2D DP",
       "text": "Memoising position and pieces is polynomial but cubic."
     },

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "DP per count",
-      "text": "Works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting greedy; this is the baseline to beat."
     },
     {
-      "name": "Formula",
-      "text": "O(1) per count."
+      "name": "Apply counting greedy",
+      "text": "Each count c needs ceil(c/3) rounds unless c=1."
     }
   ]
 }

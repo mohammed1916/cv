@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Build edges",
-      "text": "Distance squared compare."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using directed graph; this is the baseline to beat."
     },
     {
-      "name": "BFS each",
-      "text": "Max reach over starts."
+      "name": "Apply directed graph",
+      "text": "A bomb points to bombs within its radius."
     }
   ]
 }

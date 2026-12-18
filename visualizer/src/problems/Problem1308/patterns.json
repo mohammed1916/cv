@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Window sum",
-      "text": "Running totals."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using running window sum; this is the baseline to beat."
     },
     {
-      "name": "Order",
-      "text": "Sort by gender and day."
+      "name": "Apply running window sum",
+      "text": "SUM OVER (PARTITION BY gender ORDER BY day)."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate moves",
-      "text": "Listing all moves is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using complement counting; this is the baseline to beat."
     },
     {
-      "name": "Fast power",
-      "text": "Logarithmic exponentiation gives the count."
+      "name": "Apply complement counting",
+      "text": "Subtract the two non-colliding arrangements from the total moves."
     }
   ]
 }

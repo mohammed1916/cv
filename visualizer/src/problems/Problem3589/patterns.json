@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prime-count balanced subarrays; this is the baseline to beat."
     },
     {
-      "name": "Sliding window with deques",
-      "text": "Linear."
+      "name": "Apply prime-count balanced subarrays",
+      "text": "Subarrays with a prime count and a gap condition are counted by sliding over prime positions."
+    },
+    {
+      "name": "Refine with prime sieve",
+      "text": "Mark primes up to the maximum value."
     }
   ]
 }

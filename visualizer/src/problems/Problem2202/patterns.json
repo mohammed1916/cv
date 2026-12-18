@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Exponential choices."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using case analysis; this is the baseline to beat."
     },
     {
-      "name": "Cases",
-      "text": "Handle n=1 parity and k vs n."
+      "name": "Apply case analysis",
+      "text": "Answer is max of first k-1 or element k."
     }
   ]
 }

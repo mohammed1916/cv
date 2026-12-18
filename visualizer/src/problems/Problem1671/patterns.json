@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bidirectional lis; this is the baseline to beat."
     },
     {
-      "name": "O(n^2) LIS both ways",
-      "text": "Combine at each peak."
+      "name": "Apply bidirectional lis",
+      "text": "LIS ending at i from left and from right."
     },
     {
-      "name": "O(n log n) LIS",
-      "text": "Faster per-side computation."
+      "name": "Refine with binary search lis",
+      "text": "Patience method for O(n log n)."
     }
   ]
 }

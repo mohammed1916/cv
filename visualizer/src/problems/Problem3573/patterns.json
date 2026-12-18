@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every trade sequence",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stock trading with bit state; this is the baseline to beat."
     },
     {
-      "name": "State DP over days",
-      "text": "Linear in days times states."
+      "name": "Apply stock trading with bit state",
+      "text": "Multiple buy and sell options with a bit mask state form a DP over days and holdings."
+    },
+    {
+      "name": "Refine with holding as a bit",
+      "text": "Use one bit to indicate whether a stock is held."
     }
   ]
 }

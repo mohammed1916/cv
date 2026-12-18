@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count digits repeatedly",
-      "text": "Fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using valid digit number check; this is the baseline to beat."
     },
     {
-      "name": "Single digit scan",
-      "text": "Linear."
+      "name": "Apply valid digit number check",
+      "text": "A number is valid when it contains a given digit and meets the stated count, checked by scanning digits."
+    },
+    {
+      "name": "Refine with digit occurrence count",
+      "text": "Count the target digit."
     }
   ]
 }

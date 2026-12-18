@@ -15,10 +15,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all skip sets",
-      "text": "Exponential."
-    },
-    {
       "name": "Time DP by skips",
       "text": "Choose skip or wait per road and keep the minimum time."
     },

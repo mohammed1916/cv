@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Split lists",
-      "text": "Two lists then interleave."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two write pointers; this is the baseline to beat."
     },
     {
-      "name": "Direct placement",
-      "text": "Write into the result with two indices."
+      "name": "Apply two write pointers",
+      "text": "Positives fill even slots, negatives odd slots, keeping order."
     }
   ]
 }

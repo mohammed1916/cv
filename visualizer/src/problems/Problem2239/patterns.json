@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan",
-      "text": "One pass."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using linear scan; this is the baseline to beat."
+    },
+    {
+      "name": "Apply linear scan",
+      "text": "Track smallest absolute value, prefer positive on ties."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Recompute per node",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subtree sizes; this is the baseline to beat."
     },
     {
-      "name": "Single DFS",
-      "text": "Linear."
+      "name": "Apply subtree sizes",
+      "text": "Product of child sizes and the rest."
     }
   ]
 }

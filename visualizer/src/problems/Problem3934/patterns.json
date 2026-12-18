@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all substrings",
-      "text": "Enumerate; expensive."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shortest unique window; this is the baseline to beat."
     },
     {
-      "name": "Rolling hash by length",
-      "text": "Count hashed substrings per length."
+      "name": "Apply shortest unique window",
+      "text": "A unique subarray occurs once, so counts of substrings decide which are valid."
+    },
+    {
+      "name": "Refine with hash of substrings",
+      "text": "Store substrings by length and count occurrences."
     }
   ]
 }

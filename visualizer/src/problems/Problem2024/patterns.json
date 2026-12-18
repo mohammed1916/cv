@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute force",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sliding window; this is the baseline to beat."
     },
     {
-      "name": "Two windows",
-      "text": "Linear."
+      "name": "Apply sliding window",
+      "text": "Window with at most k changes."
     }
   ]
 }

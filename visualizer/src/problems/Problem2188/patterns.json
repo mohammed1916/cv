@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Track tires per lap",
-      "text": "Too many states."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using precompute lap streaks; this is the baseline to beat."
     },
     {
-      "name": "Cap streak length",
-      "text": "Times grow exponentially so streaks are short."
-    },
-    {
-      "name": "DP over laps",
-      "text": "Combine streaks with change cost."
+      "name": "Apply precompute lap streaks",
+      "text": "Min time to do k laps without changing tires."
     }
   ]
 }

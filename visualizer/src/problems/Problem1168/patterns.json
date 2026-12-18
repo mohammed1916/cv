@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Virtual node",
-      "text": "Add the extra node."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using virtual node; this is the baseline to beat."
     },
     {
-      "name": "Kruskal",
-      "text": "Find the minimum spanning tree with union-find."
+      "name": "Apply virtual node",
+      "text": "Model wells as edges from a super source to each house."
+    },
+    {
+      "name": "Refine with well as edge",
+      "text": "A virtual node joined by well costs turns wells into pipes."
     }
   ]
 }

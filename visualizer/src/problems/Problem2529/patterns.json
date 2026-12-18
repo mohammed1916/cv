@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Linear count",
-      "text": "Counting every element is simple."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search bounds; this is the baseline to beat."
     },
     {
-      "name": "Bisect",
-      "text": "Two binary searches give logarithmic time."
+      "name": "Apply binary search bounds",
+      "text": "Find the first non-negative and first positive positions in the sorted array."
     }
   ]
 }

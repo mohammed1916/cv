@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Enumerate all paths; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using layered dag dynamic programming; this is the baseline to beat."
     },
     {
-      "name": "Layered DP",
-      "text": "Store best sums per node and edge count in topological order."
+      "name": "Apply layered dag dynamic programming",
+      "text": "The constraint on exactly k edges is handled by a DP indexed by node and edge count."
+    },
+    {
+      "name": "Refine with topological order",
+      "text": "Process nodes in topological order so each state is final when used."
     }
   ]
 }

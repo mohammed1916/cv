@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Nested checks",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using presence bitmask; this is the baseline to beat."
     },
     {
-      "name": "Bitmask count",
-      "text": "Linear."
+      "name": "Apply presence bitmask",
+      "text": "Mark which arrays contain each value."
     }
   ]
 }

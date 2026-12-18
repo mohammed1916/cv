@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using cheapest path with waiting; this is the baseline to beat."
     },
     {
-      "name": "Dijkstra with state",
-      "text": "Heap-based search."
+      "name": "Apply cheapest path with waiting",
+      "text": "Waiting in a cell costs extra, so shortest path over cells includes an option to wait."
+    },
+    {
+      "name": "Refine with wait versus move",
+      "text": "Compare the cost of waiting with the cost of moving."
     }
   ]
 }

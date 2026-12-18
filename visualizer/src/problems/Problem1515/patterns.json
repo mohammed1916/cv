@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Grid scan",
-      "text": "Imprecise."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using convex optimisation; this is the baseline to beat."
     },
     {
-      "name": "Gradient/step descent",
-      "text": "Converges to the minimum."
+      "name": "Apply convex optimisation",
+      "text": "Geometric median via iterative search."
+    },
+    {
+      "name": "Refine with shrinking step search",
+      "text": "Move towards lower cost, halve the step."
     }
   ]
 }

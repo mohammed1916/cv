@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every start",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest fibonacci-like subarray; this is the baseline to beat."
     },
     {
-      "name": "Single scan with restart",
-      "text": "Linear."
+      "name": "Apply longest fibonacci-like subarray",
+      "text": "Each term is the sum of the two before it, so the window extends while the next value matches."
+    },
+    {
+      "name": "Refine with window extension check",
+      "text": "Test the third term against the first two."
     }
   ]
 }

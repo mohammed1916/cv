@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Flag only",
-      "text": "Misses single-department employees."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using conditional selection; this is the baseline to beat."
     },
     {
-      "name": "Union with count=1",
-      "text": "Covers both cases."
+      "name": "Apply conditional selection",
+      "text": "Take the flagged row, or the only row when an employee has one."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree subsets with digit coverage; this is the baseline to beat."
     },
     {
-      "name": "Mask DP over subtrees",
-      "text": "Combine masks bottom-up."
+      "name": "Apply tree subsets with digit coverage",
+      "text": "A subset is good when its values cover every digit, a set-cover condition on a tree."
+    },
+    {
+      "name": "Refine with digit bitmask",
+      "text": "Represent digit coverage as a ten-bit mask."
     }
   ]
 }

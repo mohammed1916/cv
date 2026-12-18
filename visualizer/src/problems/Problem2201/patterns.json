@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Mark grid",
-      "text": "Boolean grid of dug cells."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using grid hashing; this is the baseline to beat."
     },
     {
-      "name": "Verify artifacts",
-      "text": "Count fully uncovered ones."
+      "name": "Apply grid hashing",
+      "text": "Store dug cells in a set."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Search paths",
-      "text": "Exploring routes is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy alternating; this is the baseline to beat."
     },
     {
-      "name": "Alternate stones",
-      "text": "Skipping one stone each jump balances the two trips, giving a linear answer."
+      "name": "Apply greedy alternating",
+      "text": "Using every other stone on the way out and the rest on the way back is optimal."
     }
   ]
 }

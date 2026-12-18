@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all arrangements",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum alternating sum with swaps; this is the baseline to beat."
     },
     {
-      "name": "Sorted greedy placement",
-      "text": "n log n."
+      "name": "Apply maximum alternating sum with swaps",
+      "text": "Swaps let values move between even and odd positions, so the best placement is chosen greedily."
+    },
+    {
+      "name": "Refine with sort by value",
+      "text": "Place large values in positive positions."
     }
   ]
 }

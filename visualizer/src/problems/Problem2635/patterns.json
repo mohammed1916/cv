@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Built-in map",
-      "text": "Not allowed."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using element mapping; this is the baseline to beat."
     },
     {
-      "name": "Loop",
-      "text": "Write results by index."
+      "name": "Apply element mapping",
+      "text": "Apply fn to each element and index."
     }
   ]
 }

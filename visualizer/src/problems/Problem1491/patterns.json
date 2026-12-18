@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "Drop ends."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using single-pass extremes; this is the baseline to beat."
     },
     {
-      "name": "One pass",
-      "text": "Subtract min and max from total."
+      "name": "Apply single-pass extremes",
+      "text": "Track sum, min and max together."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Try merges",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using root finding; this is the baseline to beat."
     },
     {
-      "name": "Map plus validation",
-      "text": "Linear."
+      "name": "Apply root finding",
+      "text": "Root is the tree whose value is not a leaf elsewhere."
     }
   ]
 }

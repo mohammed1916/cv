@@ -21,10 +21,6 @@
     {
       "name": "Feasibility test",
       "text": "Running time t works if capped total covers n times t."
-    },
-    {
-      "name": "Bisect",
-      "text": "Monotone test gives logarithmic search."
     }
   ]
 }

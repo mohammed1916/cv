@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Prefix sums",
-      "text": "Answer each block."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using 2d prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Clamp",
-      "text": "Clip to edges."
+      "name": "Apply 2d prefix sums",
+      "text": "Answer each block sum in O(1)."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sorted times",
-      "text": "Store per name."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sorted times; this is the baseline to beat."
     },
     {
-      "name": "Buckets",
-      "text": "Divide into chunks."
+      "name": "Apply sorted times",
+      "text": "Keep each tweet name's times in a sorted list."
     }
   ]
 }

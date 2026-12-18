@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Try merge orders",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using filter safe triplets; this is the baseline to beat."
     },
     {
-      "name": "Greedy filter",
-      "text": "Merging safe triplets never hurts."
+      "name": "Apply filter safe triplets",
+      "text": "Discard triplets with any coordinate exceeding the target."
     }
   ]
 }

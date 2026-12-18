@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Backtracking",
-      "text": "Trying all assignments explodes factorially."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask dp; this is the baseline to beat."
     },
     {
-      "name": "Bitmask DP",
-      "text": "The cost depends only on the next worker and the used mask, so memoise on the mask."
+      "name": "Apply bitmask dp",
+      "text": "State is the set of bikes used; worker index equals popcount."
+    },
+    {
+      "name": "Refine with assigned-bike mask",
+      "text": "A bitmask records which bikes have been used by earlier workers."
     }
   ]
 }

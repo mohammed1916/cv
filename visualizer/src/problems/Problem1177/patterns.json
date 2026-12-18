@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Count per query",
-      "text": "Recount each substring."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix parity mask; this is the baseline to beat."
     },
     {
-      "name": "Prefix masks",
-      "text": "XOR masks give odd letters; allow half of them to change."
+      "name": "Apply prefix parity mask",
+      "text": "Store a 26-bit mask of letter parities for each prefix."
+    },
+    {
+      "name": "Refine with parity mask",
+      "text": "A bitmask records which letters have odd counts."
     }
   ]
 }

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate substrings",
-      "text": "Quadratic or worse."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using contribution technique; this is the baseline to beat."
     },
     {
-      "name": "Count contribution",
-      "text": "Sum each vowel's count of covering substrings."
+      "name": "Apply contribution technique",
+      "text": "A vowel at i appears in (i+1)*(n-i) substrings."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using transform to differences; this is the baseline to beat."
     },
     {
-      "name": "Sorted difference array",
-      "text": "Two pointers count valid pairs in linear time after sorting."
+      "name": "Apply transform to differences",
+      "text": "Let d[i] = a[i] - b[i]; count pairs with d[i] + d[j] > 0."
     }
   ]
 }

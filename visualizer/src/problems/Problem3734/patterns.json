@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate permutations",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using next palindromic permutation above target; this is the baseline to beat."
     },
     {
-      "name": "Half-based next arrangement",
-      "text": "Polynomial in letters."
+      "name": "Apply next palindromic permutation above target",
+      "text": "Palindromic permutations are built from half the letters, so the next one above target is found by searching the first half."
+    },
+    {
+      "name": "Refine with half counts",
+      "text": "Use half the letter counts to build the first half."
     }
   ]
 }

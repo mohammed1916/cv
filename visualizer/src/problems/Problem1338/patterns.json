@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Frequency sort",
-      "text": "Remove frequent values."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency sort; this is the baseline to beat."
     },
     {
-      "name": "Greedy",
-      "text": "Stop at half."
+      "name": "Apply frequency sort",
+      "text": "Sort value frequencies descending so each removed value deletes as many elements as possible."
     }
   ]
 }

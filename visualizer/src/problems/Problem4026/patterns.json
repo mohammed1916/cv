@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum gap between stations; this is the baseline to beat."
     },
     {
-      "name": "Scan with max",
-      "text": "Linear."
+      "name": "Apply maximum gap between stations",
+      "text": "The largest gap between stations is found by scanning adjacent pairs and tracking the maximum."
+    },
+    {
+      "name": "Refine with two pointers",
+      "text": "Compare the ends of a segment."
     }
   ]
 }

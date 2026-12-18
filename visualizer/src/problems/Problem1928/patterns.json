@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Plain Dijkstra on cost",
-      "text": "Ignores time."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using state-expanded shortest path; this is the baseline to beat."
     },
     {
-      "name": "Time-indexed DP",
-      "text": "Correct with time budget."
+      "name": "Apply state-expanded shortest path",
+      "text": "State is node and time used."
+    },
+    {
+      "name": "Refine with dp over time",
+      "text": "dp[t][v] minimum cost."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Add one by one",
-      "text": "k can be huge."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using gap filling; this is the baseline to beat."
     },
     {
-      "name": "Sort and fill gaps",
-      "text": "Use series sums."
+      "name": "Apply gap filling",
+      "text": "Use missing small integers from the gaps between sorted values."
     }
   ]
 }

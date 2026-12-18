@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using smallest pair with different frequencies; this is the baseline to beat."
     },
     {
-      "name": "Sort values then scan",
-      "text": "n log n."
+      "name": "Apply smallest pair with different frequencies",
+      "text": "Frequencies of the two chosen values must differ, so counts are compared for candidate pairs in sorted order."
+    },
+    {
+      "name": "Refine with sorted frequency comparison",
+      "text": "Scan values in order and compare neighbours."
     }
   ]
 }

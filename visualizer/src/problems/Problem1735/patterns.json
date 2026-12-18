@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate arrays",
-      "text": "Huge."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prime factorisation; this is the baseline to beat."
     },
     {
-      "name": "Factor + combinatorics",
-      "text": "Precompute factorials."
+      "name": "Apply prime factorisation",
+      "text": "Split k into prime powers."
     }
   ]
 }

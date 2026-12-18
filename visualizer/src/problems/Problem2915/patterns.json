@@ -24,10 +24,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsets",
-      "text": "Trying all subsequences is exponential."
-    },
-    {
       "name": "Memoised recursion",
       "text": "Caching on index and remaining sum turns the search into polynomial time."
     },

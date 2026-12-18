@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all change sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum operations for k peaks on a circle; this is the baseline to beat."
     },
     {
-      "name": "Circular DP",
-      "text": "Polynomial."
+      "name": "Apply minimum operations for k peaks on a circle",
+      "text": "Peaks on a circle depend on neighbours, so DP chooses which positions to change to reach k peaks."
+    },
+    {
+      "name": "Refine with circular dp",
+      "text": "Handle the wrap by fixing the first choice."
     }
   ]
 }

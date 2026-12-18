@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Permute and count",
-      "text": "Enumerate permutations; factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using combinatorial dp; this is the baseline to beat."
     },
     {
-      "name": "Insert smallest stick",
-      "text": "Its position decides visibility, giving a two-term recurrence."
+      "name": "Apply combinatorial dp",
+      "text": "Place the smallest stick last-in reasoning: it is visible only at the front."
+    },
+    {
+      "name": "Refine with stirling-like recurrence",
+      "text": "dp[n][k] = dp[n-1][k-1] + (n-1)*dp[n-1][k]."
     }
   ]
 }

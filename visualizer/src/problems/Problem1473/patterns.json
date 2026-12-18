@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all colourings",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using multi-dimensional dp; this is the baseline to beat."
     },
     {
-      "name": "Memoised recursion",
-      "text": "Cache by house, colour, count."
+      "name": "Apply multi-dimensional dp",
+      "text": "State (house, last colour, neighbourhoods so far)."
     },
     {
-      "name": "Bottom-up table",
-      "text": "Iterate houses filling the 3D table."
+      "name": "Refine with fixed vs free houses",
+      "text": "Painted houses only allow their colour at zero cost."
     }
   ]
 }

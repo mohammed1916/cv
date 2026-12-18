@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Check each split",
-      "text": "O(n^3)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using palindrome table; this is the baseline to beat."
     },
     {
-      "name": "Table + two cuts",
-      "text": "O(n^2)."
+      "name": "Apply palindrome table",
+      "text": "isPal[i][j] precomputed."
     }
   ]
 }

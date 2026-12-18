@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Permute."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using low high pointers; this is the baseline to beat."
     },
     {
-      "name": "Two pointers",
-      "text": "Assign."
+      "name": "Apply low high pointers",
+      "text": "Use smallest for increase, largest for decrease."
     }
   ]
 }

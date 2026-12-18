@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate evens",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using k-th smallest remaining even integer in ranges; this is the baseline to beat."
     },
     {
-      "name": "Binary search with counts",
-      "text": "Logarithmic."
+      "name": "Apply k-th smallest remaining even integer in ranges",
+      "text": "Even integers not yet removed are counted in each range, so binary search on value finds the kth."
+    },
+    {
+      "name": "Refine with counting remaining evens",
+      "text": "Subtract the removed evens from the range count."
     }
   ]
 }

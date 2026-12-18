@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Graph DP",
-      "text": "Works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two-pointer merge; this is the baseline to beat."
     },
     {
-      "name": "Merge",
-      "text": "Take max segment at each shared value."
+      "name": "Apply two-pointer merge",
+      "text": "Sum segments between common values."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Resort after each insert",
-      "text": "Sort after every step; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maintain a k-th largest; this is the baseline to beat."
     },
     {
-      "name": "Heap of size k",
-      "text": "Maintain the k-th largest with a heap."
+      "name": "Apply maintain a k-th largest",
+      "text": "Insertions change the k-th largest value, so a heap or sorted structure tracks it."
+    },
+    {
+      "name": "Refine with min-heap of size k",
+      "text": "Keep the k largest values in a heap."
     }
   ]
 }

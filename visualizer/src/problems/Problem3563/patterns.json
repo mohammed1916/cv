@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all removal orders",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lexicographically smallest by removals; this is the baseline to beat."
     },
     {
-      "name": "Interval DP plus stack",
-      "text": "Polynomial."
+      "name": "Apply lexicographically smallest by removals",
+      "text": "Removing consecutive alphabet neighbours greedily keeps the string smallest, which a stack handles."
+    },
+    {
+      "name": "Refine with stack comparison",
+      "text": "Keep the smallest reachable prefix on the stack."
     }
   ]
 }

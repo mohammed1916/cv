@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Convert to string and loop",
-      "text": "Fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using divisibility by digit sum and product; this is the baseline to beat."
     },
     {
-      "name": "Arithmetic digit loop",
-      "text": "Direct."
+      "name": "Apply divisibility by digit sum and product",
+      "text": "The digit sum and digit product are computed, then n is tested for divisibility."
+    },
+    {
+      "name": "Refine with digit extraction",
+      "text": "Use modulo and division to read digits."
     }
   ]
 }

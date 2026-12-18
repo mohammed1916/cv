@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Count degrees",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shared endpoint; this is the baseline to beat."
     },
     {
-      "name": "Compare two edges",
-      "text": "Constant."
+      "name": "Apply shared endpoint",
+      "text": "The center appears in the first two edges."
     }
   ]
 }

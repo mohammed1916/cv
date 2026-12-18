@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all row choices",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum bitwise or from one per row; this is the baseline to beat."
     },
     {
-      "name": "Bit greedy",
-      "text": "Polynomial in bits."
+      "name": "Apply minimum bitwise or from one per row",
+      "text": "Choosing one value per row to minimise the OR is greedy from the high bits down."
+    },
+    {
+      "name": "Refine with high-bit greedy",
+      "text": "Clear high bits when some row allows it."
     }
   ]
 }

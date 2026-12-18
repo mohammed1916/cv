@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Quadratic subarrays",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using matching digit sums via prefixes; this is the baseline to beat."
     },
     {
-      "name": "Prefix map",
-      "text": "Linear."
+      "name": "Apply matching digit sums via prefixes",
+      "text": "A harder version of the earlier digit-sum task needs prefix counts over larger inputs."
+    },
+    {
+      "name": "Refine with frequency of prefix values",
+      "text": "Count equal prefix values with a map."
     }
   ]
 }

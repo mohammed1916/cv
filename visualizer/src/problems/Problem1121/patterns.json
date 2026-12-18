@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Greedy construction",
-      "text": "Building sequences explicitly is unnecessary."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using max frequency bound; this is the baseline to beat."
     },
     {
-      "name": "Count check",
-      "text": "Answer is whether max frequency times k fits in n."
+      "name": "Apply max frequency bound",
+      "text": "The most frequent value needs that many separate sequences."
+    },
+    {
+      "name": "Refine with frequency bound",
+      "text": "The most frequent value needs that many separate sequences."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Correlated subquery",
-      "text": "Recomputes for each row."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using window running sum; this is the baseline to beat."
     },
     {
-      "name": "Window function",
-      "text": "One ordered pass gives balances."
+      "name": "Apply window running sum",
+      "text": "SUM over a partition by account ordered by day."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Classify",
-      "text": "Decide numeric or not per string."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using token classification; this is the baseline to beat."
     },
     {
-      "name": "Reduce",
-      "text": "Keep the running maximum."
+      "name": "Apply token classification",
+      "text": "Value is numeric if all digits, otherwise length."
     }
   ]
 }

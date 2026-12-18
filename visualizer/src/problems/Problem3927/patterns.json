@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all replacements",
-      "text": "Search all sequences; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using divisibility-driven replacement; this is the baseline to beat."
     },
     {
-      "name": "Greedy with gcd",
-      "text": "Apply the largest saving using gcd checks."
+      "name": "Apply divisibility-driven replacement",
+      "text": "Replacing values by divisors reduces the sum, so the choice follows divisibility."
+    },
+    {
+      "name": "Refine with greatest common divisor",
+      "text": "Use gcd to test whether a replacement is allowed."
     }
   ]
 }

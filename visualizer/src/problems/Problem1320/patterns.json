@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "DP state",
-      "text": "Position of the other finger."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using finger state dp; this is the baseline to beat."
     },
     {
-      "name": "Cost",
-      "text": "Use Manhattan distances."
+      "name": "Apply finger state dp",
+      "text": "Track position of the other finger."
+    },
+    {
+      "name": "Refine with free finger state",
+      "text": "Track where the other finger rests."
     }
   ]
 }

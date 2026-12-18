@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Compute sides",
-      "text": "min of each."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using max with count; this is the baseline to beat."
     },
     {
-      "name": "Count best",
-      "text": "One pass."
+      "name": "Apply max with count",
+      "text": "Track the max side and its frequency."
     }
   ]
 }

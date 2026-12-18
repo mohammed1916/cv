@@ -23,10 +23,6 @@
       "text": "Unbounded walks need a time limit."
     },
     {
-      "name": "DFS with budget",
-      "text": "Prune when time runs out."
-    },
-    {
       "name": "Track visited counts",
       "text": "Add value only on first visit and update when back at 0."
     }

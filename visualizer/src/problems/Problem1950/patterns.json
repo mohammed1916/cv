@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using monotonic stack spans; this is the baseline to beat."
     },
     {
-      "name": "Spans",
-      "text": "Linear."
+      "name": "Apply monotonic stack spans",
+      "text": "Width where each element is minimum."
     }
   ]
 }

@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "List all substrings",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using run-length counting; this is the baseline to beat."
     },
     {
-      "name": "Count per run",
-      "text": "Each run adds a triangular number."
+      "name": "Apply run-length counting",
+      "text": "A run of length L contributes L(L+1)/2 substrings."
+    },
+    {
+      "name": "Refine with running streak sum",
+      "text": "Add the current streak length at each position."
     }
   ]
 }

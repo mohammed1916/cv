@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum subarray sum with multiplier; this is the baseline to beat."
     },
     {
-      "name": "Kadane with state",
-      "text": "Linear."
+      "name": "Apply maximum subarray sum with multiplier",
+      "text": "A multiplier changes subarray sums, so DP tracks the best sum with and without applying it."
+    },
+    {
+      "name": "Refine with prefix sums",
+      "text": "Prefix sums give subarray totals."
     }
   ]
 }

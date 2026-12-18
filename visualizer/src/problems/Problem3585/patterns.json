@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute median per query",
-      "text": "Repeated traversal."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using weighted median on a tree; this is the baseline to beat."
     },
     {
-      "name": "Single traversal with weights",
-      "text": "Linear after one pass."
+      "name": "Apply weighted median on a tree",
+      "text": "The weighted median node is found by accumulating weights from the root along paths."
+    },
+    {
+      "name": "Refine with subtree weights",
+      "text": "Sum the weights below each node."
     }
   ]
 }

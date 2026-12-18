@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build with repeated concatenation",
-      "text": "Slow for long strings."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using camel case conversion; this is the baseline to beat."
     },
     {
-      "name": "Single pass builder",
-      "text": "Linear."
+      "name": "Apply camel case conversion",
+      "text": "Words are joined by capitalising each after the first, which is a string transform."
+    },
+    {
+      "name": "Refine with word splitting",
+      "text": "Split on spaces and handle empty pieces."
     }
   ]
 }

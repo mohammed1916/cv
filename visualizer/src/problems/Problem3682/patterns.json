@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Nested scan",
-      "text": "Compare every pair; quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using hash lookup for common elements; this is the baseline to beat."
     },
     {
-      "name": "Index map",
-      "text": "Store indices of one array in a map; linear."
+      "name": "Apply hash lookup for common elements",
+      "text": "Elements common to both arrays are found by mapping one side's indices."
+    },
+    {
+      "name": "Refine with minimum index sum",
+      "text": "Keep the smallest index sum among common values."
     }
   ]
 }

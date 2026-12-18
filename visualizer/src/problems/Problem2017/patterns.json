@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate paths",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix minimax",
-      "text": "Linear."
+      "name": "Apply prefix sums",
+      "text": "Robot two takes top-right or bottom-left."
     }
   ]
 }

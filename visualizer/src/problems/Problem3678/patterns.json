@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check candidates by scanning the array",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using smallest absent value above the average; this is the baseline to beat."
     },
     {
-      "name": "Set and ordered scan",
-      "text": "Linear."
+      "name": "Apply smallest absent value above the average",
+      "text": "Averages are compared with positive integers, so the scan finds the first missing candidate above the threshold."
+    },
+    {
+      "name": "Refine with set membership",
+      "text": "Store present values in a set."
     }
   ]
 }

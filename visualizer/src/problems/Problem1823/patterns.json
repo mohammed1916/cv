@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate list",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using josephus recurrence; this is the baseline to beat."
     },
     {
-      "name": "Recurrence",
-      "text": "Linear."
+      "name": "Apply josephus recurrence",
+      "text": "f(n)=(f(n-1)+k)%n."
     }
   ]
 }

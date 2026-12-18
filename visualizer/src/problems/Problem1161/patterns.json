@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Level BFS",
-      "text": "Sum each level."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using level bfs; this is the baseline to beat."
     },
     {
-      "name": "Track best",
-      "text": "Keep the smallest level with the largest sum."
+      "name": "Apply level bfs",
+      "text": "Process the queue one level at a time and sum node values."
     }
   ]
 }

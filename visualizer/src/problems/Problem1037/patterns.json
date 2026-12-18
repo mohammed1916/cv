@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Check",
-      "text": "Collinear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using cross product test; this is the baseline to beat."
     },
     {
-      "name": "Cross product",
-      "text": "Area test."
+      "name": "Apply cross product test",
+      "text": "Points are a boomerang when the cross product is non-zero."
     }
   ]
 }

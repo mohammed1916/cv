@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "New array",
-      "text": "Linear extra memory."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using index mapping; this is the baseline to beat."
     },
     {
-      "name": "Encoding",
-      "text": "Constant memory."
+      "name": "Apply index mapping",
+      "text": "Write nums[nums[i]] into a new array."
+    },
+    {
+      "name": "Refine with in-place encoding",
+      "text": "Store two values per cell using n as base."
     }
   ]
 }

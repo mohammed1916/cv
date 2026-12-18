@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Angles",
-      "text": "Compute both hands."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using angle formula; this is the baseline to beat."
     },
     {
-      "name": "Minimum",
-      "text": "Take the smaller angle."
+      "name": "Apply angle formula",
+      "text": "The hour hand moves 30 degrees per hour plus 0.5 per minute; the minute hand 6 per minute."
     }
   ]
 }

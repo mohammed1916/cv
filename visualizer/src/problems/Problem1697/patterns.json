@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "BFS per query",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using offline queries; this is the baseline to beat."
     },
     {
-      "name": "Sort edges and queries",
-      "text": "Incremental unions answer each query."
+      "name": "Apply offline queries",
+      "text": "Sort queries by limit."
     }
   ]
 }

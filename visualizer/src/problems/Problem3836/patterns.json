@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all pair sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum score using exactly k pairs; this is the baseline to beat."
     },
     {
-      "name": "DP over indices and pairs",
-      "text": "Polynomial."
+      "name": "Apply maximum score using exactly k pairs",
+      "text": "Choosing k pairs across two arrays is a DP over indices with the number of pairs used."
+    },
+    {
+      "name": "Refine with pair count state",
+      "text": "Track pairs chosen so far."
     }
   ]
 }

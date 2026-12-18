@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subgraphs",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum subgraph score in a tree; this is the baseline to beat."
     },
     {
-      "name": "Tree DP with two states",
-      "text": "Linear."
+      "name": "Apply maximum subgraph score in a tree",
+      "text": "Choosing a connected subgraph with the best score is a tree DP that takes or skips each node."
+    },
+    {
+      "name": "Refine with take or skip with connection",
+      "text": "Track whether the node is included with its parent."
     }
   ]
 }

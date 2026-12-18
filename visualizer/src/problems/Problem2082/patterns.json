@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Filter rows",
-      "text": "Keep bills above the limit."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using distinct counting; this is the baseline to beat."
     },
     {
-      "name": "Count distinct",
-      "text": "Avoid double counting a customer."
+      "name": "Apply distinct counting",
+      "text": "COUNT DISTINCT customers with a large bill."
     }
   ]
 }

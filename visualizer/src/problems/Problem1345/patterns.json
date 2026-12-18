@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "BFS",
-      "text": "Shortest jumps."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bfs; this is the baseline to beat."
     },
     {
-      "name": "Clear groups",
-      "text": "Use each value list once."
+      "name": "Apply bfs",
+      "text": "Breadth-first search over indices gives the fewest jumps to the last index."
+    },
+    {
+      "name": "Refine with value groups",
+      "text": "Equal values link indices."
     }
   ]
 }

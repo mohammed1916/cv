@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Per position",
-      "text": "Too large."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using difference map; this is the baseline to beat."
     },
     {
-      "name": "Sorted events",
-      "text": "Linear after sort."
+      "name": "Apply difference map",
+      "text": "Add at start and subtract after end."
     }
   ]
 }

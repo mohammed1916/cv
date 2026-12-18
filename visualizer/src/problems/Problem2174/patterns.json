@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try sequences",
-      "text": "Order is huge."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using state search; this is the baseline to beat."
     },
     {
-      "name": "Bitmask state",
-      "text": "Small grid fits in an integer."
-    },
-    {
-      "name": "Memo/BFS",
-      "text": "Avoids revisiting states."
+      "name": "Apply state search",
+      "text": "Encode the grid as a bitmask and BFS or backtrack."
     }
   ]
 }

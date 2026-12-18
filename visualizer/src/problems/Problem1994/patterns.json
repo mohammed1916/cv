@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsets",
-      "text": "Exponential in n."
-    },
-    {
       "name": "Mask by value counts",
       "text": "Group equal values and DP over 2^10 prime masks."
     },

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate with step cap",
-      "text": "A fixed cap is fragile."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using grid simulation; this is the baseline to beat."
     },
     {
-      "name": "Visited states",
-      "text": "Store cell with direction to know when the loop repeats."
+      "name": "Apply grid simulation",
+      "text": "Move straight, turn clockwise on block, count new cells."
     }
   ]
 }

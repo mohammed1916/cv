@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Prefix XOR",
-      "text": "Precompute."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix xor; this is the baseline to beat."
     },
     {
-      "name": "Answer",
-      "text": "XOR two prefixes."
+      "name": "Apply prefix xor",
+      "text": "Store running XORs so a range XOR is the XOR of two prefix values, since equal prefixes cancel."
     }
   ]
 }

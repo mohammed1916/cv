@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Subset sums",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy reachable prefix; this is the baseline to beat."
     },
     {
-      "name": "Sorted prefix",
-      "text": "Linear after sorting."
+      "name": "Apply greedy reachable prefix",
+      "text": "After sorting, a coin extends [0,x] if it is at most x+1."
     }
   ]
 }

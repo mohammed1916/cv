@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Group by date",
-      "text": "Aggregate rows per date."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using conditional difference; this is the baseline to beat."
     },
     {
-      "name": "Conditional difference",
-      "text": "Sum apples minus oranges using CASE."
+      "name": "Apply conditional difference",
+      "text": "Sum apples minus oranges per date using CASE."
     }
   ]
 }

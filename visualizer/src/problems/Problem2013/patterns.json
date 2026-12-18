@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan all points",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using hash point counts; this is the baseline to beat."
     },
     {
-      "name": "Diagonal lookup",
-      "text": "Linear per query."
+      "name": "Apply hash point counts",
+      "text": "Store counts and find squares by diagonal."
     }
   ]
 }

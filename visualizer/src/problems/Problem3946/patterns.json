@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Enumerate; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sale items by dynamic programming; this is the baseline to beat."
     },
     {
-      "name": "Budget DP",
-      "text": "Fill a table over budget."
+      "name": "Apply sale items by dynamic programming",
+      "text": "Maximum items from a sale is a knapsack-like choice under a budget."
+    },
+    {
+      "name": "Refine with budget table",
+      "text": "Store best counts per budget."
     }
   ]
 }

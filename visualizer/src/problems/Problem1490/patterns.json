@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Copy node",
-      "text": "Create new value node."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using recursive deep copy; this is the baseline to beat."
     },
     {
-      "name": "Recurse children",
-      "text": "Attach cloned children."
+      "name": "Apply recursive deep copy",
+      "text": "Copy a node then each child."
     }
   ]
 }

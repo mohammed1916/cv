@@ -19,12 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "DFS per query",
-      "text": "Repeats work across queries."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using transitive closure; this is the baseline to beat."
     },
     {
-      "name": "Closure table",
-      "text": "Compute reachability once, answer each query in O(1)."
+      "name": "Apply transitive closure",
+      "text": "Precompute reachability for every pair to answer queries fast."
+    },
+    {
+      "name": "Refine with floyd-warshall boolean",
+      "text": "reach[i][j] |= reach[i][k] and reach[k][j]."
     }
   ]
 }

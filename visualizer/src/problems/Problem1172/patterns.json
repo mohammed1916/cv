@@ -20,12 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "List of stacks",
-      "text": "Store stacks in a list."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using list of stacks; this is the baseline to beat."
     },
     {
-      "name": "Heap of slots",
-      "text": "Track leftmost open stacks and trim empty tails."
+      "name": "Apply list of stacks",
+      "text": "Keep stacks in order with a capacity limit."
     }
   ]
 }

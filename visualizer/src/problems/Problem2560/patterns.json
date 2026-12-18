@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all subsets",
-      "text": "Enumerating non-adjacent subsets is exponential."
-    },
-    {
       "name": "DP per capability",
       "text": "A House Robber count works but must be repeated for each candidate value."
     },

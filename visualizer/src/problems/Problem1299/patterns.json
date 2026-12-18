@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Right max",
-      "text": "Scan from the right."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using right-to-left max; this is the baseline to beat."
     },
     {
-      "name": "In place",
-      "text": "Replace values."
+      "name": "Apply right-to-left max",
+      "text": "Scan from the end keeping the running maximum."
     }
   ]
 }

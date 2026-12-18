@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Pairs",
-      "text": "Expand each pair."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pair expansion; this is the baseline to beat."
     },
     {
-      "name": "Build",
-      "text": "Append values."
+      "name": "Apply pair expansion",
+      "text": "Read the list two numbers at a time as a frequency and a value to repeat."
     }
   ]
 }

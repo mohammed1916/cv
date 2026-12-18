@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute each path by walking",
-      "text": "Walk up for each query; linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree distances with binary lifting; this is the baseline to beat."
     },
     {
-      "name": "Binary lifting",
-      "text": "Logarithmic per query after preprocessing."
+      "name": "Apply tree distances with binary lifting",
+      "text": "Path weights between nodes come from a root-based distance table, and lifting gives ancestors quickly."
+    },
+    {
+      "name": "Refine with ancestor jump table",
+      "text": "Store the 2^k-th ancestor of every node."
     }
   ]
 }

@@ -19,16 +19,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan items per query",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort and prefix max; this is the baseline to beat."
     },
     {
-      "name": "Prefix max array",
-      "text": "Beauty answer becomes a lookup."
-    },
-    {
-      "name": "Binary search per query",
-      "text": "Logarithmic per query."
+      "name": "Apply sort and prefix max",
+      "text": "Sort items by price and keep running best beauty."
     }
   ]
 }

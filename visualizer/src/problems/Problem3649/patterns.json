@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every pair",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using perfect pairs by value conditions; this is the baseline to beat."
     },
     {
-      "name": "Sorted sweep",
-      "text": "n log n."
+      "name": "Apply perfect pairs by value conditions",
+      "text": "Pairs are counted when a condition on min and max of the values holds, so values are grouped and compared."
+    },
+    {
+      "name": "Refine with sorted values",
+      "text": "Sort values so ranges are easy to scan."
     }
   ]
 }

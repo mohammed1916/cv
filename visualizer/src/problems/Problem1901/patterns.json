@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan all cells",
-      "text": "Linear in area."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on columns; this is the baseline to beat."
     },
     {
-      "name": "Column binary search",
-      "text": "m log n by halving columns."
+      "name": "Apply binary search on columns",
+      "text": "Take the max of the middle column and move toward a larger neighbour."
     }
   ]
 }

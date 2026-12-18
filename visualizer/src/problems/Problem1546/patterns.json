@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Find all",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy prefix set; this is the baseline to beat."
     },
     {
-      "name": "Reset set",
-      "text": "Greedy earliest end."
+      "name": "Apply greedy prefix set",
+      "text": "Cut as soon as a target sum appears."
     }
   ]
 }

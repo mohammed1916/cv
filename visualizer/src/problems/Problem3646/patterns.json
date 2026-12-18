@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every number above n",
-      "text": "Slow for large gaps."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using next special palindrome by digit counts; this is the baseline to beat."
     },
     {
-      "name": "Construct from digit counts",
-      "text": "Enumerate count patterns and build the smallest."
+      "name": "Apply next special palindrome by digit counts",
+      "text": "A special number has each digit k appearing k times, so the search builds palindromes with fixed digit counts."
+    },
+    {
+      "name": "Refine with digit count constraints",
+      "text": "Digit k must appear exactly k times."
     }
   ]
 }

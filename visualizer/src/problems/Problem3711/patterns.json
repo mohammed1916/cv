@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Try every subset; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy with a heap; this is the baseline to beat."
     },
     {
-      "name": "Greedy heap",
-      "text": "Add in order and remove the worst when the balance drops; n log n."
+      "name": "Apply greedy with a heap",
+      "text": "Transactions are taken in order of their value, keeping the balance non-negative."
+    },
+    {
+      "name": "Refine with remove the worst when short",
+      "text": "When the balance goes negative, drop the most costly transaction taken so far."
     }
   ]
 }

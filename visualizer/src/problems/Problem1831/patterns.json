@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Subquery",
-      "text": "Works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using window max; this is the baseline to beat."
     },
     {
-      "name": "RANK",
-      "text": "Clean."
+      "name": "Apply window max",
+      "text": "Max per day."
     }
   ]
 }

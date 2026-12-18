@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Pairwise checks",
-      "text": "Test every pair; quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum distance by pair scan; this is the baseline to beat."
     },
     {
-      "name": "Extremes per value",
-      "text": "Track first and last positions in one scan."
+      "name": "Apply maximum distance by pair scan",
+      "text": "Like the first variant, the answer is the widest span between different words."
+    },
+    {
+      "name": "Refine with position extremes",
+      "text": "Track the first and last positions per distinct word."
     }
   ]
 }

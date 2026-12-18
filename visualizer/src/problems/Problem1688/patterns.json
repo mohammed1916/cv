@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate rounds",
-      "text": "Add matches per round."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using simulation; this is the baseline to beat."
     },
     {
-      "name": "Count eliminations",
-      "text": "Direct n-1."
+      "name": "Apply simulation",
+      "text": "Halve teams each round."
     }
   ]
 }

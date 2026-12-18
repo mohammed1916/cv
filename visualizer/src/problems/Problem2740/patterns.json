@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate partitions",
-      "text": "Trying all subsets is exponential."
-    },
-    {
       "name": "Realise only thresholds matter",
       "text": "Optimal partitions split the sorted array at one point."
     },

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try partitions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using elevator interval dp; this is the baseline to beat."
     },
     {
-      "name": "Interval DP",
-      "text": "Polynomial."
+      "name": "Apply elevator interval dp",
+      "text": "Serving requests over intervals is interval DP with cost per range."
+    },
+    {
+      "name": "Refine with interval states",
+      "text": "Store best cost per interval."
     }
   ]
 }

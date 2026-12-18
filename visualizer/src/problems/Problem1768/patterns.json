@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Alternate until one ends",
-      "text": "Main loop."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two pointers; this is the baseline to beat."
     },
     {
-      "name": "Append remainder",
-      "text": "Handles unequal lengths."
+      "name": "Apply two pointers",
+      "text": "Alternate between strings then append the leftover."
     }
   ]
 }

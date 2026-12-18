@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try conversions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using string conversion by dp; this is the baseline to beat."
     },
     {
-      "name": "Letter graph plus DP",
-      "text": "Polynomial."
+      "name": "Apply string conversion by dp",
+      "text": "Minimum cost to convert a string is DP over positions and operations."
+    },
+    {
+      "name": "Refine with edit cost",
+      "text": "Cost depends on character pairs."
     }
   ]
 }

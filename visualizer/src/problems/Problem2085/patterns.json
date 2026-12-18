@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Nested search",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two frequency maps; this is the baseline to beat."
     },
     {
-      "name": "Hash maps",
-      "text": "Linear counts."
+      "name": "Apply two frequency maps",
+      "text": "Count words in both and match counts of one."
     }
   ]
 }

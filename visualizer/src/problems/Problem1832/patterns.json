@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Per letter scan",
-      "text": "26n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using letter set; this is the baseline to beat."
     },
     {
-      "name": "Set",
-      "text": "n."
+      "name": "Apply letter set",
+      "text": "26 letters."
     }
   ]
 }

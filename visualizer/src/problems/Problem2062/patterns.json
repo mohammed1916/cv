@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every substring",
-      "text": "Cubic if each is re-scanned."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sliding window; this is the baseline to beat."
     },
     {
-      "name": "Extend from each start",
-      "text": "Grow a set while letters stay vowels."
+      "name": "Apply sliding window",
+      "text": "Count substrings containing all five vowels within vowel-only segments."
     },
     {
-      "name": "Window counting",
-      "text": "Linear by tracking last positions."
+      "name": "Refine with at most k trick",
+      "text": "Exactly-five = at-most-five minus at-most-four."
     }
   ]
 }

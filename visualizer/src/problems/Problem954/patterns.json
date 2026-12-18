@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Pair greedily",
-      "text": "Unordered matching can strand values."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort by absolute value; this is the baseline to beat."
     },
     {
-      "name": "Sort by absolute value",
-      "text": "Process smallest magnitudes first."
-    },
-    {
-      "name": "Consume counts",
-      "text": "Match each value with its double from a frequency map."
+      "name": "Apply sort by absolute value",
+      "text": "Processing smallest magnitude first fixes which partner each value must take."
     }
   ]
 }

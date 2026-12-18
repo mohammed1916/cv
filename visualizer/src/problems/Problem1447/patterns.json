@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Double loop",
-      "text": "Enumerate denominators and numerators."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using gcd filter; this is the baseline to beat."
     },
     {
-      "name": "GCD filter",
-      "text": "Keep only reduced fractions."
+      "name": "Apply gcd filter",
+      "text": "Keep numerator/denominator pairs with gcd 1."
     }
   ]
 }

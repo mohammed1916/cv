@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Extract by parity",
-      "text": "Split values by index parity."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using separate and sort; this is the baseline to beat."
     },
     {
-      "name": "Sort and merge back",
-      "text": "Interleave the sorted lists."
+      "name": "Apply separate and sort",
+      "text": "Sort even indices ascending and odd indices descending."
     }
   ]
 }

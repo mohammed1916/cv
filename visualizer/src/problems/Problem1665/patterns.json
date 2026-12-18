@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try all orders",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort by slack; this is the baseline to beat."
     },
     {
-      "name": "Exchange argument",
-      "text": "Order by minimum-actual descending."
-    },
-    {
-      "name": "Accumulate requirement",
-      "text": "Single pass computing needed start energy."
+      "name": "Apply sort by slack",
+      "text": "Do tasks with large minimum-minus-cost first."
     }
   ]
 }

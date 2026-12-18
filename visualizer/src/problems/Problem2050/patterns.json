@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "DFS memo",
-      "text": "Recursion."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using topological dp; this is the baseline to beat."
     },
     {
-      "name": "Kahn order",
-      "text": "Iterative."
+      "name": "Apply topological dp",
+      "text": "Finish time is max prerequisite plus own time."
     }
   ]
 }

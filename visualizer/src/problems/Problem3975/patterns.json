@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Pairwise checks",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using interval filtering; this is the baseline to beat."
     },
     {
-      "name": "Sorted sweep",
-      "text": "Linear after sorting."
+      "name": "Apply interval filtering",
+      "text": "Occupied intervals are filtered by overlap, which is a sorted sweep."
+    },
+    {
+      "name": "Refine with sorted intervals",
+      "text": "Sort by start before scanning."
     }
   ]
 }

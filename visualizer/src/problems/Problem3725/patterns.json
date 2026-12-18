@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate all tuples",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using coprime choices across rows; this is the baseline to beat."
     },
     {
-      "name": "Gcd state DP",
-      "text": "Polynomial in values."
+      "name": "Apply coprime choices across rows",
+      "text": "Choosing one value per row with pairwise coprime values is counted by inclusion of coprime sets."
+    },
+    {
+      "name": "Refine with mobius-style counting",
+      "text": "Count coprime tuples with divisor sums."
     }
   ]
 }

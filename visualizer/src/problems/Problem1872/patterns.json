@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Minimax over all moves",
-      "text": "Exponential recursion."
-    },
-    {
       "name": "Index DP",
       "text": "States by start index with quadratic transitions."
     },

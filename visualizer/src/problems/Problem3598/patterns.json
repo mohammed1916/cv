@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute for each removal",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using common prefix after removal; this is the baseline to beat."
     },
     {
-      "name": "Prefix and suffix arrays",
-      "text": "Linear."
+      "name": "Apply common prefix after removal",
+      "text": "Removing one word changes only the neighbouring pair whose prefix matters, so prefix lengths between neighbours are precomputed."
+    },
+    {
+      "name": "Refine with adjacent prefix lengths",
+      "text": "Store the common prefix of each neighbouring pair."
     }
   ]
 }

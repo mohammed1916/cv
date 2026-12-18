@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Leaf pairs by LCA",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using post-order depth lists; this is the baseline to beat."
     },
     {
-      "name": "Depth arrays",
-      "text": "Pair left and right at each node."
+      "name": "Apply post-order depth lists",
+      "text": "Return counts of leaves at each depth."
     }
   ]
 }

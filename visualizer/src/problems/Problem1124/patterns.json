@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all intervals",
-      "text": "Quadratic search for positive sums."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using score as plus/minus; this is the baseline to beat."
     },
     {
-      "name": "Prefix with first occurrence",
-      "text": "Look up the first index of score - 1 to get the longest positive interval."
+      "name": "Apply score as plus/minus",
+      "text": "Map days to +1/-1 and use running balance."
+    },
+    {
+      "name": "Refine with plus/minus score",
+      "text": "Tiring days count +1 and others -1."
     }
   ]
 }

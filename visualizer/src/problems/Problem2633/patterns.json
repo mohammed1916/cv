@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Use JSON.stringify",
-      "text": "Not allowed."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using recursive serialisation; this is the baseline to beat."
     },
     {
-      "name": "Type switch",
-      "text": "Handles each JSON type recursively."
+      "name": "Apply recursive serialisation",
+      "text": "Serialise by type recursively."
     }
   ]
 }

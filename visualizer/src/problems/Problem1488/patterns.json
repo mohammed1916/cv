@@ -15,10 +15,6 @@
   ],
   "mastery": [
     {
-      "name": "Simulate guesses",
-      "text": "Backtracking on dry-day choices."
-    },
-    {
       "name": "Delay decisions",
       "text": "Assign dry days only when needed."
     },

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix parity counts; this is the baseline to beat."
     },
     {
-      "name": "Parity counts",
-      "text": "Add opposite-parity count."
+      "name": "Apply prefix parity counts",
+      "text": "Odd sum when prefix parities differ."
     }
   ]
 }

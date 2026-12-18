@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Nested",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting; this is the baseline to beat."
     },
     {
-      "name": "Counts",
-      "text": "Linear."
+      "name": "Apply counting",
+      "text": "Two passes."
     }
   ]
 }

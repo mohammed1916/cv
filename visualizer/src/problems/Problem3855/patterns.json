@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Sum each number",
-      "text": "Too slow for large ranges."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sum of k-digit numbers in a range; this is the baseline to beat."
     },
     {
-      "name": "Digit position formula",
-      "text": "Logarithmic."
+      "name": "Apply sum of k-digit numbers in a range",
+      "text": "The sum over numbers with exactly k digits is a combinatorial formula over digit positions."
+    },
+    {
+      "name": "Refine with digit position contributions",
+      "text": "Each place value contributes its count times its digit."
     }
   ]
 }

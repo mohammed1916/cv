@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Bubble zeros",
-      "text": "Swap adjacent pairs repeatedly; quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two pointers for zeros; this is the baseline to beat."
     },
     {
-      "name": "Two pointers",
-      "text": "Count swaps in one pass."
+      "name": "Apply two pointers for zeros",
+      "text": "Non-zero elements keep relative order while zeros move to the end, so two pointers fit."
+    },
+    {
+      "name": "Refine with stable partition",
+      "text": "Move non-zeros forward and count swaps needed."
     }
   ]
 }

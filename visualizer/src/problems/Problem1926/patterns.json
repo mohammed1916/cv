@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "DFS",
-      "text": "Does not give shortest paths."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using grid bfs; this is the baseline to beat."
     },
     {
-      "name": "BFS",
-      "text": "First border cell found is nearest."
+      "name": "Apply grid bfs",
+      "text": "Explore by layers from the entrance."
+    },
+    {
+      "name": "Refine with mark on enqueue",
+      "text": "Avoid duplicate visits."
     }
   ]
 }

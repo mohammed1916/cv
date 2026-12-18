@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Integer Break DP",
-      "text": "Too large."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using split into threes; this is the baseline to beat."
     },
     {
-      "name": "Threes with fast power",
-      "text": "Logarithmic."
+      "name": "Apply split into threes",
+      "text": "Product is maximised by threes."
     }
   ]
 }

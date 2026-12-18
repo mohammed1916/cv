@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using min-heap; this is the baseline to beat."
     },
     {
-      "name": "Heap",
-      "text": "Log."
+      "name": "Apply min-heap",
+      "text": "Smallest free seat."
     }
   ]
 }

@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Count every divisor up to n",
-      "text": "Correct but linear in n."
-    },
-    {
       "name": "Stop at the square root",
       "text": "Count pairs to cut work to root n."
     },

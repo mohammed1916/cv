@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate each ball",
-      "text": "O(mn)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using per-ball simulation; this is the baseline to beat."
     },
     {
-      "name": "Row DP",
-      "text": "Process all balls per row."
+      "name": "Apply per-ball simulation",
+      "text": "Follow slanted boards row by row."
+    },
+    {
+      "name": "Refine with stuck check",
+      "text": "V-shape or wall stops the ball."
     }
   ]
 }

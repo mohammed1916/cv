@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Per point",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using boundary sweep; this is the baseline to beat."
     },
     {
-      "name": "Sorted boundary map",
-      "text": "n log n."
+      "name": "Apply boundary sweep",
+      "text": "Accumulate color sums at boundaries."
+    },
+    {
+      "name": "Refine with keep all boundaries",
+      "text": "Split segments even if sums equal."
     }
   ]
 }

@@ -34,10 +34,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate playlists",
-      "text": "Generating all playlists is exponential."
-    },
-    {
       "name": "Recursion on length and distinct",
       "text": "Defining the count by length and songs used captures all needed state."
     },

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare bits",
-      "text": "Loop bits."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bit counting; this is the baseline to beat."
     },
     {
-      "name": "XOR popcount",
-      "text": "One expression."
+      "name": "Apply bit counting",
+      "text": "Popcount of a XOR b."
     }
   ]
 }

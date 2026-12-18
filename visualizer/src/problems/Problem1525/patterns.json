@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Recount",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix and suffix distinct counts; this is the baseline to beat."
     },
     {
-      "name": "Arrays",
-      "text": "Precompute both sides."
+      "name": "Apply prefix and suffix distinct counts",
+      "text": "Compare at each split."
     }
   ]
 }

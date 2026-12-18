@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using intersecting interval pairs by counting; this is the baseline to beat."
     },
     {
-      "name": "Sorted sweep",
-      "text": "n log n."
+      "name": "Apply intersecting interval pairs by counting",
+      "text": "Pairs of intervals that intersect are counted by sorting endpoints and counting overlaps."
+    },
+    {
+      "name": "Refine with endpoint sweep",
+      "text": "Count starts and ends."
     }
   ]
 }

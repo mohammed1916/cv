@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using partition dp; this is the baseline to beat."
     },
     {
-      "name": "DP with string compare",
-      "text": "Cubic."
-    },
-    {
-      "name": "LCP plus prefix sums",
-      "text": "Quadratic."
+      "name": "Apply partition dp",
+      "text": "dp over end index and last length."
     }
   ]
 }

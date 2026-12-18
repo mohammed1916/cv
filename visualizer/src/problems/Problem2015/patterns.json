@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Per unit",
-      "text": "Too many."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sweep line; this is the baseline to beat."
     },
     {
-      "name": "Event sweep",
-      "text": "Merge equal averages."
+      "name": "Apply sweep line",
+      "text": "Track count and sum at each event."
     }
   ]
 }

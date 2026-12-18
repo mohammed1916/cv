@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Direct check",
-      "text": "O(1)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree node access; this is the baseline to beat."
+    },
+    {
+      "name": "Apply tree node access",
+      "text": "Compare root with children sum."
     }
   ]
 }

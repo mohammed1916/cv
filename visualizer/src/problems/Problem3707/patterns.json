@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all substrings",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using equal score substrings by prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix hash lookup",
-      "text": "Linear."
+      "name": "Apply equal score substrings by prefix sums",
+      "text": "A substring's score is a difference of position-weighted prefix sums, so equal halves are found with a hash of prefixes."
+    },
+    {
+      "name": "Refine with prefix score differences",
+      "text": "Compare prefix values at two boundaries."
     }
   ]
 }

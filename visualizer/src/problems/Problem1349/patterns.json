@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Row DP",
-      "text": "Track masks."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using row mask dp; this is the baseline to beat."
     },
     {
-      "name": "Compatibility",
-      "text": "Check adjacency and diagonals."
+      "name": "Apply row mask dp",
+      "text": "Represent each row's seated students as a bitmask over that row's good seats."
+    },
+    {
+      "name": "Refine with row mask",
+      "text": "Seat choices per row form a mask."
     }
   ]
 }

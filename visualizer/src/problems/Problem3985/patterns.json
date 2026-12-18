@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using palindromic subarray sums; this is the baseline to beat."
     },
     {
-      "name": "Centre expansion",
-      "text": "Quadratic with prefix sums."
+      "name": "Apply palindromic subarray sums",
+      "text": "Palindromic subarrays are found by centre expansion, and their sums are accumulated."
+    },
+    {
+      "name": "Refine with centre expansion",
+      "text": "Expand from each centre."
     }
   ]
 }

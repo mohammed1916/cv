@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Sum quantities only",
-      "text": "Ignoring price gives wrong spending."
-    },
-    {
       "name": "Join and aggregate",
       "text": "Grouping by user and product yields each total."
     },

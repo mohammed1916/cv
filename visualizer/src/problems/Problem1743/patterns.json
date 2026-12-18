@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Build graph",
-      "text": "Neighbour lists."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using adjacency map; this is the baseline to beat."
     },
     {
-      "name": "Walk path",
-      "text": "Avoid previous node."
+      "name": "Apply adjacency map",
+      "text": "Endpoints have degree one; walk from one."
     }
   ]
 }

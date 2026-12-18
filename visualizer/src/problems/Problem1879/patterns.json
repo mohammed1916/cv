@@ -15,10 +15,6 @@
   ],
   "mastery": [
     {
-      "name": "Try permutations",
-      "text": "Factorial."
-    },
-    {
       "name": "Memoise by mask",
       "text": "Subsets repeat across orders, so store best per mask."
     },

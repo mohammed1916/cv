@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Greedy",
-      "text": "Wrong."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bipartite matching; this is the baseline to beat."
     },
     {
-      "name": "Augmenting paths",
-      "text": "Optimal."
+      "name": "Apply bipartite matching",
+      "text": "Augmenting paths."
     }
   ]
 }

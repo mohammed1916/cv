@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximising meeting earnings with gaps; this is the baseline to beat."
     },
     {
-      "name": "Weighted interval DP",
-      "text": "n log n."
+      "name": "Apply maximising meeting earnings with gaps",
+      "text": "Choose meetings that do not overlap, with gaps earning value, using DP over sorted meetings."
+    },
+    {
+      "name": "Refine with binary search for previous compatible",
+      "text": "Find the last meeting that ends before the current starts."
     }
   ]
 }

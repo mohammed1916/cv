@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount peaks per query",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using peaks in an array with updates; this is the baseline to beat."
     },
     {
-      "name": "Segment tree",
-      "text": "Logarithmic per query."
+      "name": "Apply peaks in an array with updates",
+      "text": "Peak counts with updates are answered by a segment tree over positions."
+    },
+    {
+      "name": "Refine with range query",
+      "text": "Query peak counts over a range."
     }
   ]
 }

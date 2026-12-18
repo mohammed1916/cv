@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Recount per substring",
-      "text": "O(n^3)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using substring enumeration; this is the baseline to beat."
     },
     {
-      "name": "Incremental counts",
-      "text": "Keep frequency and max/distinct counters."
-    },
-    {
-      "name": "Rolling hash set",
-      "text": "Avoid storing full strings."
+      "name": "Apply substring enumeration",
+      "text": "Grow each start and update digit counts incrementally."
     }
   ]
 }

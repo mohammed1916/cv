@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan from start each time",
-      "text": "Re-scan whole array per insert."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pointer advance; this is the baseline to beat."
     },
     {
-      "name": "Persistent pointer",
-      "text": "Pointer only moves forward, amortised O(n) total."
+      "name": "Apply pointer advance",
+      "text": "Keep a pointer to the next expected id and advance while filled."
     }
   ]
 }

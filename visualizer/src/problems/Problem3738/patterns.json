@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every replacement",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest non-decreasing after one replacement; this is the baseline to beat."
     },
     {
-      "name": "Prefix and suffix runs",
-      "text": "Linear."
+      "name": "Apply longest non-decreasing after one replacement",
+      "text": "One replacement can bridge a break, so the answer uses prefix and suffix non-decreasing lengths."
+    },
+    {
+      "name": "Refine with prefix and suffix runs",
+      "text": "Measure the non-decreasing run ending and starting at each position."
     }
   ]
 }

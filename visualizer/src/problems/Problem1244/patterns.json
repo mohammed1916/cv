@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Score map",
-      "text": "Store scores."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using score map; this is the baseline to beat."
     },
     {
-      "name": "Top K",
-      "text": "Sort or heap."
+      "name": "Apply score map",
+      "text": "Store each player's score in a hash map."
     }
   ]
 }

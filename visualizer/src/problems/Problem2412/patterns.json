@@ -24,10 +24,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all orders",
-      "text": "Simulating every permutation is factorial."
-    },
-    {
       "name": "Losses first",
       "text": "Recognising that all net losses happen before the critical step bounds the money drop."
     },

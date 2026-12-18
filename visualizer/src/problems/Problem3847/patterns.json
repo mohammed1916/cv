@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate turns",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using score difference by alternating turns; this is the baseline to beat."
     },
     {
-      "name": "Signed sum by parity",
-      "text": "Linear."
+      "name": "Apply score difference by alternating turns",
+      "text": "Points alternate between two players, so the difference is a signed sum over positions."
+    },
+    {
+      "name": "Refine with signed accumulation",
+      "text": "Add points on one turn and subtract on the other."
     }
   ]
 }

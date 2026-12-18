@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate operations",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using invariant construction; this is the baseline to beat."
     },
     {
-      "name": "Count zeros",
-      "text": "Place a single 0 at firstZero+zeros-1."
+      "name": "Apply invariant construction",
+      "text": "All zeros merge, leaving one zero at a computed spot."
     }
   ]
 }

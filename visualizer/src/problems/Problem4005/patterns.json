@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every target",
-      "text": "Slower."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy equalising operations; this is the baseline to beat."
     },
     {
-      "name": "Median target",
-      "text": "Direct."
+      "name": "Apply greedy equalising operations",
+      "text": "Equalising an array takes the minimum operations by working from the smallest side."
+    },
+    {
+      "name": "Refine with target value",
+      "text": "Choose the target that minimises moves."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subarrays with distant sums; this is the baseline to beat."
     },
     {
-      "name": "Sorted prefix search",
-      "text": "n log n."
+      "name": "Apply subarrays with distant sums",
+      "text": "Sums far apart are counted with prefix sums and sorted search."
+    },
+    {
+      "name": "Refine with sorted prefixes",
+      "text": "Keep prefix sums sorted for binary search."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count twice",
-      "text": "Fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using score from vowels and consonants; this is the baseline to beat."
     },
     {
-      "name": "Single pass classification",
-      "text": "Linear."
+      "name": "Apply score from vowels and consonants",
+      "text": "Letters are classified as vowels or consonants, and the score combines the two counts."
+    },
+    {
+      "name": "Refine with classify characters",
+      "text": "Vowels form one set and other letters form the other."
     }
   ]
 }

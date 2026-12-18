@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subarrays with matching digit sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix hash counts",
-      "text": "Linear."
+      "name": "Apply subarrays with matching digit sums",
+      "text": "Matching digit sums use prefix sums of digit totals."
+    },
+    {
+      "name": "Refine with digit sum per value",
+      "text": "Precompute digit sums."
     }
   ]
 }

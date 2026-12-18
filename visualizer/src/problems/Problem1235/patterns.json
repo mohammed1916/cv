@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Try take or skip."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using weighted interval scheduling; this is the baseline to beat."
     },
     {
-      "name": "Weighted interval DP",
-      "text": "Sort by end and binary search predecessors."
+      "name": "Apply weighted interval scheduling",
+      "text": "Sort by end time; best is max of skipping or taking plus best compatible."
+    },
+    {
+      "name": "Refine with previous compatible job",
+      "text": "Binary search finds the last job ending before a start."
     }
   ]
 }

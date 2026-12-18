@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using endpoint greedy; this is the baseline to beat."
     },
     {
-      "name": "Check endpoints",
-      "text": "Compare everything with house 0 and house n-1."
+      "name": "Apply endpoint greedy",
+      "text": "The best pair uses the first or the last house."
     }
   ]
 }

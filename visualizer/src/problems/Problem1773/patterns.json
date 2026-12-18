@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Branch per key",
-      "text": "Works but repetitive."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using field lookup; this is the baseline to beat."
     },
     {
-      "name": "Index mapping",
-      "text": "One comparison per item."
+      "name": "Apply field lookup",
+      "text": "Map the rule key to a column index, then count matches."
     }
   ]
 }

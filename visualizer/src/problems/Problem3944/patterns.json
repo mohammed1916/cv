@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all adjustments",
-      "text": "Enumerate changes; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using modular alternation by greedy; this is the baseline to beat."
     },
     {
-      "name": "Greedy per position",
-      "text": "Adjust each position greedily."
+      "name": "Apply modular alternation by greedy",
+      "text": "Making values alternate modulo a number uses a greedy adjustment per position."
+    },
+    {
+      "name": "Refine with modular difference",
+      "text": "Measure the required change modulo the value."
     }
   ]
 }

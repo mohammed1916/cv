@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all combinations",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum days to score exactly n points; this is the baseline to beat."
     },
     {
-      "name": "Coin DP",
-      "text": "Linear in N times options."
+      "name": "Apply minimum days to score exactly n points",
+      "text": "Scoring exactly N is a coin-style DP over days and point values."
+    },
+    {
+      "name": "Refine with exact sum table",
+      "text": "Store minimum days per exact score."
     }
   ]
 }

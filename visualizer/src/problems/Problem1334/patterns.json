@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Floyd-Warshall",
-      "text": "All-pairs distances."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using all-pairs shortest; this is the baseline to beat."
     },
     {
-      "name": "Count reachable",
-      "text": "Pick the city."
+      "name": "Apply all-pairs shortest",
+      "text": "Floyd-Warshall relaxes every pair through each intermediate city to get all shortest distances."
     }
   ]
 }

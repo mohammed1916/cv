@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute sums per island",
-      "text": "Repeated work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using island sums divisible by k; this is the baseline to beat."
     },
     {
-      "name": "Single flood fill pass",
-      "text": "Linear in cells."
+      "name": "Apply island sums divisible by k",
+      "text": "Islands are connected components whose sums are checked against a divisor, so flood fill computes each sum."
+    },
+    {
+      "name": "Refine with component sums",
+      "text": "Accumulate values while exploring a component."
     }
   ]
 }

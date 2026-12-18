@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy sorted allocation; this is the baseline to beat."
     },
     {
-      "name": "Sort and accumulate",
-      "text": "Greedy in sorted order."
+      "name": "Apply greedy sorted allocation",
+      "text": "Minimum energy to keep brightness is met by using the cheapest sources first in sorted order."
+    },
+    {
+      "name": "Refine with sort by cost",
+      "text": "Order sources by energy per unit."
     }
   ]
 }

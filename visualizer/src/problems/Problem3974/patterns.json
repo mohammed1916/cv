@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy top-k sum; this is the baseline to beat."
     },
     {
-      "name": "Sort and take",
-      "text": "Greedy."
+      "name": "Apply greedy top-k sum",
+      "text": "Choosing k elements for maximum sum is greedy by sorted value."
+    },
+    {
+      "name": "Refine with sort descending",
+      "text": "Take the largest values first."
     }
   ]
 }

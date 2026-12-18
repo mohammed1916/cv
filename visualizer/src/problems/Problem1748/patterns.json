@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Count",
-      "text": "Hash map."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting; this is the baseline to beat."
     },
     {
-      "name": "Sum uniques",
-      "text": "Second pass."
+      "name": "Apply counting",
+      "text": "Sum values with frequency one."
     }
   ]
 }

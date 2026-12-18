@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sieve",
-      "text": "Count primes up to n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prime count; this is the baseline to beat."
     },
     {
-      "name": "Factorial product",
-      "text": "Multiply arrangements of primes and non-primes modulo a prime."
+      "name": "Apply prime count",
+      "text": "Count primes up to n with a sieve."
     }
   ]
 }

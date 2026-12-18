@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count map",
-      "text": "Tally values."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy from smallest; this is the baseline to beat."
     },
     {
-      "name": "Greedy",
-      "text": "Start sequences at the smallest."
+      "name": "Apply greedy from smallest",
+      "text": "The smallest remaining number must start a group."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy distinct selection; this is the baseline to beat."
     },
     {
-      "name": "Sort, dedupe, take top k",
-      "text": "n log n."
+      "name": "Apply greedy distinct selection",
+      "text": "Choosing distinct values up to k with the largest sum is greedy from the top."
+    },
+    {
+      "name": "Refine with sorted distinct values",
+      "text": "Take the largest distinct values first."
     }
   ]
 }

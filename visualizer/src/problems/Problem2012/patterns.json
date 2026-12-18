@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Rescan per index",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix max and suffix min; this is the baseline to beat."
     },
     {
-      "name": "Two arrays",
-      "text": "Linear."
+      "name": "Apply prefix max and suffix min",
+      "text": "Beauty two needs both bounds."
     }
   ]
 }

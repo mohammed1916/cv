@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Plain BFS on position",
-      "text": "Ignores the no-two-backward rule."
-    },
-    {
       "name": "Add direction to state",
       "text": "Visited set keyed by (position, backward flag)."
     },

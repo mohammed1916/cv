@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try each rotation",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rotated palindrome by greedy changes; this is the baseline to beat."
     },
     {
-      "name": "Greedy minimal changes",
-      "text": "Linear."
+      "name": "Apply rotated palindrome by greedy changes",
+      "text": "Rotations that form palindromes are reached by greedy changes at mismatched positions."
+    },
+    {
+      "name": "Refine with rotation check",
+      "text": "Test rotations for palindromes."
     }
   ]
 }

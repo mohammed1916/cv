@@ -25,10 +25,6 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Enumerating rolls is exponential."
-    },
-    {
       "name": "Count DP",
       "text": "Add counts of each face per die modulo a prime."
     },

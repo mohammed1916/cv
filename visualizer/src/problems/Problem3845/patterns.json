@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum subarray xor within a range; this is the baseline to beat."
     },
     {
-      "name": "Sliding prefix trie",
-      "text": "n log bits."
+      "name": "Apply maximum subarray xor within a range",
+      "text": "The XOR of a subarray is a prefix XOR difference, and the range bound limits which prefixes pair."
+    },
+    {
+      "name": "Refine with prefix xor window",
+      "text": "Keep prefix values within the allowed span."
     }
   ]
 }

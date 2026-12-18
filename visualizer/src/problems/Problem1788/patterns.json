@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Try all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix sums; this is the baseline to beat."
     },
     {
-      "name": "First occurrence plus prefix",
-      "text": "Linear."
+      "name": "Apply prefix sums",
+      "text": "Sum only positive values between equal endpoints."
     }
   ]
 }

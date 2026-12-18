@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subarrays with exactly k distinct integers; this is the baseline to beat."
     },
     {
-      "name": "Two window counts",
-      "text": "Linear."
+      "name": "Apply subarrays with exactly k distinct integers",
+      "text": "Exactly k distinct is at most k minus at most k-1, a standard sliding window difference."
+    },
+    {
+      "name": "Refine with at most k windows",
+      "text": "Count windows with at most k distinct values."
     }
   ]
 }

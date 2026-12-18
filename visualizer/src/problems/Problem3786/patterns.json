@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute each pair path",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree interaction cost by edge contributions; this is the baseline to beat."
     },
     {
-      "name": "Edge contributions by sizes",
-      "text": "Linear."
+      "name": "Apply tree interaction cost by edge contributions",
+      "text": "Each edge's contribution depends on subtree sizes, so the total sums edge costs over the tree."
+    },
+    {
+      "name": "Refine with subtree sizes",
+      "text": "Count nodes below each edge."
     }
   ]
 }

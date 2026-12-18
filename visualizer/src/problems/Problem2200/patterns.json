@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Pair check",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using range marking; this is the baseline to beat."
     },
     {
-      "name": "Linear marking",
-      "text": "Advance a pointer per key."
+      "name": "Apply range marking",
+      "text": "Mark indices within k of any key."
+    },
+    {
+      "name": "Refine with sweep pointer",
+      "text": "Avoid re-marking by tracking furthest marked."
     }
   ]
 }

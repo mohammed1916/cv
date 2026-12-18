@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "String build then parse",
-      "text": "Fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using concatenate non-zero digits and multiply by sum; this is the baseline to beat."
     },
     {
-      "name": "Single digit pass",
-      "text": "Linear."
+      "name": "Apply concatenate non-zero digits and multiply by sum",
+      "text": "Removing zeros then concatenating gives a number, and multiplying by the digit sum gives the result."
+    },
+    {
+      "name": "Refine with digit extraction",
+      "text": "Read digits in order and skip zeros."
     }
   ]
 }

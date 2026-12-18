@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "One pass",
-      "text": "Misses."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two-pass constraint propagation; this is the baseline to beat."
     },
     {
-      "name": "Both passes",
-      "text": "Tight."
+      "name": "Apply two-pass constraint propagation",
+      "text": "Tighten limits from both directions."
     }
   ]
 }

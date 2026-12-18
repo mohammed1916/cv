@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Pairwise collision times",
-      "text": "Ignores earlier merges."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using monotonic stack; this is the baseline to beat."
     },
     {
-      "name": "Stack from right",
-      "text": "Keeps only valid collision targets."
+      "name": "Apply monotonic stack",
+      "text": "Process from the right, keeping cars that could still be hit."
+    },
+    {
+      "name": "Refine with pop unreachable cars",
+      "text": "Remove faster cars or those that merge earlier."
     }
   ]
 }

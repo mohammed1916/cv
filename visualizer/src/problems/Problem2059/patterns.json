@@ -23,10 +23,6 @@
       "text": "Explore all results level by level."
     },
     {
-      "name": "Mark visited",
-      "text": "Avoid re-exploring the same value."
-    },
-    {
       "name": "Early target check",
       "text": "Stop as soon as a result equals the goal, even out of range."
     }

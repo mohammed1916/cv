@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all orders",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum value of concatenated binary segments; this is the baseline to beat."
     },
     {
-      "name": "Exchange-sorted greedy",
-      "text": "n log n."
+      "name": "Apply maximum value of concatenated binary segments",
+      "text": "Concatenation order changes the value, so segments are ordered by an exchange argument."
+    },
+    {
+      "name": "Refine with exchange comparison",
+      "text": "Compare two adjacent segments by which order gives more."
     }
   ]
 }

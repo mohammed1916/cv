@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each number",
-      "text": "Test each value; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bit pattern counting; this is the baseline to beat."
     },
     {
-      "name": "Bit DP",
-      "text": "Count by digit states."
+      "name": "Apply bit pattern counting",
+      "text": "Consecutive set bit pairs are found by scanning bit patterns."
+    },
+    {
+      "name": "Refine with mask test",
+      "text": "Check adjacent bits with a shifted mask."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort all sums",
-      "text": "O(n^2 log n) is acceptable."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using brute subarray sums; this is the baseline to beat."
     },
     {
-      "name": "Value search",
-      "text": "Prefix of k-th sums without storing all."
+      "name": "Apply brute subarray sums",
+      "text": "Generate and sort all sums."
     }
   ]
 }

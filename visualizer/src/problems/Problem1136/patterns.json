@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Topological order",
-      "text": "Remove nodes with zero in-degree."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using kahn levels; this is the baseline to beat."
     },
     {
-      "name": "Count levels",
-      "text": "Process round by round and detect a cycle if nodes remain."
+      "name": "Apply kahn levels",
+      "text": "Process zero-indegree nodes level by level; levels are semesters."
+    },
+    {
+      "name": "Refine with semester layers",
+      "text": "Each Kahn round is one semester."
     }
   ]
 }

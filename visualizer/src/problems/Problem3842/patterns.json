@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate every toggle",
-      "text": "Linear in bulbs times toggles."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using toggling bulbs by divisibility; this is the baseline to beat."
     },
     {
-      "name": "Parity of toggles",
-      "text": "Constant per bulb."
+      "name": "Apply toggling bulbs by divisibility",
+      "text": "Each bulb toggles once for every divisor of its number, so the final state is the parity of divisors."
+    },
+    {
+      "name": "Refine with perfect squares are on",
+      "text": "Only squares have an odd number of divisors."
     }
   ]
 }

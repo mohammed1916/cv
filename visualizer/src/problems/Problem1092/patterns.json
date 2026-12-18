@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute LCS",
-      "text": "Fill a longest-common-subsequence table."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lcs table; this is the baseline to beat."
     },
     {
-      "name": "Backtrack merge",
-      "text": "Walk the table backward, emitting shared letters once and others individually."
+      "name": "Apply lcs table",
+      "text": "Compute longest common subsequence lengths."
+    },
+    {
+      "name": "Refine with lcs table",
+      "text": "The common subsequence is written once in the supersequence."
     }
   ]
 }

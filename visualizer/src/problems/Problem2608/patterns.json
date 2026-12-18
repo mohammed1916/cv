@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate cycles",
-      "text": "Listing all cycles is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bfs from each vertex; this is the baseline to beat."
     },
     {
-      "name": "BFS per source",
-      "text": "Running BFS from every vertex finds the minimum in O(V(V+E))."
+      "name": "Apply bfs from each vertex",
+      "text": "BFS finds the shortest cycle through a vertex by a non-tree edge meeting the frontier."
     }
   ]
 }

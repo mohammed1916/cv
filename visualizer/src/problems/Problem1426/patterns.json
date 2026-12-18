@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Set membership",
-      "text": "Store values and count elements whose successor exists."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using set membership; this is the baseline to beat."
     },
     {
-      "name": "Duplicates count",
-      "text": "Count each occurrence separately."
+      "name": "Apply set membership",
+      "text": "Put all values in a set and count elements whose successor exists."
     }
   ]
 }

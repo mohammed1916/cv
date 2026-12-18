@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Quadtree",
-      "text": "Split rectangles."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using quadtree divide; this is the baseline to beat."
     },
     {
-      "name": "Prune",
-      "text": "Skip empty areas."
+      "name": "Apply quadtree divide",
+      "text": "Split the rectangle into four parts and recurse only where the probe reports ships."
     }
   ]
 }

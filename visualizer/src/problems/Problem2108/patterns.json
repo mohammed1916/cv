@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Reverse compare",
-      "text": "Simple."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two pointers; this is the baseline to beat."
     },
     {
-      "name": "Return first",
-      "text": "Stop early."
+      "name": "Apply two pointers",
+      "text": "Check each word from both ends."
     }
   ]
 }

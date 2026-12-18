@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort each column",
-      "text": "Two separate orderings are needed."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using independent ranking; this is the baseline to beat."
     },
     {
-      "name": "Join by row number",
-      "text": "Aligns them into one result."
+      "name": "Apply independent ranking",
+      "text": "Rank each column separately with ROW_NUMBER."
     }
   ]
 }

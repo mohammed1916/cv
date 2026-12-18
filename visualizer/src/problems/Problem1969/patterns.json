@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate swaps",
-      "text": "Impossible at this size."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy pairing; this is the baseline to beat."
     },
     {
-      "name": "Pairing insight",
-      "text": "Result is max times (max-1)^(half)."
-    },
-    {
-      "name": "Modular exponentiation",
-      "text": "Compute the power fast."
+      "name": "Apply greedy pairing",
+      "text": "Pair values to x and 1 to minimise the product."
     }
   ]
 }

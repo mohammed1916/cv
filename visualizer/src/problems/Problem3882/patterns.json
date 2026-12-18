@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum xor path in a grid; this is the baseline to beat."
     },
     {
-      "name": "Reachable XOR DP",
-      "text": "Cells times values."
+      "name": "Apply minimum xor path in a grid",
+      "text": "XOR accumulates along a path, so DP over cells keeps the set of reachable XOR values."
+    },
+    {
+      "name": "Refine with reachable xor sets",
+      "text": "Store the XOR values reachable at each cell."
     }
   ]
 }

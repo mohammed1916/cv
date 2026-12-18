@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using try every k; this is the baseline to beat."
     },
     {
-      "name": "Fix k",
-      "text": "Candidates from the smallest."
-    },
-    {
-      "name": "Multiset match",
-      "text": "Greedy check."
+      "name": "Apply try every k",
+      "text": "The smallest pairs with each candidate higher value."
     }
   ]
 }

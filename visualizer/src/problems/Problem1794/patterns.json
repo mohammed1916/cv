@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare all substring pairs",
-      "text": "Way too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy index choice; this is the baseline to beat."
     },
     {
-      "name": "Single-character insight",
-      "text": "Minimum difference comes from length-one matches."
+      "name": "Apply greedy index choice",
+      "text": "Use first occurrence in the first string and last in the second."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using positive differences; this is the baseline to beat."
     },
     {
-      "name": "Sum rises",
-      "text": "Add max(0, t[i]-t[i-1])."
+      "name": "Apply positive differences",
+      "text": "Each rise requires new operations."
     }
   ]
 }

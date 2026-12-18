@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Built-in reduce",
-      "text": "Using reduce violates the exercise."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using fold accumulation; this is the baseline to beat."
     },
     {
-      "name": "Manual loop",
-      "text": "A for loop implements reduce."
+      "name": "Apply fold accumulation",
+      "text": "Thread an accumulator through every element."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count raw words",
-      "text": "Duplicates inflate counts."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting; this is the baseline to beat."
     },
     {
-      "name": "Deduplicate per response",
-      "text": "Correct popularity, then stable sort."
+      "name": "Apply counting",
+      "text": "Count each feature once per response using a set."
     }
   ]
 }

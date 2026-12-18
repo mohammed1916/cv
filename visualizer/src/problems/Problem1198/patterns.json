@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count per value",
-      "text": "Count occurrences across rows."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting occurrences; this is the baseline to beat."
     },
     {
-      "name": "First full",
-      "text": "Return the smallest value present in all rows."
+      "name": "Apply counting occurrences",
+      "text": "Count values across rows; the smallest seen in every row wins."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Compute zeros",
-      "text": "Per row."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using trailing zeros; this is the baseline to beat."
     },
     {
-      "name": "Greedy swaps",
-      "text": "Adjacent shifts count."
+      "name": "Apply trailing zeros",
+      "text": "Each row needs enough trailing zeros."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "Tokens."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort tokens; this is the baseline to beat."
     },
     {
-      "name": "Trade",
-      "text": "Greedy."
+      "name": "Apply sort tokens",
+      "text": "Use cheapest to gain score."
     }
   ]
 }

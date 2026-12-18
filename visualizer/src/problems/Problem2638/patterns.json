@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using chain grouping; this is the baseline to beat."
     },
     {
-      "name": "Split into chains",
-      "text": "Independent groups multiply."
-    },
-    {
-      "name": "DP per chain",
-      "text": "Take-or-skip counting gives O(n log n)."
+      "name": "Apply chain grouping",
+      "text": "Group by residue mod k and sort each chain."
     }
   ]
 }

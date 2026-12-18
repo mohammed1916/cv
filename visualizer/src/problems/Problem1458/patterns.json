@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all subsequence pairs",
-      "text": "Exponential."
-    },
-    {
       "name": "LCS-style table",
       "text": "Reuse best results for prefix pairs."
     },

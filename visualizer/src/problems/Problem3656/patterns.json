@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try building edges",
-      "text": "Attempt all edge choices; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using degree sequence test; this is the baseline to beat."
     },
     {
-      "name": "Sorted feasibility check",
-      "text": "Use the degree sequence condition in one pass after sorting."
+      "name": "Apply degree sequence test",
+      "text": "A simple graph exists when the degree sequence can be realised without loops or repeated edges."
+    },
+    {
+      "name": "Refine with erdos-gallai condition",
+      "text": "Check prefix sums of sorted degrees against bounds."
     }
   ]
 }

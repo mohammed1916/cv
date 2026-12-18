@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Plain Dijkstra",
-      "text": "Ignores discounts."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dijkstra on layered graph; this is the baseline to beat."
     },
     {
-      "name": "Layered states",
-      "text": "Each discount count is a layer."
+      "name": "Apply dijkstra on layered graph",
+      "text": "State is (city, discounts used)."
+    },
+    {
+      "name": "Refine with half cost edge",
+      "text": "Using a discount halves the toll."
     }
   ]
 }

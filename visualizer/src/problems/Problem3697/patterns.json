@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build the string",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using decimal form by single digit products; this is the baseline to beat."
     },
     {
-      "name": "Digit positions",
-      "text": "Direct."
+      "name": "Apply decimal form by single digit products",
+      "text": "Each term is a digit times a power of ten, so the number is written as a sum of such terms."
+    },
+    {
+      "name": "Refine with digit by position",
+      "text": "Read the digit at each place value."
     }
   ]
 }

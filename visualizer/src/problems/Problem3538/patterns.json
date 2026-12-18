@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Try merge orders",
-      "text": "Enumerate merge sequences; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using segment costs; this is the baseline to beat."
     },
     {
-      "name": "Interval dynamic programming",
-      "text": "Store best costs per interval and merge count; polynomial."
+      "name": "Apply segment costs",
+      "text": "The total travel time after merges is a sum over segments whose cost depends on the merged boundaries."
+    },
+    {
+      "name": "Refine with prefix sums",
+      "text": "Get the time of any merged stretch from prefix sums in constant time."
     }
   ]
 }

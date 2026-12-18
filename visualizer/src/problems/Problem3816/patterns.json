@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using smallest string after deleting duplicates; this is the baseline to beat."
     },
     {
-      "name": "Monotone stack with last occurrence",
-      "text": "Linear."
+      "name": "Apply smallest string after deleting duplicates",
+      "text": "Deleting duplicates keeps the lexicographically smallest subsequence, which a monotone stack builds."
+    },
+    {
+      "name": "Refine with last occurrence and stack",
+      "text": "Pop larger letters when a later copy exists."
     }
   ]
 }

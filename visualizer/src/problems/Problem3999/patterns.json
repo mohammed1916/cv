@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum generating strings by transforms; this is the baseline to beat."
     },
     {
-      "name": "Canonical hashing",
-      "text": "Linear."
+      "name": "Apply minimum generating strings by transforms",
+      "text": "Grouping strings reachable by rotations is union-find or hashing of canonical forms."
+    },
+    {
+      "name": "Refine with canonical form",
+      "text": "Choose a canonical rotation for each string."
     }
   ]
 }

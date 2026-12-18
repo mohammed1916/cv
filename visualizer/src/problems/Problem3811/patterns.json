@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate partitions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using alternating xor partitions by prefix states; this is the baseline to beat."
     },
     {
-      "name": "Prefix state DP",
-      "text": "Linear with a map."
+      "name": "Apply alternating xor partitions by prefix states",
+      "text": "Partitions alternate between two target XOR values, so prefix XOR states with a parity flag count valid cuts."
+    },
+    {
+      "name": "Refine with prefix xor with state",
+      "text": "Track whether the last cut met target one or target two."
     }
   ]
 }

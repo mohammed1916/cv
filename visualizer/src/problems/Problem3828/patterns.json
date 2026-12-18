@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate game trees",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using final element after subarray deletions; this is the baseline to beat."
     },
     {
-      "name": "Parity and extremes",
-      "text": "Linear."
+      "name": "Apply final element after subarray deletions",
+      "text": "Players remove subarrays alternately, so the final element depends on the parity of moves and the extreme values."
+    },
+    {
+      "name": "Refine with parity of turns",
+      "text": "The last move decides the surviving value."
     }
   ]
 }

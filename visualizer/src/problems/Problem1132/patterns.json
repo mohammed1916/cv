@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Daily ratio",
-      "text": "Compute removal percentage per day."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using daily ratio; this is the baseline to beat."
     },
     {
-      "name": "Average",
-      "text": "Average the daily percentages."
+      "name": "Apply daily ratio",
+      "text": "Per day, divide removed spam posts by reported spam posts."
     }
   ]
 }

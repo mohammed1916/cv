@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all operations",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using xor zero with operations; this is the baseline to beat."
     },
     {
-      "name": "Bit counting",
-      "text": "Linear."
+      "name": "Apply xor zero with operations",
+      "text": "Making the XOR of all elements zero needs bit-level reasoning about each position."
+    },
+    {
+      "name": "Refine with bit counts",
+      "text": "Count set bits per position."
     }
   ]
 }

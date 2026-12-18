@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Partition DP",
-      "text": "Try split points."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using partition dp; this is the baseline to beat."
     },
     {
-      "name": "Max tracking",
-      "text": "Update the day maximum."
+      "name": "Apply partition dp",
+      "text": "Let dp[i][d] be the least difficulty for scheduling the first i jobs in d days, trying every start of the last day."
+    },
+    {
+      "name": "Refine with day partition",
+      "text": "dp over jobs and days with each day's maximum."
     }
   ]
 }

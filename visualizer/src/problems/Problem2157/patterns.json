@@ -23,10 +23,6 @@
       "text": "O(n^2 * 26) is too slow."
     },
     {
-      "name": "Mask encoding",
-      "text": "Turns edits into bit operations."
-    },
-    {
       "name": "Hash map of masks + DSU",
       "text": "Enumerate neighbours and union only existing masks."
     }

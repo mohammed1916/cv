@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute force",
-      "text": "Small bound makes it fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit sum; this is the baseline to beat."
     },
     {
-      "name": "Closed form",
-      "text": "Use tens-digit parity for O(1)."
+      "name": "Apply digit sum",
+      "text": "Compute each number's digit sum."
     }
   ]
 }

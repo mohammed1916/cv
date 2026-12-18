@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate grids",
-      "text": "Colouring all cells is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pattern classes; this is the baseline to beat."
     },
     {
-      "name": "Row patterns DP",
-      "text": "Treat whole rows as states."
+      "name": "Apply pattern classes",
+      "text": "Rows are either two-colour or three-colour patterns, giving a two-state recurrence."
     },
     {
-      "name": "Class counts",
-      "text": "Two class counts with fixed transitions suffice."
+      "name": "Refine with two pattern classes",
+      "text": "Rows are either two-colour or three-colour patterns."
     }
   ]
 }

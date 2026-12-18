@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute and check angles",
-      "text": "Constant."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using angles of a triangle from sides; this is the baseline to beat."
     },
     {
-      "name": "Inequality first, then angles",
-      "text": "Constant."
+      "name": "Apply angles of a triangle from sides",
+      "text": "Triangle validity checks the triangle inequality, and angles follow from the law of cosines."
+    },
+    {
+      "name": "Refine with triangle inequality",
+      "text": "The two smaller sides must sum to more than the largest."
     }
   ]
 }

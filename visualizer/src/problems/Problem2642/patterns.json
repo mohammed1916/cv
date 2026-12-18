@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Floyd per add",
-      "text": "Too slow if many adds."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dijkstra; this is the baseline to beat."
     },
     {
-      "name": "Dijkstra per query",
-      "text": "Efficient for sparse graphs."
+      "name": "Apply dijkstra",
+      "text": "Answer each query with a heap."
     }
   ]
 }

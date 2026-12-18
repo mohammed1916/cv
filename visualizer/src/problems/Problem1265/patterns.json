@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Print after recursing."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using recursion stack; this is the baseline to beat."
     },
     {
-      "name": "Sqrt blocks",
-      "text": "Reduce stack depth."
+      "name": "Apply recursion stack",
+      "text": "Recurse to the end then print on return to get reverse order."
     }
   ]
 }

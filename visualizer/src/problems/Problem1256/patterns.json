@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Pattern",
-      "text": "Observe the codes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shift by one; this is the baseline to beat."
     },
     {
-      "name": "Bijective base",
-      "text": "Binary of n+1 without the leading bit."
+      "name": "Apply shift by one",
+      "text": "Encoding n equals the binary form of n+1 with its leading 1 removed."
     }
   ]
 }

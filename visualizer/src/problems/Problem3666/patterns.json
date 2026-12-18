@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate all flip sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using equalising a binary string by flips; this is the baseline to beat."
     },
     {
-      "name": "Count-level search",
-      "text": "Linear in length."
+      "name": "Apply equalising a binary string by flips",
+      "text": "Each operation flips exactly k positions, so parity and the number of zeros decide feasibility."
+    },
+    {
+      "name": "Refine with parity invariant",
+      "text": "Count of ones changes by a fixed amount each step."
     }
   ]
 }

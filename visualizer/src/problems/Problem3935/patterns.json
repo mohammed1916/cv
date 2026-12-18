@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Full sort each step",
-      "text": "Sort after each insert."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using heap-based update; this is the baseline to beat."
     },
     {
-      "name": "Heap",
-      "text": "Track the boundary incrementally."
+      "name": "Apply heap-based update",
+      "text": "Insertions move the k-th largest, so a heap tracks the boundary."
+    },
+    {
+      "name": "Refine with size-k heap",
+      "text": "Maintain k entries."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan boxes per item",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum capacity box for items; this is the baseline to beat."
     },
     {
-      "name": "Sorted binary search",
-      "text": "n log n."
+      "name": "Apply minimum capacity box for items",
+      "text": "Capacity limits are compared greedily, choosing the smallest box that fits each item."
+    },
+    {
+      "name": "Refine with sorted boxes",
+      "text": "Sort capacities to find the smallest feasible box."
     }
   ]
 }

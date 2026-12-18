@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each value",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using middle element of duplicates; this is the baseline to beat."
     },
     {
-      "name": "Count then select",
-      "text": "Linear."
+      "name": "Apply middle element of duplicates",
+      "text": "The unique middle is found by counting values and checking positions."
+    },
+    {
+      "name": "Refine with count and position",
+      "text": "Count occurrences, then locate the middle."
     }
   ]
 }

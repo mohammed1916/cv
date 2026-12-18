@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Join and filter",
-      "text": "Price times quantity."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using monthly conditional sums; this is the baseline to beat."
     },
     {
-      "name": "Both months",
-      "text": "Require both totals >= 100."
+      "name": "Apply monthly conditional sums",
+      "text": "Spend per month with HAVING."
     }
   ]
 }

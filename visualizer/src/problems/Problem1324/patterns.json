@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Columns",
-      "text": "Read the i-th letters."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using column read; this is the baseline to beat."
     },
     {
-      "name": "Trim",
-      "text": "Remove trailing spaces."
+      "name": "Apply column read",
+      "text": "Read the i-th char of each word."
     }
   ]
 }

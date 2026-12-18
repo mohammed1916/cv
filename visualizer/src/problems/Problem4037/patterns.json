@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each split",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using valid split positions with prefix gcd; this is the baseline to beat."
     },
     {
-      "name": "Prefix precomputation",
-      "text": "Linear."
+      "name": "Apply valid split positions with prefix gcd",
+      "text": "Like the first version, prefix structures make each split check fast."
+    },
+    {
+      "name": "Refine with prefix structure",
+      "text": "Precompute prefix values."
     }
   ]
 }

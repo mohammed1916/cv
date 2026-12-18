@@ -19,12 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan integers",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using palindrome generation; this is the baseline to beat."
     },
     {
-      "name": "Generate palindromes",
-      "text": "Only check palindromic decimals in order."
+      "name": "Apply palindrome generation",
+      "text": "Build base-10 palindromes in increasing order by length."
+    },
+    {
+      "name": "Refine with mirror half",
+      "text": "Create from the first half."
     }
   ]
 }

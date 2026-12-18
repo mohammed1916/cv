@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Permutations",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask assignment dp; this is the baseline to beat."
     },
     {
-      "name": "Mask DP",
-      "text": "2^n times n."
+      "name": "Apply bitmask assignment dp",
+      "text": "State is set of used mentors."
     }
   ]
 }

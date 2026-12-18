@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Raw counts",
-      "text": "Duplicates."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using hash set per user; this is the baseline to beat."
     },
     {
-      "name": "Sets",
-      "text": "Correct."
+      "name": "Apply hash set per user",
+      "text": "Distinct minutes per user."
     }
   ]
 }

@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Search",
-      "text": "Brute substrings."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on length; this is the baseline to beat."
     },
     {
-      "name": "Binary search",
-      "text": "Length."
-    },
-    {
-      "name": "Hash",
-      "text": "Rolling."
+      "name": "Apply binary search on length",
+      "text": "If a length repeats, all shorter lengths do too."
     }
   ]
 }

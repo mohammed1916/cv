@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Repeat and search",
-      "text": "Simple, O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using grow repetition; this is the baseline to beat."
     },
     {
-      "name": "DP on matches",
-      "text": "Linear-ish with match checks."
+      "name": "Apply grow repetition",
+      "text": "Repeat word until it no longer occurs."
     }
   ]
 }

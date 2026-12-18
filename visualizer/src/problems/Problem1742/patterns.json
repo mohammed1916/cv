@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Compute sums",
-      "text": "Each number."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit sum bucket; this is the baseline to beat."
     },
     {
-      "name": "Track max bucket",
-      "text": "Single pass."
+      "name": "Apply digit sum bucket",
+      "text": "Count per digit sum."
     }
   ]
 }

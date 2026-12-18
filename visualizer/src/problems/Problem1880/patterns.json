@@ -10,8 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Convert and add",
-      "text": "Turn each word into a number and compare the sum."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using base-10 conversion; this is the baseline to beat."
+    },
+    {
+      "name": "Apply base-10 conversion",
+      "text": "Map each letter to a digit and build the integer left to right."
     }
   ]
 }

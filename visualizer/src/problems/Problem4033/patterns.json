@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using k-unique subarrays by counting; this is the baseline to beat."
     },
     {
-      "name": "Window with counts",
-      "text": "Linear."
+      "name": "Apply k-unique subarrays by counting",
+      "text": "Subarrays where each value appears a bounded number of times are counted with a window."
+    },
+    {
+      "name": "Refine with count per value",
+      "text": "Track counts in a map."
     }
   ]
 }

@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Sort digits",
-      "text": "Gives extreme value."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit sorting; this is the baseline to beat."
     },
     {
-      "name": "Handle sign and zeros",
-      "text": "Negative flips order; positives need a nonzero lead."
+      "name": "Apply digit sorting",
+      "text": "Sort digits ascending for positives, descending for negatives."
+    },
+    {
+      "name": "Refine with leading zero fix",
+      "text": "Swap the first nonzero digit to the front."
     }
   ]
 }

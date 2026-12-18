@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting target formations; this is the baseline to beat."
     },
     {
-      "name": "Subsequence DP",
-      "text": "Polynomial."
+      "name": "Apply counting target formations",
+      "text": "Forming a target from two strings is counting subsequence matches."
+    },
+    {
+      "name": "Refine with subsequence dp",
+      "text": "Track matched prefix lengths."
     }
   ]
 }

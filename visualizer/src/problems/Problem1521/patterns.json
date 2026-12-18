@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using few distinct and values; this is the baseline to beat."
     },
     {
-      "name": "Set of ANDs",
-      "text": "Carry the small set forward."
+      "name": "Apply few distinct and values",
+      "text": "ANDs ending at i take at most log values."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all schedules",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimax waiting at lights; this is the baseline to beat."
     },
     {
-      "name": "Binary search with greedy",
-      "text": "Log times linear."
+      "name": "Apply minimax waiting at lights",
+      "text": "Minimising the maximum waiting time is a binary search with a greedy feasibility check."
+    },
+    {
+      "name": "Refine with greedy schedule",
+      "text": "Set each light to clear waiting cars."
     }
   ]
 }

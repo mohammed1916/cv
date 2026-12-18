@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount per query",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using good subsequence queries by dp; this is the baseline to beat."
     },
     {
-      "name": "Residue DP precomputed",
-      "text": "Linear per query."
+      "name": "Apply good subsequence queries by dp",
+      "text": "Subsequences counted for each query use DP over positions with the modulus p."
+    },
+    {
+      "name": "Refine with modular subsequence dp",
+      "text": "Track counts per residue modulo p."
     }
   ]
 }

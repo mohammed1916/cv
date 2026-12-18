@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Quadratic check",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest divisible subarray, larger input; this is the baseline to beat."
     },
     {
-      "name": "Remainder map",
-      "text": "Linear."
+      "name": "Apply longest divisible subarray, larger input",
+      "text": "Like the first version, prefix remainders with one negation allowed, now at larger scale."
+    },
+    {
+      "name": "Refine with remainder first index",
+      "text": "Record first positions per remainder."
     }
   ]
 }

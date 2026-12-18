@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Sort vowel pairs repeatedly",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort vowels by frequency; this is the baseline to beat."
     },
     {
-      "name": "Count then fill slots",
-      "text": "n log n."
+      "name": "Apply sort vowels by frequency",
+      "text": "Vowels are reordered by how often they appear, while consonants keep their positions."
+    },
+    {
+      "name": "Refine with vowel frequency sort",
+      "text": "Count vowels and place them in sorted order."
     }
   ]
 }

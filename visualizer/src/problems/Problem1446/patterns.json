@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Run length",
-      "text": "Extend when equal, else reset."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using run length; this is the baseline to beat."
     },
     {
-      "name": "Track maximum",
-      "text": "Keep the longest run."
+      "name": "Apply run length",
+      "text": "Extend the run when equal, else reset."
     }
   ]
 }

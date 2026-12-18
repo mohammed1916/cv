@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Binary search",
-      "text": "Guess the minimum sweetness."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on answer; this is the baseline to beat."
     },
     {
-      "name": "Greedy cut",
-      "text": "Check if enough pieces form."
+      "name": "Apply binary search on answer",
+      "text": "Search the largest minimum piece sweetness that still allows enough cuts."
     }
   ]
 }

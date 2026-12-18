@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using paths to an ancestor in a dag; this is the baseline to beat."
     },
     {
-      "name": "Path DP",
-      "text": "Propagate counts."
+      "name": "Apply paths to an ancestor in a dag",
+      "text": "Counting distinct gate paths to a common ancestor uses reachability and path counts."
+    },
+    {
+      "name": "Refine with lowest common ancestor",
+      "text": "Find the ancestor shared by the paths."
     }
   ]
 }

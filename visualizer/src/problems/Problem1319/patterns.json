@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Edges",
-      "text": "Fail if fewer than n-1."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using component count; this is the baseline to beat."
     },
     {
-      "name": "Components",
-      "text": "Need components minus one moves."
+      "name": "Apply component count",
+      "text": "Count connected components; joining them takes one moved cable per extra component."
     }
   ]
 }

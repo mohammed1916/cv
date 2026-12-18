@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Backtrack strings",
-      "text": "Try combinations."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask strings; this is the baseline to beat."
     },
     {
-      "name": "Bitmasks",
-      "text": "Use masks to check overlaps fast."
+      "name": "Apply bitmask strings",
+      "text": "Represent each valid string by its letter set."
     }
   ]
 }

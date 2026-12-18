@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute force",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two pointers; this is the baseline to beat."
     },
     {
-      "name": "Two pointers",
-      "text": "Linear."
+      "name": "Apply two pointers",
+      "text": "Match taggers and catchable people greedily."
     }
   ]
 }

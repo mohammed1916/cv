@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every integer",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using evenly good integers by digit dp; this is the baseline to beat."
     },
     {
-      "name": "Digit DP",
-      "text": "Logarithmic states."
+      "name": "Apply evenly good integers by digit dp",
+      "text": "Good integers with even digit properties are counted by digit DP over positions."
+    },
+    {
+      "name": "Refine with digit states",
+      "text": "Track parity and bounds."
     }
   ]
 }

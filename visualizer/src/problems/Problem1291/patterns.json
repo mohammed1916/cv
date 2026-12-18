@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Slide digits",
-      "text": "Take substrings of 123456789."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sliding window over digits; this is the baseline to beat."
     },
     {
-      "name": "Filter",
-      "text": "Keep values in range."
+      "name": "Apply sliding window over digits",
+      "text": "Take substrings of '123456789' of each length."
     }
   ]
 }

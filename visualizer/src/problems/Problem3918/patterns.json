@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Test primality per number",
-      "text": "Test each number in range; slow for large ranges."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prime sieve over a range; this is the baseline to beat."
     },
     {
-      "name": "Sieve with prefix sums",
-      "text": "Sieve once, then answer ranges."
+      "name": "Apply prime sieve over a range",
+      "text": "Sums of primes in a range come from a sieve over the interval."
+    },
+    {
+      "name": "Refine with reverse of a number",
+      "text": "Compute the reverse of the boundary number to define the range."
     }
   ]
 }

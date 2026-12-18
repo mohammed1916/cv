@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Split strings",
-      "text": "Two counts."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count in halves; this is the baseline to beat."
     },
     {
-      "name": "Single pass",
-      "text": "Add and subtract."
+      "name": "Apply count in halves",
+      "text": "Count vowels in each half."
     }
   ]
 }

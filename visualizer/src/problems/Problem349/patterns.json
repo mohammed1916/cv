@@ -18,7 +18,8 @@
       "subpatterns": [
         {
           "name": "Binary search variant",
-          "text": "Sort one array and binary search each value of the other."
+          "text": "Sort one array and binary search each value of the other.",
+          "subpatterns": []
         }
       ]
     },

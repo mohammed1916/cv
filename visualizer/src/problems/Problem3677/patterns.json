@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every number",
-      "text": "Linear in the bound."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting binary palindromes up to a bound; this is the baseline to beat."
     },
     {
-      "name": "Count by bit length",
-      "text": "Logarithmic."
+      "name": "Apply counting binary palindromes up to a bound",
+      "text": "Palindromes in binary are built by mirroring the first half, so counts follow from the length of the representation."
+    },
+    {
+      "name": "Refine with half-length construction",
+      "text": "Free choices fill the first half and the rest mirrors it."
     }
   ]
 }

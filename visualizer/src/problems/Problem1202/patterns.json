@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Union indices",
-      "text": "Build components with union-find."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using union-find components; this is the baseline to beat."
     },
     {
-      "name": "Sort within",
-      "text": "Place sorted letters back in sorted positions."
+      "name": "Apply union-find components",
+      "text": "Swappable index pairs form components that can be rearranged freely."
+    },
+    {
+      "name": "Refine with component sorting",
+      "text": "Indices linked by swaps can be freely rearranged."
     }
   ]
 }

@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Paint cell by cell",
-      "text": "Repainting cells can be quadratic."
-    },
-    {
       "name": "Skip painted cells",
       "text": "Union-find style jumps make each cell painted once."
     },

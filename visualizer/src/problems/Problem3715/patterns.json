@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Walk to the root per node",
-      "text": "Quadratic in depth."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using perfect square ancestors by tree traversal; this is the baseline to beat."
     },
     {
-      "name": "Single traversal carrying state",
-      "text": "Linear."
+      "name": "Apply perfect square ancestors by tree traversal",
+      "text": "Each node counts ancestors whose values are perfect squares, so a depth-first walk carries a count."
+    },
+    {
+      "name": "Refine with carry ancestor state",
+      "text": "Pass the count of square ancestors down."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All substrings",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using run-length contribution; this is the baseline to beat."
     },
     {
-      "name": "Run lengths",
-      "text": "Accumulate per run."
+      "name": "Apply run-length contribution",
+      "text": "Each run of ones contributes L(L+1)/2."
     }
   ]
 }

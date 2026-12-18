@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Test each substring by trial division",
-      "text": "Slow for long strings."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using enumerate substrings and test primes; this is the baseline to beat."
     },
     {
-      "name": "Sieve plus set",
-      "text": "Precompute primes, collect unique values, sort."
+      "name": "Apply enumerate substrings and test primes",
+      "text": "All substrings are generated, their numeric values checked for primality, and unique primes collected."
+    },
+    {
+      "name": "Refine with sieve for primality",
+      "text": "Precompute primes up to the maximum value to test quickly."
     }
   ]
 }

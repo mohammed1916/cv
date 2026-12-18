@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest stable subarray by gcd; this is the baseline to beat."
     },
     {
-      "name": "Sliding window with gcd",
-      "text": "Linear with gcd updates."
+      "name": "Apply longest stable subarray by gcd",
+      "text": "A subarray is stable when its gcd is at least two, and removals of at most a limit change the answer."
+    },
+    {
+      "name": "Refine with gcd of a window",
+      "text": "gcd only shrinks as the window grows."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each integer",
-      "text": "Linear in n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting monobit integers; this is the baseline to beat."
     },
     {
-      "name": "Enumerate by length",
-      "text": "Logarithmic."
+      "name": "Apply counting monobit integers",
+      "text": "A monobit number has all bits equal, so the count within a bound is the number of all-zero or all-one patterns."
+    },
+    {
+      "name": "Refine with bit length enumeration",
+      "text": "Each length gives one or two values."
     }
   ]
 }

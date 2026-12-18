@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Dijkstra",
-      "text": "Too heavy."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bfs second shortest; this is the baseline to beat."
     },
     {
-      "name": "BFS two distances",
-      "text": "Linear."
+      "name": "Apply bfs second shortest",
+      "text": "Track two distances per node."
     }
   ]
 }

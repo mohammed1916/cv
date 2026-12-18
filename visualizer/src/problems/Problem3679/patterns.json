@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount each window",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using discards to keep inventory balanced; this is the baseline to beat."
     },
     {
-      "name": "Sliding counts with a queue",
-      "text": "Linear."
+      "name": "Apply discards to keep inventory balanced",
+      "text": "Each arrival of a type must fit a window of size w, so discards are chosen greedily when a type exceeds its limit."
+    },
+    {
+      "name": "Refine with sliding window counts",
+      "text": "Track counts of each type inside the window."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Rebuild on each operation",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using string processing with special operations; this is the baseline to beat."
     },
     {
-      "name": "Single stack pass",
-      "text": "Linear."
+      "name": "Apply string processing with special operations",
+      "text": "Special symbols delete or duplicate characters, so a stack or builder processes the string in order."
+    },
+    {
+      "name": "Refine with build with a stack",
+      "text": "Push letters and pop on a special operation."
     }
   ]
 }

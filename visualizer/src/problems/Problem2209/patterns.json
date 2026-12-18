@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try placements",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using 2d dp; this is the baseline to beat."
     },
     {
-      "name": "DP prefix",
-      "text": "Place a carpet ending here or not."
+      "name": "Apply 2d dp",
+      "text": "dp[i][j] = min white tiles in prefix i with j carpets."
     },
     {
-      "name": "Rolling rows",
-      "text": "Reduce memory."
+      "name": "Refine with skip or cover",
+      "text": "Leave tile or jump back carpet length."
     }
   ]
 }

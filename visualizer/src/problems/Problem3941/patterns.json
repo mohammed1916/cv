@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each rule separately",
-      "text": "Multiple passes; fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using scoring by rules; this is the baseline to beat."
     },
     {
-      "name": "Single pass score",
-      "text": "Accumulate points with one scan."
+      "name": "Apply scoring by rules",
+      "text": "Password strength is a score from several checks on characters."
+    },
+    {
+      "name": "Refine with character classes",
+      "text": "Test for lowercase, uppercase, digits and symbols."
     }
   ]
 }

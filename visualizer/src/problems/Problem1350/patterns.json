@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Anti-join",
-      "text": "Find missing departments."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using anti-join; this is the baseline to beat."
     },
     {
-      "name": "Filter",
-      "text": "Return invalid students."
+      "name": "Apply anti-join",
+      "text": "NOT EXISTS / LEFT JOIN IS NULL."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Compute old rank",
-      "text": "RANK over points."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using window ranks; this is the baseline to beat."
     },
     {
-      "name": "Compute new rank",
-      "text": "Apply deltas then rank and subtract."
+      "name": "Apply window ranks",
+      "text": "Rank before and after update with RANK()."
     }
   ]
 }

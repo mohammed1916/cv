@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Remove and rescan",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using removing balanced blocks with a stack; this is the baseline to beat."
     },
     {
-      "name": "Single stack pass",
-      "text": "Linear."
+      "name": "Apply removing balanced blocks with a stack",
+      "text": "Blocks of k consecutive opening brackets matched by closings are removed greedily with a stack-style scan."
+    },
+    {
+      "name": "Refine with run lengths",
+      "text": "Track consecutive open brackets."
     }
   ]
 }

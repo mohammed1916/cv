@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsequences",
-      "text": "Trying every subsequence is exponential."
-    },
-    {
       "name": "DP on sum and parity",
       "text": "Tracking alternating sum with next-sign parity removes duplicate work."
     },

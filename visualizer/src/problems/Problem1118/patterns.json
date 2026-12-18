@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Month table",
-      "text": "Store fixed day counts."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using month table; this is the baseline to beat."
     },
     {
-      "name": "Leap rule",
-      "text": "Adjust February by the leap-year rule."
+      "name": "Apply month table",
+      "text": "Store day counts per month."
     }
   ]
 }

@@ -13,10 +13,6 @@
   ],
   "mastery": [
     {
-      "name": "Try divider placements",
-      "text": "Exponential."
-    },
-    {
       "name": "Pair seats",
       "text": "Odd or zero seats means no way."
     },

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using interaction cost over tree groups; this is the baseline to beat."
     },
     {
-      "name": "Subtree aggregation",
-      "text": "Linear."
+      "name": "Apply interaction cost over tree groups",
+      "text": "Costs between groups depend on subtree sizes, so counting uses subtree totals."
+    },
+    {
+      "name": "Refine with subtree counts",
+      "text": "Count group members per subtree."
     }
   ]
 }

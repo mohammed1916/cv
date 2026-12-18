@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Sorted list",
-      "text": "Insert cost linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two heaps; this is the baseline to beat."
     },
     {
-      "name": "Two heaps",
-      "text": "Logarithmic add and get."
+      "name": "Apply two heaps",
+      "text": "Keep the top seen ranks separate from the rest with custom order."
     }
   ]
 }

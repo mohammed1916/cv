@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try starting points",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy circular balancing; this is the baseline to beat."
     },
     {
-      "name": "Prefix balance",
-      "text": "Linear."
+      "name": "Apply greedy circular balancing",
+      "text": "Moves on a circular array are balanced greedily by carrying surplus forward."
+    },
+    {
+      "name": "Refine with running surplus",
+      "text": "Track the balance passed to the next index."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort by ratio; this is the baseline to beat."
     },
     {
-      "name": "Greedy by ratio",
-      "text": "Fractions make the greedy order optimal."
+      "name": "Apply sort by ratio",
+      "text": "Order items by price per unit weight."
     }
   ]
 }

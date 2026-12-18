@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Backtracking",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask dp; this is the baseline to beat."
     },
     {
-      "name": "Bitmask DP",
-      "text": "Polynomial in 2^n."
+      "name": "Apply bitmask dp",
+      "text": "State is the set of tasks done."
+    },
+    {
+      "name": "Refine with remaining time pair",
+      "text": "Store sessions and time left."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Evaluating every triplet is cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using xor symmetry; this is the baseline to beat."
     },
     {
-      "name": "Cancel symmetric terms",
-      "text": "Symmetry reduces the answer to the XOR of all elements."
+      "name": "Apply xor symmetry",
+      "text": "Terms with swapped indices cancel, leaving only diagonal contributions."
     }
   ]
 }

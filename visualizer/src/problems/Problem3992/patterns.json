@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try permutations",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using avoid forbidden adjacent pair; this is the baseline to beat."
     },
     {
-      "name": "Greedy frequency",
-      "text": "Linear with a heap."
+      "name": "Apply avoid forbidden adjacent pair",
+      "text": "Arranging characters so a pair never appears together is a greedy or counting construction."
+    },
+    {
+      "name": "Refine with frequency ordering",
+      "text": "Place the most frequent characters first to spread them."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Try all splits",
-      "text": "Enumerating digit partitions is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort digits; this is the baseline to beat."
     },
     {
-      "name": "Sort and alternate",
-      "text": "Greedy alternating assignment gives the minimum in O(d log d)."
+      "name": "Apply sort digits",
+      "text": "Small digits should take the most significant positions."
     }
   ]
 }

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Queue simulation",
-      "text": "Rotate until stuck."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count preferences; this is the baseline to beat."
     },
     {
-      "name": "Counting",
-      "text": "O(n) without rotations."
+      "name": "Apply count preferences",
+      "text": "Count who wants each type; stop when the top sandwich has no taker."
     }
   ]
 }

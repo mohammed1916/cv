@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute each side",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using best split by prefix and suffix values; this is the baseline to beat."
     },
     {
-      "name": "Prefix and suffix arrays",
-      "text": "Linear."
+      "name": "Apply best split by prefix and suffix values",
+      "text": "The split score uses prefix and suffix quantities, which can be computed in one pass each."
+    },
+    {
+      "name": "Refine with prefix and suffix arrays",
+      "text": "Store the best prefix and suffix values."
     }
   ]
 }

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Find positions",
-      "text": "Locate min and max."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using case analysis; this is the baseline to beat."
     },
     {
-      "name": "Take best of three",
-      "text": "Min of three cost formulas."
+      "name": "Apply case analysis",
+      "text": "Compare removing both from the front, both from the back, or one each."
     }
   ]
 }

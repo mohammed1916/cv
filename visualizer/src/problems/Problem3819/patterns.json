@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Rebuild by shifting each step",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rotate the non-negative subsequence; this is the baseline to beat."
     },
     {
-      "name": "Extract then rotate",
-      "text": "Linear."
+      "name": "Apply rotate the non-negative subsequence",
+      "text": "Only non-negative elements move, so they are extracted, rotated, and placed back into their slots."
+    },
+    {
+      "name": "Refine with extract and reinsert",
+      "text": "Keep negative positions fixed while rotating the others."
     }
   ]
 }

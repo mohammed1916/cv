@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every triple grouping",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy triples for median sums; this is the baseline to beat."
     },
     {
-      "name": "Sorted greedy grouping",
-      "text": "n log n."
+      "name": "Apply greedy triples for median sums",
+      "text": "Taking the largest median from each triple maximises the sum, so sorting and pairing from the ends works."
+    },
+    {
+      "name": "Refine with sort then pair",
+      "text": "Sort values and take groups from one end."
     }
   ]
 }

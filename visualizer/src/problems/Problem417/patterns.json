@@ -12,7 +12,8 @@
         },
         {
           "name": "DFS variant",
-          "text": "A recursive or stack-based depth-first search marks the same reachable set."
+          "text": "A recursive or stack-based depth-first search marks the same reachable set.",
+          "subpatterns": []
         }
       ]
     },

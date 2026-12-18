@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate all steps",
-      "text": "Simulate until the target; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using breadth-first generations; this is the baseline to beat."
     },
     {
-      "name": "Level BFS",
-      "text": "Expand frontiers with a visited set."
+      "name": "Apply breadth-first generations",
+      "text": "The minimum generations are levels of a breadth-first search from the start to the target."
+    },
+    {
+      "name": "Refine with frontier expansion",
+      "text": "Expand each level into the next reachable positions."
     }
   ]
 }

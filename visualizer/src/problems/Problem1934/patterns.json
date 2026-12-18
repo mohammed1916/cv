@@ -10,8 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Join and average",
-      "text": "One query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using left join and conditional average; this is the baseline to beat."
+    },
+    {
+      "name": "Apply left join and conditional average",
+      "text": "Average a boolean per user, defaulting to zero."
     }
   ]
 }

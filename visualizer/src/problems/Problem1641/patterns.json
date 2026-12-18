@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Generate all strings",
-      "text": "Enumeration grows exponentially."
-    },
-    {
       "name": "Length-by-vowel DP",
       "text": "Counting by last vowel gives linear work."
     },

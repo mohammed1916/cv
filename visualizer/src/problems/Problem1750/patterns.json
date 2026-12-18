@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate removals",
-      "text": "Copies strings."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two pointers inward; this is the baseline to beat."
     },
     {
-      "name": "Pointers",
-      "text": "O(n)."
+      "name": "Apply two pointers inward",
+      "text": "Strip matching runs from both ends."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount per query",
-      "text": "Full recount each query; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix and suffix prime counts; this is the baseline to beat."
     },
     {
-      "name": "Incremental prime bookkeeping",
-      "text": "Update counts on each change and read the best split."
+      "name": "Apply prefix and suffix prime counts",
+      "text": "Splitting the array needs the number of distinct primes on each side, so prefix and suffix counts are maintained."
+    },
+    {
+      "name": "Refine with distinct prime sets",
+      "text": "Track which primes appear on each side."
     }
   ]
 }

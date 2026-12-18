@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate swaps",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using alternating parity by adjacent swaps; this is the baseline to beat."
     },
     {
-      "name": "Two targets with displacement",
-      "text": "Linear after sorting by parity."
+      "name": "Apply alternating parity by adjacent swaps",
+      "text": "Arranging parities alternately needs swaps counted by how far each element moves."
+    },
+    {
+      "name": "Refine with parity classes",
+      "text": "Separate even and odd values into ordered lists."
     }
   ]
 }

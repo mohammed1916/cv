@@ -20,16 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Smash stones."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two-group reduction; this is the baseline to beat."
     },
     {
-      "name": "Reduce",
-      "text": "Two groups."
-    },
-    {
-      "name": "DP",
-      "text": "Subset sum."
+      "name": "Apply two-group reduction",
+      "text": "The result is the difference between two partition groups."
     }
   ]
 }

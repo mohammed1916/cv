@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "BFS level",
-      "text": "Find friends at distance."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bfs to level; this is the baseline to beat."
     },
     {
-      "name": "Sort",
-      "text": "Order videos by frequency."
+      "name": "Apply bfs to level",
+      "text": "Find friends at exact distance."
     }
   ]
 }

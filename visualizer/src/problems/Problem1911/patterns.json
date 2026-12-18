@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two-state dp; this is the baseline to beat."
     },
     {
-      "name": "Two states",
-      "text": "Constant memory in one pass."
+      "name": "Apply two-state dp",
+      "text": "Track the best sum with even and odd length subsequences."
     }
   ]
 }

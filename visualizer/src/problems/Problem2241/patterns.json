@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Count notes",
-      "text": "Array of 5."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy withdrawal; this is the baseline to beat."
     },
     {
-      "name": "Tentative greedy",
-      "text": "Commit only on success."
+      "name": "Apply greedy withdrawal",
+      "text": "Take largest notes first; roll back if fails."
     }
   ]
 }

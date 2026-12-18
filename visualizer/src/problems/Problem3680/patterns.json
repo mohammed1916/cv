@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Search arrangements",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using round robin schedule construction; this is the baseline to beat."
     },
     {
-      "name": "Round robin rotation",
-      "text": "Quadratic in teams."
+      "name": "Apply round robin schedule construction",
+      "text": "Each team plays every other team twice, which is a balanced pairing arrangement built round by round."
+    },
+    {
+      "name": "Refine with round pairing",
+      "text": "Pair teams using a rotating circle."
     }
   ]
 }

@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Parse grammar",
-      "text": "Recursively evaluate nested brace expressions."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using grammar recursion; this is the baseline to beat."
     },
     {
-      "name": "Set results",
-      "text": "Combine word sets, then sort the deduplicated result."
+      "name": "Apply grammar recursion",
+      "text": "Union for commas, product for concatenation."
+    },
+    {
+      "name": "Refine with union and product",
+      "text": "Commas take unions and adjacency takes products of word sets."
     }
   ]
 }

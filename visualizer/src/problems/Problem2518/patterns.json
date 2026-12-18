@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate partitions",
-      "text": "Trying every split is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using complement counting; this is the baseline to beat."
     },
     {
-      "name": "Count bad partitions",
-      "text": "Small sums are tractable, so subtract twice the bad count from the total."
+      "name": "Apply complement counting",
+      "text": "Count all partitions minus those where either group sums below k."
     }
   ]
 }

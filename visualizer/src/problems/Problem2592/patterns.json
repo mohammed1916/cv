@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Try permutations",
-      "text": "Factorial search is infeasible."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sorting and two pointers; this is the baseline to beat."
     },
     {
-      "name": "Sort and match",
-      "text": "A two-pointer greedy counts wins in O(n log n)."
+      "name": "Apply sorting and two pointers",
+      "text": "Sort, then greedily match each smallest value with the smallest strictly larger value."
     }
   ]
 }

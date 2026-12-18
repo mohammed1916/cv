@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate reductions",
-      "text": "Repeatedly reduce the max; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort and count levels; this is the baseline to beat."
     },
     {
-      "name": "Sorted rank sum",
-      "text": "Sum distinct-level indices in one pass."
+      "name": "Apply sort and count levels",
+      "text": "Each element moves down once per distinct smaller value."
+    },
+    {
+      "name": "Refine with rank accumulation",
+      "text": "Add the number of distinct value steps above the minimum."
     }
   ]
 }

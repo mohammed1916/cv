@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Row DP",
-      "text": "Try all previous columns."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using row dp; this is the baseline to beat."
     },
     {
-      "name": "Two minima",
-      "text": "Use the best other column."
+      "name": "Apply row dp",
+      "text": "Each row's cost depends on the previous row's best values."
+    },
+    {
+      "name": "Refine with two minima",
+      "text": "Each row only needs its best and second-best prior values."
     }
   ]
 }

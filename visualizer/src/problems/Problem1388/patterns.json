@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Choose any subset",
-      "text": "Enumerating slice subsets is exponential."
-    },
-    {
       "name": "Non-adjacent pick DP",
       "text": "Reframe as choosing n/3 non-adjacent slices on a ring."
     },

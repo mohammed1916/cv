@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Teach per pair",
-      "text": "Overcounts."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using find broken pairs; this is the baseline to beat."
     },
     {
-      "name": "Choose one language",
-      "text": "Minimise over languages."
+      "name": "Apply find broken pairs",
+      "text": "Pairs without a common language."
     }
   ]
 }

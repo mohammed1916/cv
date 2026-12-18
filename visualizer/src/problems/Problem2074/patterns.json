@@ -19,12 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Copy to array",
-      "text": "Uses extra space."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using group-wise traversal; this is the baseline to beat."
     },
     {
-      "name": "Reverse in place",
-      "text": "Count, reverse even groups, relink."
+      "name": "Apply group-wise traversal",
+      "text": "Walk groups of growing size, measuring the real length of each."
+    },
+    {
+      "name": "Refine with last short group",
+      "text": "The final group may be smaller; parity uses its real size."
     }
   ]
 }

@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all suffixes",
-      "text": "Sorting suffixes is slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using best answer is a suffix; this is the baseline to beat."
     },
     {
-      "name": "Two candidates",
-      "text": "Advance two pointers, skipping losing ranges in linear time."
+      "name": "Apply best answer is a suffix",
+      "text": "The maximal substring always extends to the end, so compare suffixes."
+    },
+    {
+      "name": "Refine with suffix answer",
+      "text": "The largest substring is always a suffix."
     }
   ]
 }

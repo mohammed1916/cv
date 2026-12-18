@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Try all inversion subsets; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree parity dynamic programming; this is the baseline to beat."
     },
     {
-      "name": "Tree DP with two states",
-      "text": "Combine children per parity; linear in nodes."
+      "name": "Apply tree parity dynamic programming",
+      "text": "Whether a node is inverted affects its subtree, so DP keeps the best value for each inversion parity."
+    },
+    {
+      "name": "Refine with two states per node",
+      "text": "State is the node's inversion status, combined with child results."
     }
   ]
 }

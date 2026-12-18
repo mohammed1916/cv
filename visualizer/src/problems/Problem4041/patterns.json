@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate operation sequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subset sum operations by bfs; this is the baseline to beat."
     },
     {
-      "name": "BFS over sums",
-      "text": "Bounded by sum size."
+      "name": "Apply subset sum operations by bfs",
+      "text": "Minimum operations to reach a subset sum is a breadth-first search over sums."
+    },
+    {
+      "name": "Refine with level by operations",
+      "text": "Each level is one more operation."
     }
   ]
 }

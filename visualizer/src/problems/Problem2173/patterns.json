@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Order matches",
-      "text": "Row number per player."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using gaps and islands; this is the baseline to beat."
     },
     {
-      "name": "Group by island key",
-      "text": "Count each streak and take the max."
+      "name": "Apply gaps and islands",
+      "text": "Difference of row numbers groups consecutive wins."
     }
   ]
 }

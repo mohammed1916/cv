@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try square pairs",
-      "text": "Quartic-ish."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two squares in a matrix; this is the baseline to beat."
     },
     {
-      "name": "Prefix maxima",
-      "text": "Linear."
+      "name": "Apply two squares in a matrix",
+      "text": "Two non-overlapping squares are found with prefix maxima of square areas."
+    },
+    {
+      "name": "Refine with largest square ending at a cell",
+      "text": "DP gives the largest square per cell."
     }
   ]
 }

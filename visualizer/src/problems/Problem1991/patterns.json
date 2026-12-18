@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Recompute sums",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix sum; this is the baseline to beat."
     },
     {
-      "name": "Single prefix",
-      "text": "Linear."
+      "name": "Apply prefix sum",
+      "text": "Left sum vs total minus left minus current."
     }
   ]
 }

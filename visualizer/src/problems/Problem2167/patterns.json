@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try all splits",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix/suffix dp; this is the baseline to beat."
     },
     {
-      "name": "Left DP",
-      "text": "Best cost for each prefix."
-    },
-    {
-      "name": "One pass",
-      "text": "Combine with suffix removal by n-1-i."
+      "name": "Apply prefix/suffix dp",
+      "text": "Cost to clear a prefix is min(remove from left, previous + 2)."
     }
   ]
 }

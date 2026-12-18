@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Big integer product",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using factor counting; this is the baseline to beat."
     },
     {
-      "name": "Strip zeros",
-      "text": "Count pairs of 2 and 5."
-    },
-    {
-      "name": "Split head and tail",
-      "text": "Approximate head, exact tail."
+      "name": "Apply factor counting",
+      "text": "Remove 2s and 5s to count trailing zeros."
     }
   ]
 }

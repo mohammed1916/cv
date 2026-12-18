@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Index by words",
-      "text": "Map first words to phrases."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using index by first and last word; this is the baseline to beat."
     },
     {
-      "name": "Join and dedupe",
-      "text": "Combine matching phrases and sort."
+      "name": "Apply index by first and last word",
+      "text": "Map phrases by their first word so ending words find matches quickly."
     }
   ]
 }

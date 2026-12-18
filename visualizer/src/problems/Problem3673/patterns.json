@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Pairwise comparison",
-      "text": "Compare all event pairs; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using session gap detection; this is the baseline to beat."
     },
     {
-      "name": "Lag then group",
-      "text": "Use LAG for gaps and aggregate once."
+      "name": "Apply session gap detection",
+      "text": "A zombie session is one with no activity for longer than the limit, which needs gaps between events."
+    },
+    {
+      "name": "Refine with lag of timestamps",
+      "text": "Compare each event with the previous one for the same session."
     }
   ]
 }

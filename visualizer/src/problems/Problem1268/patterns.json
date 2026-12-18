@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Filter per prefix",
-      "text": "Scan all words."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort plus binary search; this is the baseline to beat."
     },
     {
-      "name": "Sort and binary search",
-      "text": "Return the first three matches."
+      "name": "Apply sort plus binary search",
+      "text": "Sort products, then lower-bound each typed prefix and take up to three matches."
+    },
+    {
+      "name": "Refine with prefix search",
+      "text": "Sorting places matches for each prefix contiguously."
     }
   ]
 }

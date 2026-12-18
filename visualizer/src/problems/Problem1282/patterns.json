@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Bucket",
-      "text": "Group by size."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bucket by size; this is the baseline to beat."
     },
     {
-      "name": "Emit",
-      "text": "Output full chunks."
+      "name": "Apply bucket by size",
+      "text": "Collect people by their required group size."
     }
   ]
 }

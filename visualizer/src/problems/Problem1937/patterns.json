@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Full transition",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using row dp; this is the baseline to beat."
     },
     {
-      "name": "Prefix sweeps",
-      "text": "Linear per row."
+      "name": "Apply row dp",
+      "text": "Each row depends on previous row with distance penalty."
+    },
+    {
+      "name": "Refine with left/right sweeps",
+      "text": "Compute max of prev[k]-"
     }
   ]
 }

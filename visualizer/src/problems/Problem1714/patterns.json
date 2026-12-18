@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Brute force per query",
-      "text": "Slow for small y."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sqrt decomposition; this is the baseline to beat."
     },
     {
-      "name": "Threshold by sqrt(n)",
-      "text": "Balance precompute and scan."
+      "name": "Apply sqrt decomposition",
+      "text": "Small steps precomputed, large steps brute force."
+    },
+    {
+      "name": "Refine with suffix sums per step",
+      "text": "s[i]=a[i]+s[i+y]."
     }
   ]
 }

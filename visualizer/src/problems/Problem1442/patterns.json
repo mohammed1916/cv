@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Trying all triplets is cubic."
-    },
-    {
       "name": "Prefix XOR",
       "text": "Equal halves mean equal prefixes at both ends."
     },

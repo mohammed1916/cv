@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all partitions",
-      "text": "Enumerate partitions; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using partition dp with prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix-sum DP",
-      "text": "Fill a table over split points."
+      "name": "Apply partition dp with prefix sums",
+      "text": "Splitting the array into parts with score costs is a DP over the end of each part."
+    },
+    {
+      "name": "Refine with prefix sums for part scores",
+      "text": "Compute part scores from prefix sums."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "All-pairs distances",
-      "text": "Compute every pair; quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using farthest node by two bfs; this is the baseline to beat."
     },
     {
-      "name": "Two BFS sweeps",
-      "text": "Use two traversals to locate endpoints."
+      "name": "Apply farthest node by two bfs",
+      "text": "In a tree, the diameter endpoints are found by two breadth-first searches."
+    },
+    {
+      "name": "Refine with first search",
+      "text": "Find one endpoint from any node."
     }
   ]
 }

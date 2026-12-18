@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest subarray with prime factor limit; this is the baseline to beat."
     },
     {
-      "name": "Sliding window",
-      "text": "Linear."
+      "name": "Apply longest subarray with prime factor limit",
+      "text": "The constraint on distinct prime factors is tracked with a sliding window and factor counts."
+    },
+    {
+      "name": "Refine with factor counts per value",
+      "text": "Precompute prime factors of each value."
     }
   ]
 }

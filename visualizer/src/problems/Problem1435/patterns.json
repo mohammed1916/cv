@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Bin with CASE",
-      "text": "Assign each session a bucket."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binning with case; this is the baseline to beat."
     },
     {
-      "name": "Union fixed buckets",
-      "text": "Ensure empty buckets still show zero."
+      "name": "Apply binning with case",
+      "text": "Place each session into its duration bucket."
     }
   ]
 }

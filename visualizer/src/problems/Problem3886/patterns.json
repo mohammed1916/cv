@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Test every integer",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sum of sortable integers by divisors; this is the baseline to beat."
     },
     {
-      "name": "Divisor based enumeration",
-      "text": "Fast."
+      "name": "Apply sum of sortable integers by divisors",
+      "text": "An integer k is sortable when its divisibility matches the sorted order, so counting divisors of the array's structure gives the sum."
+    },
+    {
+      "name": "Refine with divisor enumeration",
+      "text": "Check each divisor of n."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try placements",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy covering; this is the baseline to beat."
     },
     {
-      "name": "Greedy scan",
-      "text": "Place lights at farthest reach."
+      "name": "Apply greedy covering",
+      "text": "Lights cover intervals on a road, so a greedy scan places lights at the farthest useful point."
+    },
+    {
+      "name": "Refine with farthest reach",
+      "text": "Each light covers a range around it."
     }
   ]
 }

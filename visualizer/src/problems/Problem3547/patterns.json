@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Try assignments",
-      "text": "Permute values over nodes; factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using cycles and paths; this is the baseline to beat."
     },
     {
-      "name": "Greedy by structure",
-      "text": "Traverse components and assign values by sorted structure; near-linear."
+      "name": "Apply cycles and paths",
+      "text": "Every node has degree at most two, so the graph is a union of cycles and paths whose structure fixes the edge products."
+    },
+    {
+      "name": "Refine with endpoints first",
+      "text": "Path endpoints have one neighbour and are handled separately from cycle nodes."
     }
   ]
 }

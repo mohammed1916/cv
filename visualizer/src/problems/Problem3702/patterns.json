@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all subsequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest subsequence with non-zero xor; this is the baseline to beat."
     },
     {
-      "name": "Total XOR case analysis",
-      "text": "Constant after one pass."
+      "name": "Apply longest subsequence with non-zero xor",
+      "text": "A subsequence has non-zero XOR unless all its values cancel, so the answer is the full length unless every value is equal in a bit-sense."
+    },
+    {
+      "name": "Refine with xor of whole array",
+      "text": "If the total XOR is non-zero, the whole array works."
     }
   ]
 }

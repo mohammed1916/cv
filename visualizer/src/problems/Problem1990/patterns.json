@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Count existing",
-      "text": "Misses zeros."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using cross join; this is the baseline to beat."
     },
     {
-      "name": "Cross join",
-      "text": "Includes zero counts."
+      "name": "Apply cross join",
+      "text": "Generate all combos then left join counts."
     }
   ]
 }

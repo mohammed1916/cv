@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Increment k from 1",
-      "text": "Repeats scans for popular names."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using hash map of next suffix; this is the baseline to beat."
     },
     {
-      "name": "Cache next k",
-      "text": "Start from stored k per name."
+      "name": "Apply hash map of next suffix",
+      "text": "Remember the next k to try for each base name."
     }
   ]
 }

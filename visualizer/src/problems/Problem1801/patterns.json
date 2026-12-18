@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan lists",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two heaps; this is the baseline to beat."
     },
     {
-      "name": "Heaps",
-      "text": "Log per match."
+      "name": "Apply two heaps",
+      "text": "Max-heap for buys, min-heap for sells; match while prices cross."
     }
   ]
 }

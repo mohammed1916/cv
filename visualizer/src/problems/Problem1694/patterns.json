@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Clean string",
-      "text": "Keep digits."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using clean then chunk; this is the baseline to beat."
     },
     {
-      "name": "Group with tail handling",
-      "text": "Blocks of 3, adjusting the end."
+      "name": "Apply clean then chunk",
+      "text": "Strip separators, then emit groups."
+    },
+    {
+      "name": "Refine with tail rule",
+      "text": "Last four digits split as 2+2."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Run lengths",
-      "text": "Split into same-letter runs."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using run lengths; this is the baseline to beat."
     },
     {
-      "name": "Triangular count",
-      "text": "Add L*(L+1)/2 per run."
+      "name": "Apply run lengths",
+      "text": "Split the string into runs of equal letters."
     }
   ]
 }

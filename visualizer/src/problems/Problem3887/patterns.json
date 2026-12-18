@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Search for cycles each query",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using even-weighted cycles with union-find and parity; this is the baseline to beat."
     },
     {
-      "name": "Union-find with parity",
-      "text": "Near-linear."
+      "name": "Apply even-weighted cycles with union-find and parity",
+      "text": "Each edge has a parity weight, so union-find with parity detects when a new edge closes an even cycle."
+    },
+    {
+      "name": "Refine with parity in union-find",
+      "text": "Store the parity to the root with each node."
     }
   ]
 }

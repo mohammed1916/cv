@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Resource ordering",
-      "text": "Pick forks in a fixed order."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using resource ordering; this is the baseline to beat."
     },
     {
-      "name": "Limit",
-      "text": "Allow at most four diners."
+      "name": "Apply resource ordering",
+      "text": "Acquire forks in a fixed global order to prevent deadlock."
     }
   ]
 }

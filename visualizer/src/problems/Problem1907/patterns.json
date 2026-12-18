@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Group by computed bucket",
-      "text": "Missing categories vanish."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using conditional counting per category; this is the baseline to beat."
     },
     {
-      "name": "Union of fixed rows",
-      "text": "Each category counted explicitly."
+      "name": "Apply conditional counting per category",
+      "text": "Sum conditions per bucket so empty buckets still appear."
     }
   ]
 }

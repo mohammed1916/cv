@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Check every rectangle",
-      "text": "O(nq)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bucket by height; this is the baseline to beat."
     },
     {
-      "name": "Buckets",
-      "text": "Heights up to 100."
-    },
-    {
-      "name": "Binary search",
-      "text": "Fast count."
+      "name": "Apply bucket by height",
+      "text": "Heights small; store sorted lengths per height."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount each window",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sliding frequency balance; this is the baseline to beat."
     },
     {
-      "name": "Incremental counts",
-      "text": "Linear sliding."
+      "name": "Apply sliding frequency balance",
+      "text": "Frequency balance over subarrays uses counts that update as the window slides."
+    },
+    {
+      "name": "Refine with count balance",
+      "text": "Track the difference between counts."
     }
   ]
 }

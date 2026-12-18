@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Flatten first",
-      "text": "Uses extra memory."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using recursive generators; this is the baseline to beat."
     },
     {
-      "name": "Lazy generator",
-      "text": "Yields on demand."
+      "name": "Apply recursive generators",
+      "text": "yield* into subarrays."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recursive splitting",
-      "text": "Repeated work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum split cost to ones; this is the baseline to beat."
     },
     {
-      "name": "Table DP over values",
-      "text": "Polynomial."
+      "name": "Apply minimum split cost to ones",
+      "text": "Splitting a number into parts costs a value per split, so DP over values finds the cheapest tree of splits."
+    },
+    {
+      "name": "Refine with split recurrence",
+      "text": "Each value splits into two parts that combine their costs."
     }
   ]
 }

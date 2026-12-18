@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all bundle counts",
-      "text": "Linear in need."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using cheapest way to acquire needed items; this is the baseline to beat."
     },
     {
-      "name": "Breakpoint choice",
-      "text": "Constant."
+      "name": "Apply cheapest way to acquire needed items",
+      "text": "Items can be bought singly or in bundles, so the cost is minimised over how many bundles to use."
+    },
+    {
+      "name": "Refine with bundle count choice",
+      "text": "Try the number of bundles and buy the rest singly."
     }
   ]
 }

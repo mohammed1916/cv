@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Per-query BFS",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using persistent union-find; this is the baseline to beat."
     },
     {
-      "name": "Timestamped DSU",
-      "text": "Online queries in log time."
+      "name": "Apply persistent union-find",
+      "text": "Record union time on each node."
     }
   ]
 }

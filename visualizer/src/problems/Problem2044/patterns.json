@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Backtracking",
-      "text": "2^n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subset enumeration; this is the baseline to beat."
     },
     {
-      "name": "DP over OR values",
-      "text": "Count ways per OR."
+      "name": "Apply subset enumeration",
+      "text": "Count subsets reaching the max OR."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Days since anchor",
-      "text": "Count days from a known date."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using days since anchor; this is the baseline to beat."
     },
     {
-      "name": "Modulo seven",
-      "text": "Map to a weekday."
+      "name": "Apply days since anchor",
+      "text": "Count days from a known reference date, handling leap years."
     }
   ]
 }

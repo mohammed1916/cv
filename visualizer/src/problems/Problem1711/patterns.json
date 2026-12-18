@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using power-of-two complements; this is the baseline to beat."
     },
     {
-      "name": "Hash count",
-      "text": "O(22n)."
+      "name": "Apply power-of-two complements",
+      "text": "For each item try 22 targets with a hash count."
     }
   ]
 }

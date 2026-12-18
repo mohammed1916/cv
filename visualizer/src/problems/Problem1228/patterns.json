@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Step",
-      "text": "Compute the expected difference."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using expected step; this is the baseline to beat."
     },
     {
-      "name": "Binary search",
-      "text": "Locate the missing term."
+      "name": "Apply expected step",
+      "text": "Common difference is (last minus first) over the length."
     }
   ]
 }

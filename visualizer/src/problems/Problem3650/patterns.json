@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all reversal sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum path cost with edge reversals; this is the baseline to beat."
     },
     {
-      "name": "Dijkstra over doubled edges",
-      "text": "Heap search."
+      "name": "Apply minimum path cost with edge reversals",
+      "text": "Reversing an edge costs extra, so each edge becomes two directed options and shortest path applies."
+    },
+    {
+      "name": "Refine with reverse edges as extra options",
+      "text": "Add a reversed copy with its cost."
     }
   ]
 }

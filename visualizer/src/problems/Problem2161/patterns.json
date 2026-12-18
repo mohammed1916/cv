@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "In-place swap partition",
-      "text": "Loses relative order."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stable partition; this is the baseline to beat."
     },
     {
-      "name": "Three passes or buckets",
-      "text": "Keeps order stable in O(n)."
+      "name": "Apply stable partition",
+      "text": "Collect less, equal and greater groups in order."
     }
   ]
 }

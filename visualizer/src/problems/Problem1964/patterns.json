@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Quadratic DP",
-      "text": "Each position checks all earlier."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using patience sorting; this is the baseline to beat."
     },
     {
-      "name": "Tails with binary search",
-      "text": "O(n log n) and gives answer per index."
+      "name": "Apply patience sorting",
+      "text": "Keep smallest tails per length and binary search."
+    },
+    {
+      "name": "Refine with upper bound",
+      "text": "Non-decreasing needs the first tail greater than value."
     }
   ]
 }

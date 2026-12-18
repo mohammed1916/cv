@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Breadth-first search",
-      "text": "Explore moves."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using knight moves parity; this is the baseline to beat."
     },
     {
-      "name": "Parity formula",
-      "text": "Direct count."
+      "name": "Apply knight moves parity",
+      "text": "Knight moves change colour each step, so parity decides reachability."
+    },
+    {
+      "name": "Refine with parity check",
+      "text": "Compare parity of coordinates."
     }
   ]
 }

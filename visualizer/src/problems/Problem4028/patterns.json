@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate all",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rotated palindrome with enumeration; this is the baseline to beat."
     },
     {
-      "name": "Greedy",
-      "text": "Linear."
+      "name": "Apply rotated palindrome with enumeration",
+      "text": "Small input allows enumerating rotations and checking palindrome changes."
+    },
+    {
+      "name": "Refine with rotation enumeration",
+      "text": "Try each shift."
     }
   ]
 }

@@ -19,12 +19,12 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Checking all triplets is cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency grouping; this is the baseline to beat."
     },
     {
-      "name": "Count by value",
-      "text": "Grouped counts with running left totals give linear time after counting."
+      "name": "Apply frequency grouping",
+      "text": "Only distinct values matter, so count how often each appears."
     }
   ]
 }

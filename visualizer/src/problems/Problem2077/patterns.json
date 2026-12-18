@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using triangle counting; this is the baseline to beat."
     },
     {
-      "name": "Edge plus neighbor set",
-      "text": "Intersect neighbor sets per edge."
+      "name": "Apply triangle counting",
+      "text": "Count length-3 cycles using adjacency sets."
+    },
+    {
+      "name": "Refine with ordered orientation",
+      "text": "Only count u<v<w once."
     }
   ]
 }

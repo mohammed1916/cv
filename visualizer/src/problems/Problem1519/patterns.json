@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Per-node DFS",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using post-order counts; this is the baseline to beat."
     },
     {
-      "name": "Merged counts",
-      "text": "26-length arrays bubbled up."
+      "name": "Apply post-order counts",
+      "text": "Return label counts from children."
     }
   ]
 }

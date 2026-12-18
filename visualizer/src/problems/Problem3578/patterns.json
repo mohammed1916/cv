@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all segments",
-      "text": "Cubic-ish."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using partition dp with a range window; this is the baseline to beat."
     },
     {
-      "name": "DP with sliding window extremes",
-      "text": "Linear with deques."
+      "name": "Apply partition dp with a range window",
+      "text": "Segments are valid when max minus min stays within k, so DP extends a window of valid starts."
+    },
+    {
+      "name": "Refine with monotonic deques",
+      "text": "Track the running maximum and minimum of the window."
     }
   ]
 }

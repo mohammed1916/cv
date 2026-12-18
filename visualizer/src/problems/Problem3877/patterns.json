@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all removal sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum removals to reach a target xor; this is the baseline to beat."
     },
     {
-      "name": "XOR DP",
-      "text": "Polynomial in value range."
+      "name": "Apply minimum removals to reach a target xor",
+      "text": "Removing elements changes the XOR, so DP over the XOR values reachable with the fewest removals."
+    },
+    {
+      "name": "Refine with xor state dp",
+      "text": "Track the best count per XOR value."
     }
   ]
 }

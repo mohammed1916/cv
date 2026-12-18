@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate integers in order",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using nth smallest integer with k set bits; this is the baseline to beat."
     },
     {
-      "name": "Bit construction with binomials",
-      "text": "Logarithmic."
+      "name": "Apply nth smallest integer with k set bits",
+      "text": "Counting integers with a fixed bit count uses binomial coefficients, and the nth is built bit by bit."
+    },
+    {
+      "name": "Refine with build the answer bit by bit",
+      "text": "Count completions with binomial sums and fix bits from the top."
     }
   ]
 }

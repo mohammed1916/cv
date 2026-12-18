@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Add one by one",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using gap division; this is the baseline to beat."
     },
     {
-      "name": "Division",
-      "text": "Linear."
+      "name": "Apply gap division",
+      "text": "Each gap needs (gap-1)//dist rungs."
     }
   ]
 }

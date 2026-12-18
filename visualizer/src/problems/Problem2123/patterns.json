@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Try removal sets",
-      "text": "Exponential subsets of ones."
-    },
-    {
       "name": "Model as graph",
       "text": "Conflicts become edges in a bipartite graph."
     },

@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Track depth",
-      "text": "Compute current depth while scanning."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using depth parity split; this is the baseline to beat."
     },
     {
-      "name": "Parity split",
-      "text": "Assign each parenthesis to a group by depth parity."
+      "name": "Apply depth parity split",
+      "text": "Assign brackets by depth parity to halve max depth."
+    },
+    {
+      "name": "Refine with depth parity",
+      "text": "Alternating parentheses by depth halves the maximum nesting."
     }
   ]
 }

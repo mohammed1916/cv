@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan per value",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using values appearing in a single block; this is the baseline to beat."
     },
     {
-      "name": "Map first and last",
-      "text": "Linear."
+      "name": "Apply values appearing in a single block",
+      "text": "A value counts when all its occurrences fall in one block, which is tracked by first and last positions."
+    },
+    {
+      "name": "Refine with first and last index",
+      "text": "Record the block of first and last occurrence."
     }
   ]
 }

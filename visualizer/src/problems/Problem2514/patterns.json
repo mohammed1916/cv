@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Generate permutations",
-      "text": "Listing arrangements is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using multinomial coefficients; this is the baseline to beat."
     },
     {
-      "name": "Factorial formula",
-      "text": "Multiplying per-word multinomials with precomputed factorials gives linear time."
+      "name": "Apply multinomial coefficients",
+      "text": "Each word contributes its length factorial divided by factorials of its letter counts."
     }
   ]
 }

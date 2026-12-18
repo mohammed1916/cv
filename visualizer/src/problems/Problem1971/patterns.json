@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "DFS recursion",
-      "text": "Simple but deep stacks."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using graph traversal; this is the baseline to beat."
     },
     {
-      "name": "Iterative BFS",
-      "text": "Avoids recursion."
-    },
-    {
-      "name": "Union-find",
-      "text": "Edge-only processing."
+      "name": "Apply graph traversal",
+      "text": "BFS or DFS from the source."
     }
   ]
 }

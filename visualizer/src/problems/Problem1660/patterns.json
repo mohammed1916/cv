@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Find bad node",
-      "text": "Level scan notices a right child already visited."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bfs right-to-left; this is the baseline to beat."
     },
     {
-      "name": "Remove subtree",
-      "text": "Detach it from its parent."
+      "name": "Apply bfs right-to-left",
+      "text": "Visiting right first lets you see the wrong target already."
     }
   ]
 }

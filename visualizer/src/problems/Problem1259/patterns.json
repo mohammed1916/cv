@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Try every partner."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using split dp; this is the baseline to beat."
     },
     {
-      "name": "Split DP",
-      "text": "Multiply counts of both sides (Catalan numbers)."
+      "name": "Apply split dp",
+      "text": "Pair person 1 with someone so both sides hold an even count, then multiply the sub-answers."
+    },
+    {
+      "name": "Refine with split by partner",
+      "text": "The first person's partner splits the circle into two sides."
     }
   ]
 }

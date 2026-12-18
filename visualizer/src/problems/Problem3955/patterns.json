@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate strings",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary strings under cost limit; this is the baseline to beat."
     },
     {
-      "name": "Cost DP",
-      "text": "Table over length and cost."
+      "name": "Apply binary strings under cost limit",
+      "text": "Counting valid strings with a cost limit is DP over position and accumulated cost."
+    },
+    {
+      "name": "Refine with cost state",
+      "text": "Track total cost as a state."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subarray dp with covered indices; this is the baseline to beat."
     },
     {
-      "name": "Position DP",
-      "text": "Linear with two states."
+      "name": "Apply subarray dp with covered indices",
+      "text": "Covered indices form a set chosen across the string, which DP over positions handles."
+    },
+    {
+      "name": "Refine with take or skip index",
+      "text": "Each index is taken or skipped with a value."
     }
   ]
 }

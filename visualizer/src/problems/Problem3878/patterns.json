@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count good subarrays by or value; this is the baseline to beat."
     },
     {
-      "name": "Distinct OR sets per end",
-      "text": "Linear times bits."
+      "name": "Apply count good subarrays by or value",
+      "text": "The OR of a subarray only gains bits as it grows, so the distinct OR values ending at each index are few."
+    },
+    {
+      "name": "Refine with distinct or per end",
+      "text": "Keep the set of ORs for subarrays ending at each index."
     }
   ]
 }

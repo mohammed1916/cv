@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Compare every record pair; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using consistency across records; this is the baseline to beat."
     },
     {
-      "name": "Group checks",
-      "text": "Group per user and test once."
+      "name": "Apply consistency across records",
+      "text": "Users are consistent when their emotion records match over time, found by grouping and checking."
+    },
+    {
+      "name": "Refine with per-user check",
+      "text": "Compare records in order per user."
     }
   ]
 }

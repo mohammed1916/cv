@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each value by scanning",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using values with equally spaced occurrences; this is the baseline to beat."
     },
     {
-      "name": "Position map",
-      "text": "Linear."
+      "name": "Apply values with equally spaced occurrences",
+      "text": "Values whose occurrences are equally spaced are found by recording positions per value."
+    },
+    {
+      "name": "Refine with position lists",
+      "text": "Store positions per value."
     }
   ]
 }

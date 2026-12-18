@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan each query",
-      "text": "Linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using majority queries on ranges; this is the baseline to beat."
     },
     {
-      "name": "Positions with binary search",
-      "text": "Logarithmic per candidate."
+      "name": "Apply majority queries on ranges",
+      "text": "A value is a majority in a range when its count passes a threshold, which can be answered with randomised or count-based methods."
+    },
+    {
+      "name": "Refine with frequency per value",
+      "text": "Store positions per value and binary search counts."
     }
   ]
 }

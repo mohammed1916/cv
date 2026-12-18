@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Brute force",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using column state dp; this is the baseline to beat."
     },
     {
-      "name": "Profile DP",
-      "text": "States times transitions per column."
+      "name": "Apply column state dp",
+      "text": "Enumerate valid columns then compatible transitions."
+    },
+    {
+      "name": "Refine with precompute adjacency",
+      "text": "Pairs of compatible columns."
     }
   ]
 }

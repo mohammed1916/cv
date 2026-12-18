@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Validate then recheck",
-      "text": "Validate in multiple passes; slower."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rule checking on strings; this is the baseline to beat."
     },
     {
-      "name": "Single scan simulation",
-      "text": "Validate and score in one pass."
+      "name": "Apply rule checking on strings",
+      "text": "A score is valid when each token obeys the rules, which is a scan with validators."
+    },
+    {
+      "name": "Refine with token classes",
+      "text": "Classify each token before scoring."
     }
   ]
 }

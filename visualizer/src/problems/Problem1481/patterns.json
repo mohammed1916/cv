@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Count values",
-      "text": "Build a frequency map."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy by frequency; this is the baseline to beat."
     },
     {
-      "name": "Remove rarest",
-      "text": "Each fully removed value lowers the unique count."
+      "name": "Apply greedy by frequency",
+      "text": "Remove the rarest values first."
+    },
+    {
+      "name": "Refine with sort counts ascending",
+      "text": "Spend k on smallest counts."
     }
   ]
 }

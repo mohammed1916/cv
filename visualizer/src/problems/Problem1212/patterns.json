@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Points",
-      "text": "Score matches with CASE."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using points by case; this is the baseline to beat."
     },
     {
-      "name": "Left join",
-      "text": "Include all teams."
+      "name": "Apply points by case",
+      "text": "Compute win, draw and loss points for host and guest sides."
     }
   ]
 }

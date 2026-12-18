@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count per number by string search",
-      "text": "Fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count digit appearances in numbers; this is the baseline to beat."
     },
     {
-      "name": "Digit loop",
-      "text": "Linear."
+      "name": "Apply count digit appearances in numbers",
+      "text": "Each number's digits are scanned and occurrences of the target digit are summed."
+    },
+    {
+      "name": "Refine with digit scan",
+      "text": "Read digits by modulo."
     }
   ]
 }

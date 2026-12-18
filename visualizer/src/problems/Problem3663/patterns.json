@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count per digit by scanning",
-      "text": "Ten scans."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using least frequent digit; this is the baseline to beat."
     },
     {
-      "name": "Single counting pass",
-      "text": "Linear in digits."
+      "name": "Apply least frequent digit",
+      "text": "Count the digits of the number and pick the smallest count, breaking ties by value."
+    },
+    {
+      "name": "Refine with digit counting",
+      "text": "Read digits and count occurrences."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try each bound by simulation",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum k to sort a permutation by swaps; this is the baseline to beat."
     },
     {
-      "name": "Binary search with union-find",
-      "text": "Logarithmic checks."
+      "name": "Apply maximum k to sort a permutation by swaps",
+      "text": "Swaps allowed only within a bound can sort the permutation, so the bound is the largest gap a value must move."
+    },
+    {
+      "name": "Refine with displacement",
+      "text": "Measure how far each value sits from its place."
     }
   ]
 }

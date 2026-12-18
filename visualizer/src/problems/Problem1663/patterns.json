@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Search all strings",
-      "text": "Too many."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy from the back; this is the baseline to beat."
     },
     {
-      "name": "Fill from the right",
-      "text": "Place min(26, remaining-needed) at each end slot."
+      "name": "Apply greedy from the back",
+      "text": "Put the biggest letter possible at the end."
+    },
+    {
+      "name": "Refine with reserve minimum",
+      "text": "Leave at least 1 per remaining position."
     }
   ]
 }

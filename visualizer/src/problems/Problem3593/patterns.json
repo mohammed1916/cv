@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try target values",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using equalising leaf depths by increments; this is the baseline to beat."
     },
     {
-      "name": "Bottom-up greedy",
-      "text": "Linear."
+      "name": "Apply equalising leaf depths by increments",
+      "text": "Making leaf path sums equal uses a bottom-up pass where each node adds the needed increments."
+    },
+    {
+      "name": "Refine with maximum child path",
+      "text": "The target is the maximum path among children."
     }
   ]
 }

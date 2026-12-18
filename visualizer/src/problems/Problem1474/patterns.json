@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Copy to array",
-      "text": "Uses extra space."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pointer walking; this is the baseline to beat."
     },
     {
-      "name": "In-place skips",
-      "text": "Relink pointers while walking."
+      "name": "Apply pointer walking",
+      "text": "Advance m nodes, then unlink the next n."
     }
   ]
 }

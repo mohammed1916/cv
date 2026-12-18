@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Sum each window",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using fixed sliding window; this is the baseline to beat."
     },
     {
-      "name": "Slide",
-      "text": "Add new, subtract old."
+      "name": "Apply fixed sliding window",
+      "text": "Window of 2k+1 sums updated in O(1)."
     }
   ]
 }

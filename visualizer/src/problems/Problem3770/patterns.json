@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all windows",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using largest prime from consecutive prime sums; this is the baseline to beat."
     },
     {
-      "name": "Sieve with prefix sums",
-      "text": "Linear after sieve."
+      "name": "Apply largest prime from consecutive prime sums",
+      "text": "Sums of consecutive primes are checked against the bound, and the largest prime result is kept."
+    },
+    {
+      "name": "Refine with prime sieve and prefix sums",
+      "text": "Precompute primes and their prefix sums."
     }
   ]
 }

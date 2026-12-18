@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Gather",
-      "text": "Collect diagonals."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using diagonal key; this is the baseline to beat."
     },
     {
-      "name": "Sort and write",
-      "text": "Write back sorted values."
+      "name": "Apply diagonal key",
+      "text": "Cells on the same top-left to bottom-right diagonal share the same row minus column value."
+    },
+    {
+      "name": "Refine with diagonal bucket",
+      "text": "Group values by row minus column."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Repeated merges",
-      "text": "Repeated scanning."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using merging close characters; this is the baseline to beat."
     },
     {
-      "name": "Single scan",
-      "text": "Linear."
+      "name": "Apply merging close characters",
+      "text": "Characters closer than a limit are merged, which a stack or scan handles."
+    },
+    {
+      "name": "Refine with distance check",
+      "text": "Compare with the last kept position."
     }
   ]
 }

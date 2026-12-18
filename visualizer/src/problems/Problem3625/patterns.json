@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all quadrilaterals",
-      "text": "Quartic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using trapezoids by grouping parallel slopes; this is the baseline to beat."
     },
     {
-      "name": "Slope groups and pair products",
-      "text": "Quadratic in points."
+      "name": "Apply trapezoids by grouping parallel slopes",
+      "text": "Unique trapezoids come from pairs of parallel sides, so points are grouped by slope and counted as pairs."
+    },
+    {
+      "name": "Refine with slope normalisation",
+      "text": "Reduce each slope to a canonical fraction."
     }
   ]
 }

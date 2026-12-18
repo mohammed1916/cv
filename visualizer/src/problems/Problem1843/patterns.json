@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Monthly",
-      "text": "Partial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using consecutive months; this is the baseline to beat."
     },
     {
-      "name": "Consecutive",
-      "text": "Correct."
+      "name": "Apply consecutive months",
+      "text": "Self-join."
     }
   ]
 }

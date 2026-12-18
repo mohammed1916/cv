@@ -23,10 +23,6 @@
       "text": "Count flips to make each row a palindrome."
     },
     {
-      "name": "Per-column cost",
-      "text": "Repeat the count for columns."
-    },
-    {
       "name": "Take minimum",
       "text": "Return the smaller total, since either axis alone satisfies the requirement."
     }

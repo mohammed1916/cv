@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate swaps",
-      "text": "Infeasible."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using union-find components; this is the baseline to beat."
     },
     {
-      "name": "Components + counts",
-      "text": "Linear-ish."
+      "name": "Apply union-find components",
+      "text": "Indices in one component can be freely permuted."
     }
   ]
 }

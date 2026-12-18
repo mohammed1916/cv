@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Generate all",
-      "text": "Too many."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using half construction; this is the baseline to beat."
     },
     {
-      "name": "Index the half",
-      "text": "k-th palindrome = base + k - 1."
+      "name": "Apply half construction",
+      "text": "Build the first half number and mirror it."
     }
   ]
 }

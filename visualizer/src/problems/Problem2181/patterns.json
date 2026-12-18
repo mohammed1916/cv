@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Build new list",
-      "text": "Extra nodes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using linked list traversal; this is the baseline to beat."
     },
     {
-      "name": "Reuse nodes in place",
-      "text": "Write sums into existing nodes."
+      "name": "Apply linked list traversal",
+      "text": "Accumulate sums between zero markers."
     }
   ]
 }

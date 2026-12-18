@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Linear window",
-      "text": "Ignores groups that wrap around."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using circular sliding window; this is the baseline to beat."
     },
     {
-      "name": "Circular window",
-      "text": "Slide over 2n positions or use modulo indexes."
+      "name": "Apply circular sliding window",
+      "text": "A window as wide as the number of ones; swaps needed are the zeros inside it."
+    },
+    {
+      "name": "Refine with wrap with modulo",
+      "text": "Index modulo n handles circularity."
     }
   ]
 }

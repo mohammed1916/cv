@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Try all selections; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy choice by value; this is the baseline to beat."
     },
     {
-      "name": "Sort and take",
-      "text": "Sort descending and take the best feasible values."
+      "name": "Apply greedy choice by value",
+      "text": "Jumps are chosen to maximise calories, so the largest feasible values are taken first."
+    },
+    {
+      "name": "Refine with sorted order",
+      "text": "Sort candidates so the greedy choice is clear."
     }
   ]
 }

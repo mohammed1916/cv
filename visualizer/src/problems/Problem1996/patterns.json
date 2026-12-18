@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort with tie-break; this is the baseline to beat."
     },
     {
-      "name": "Sorted sweep",
-      "text": "Ties sorted so equal attacks never count."
+      "name": "Apply sort with tie-break",
+      "text": "Sort attack descending and defence ascending inside ties."
+    },
+    {
+      "name": "Refine with running max",
+      "text": "Track the best defence seen so far."
     }
   ]
 }

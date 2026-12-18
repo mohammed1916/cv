@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Search flip sequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using row pattern invariant; this is the baseline to beat."
     },
     {
-      "name": "Compare to first row",
-      "text": "One linear check per row decides it."
+      "name": "Apply row pattern invariant",
+      "text": "Flips only work if every row equals the first row or its complement."
     }
   ]
 }

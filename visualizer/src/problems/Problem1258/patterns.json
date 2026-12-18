@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Union synonyms",
-      "text": "Group words."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using union-find groups; this is the baseline to beat."
     },
     {
-      "name": "Product backtracking",
-      "text": "Generate sorted sentences."
+      "name": "Apply union-find groups",
+      "text": "Union synonym pairs so every word maps to its full equivalence class."
     }
   ]
 }

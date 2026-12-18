@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try each addition",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum points activated by one addition; this is the baseline to beat."
     },
     {
-      "name": "Union-find with sizes",
-      "text": "Near-linear."
+      "name": "Apply maximum points activated by one addition",
+      "text": "Adding one point joins components, so union-find on coordinates keeps the best merged group."
+    },
+    {
+      "name": "Refine with union by shared coordinates",
+      "text": "Points sharing a row or column connect."
     }
   ]
 }

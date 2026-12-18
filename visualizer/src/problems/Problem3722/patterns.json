@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all reversals",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lexicographically smallest after one reversal; this is the baseline to beat."
     },
     {
-      "name": "Greedy candidate choice",
-      "text": "Quadratic or better."
+      "name": "Apply lexicographically smallest after one reversal",
+      "text": "Exactly one reversal is chosen, and the best reversal is found by comparing candidate strings in a greedy order."
+    },
+    {
+      "name": "Refine with candidate reversals",
+      "text": "Only some segments can improve the prefix."
     }
   ]
 }

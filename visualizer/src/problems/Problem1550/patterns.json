@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Triple check",
-      "text": "Check windows."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using streak counter; this is the baseline to beat."
     },
     {
-      "name": "Counter",
-      "text": "Stop at three."
+      "name": "Apply streak counter",
+      "text": "Count consecutive odds."
     }
   ]
 }

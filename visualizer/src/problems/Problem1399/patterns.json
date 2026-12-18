@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Bucket by digit sum",
-      "text": "Group numbers by digit sum."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit sum buckets; this is the baseline to beat."
     },
     {
-      "name": "Count largest buckets",
-      "text": "Find the largest size and count buckets of that size."
+      "name": "Apply digit sum buckets",
+      "text": "Group numbers by digit sum. Each number lands in the bucket keyed by the sum of its digits."
     }
   ]
 }

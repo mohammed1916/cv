@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try each replacement",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subsequence after one change; this is the baseline to beat."
     },
     {
-      "name": "State DP",
-      "text": "Linear with two states."
+      "name": "Apply subsequence after one change",
+      "text": "One replacement changes the subsequence structure, so DP stores states with and without the change."
+    },
+    {
+      "name": "Refine with two states",
+      "text": "Track whether the replacement was used."
     }
   ]
 }

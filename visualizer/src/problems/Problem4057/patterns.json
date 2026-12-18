@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using intersecting interval pairs, larger input; this is the baseline to beat."
     },
     {
-      "name": "Sorted sweep with counts",
-      "text": "n log n."
+      "name": "Apply intersecting interval pairs, larger input",
+      "text": "The larger version uses the same sweep with a faster counting structure."
+    },
+    {
+      "name": "Refine with sorted endpoints",
+      "text": "Process events in order."
     }
   ]
 }

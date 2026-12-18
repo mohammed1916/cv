@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Plain recursion",
-      "text": "Branching over blocks is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting dp; this is the baseline to beat."
     },
     {
-      "name": "Bottom-up DP",
-      "text": "Filling lengths in order is linear."
+      "name": "Apply counting dp",
+      "text": "Count strings of each length built from blocks of the two allowed sizes."
     }
   ]
 }

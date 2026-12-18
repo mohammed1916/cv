@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Search",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort and clamp; this is the baseline to beat."
     },
     {
-      "name": "Clamp",
-      "text": "Linear."
+      "name": "Apply sort and clamp",
+      "text": "Each at most previous plus one."
     }
   ]
 }

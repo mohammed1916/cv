@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate all subsets",
-      "text": "2^n is too large."
-    },
-    {
       "name": "Split into halves",
       "text": "Each half has only 2^(n/2) sums."
     },

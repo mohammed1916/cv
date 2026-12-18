@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all parity patterns",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using construct a uniform parity array; this is the baseline to beat."
     },
     {
-      "name": "Count parity then check",
-      "text": "Linear."
+      "name": "Apply construct a uniform parity array",
+      "text": "Each value is mapped to one of two parity classes, so the construction chooses parities that match a rule."
+    },
+    {
+      "name": "Refine with parity assignment",
+      "text": "Assign parity to each element by its position."
     }
   ]
 }

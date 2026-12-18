@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate spread",
-      "text": "Search seeds."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pattern construction; this is the baseline to beat."
     },
     {
-      "name": "Periodic pattern",
-      "text": "Construct directly."
+      "name": "Apply pattern construction",
+      "text": "Seed a repeating row pattern."
     }
   ]
 }

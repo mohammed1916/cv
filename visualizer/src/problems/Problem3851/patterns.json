@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Try every subset; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy under a limit; this is the baseline to beat."
     },
     {
-      "name": "Greedy with window",
-      "text": "Take requests greedily while the window check holds."
+      "name": "Apply greedy under a limit",
+      "text": "Maximising requests while staying under the limit favours the cheapest requests first."
+    },
+    {
+      "name": "Refine with sort by cost",
+      "text": "Sort requests and take them in order while the limit holds."
     }
   ]
 }

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Split words",
-      "text": "Process each word independently."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using per word transformation; this is the baseline to beat."
     },
     {
-      "name": "Rejoin",
-      "text": "Put words back with single spaces."
+      "name": "Apply per word transformation",
+      "text": "Lower-case every word, then capitalise only words longer than two letters."
     }
   ]
 }

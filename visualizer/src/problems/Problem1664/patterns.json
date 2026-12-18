@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Remove and recount",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using parity prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix even/odd sums",
-      "text": "O(1) check per removal."
+      "name": "Apply parity prefix sums",
+      "text": "Separate odd and even index sums."
+    },
+    {
+      "name": "Refine with parity flip after removal",
+      "text": "Elements after the removed one swap parity."
     }
   ]
 }

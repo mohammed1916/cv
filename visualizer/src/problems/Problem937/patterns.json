@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "Custom key."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using custom sort key; this is the baseline to beat."
     },
     {
-      "name": "Stable",
-      "text": "Keep digits."
+      "name": "Apply custom sort key",
+      "text": "Letter logs sort by content then identifier."
     }
   ]
 }

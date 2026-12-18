@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Quality",
-      "text": "Average rating ratio."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using average of ratio; this is the baseline to beat."
     },
     {
-      "name": "Poor share",
-      "text": "Percentage of low ratings."
+      "name": "Apply average of ratio",
+      "text": "Average rating over position per query name."
     }
   ]
 }

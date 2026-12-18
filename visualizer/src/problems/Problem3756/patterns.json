@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Rebuild each query",
-      "text": "Linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using range queries on digit concatenations; this is the baseline to beat."
     },
     {
-      "name": "Prefix tables",
-      "text": "Constant per query."
+      "name": "Apply range queries on digit concatenations",
+      "text": "Each query needs sums over a substring of digits, so prefix values of the concatenation and digit sums answer it."
+    },
+    {
+      "name": "Refine with prefix values mod a prime",
+      "text": "Store prefix concatenations and digit counts."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Cross join",
-      "text": "Pair students and subjects."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using cross join; this is the baseline to beat."
     },
     {
-      "name": "Left join count",
-      "text": "Count exams."
+      "name": "Apply cross join",
+      "text": "Combine every student with every subject to list zero counts too."
     }
   ]
 }

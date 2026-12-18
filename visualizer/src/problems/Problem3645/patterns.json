@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all orders",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum total from optimal activation order; this is the baseline to beat."
     },
     {
-      "name": "Greedy sorted order",
-      "text": "n log n."
+      "name": "Apply maximum total from optimal activation order",
+      "text": "Activating items in a good order maximises total value under limits, a greedy choice with sorting."
+    },
+    {
+      "name": "Refine with sort by value and limit",
+      "text": "Order candidates by a ratio of value to limit."
     }
   ]
 }

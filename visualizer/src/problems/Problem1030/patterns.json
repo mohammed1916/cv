@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "By distance."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort by manhattan distance; this is the baseline to beat."
     },
     {
-      "name": "BFS",
-      "text": "From center."
+      "name": "Apply sort by manhattan distance",
+      "text": "Generate all cells and sort by distance to the centre."
     }
   ]
 }

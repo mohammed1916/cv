@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Digits",
-      "text": "Extract digits."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit extraction; this is the baseline to beat."
     },
     {
-      "name": "Aggregates",
-      "text": "Track product and sum."
+      "name": "Apply digit extraction",
+      "text": "Repeatedly take n % 10 and divide by 10."
     }
   ]
 }

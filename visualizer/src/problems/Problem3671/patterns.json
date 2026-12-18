@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each g by brute force",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using beautiful subsequences by divisors; this is the baseline to beat."
     },
     {
-      "name": "Multiples plus Fenwick counts",
-      "text": "n log n."
+      "name": "Apply beautiful subsequences by divisors",
+      "text": "For each g, the beauty counts strictly increasing subsequences of multiples of g, summed over g."
+    },
+    {
+      "name": "Refine with multiples of g",
+      "text": "Restrict the array to multiples of g."
     }
   ]
 }

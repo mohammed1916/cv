@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Find company max",
-      "text": "Aggregate per company."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using group aggregate join; this is the baseline to beat."
     },
     {
-      "name": "Apply rate",
-      "text": "Map max to rate and adjust each salary."
+      "name": "Apply group aggregate join",
+      "text": "Compute each company's max salary then join back."
+    },
+    {
+      "name": "Refine with window max",
+      "text": "Use MAX over partition by company."
     }
   ]
 }

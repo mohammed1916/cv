@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "All pairs of subsets",
-      "text": "4^n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask enumeration; this is the baseline to beat."
     },
     {
-      "name": "Palindromic masks then pairs",
-      "text": "Prune to palindromes."
+      "name": "Apply bitmask enumeration",
+      "text": "Enumerate subsets that are palindromes."
     },
     {
-      "name": "Complement LPS",
-      "text": "For each mask take LPS of the rest."
+      "name": "Refine with disjoint masks",
+      "text": "Pair masks with no overlap."
     }
   ]
 }

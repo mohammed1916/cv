@@ -15,8 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Join and filter",
-      "text": "Count common songs per pair and keep at least three."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using self join on listens; this is the baseline to beat."
+    },
+    {
+      "name": "Apply self join on listens",
+      "text": "Match users who listened to the same song on the same day."
     }
   ]
 }

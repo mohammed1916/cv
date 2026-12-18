@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count per day",
-      "text": "Count distinct articles per viewer and date."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using per viewer-day distinct; this is the baseline to beat."
     },
     {
-      "name": "Threshold",
-      "text": "Keep viewers above one."
+      "name": "Apply per viewer-day distinct",
+      "text": "Count distinct articles per viewer per date."
     }
   ]
 }

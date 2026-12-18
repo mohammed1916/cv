@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all pairings",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using card pairs by letters; this is the baseline to beat."
     },
     {
-      "name": "Count and pair greedily",
-      "text": "Linear in letters."
+      "name": "Apply card pairs by letters",
+      "text": "Cards pair up when their letters match the rule, so counting letters decides the maximum pairs."
+    },
+    {
+      "name": "Refine with letter counting",
+      "text": "Count each letter across both sides of the card."
     }
   ]
 }

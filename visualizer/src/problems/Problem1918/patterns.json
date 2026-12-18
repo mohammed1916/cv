@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate sums",
-      "text": "Quadratic memory and time."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on sum; this is the baseline to beat."
     },
     {
-      "name": "Value binary search",
-      "text": "Each count is linear."
+      "name": "Apply binary search on sum",
+      "text": "Count subarrays with sum at most x."
+    },
+    {
+      "name": "Refine with sliding window counting",
+      "text": "Positive values make the window monotone."
     }
   ]
 }

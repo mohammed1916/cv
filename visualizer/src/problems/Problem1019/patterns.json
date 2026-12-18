@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan forward",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using list to array; this is the baseline to beat."
     },
     {
-      "name": "Stack",
-      "text": "Monotonic."
+      "name": "Apply list to array",
+      "text": "Copy values into an array for index access."
     }
   ]
 }

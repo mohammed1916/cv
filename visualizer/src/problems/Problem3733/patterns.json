@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate deliveries",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum time for two drones with rates; this is the baseline to beat."
     },
     {
-      "name": "Binary search with feasibility",
-      "text": "Logarithmic."
+      "name": "Apply minimum time for two drones with rates",
+      "text": "Each drone delivers at its rate, so the total time is minimised by splitting work with a binary search."
+    },
+    {
+      "name": "Refine with binary search on time",
+      "text": "Check whether a time delivers enough."
     }
   ]
 }

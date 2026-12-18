@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all operations",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using split and merge to transform arrays; this is the baseline to beat."
     },
     {
-      "name": "Longest aligned segments",
-      "text": "Linear to quadratic."
+      "name": "Apply split and merge to transform arrays",
+      "text": "A split and merge moves a block, so the minimum operations follow from matching blocks."
+    },
+    {
+      "name": "Refine with longest matching block",
+      "text": "Find long aligned segments that stay in place."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all trip sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using boat crossing with cyclic conditions; this is the baseline to beat."
     },
     {
-      "name": "State search with a heap",
-      "text": "Polynomial in individuals and stages."
+      "name": "Apply boat crossing with cyclic conditions",
+      "text": "Crossing time depends on the stage, so greedy batch choices and a shortest-path search over states."
+    },
+    {
+      "name": "Refine with stage as state",
+      "text": "Track the stage with the number of people across."
     }
   ]
 }

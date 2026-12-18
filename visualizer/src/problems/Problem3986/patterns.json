@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Manual subtraction",
-      "text": "Error prone."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using time difference in seconds; this is the baseline to beat."
     },
     {
-      "name": "Convert to seconds",
-      "text": "Direct."
+      "name": "Apply time difference in seconds",
+      "text": "Elapsed seconds between two times is a difference of parsed components."
+    },
+    {
+      "name": "Refine with parse times",
+      "text": "Split hours, minutes and seconds."
     }
   ]
 }

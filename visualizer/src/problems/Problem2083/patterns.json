@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Pairs loop",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency combinatorics; this is the baseline to beat."
     },
     {
-      "name": "Running count",
-      "text": "Add the count so far plus one each time."
+      "name": "Apply frequency combinatorics",
+      "text": "A letter seen c times gives c*(c+1)/2 substrings."
     }
   ]
 }

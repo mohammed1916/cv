@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort weights",
-      "text": "Take lightest apples first."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lightest first; this is the baseline to beat."
     },
     {
-      "name": "Budget",
-      "text": "Stop when capacity runs out."
+      "name": "Apply lightest first",
+      "text": "Sort weights and add apples until the capacity would be exceeded."
     }
   ]
 }

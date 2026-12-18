@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all triples",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum distance between equal triples, larger input; this is the baseline to beat."
     },
     {
-      "name": "Sliding window over positions",
-      "text": "Linear."
+      "name": "Apply minimum distance between equal triples, larger input",
+      "text": "The larger version uses the same consecutive-triple idea with a faster scan."
+    },
+    {
+      "name": "Refine with sliding over positions",
+      "text": "Move a window over each value's positions."
     }
   ]
 }

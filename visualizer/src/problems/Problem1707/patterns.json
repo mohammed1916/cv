@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Brute force",
-      "text": "O(nq)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary trie; this is the baseline to beat."
     },
     {
-      "name": "Trie per query",
-      "text": "Rebuild costs."
+      "name": "Apply binary trie",
+      "text": "Greedy opposite bits."
     },
     {
-      "name": "Offline sorted insert",
-      "text": "One trie shared."
+      "name": "Refine with offline sort",
+      "text": "Insert numbers up to each query limit."
     }
   ]
 }

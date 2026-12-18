@@ -9,16 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate time",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on answer; this is the baseline to beat."
     },
     {
-      "name": "Monotone check",
-      "text": "Sum t//time[i]."
-    },
-    {
-      "name": "Binary search",
-      "text": "Log range iterations."
+      "name": "Apply binary search on answer",
+      "text": "Trips completed is monotone in time."
     }
   ]
 }

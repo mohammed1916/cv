@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Graph",
-      "text": "Neighbours i plus or minus arr[i]."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using graph bfs/dfs; this is the baseline to beat."
     },
     {
-      "name": "Visited",
-      "text": "Avoid cycles."
+      "name": "Apply graph bfs/dfs",
+      "text": "Each index has two neighbors, i±arr[i]."
     }
   ]
 }

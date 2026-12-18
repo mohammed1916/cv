@@ -31,12 +31,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all subarrays",
-      "text": "Compute every subarray XOR; cubic-ish."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix xor counting; this is the baseline to beat."
     },
     {
-      "name": "Prefix XOR with trie",
-      "text": "Insert prefixes in a bit trie and count matches incrementally."
+      "name": "Apply prefix xor counting",
+      "text": "A subarray's XOR is the XOR of two prefixes, so counting pairs of prefixes with a target relation works."
+    },
+    {
+      "name": "Refine with pair lookup",
+      "text": "For each prefix, find earlier prefixes whose XOR with it reaches the threshold."
     }
   ]
 }

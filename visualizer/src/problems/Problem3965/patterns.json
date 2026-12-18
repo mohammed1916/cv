@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute per task",
-      "text": "Repeated subtree work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree dp over task finish times; this is the baseline to beat."
     },
     {
-      "name": "Single DFS",
-      "text": "Compute bottom-up once."
+      "name": "Apply tree dp over task finish times",
+      "text": "Finish time of a task depends on its subtree, so a depth-first search computes times bottom-up."
+    },
+    {
+      "name": "Refine with child aggregation",
+      "text": "Combine child finish times with the node's duration."
     }
   ]
 }

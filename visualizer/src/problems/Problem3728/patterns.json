@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stable subarrays with equal boundary and interior sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix sums with hash counts",
-      "text": "Quadratic or better."
+      "name": "Apply stable subarrays with equal boundary and interior sums",
+      "text": "Stability compares boundary values with the interior sum, so prefix sums give the interior quickly."
+    },
+    {
+      "name": "Refine with prefix sums for interior",
+      "text": "Interior sums are differences of prefixes."
     }
   ]
 }

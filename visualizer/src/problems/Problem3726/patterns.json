@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build by repeated arithmetic",
-      "text": "Fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using remove zeros from a number; this is the baseline to beat."
     },
     {
-      "name": "Filter the digit string",
-      "text": "Linear."
+      "name": "Apply remove zeros from a number",
+      "text": "Digits equal to zero are skipped and the rest are joined."
+    },
+    {
+      "name": "Refine with digit filter",
+      "text": "Keep only non-zero digits."
     }
   ]
 }

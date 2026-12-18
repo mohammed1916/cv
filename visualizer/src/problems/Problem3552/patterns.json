@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all jump sequences",
-      "text": "Exponential without pruning."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shortest path with teleport cells; this is the baseline to beat."
     },
     {
-      "name": "Breadth-first search with visited cells",
-      "text": "Each cell is expanded once; linear in cells plus teleports."
+      "name": "Apply shortest path with teleport cells",
+      "text": "Moves between cells cost one step, and special cells let the walker jump, so breadth-first search covers both."
+    },
+    {
+      "name": "Refine with teleport edges",
+      "text": "Connect each teleport cell to all cells sharing its label."
     }
   ]
 }

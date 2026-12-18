@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Check all pairs",
-      "text": "Comparing every pair is quadratic."
-    },
-    {
       "name": "Bucket by key",
       "text": "Grouping by digit sum restricts pairing to same-key numbers."
     },

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Add one at a time",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using ceiling division; this is the baseline to beat."
     },
     {
-      "name": "Divide the gap",
-      "text": "Constant time."
+      "name": "Apply ceiling division",
+      "text": "Gap divided by limit, rounded up."
     }
   ]
 }

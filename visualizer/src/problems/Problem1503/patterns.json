@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate collisions",
-      "text": "Tedious."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using collisions as pass-through; this is the baseline to beat."
     },
     {
-      "name": "Ignore collisions",
-      "text": "Answer is the farthest walk to an edge."
+      "name": "Apply collisions as pass-through",
+      "text": "Swapping ants is equivalent to passing."
     }
   ]
 }

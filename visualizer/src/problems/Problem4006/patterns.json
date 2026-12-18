@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recheck each prefix",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting valid prefixes; this is the baseline to beat."
     },
     {
-      "name": "Running counts",
-      "text": "Linear."
+      "name": "Apply counting valid prefixes",
+      "text": "Prefixes that satisfy a rule are counted by scanning with running counts."
+    },
+    {
+      "name": "Refine with prefix sums",
+      "text": "Store running totals of counts."
     }
   ]
 }

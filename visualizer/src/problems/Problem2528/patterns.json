@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try placements",
-      "text": "Distributing stations exhaustively is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on the answer; this is the baseline to beat."
     },
     {
-      "name": "Greedy check",
-      "text": "A linear sweep with a difference array verifies each candidate."
+      "name": "Apply binary search on the answer",
+      "text": "Search for the largest minimum power achievable with the extra stations."
     }
   ]
 }

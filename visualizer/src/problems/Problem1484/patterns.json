@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Distinct per date",
-      "text": "Remove duplicates."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using group with string aggregation; this is the baseline to beat."
     },
     {
-      "name": "Aggregate",
-      "text": "Count and join names in order."
+      "name": "Apply group with string aggregation",
+      "text": "Count distinct products and concatenate them sorted."
     }
   ]
 }

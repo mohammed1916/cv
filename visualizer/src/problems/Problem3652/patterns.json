@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute each window",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stock strategy by prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix sums with a sliding window",
-      "text": "Linear."
+      "name": "Apply stock strategy by prefix sums",
+      "text": "Each day's profit depends on a strategy value, so prefix sums of profit and of the modified profit give any window quickly."
+    },
+    {
+      "name": "Refine with window best",
+      "text": "Choose a window of days that maximises profit."
     }
   ]
 }

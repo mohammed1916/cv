@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Chebyshev",
-      "text": "Diagonal moves cover both axes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using chebyshev distance; this is the baseline to beat."
     },
     {
-      "name": "Sum legs",
-      "text": "Add max differences."
+      "name": "Apply chebyshev distance",
+      "text": "With diagonal moves the time between points is max(|dx|,|dy|)."
     }
   ]
 }

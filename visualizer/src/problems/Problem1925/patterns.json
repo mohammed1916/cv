@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using enumerate pairs; this is the baseline to beat."
     },
     {
-      "name": "Pair loop plus sqrt",
-      "text": "Quadratic."
+      "name": "Apply enumerate pairs",
+      "text": "Check whether a*a+b*b is a perfect square within range."
     }
   ]
 }

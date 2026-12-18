@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Interval DP",
-      "text": "Fill costs by range."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using interval dp; this is the baseline to beat."
     },
     {
-      "name": "LPS shortcut",
-      "text": "Subtract the LPS."
+      "name": "Apply interval dp",
+      "text": "Cost of making s[i..j] a palindrome."
+    },
+    {
+      "name": "Refine with palindrome gap",
+      "text": "Insertions equal length minus the longest palindromic subsequence."
     }
   ]
 }

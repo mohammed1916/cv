@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Trial divisors",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using euclid gcd; this is the baseline to beat."
     },
     {
-      "name": "Euclid",
-      "text": "Logarithmic."
+      "name": "Apply euclid gcd",
+      "text": "Compute gcd of the min and max."
     }
   ]
 }

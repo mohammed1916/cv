@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate pointer",
-      "text": "Walk with direction flips."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using column snake fill; this is the baseline to beat."
     },
     {
-      "name": "Direct formula",
-      "text": "Map each index to its cell in O(1)."
+      "name": "Apply column snake fill",
+      "text": "Alternate down and up columns."
     }
   ]
 }

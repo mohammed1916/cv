@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Try deleting each",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sliding window with budget; this is the baseline to beat."
     },
     {
-      "name": "Window",
-      "text": "Shrink when two zeros; answer is length minus one."
+      "name": "Apply sliding window with budget",
+      "text": "Allow at most one zero in the window."
     }
   ]
 }

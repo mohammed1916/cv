@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all value pairs",
-      "text": "Too many."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency counting; this is the baseline to beat."
     },
     {
-      "name": "Most frequent per side",
-      "text": "Works unless both are equal."
+      "name": "Apply frequency counting",
+      "text": "Count values at even and at odd indices separately."
     },
     {
-      "name": "Second best fallback",
-      "text": "Handles the collision case."
+      "name": "Refine with top two per side",
+      "text": "Keep best and second best to resolve conflicts."
     }
   ]
 }

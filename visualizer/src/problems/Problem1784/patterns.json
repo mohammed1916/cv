@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Count segments",
-      "text": "Works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pattern detection; this is the baseline to beat."
     },
     {
-      "name": "Look for '01'",
-      "text": "Single substring check."
+      "name": "Apply pattern detection",
+      "text": "More than one segment exists iff '01' appears."
     }
   ]
 }

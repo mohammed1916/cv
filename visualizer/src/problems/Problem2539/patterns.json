@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsequences",
-      "text": "Listing subsequences is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency counts; this is the baseline to beat."
     },
     {
-      "name": "Binomials",
-      "text": "Summing over frequencies with combinatorics is polynomial."
+      "name": "Apply frequency counts",
+      "text": "Count each letter's occurrences."
     }
   ]
 }

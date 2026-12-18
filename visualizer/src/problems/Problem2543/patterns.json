@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "BFS",
-      "text": "The state space is unbounded."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reverse operations; this is the baseline to beat."
     },
     {
-      "name": "GCD test",
-      "text": "One gcd computation answers it."
+      "name": "Apply reverse operations",
+      "text": "Work backward from the target to the start."
     }
   ]
 }

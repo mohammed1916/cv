@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Clone structure",
-      "text": "Copy left/right first."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using old-to-new map; this is the baseline to beat."
     },
     {
-      "name": "Fix random",
-      "text": "Look up copies in the map."
+      "name": "Apply old-to-new map",
+      "text": "Map each original node to its copy, then wire pointers."
     }
   ]
 }

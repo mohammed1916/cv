@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Test each index for primality",
-      "text": "Slow for many indices."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using split by index parity of primes; this is the baseline to beat."
     },
     {
-      "name": "Sieve then sum",
-      "text": "Linear."
+      "name": "Apply split by index parity of primes",
+      "text": "Elements at prime indices go to one array and the rest to another, so the sums come from a prime sieve."
+    },
+    {
+      "name": "Refine with prime index sieve",
+      "text": "Mark prime indices up to the length."
     }
   ]
 }

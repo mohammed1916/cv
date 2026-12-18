@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all combinations",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using equalising binary strings by flips and swaps; this is the baseline to beat."
     },
     {
-      "name": "Pair greedy",
-      "text": "Linear."
+      "name": "Apply equalising binary strings by flips and swaps",
+      "text": "Mismatches are fixed by flips or pairwise swaps, and the cheaper option per pair decides cost."
+    },
+    {
+      "name": "Refine with pair mismatches",
+      "text": "Pair positions where the strings differ in opposite ways."
     }
   ]
 }

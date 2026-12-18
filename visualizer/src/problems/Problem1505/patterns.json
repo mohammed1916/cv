@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate swaps",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy digit selection; this is the baseline to beat."
     },
     {
-      "name": "Greedy pick",
-      "text": "Smallest reachable digit first."
+      "name": "Apply greedy digit selection",
+      "text": "Pick the smallest digit reachable within remaining swaps."
     },
     {
-      "name": "Fenwick tree",
-      "text": "Fast cost updates."
+      "name": "Refine with fenwick shift tracking",
+      "text": "Count earlier-removed positions to get real cost."
     }
   ]
 }

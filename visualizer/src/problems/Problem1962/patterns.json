@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan for max each time",
-      "text": "O(nk)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy max heap; this is the baseline to beat."
     },
     {
-      "name": "Max heap",
-      "text": "O(k log n)."
+      "name": "Apply greedy max heap",
+      "text": "Always halve the current largest pile."
     }
   ]
 }

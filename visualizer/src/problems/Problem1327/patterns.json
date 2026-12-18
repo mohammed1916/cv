@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Date filter",
-      "text": "Restrict the month."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using date filter; this is the baseline to beat."
     },
     {
-      "name": "Having",
-      "text": "Keep large totals."
+      "name": "Apply date filter",
+      "text": "Keep only the orders placed inside the requested month before aggregating."
     }
   ]
 }

@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "O(n^2) DP",
-      "text": "Try every previous cut."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using partition dp; this is the baseline to beat."
     },
     {
-      "name": "Prefix port changes",
-      "text": "Cost of a segment in O(1)."
+      "name": "Apply partition dp",
+      "text": "dp[i] best trips for first i boxes."
     },
     {
-      "name": "Deque optimisation",
-      "text": "Sliding minimum over valid starts."
+      "name": "Refine with monotonic deque",
+      "text": "Keep best window start."
     }
   ]
 }

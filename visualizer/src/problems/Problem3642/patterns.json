@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Separate queries",
-      "text": "Compute positives and negatives in separate subqueries, then intersect."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using filter by polarity of opinions; this is the baseline to beat."
     },
     {
-      "name": "One grouped pass",
-      "text": "Group once with conditional sums."
+      "name": "Apply filter by polarity of opinions",
+      "text": "Books are polarized when they have both strong positive and negative reviews, which a grouped condition checks."
+    },
+    {
+      "name": "Refine with conditional aggregation",
+      "text": "Use CASE inside grouped counts to test both sides."
     }
   ]
 }

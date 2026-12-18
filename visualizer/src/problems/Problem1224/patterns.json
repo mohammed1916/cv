@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Track counts",
-      "text": "Maintain frequency maps."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count of counts; this is the baseline to beat."
     },
     {
-      "name": "Valid shapes",
-      "text": "Check the few valid patterns at each prefix."
+      "name": "Apply count of counts",
+      "text": "Maintain value counts and how many values have each count."
+    },
+    {
+      "name": "Refine with count of counts",
+      "text": "Track how many values have each frequency."
     }
   ]
 }

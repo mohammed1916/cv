@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Palindrome check",
-      "text": "Answer 1 if palindrome."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two letters; this is the baseline to beat."
     },
     {
-      "name": "Two letters",
-      "text": "Otherwise remove each letter."
+      "name": "Apply two letters",
+      "text": "With only two letters, removing all of one letter and then all of the other always works, so the answer is at most two."
     }
   ]
 }

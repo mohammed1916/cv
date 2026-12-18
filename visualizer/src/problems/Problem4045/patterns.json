@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using robot groups by sorting; this is the baseline to beat."
     },
     {
-      "name": "Sort and scan",
-      "text": "Linear after sorting."
+      "name": "Apply robot groups by sorting",
+      "text": "Groups of robots are formed by sorting and grouping adjacent values under a rule."
+    },
+    {
+      "name": "Refine with sorted groups",
+      "text": "Scan sorted values for group boundaries."
     }
   ]
 }

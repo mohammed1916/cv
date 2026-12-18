@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate weights",
-      "text": "Exponential in edges."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using depth parity on a tree; this is the baseline to beat."
     },
     {
-      "name": "Depth-based counting",
-      "text": "One traversal then a power formula."
+      "name": "Apply depth parity on a tree",
+      "text": "Edge weight choices depend on the depth of each node, so parity of depth decides valid assignments."
+    },
+    {
+      "name": "Refine with root-based depth",
+      "text": "Compute each node's depth with a traversal from the root."
     }
   ]
 }

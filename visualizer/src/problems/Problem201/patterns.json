@@ -18,7 +18,8 @@
       "subpatterns": [
         {
           "name": "Brian Kernighan variant",
-          "text": "Repeatedly clearing the lowest set bit of the right end until it is not above the left end gives the same prefix."
+          "text": "Repeatedly clearing the lowest set bit of the right end until it is not above the left end gives the same prefix.",
+          "subpatterns": []
         }
       ]
     }

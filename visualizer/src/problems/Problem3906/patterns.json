@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths and numbers",
-      "text": "Expensive."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count good integers on a grid path; this is the baseline to beat."
     },
     {
-      "name": "Digit DP over path states",
-      "text": "Polynomial."
+      "name": "Apply count good integers on a grid path",
+      "text": "The path's digits form integers, so digit DP tracks the value within bounds along directions."
+    },
+    {
+      "name": "Refine with digit dp along a path",
+      "text": "Track position on the path and the digits so far."
     }
   ]
 }

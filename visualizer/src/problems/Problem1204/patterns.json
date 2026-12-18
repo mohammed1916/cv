@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Running total",
-      "text": "Accumulate weight by turn."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using running total window; this is the baseline to beat."
     },
     {
-      "name": "Last fit",
-      "text": "Keep the last person within the limit."
+      "name": "Apply running total window",
+      "text": "Compute cumulative weight in boarding order with a window sum."
     }
   ]
 }

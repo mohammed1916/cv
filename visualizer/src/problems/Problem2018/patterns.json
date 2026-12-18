@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Check all positions",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using segment scan; this is the baseline to beat."
     },
     {
-      "name": "Slot matching",
-      "text": "Both directions."
+      "name": "Apply segment scan",
+      "text": "Check each maximal slot."
     }
   ]
 }

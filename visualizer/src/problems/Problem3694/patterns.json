@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every removal and simulate",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reachable points after removing a substring; this is the baseline to beat."
     },
     {
-      "name": "Prefix and suffix positions",
-      "text": "Quadratic or better."
+      "name": "Apply reachable points after removing a substring",
+      "text": "Removing a substring removes moves, so the reachable set is the set of endpoints from the remaining moves."
+    },
+    {
+      "name": "Refine with prefix and suffix positions",
+      "text": "Positions before and after the removed part combine."
     }
   ]
 }

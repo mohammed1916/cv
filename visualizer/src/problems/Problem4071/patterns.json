@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute costs",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dialling with prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix sums",
-      "text": "Linear."
+      "name": "Apply dialling with prefix sums",
+      "text": "Like the first version, circular distances summed by prefix totals over a longer input."
+    },
+    {
+      "name": "Refine with prefix totals",
+      "text": "Accumulate costs with prefix sums."
     }
   ]
 }

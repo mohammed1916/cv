@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subarrays with a majority of target; this is the baseline to beat."
     },
     {
-      "name": "Prefix sums with counts",
-      "text": "n log n or linear."
+      "name": "Apply subarrays with a majority of target",
+      "text": "A majority means more than half the entries equal target, so counts become +1 and -1 and prefix sums decide."
+    },
+    {
+      "name": "Refine with map target to plus one",
+      "text": "Replace equal values by +1 and others by -1."
     }
   ]
 }

@@ -18,7 +18,8 @@
       "subpatterns": [
         {
           "name": "Overflow-free variant",
-          "text": "XOR never overflows, which makes it safer than summation in fixed-width languages."
+          "text": "XOR never overflows, which makes it safer than summation in fixed-width languages.",
+          "subpatterns": []
         }
       ]
     }

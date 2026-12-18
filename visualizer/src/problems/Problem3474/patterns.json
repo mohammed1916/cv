@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all strings",
-      "text": "Enumerating candidate strings is exponential."
-    },
-    {
       "name": "Place forced copies",
       "text": "Writing the true windows first settles most characters and detects contradictions."
     },

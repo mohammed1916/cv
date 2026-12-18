@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using min and max; this is the baseline to beat."
     },
     {
-      "name": "Global extremes",
-      "text": "One pass to find them, one to count."
+      "name": "Apply min and max",
+      "text": "An element counts unless it equals the minimum or maximum."
     }
   ]
 }

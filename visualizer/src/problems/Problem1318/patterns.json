@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Per bit",
-      "text": "Compare a, b and c."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using per-bit analysis; this is the baseline to beat."
     },
     {
-      "name": "Cost rules",
-      "text": "Count flips."
+      "name": "Apply per-bit analysis",
+      "text": "Look at each bit of a, b, c independently."
     }
   ]
 }

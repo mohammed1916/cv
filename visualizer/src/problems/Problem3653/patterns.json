@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Apply each query directly",
-      "text": "Queries times range length."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using range multiplication on xor; this is the baseline to beat."
     },
     {
-      "name": "Difference arrays for updates",
-      "text": "Faster updates in batches."
+      "name": "Apply range multiplication on xor",
+      "text": "Multiplying a range of values by a factor modulo a prime changes each element, so updates are applied per element."
+    },
+    {
+      "name": "Refine with per-index operations",
+      "text": "Apply each query to its indices in order."
     }
   ]
 }

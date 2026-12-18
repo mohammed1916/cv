@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shadow pairs with a monotonic stack; this is the baseline to beat."
     },
     {
-      "name": "Monotonic stack",
-      "text": "Linear."
+      "name": "Apply shadow pairs with a monotonic stack",
+      "text": "Counting shadow pairs uses next greater or smaller values from a monotonic stack."
+    },
+    {
+      "name": "Refine with next greater",
+      "text": "Find the next larger value for each position."
     }
   ]
 }

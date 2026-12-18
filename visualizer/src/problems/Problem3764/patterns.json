@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all rows",
-      "text": "Compare every pair of rows; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pair counting on a table; this is the baseline to beat."
     },
     {
-      "name": "Self join with counting",
-      "text": "Join once, group, and rank."
+      "name": "Apply pair counting on a table",
+      "text": "Course pairs are formed by self-joining the enrollments and counting."
+    },
+    {
+      "name": "Refine with ordered pairs",
+      "text": "Use one orientation to avoid double counting."
     }
   ]
 }

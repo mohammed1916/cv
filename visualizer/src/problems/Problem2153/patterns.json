@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Count arrivals per interval",
-      "text": "Group passengers between consecutive buses."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sql window ordering; this is the baseline to beat."
     },
     {
-      "name": "Carry leftovers",
-      "text": "A recursive CTE or running state passes unboarded passengers to the next bus."
+      "name": "Apply sql window ordering",
+      "text": "Order buses by arrival and carry waiting passengers forward."
     }
   ]
 }

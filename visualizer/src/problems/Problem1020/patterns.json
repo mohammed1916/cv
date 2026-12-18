@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Search",
-      "text": "Count enclaves."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using border flood; this is the baseline to beat."
     },
     {
-      "name": "Flood border",
-      "text": "Remove reachable."
+      "name": "Apply border flood",
+      "text": "Erase land reachable from the boundary."
     }
   ]
 }

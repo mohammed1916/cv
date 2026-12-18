@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Rebuild grid each shift",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using cyclic shifts of rows and columns; this is the baseline to beat."
     },
     {
-      "name": "Index mapping",
-      "text": "Direct."
+      "name": "Apply cyclic shifts of rows and columns",
+      "text": "Shifting rows and columns cyclically is index arithmetic on the grid."
+    },
+    {
+      "name": "Refine with modular indices",
+      "text": "Map positions with modulo."
     }
   ]
 }

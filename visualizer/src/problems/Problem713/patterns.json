@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Checking every product is quadratic."
-    },
-    {
       "name": "Sliding window",
       "text": "Positive values let the window shrink from the left monotonically, giving a linear pass."
     },

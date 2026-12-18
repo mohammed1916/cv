@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Select all rows",
-      "text": "Returns too much."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sql filtering; this is the baseline to beat."
     },
     {
-      "name": "Add AND filter",
-      "text": "Keeps only rows meeting both flags."
+      "name": "Apply sql filtering",
+      "text": "Select rows satisfying two flag conditions together."
     }
   ]
 }

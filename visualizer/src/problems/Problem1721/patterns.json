@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Count length",
-      "text": "Two passes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two pointers k apart; this is the baseline to beat."
     },
     {
-      "name": "Offset pointers",
-      "text": "One pass."
+      "name": "Apply two pointers k apart",
+      "text": "Find k-th from start and end in one pass."
     }
   ]
 }

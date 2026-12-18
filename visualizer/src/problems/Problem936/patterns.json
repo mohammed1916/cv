@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Forward",
-      "text": "Stamping."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reverse process; this is the baseline to beat."
     },
     {
-      "name": "Reverse",
-      "text": "Undo stamps."
+      "name": "Apply reverse process",
+      "text": "Undo stamps that fully match on the current target."
     }
   ]
 }

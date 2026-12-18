@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using majority subarrays, larger input; this is the baseline to beat."
     },
     {
-      "name": "Fenwick tree counts",
-      "text": "n log n."
+      "name": "Apply majority subarrays, larger input",
+      "text": "The larger version uses the same plus-minus transform with a faster counting structure."
+    },
+    {
+      "name": "Refine with balance counting structure",
+      "text": "Count prefix balances with a Fenwick tree."
     }
   ]
 }

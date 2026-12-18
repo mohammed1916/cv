@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Interval DP",
-      "text": "Remove ranges separately."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using interval dp; this is the baseline to beat."
     },
     {
-      "name": "Merge equal ends",
-      "text": "Reuse removals."
+      "name": "Apply interval dp",
+      "text": "dp over subarrays: remove the left element alone or pair it with an equal element later."
+    },
+    {
+      "name": "Refine with shared removal",
+      "text": "Equal ends can be removed together with the middle."
     }
   ]
 }

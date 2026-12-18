@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each apex",
-      "text": "Cubic or worse."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using grid dp; this is the baseline to beat."
     },
     {
-      "name": "DP heights",
-      "text": "Min of three below plus one."
+      "name": "Apply grid dp",
+      "text": "Height of the pyramid at a cell depends on cells below."
     },
     {
-      "name": "Flip for inverse",
-      "text": "Reuse the same DP."
+      "name": "Refine with two directions",
+      "text": "Repeat on the flipped grid for inverse pyramids."
     }
   ]
 }

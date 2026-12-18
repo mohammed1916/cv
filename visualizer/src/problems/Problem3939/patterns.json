@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsets",
-      "text": "Try all subsets; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree subsets without adjacency; this is the baseline to beat."
     },
     {
-      "name": "Tree DP",
-      "text": "Combine child results with two states."
+      "name": "Apply tree subsets without adjacency",
+      "text": "Choosing nodes with no parent-child pair is a tree DP with a take or skip state."
+    },
+    {
+      "name": "Refine with take or skip per node",
+      "text": "Track the best count with and without the node."
     }
   ]
 }

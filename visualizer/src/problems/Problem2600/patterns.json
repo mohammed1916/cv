@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Build the bag",
-      "text": "Materialising all items is unnecessary."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy by value; this is the baseline to beat."
     },
     {
-      "name": "Formula",
-      "text": "Clamped counts give the sum in O(1)."
+      "name": "Apply greedy by value",
+      "text": "Take ones first, then zeros, then negative ones."
     }
   ]
 }

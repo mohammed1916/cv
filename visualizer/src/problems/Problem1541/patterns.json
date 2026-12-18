@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Stack",
-      "text": "Works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using balance counter; this is the baseline to beat."
     },
     {
-      "name": "Counter",
-      "text": "Fix odd needs."
+      "name": "Apply balance counter",
+      "text": "Each '(' needs two ')'."
     }
   ]
 }

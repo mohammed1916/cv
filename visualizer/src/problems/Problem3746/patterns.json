@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Repeated removal",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using balanced removals with a stack; this is the baseline to beat."
     },
     {
-      "name": "Stack scan",
-      "text": "Linear."
+      "name": "Apply balanced removals with a stack",
+      "text": "Removing balanced pairs of a and b reduces the string, and a stack counts what remains."
+    },
+    {
+      "name": "Refine with stack cancellation",
+      "text": "Cancel an a against a matching b on the stack."
     }
   ]
 }

@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Convert to integers",
-      "text": "Big numbers are slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using string number comparison; this is the baseline to beat."
     },
     {
-      "name": "Custom compare sort",
-      "text": "Correct."
-    },
-    {
-      "name": "Heap selection",
-      "text": "Avoids full sort."
+      "name": "Apply string number comparison",
+      "text": "Compare by length then lexicographically."
     }
   ]
 }

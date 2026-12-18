@@ -20,16 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "Count all paths",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dijkstra; this is the baseline to beat."
     },
     {
-      "name": "Distances first",
-      "text": "Defines restricted moves."
-    },
-    {
-      "name": "DP in distance order",
-      "text": "Each node counted once."
+      "name": "Apply dijkstra",
+      "text": "Distances from the last node."
     }
   ]
 }

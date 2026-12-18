@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count visits",
-      "text": "Per user and visit."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count per visit; this is the baseline to beat."
     },
     {
-      "name": "Fill zeros",
-      "text": "Generate a full range."
+      "name": "Apply count per visit",
+      "text": "Count how many transactions each user made on each visit, including visits with none."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All substrings",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using run scan; this is the baseline to beat."
     },
     {
-      "name": "Scan",
-      "text": "Linear."
+      "name": "Apply run scan",
+      "text": "Track vowel order."
     }
   ]
 }

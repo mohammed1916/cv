@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate all colourings",
-      "text": "Count every colouring; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting with recurrence; this is the baseline to beat."
     },
     {
-      "name": "Recurrence",
-      "text": "Build counts from smaller sizes."
+      "name": "Apply counting with recurrence",
+      "text": "Ways to paint sheets follow a recurrence over the number of sheets and colours."
+    },
+    {
+      "name": "Refine with modular counting",
+      "text": "Reduce counts modulo the required value."
     }
   ]
 }

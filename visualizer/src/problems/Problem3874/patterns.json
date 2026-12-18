@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Test each subarray shape; cubic-ish."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using peak structure over a range; this is the baseline to beat."
     },
     {
-      "name": "Peak runs",
-      "text": "Use run boundaries to count valid subarrays in linear time."
+      "name": "Apply peak structure over a range",
+      "text": "A valid subarray has exactly one peak, so the shape is up then down with one maximum."
+    },
+    {
+      "name": "Refine with peak counting",
+      "text": "Count peaks in each window and keep windows with exactly one."
     }
   ]
 }

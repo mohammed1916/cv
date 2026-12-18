@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Range join",
-      "text": "Match prices to dates."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using range join; this is the baseline to beat."
     },
     {
-      "name": "Weighted average",
-      "text": "Divide revenue by units."
+      "name": "Apply range join",
+      "text": "Match each sale to the price row whose date window contains it."
     }
   ]
 }

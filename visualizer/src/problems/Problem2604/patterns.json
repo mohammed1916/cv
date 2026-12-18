@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Assign grains exhaustively",
-      "text": "Trying assignments is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on time; this is the baseline to beat."
     },
     {
-      "name": "Binary search",
-      "text": "Search the minimal time."
-    },
-    {
-      "name": "Greedy check",
-      "text": "Sorted hens and grains are covered in O(n + m) per check."
+      "name": "Apply binary search on time",
+      "text": "If all grains are eaten by time t, any larger t also works."
     }
   ]
 }

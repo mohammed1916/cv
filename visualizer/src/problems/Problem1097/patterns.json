@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "First-login cohort",
-      "text": "Find each player's install date."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using first-login cohort; this is the baseline to beat."
     },
     {
-      "name": "Next-day join",
-      "text": "Left join next-day logins and compute retention per date."
+      "name": "Apply first-login cohort",
+      "text": "Find each player's install date with MIN."
     }
   ]
 }

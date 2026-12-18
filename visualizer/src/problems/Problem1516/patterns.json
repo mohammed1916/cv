@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Find parents",
-      "text": "Locate both nodes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree re-linking; this is the baseline to beat."
     },
     {
-      "name": "Handle cases",
-      "text": "Direct move or descendant fix."
+      "name": "Apply tree re-linking",
+      "text": "Detach and reattach subtrees."
+    },
+    {
+      "name": "Refine with descendant case",
+      "text": "If new parent is in subtree, reattach it first."
     }
   ]
 }

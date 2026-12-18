@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Filter per key",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using hash grouping; this is the baseline to beat."
     },
     {
-      "name": "Single pass map",
-      "text": "O(n) grouping."
+      "name": "Apply hash grouping",
+      "text": "Map each element to its key list."
     }
   ]
 }

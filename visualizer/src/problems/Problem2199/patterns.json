@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Match words",
-      "text": "Pad content with spaces for whole-word LIKE."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using keyword matching join; this is the baseline to beat."
     },
     {
-      "name": "Group results",
-      "text": "Default to ambiguous when none."
+      "name": "Apply keyword matching join",
+      "text": "Join posts to keywords via word-boundary match."
     }
   ]
 }

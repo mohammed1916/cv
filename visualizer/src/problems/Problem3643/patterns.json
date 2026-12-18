@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Copy the block",
-      "text": "Extra memory."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using flipping a submatrix vertically; this is the baseline to beat."
     },
     {
-      "name": "Swap in place",
-      "text": "Linear in block cells."
+      "name": "Apply flipping a submatrix vertically",
+      "text": "Reversing rows inside a square block is index mapping over the block."
+    },
+    {
+      "name": "Refine with row index mapping",
+      "text": "Map each row to its mirror inside the block."
     }
   ]
 }

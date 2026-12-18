@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using earliest finish across two ride types, larger input; this is the baseline to beat."
     },
     {
-      "name": "Sorted prefix minima",
-      "text": "n log n."
+      "name": "Apply earliest finish across two ride types, larger input",
+      "text": "The larger version uses the same pairing idea with prefix minima over sorted starts."
+    },
+    {
+      "name": "Refine with prefix minima",
+      "text": "Keep the best finish among earlier options."
     }
   ]
 }

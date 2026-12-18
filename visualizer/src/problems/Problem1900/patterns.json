@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate all outcomes",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using memoised search over states; this is the baseline to beat."
     },
     {
-      "name": "Memoise states",
-      "text": "Small state space makes search fast."
+      "name": "Apply memoised search over states",
+      "text": "State is player count and the two positions."
+    },
+    {
+      "name": "Refine with symmetry reduction",
+      "text": "Mirror positions to reduce states."
     }
   ]
 }

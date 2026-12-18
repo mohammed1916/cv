@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "String conversion",
-      "text": "Work on the string; fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using check digit condition; this is the baseline to beat."
     },
     {
-      "name": "Digit loop",
-      "text": "Arithmetic only."
+      "name": "Apply check digit condition",
+      "text": "A good integer satisfies a condition on its digits, checked by a simulation."
+    },
+    {
+      "name": "Refine with digit iteration",
+      "text": "Read digits with modulo."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every target",
-      "text": "Test each target value; slower."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum moves to equalise; this is the baseline to beat."
     },
     {
-      "name": "Median with feasibility",
-      "text": "Check the remainder condition, then use the median target."
+      "name": "Apply minimum moves to equalise",
+      "text": "Making all grid values equal requires a common target, and the cost is a sum of distances to it."
+    },
+    {
+      "name": "Refine with median target",
+      "text": "The cost is minimised at the median of the values."
     }
   ]
 }

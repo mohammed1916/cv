@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Brute force",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shadow pairs with an ordered set; this is the baseline to beat."
     },
     {
-      "name": "Ordered set plus stack",
-      "text": "n log n."
+      "name": "Apply shadow pairs with an ordered set",
+      "text": "The larger version needs an ordered structure to count values in a range."
+    },
+    {
+      "name": "Refine with ordered set counting",
+      "text": "Count values in a range with a balanced structure."
     }
   ]
 }

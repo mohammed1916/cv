@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "BFS",
-      "text": "Ignores weights."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dijkstra for max product; this is the baseline to beat."
     },
     {
-      "name": "Max-heap Dijkstra",
-      "text": "Multiplying probabilities is monotone."
+      "name": "Apply dijkstra for max product",
+      "text": "Use max-heap on probability."
     }
   ]
 }

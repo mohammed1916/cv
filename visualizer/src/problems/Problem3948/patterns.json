@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute MEX each step",
-      "text": "Scan after each choice."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy mex construction; this is the baseline to beat."
     },
     {
-      "name": "Set with pointer",
-      "text": "Track the MEX incrementally."
+      "name": "Apply greedy mex construction",
+      "text": "The lexicographically largest MEX array is built by choosing values greedily."
+    },
+    {
+      "name": "Refine with mex tracking",
+      "text": "Track the smallest missing value as the array grows."
     }
   ]
 }

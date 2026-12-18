@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count repeats",
-      "text": "Brute."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using complement counting; this is the baseline to beat."
     },
     {
-      "name": "Complement",
-      "text": "Count distinct digits."
-    },
-    {
-      "name": "Digit DP",
-      "text": "Use mask."
+      "name": "Apply complement counting",
+      "text": "Count numbers with all-distinct digits and subtract."
     }
   ]
 }

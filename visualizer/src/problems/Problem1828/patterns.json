@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Sqrt",
-      "text": "Float."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using distance check; this is the baseline to beat."
     },
     {
-      "name": "Squared",
-      "text": "Exact."
+      "name": "Apply distance check",
+      "text": "Squared distance per point."
     }
   ]
 }

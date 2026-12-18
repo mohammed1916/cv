@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each word",
-      "text": "Test each word against each pattern."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask of word properties; this is the baseline to beat."
     },
     {
-      "name": "Mask counts",
-      "text": "Aggregate masks and count supersets."
+      "name": "Apply bitmask of word properties",
+      "text": "A word's valid occurrences are determined by bits for each property, so counting uses masks."
+    },
+    {
+      "name": "Refine with subset counting",
+      "text": "Count words whose mask contains a given subset."
     }
   ]
 }

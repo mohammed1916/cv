@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Lock and conditions",
-      "text": "Wait when full or empty."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using condition variables; this is the baseline to beat."
     },
     {
-      "name": "Semaphores",
-      "text": "Use permits for capacity and items."
+      "name": "Apply condition variables",
+      "text": "Producers wait while full and consumers wait while empty."
     }
   ]
 }

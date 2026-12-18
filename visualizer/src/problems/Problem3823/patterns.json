@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Rebuild by search",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reverse letters then special characters; this is the baseline to beat."
     },
     {
-      "name": "Two sequences reversed",
-      "text": "Linear."
+      "name": "Apply reverse letters then special characters",
+      "text": "Letters and special characters are reversed separately, so positions are recorded and refilled."
+    },
+    {
+      "name": "Refine with two sequences",
+      "text": "Collect letters and specials in order, reverse each, then place back."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sum per query",
-      "text": "Computing absolute differences per query is O(nq)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sorting and prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix sums plus binary search",
-      "text": "Each query costs O(log n)."
+      "name": "Apply sorting and prefix sums",
+      "text": "Sorted values with prefix sums give the total distance to any target quickly."
     }
   ]
 }

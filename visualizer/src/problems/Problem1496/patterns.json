@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Move step by step."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using visited set; this is the baseline to beat."
     },
     {
-      "name": "Hash coordinates",
-      "text": "Detect revisit in O(1)."
+      "name": "Apply visited set",
+      "text": "Store each coordinate; a repeat means crossing."
     }
   ]
 }

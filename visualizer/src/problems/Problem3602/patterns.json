@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build strings digit by digit",
-      "text": "Linear in digits."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using base conversion and concatenation; this is the baseline to beat."
     },
     {
-      "name": "Library conversion",
-      "text": "Use built-in base conversion."
+      "name": "Apply base conversion and concatenation",
+      "text": "Each value is converted to a base and the two strings are joined."
+    },
+    {
+      "name": "Refine with repeated division",
+      "text": "Digits come from repeated division by the base."
     }
   ]
 }

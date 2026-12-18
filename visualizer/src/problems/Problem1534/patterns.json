@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Check conditions."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using brute triple loop; this is the baseline to beat."
     },
     {
-      "name": "Prune",
-      "text": "Skip k when first condition fails."
+      "name": "Apply brute triple loop",
+      "text": "Small n allows O(n^3)."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using transform key; this is the baseline to beat."
     },
     {
-      "name": "Count keys",
-      "text": "Linear."
+      "name": "Apply transform key",
+      "text": "Use x minus its reverse."
     }
   ]
 }

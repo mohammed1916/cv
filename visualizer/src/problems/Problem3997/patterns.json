@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each subtree",
-      "text": "Repeated work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dominant nodes in a tree; this is the baseline to beat."
     },
     {
-      "name": "Single DFS",
-      "text": "Linear."
+      "name": "Apply dominant nodes in a tree",
+      "text": "A node is dominant when a condition on its subtree holds, checked by tree DP."
+    },
+    {
+      "name": "Refine with subtree values",
+      "text": "Compute subtree summaries."
     }
   ]
 }

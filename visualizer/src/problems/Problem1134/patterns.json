@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count digits",
-      "text": "Find the number of digits."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit count; this is the baseline to beat."
     },
     {
-      "name": "Power sum",
-      "text": "Sum digits raised to that power and compare."
+      "name": "Apply digit count",
+      "text": "Get number of digits first."
     }
   ]
 }

@@ -25,10 +25,6 @@
     {
       "name": "Iterate hats",
       "text": "Process hats and mask the few people."
-    },
-    {
-      "name": "Hat-to-people lists",
-      "text": "Inverted preferences make transitions direct."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Turn control",
-      "text": "Semaphores choose which thread prints next."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using turn-based semaphores; this is the baseline to beat."
     },
     {
-      "name": "Shared counter",
-      "text": "Advance the counter under coordination."
+      "name": "Apply turn-based semaphores",
+      "text": "Each thread waits on its own signal and the controller hands off turns."
     }
   ]
 }

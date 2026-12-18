@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "BFS",
-      "text": "Ignores costs."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dfs exploration; this is the baseline to beat."
     },
     {
-      "name": "Dijkstra after explore",
-      "text": "Correct."
+      "name": "Apply dfs exploration",
+      "text": "Map hidden grid costs."
     }
   ]
 }

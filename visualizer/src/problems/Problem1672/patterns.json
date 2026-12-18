@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Sum rows",
-      "text": "Compute each total."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using row sums and max; this is the baseline to beat."
     },
     {
-      "name": "Track max",
-      "text": "Single pass maximum."
+      "name": "Apply row sums and max",
+      "text": "Sum each row and keep the best."
     }
   ]
 }

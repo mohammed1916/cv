@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all partitions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum cost to partition a binary string; this is the baseline to beat."
     },
     {
-      "name": "Prefix DP",
-      "text": "Quadratic or better."
+      "name": "Apply minimum cost to partition a binary string",
+      "text": "Each segment is either encoded at a cost or split into flat pieces, so DP over prefixes chooses the cheapest."
+    },
+    {
+      "name": "Refine with segment cost choice",
+      "text": "Compare encoding a segment against flat costs."
     }
   ]
 }

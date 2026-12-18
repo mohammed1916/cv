@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Intervals",
-      "text": "Convert taps."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using max reach per start; this is the baseline to beat."
     },
     {
-      "name": "Greedy cover",
-      "text": "Extend with the fewest taps."
+      "name": "Apply max reach per start",
+      "text": "Turn each tap into an interval and keep, for every left end, the furthest point it can reach."
+    },
+    {
+      "name": "Refine with reach array",
+      "text": "Each position stores the furthest coverage starting there."
     }
   ]
 }

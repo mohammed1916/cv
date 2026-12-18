@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate removals one by one",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rearranging by removing distinct values; this is the baseline to beat."
     },
     {
-      "name": "Counting rounds",
-      "text": "Efficient."
+      "name": "Apply rearranging by removing distinct values",
+      "text": "Distinct values are removed in rounds, which a counting and sorting simulation handles."
+    },
+    {
+      "name": "Refine with frequency rounds",
+      "text": "Remove one copy of each distinct value per round."
     }
   ]
 }

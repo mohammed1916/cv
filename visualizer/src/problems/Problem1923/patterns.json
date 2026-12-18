@@ -20,12 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare all subpaths",
-      "text": "Huge."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on length; this is the baseline to beat."
     },
     {
-      "name": "Hash per length",
-      "text": "Linear per check."
+      "name": "Apply binary search on length",
+      "text": "If a length works, shorter ones do."
     }
   ]
 }

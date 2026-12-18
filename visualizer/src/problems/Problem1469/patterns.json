@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Visit nodes",
-      "text": "Any traversal works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree traversal; this is the baseline to beat."
     },
     {
-      "name": "Check child count",
-      "text": "Collect lone children from parents with one child."
+      "name": "Apply tree traversal",
+      "text": "Visit each node and inspect its children."
+    },
+    {
+      "name": "Refine with single-child detection",
+      "text": "Record the child when exactly one exists."
     }
   ]
 }

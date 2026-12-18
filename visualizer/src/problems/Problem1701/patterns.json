@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Track current time."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using timeline simulation; this is the baseline to beat."
     },
     {
-      "name": "Average",
-      "text": "Sum waits, divide."
+      "name": "Apply timeline simulation",
+      "text": "Chef starts at max(arrival, free time)."
     }
   ]
 }

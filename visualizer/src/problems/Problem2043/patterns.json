@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Validate index",
-      "text": "Reject invalid account numbers."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using array state; this is the baseline to beat."
     },
     {
-      "name": "Direct array",
-      "text": "Constant time per operation."
+      "name": "Apply array state",
+      "text": "Validate accounts and balances."
     }
   ]
 }

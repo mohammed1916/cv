@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate permutations",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using next lexicographic permutation above a target; this is the baseline to beat."
     },
     {
-      "name": "Suffix rule with counts",
-      "text": "Linear in letters."
+      "name": "Apply next lexicographic permutation above a target",
+      "text": "The smallest permutation above target is found by the next permutation rule with a suffix search."
+    },
+    {
+      "name": "Refine with suffix search",
+      "text": "Find the longest suffix that can still increase."
     }
   ]
 }

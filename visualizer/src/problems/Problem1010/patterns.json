@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Pairs",
-      "text": "Check all."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using remainder buckets; this is the baseline to beat."
     },
     {
-      "name": "Remainders",
-      "text": "Count buckets."
+      "name": "Apply remainder buckets",
+      "text": "Count earlier remainders and pair with the complementary remainder."
     }
   ]
 }

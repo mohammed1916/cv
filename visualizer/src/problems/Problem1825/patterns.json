@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort window",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using three multisets; this is the baseline to beat."
     },
     {
-      "name": "Balanced sets",
-      "text": "Log."
+      "name": "Apply three multisets",
+      "text": "Sliding window split into low, middle, high."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Linear",
-      "text": "O(n)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on missing count; this is the baseline to beat."
     },
     {
-      "name": "Binary search",
-      "text": "Find boundary."
+      "name": "Apply binary search on missing count",
+      "text": "arr[i]-i-1 missing before i."
     }
   ]
 }

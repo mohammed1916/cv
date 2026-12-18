@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build each path string",
-      "text": "Linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using palindromic path queries in a tree; this is the baseline to beat."
     },
     {
-      "name": "Hash and LCA",
-      "text": "Logarithmic per query."
+      "name": "Apply palindromic path queries in a tree",
+      "text": "A path string is a palindrome when its characters match from both ends, so hashes of path strings from the root answer queries."
+    },
+    {
+      "name": "Refine with root path hashes",
+      "text": "Store hashes of strings from the root in both directions."
     }
   ]
 }

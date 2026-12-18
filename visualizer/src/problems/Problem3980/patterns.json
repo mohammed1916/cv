@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all sequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum operations on a binary string; this is the baseline to beat."
     },
     {
-      "name": "Greedy scan",
-      "text": "Linear."
+      "name": "Apply minimum operations on a binary string",
+      "text": "Transforming a binary string uses greedy changes at the first mismatch."
+    },
+    {
+      "name": "Refine with mismatch count",
+      "text": "Count positions that differ from the target."
     }
   ]
 }

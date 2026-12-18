@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Find cycle",
-      "text": "Peel leaves."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using leaf peeling; this is the baseline to beat."
     },
     {
-      "name": "Distances",
-      "text": "BFS outward."
+      "name": "Apply leaf peeling",
+      "text": "Remove degree-1 nodes until only the cycle remains."
     }
   ]
 }

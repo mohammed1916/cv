@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Search per query",
-      "text": "Scan outward per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using left and right sweeps; this is the baseline to beat."
     },
     {
-      "name": "Precomputed sweeps",
-      "text": "Left and right passes give nearest colours."
+      "name": "Apply left and right sweeps",
+      "text": "Precompute the nearest index of each color from both directions."
     }
   ]
 }

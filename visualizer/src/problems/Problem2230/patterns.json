@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Filter",
-      "text": "Range."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using filtered selection; this is the baseline to beat."
     },
     {
-      "name": "Distinct ordered",
-      "text": "Sort ids."
+      "name": "Apply filtered selection",
+      "text": "Distinct users meeting date and amount."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every split",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using split point with monotone parts; this is the baseline to beat."
     },
     {
-      "name": "Prefix and suffix monotone runs",
-      "text": "Linear."
+      "name": "Apply split point with monotone parts",
+      "text": "The left part must increase and the right must decrease, so prefix and suffix monotonicity define the valid splits."
+    },
+    {
+      "name": "Refine with increasing prefix and suffix runs",
+      "text": "Measure how far each side stays monotone."
     }
   ]
 }

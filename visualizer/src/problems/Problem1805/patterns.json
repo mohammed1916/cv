@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Parse as numbers",
-      "text": "Overflows."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tokenise and normalise; this is the baseline to beat."
     },
     {
-      "name": "Strings",
-      "text": "Safe."
+      "name": "Apply tokenise and normalise",
+      "text": "Strip leading zeros, store in a set."
     }
   ]
 }

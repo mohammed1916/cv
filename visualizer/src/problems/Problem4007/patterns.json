@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Pairwise differences",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using widest fence by sorting and counting; this is the baseline to beat."
     },
     {
-      "name": "Sort and scan",
-      "text": "Linear after sorting."
+      "name": "Apply widest fence by sorting and counting",
+      "text": "The widest fence is the largest gap among sorted values, found by sorting then scanning."
+    },
+    {
+      "name": "Refine with gap computation",
+      "text": "Difference between adjacent sorted values."
     }
   ]
 }

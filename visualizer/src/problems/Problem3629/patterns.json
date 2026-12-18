@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prime teleportation shortest jumps; this is the baseline to beat."
     },
     {
-      "name": "BFS over indices and prime groups",
-      "text": "Linear in factors."
+      "name": "Apply prime teleportation shortest jumps",
+      "text": "Jumps include teleports between indices sharing a prime factor, so a breadth-first search over prime groups applies."
+    },
+    {
+      "name": "Refine with prime to index lists",
+      "text": "Group indices by their prime factors."
     }
   ]
 }

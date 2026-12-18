@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Minimax",
-      "text": "Cycles break it."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using game dp; this is the baseline to beat."
     },
     {
-      "name": "Memoised with turn cap",
-      "text": "Terminating search."
+      "name": "Apply game dp",
+      "text": "Win/lose states by turn and positions."
     },
     {
-      "name": "Retrograde BFS",
-      "text": "Exact solution."
+      "name": "Refine with move limit",
+      "text": "Bound turns to break cycles."
     }
   ]
 }

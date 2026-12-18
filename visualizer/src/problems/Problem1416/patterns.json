@@ -23,10 +23,6 @@
       "text": "Splitting at every position recomputes suffixes."
     },
     {
-      "name": "Suffix DP",
-      "text": "Store ways from each index."
-    },
-    {
       "name": "Bounded length",
       "text": "Stop extending once the number exceeds k."
     }

@@ -25,12 +25,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan each query",
-      "text": "Counting per query is linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using positions per value; this is the baseline to beat."
     },
     {
-      "name": "Random candidates",
-      "text": "Sample positions and verify with binary search on positions."
+      "name": "Apply positions per value",
+      "text": "Store sorted index lists per value; binary search counts occurrences in a range."
+    },
+    {
+      "name": "Refine with candidate verification",
+      "text": "A majority candidate is checked by counting in its position list."
     }
   ]
 }

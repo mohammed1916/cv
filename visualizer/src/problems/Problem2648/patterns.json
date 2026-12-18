@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Array of values",
-      "text": "Precompute."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using generators; this is the baseline to beat."
     },
     {
-      "name": "Generator",
-      "text": "Infinite lazy sequence."
+      "name": "Apply generators",
+      "text": "Yield values lazily."
     }
   ]
 }

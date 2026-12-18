@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Gaps and islands",
-      "text": "Group consecutive dates."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using gaps and islands; this is the baseline to beat."
     },
     {
-      "name": "Union",
-      "text": "Combine both states and order."
+      "name": "Apply gaps and islands",
+      "text": "Date minus row number is constant within a run of consecutive dates."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Collect and sort",
-      "text": "Extra space."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using top-two tracking; this is the baseline to beat."
     },
     {
-      "name": "Two variables",
-      "text": "One pass."
+      "name": "Apply top-two tracking",
+      "text": "Keep largest and second largest distinct digits."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all choices",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximising points choosing k tasks; this is the baseline to beat."
     },
     {
-      "name": "Sort by gain and take k",
-      "text": "n log n."
+      "name": "Apply maximising points choosing k tasks",
+      "text": "Each task gives points from one of two techniques, so choosing k tasks is a greedy or DP over differences."
+    },
+    {
+      "name": "Refine with gain from switching",
+      "text": "Compare the two techniques per task."
     }
   ]
 }

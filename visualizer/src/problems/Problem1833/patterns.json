@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "n log n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy cheapest; this is the baseline to beat."
     },
     {
-      "name": "Counting",
-      "text": "Linear."
+      "name": "Apply greedy cheapest",
+      "text": "Counting sort."
     }
   ]
 }

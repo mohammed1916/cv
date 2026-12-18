@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate every step",
-      "text": "Count steps directly."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using simulation; this is the baseline to beat."
     },
     {
-      "name": "Add round trips",
-      "text": "Refill cost is 2*i in one formula."
+      "name": "Apply simulation",
+      "text": "Walk forward, return to refill when the can is short."
+    },
+    {
+      "name": "Refine with round trip cost",
+      "text": "A refill adds twice the distance."
     }
   ]
 }

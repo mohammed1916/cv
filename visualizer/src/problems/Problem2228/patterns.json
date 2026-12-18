@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Order purchases",
-      "text": "Per user by date."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using self-join or window; this is the baseline to beat."
     },
     {
-      "name": "Gap check",
-      "text": "Days <= 7."
+      "name": "Apply self-join or window",
+      "text": "Compare consecutive purchases with LAG."
     }
   ]
 }

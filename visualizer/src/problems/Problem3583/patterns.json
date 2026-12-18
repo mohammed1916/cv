@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting triplets with doubling chain; this is the baseline to beat."
     },
     {
-      "name": "Frequency map per middle",
-      "text": "Linear with prefix and suffix counts."
+      "name": "Apply counting triplets with doubling chain",
+      "text": "Each middle value fixes the outer values, so counting uses frequency maps."
+    },
+    {
+      "name": "Refine with frequency of values",
+      "text": "Count occurrences of each value to multiply counts."
     }
   ]
 }

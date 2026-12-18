@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count digits",
-      "text": "Measure length."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit count; this is the baseline to beat."
     },
     {
-      "name": "Filter",
-      "text": "Keep even lengths."
+      "name": "Apply digit count",
+      "text": "Count digits by division or string length."
     }
   ]
 }

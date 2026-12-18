@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Test primality repeatedly",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using alternating prime array with greedy changes; this is the baseline to beat."
     },
     {
-      "name": "Sieve with greedy changes",
-      "text": "Linear."
+      "name": "Apply alternating prime array with greedy changes",
+      "text": "Positions alternate between prime and composite-like rules, so greedy changes at mismatches reach the target."
+    },
+    {
+      "name": "Refine with next prime search",
+      "text": "Find the nearest prime for each position."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Call immediately",
-      "text": "Calls every time."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using timer reset; this is the baseline to beat."
     },
     {
-      "name": "Debounce",
-      "text": "Delay and cancel previous calls."
+      "name": "Apply timer reset",
+      "text": "Clear the previous timeout on each call."
     }
   ]
 }

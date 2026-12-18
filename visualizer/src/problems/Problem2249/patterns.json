@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Box scan",
-      "text": "Test distance squared."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bounded enumeration; this is the baseline to beat."
+    },
+    {
+      "name": "Apply bounded enumeration",
+      "text": "Check each lattice point in the bounding box."
     }
   ]
 }

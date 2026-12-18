@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Explore paths."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using row dp; this is the baseline to beat."
     },
     {
-      "name": "DP",
-      "text": "Row by row."
+      "name": "Apply row dp",
+      "text": "Each cell adds the best of three above."
     }
   ]
 }

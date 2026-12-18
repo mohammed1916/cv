@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare with all values",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using valid elements by a neighbour rule; this is the baseline to beat."
     },
     {
-      "name": "Neighbour scan",
-      "text": "Linear."
+      "name": "Apply valid elements by a neighbour rule",
+      "text": "An element is valid when it exceeds neighbours or meets a condition, checked by a single scan."
+    },
+    {
+      "name": "Refine with neighbour comparison",
+      "text": "Compare with the adjacent values."
     }
   ]
 }

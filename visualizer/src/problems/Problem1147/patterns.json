@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Greedy outer match",
-      "text": "Peel matching ends repeatedly."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy outer match; this is the baseline to beat."
     },
     {
-      "name": "Rolling hash",
-      "text": "Compare growing ends in O(1) each."
+      "name": "Apply greedy outer match",
+      "text": "Peel the shortest equal prefix and suffix as early as possible."
+    },
+    {
+      "name": "Refine with outer chunks",
+      "text": "Match the shortest equal prefix and suffix greedily."
     }
   ]
 }

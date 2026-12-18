@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Simple depth-limited recursion works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using recursive flattening; this is the baseline to beat."
     },
     {
-      "name": "Iterative stack",
-      "text": "Avoids call-stack limits."
+      "name": "Apply recursive flattening",
+      "text": "Recurse into subarrays up to a depth."
     }
   ]
 }

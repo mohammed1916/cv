@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate queue",
-      "text": "Works but costs sum of tickets."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using queue simulation; this is the baseline to beat."
     },
     {
-      "name": "Closed form",
-      "text": "One pass using min contributions."
+      "name": "Apply queue simulation",
+      "text": "Rotate people until the target finishes."
     }
   ]
 }

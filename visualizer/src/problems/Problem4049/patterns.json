@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan per value",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using equally spaced occurrences, larger input; this is the baseline to beat."
     },
     {
-      "name": "Position map",
-      "text": "Linear."
+      "name": "Apply equally spaced occurrences, larger input",
+      "text": "Like the first version, positions per value determine spacing with a larger input bound."
+    },
+    {
+      "name": "Refine with position lists",
+      "text": "Store positions per value."
     }
   ]
 }

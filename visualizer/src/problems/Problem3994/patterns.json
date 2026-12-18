@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate swaps",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using partition by counting swaps; this is the baseline to beat."
     },
     {
-      "name": "Count distances",
-      "text": "Linear."
+      "name": "Apply partition by counting swaps",
+      "text": "Partitioning with adjacent swaps is counted by gaps between positions of a value."
+    },
+    {
+      "name": "Refine with position counting",
+      "text": "Count elements before the partition point."
     }
   ]
 }

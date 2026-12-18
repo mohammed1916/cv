@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Divide every pair; quadratic."
-    },
-    {
       "name": "Count per value",
       "text": "Group equal values to cut repeated work."
     },

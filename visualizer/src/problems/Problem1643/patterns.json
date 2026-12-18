@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Generate all paths",
-      "text": "Listing every arrangement is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using kth lexicographic construction by counting; this is the baseline to beat."
     },
     {
-      "name": "Greedy choice with counts",
-      "text": "Combination counts decide each character so the answer is built in linear steps."
+      "name": "Apply kth lexicographic construction by counting",
+      "text": "At each step, count how many sequences start with H; if k fits, choose H, else subtract and choose V."
     }
   ]
 }

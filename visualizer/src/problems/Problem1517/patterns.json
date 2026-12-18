@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "LIKE filter",
-      "text": "Not enough for character rules."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using regex filter; this is the baseline to beat."
     },
     {
-      "name": "REGEXP",
-      "text": "Exact pattern."
+      "name": "Apply regex filter",
+      "text": "Validate email pattern in SQL."
     }
   ]
 }

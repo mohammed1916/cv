@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting stable subsequences by parity; this is the baseline to beat."
     },
     {
-      "name": "Parity state DP",
-      "text": "Linear."
+      "name": "Apply counting stable subsequences by parity",
+      "text": "A subsequence is stable when no three consecutive elements share parity, so the state is the last two parities."
+    },
+    {
+      "name": "Refine with parity state",
+      "text": "Track the last two parities chosen."
     }
   ]
 }

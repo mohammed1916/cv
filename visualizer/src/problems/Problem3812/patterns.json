@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all toggle sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum toggles on a tree; this is the baseline to beat."
     },
     {
-      "name": "Bottom-up parity DP",
-      "text": "Linear."
+      "name": "Apply minimum toggles on a tree",
+      "text": "Each node must reach a target value by toggling edges, so a bottom-up pass decides which edges toggle."
+    },
+    {
+      "name": "Refine with parity from the leaves",
+      "text": "A subtree needs toggles according to its parity."
     }
   ]
 }

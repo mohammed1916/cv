@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute all pair gcds",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sum of gcds of formed pairs; this is the baseline to beat."
     },
     {
-      "name": "Sorted prefix gcds with pairing",
-      "text": "n log n."
+      "name": "Apply sum of gcds of formed pairs",
+      "text": "Prefix gcds are sorted and paired, so the sum of gcds over pairs follows from the sorted prefix values."
+    },
+    {
+      "name": "Refine with prefix gcd sequence",
+      "text": "Compute the running gcd from the left."
     }
   ]
 }

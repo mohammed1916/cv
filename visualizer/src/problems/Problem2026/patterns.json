@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Compute ratio",
-      "text": "Divide likes by total."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using ratio filter; this is the baseline to beat."
     },
     {
-      "name": "Filter and order",
-      "text": "Keep rows under the threshold, sorted."
+      "name": "Apply ratio filter",
+      "text": "Compare likes to total votes and order by id."
     }
   ]
 }

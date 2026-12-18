@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Random shuffle and check",
-      "text": "Unreliable."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort and interleave; this is the baseline to beat."
     },
     {
-      "name": "Sort and interleave halves",
-      "text": "Every middle is above or below both neighbours."
+      "name": "Apply sort and interleave",
+      "text": "Placing small and large values alternately avoids averages."
     }
   ]
 }

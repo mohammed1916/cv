@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each city's path",
-      "text": "Repeated path finding is slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree traversal from root; this is the baseline to beat."
     },
     {
-      "name": "Single BFS/DFS from 0",
-      "text": "Count edges pointing away from the root as they are crossed."
+      "name": "Apply tree traversal from root",
+      "text": "Walk the undirected tree from city 0."
+    },
+    {
+      "name": "Refine with edge direction cost",
+      "text": "Mark original edges cost 1 and reversed edges cost 0."
     }
   ]
 }

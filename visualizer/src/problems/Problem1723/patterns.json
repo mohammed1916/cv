@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Plain backtracking",
-      "text": "k^n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using backtracking with pruning; this is the baseline to beat."
     },
     {
-      "name": "Prune and sort",
-      "text": "Large jobs first."
+      "name": "Apply backtracking with pruning",
+      "text": "Assign jobs, cut when above best."
     },
     {
-      "name": "Mask DP",
-      "text": "O(k*3^n)."
+      "name": "Refine with skip equal workers",
+      "text": "Avoid symmetric assignments."
     }
   ]
 }

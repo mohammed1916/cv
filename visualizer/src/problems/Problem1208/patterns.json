@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Cost per index",
-      "text": "Compute differences."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using variable sliding window; this is the baseline to beat."
     },
     {
-      "name": "Variable window",
-      "text": "Shrink when cost exceeds budget."
+      "name": "Apply variable sliding window",
+      "text": "Expand right; shrink left when the cost sum exceeds budget."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try permutations",
-      "text": "Infeasible."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using column heights; this is the baseline to beat."
     },
     {
-      "name": "Heights + sort",
-      "text": "O(mn log n)."
+      "name": "Apply column heights",
+      "text": "Consecutive ones per column."
     }
   ]
 }

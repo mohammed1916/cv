@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Path from each node",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree dp; this is the baseline to beat."
     },
     {
-      "name": "Post-order",
-      "text": "Top-two chains."
+      "name": "Apply tree dp",
+      "text": "Return longest downward chain; combine top two children."
+    },
+    {
+      "name": "Refine with skip same char",
+      "text": "Ignore children with equal letter."
     }
   ]
 }

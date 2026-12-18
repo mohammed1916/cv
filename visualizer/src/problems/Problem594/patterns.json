@@ -24,10 +24,6 @@
   ],
   "mastery": [
     {
-      "name": "Check subsequences",
-      "text": "Enumerating subsequences is exponential."
-    },
-    {
       "name": "Count frequencies",
       "text": "Counting each value shows order is irrelevant for this length question."
     },

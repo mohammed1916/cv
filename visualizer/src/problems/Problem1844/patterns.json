@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Ad hoc",
-      "text": "Unclear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shift; this is the baseline to beat."
     },
     {
-      "name": "Shift",
-      "text": "Direct."
+      "name": "Apply shift",
+      "text": "Char plus digit."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recursive game search",
-      "text": "Repeated states."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using divisibility game by dynamic programming; this is the baseline to beat."
     },
     {
-      "name": "Bottom-up winning table",
-      "text": "Linear."
+      "name": "Apply divisibility game by dynamic programming",
+      "text": "Winning positions depend on divisibility, which is tracked by DP over states."
+    },
+    {
+      "name": "Refine with winning states",
+      "text": "Mark states from which the first player wins."
     }
   ]
 }

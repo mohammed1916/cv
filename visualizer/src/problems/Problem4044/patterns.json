@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each rotation",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using good cyclic rotations by window; this is the baseline to beat."
     },
     {
-      "name": "Sliding window",
-      "text": "Linear."
+      "name": "Apply good cyclic rotations by window",
+      "text": "Rotations that satisfy a rule are counted with a sliding window over the doubled array."
+    },
+    {
+      "name": "Refine with doubled array",
+      "text": "Handle the cycle by doubling."
     }
   ]
 }

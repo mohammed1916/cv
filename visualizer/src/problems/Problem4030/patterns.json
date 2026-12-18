@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Reverse and compare",
-      "text": "Extra memory."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using ascii palindrome check; this is the baseline to beat."
     },
     {
-      "name": "Two pointers",
-      "text": "Linear, no copy."
+      "name": "Apply ascii palindrome check",
+      "text": "Checking palindromes over ASCII characters uses two pointers on codes."
+    },
+    {
+      "name": "Refine with character codes",
+      "text": "Compare character codes at mirrored positions."
     }
   ]
 }

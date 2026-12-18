@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Add terms directly",
-      "text": "Linear in n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sums of odd and even numbers; this is the baseline to beat."
     },
     {
-      "name": "Formulas with gcd",
-      "text": "Constant time."
+      "name": "Apply sums of odd and even numbers",
+      "text": "The first n odd numbers sum to n squared and the first n even numbers sum to n times n plus one, so the gcd is a closed form."
+    },
+    {
+      "name": "Refine with closed form sums",
+      "text": "Use formulas instead of adding terms."
     }
   ]
 }

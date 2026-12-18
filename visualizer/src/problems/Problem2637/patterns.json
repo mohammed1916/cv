@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "No timeout",
-      "text": "Can hang."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using promise race; this is the baseline to beat."
     },
     {
-      "name": "Race",
-      "text": "Rejects after the limit."
+      "name": "Apply promise race",
+      "text": "Race the function against a rejecting timer."
     }
   ]
 }

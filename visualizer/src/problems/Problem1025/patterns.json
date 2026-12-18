@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Game moves."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using parity insight; this is the baseline to beat."
     },
     {
-      "name": "Parity",
-      "text": "Even wins."
+      "name": "Apply parity insight",
+      "text": "Even starting values win by always moving to odd."
     }
   ]
 }

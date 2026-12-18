@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute per node",
-      "text": "Repeated work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree weighted sum; this is the baseline to beat."
     },
     {
-      "name": "Single traversal",
-      "text": "Linear."
+      "name": "Apply tree weighted sum",
+      "text": "A weighted sum over a tree is computed by traversal with depth or subtree contributions."
+    },
+    {
+      "name": "Refine with subtree sizes",
+      "text": "Contributions depend on subtree sizes."
     }
   ]
 }

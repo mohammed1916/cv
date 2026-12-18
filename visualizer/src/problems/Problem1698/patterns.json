@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Set of substrings",
-      "text": "O(n^3)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using trie of suffixes; this is the baseline to beat."
     },
     {
-      "name": "Suffix trie",
-      "text": "O(n^2) nodes counted."
+      "name": "Apply trie of suffixes",
+      "text": "Count new trie nodes."
     }
   ]
 }

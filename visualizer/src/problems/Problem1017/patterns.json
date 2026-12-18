@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Convert",
-      "text": "Base change."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using negative-base division; this is the baseline to beat."
     },
     {
-      "name": "Negative base",
-      "text": "Adjust remainders."
+      "name": "Apply negative-base division",
+      "text": "Repeatedly divide by -2 and fix negative remainders."
     }
   ]
 }

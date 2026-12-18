@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "BFS from each water cell",
-      "text": "Repeats work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using multi-source bfs; this is the baseline to beat."
     },
     {
-      "name": "One BFS from all sources",
-      "text": "Each cell is set once."
+      "name": "Apply multi-source bfs",
+      "text": "Start from all water cells at height zero and expand layer by layer."
+    },
+    {
+      "name": "Refine with distance as height",
+      "text": "BFS layer equals the height."
     }
   ]
 }

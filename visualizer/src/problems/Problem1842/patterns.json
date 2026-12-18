@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using next permutation on half; this is the baseline to beat."
     },
     {
-      "name": "Half",
-      "text": "Linear."
+      "name": "Apply next permutation on half",
+      "text": "Mirror result."
     }
   ]
 }

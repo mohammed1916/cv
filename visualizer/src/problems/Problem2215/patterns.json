@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Convert to sets",
-      "text": "Compute differences."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using hash sets; this is the baseline to beat."
+    },
+    {
+      "name": "Apply hash sets",
+      "text": "Set differences both ways."
     }
   ]
 }

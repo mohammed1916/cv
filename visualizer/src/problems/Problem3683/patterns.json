@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using earliest finish of one task; this is the baseline to beat."
     },
     {
-      "name": "Minimum scan",
-      "text": "Linear."
+      "name": "Apply earliest finish of one task",
+      "text": "Each task finishes at start plus duration, so the answer is the minimum over tasks."
+    },
+    {
+      "name": "Refine with scan for minimum",
+      "text": "Take the smallest finish time."
     }
   ]
 }

@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using gcd bucketing; this is the baseline to beat."
     },
     {
-      "name": "GCD counts",
-      "text": "At most divisor-count buckets."
-    },
-    {
-      "name": "Bucket pairs",
-      "text": "Count pairs among buckets."
+      "name": "Apply gcd bucketing",
+      "text": "Reduce each number to gcd(x,k)."
     }
   ]
 }

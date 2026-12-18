@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all split points",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using trionic shape by segments; this is the baseline to beat."
     },
     {
-      "name": "Single scan of runs",
-      "text": "Linear."
+      "name": "Apply trionic shape by segments",
+      "text": "A trionic array is increasing, then decreasing, then increasing, so the array is cut into three monotone parts."
+    },
+    {
+      "name": "Refine with monotone run detection",
+      "text": "Find where the direction changes."
     }
   ]
 }

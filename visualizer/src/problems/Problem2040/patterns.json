@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "All products",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on value; this is the baseline to beat."
     },
     {
-      "name": "Binary search count",
-      "text": "Log range times n log m."
+      "name": "Apply binary search on value",
+      "text": "Count products at most mid."
+    },
+    {
+      "name": "Refine with sign cases",
+      "text": "Handle negatives with separate counting."
     }
   ]
 }

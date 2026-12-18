@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan to n",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using divisor pairs up to sqrt; this is the baseline to beat."
     },
     {
-      "name": "Scan to sqrt",
-      "text": "Count small divisors then mirrored ones."
+      "name": "Apply divisor pairs up to sqrt",
+      "text": "Each small divisor pairs with n/d."
     }
   ]
 }

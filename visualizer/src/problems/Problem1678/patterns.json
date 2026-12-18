@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "String replace",
-      "text": "Replace tokens in order."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using token scan; this is the baseline to beat."
     },
     {
-      "name": "Single pass",
-      "text": "Inspect next char to decide output."
+      "name": "Apply token scan",
+      "text": "Read characters and map tokens to output."
     }
   ]
 }

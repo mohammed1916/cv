@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary trie; this is the baseline to beat."
     },
     {
-      "name": "Trie with counts",
-      "text": "Log per element."
+      "name": "Apply binary trie",
+      "text": "Count earlier values with XOR below a bound."
+    },
+    {
+      "name": "Refine with count below bound",
+      "text": "Count(high+1)-Count(low)."
     }
   ]
 }

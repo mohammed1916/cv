@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each number",
-      "text": "Linear over the range."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using compatible numbers by bit patterns; this is the baseline to beat."
     },
     {
-      "name": "Bitwise counting",
-      "text": "Count by bit positions."
+      "name": "Apply compatible numbers by bit patterns",
+      "text": "Compatibility depends on matching bits, so counting uses masks."
+    },
+    {
+      "name": "Refine with mask matching",
+      "text": "Compare bits with AND and XOR."
     }
   ]
 }

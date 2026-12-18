@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Count losses",
-      "text": "Include winners with zero."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using loss counting; this is the baseline to beat."
     },
     {
-      "name": "Sort output",
-      "text": "Two lists."
+      "name": "Apply loss counting",
+      "text": "Hash map of losses per player."
     }
   ]
 }

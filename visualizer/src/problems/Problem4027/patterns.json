@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try orders",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using elevator bit dp; this is the baseline to beat."
     },
     {
-      "name": "Subset DP",
-      "text": "Exponential but small."
+      "name": "Apply elevator bit dp",
+      "text": "Requests as bitmasks are served through DP over subsets."
+    },
+    {
+      "name": "Refine with subset states",
+      "text": "Store cost per subset."
     }
   ]
 }

@@ -23,10 +23,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all matchings",
-      "text": "Enumerating assignments is exponential."
-    },
-    {
       "name": "Sort and use non-crossing order",
       "text": "Ordering means each factory serves a contiguous robot block."
     },

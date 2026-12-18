@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate",
-      "text": "Listing every coin outcome grows exponentially."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using probability dp; this is the baseline to beat."
     },
     {
-      "name": "Probability DP",
-      "text": "Roll a 1D array."
+      "name": "Apply probability dp",
+      "text": "dp of heads count updates with p and 1 minus p per coin."
+    },
+    {
+      "name": "Refine with coin-count dp",
+      "text": "dp over coins and heads count."
     }
   ]
 }

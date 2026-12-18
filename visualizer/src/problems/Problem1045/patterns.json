@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Check",
-      "text": "Products."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using relational division; this is the baseline to beat."
     },
     {
-      "name": "Group",
-      "text": "HAVING filter."
+      "name": "Apply relational division",
+      "text": "Count distinct products per customer and compare with total products."
     }
   ]
 }

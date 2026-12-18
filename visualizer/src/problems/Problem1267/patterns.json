@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Row and column counts",
-      "text": "Count servers."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using row/column counts; this is the baseline to beat."
     },
     {
-      "name": "Second pass",
-      "text": "Keep servers with company."
+      "name": "Apply row/column counts",
+      "text": "Count servers per row and column in one pass."
     }
   ]
 }

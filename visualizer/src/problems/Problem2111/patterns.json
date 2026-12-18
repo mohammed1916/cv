@@ -19,12 +19,12 @@
   ],
   "mastery": [
     {
-      "name": "Split chains",
-      "text": "k independent lists."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using split by residue; this is the baseline to beat."
     },
     {
-      "name": "LIS per chain",
-      "text": "Changes = length minus LNDS."
+      "name": "Apply split by residue",
+      "text": "Each index class mod k is independent."
     }
   ]
 }

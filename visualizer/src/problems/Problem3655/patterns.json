@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Apply each query",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using range multiplication on xor, larger input; this is the baseline to beat."
     },
     {
-      "name": "Batched structure",
-      "text": "Faster for many queries."
+      "name": "Apply range multiplication on xor, larger input",
+      "text": "The larger version keeps the same update idea with an efficient structure for the many queries."
+    },
+    {
+      "name": "Refine with batched updates",
+      "text": "Group updates by step size."
     }
   ]
 }

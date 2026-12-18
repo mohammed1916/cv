@@ -22,7 +22,8 @@
       "subpatterns": [
         {
           "name": "Recursive variant",
-          "text": "Recursively swapping the outer pair and recursing inward works but uses stack space."
+          "text": "Recursively swapping the outer pair and recursing inward works but uses stack space.",
+          "subpatterns": []
         }
       ]
     }

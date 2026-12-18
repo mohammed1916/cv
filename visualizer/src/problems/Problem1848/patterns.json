@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using linear scan; this is the baseline to beat."
     },
     {
-      "name": "Expand from start",
-      "text": "Early stop."
+      "name": "Apply linear scan",
+      "text": "Min distance."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Apply each shift",
-      "text": "Rotating per operation is wasteful."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using net shift; this is the baseline to beat."
     },
     {
-      "name": "Net shift",
-      "text": "Combine all shifts into one rotation."
+      "name": "Apply net shift",
+      "text": "Combine all shifts into one net amount modulo length."
     }
   ]
 }

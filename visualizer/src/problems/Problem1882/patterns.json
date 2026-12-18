@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan servers per task",
-      "text": "Linear search per task; quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two heaps; this is the baseline to beat."
     },
     {
-      "name": "Free and busy heaps",
-      "text": "Release finished servers and pick the best free one in log time."
+      "name": "Apply two heaps",
+      "text": "Free servers ordered by weight and index; busy servers ordered by finish time."
+    },
+    {
+      "name": "Refine with jump time when all busy",
+      "text": "Advance the clock to the earliest finish if no server is free."
     }
   ]
 }

@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Per-subtree set",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using path from value 1; this is the baseline to beat."
     },
     {
-      "name": "Ancestor path walk",
-      "text": "Linear total."
+      "name": "Apply path from value 1",
+      "text": "Only ancestors of the node with value 1 have answers above 1."
+    },
+    {
+      "name": "Refine with incremental dfs",
+      "text": "Walk up, marking new subtrees once."
     }
   ]
 }

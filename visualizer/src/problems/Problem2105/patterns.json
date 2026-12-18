@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Track both cans."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two pointers; this is the baseline to beat."
     },
     {
-      "name": "Middle tie",
-      "text": "Larger can waters the middle."
+      "name": "Apply two pointers",
+      "text": "Alice from left, Bob from right."
     }
   ]
 }

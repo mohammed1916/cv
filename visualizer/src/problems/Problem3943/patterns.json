@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount all pairs",
-      "text": "Recount after each change."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pair counting after increment; this is the baseline to beat."
     },
     {
-      "name": "Incremental counts",
-      "text": "Apply the delta to the pair count."
+      "name": "Apply pair counting after increment",
+      "text": "Increments change which pairs match, so counts are updated per change."
+    },
+    {
+      "name": "Refine with frequency map",
+      "text": "Track counts of each value."
     }
   ]
 }

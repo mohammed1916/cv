@@ -19,10 +19,6 @@
       "text": "Trying all counts per type recursively is exponential."
     },
     {
-      "name": "Memoised (type, remaining)",
-      "text": "Caching states removes repeated work."
-    },
-    {
       "name": "Tabulated DP",
       "text": "A rolling array counts ways in O(target * total count)."
     }

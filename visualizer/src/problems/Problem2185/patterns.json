@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Per-word check",
-      "text": "O(total length) is enough."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix test; this is the baseline to beat."
+    },
+    {
+      "name": "Apply prefix test",
+      "text": "startswith per word."
     }
   ]
 }

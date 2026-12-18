@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Rotate and count each time",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using doubled string for rotations; this is the baseline to beat."
     },
     {
-      "name": "Slide over s+s",
-      "text": "Update mismatches per step for linear time."
+      "name": "Apply doubled string for rotations",
+      "text": "Rotations become windows of length n over s+s."
     }
   ]
 }

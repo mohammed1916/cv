@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Search all states",
-      "text": "Huge."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using normalise then shrink; this is the baseline to beat."
     },
     {
-      "name": "Normalise odds",
-      "text": "One direction of moves."
-    },
-    {
-      "name": "Heap greedy",
-      "text": "Repeatedly halve the largest, update deviation."
+      "name": "Apply normalise then shrink",
+      "text": "Double all odds first so only halving remains."
     }
   ]
 }

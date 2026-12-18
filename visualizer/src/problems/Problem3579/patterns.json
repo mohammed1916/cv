@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all partitions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum cost conversion by partitions; this is the baseline to beat."
     },
     {
-      "name": "Prefix DP over segments",
-      "text": "Polynomial."
+      "name": "Apply minimum cost conversion by partitions",
+      "text": "Dividing the word into substrings with costs is a DP over prefix positions."
+    },
+    {
+      "name": "Refine with substring cost per segment",
+      "text": "Compute the cost of converting each segment."
     }
   ]
 }

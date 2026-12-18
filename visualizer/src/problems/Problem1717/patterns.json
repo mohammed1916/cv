@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try orders",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy higher pair first; this is the baseline to beat."
     },
     {
-      "name": "Greedy two passes",
-      "text": "O(n)."
+      "name": "Apply greedy higher pair first",
+      "text": "Remove the more valuable pair first."
+    },
+    {
+      "name": "Refine with stack pass",
+      "text": "Two stack passes over the string."
     }
   ]
 }

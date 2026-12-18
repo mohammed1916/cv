@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build the reversed string",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum flips to reverse a binary string; this is the baseline to beat."
     },
     {
-      "name": "Count mirror mismatches",
-      "text": "Linear."
+      "name": "Apply minimum flips to reverse a binary string",
+      "text": "Reversing the bits within a width needs flips at mismatched positions, counted with a mirror comparison."
+    },
+    {
+      "name": "Refine with mirror pairs",
+      "text": "Compare each bit with its mirror."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Top k",
-      "text": "Fast but may be odd."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy top k; this is the baseline to beat."
     },
     {
-      "name": "One swap",
-      "text": "Two candidate swaps fix parity."
+      "name": "Apply greedy top k",
+      "text": "Take k largest values."
     }
   ]
 }

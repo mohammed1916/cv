@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count per position",
-      "text": "Scan backward for each position; quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count equal values delayed; this is the baseline to beat."
     },
     {
-      "name": "Running counts",
-      "text": "Maintain counts while scanning once."
+      "name": "Apply count equal values delayed",
+      "text": "Equal elements are counted with a delay rule, which needs positions of matches."
+    },
+    {
+      "name": "Refine with position list",
+      "text": "Store positions per value."
     }
   ]
 }

@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Build numbers",
-      "text": "Overflow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using remainder recurrence; this is the baseline to beat."
     },
     {
-      "name": "Remainder",
-      "text": "Track modulo."
-    },
-    {
-      "name": "Pigeonhole",
-      "text": "Limit length."
+      "name": "Apply remainder recurrence",
+      "text": "Track only the remainder of the all-ones number as it grows."
     }
   ]
 }

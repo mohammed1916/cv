@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Game recursion",
-      "text": "Explore all choices without memo."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using suffix sums; this is the baseline to beat."
     },
     {
-      "name": "Memo on (i, M)",
-      "text": "Cache by index and M with suffix sums."
+      "name": "Apply suffix sums",
+      "text": "Score of the current player equals suffix total minus opponent's best."
+    },
+    {
+      "name": "Refine with suffix totals",
+      "text": "Remaining stones are a suffix sum, so the best is total minus the opponent's best."
     }
   ]
 }

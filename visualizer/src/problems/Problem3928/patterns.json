@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Search all routes",
-      "text": "Enumerate routes; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shortest path with purchase costs; this is the baseline to beat."
     },
     {
-      "name": "Dijkstra",
-      "text": "Heap-based shortest path."
+      "name": "Apply shortest path with purchase costs",
+      "text": "Buying apples at nodes adds cost along a graph, so shortest path with weights applies."
+    },
+    {
+      "name": "Refine with dijkstra",
+      "text": "Track minimum cost to reach each node."
     }
   ]
 }

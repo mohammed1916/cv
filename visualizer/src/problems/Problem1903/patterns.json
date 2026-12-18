@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Check every substring",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using scan from the right; this is the baseline to beat."
     },
     {
-      "name": "Right scan",
-      "text": "One pass."
+      "name": "Apply scan from the right",
+      "text": "The answer is the prefix ending at the last odd digit."
     }
   ]
 }

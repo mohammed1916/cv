@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "First order",
-      "text": "Find each customer's first order."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using first order per customer; this is the baseline to beat."
     },
     {
-      "name": "Percentage",
-      "text": "Average whether those were immediate."
+      "name": "Apply first order per customer",
+      "text": "Filter rows matching each customer's minimum order date."
     }
   ]
 }

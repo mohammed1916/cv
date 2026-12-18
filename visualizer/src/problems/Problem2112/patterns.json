@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Sum flights",
-      "text": "Union all and sum."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using union both directions; this is the baseline to beat."
     },
     {
-      "name": "Filter max",
-      "text": "Rank or compare with MAX."
+      "name": "Apply union both directions",
+      "text": "Combine departure and arrival counts."
     }
   ]
 }

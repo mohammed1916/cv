@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using effective subsequences by bitwise or; this is the baseline to beat."
     },
     {
-      "name": "Mask counting with inclusion exclusion",
-      "text": "Polynomial in bits."
+      "name": "Apply effective subsequences by bitwise or",
+      "text": "Subsequences are effective when their OR reaches the target, which counts subsets by the bits they cover."
+    },
+    {
+      "name": "Refine with bit coverage",
+      "text": "Track which bits are covered."
     }
   ]
 }

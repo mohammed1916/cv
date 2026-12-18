@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Team counts",
-      "text": "Count per team."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using window count; this is the baseline to beat."
     },
     {
-      "name": "Join back",
-      "text": "Attach to employees."
+      "name": "Apply window count",
+      "text": "COUNT over PARTITION BY team gives size per row."
     }
   ]
 }

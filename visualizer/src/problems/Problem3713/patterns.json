@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every substring",
-      "text": "Quadratic times alphabet."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest balanced substring by counts; this is the baseline to beat."
     },
     {
-      "name": "Prefix signatures with a hash",
-      "text": "Linear times alphabet."
+      "name": "Apply longest balanced substring by counts",
+      "text": "A substring is balanced when all distinct letters appear equally, so counts per letter decide the window."
+    },
+    {
+      "name": "Refine with equal count condition",
+      "text": "Compare counts of each letter inside the window."
     }
   ]
 }

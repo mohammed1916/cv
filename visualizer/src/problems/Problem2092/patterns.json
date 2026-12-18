@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate each meeting",
-      "text": "Order within a time breaks it."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using time-grouped union-find; this is the baseline to beat."
     },
     {
-      "name": "Group by time",
-      "text": "Merge, then reset losers."
+      "name": "Apply time-grouped union-find",
+      "text": "Process meetings at the same time together."
     },
     {
-      "name": "Final scan",
-      "text": "Collect everyone connected to 0."
+      "name": "Refine with reset non-secret",
+      "text": "Undo unions not connected to person 0 after each time."
     }
   ]
 }

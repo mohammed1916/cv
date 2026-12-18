@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Key positions",
-      "text": "Map keys to indices."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using position table; this is the baseline to beat."
     },
     {
-      "name": "Sum moves",
-      "text": "Add distances between consecutive letters."
+      "name": "Apply position table",
+      "text": "Map each key to its index once."
     }
   ]
 }

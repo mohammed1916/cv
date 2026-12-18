@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Try subsets; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy selection with threshold; this is the baseline to beat."
     },
     {
-      "name": "Sort and heap",
-      "text": "Sort once and maintain the constraint with a heap."
+      "name": "Apply greedy selection with threshold",
+      "text": "Choosing values under a threshold is greedy when larger values are preferred."
+    },
+    {
+      "name": "Refine with sorted choices",
+      "text": "Sort descending and take values while the constraint holds."
     }
   ]
 }

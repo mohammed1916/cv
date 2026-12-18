@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Generate string",
-      "text": "Too large."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit in an infinite string; this is the baseline to beat."
     },
     {
-      "name": "Binary search on blocks",
-      "text": "Log."
+      "name": "Apply digit in an infinite string",
+      "text": "The k-th digit is found by binary search over cumulative digit counts of blocks."
+    },
+    {
+      "name": "Refine with block lengths",
+      "text": "Count digits in blocks of numbers."
     }
   ]
 }

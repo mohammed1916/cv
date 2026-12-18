@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Hero times monster scan",
-      "text": "Checking every pair is quadratic."
-    },
-    {
       "name": "Sort monsters with prefix",
       "text": "Sorting plus prefix sums makes each hero one binary search."
     },

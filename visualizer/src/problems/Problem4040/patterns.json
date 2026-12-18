@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subset sum with minimum operations; this is the baseline to beat."
     },
     {
-      "name": "Bitset DP",
-      "text": "Polynomial."
+      "name": "Apply subset sum with minimum operations",
+      "text": "Forming a target subset sum with operations is DP over achievable sums with a count."
+    },
+    {
+      "name": "Refine with bit dp on sums",
+      "text": "Store reachable sums as bits."
     }
   ]
 }

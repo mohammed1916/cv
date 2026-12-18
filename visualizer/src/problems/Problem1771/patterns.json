@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "LPS on concatenation",
-      "text": "May use only one word."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using interval dp; this is the baseline to beat."
     },
     {
-      "name": "Require a crossing pair",
-      "text": "Record answers only for pairs across the boundary."
+      "name": "Apply interval dp",
+      "text": "Run longest palindromic subsequence on the concatenation."
+    },
+    {
+      "name": "Refine with cross-boundary constraint",
+      "text": "Count only when the outer pair spans both words."
     }
   ]
 }

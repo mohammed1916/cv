@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Gaps and islands",
-      "text": "Group runs."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using gaps and islands; this is the baseline to beat."
     },
     {
-      "name": "Min and max",
-      "text": "Report range ends."
+      "name": "Apply gaps and islands",
+      "text": "value minus row number is constant within a consecutive run."
     }
   ]
 }

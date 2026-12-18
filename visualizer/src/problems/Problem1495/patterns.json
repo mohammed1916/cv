@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Join tables",
-      "text": "Program with content."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using join with date and flag filters; this is the baseline to beat."
     },
     {
-      "name": "Filter",
-      "text": "Month, kids flag, type, distinct titles."
+      "name": "Apply join with date and flag filters",
+      "text": "Filter kids content in a month window."
     }
   ]
 }

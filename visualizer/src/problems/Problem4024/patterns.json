@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan all drones",
-      "text": "Linear per request."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using nearest available drone; this is the baseline to beat."
     },
     {
-      "name": "Heap of available drones",
-      "text": "Log per request."
+      "name": "Apply nearest available drone",
+      "text": "The nearest drone is found by comparing distances to each available drone."
+    },
+    {
+      "name": "Refine with distance metric",
+      "text": "Use the problem's distance measure."
     }
   ]
 }

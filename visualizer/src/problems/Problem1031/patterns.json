@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Try splits."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix sums",
-      "text": "Track best."
+      "name": "Apply prefix sums",
+      "text": "Window sums are O(1) from prefix sums."
     }
   ]
 }

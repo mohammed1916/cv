@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Join strings",
-      "text": "Uses extra memory."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using concatenate and compare; this is the baseline to beat."
     },
     {
-      "name": "Pointer walk",
-      "text": "Compare char by char in O(1) space."
+      "name": "Apply concatenate and compare",
+      "text": "Simplest correct check."
     }
   ]
 }

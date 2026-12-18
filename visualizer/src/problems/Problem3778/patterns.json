@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Remove each edge and rerun",
-      "text": "Recompute for every edge; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shortest path excluding one edge; this is the baseline to beat."
     },
     {
-      "name": "Two-source distances",
-      "text": "Combine distances around the excluded edge."
+      "name": "Apply shortest path excluding one edge",
+      "text": "Excluding the heaviest edge on a route changes the best distance, which needs per-edge reasoning."
+    },
+    {
+      "name": "Refine with two shortest paths",
+      "text": "Compute shortest paths from both ends to combine them."
     }
   ]
 }

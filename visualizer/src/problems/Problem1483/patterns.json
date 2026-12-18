@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Walk parents",
-      "text": "k steps per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary lifting; this is the baseline to beat."
     },
     {
-      "name": "Jump table",
-      "text": "log k jumps per query."
+      "name": "Apply binary lifting",
+      "text": "Store 2^j-th ancestors for each node."
+    },
+    {
+      "name": "Refine with jump by bits",
+      "text": "Decompose k into powers of two."
     }
   ]
 }

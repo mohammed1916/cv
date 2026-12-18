@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "String shrinks."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using simulation; this is the baseline to beat."
+    },
+    {
+      "name": "Apply simulation",
+      "text": "Group, sum digits, repeat."
     }
   ]
 }

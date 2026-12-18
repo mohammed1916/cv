@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all paths",
-      "text": "Enumerate paths; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shortest path on index graph; this is the baseline to beat."
     },
     {
-      "name": "Dijkstra",
-      "text": "Search with a heap; polynomial."
+      "name": "Apply shortest path on index graph",
+      "text": "Moves between indices form a graph with weighted edges, so shortest path applies."
+    },
+    {
+      "name": "Refine with dijkstra with a heap",
+      "text": "Track best distances with a priority queue."
     }
   ]
 }

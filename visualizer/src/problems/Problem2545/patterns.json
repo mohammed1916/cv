@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Manual sort",
-      "text": "Implementing sorting yourself is unnecessary."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using custom sort; this is the baseline to beat."
     },
     {
-      "name": "Key function",
-      "text": "A sort with a key finishes it."
+      "name": "Apply custom sort",
+      "text": "Sort rows by the value in column k."
     }
   ]
 }

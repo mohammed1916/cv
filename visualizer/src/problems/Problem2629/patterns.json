@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Nested calls",
-      "text": "Manual nesting is not general."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using right-to-left composition; this is the baseline to beat."
     },
     {
-      "name": "reduceRight",
-      "text": "Fold functions from the right."
+      "name": "Apply right-to-left composition",
+      "text": "Apply functions from last to first."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate segments",
-      "text": "Quadratic or worse."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum total from distinct subarrays; this is the baseline to beat."
     },
     {
-      "name": "Heap over best segments",
-      "text": "n log n."
+      "name": "Apply maximum total from distinct subarrays",
+      "text": "The second version picks k distinct subarrays, so duplicates are excluded and the top segments are selected."
+    },
+    {
+      "name": "Refine with distinct segment choice",
+      "text": "Keep segments that do not repeat."
     }
   ]
 }

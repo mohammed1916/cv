@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Gold only",
-      "text": "Partial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using self joins; this is the baseline to beat."
     },
     {
-      "name": "Union both rules",
-      "text": "Complete."
+      "name": "Apply self joins",
+      "text": "Medals in three consecutive contests."
     }
   ]
 }

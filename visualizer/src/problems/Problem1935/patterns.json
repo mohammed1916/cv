@@ -10,8 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan words",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using broken letter set; this is the baseline to beat."
+    },
+    {
+      "name": "Apply broken letter set",
+      "text": "Count words without broken letters."
     }
   ]
 }

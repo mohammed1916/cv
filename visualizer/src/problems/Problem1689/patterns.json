@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Subtract greedily",
-      "text": "Repeatedly remove a deci-binary number."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using max digit observation; this is the baseline to beat."
     },
     {
-      "name": "Max digit",
-      "text": "Each number contributes at most 1 per digit."
+      "name": "Apply max digit observation",
+      "text": "Answer equals the largest digit."
     }
   ]
 }

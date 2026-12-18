@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Generate all",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using backtracking largest-first; this is the baseline to beat."
     },
     {
-      "name": "Greedy-order DFS",
-      "text": "First complete hit is answer."
+      "name": "Apply backtracking largest-first",
+      "text": "Try big numbers first at the earliest empty slot."
     }
   ]
 }

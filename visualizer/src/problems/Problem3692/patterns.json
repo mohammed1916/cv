@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare groups by scanning",
-      "text": "Repeated work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency groups of characters; this is the baseline to beat."
     },
     {
-      "name": "Frequency map then group",
-      "text": "Linear."
+      "name": "Apply frequency groups of characters",
+      "text": "Characters are grouped by how often they appear, so the answer picks the group with the most members."
+    },
+    {
+      "name": "Refine with frequency of frequencies",
+      "text": "Count how many characters share each frequency."
     }
   ]
 }

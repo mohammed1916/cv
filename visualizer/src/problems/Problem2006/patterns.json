@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using hash counts; this is the baseline to beat."
     },
     {
-      "name": "Hash counts",
-      "text": "Linear."
+      "name": "Apply hash counts",
+      "text": "Count value plus and minus k."
     }
   ]
 }

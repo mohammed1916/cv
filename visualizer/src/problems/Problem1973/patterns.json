@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Recompute sums per node",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using post-order sum; this is the baseline to beat."
     },
     {
-      "name": "Single post-order",
-      "text": "Each node compares its value with child sums."
+      "name": "Apply post-order sum",
+      "text": "Return subtree sums from children."
     }
   ]
 }

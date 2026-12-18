@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shortest subarray with distinct sum at least k; this is the baseline to beat."
     },
     {
-      "name": "Sliding window with distinct sum",
-      "text": "Linear."
+      "name": "Apply shortest subarray with distinct sum at least k",
+      "text": "Sums of distinct values over a window need the distinct set, and a sliding window keeps the minimal length."
+    },
+    {
+      "name": "Refine with window with distinct set",
+      "text": "Track distinct values and their sum."
     }
   ]
 }

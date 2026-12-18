@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate arrays",
-      "text": "Listing arrays is exponential."
-    },
-    {
       "name": "Three-dimensional DP",
       "text": "Track length, current maximum and comparisons."
     },

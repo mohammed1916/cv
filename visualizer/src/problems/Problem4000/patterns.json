@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all numbers",
-      "text": "Too many."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy digit sum; this is the baseline to beat."
     },
     {
-      "name": "Greedy construction",
-      "text": "Linear in digit count."
+      "name": "Apply greedy digit sum",
+      "text": "The largest integer with a digit sum is built by placing the largest digits first."
+    },
+    {
+      "name": "Refine with fill from the right",
+      "text": "Use nines and then the remainder."
     }
   ]
 }

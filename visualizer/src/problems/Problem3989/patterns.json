@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all column sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum consistent columns; this is the baseline to beat."
     },
     {
-      "name": "Column DP",
-      "text": "Polynomial."
+      "name": "Apply maximum consistent columns",
+      "text": "Columns that stay consistent across rows are found by comparing values row by row."
+    },
+    {
+      "name": "Refine with column signature",
+      "text": "Compare columns as signatures."
     }
   ]
 }

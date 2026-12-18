@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Sort on each query",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using event manager with priorities; this is the baseline to beat."
     },
     {
-      "name": "Heap with lazy deletion",
-      "text": "Logarithmic."
+      "name": "Apply event manager with priorities",
+      "text": "Events are stored by id with priorities, and the top event is kept in a heap with lazy updates."
+    },
+    {
+      "name": "Refine with priority heap with updates",
+      "text": "Mark stale entries and skip them when reading."
     }
   ]
 }

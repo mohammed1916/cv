@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "DFS",
-      "text": "Not shortest."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using grid bfs; this is the baseline to beat."
     },
     {
-      "name": "BFS",
-      "text": "Layer distance."
+      "name": "Apply grid bfs",
+      "text": "Shortest steps from the start to any food."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Recompute",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix xor; this is the baseline to beat."
     },
     {
-      "name": "Prefix",
-      "text": "Linear."
+      "name": "Apply prefix xor",
+      "text": "Complement within mask."
     }
   ]
 }

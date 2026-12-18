@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Pairwise matching",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using aggregating two series by time; this is the baseline to beat."
     },
     {
-      "name": "Join and aggregate",
-      "text": "Direct."
+      "name": "Apply aggregating two series by time",
+      "text": "Two time series are joined on time and aggregated per period."
+    },
+    {
+      "name": "Refine with time alignment",
+      "text": "Match timestamps across the two series."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Re-check each prefix",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy segmentation by uniqueness; this is the baseline to beat."
     },
     {
-      "name": "Set based greedy",
-      "text": "Linear with hashing."
+      "name": "Apply greedy segmentation by uniqueness",
+      "text": "Each segment grows until a new unseen string appears, so the partition is built greedily."
+    },
+    {
+      "name": "Refine with seen set",
+      "text": "Keep a set of segments already produced."
     }
   ]
 }

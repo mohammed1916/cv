@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Collect then compare",
-      "text": "Store each island and check."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using flood fill with validation; this is the baseline to beat."
     },
     {
-      "name": "Fill and test together",
-      "text": "Single DFS returns validity."
+      "name": "Apply flood fill with validation",
+      "text": "DFS each island in grid two and check all cells are land in grid one."
+    },
+    {
+      "name": "Refine with do not stop early",
+      "text": "Finish the fill even after a failure to mark all cells."
     }
   ]
 }

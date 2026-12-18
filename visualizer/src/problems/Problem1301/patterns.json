@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Pair DP",
-      "text": "Move from the end."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pair dp; this is the baseline to beat."
     },
     {
-      "name": "Tie merge",
-      "text": "Add counts on equal scores."
+      "name": "Apply pair dp",
+      "text": "Keep best score and number of ways reaching it per cell."
+    },
+    {
+      "name": "Refine with score-count pair",
+      "text": "Each cell stores best score and path count."
     }
   ]
 }

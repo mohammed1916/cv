@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count per vertex by full scan",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using degree of each vertex from adjacency matrix; this is the baseline to beat."
     },
     {
-      "name": "Row sums in one pass",
-      "text": "Quadratic in size of matrix."
+      "name": "Apply degree of each vertex from adjacency matrix",
+      "text": "A vertex degree is the count of ones in its row, so one pass over the matrix gives all degrees."
+    },
+    {
+      "name": "Refine with row sums",
+      "text": "Sum each row of the matrix."
     }
   ]
 }

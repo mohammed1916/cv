@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate permutations",
-      "text": "Checking all permutations is factorial."
-    },
-    {
       "name": "Insertion DP",
       "text": "Count permutations of each prefix by inversion count with a sliding transition."
     },

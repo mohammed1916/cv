@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Double BFS",
-      "text": "Find a farthest node twice."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using double bfs; this is the baseline to beat."
     },
     {
-      "name": "Branches",
-      "text": "Use two longest child depths."
+      "name": "Apply double bfs",
+      "text": "BFS from any node to the farthest, then again from there; the second distance is the diameter."
     }
   ]
 }

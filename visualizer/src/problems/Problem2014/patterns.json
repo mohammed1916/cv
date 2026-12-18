@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute force",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using candidate enumeration; this is the baseline to beat."
     },
     {
-      "name": "BFS over candidates",
-      "text": "Prune by frequency."
+      "name": "Apply candidate enumeration",
+      "text": "Only frequent letters can appear."
     }
   ]
 }

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Count",
-      "text": "Freq equals array count."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting; this is the baseline to beat."
     },
     {
-      "name": "Sorted output",
-      "text": "Ascending."
+      "name": "Apply counting",
+      "text": "Count values appearing in all arrays."
     }
   ]
 }

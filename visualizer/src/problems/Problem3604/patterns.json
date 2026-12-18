@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all departure times",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using time-dependent edges in a directed graph; this is the baseline to beat."
     },
     {
-      "name": "Earliest-arrival Dijkstra",
-      "text": "Heap-based search."
+      "name": "Apply time-dependent edges in a directed graph",
+      "text": "Edges usable only in windows mean the arrival time matters, so search over earliest arrival."
+    },
+    {
+      "name": "Refine with earliest arrival",
+      "text": "Track the earliest time each node is reached."
     }
   ]
 }

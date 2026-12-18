@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Multiply",
-      "text": "Overflow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sign counting; this is the baseline to beat."
     },
     {
-      "name": "Sign",
-      "text": "Safe."
+      "name": "Apply sign counting",
+      "text": "Track zeros and negatives."
     }
   ]
 }

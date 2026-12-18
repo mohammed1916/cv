@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Look ahead",
-      "text": "Decode two digits before #."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using look-ahead decode; this is the baseline to beat."
     },
     {
-      "name": "Right to left",
-      "text": "Parse backward."
+      "name": "Apply look-ahead decode",
+      "text": "If i+2 is '#', decode two digits."
     }
   ]
 }

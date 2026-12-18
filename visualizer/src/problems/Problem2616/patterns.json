@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Try pairings",
-      "text": "Enumerating matchings is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on answer; this is the baseline to beat."
     },
     {
-      "name": "Sort and greedy",
-      "text": "Adjacent pairing checks feasibility in O(n)."
-    },
-    {
-      "name": "Binary search",
-      "text": "Search the smallest feasible difference."
+      "name": "Apply binary search on answer",
+      "text": "More pairs fit as the allowed difference grows."
     }
   ]
 }

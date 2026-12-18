@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every substring",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest balanced substring after one swap; this is the baseline to beat."
     },
     {
-      "name": "Prefix counts with window",
-      "text": "Linear."
+      "name": "Apply longest balanced substring after one swap",
+      "text": "A swap can fix one imbalance, so prefix counts of zeros and ones decide the best window."
+    },
+    {
+      "name": "Refine with prefix count differences",
+      "text": "Track zero and one differences."
     }
   ]
 }

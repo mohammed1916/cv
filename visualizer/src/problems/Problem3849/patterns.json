@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try permutations",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum xor after rearrangement; this is the baseline to beat."
     },
     {
-      "name": "Greedy bit placement",
-      "text": "Linear."
+      "name": "Apply maximum xor after rearrangement",
+      "text": "Rearranging bits in one string to maximise XOR with another puts ones where they help, decided greedily from the top bit."
+    },
+    {
+      "name": "Refine with greedy bit placement",
+      "text": "Set high bits first where the partner bit differs."
     }
   ]
 }

@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "All rectangles",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using histogram per row; this is the baseline to beat."
     },
     {
-      "name": "Heights and min scan",
-      "text": "O(m n^2)."
+      "name": "Apply histogram per row",
+      "text": "Heights of ones above each cell."
     },
     {
-      "name": "Stack",
-      "text": "O(mn)."
+      "name": "Refine with monotonic stack counts",
+      "text": "Count rectangles ending at each cell."
     }
   ]
 }

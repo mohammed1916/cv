@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Pass ancestors",
-      "text": "Track parent and grandparent."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pass ancestors; this is the baseline to beat."
     },
     {
-      "name": "Accumulate",
-      "text": "Add when even."
+      "name": "Apply pass ancestors",
+      "text": "Carry parent and grandparent values through DFS."
     }
   ]
 }

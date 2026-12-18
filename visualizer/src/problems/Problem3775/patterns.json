@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count again per check",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reverse words with equal vowel counts; this is the baseline to beat."
     },
     {
-      "name": "Count once then rebuild",
-      "text": "Linear."
+      "name": "Apply reverse words with equal vowel counts",
+      "text": "Each word's vowel count decides whether it is reversed, so a count per word is computed first."
+    },
+    {
+      "name": "Refine with vowel count per word",
+      "text": "Count vowels in each word."
     }
   ]
 }

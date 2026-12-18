@@ -25,10 +25,6 @@
     {
       "name": "Memoise index",
       "text": "Each index is solved once, linear time."
-    },
-    {
-      "name": "Bottom-up suffix",
-      "text": "Iterative table without recursion depth."
     }
   ]
 }

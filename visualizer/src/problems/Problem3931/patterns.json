@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare by index lookup",
-      "text": "Index each comparison separately."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using adjacent pair check; this is the baseline to beat."
     },
     {
-      "name": "Single adjacent scan",
-      "text": "Walk pairs once."
+      "name": "Apply adjacent pair check",
+      "text": "The rule compares each digit with its neighbour, so one scan suffices."
+    },
+    {
+      "name": "Refine with difference test",
+      "text": "Compare absolute differences to the limit."
     }
   ]
 }

@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Swap search",
-      "text": "Trying swaps directly is exponential."
-    },
-    {
       "name": "Swap conflicts among themselves",
       "text": "Pairing conflicting indices is free beyond their own cost."
     },

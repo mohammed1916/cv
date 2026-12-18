@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every pair of indices",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reachability with jump constraints; this is the baseline to beat."
     },
     {
-      "name": "Monotone stacks with BFS",
-      "text": "Linear to n log n."
+      "name": "Apply reachability with jump constraints",
+      "text": "Jumps depend on neighbouring values, so reachability is a graph search over allowed jumps."
+    },
+    {
+      "name": "Refine with monotone stack bounds",
+      "text": "Next greater and smaller indices define the allowed jumps."
     }
   ]
 }

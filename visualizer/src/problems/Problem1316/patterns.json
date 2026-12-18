@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Rolling hash",
-      "text": "Compare halves."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rolling hash; this is the baseline to beat."
     },
     {
-      "name": "Set",
-      "text": "Record echoes."
+      "name": "Apply rolling hash",
+      "text": "Hash every substring so the two halves of a candidate can be compared in constant time."
     }
   ]
 }

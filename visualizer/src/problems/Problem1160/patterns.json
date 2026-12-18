@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count chars",
-      "text": "Build the available letter budget."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency budget; this is the baseline to beat."
     },
     {
-      "name": "Fit test",
-      "text": "Sum lengths of words fitting the budget."
+      "name": "Apply frequency budget",
+      "text": "Count available letters once; each word fits if its counts never exceed them."
     }
   ]
 }

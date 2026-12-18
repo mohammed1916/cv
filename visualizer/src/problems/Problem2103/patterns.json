@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Sets per rod",
-      "text": "Simple."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask per rod; this is the baseline to beat."
     },
     {
-      "name": "Bitmask",
-      "text": "Compare with full mask."
+      "name": "Apply bitmask per rod",
+      "text": "Record colors per rod as bits."
     }
   ]
 }

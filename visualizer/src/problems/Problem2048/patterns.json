@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan upward",
-      "text": "Check each number."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using enumeration; this is the baseline to beat."
     },
     {
-      "name": "Generate candidates",
-      "text": "Sort and binary search."
+      "name": "Apply enumeration",
+      "text": "Generate balanced numbers."
     }
   ]
 }

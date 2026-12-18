@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each number",
-      "text": "Too slow for large n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using popcount depth counting; this is the baseline to beat."
     },
     {
-      "name": "Combinatorial counting by popcount",
-      "text": "Binomial sums."
+      "name": "Apply popcount depth counting",
+      "text": "The depth of a number is the steps to reach a fixed point under popcount, so values are grouped by depth."
+    },
+    {
+      "name": "Refine with depth table",
+      "text": "Precompute depth for small popcounts."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Linear",
-      "text": "Too many calls."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using halving comparison; this is the baseline to beat."
     },
     {
-      "name": "Halves",
-      "text": "Odd length handles middle."
+      "name": "Apply halving comparison",
+      "text": "Compare halves to narrow down."
     }
   ]
 }

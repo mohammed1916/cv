@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recursive split",
-      "text": "Repeated subproblems; slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using splitting into ones by dp; this is the baseline to beat."
     },
     {
-      "name": "Table DP",
-      "text": "Bottom-up table."
+      "name": "Apply splitting into ones by dp",
+      "text": "Minimum cost to split into ones is DP over the value with a cost per split."
+    },
+    {
+      "name": "Refine with split recurrence",
+      "text": "Each value splits into two parts."
     }
   ]
 }

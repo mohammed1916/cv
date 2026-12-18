@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Join twice",
-      "text": "Get both operand values."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using double join; this is the baseline to beat."
     },
     {
-      "name": "CASE evaluation",
-      "text": "Evaluate the operator to a boolean result."
+      "name": "Apply double join",
+      "text": "Join variables twice to get left and right operand values."
     }
   ]
 }

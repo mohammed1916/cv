@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try value assignments",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum value under pairwise difference limits; this is the baseline to beat."
     },
     {
-      "name": "Two-pass propagation",
-      "text": "Linear."
+      "name": "Apply maximum value under pairwise difference limits",
+      "text": "Each position is capped by neighbours through the difference array, so the best value propagates from both ends."
+    },
+    {
+      "name": "Refine with two-pass bound propagation",
+      "text": "Tighten bounds left to right, then right to left."
     }
   ]
 }

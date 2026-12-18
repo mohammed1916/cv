@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Convert to string and reverse",
-      "text": "Fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reverse digits and take the gap; this is the baseline to beat."
     },
     {
-      "name": "Arithmetic digit reversal",
-      "text": "Linear in digits."
+      "name": "Apply reverse digits and take the gap",
+      "text": "The reversal of an integer is found by digit extraction, then the absolute difference is taken."
+    },
+    {
+      "name": "Refine with digit reversal",
+      "text": "Rebuild the number from its digits in reverse."
     }
   ]
 }

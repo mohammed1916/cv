@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build a filtered array",
-      "text": "Extra memory."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitwise or of selected elements; this is the baseline to beat."
     },
     {
-      "name": "Single pass accumulation",
-      "text": "Linear."
+      "name": "Apply bitwise or of selected elements",
+      "text": "Bitwise OR is applied to even numbers only, so the filter comes first and then OR accumulates."
+    },
+    {
+      "name": "Refine with parity filter",
+      "text": "Keep values whose last bit is zero."
     }
   ]
 }

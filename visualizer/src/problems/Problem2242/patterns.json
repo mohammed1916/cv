@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Too many."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using top neighbours; this is the baseline to beat."
     },
     {
-      "name": "Middle edge",
-      "text": "Fix the center."
-    },
-    {
-      "name": "Top-3 lists",
-      "text": "Constant checks per edge."
+      "name": "Apply top neighbours",
+      "text": "Keep 3 best neighbours per node."
     }
   ]
 }

@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Simulate operations",
-      "text": "Exploring operation orders is exponential."
-    },
-    {
       "name": "Focus on the minimum",
       "text": "Observing modulo by the minimum keeps or lowers values clarifies the outcome."
     },

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "DFS",
-      "text": "Traverse."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pruned dfs; this is the baseline to beat."
     },
     {
-      "name": "Prune",
-      "text": "Skip ranges."
+      "name": "Apply pruned dfs",
+      "text": "Skip subtrees outside the range."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Test all candidates",
-      "text": "Linear per candidate."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy inside a range; this is the baseline to beat."
     },
     {
-      "name": "Greedy scan",
-      "text": "Single pass."
+      "name": "Apply greedy inside a range",
+      "text": "Choices over a range are made greedily from the smallest feasible value."
+    },
+    {
+      "name": "Refine with range check",
+      "text": "Test feasibility per candidate."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Collect all path XORs and sort",
-      "text": "n log n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using kth smallest path xor; this is the baseline to beat."
     },
     {
-      "name": "Heap of candidate paths",
-      "text": "Pop k times."
+      "name": "Apply kth smallest path xor",
+      "text": "Path XORs from the root are prefix XORs, so the kth smallest uses a heap over values."
+    },
+    {
+      "name": "Refine with prefix xor per node",
+      "text": "Store the XOR from the root to each node."
     }
   ]
 }

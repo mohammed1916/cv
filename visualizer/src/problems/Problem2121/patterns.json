@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Pairwise",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using group indices; this is the baseline to beat."
     },
     {
-      "name": "Prefix formulas",
-      "text": "Linear per group."
+      "name": "Apply group indices",
+      "text": "Collect positions per value."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "State",
-      "text": "Track tail position and orientation."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using state bfs; this is the baseline to beat."
     },
     {
-      "name": "BFS",
-      "text": "Explore valid moves and rotations."
+      "name": "Apply state bfs",
+      "text": "State is tail position and orientation; BFS gives minimum moves."
     }
   ]
 }

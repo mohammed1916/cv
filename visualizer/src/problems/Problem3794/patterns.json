@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build a reversed copy",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reverse a prefix of a string; this is the baseline to beat."
     },
     {
-      "name": "In-place style two pointers",
-      "text": "Linear."
+      "name": "Apply reverse a prefix of a string",
+      "text": "Reversing the first k characters is index arithmetic over a prefix."
+    },
+    {
+      "name": "Refine with prefix reversal",
+      "text": "Swap characters from both ends of the prefix."
     }
   ]
 }

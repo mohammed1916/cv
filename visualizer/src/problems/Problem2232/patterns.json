@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "All splits",
-      "text": "Quadratic in length is fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using enumeration; this is the baseline to beat."
+    },
+    {
+      "name": "Apply enumeration",
+      "text": "Try every left and right parenthesis position."
     }
   ]
 }

@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Walk up every ancestor",
-      "text": "Linear per node."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dfs with ancestor stacks; this is the baseline to beat."
     },
     {
-      "name": "Stacks per value",
-      "text": "Only check at most 50 values per node."
+      "name": "Apply dfs with ancestor stacks",
+      "text": "Keep, for each value, the stack of ancestors holding it."
+    },
+    {
+      "name": "Refine with value-indexed stacks",
+      "text": "Values are small, so check every coprime value."
     }
   ]
 }

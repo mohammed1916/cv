@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all triples",
-      "text": "Three nested loops are cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using middle element counting; this is the baseline to beat."
     },
     {
-      "name": "Fix the middle",
-      "text": "Counts on each side multiply to give teams through that soldier."
+      "name": "Apply middle element counting",
+      "text": "For each middle soldier, count smaller/larger on each side and multiply."
     },
     {
-      "name": "Both directions",
-      "text": "Add increasing and decreasing products."
+      "name": "Refine with smaller and larger on each side",
+      "text": "Count values below and above the middle on the left and right."
     }
   ]
 }

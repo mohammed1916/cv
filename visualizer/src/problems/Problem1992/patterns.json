@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Flood fill",
-      "text": "General."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rectangle scan; this is the baseline to beat."
     },
     {
-      "name": "Corner detection",
-      "text": "Simpler."
+      "name": "Apply rectangle scan",
+      "text": "Top-left corner then extend."
     }
   ]
 }

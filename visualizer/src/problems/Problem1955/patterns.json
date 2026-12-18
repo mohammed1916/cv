@@ -15,10 +15,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsequences",
-      "text": "Exponential in length."
-    },
-    {
       "name": "Stage counters",
       "text": "Keep three counts updated per character."
     },

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try schedules",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimax waiting times; this is the baseline to beat."
     },
     {
-      "name": "Binary search with greedy",
-      "text": "Log times linear."
+      "name": "Apply minimax waiting times",
+      "text": "The maximum waiting time is minimised by assigning intervals greedily."
+    },
+    {
+      "name": "Refine with sorted schedule",
+      "text": "Sort the arrivals."
     }
   ]
 }

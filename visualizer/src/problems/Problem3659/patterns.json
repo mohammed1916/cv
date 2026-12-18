@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all assignments",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using partition into equal-size distinct groups; this is the baseline to beat."
     },
     {
-      "name": "Frequency based check",
-      "text": "Linear with counts."
+      "name": "Apply partition into equal-size distinct groups",
+      "text": "Groups need distinct values, so each value's count must be spread across groups without repeats."
+    },
+    {
+      "name": "Refine with frequency check",
+      "text": "Every value's count must fit into the group count."
     }
   ]
 }

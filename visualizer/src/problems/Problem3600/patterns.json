@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all upgrade sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using spanning tree with forced edges and upgrades; this is the baseline to beat."
     },
     {
-      "name": "Greedy union-find with sorting",
-      "text": "Near-linear after sorting."
+      "name": "Apply spanning tree with forced edges and upgrades",
+      "text": "Forced edges must be used, and optional upgrades raise strengths, so a greedy Kruskal-style choice chooses the best edges."
+    },
+    {
+      "name": "Refine with sort by strength",
+      "text": "Process edges in order of strength."
     }
   ]
 }

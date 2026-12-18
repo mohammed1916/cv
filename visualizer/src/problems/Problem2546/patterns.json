@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Exploring operations is unnecessary."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using invariant; this is the baseline to beat."
     },
     {
-      "name": "Invariant check",
-      "text": "Comparing the presence of a one is constant work."
+      "name": "Apply invariant",
+      "text": "Whether a string contains at least one one never changes under the operation."
     }
   ]
 }

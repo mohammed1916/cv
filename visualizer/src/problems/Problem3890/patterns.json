@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every integer",
-      "text": "Expensive."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using integers as sums of two cubes in two ways; this is the baseline to beat."
     },
     {
-      "name": "Enumerate cube pairs",
-      "text": "Near-linear in the bound."
+      "name": "Apply integers as sums of two cubes in two ways",
+      "text": "Integers with two representations as sums of two cubes are found by enumerating cube pairs and counting repeats."
+    },
+    {
+      "name": "Refine with pair enumeration with a counter",
+      "text": "Count each sum over pairs of cubes."
     }
   ]
 }

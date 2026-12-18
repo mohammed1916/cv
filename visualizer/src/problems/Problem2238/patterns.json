@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Distinct drivers",
-      "text": "Then join."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using left join count; this is the baseline to beat."
     },
     {
-      "name": "Count",
-      "text": "Zero default."
+      "name": "Apply left join count",
+      "text": "Count rides where a driver appears as passenger."
     }
   ]
 }

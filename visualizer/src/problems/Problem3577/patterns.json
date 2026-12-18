@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate permutations",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting permutations with a unlock rule; this is the baseline to beat."
     },
     {
-      "name": "Count with factorials",
-      "text": "Linear after precomputing products."
+      "name": "Apply counting permutations with a unlock rule",
+      "text": "A permutation is valid when each element's complexity is smaller than the first, which is a counting argument."
+    },
+    {
+      "name": "Refine with prefix minimum condition",
+      "text": "The first computer must have the strictly smallest complexity."
     }
   ]
 }

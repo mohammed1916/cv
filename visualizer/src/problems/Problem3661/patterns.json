@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all directions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using robots destroying walls with intervals; this is the baseline to beat."
     },
     {
-      "name": "Sorted DP over robots",
-      "text": "n log n."
+      "name": "Apply robots destroying walls with intervals",
+      "text": "Each robot covers a range of walls in each direction, so intervals decide which walls can be destroyed."
+    },
+    {
+      "name": "Refine with sorted robots and walls",
+      "text": "Sort robot positions and walls to scan."
     }
   ]
 }

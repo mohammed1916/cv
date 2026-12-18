@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All drops",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shifted comparison; this is the baseline to beat."
     },
     {
-      "name": "First mismatch",
-      "text": "Linear."
+      "name": "Apply shifted comparison",
+      "text": "Find first mismatch, test both shifts."
     }
   ]
 }

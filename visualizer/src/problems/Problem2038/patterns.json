@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count triples; this is the baseline to beat."
     },
     {
-      "name": "Count moves",
-      "text": "Linear."
+      "name": "Apply count triples",
+      "text": "Count middle positions for each player."
     }
   ]
 }

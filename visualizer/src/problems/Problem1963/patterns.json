@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate swaps",
-      "text": "Slow search."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using balance tracking; this is the baseline to beat."
     },
     {
-      "name": "Stack matching",
-      "text": "Find unmatched count m."
+      "name": "Apply balance tracking",
+      "text": "Count unmatched closings after removing matched pairs."
     },
     {
-      "name": "Formula",
-      "text": "Answer is ceil(m/2)."
+      "name": "Refine with swap fixes two",
+      "text": "Each swap repairs two unmatched pairs."
     }
   ]
 }

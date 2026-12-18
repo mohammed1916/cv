@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Direct",
-      "text": "One operation."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using arithmetic; this is the baseline to beat."
+    },
+    {
+      "name": "Apply arithmetic",
+      "text": "Return the sum."
     }
   ]
 }

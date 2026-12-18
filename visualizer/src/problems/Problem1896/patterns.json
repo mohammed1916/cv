@@ -20,12 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "Try all edits",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using expression parsing with a stack; this is the baseline to beat."
     },
     {
-      "name": "Cost pair per node",
-      "text": "Combine children with rules for & and "
+      "name": "Apply expression parsing with a stack",
+      "text": "Build values for parenthesised subexpressions."
     }
   ]
 }

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Heap per step."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using min-heap greedy; this is the baseline to beat."
     },
     {
-      "name": "Modular product",
-      "text": "Take mod at the end."
+      "name": "Apply min-heap greedy",
+      "text": "Always increment the smallest."
     }
   ]
 }

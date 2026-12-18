@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate all jump paths",
-      "text": "Exploring every path is exponential."
-    },
-    {
       "name": "Memoise per index",
       "text": "Storing the best count per index removes repeated work."
     },

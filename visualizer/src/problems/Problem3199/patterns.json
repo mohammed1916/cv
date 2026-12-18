@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Testing every triplet is cubic."
-    },
-    {
       "name": "Parity reduction",
       "text": "Replace each number by its popcount parity."
     },

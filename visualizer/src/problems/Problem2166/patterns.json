@@ -13,10 +13,6 @@
   ],
   "mastery": [
     {
-      "name": "Toggle array on flip",
-      "text": "O(n) per flip."
-    },
-    {
       "name": "Flip flag",
       "text": "Interpret stored bits through the flag."
     },

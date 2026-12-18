@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Join",
-      "text": "Link candidates and rounds."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using join and aggregate; this is the baseline to beat."
     },
     {
-      "name": "Filter",
-      "text": "Keep experienced high scorers."
+      "name": "Apply join and aggregate",
+      "text": "Sum interview scores per candidate."
     }
   ]
 }

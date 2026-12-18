@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan pairs per query",
-      "text": "Quadratic per count query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using hash map of counts; this is the baseline to beat."
     },
     {
-      "name": "Counts on the large side",
-      "text": "Loop the small array and look up complements in O(1)."
+      "name": "Apply hash map of counts",
+      "text": "Keep counts of the second array to answer complement queries."
+    },
+    {
+      "name": "Refine with asymmetric sizes",
+      "text": "Iterate the small array and look up in the big one."
     }
   ]
 }

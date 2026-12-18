@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Parse",
-      "text": "Track depth."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using depth counter; this is the baseline to beat."
     },
     {
-      "name": "Split",
-      "text": "Primitive parts."
+      "name": "Apply depth counter",
+      "text": "Track depth and skip parentheses at the outer level."
     }
   ]
 }

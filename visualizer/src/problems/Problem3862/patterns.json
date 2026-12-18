@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute each side",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using smallest balanced index by prefix and suffix; this is the baseline to beat."
     },
     {
-      "name": "Prefix and suffix arrays",
-      "text": "Linear."
+      "name": "Apply smallest balanced index by prefix and suffix",
+      "text": "Balance compares sums on each side, and suffix products define the other side's condition."
+    },
+    {
+      "name": "Refine with prefix sums and suffix products",
+      "text": "Precompute both sides for each index."
     }
   ]
 }

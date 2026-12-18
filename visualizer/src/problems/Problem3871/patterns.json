@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count per number",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using commas in writing a larger range; this is the baseline to beat."
     },
     {
-      "name": "Band sums",
-      "text": "Constant."
+      "name": "Apply commas in writing a larger range",
+      "text": "The larger version uses the same length bands with a faster total."
+    },
+    {
+      "name": "Refine with length bands with sums",
+      "text": "Sum the band counts directly."
     }
   ]
 }

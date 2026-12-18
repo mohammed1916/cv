@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dijkstra with counts; this is the baseline to beat."
     },
     {
-      "name": "Dijkstra distances",
-      "text": "Find shortest distance."
+      "name": "Apply dijkstra with counts",
+      "text": "Track shortest distance and number of ways."
     },
     {
-      "name": "Count ties",
-      "text": "Sum ways on equal distance."
+      "name": "Refine with tie counting",
+      "text": "Add ways on equal distance."
     }
   ]
 }

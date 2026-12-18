@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate removals",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using removing prefixes until distinct; this is the baseline to beat."
     },
     {
-      "name": "Last duplicate index",
-      "text": "Linear."
+      "name": "Apply removing prefixes until distinct",
+      "text": "Removing a prefix of three at a time until all values are distinct, found by checking the last duplicate index."
+    },
+    {
+      "name": "Refine with last duplicate position",
+      "text": "Find the furthest index that repeats a value."
     }
   ]
 }

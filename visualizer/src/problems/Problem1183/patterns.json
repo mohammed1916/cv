@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Classes",
-      "text": "Positions modulo side form classes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using equivalence classes; this is the baseline to beat."
     },
     {
-      "name": "Greedy",
-      "text": "Fill largest classes up to the ones limit."
+      "name": "Apply equivalence classes",
+      "text": "Every cell maps to a position in one side-by-side tile; all copies of that position share a choice."
     }
   ]
 }

@@ -15,10 +15,6 @@
   ],
   "mastery": [
     {
-      "name": "Try column subsets",
-      "text": "Exponential choices."
-    },
-    {
       "name": "Greedy keep",
       "text": "Keep a column unless it breaks an unresolved pair."
     },

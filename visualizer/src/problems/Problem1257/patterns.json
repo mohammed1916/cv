@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Parent map",
-      "text": "Link regions upward."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using parent map; this is the baseline to beat."
     },
     {
-      "name": "Ancestor set",
-      "text": "Find the first common ancestor."
+      "name": "Apply parent map",
+      "text": "Record each region's parent from the lists so the tree can be walked upward."
     }
   ]
 }

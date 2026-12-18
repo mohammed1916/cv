@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Rebuild tree",
-      "text": "Expensive."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using path reversal; this is the baseline to beat."
     },
     {
-      "name": "Iterative re-parenting",
-      "text": "Fix pointers along the leaf-to-root path only."
+      "name": "Apply path reversal",
+      "text": "Walk from leaf to root reversing parent links."
+    },
+    {
+      "name": "Refine with left child reassignment",
+      "text": "Old parent becomes left child after moving existing left to right."
     }
   ]
 }

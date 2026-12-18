@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all assignments",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using partition for maximum xor and and; this is the baseline to beat."
     },
     {
-      "name": "Bit greedy",
-      "text": "Linear in bits times values."
+      "name": "Apply partition for maximum xor and and",
+      "text": "Each element is placed in one of three groups, and the objective combines XOR and AND of the groups."
+    },
+    {
+      "name": "Refine with bit-by-bit reasoning",
+      "text": "Decide the high bits first."
     }
   ]
 }

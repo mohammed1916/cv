@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "LCS DP",
-      "text": "O(nm)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lcs to lis; this is the baseline to beat."
     },
     {
-      "name": "Index map + LIS",
-      "text": "O(n log n)."
+      "name": "Apply lcs to lis",
+      "text": "Map to target indices; distinct target turns LCS into LIS."
     }
   ]
 }

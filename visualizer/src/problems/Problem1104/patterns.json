@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Build the tree",
-      "text": "Constructing the tree is unnecessary."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using heap parent; this is the baseline to beat."
     },
     {
-      "name": "Parent and mirror",
-      "text": "Halve the label and mirror within the level to climb to the root."
+      "name": "Apply heap parent",
+      "text": "In normal labeling the parent is label/2."
+    },
+    {
+      "name": "Refine with mirror label",
+      "text": "In a zigzag row a label maps to start+end-label."
     }
   ]
 }

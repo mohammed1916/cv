@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Nested scan",
-      "text": "Count per index; quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using parity counting; this is the baseline to beat."
     },
     {
-      "name": "Running parity counts",
-      "text": "Track parities in one pass."
+      "name": "Apply parity counting",
+      "text": "Indices with opposite parity are counted by comparing the parity of each value to its neighbours."
+    },
+    {
+      "name": "Refine with prefix parity counts",
+      "text": "Store running counts of each parity."
     }
   ]
 }

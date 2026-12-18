@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Greedy without heap",
-      "text": "Scan each day."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using min-heap by expiry; this is the baseline to beat."
     },
     {
-      "name": "Heap",
-      "text": "O(n log n)."
+      "name": "Apply min-heap by expiry",
+      "text": "Eat the batch rotting soonest."
     }
   ]
 }

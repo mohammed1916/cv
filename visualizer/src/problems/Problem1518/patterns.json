@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Loop until too few empties."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using exchange simulation; this is the baseline to beat."
     },
     {
-      "name": "Formula",
-      "text": "n + (n-1)/(k-1)."
+      "name": "Apply exchange simulation",
+      "text": "Trade empties for full bottles repeatedly."
     }
   ]
 }

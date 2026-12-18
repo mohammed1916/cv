@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Vowel set",
-      "text": "Test membership for each character."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using membership filter; this is the baseline to beat."
     },
     {
-      "name": "Build output",
-      "text": "Append non-vowels in one pass."
+      "name": "Apply membership filter",
+      "text": "Keep characters not in the vowel set."
     }
   ]
 }

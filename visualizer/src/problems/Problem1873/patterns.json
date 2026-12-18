@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Union of filtered sets",
-      "text": "Two queries glued together."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using conditional expression; this is the baseline to beat."
     },
     {
-      "name": "Single CASE",
-      "text": "One pass with a conditional column."
+      "name": "Apply conditional expression",
+      "text": "Use CASE or IF to choose the bonus per row."
+    },
+    {
+      "name": "Refine with string and parity tests",
+      "text": "Combine an odd id test with a name prefix test."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount per element",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using first element with unique frequency; this is the baseline to beat."
     },
     {
-      "name": "Two maps then scan",
-      "text": "Linear."
+      "name": "Apply first element with unique frequency",
+      "text": "Frequencies are counted first, then the first element whose frequency is unique is returned."
+    },
+    {
+      "name": "Refine with frequency of frequencies",
+      "text": "Count how many values share each frequency."
     }
   ]
 }

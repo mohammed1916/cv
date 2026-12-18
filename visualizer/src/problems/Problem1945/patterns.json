@@ -10,8 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Iterate",
-      "text": "Linear in length."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit sum iteration; this is the baseline to beat."
+    },
+    {
+      "name": "Apply digit sum iteration",
+      "text": "Convert letters then sum digits k times."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every number",
-      "text": "Linear in range."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digitorial numbers by factorial sums; this is the baseline to beat."
     },
     {
-      "name": "Digit recursion with factorials",
-      "text": "Few candidates."
+      "name": "Apply digitorial numbers by factorial sums",
+      "text": "A digitorial number equals the sum of factorials of its digits, so candidates are checked digit by digit."
+    },
+    {
+      "name": "Refine with precomputed factorials",
+      "text": "Store factorials of digits 0 to 9."
     }
   ]
 }

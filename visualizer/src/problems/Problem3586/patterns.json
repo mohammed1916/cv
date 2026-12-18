@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Nested subqueries",
-      "text": "Compute membership with repeated subqueries."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using filter by condition and join; this is the baseline to beat."
     },
     {
-      "name": "Join and distinct",
-      "text": "Join once, filter, and select distinct rows."
+      "name": "Apply filter by condition and join",
+      "text": "Patients who recovered are selected by a condition on test results and joined to details."
+    },
+    {
+      "name": "Refine with date window",
+      "text": "Restrict to a date range before aggregating."
     }
   ]
 }

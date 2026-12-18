@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Double loop",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count while scanning; this is the baseline to beat."
     },
     {
-      "name": "Frequency map",
-      "text": "Add count seen so far."
+      "name": "Apply count while scanning",
+      "text": "Each element pairs with previous equal values."
     }
   ]
 }

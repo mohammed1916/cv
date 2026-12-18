@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all triplets",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using best triplet with distinct labels; this is the baseline to beat."
     },
     {
-      "name": "Top per label then choose",
-      "text": "Sort and pick the best three distinct labels."
+      "name": "Apply best triplet with distinct labels",
+      "text": "Choosing three values with distinct labels is a greedy search over the top values per label."
+    },
+    {
+      "name": "Refine with top value per label",
+      "text": "Keep the best value for each label."
     }
   ]
 }

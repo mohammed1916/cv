@@ -12,7 +12,8 @@
         },
         {
           "name": "Binary search variant",
-          "text": "For each pair, binary search the furthest valid third side."
+          "text": "For each pair, binary search the furthest valid third side.",
+          "subpatterns": []
         }
       ]
     },

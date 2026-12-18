@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount per value",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prime frequencies; this is the baseline to beat."
     },
     {
-      "name": "Single count then primality",
-      "text": "Linear."
+      "name": "Apply prime frequencies",
+      "text": "Counting how often each value appears, then checking whether any count is prime."
+    },
+    {
+      "name": "Refine with small prime test",
+      "text": "Frequencies are small, so trial division is enough."
     }
   ]
 }

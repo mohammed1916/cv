@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "DP O(nk)",
-      "text": "Scan k previous."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dp with sliding max; this is the baseline to beat."
     },
     {
-      "name": "Heap",
-      "text": "O(n log n)."
+      "name": "Apply dp with sliding max",
+      "text": "dp[i]=a[i]+max of last k."
     },
     {
-      "name": "Deque",
-      "text": "O(n)."
+      "name": "Refine with monotonic deque",
+      "text": "Keep decreasing dp values."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan everything",
-      "text": "Fine but slower."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using hash map with expiry; this is the baseline to beat."
     },
     {
-      "name": "Lazy expiry",
-      "text": "Check on access, purge on count."
+      "name": "Apply hash map with expiry",
+      "text": "Store expiry per token, ignore expired ones."
     }
   ]
 }

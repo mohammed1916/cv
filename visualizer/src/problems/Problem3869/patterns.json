@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every integer",
-      "text": "Linear in range."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count fancy numbers in a range by digit dp; this is the baseline to beat."
     },
     {
-      "name": "Digit DP",
-      "text": "Logarithmic states."
+      "name": "Apply count fancy numbers in a range by digit dp",
+      "text": "Fancy numbers have strictly monotone digits, so digit DP tracks the last digit and direction within bounds."
+    },
+    {
+      "name": "Refine with digit dp with monotone state",
+      "text": "Track the last digit and whether it rises or falls."
     }
   ]
 }

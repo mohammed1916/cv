@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Subquery not in",
-      "text": "Simple filter."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using anti-join; this is the baseline to beat."
     },
     {
-      "name": "Left join null",
-      "text": "Equivalent anti-join."
+      "name": "Apply anti-join",
+      "text": "Find manager ids not present in employees."
     }
   ]
 }

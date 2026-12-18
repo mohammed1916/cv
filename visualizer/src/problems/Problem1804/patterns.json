@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Plain trie",
-      "text": "No counts."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using trie with counters; this is the baseline to beat."
     },
     {
-      "name": "Counters",
-      "text": "Supports erase and counts."
+      "name": "Apply trie with counters",
+      "text": "Store pass and end counts at each node."
     }
   ]
 }

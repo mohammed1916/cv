@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Try assignments",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sorted matching; this is the baseline to beat."
     },
     {
-      "name": "Sort both",
-      "text": "O(n log n)."
+      "name": "Apply sorted matching",
+      "text": "Pair sorted seats with sorted students."
     }
   ]
 }

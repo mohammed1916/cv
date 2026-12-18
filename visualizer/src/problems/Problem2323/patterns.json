@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all assignments",
-      "text": "Checking every matching is factorial."
-    },
-    {
       "name": "Sort both lists",
       "text": "Matching by rank is provably optimal."
     },

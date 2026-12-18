@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan all drivers",
-      "text": "Linear per request."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using ride sharing with matching; this is the baseline to beat."
     },
     {
-      "name": "Ordered set matching",
-      "text": "Logarithmic."
+      "name": "Apply ride sharing with matching",
+      "text": "Riders are matched to drivers by distance and availability, which needs ordered structures."
+    },
+    {
+      "name": "Refine with nearest available driver",
+      "text": "Find the closest free driver with an ordered set."
     }
   ]
 }

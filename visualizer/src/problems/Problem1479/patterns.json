@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Join orders and items",
-      "text": "Attach category."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pivot by conditional sum; this is the baseline to beat."
     },
     {
-      "name": "Pivot weekdays",
-      "text": "Conditional sums produce one column per day."
+      "name": "Apply pivot by conditional sum",
+      "text": "SUM(CASE weekday) per category."
+    },
+    {
+      "name": "Refine with left join categories",
+      "text": "Include categories with no orders."
     }
   ]
 }

@@ -19,10 +19,6 @@
       "text": "One egg lets you only scan, costing n."
     },
     {
-      "name": "DP over first drop",
-      "text": "Worst-case recurrence gives the optimum."
-    },
-    {
       "name": "Closed form",
       "text": "Smallest m with m(m+1)/2 >= n."
     }

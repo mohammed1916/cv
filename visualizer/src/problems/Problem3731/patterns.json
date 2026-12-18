@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each candidate",
-      "text": "Linear per candidate."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using missing values from a range with gaps; this is the baseline to beat."
     },
     {
-      "name": "Sorted gap scan",
-      "text": "n log n."
+      "name": "Apply missing values from a range with gaps",
+      "text": "Values from a range are missing when they are absent from the set, found by scanning the sorted array."
+    },
+    {
+      "name": "Refine with gap scan",
+      "text": "Look at differences between consecutive sorted values."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan each block",
-      "text": "Look at each 3x3 block directly; fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using window maximum over a grid; this is the baseline to beat."
     },
     {
-      "name": "Row then column maxima",
-      "text": "Separate passes reduce the work."
+      "name": "Apply window maximum over a grid",
+      "text": "Local values are maxima of neighbourhoods, computed with a sliding window over rows and columns."
+    },
+    {
+      "name": "Refine with neighbourhood scan",
+      "text": "Scan the 3x3 block around each cell."
     }
   ]
 }

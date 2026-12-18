@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Difference minutes",
-      "text": "Convert times."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy units; this is the baseline to beat."
     },
     {
-      "name": "Greedy",
-      "text": "Divisible units make it optimal."
+      "name": "Apply greedy units",
+      "text": "Use 60, 15, 5, 1 in order."
     }
   ]
 }

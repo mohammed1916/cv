@@ -23,10 +23,6 @@
   ],
   "mastery": [
     {
-      "name": "Try seatings",
-      "text": "Permutations are hopeless."
-    },
-    {
       "name": "Peel trees",
       "text": "Kahn style removal leaves cycles and gives chain lengths."
     },

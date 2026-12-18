@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Recompute each coordinate",
-      "text": "O(m^2n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using 2d prefix xor; this is the baseline to beat."
     },
     {
-      "name": "Prefix XOR + select",
-      "text": "O(mn log)."
+      "name": "Apply 2d prefix xor",
+      "text": "value = up ^ left ^ upleft ^ cell."
     }
   ]
 }

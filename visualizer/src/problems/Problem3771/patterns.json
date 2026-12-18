@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate each run",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using total score of dungeon runs; this is the baseline to beat."
     },
     {
-      "name": "Sorted sweep with prefix sums",
-      "text": "n log n."
+      "name": "Apply total score of dungeon runs",
+      "text": "Each run's score depends on requirements met along the path, so a sorted sweep accumulates scores."
+    },
+    {
+      "name": "Refine with sorted requirements",
+      "text": "Sort requirements and damages to scan."
     }
   ]
 }

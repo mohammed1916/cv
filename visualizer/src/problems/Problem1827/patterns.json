@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Ad hoc",
-      "text": "Unclear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy; this is the baseline to beat."
     },
     {
-      "name": "Greedy",
-      "text": "Linear."
+      "name": "Apply greedy",
+      "text": "Raise each to previous plus one."
     }
   ]
 }

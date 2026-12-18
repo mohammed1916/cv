@@ -10,8 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Group and max",
-      "text": "One GROUP BY with a year filter."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using filter then aggregate; this is the baseline to beat."
+    },
+    {
+      "name": "Apply filter then aggregate",
+      "text": "Restrict to one year and take the max time per user."
     }
   ]
 }

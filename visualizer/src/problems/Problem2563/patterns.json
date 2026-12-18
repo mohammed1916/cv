@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Check all pairs",
-      "text": "Testing every pair is O(n^2)."
-    },
-    {
       "name": "Sort plus binary search",
       "text": "For each element, binary search the valid partner range in O(log n)."
     },

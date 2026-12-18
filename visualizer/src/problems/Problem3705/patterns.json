@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Subquery per customer",
-      "text": "Check each customer separately."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using golden hour filter; this is the baseline to beat."
     },
     {
-      "name": "Filter then group",
-      "text": "Filter by the hour condition, then group."
+      "name": "Apply golden hour filter",
+      "text": "Customers qualify by time windows of their orders, which a window or date check handles."
+    },
+    {
+      "name": "Refine with window bounds",
+      "text": "Restrict orders to the defined hour range."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try every start",
-      "text": "Linear per start value."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix range; this is the baseline to beat."
     },
     {
-      "name": "Span of prefix",
-      "text": "One pass gives the answer by a formula."
+      "name": "Apply prefix range",
+      "text": "Track the minimum and maximum of the running sum from zero."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount for each character",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using mirror frequency distance; this is the baseline to beat."
     },
     {
-      "name": "Count then mirror",
-      "text": "Linear."
+      "name": "Apply mirror frequency distance",
+      "text": "Each character maps to its mirror in the alphabet or digits, and the distance compares frequencies."
+    },
+    {
+      "name": "Refine with mirror mapping",
+      "text": "Map each character to its mirror value."
     }
   ]
 }

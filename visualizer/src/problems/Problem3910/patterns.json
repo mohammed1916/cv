@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate all subsets",
-      "text": "Exponential in n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using connected subgraphs with even node sum; this is the baseline to beat."
     },
     {
-      "name": "Bitmask DP for connectivity",
-      "text": "Exponential but bounded."
+      "name": "Apply connected subgraphs with even node sum",
+      "text": "Counting connected subgraphs with an even sum is enumeration over small node sets, using bitmask and connectivity checks."
+    },
+    {
+      "name": "Refine with bitmask enumeration",
+      "text": "Each subset is a candidate subgraph."
     }
   ]
 }

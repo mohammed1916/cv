@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Search all strings",
-      "text": "Enumerating digit strings is exponential."
-    },
-    {
       "name": "Max digit count DP",
       "text": "Find the most digits for each cost."
     },

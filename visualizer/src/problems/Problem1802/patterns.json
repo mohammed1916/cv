@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Raise peak by one",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on answer; this is the baseline to beat."
     },
     {
-      "name": "Binary search with formula",
-      "text": "Log steps."
+      "name": "Apply binary search on answer",
+      "text": "Check the minimal sum for a peak value."
+    },
+    {
+      "name": "Refine with arithmetic series sum",
+      "text": "Sides decrease by one to one."
     }
   ]
 }

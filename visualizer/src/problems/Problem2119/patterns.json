@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Reverse twice",
-      "text": "Direct."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using trailing zero check; this is the baseline to beat."
     },
     {
-      "name": "Observation",
-      "text": "Zero or no trailing zero."
+      "name": "Apply trailing zero check",
+      "text": "Only trailing zeros are lost."
     }
   ]
 }

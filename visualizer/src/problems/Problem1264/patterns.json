@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Find friends",
-      "text": "Collect friend ids."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using join then aggregate; this is the baseline to beat."
     },
     {
-      "name": "Exclude liked",
-      "text": "Recommend unliked pages."
+      "name": "Apply join then aggregate",
+      "text": "Combine the related tables first, then group rows and compute the summary per group."
     }
   ]
 }

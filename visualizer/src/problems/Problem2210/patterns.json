@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Strict neighbours",
-      "text": "Fails on plateaus."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using deduplicate neighbours; this is the baseline to beat."
     },
     {
-      "name": "Last distinct",
-      "text": "Count each plateau once."
+      "name": "Apply deduplicate neighbours",
+      "text": "Compare against the last distinct value."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count values",
-      "text": "Build a frequency map."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency map; this is the baseline to beat."
     },
     {
-      "name": "Pick largest single",
-      "text": "Return the max value with count one."
+      "name": "Apply frequency map",
+      "text": "Count every value."
     }
   ]
 }

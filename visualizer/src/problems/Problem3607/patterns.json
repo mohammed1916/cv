@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Search per query",
-      "text": "Repeated traversal."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using union-find on power grid stations; this is the baseline to beat."
     },
     {
-      "name": "Union-find with ordered sets",
-      "text": "Near-linear."
+      "name": "Apply union-find on power grid stations",
+      "text": "Stations are connected by cables, and maintenance queries ask about connected components."
+    },
+    {
+      "name": "Refine with component membership",
+      "text": "Track which station belongs to which component."
     }
   ]
 }

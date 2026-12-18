@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan multiples",
-      "text": "May never end."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using breadth enumeration; this is the baseline to beat."
     },
     {
-      "name": "Generate by length",
-      "text": "Stop once beyond 32-bit range."
+      "name": "Apply breadth enumeration",
+      "text": "Generate numbers of two digits in increasing length."
     }
   ]
 }

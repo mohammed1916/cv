@@ -19,10 +19,6 @@
       "text": "Changing values until sums match is unclear and slow."
     },
     {
-      "name": "Group by gcd",
-      "text": "Equality constraints form gcd(n,k) groups."
-    },
-    {
       "name": "Median cost",
       "text": "Sorting each group and summing distances to the median gives the answer."
     }

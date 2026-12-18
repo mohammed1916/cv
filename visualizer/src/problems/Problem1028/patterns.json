@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Parse",
-      "text": "Build tree."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using depth-tagged stack; this is the baseline to beat."
     },
     {
-      "name": "Stack",
-      "text": "Track depth."
+      "name": "Apply depth-tagged stack",
+      "text": "Parse dash count as depth; pop the stack until its size equals depth."
     }
   ]
 }

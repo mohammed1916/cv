@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try subsequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using monotonic stack; this is the baseline to beat."
     },
     {
-      "name": "Stack with constraints",
-      "text": "Linear."
+      "name": "Apply monotonic stack",
+      "text": "Pop larger chars when there is enough left."
+    },
+    {
+      "name": "Refine with letter budget",
+      "text": "Track remaining required letters."
     }
   ]
 }

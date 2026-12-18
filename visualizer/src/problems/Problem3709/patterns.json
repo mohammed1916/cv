@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Sum the list per query",
-      "text": "Linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using design a scores tracker with range sums; this is the baseline to beat."
     },
     {
-      "name": "Sorted list with prefix sums",
-      "text": "Logarithmic queries."
+      "name": "Apply design a scores tracker with range sums",
+      "text": "Scores are appended with times, and queries sum within a time range, so a sorted list with prefix sums answers queries."
+    },
+    {
+      "name": "Refine with binary search for range bounds",
+      "text": "Find positions for start and end times."
     }
   ]
 }

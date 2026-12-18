@@ -13,10 +13,6 @@
   ],
   "mastery": [
     {
-      "name": "Backtrack strings",
-      "text": "Exploring all strings is exponential."
-    },
-    {
       "name": "Max-heap greedy",
       "text": "Always use the most plentiful allowed letter."
     },

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Rotate and recount",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rotations with equal adjacent pairs; this is the baseline to beat."
     },
     {
-      "name": "Doubled string counts",
-      "text": "Linear."
+      "name": "Apply rotations with equal adjacent pairs",
+      "text": "Counting rotations with exactly k equal adjacent pairs uses cyclic counts of pairs."
+    },
+    {
+      "name": "Refine with cyclic pair count",
+      "text": "Count adjacent equal pairs in each rotation."
     }
   ]
 }

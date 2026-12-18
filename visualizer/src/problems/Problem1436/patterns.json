@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Out-degree set",
-      "text": "Collect cities with outgoing paths."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using out-degree set; this is the baseline to beat."
     },
     {
-      "name": "Find sink",
-      "text": "The destination never appears as a start."
+      "name": "Apply out-degree set",
+      "text": "Collect cities with outgoing paths. Any city in this set cannot be the final destination."
     }
   ]
 }

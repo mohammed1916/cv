@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate ranges and picks",
-      "text": "Exponential picks per range."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dynamic programming; this is the baseline to beat."
     },
     {
-      "name": "Balance DP",
-      "text": "Extend balances index by index and add zero balances to the answer."
+      "name": "Apply dynamic programming",
+      "text": "For each right end, count ways keyed by the running balance difference."
+    },
+    {
+      "name": "Refine with balance map",
+      "text": "Carry counts for each balance, starting new ranges at each index."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try operation sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum operations to make array non-decreasing; this is the baseline to beat."
     },
     {
-      "name": "Greedy descent scan",
-      "text": "Linear."
+      "name": "Apply minimum operations to make array non-decreasing",
+      "text": "Each operation fixes a descent over a subarray, so greedy choices cover the descents with the fewest operations."
+    },
+    {
+      "name": "Refine with descent coverage",
+      "text": "Count the descents to cover."
     }
   ]
 }

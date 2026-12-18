@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using run tracking; this is the baseline to beat."
     },
     {
-      "name": "Running sum",
-      "text": "Linear."
+      "name": "Apply run tracking",
+      "text": "Reset the sum when ascent breaks."
     }
   ]
 }

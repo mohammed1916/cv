@@ -31,12 +31,16 @@
   ],
   "mastery": [
     {
-      "name": "Bubble-style swaps",
-      "text": "Simulate adjacent swaps; quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort by a derived key; this is the baseline to beat."
     },
     {
-      "name": "Sort then count cycles",
-      "text": "Sort once to get target positions, then count cycles in linear time."
+      "name": "Apply sort by a derived key",
+      "text": "Elements are ordered by their digit sum, with the value itself as a tie-breaker, so the key is a pair."
+    },
+    {
+      "name": "Refine with composite key",
+      "text": "Build (digit sum, value) pairs before sorting."
     }
   ]
 }

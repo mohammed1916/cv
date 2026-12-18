@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan and sum",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using compare sums of bitonic parts; this is the baseline to beat."
     },
     {
-      "name": "Prefix sums at the peak",
-      "text": "Linear."
+      "name": "Apply compare sums of bitonic parts",
+      "text": "A bitonic array rises then falls, so the two parts are identified by the peak and summed separately."
+    },
+    {
+      "name": "Refine with find the peak",
+      "text": "Locate the maximum to split the parts."
     }
   ]
 }

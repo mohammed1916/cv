@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build the full string",
-      "text": "Can be huge."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using string processing with index queries; this is the baseline to beat."
     },
     {
-      "name": "Length-based backtracking",
-      "text": "Logarithmic in operations."
+      "name": "Apply string processing with index queries",
+      "text": "Like the first version, the operations build a string, and the k-th character is found by tracking lengths."
+    },
+    {
+      "name": "Refine with length tracking",
+      "text": "Track the resulting length to locate index k."
     }
   ]
 }

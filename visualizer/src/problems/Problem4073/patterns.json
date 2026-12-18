@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate strings",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting good strings with matrix paths; this is the baseline to beat."
     },
     {
-      "name": "Matrix exponentiation or DP",
-      "text": "Logarithmic or linear."
+      "name": "Apply counting good strings with matrix paths",
+      "text": "Good strings are counted by transitions between states, a matrix-power or DP structure."
+    },
+    {
+      "name": "Refine with transition matrix",
+      "text": "Use state transitions per character."
     }
   ]
 }

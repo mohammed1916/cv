@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute weights per letter",
-      "text": "Repeated work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using weighted word mapping by a lookup; this is the baseline to beat."
     },
     {
-      "name": "Precomputed weight table",
-      "text": "Linear."
+      "name": "Apply weighted word mapping by a lookup",
+      "text": "Each word maps to a value through a weight table, so the mapping is a simulation with per-letter weights."
+    },
+    {
+      "name": "Refine with letter weights",
+      "text": "Precompute the weight of each letter."
     }
   ]
 }

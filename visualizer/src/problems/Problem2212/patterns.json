@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Bitmask 2^12",
-      "text": "Small enough."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subset enumeration; this is the baseline to beat."
     },
     {
-      "name": "Dump leftovers",
-      "text": "Put remaining arrows anywhere."
+      "name": "Apply subset enumeration",
+      "text": "Each section is won with arrows+1 or skipped."
     }
   ]
 }

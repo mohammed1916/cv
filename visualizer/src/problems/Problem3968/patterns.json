@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute distance per step",
-      "text": "Linear work; direct."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum distance by moves; this is the baseline to beat."
     },
     {
-      "name": "Track max once",
-      "text": "Single pass."
+      "name": "Apply maximum distance by moves",
+      "text": "Manhattan distance after moves is tracked as the coordinates change."
+    },
+    {
+      "name": "Refine with position tracking",
+      "text": "Update coordinates step by step."
     }
   ]
 }

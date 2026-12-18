@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Recompute",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Running total",
-      "text": "O(n)."
+      "name": "Apply prefix sums",
+      "text": "Score at i is max of prefix and suffix sums."
     }
   ]
 }

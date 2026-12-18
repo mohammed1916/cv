@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all arrangements",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using alternating sum of squares by arrangement; this is the baseline to beat."
     },
     {
-      "name": "Sorted alternation",
-      "text": "n log n."
+      "name": "Apply alternating sum of squares by arrangement",
+      "text": "The alternating score is maximised by placing large squares in the right slots, found by sorting."
+    },
+    {
+      "name": "Refine with sort and alternate",
+      "text": "Interleave the largest and smallest values."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum absolute difference between two values; this is the baseline to beat."
     },
     {
-      "name": "Last seen tracking",
-      "text": "Linear."
+      "name": "Apply minimum absolute difference between two values",
+      "text": "Two pointers over values 0, 1 and 2 find the closest pair of different values."
+    },
+    {
+      "name": "Refine with last seen positions",
+      "text": "Track the last index of each value and compare."
     }
   ]
 }

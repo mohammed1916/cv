@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Build all copies",
-      "text": "Concatenation is too large."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using kadane on two copies; this is the baseline to beat."
     },
     {
-      "name": "Two copies",
-      "text": "Kadane on two copies plus (k-2) totals if positive."
+      "name": "Apply kadane on two copies",
+      "text": "Run Kadane over the array repeated twice to catch boundary-crossing sums."
+    },
+    {
+      "name": "Refine with middle copies",
+      "text": "Full copies only help when the total sum is positive."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try all subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort by multiplier; this is the baseline to beat."
     },
     {
-      "name": "Sort and heap",
-      "text": "Fixing the minimum and keeping the best sums gives n log n."
+      "name": "Apply sort by multiplier",
+      "text": "Process items in descending order of the minimum factor."
     }
   ]
 }

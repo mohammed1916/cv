@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all triples",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum distance between equal triples; this is the baseline to beat."
     },
     {
-      "name": "Consecutive triples per value",
-      "text": "Linear."
+      "name": "Apply minimum distance between equal triples",
+      "text": "Triples of equal values are tightest when consecutive, so the answer scans each value's positions."
+    },
+    {
+      "name": "Refine with consecutive positions",
+      "text": "Check every three consecutive occurrences of a value."
     }
   ]
 }

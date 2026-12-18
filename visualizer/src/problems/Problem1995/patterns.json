@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Four loops",
-      "text": "Quartic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pair hashing; this is the baseline to beat."
     },
     {
-      "name": "Hash of differences",
-      "text": "Track d-c counts while sweeping b, quadratic."
+      "name": "Apply pair hashing",
+      "text": "Count pair sums on one side and match the other."
     }
   ]
 }

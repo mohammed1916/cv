@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try permutations",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lexicographically largest powers; this is the baseline to beat."
     },
     {
-      "name": "Greedy sort",
-      "text": "n log n."
+      "name": "Apply lexicographically largest powers",
+      "text": "Arranging values into powers is greedy by sorting bits and values."
+    },
+    {
+      "name": "Refine with bit sorting",
+      "text": "Order by bit patterns."
     }
   ]
 }

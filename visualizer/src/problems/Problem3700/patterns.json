@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "DP over values with direct sums",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using zigzag arrays with a larger bound; this is the baseline to beat."
     },
     {
-      "name": "Prefix sum transitions",
-      "text": "Linear per step."
+      "name": "Apply zigzag arrays with a larger bound",
+      "text": "The larger version needs an efficient transition with prefix sums."
+    },
+    {
+      "name": "Refine with prefix sums per direction",
+      "text": "Sum counts from smaller values quickly."
     }
   ]
 }

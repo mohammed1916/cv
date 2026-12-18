@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Square each and Kadane",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using kadane with state; this is the baseline to beat."
     },
     {
-      "name": "Two-state DP",
-      "text": "O(n)."
+      "name": "Apply kadane with state",
+      "text": "Two states: used op or not."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Classify orders",
-      "text": "Mark immediate orders."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using conditional average; this is the baseline to beat."
     },
     {
-      "name": "Percentage",
-      "text": "Round the share to two decimals."
+      "name": "Apply conditional average",
+      "text": "Average a boolean comparison of order and preferred dates, times 100."
     }
   ]
 }

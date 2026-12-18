@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate path pairs",
-      "text": "Enumerate pairs of paths; expensive."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using path dp on a grid; this is the baseline to beat."
     },
     {
-      "name": "Layered DP",
-      "text": "Track both paths in one table."
+      "name": "Apply path dp on a grid",
+      "text": "Maximum intersection sums over paths follow dynamic programming along the grid."
+    },
+    {
+      "name": "Refine with cell value accumulation",
+      "text": "Add a cell's value only when the path visits it."
     }
   ]
 }

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Map each number",
-      "text": "Compute mapped value once."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using custom sort key; this is the baseline to beat."
     },
     {
-      "name": "Stable sort",
-      "text": "Keep ties in input order."
+      "name": "Apply custom sort key",
+      "text": "Map digits then stable sort by mapped value."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try placements",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sensor covering by chebyshev distance; this is the baseline to beat."
     },
     {
-      "name": "Greedy square tiling",
-      "text": "Linear in rows and columns."
+      "name": "Apply sensor covering by chebyshev distance",
+      "text": "Each sensor covers a square of side 2k+1, so tiling the grid with squares gives the minimum count."
+    },
+    {
+      "name": "Refine with greedy square placement",
+      "text": "Place a sensor at the first uncovered corner."
     }
   ]
 }

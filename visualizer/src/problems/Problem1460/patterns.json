@@ -21,10 +21,6 @@
     {
       "name": "Observe permutation power",
       "text": "Adjacent swaps are length-2 reversals, so only the contents matter."
-    },
-    {
-      "name": "Compare counts",
-      "text": "Sort or count both arrays."
     }
   ]
 }

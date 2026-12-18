@@ -15,10 +15,6 @@
   ],
   "mastery": [
     {
-      "name": "Hash each window",
-      "text": "O(nk) recomputation."
-    },
-    {
       "name": "Roll left-to-right",
       "text": "Needs modular inverse which may not exist."
     },

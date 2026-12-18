@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every tower per query",
-      "text": "Linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using best reachable tower by distance; this is the baseline to beat."
     },
     {
-      "name": "Spatial sorting",
-      "text": "Faster queries."
+      "name": "Apply best reachable tower by distance",
+      "text": "Each tower reaches points within a distance, so the best reachable tower is the one maximising quality with distance limits."
+    },
+    {
+      "name": "Refine with distance comparison",
+      "text": "Compare coordinates with the reach condition."
     }
   ]
 }

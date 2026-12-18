@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate deletions",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using last remaining after alternating deletions; this is the baseline to beat."
     },
     {
-      "name": "Halving formula",
-      "text": "Logarithmic."
+      "name": "Apply last remaining after alternating deletions",
+      "text": "Alternating deletions remove every other element, so the survivor is found by tracking the position with halving."
+    },
+    {
+      "name": "Refine with halving positions",
+      "text": "Each round halves the count and flips the side."
     }
   ]
 }

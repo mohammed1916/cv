@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate each",
-      "text": "Quadratic is acceptable."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using simulation; this is the baseline to beat."
     },
     {
-      "name": "Early stop",
-      "text": "Break when outside."
+      "name": "Apply simulation",
+      "text": "For each suffix walk until leaving the grid."
     }
   ]
 }

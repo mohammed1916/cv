@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Sort each block",
-      "text": "Sort every window from scratch."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sliding window of minimum gaps; this is the baseline to beat."
     },
     {
-      "name": "Incremental sorted structure",
-      "text": "Update a sorted set as the window slides."
+      "name": "Apply sliding window of minimum gaps",
+      "text": "Each k by k block needs the smallest difference between its values, so sorting each window gives the gap."
+    },
+    {
+      "name": "Refine with sorted window values",
+      "text": "Keep values sorted and take adjacent differences."
     }
   ]
 }

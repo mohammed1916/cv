@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Rank",
-      "text": "Partition by customer."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using window ranking; this is the baseline to beat."
     },
     {
-      "name": "Filter",
-      "text": "Keep top three."
+      "name": "Apply window ranking",
+      "text": "ROW_NUMBER per customer by date."
     }
   ]
 }

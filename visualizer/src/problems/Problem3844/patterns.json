@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every substring",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest almost-palindrome by centre expansion; this is the baseline to beat."
     },
     {
-      "name": "Centre expansion with one mismatch",
-      "text": "Quadratic."
+      "name": "Apply longest almost-palindrome by centre expansion",
+      "text": "An almost palindrome allows one mismatch, so centre expansion tracks whether the mismatch was spent."
+    },
+    {
+      "name": "Refine with single mismatch allowance",
+      "text": "Keep one skip available while expanding."
     }
   ]
 }

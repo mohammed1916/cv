@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Search states",
-      "text": "Exponential but fine for tiny piles."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using xor rule; this is the baseline to beat."
     },
     {
-      "name": "Sprague-Grundy",
-      "text": "XOR decides immediately."
+      "name": "Apply xor rule",
+      "text": "The mover wins iff the XOR of pile sizes is nonzero."
     }
   ]
 }

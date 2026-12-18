@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Rescan",
-      "text": "Linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lazy heaps; this is the baseline to beat."
     },
     {
-      "name": "Lazy deletion",
-      "text": "Log time."
+      "name": "Apply lazy heaps",
+      "text": "Max and min heaps with stale entries."
     }
   ]
 }

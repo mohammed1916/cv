@@ -25,10 +25,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsequences",
-      "text": "Listing all k-subsequences is exponential."
-    },
-    {
       "name": "Pick top k letters",
       "text": "Sorting frequencies shows which letters maximise beauty."
     },

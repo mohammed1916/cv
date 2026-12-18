@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Repeated rescans",
-      "text": "Remove runs repeatedly."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stack of runs; this is the baseline to beat."
     },
     {
-      "name": "Stack of runs",
-      "text": "Track counts and pop when k is reached."
+      "name": "Apply stack of runs",
+      "text": "Store character and run count; pop when count reaches k."
     }
   ]
 }

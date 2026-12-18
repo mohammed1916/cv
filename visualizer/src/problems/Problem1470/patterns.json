@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Build new array",
-      "text": "Append x_i then y_i."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using index interleaving; this is the baseline to beat."
     },
     {
-      "name": "In-place encoding",
-      "text": "Optional: pack two values per slot to avoid extra space."
+      "name": "Apply index interleaving",
+      "text": "Output alternates between the two halves."
+    },
+    {
+      "name": "Refine with two pointers",
+      "text": "Read index i and i+n together."
     }
   ]
 }

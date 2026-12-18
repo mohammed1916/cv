@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Date filter",
-      "text": "Keep subscriptions active in 2021."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using join on date range; this is the baseline to beat."
     },
     {
-      "name": "Anti-join",
-      "text": "Left join streams and keep nulls."
+      "name": "Apply join on date range",
+      "text": "Find active subscriptions without streams."
     }
   ]
 }

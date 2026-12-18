@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Generate all subtasks",
-      "text": "Recursive expansion."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using recursive cte; this is the baseline to beat."
     },
     {
-      "name": "Subtract executed",
-      "text": "LEFT JOIN or EXCEPT leaves missing ones."
+      "name": "Apply recursive cte",
+      "text": "Generate subtask numbers 1..n per task."
     }
   ]
 }

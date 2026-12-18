@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Search grids",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using grid paths with exact count; this is the baseline to beat."
     },
     {
-      "name": "Constructive DP",
-      "text": "Direct build."
+      "name": "Apply grid paths with exact count",
+      "text": "Creating a grid with exactly k paths is a constructive problem over path counts."
+    },
+    {
+      "name": "Refine with path counting",
+      "text": "Count paths through each cell."
     }
   ]
 }

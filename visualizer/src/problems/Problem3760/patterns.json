@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all partitions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using substrings with distinct starts; this is the baseline to beat."
     },
     {
-      "name": "Greedy with last occurrence",
-      "text": "Linear."
+      "name": "Apply substrings with distinct starts",
+      "text": "Choosing non-overlapping substrings that start with distinct letters is a greedy interval choice."
+    },
+    {
+      "name": "Refine with earliest end greedy",
+      "text": "Close each substring as early as possible."
     }
   ]
 }

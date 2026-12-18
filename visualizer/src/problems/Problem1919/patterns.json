@@ -10,8 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Join and count",
-      "text": "Group by pair and day."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using join friends with listens; this is the baseline to beat."
+    },
+    {
+      "name": "Apply join friends with listens",
+      "text": "Keep pairs sharing at least three songs on a day."
     }
   ]
 }

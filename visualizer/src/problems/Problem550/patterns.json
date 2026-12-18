@@ -8,7 +8,8 @@
       "subpatterns": [
         {
           "name": "Window minimum variant",
-          "text": "A MIN over a per-player window can attach the first date to every row without a separate grouped subquery."
+          "text": "A MIN over a per-player window can attach the first date to every row without a separate grouped subquery.",
+          "subpatterns": []
         }
       ]
     },

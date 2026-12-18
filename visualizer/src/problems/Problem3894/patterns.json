@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate the cycle",
-      "text": "Linear in time."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using traffic signal colour from a timer; this is the baseline to beat."
     },
     {
-      "name": "Direct case check",
-      "text": "Constant."
+      "name": "Apply traffic signal colour from a timer",
+      "text": "The colour depends on which phase the remaining time falls in, a direct case check."
+    },
+    {
+      "name": "Refine with phase thresholds",
+      "text": "Compare the timer with phase boundaries."
     }
   ]
 }

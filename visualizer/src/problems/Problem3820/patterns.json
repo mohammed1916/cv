@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute distances per pair",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pythagorean distance nodes in a tree; this is the baseline to beat."
     },
     {
-      "name": "Single traversal then check",
-      "text": "Linear."
+      "name": "Apply pythagorean distance nodes in a tree",
+      "text": "Node distances from the root form triples, so distances are computed and checked for right-angle conditions."
+    },
+    {
+      "name": "Refine with distances from a source",
+      "text": "Compute depth or distance per node."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pairs maximising gcd strength; this is the baseline to beat."
     },
     {
-      "name": "Divisor count",
-      "text": "Efficient."
+      "name": "Apply pairs maximising gcd strength",
+      "text": "The pair strength depends on gcd, so pairs are grouped by divisors."
+    },
+    {
+      "name": "Refine with divisor grouping",
+      "text": "Count values by divisor."
     }
   ]
 }

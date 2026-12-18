@@ -19,12 +19,12 @@
   ],
   "mastery": [
     {
-      "name": "Find bus per passenger",
-      "text": "MIN of qualifying bus times."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using join on time; this is the baseline to beat."
     },
     {
-      "name": "Count per bus",
-      "text": "Left join and group so empty buses show zero."
+      "name": "Apply join on time",
+      "text": "Assign each passenger to the earliest bus at or after their arrival."
     }
   ]
 }

@@ -24,10 +24,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate all splits",
-      "text": "Trying every partition is exponential."
-    },
-    {
       "name": "Recursion with choices",
       "text": "Deciding to extend or close per element exposes overlapping states."
     },

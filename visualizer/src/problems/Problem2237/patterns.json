@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Per-light loop",
-      "text": "O(n*range)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using difference array; this is the baseline to beat."
     },
     {
-      "name": "Difference array",
-      "text": "O(n)."
+      "name": "Apply difference array",
+      "text": "Add ranges then prefix-sum brightness."
     }
   ]
 }

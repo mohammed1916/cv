@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulation",
-      "text": "Reason about small cases."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using symmetry argument; this is the baseline to beat."
     },
     {
-      "name": "Closed form",
-      "text": "Symmetry gives 1 or 0.5."
+      "name": "Apply symmetry argument",
+      "text": "Displaced passengers eventually take seat one or seat n with equal chance."
     }
   ]
 }

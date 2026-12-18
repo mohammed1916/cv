@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "BFS",
-      "text": "Works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lane dp; this is the baseline to beat."
     },
     {
-      "name": "DP",
-      "text": "Linear."
+      "name": "Apply lane dp",
+      "text": "Min jumps per lane."
     }
   ]
 }

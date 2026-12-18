@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using path frequency counting; this is the baseline to beat."
     },
     {
-      "name": "Count usage",
-      "text": "DFS each trip path."
-    },
-    {
-      "name": "Tree DP",
-      "text": "Take or skip node halving."
+      "name": "Apply path frequency counting",
+      "text": "Count how often each node is used by trips."
     }
   ]
 }

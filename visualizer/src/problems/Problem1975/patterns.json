@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate flips",
-      "text": "Unclear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sign parity; this is the baseline to beat."
     },
     {
-      "name": "Parity insight",
-      "text": "If even negatives, sum abs; else subtract twice min abs."
+      "name": "Apply sign parity",
+      "text": "Negatives can be moved and paired, only parity matters."
     }
   ]
 }

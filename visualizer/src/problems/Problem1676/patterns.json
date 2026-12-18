@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "LCA pairwise",
-      "text": "Fold LCA over nodes, repeated traversals."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using postorder lca; this is the baseline to beat."
     },
     {
-      "name": "Single traversal with set",
-      "text": "One pass for all targets."
+      "name": "Apply postorder lca",
+      "text": "Return node if it is a target or both sides found."
+    },
+    {
+      "name": "Refine with set of targets",
+      "text": "Check membership in a hash set."
     }
   ]
 }

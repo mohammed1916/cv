@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All subsequences."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using ending-letter counts; this is the baseline to beat."
     },
     {
-      "name": "DP",
-      "text": "Count endings."
+      "name": "Apply ending-letter counts",
+      "text": "Track subsequences ending in each letter."
     }
   ]
 }

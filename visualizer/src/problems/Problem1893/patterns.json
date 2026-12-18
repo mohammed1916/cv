@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Check each point",
-      "text": "Loop intervals per point; fine for small ranges."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using difference array coverage; this is the baseline to beat."
     },
     {
-      "name": "Difference array",
-      "text": "One sweep checks all points."
+      "name": "Apply difference array coverage",
+      "text": "Mark interval starts and ends, prefix-sum to see covered points."
     }
   ]
 }

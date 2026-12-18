@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic enumeration of index pairs."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sign expansion; this is the baseline to beat."
     },
     {
-      "name": "Max minus min",
-      "text": "For each sign case, the best pair is max minus min of a linear form."
+      "name": "Apply sign expansion",
+      "text": "Rewrite absolute values as max over sign combinations."
+    },
+    {
+      "name": "Refine with sign cases",
+      "text": "Expanding absolute values gives four sign combinations."
     }
   ]
 }

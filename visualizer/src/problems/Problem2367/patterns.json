@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Testing all triplets is cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using set lookup; this is the baseline to beat."
     },
     {
-      "name": "Look up the partners",
-      "text": "A set reduces each candidate to two constant-time checks, giving linear time."
+      "name": "Apply set lookup",
+      "text": "For each value x, check whether x + diff and x + 2*diff are also present."
     }
   ]
 }

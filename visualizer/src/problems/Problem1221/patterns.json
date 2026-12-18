@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Balance",
-      "text": "Track count difference."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using balance counter; this is the baseline to beat."
     },
     {
-      "name": "Greedy cut",
-      "text": "Split whenever balance reaches zero."
+      "name": "Apply balance counter",
+      "text": "Add for one letter, subtract for the other, and cut whenever it returns to zero."
     }
   ]
 }

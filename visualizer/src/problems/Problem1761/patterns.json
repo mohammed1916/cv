@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop over nodes",
-      "text": "Cubic but simple."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using graph enumeration; this is the baseline to beat."
     },
     {
-      "name": "Loop over edges",
-      "text": "Only extend pairs that are connected."
+      "name": "Apply graph enumeration",
+      "text": "Check every edge and a third node to find triangles."
+    },
+    {
+      "name": "Refine with adjacency matrix",
+      "text": "Constant-time edge tests."
     }
   ]
 }

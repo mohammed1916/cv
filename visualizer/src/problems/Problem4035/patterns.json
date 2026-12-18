@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check each split",
-      "text": "Gcd per split."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using valid split positions by number theory; this is the baseline to beat."
     },
     {
-      "name": "Prefix gcd",
-      "text": "Linear."
+      "name": "Apply valid split positions by number theory",
+      "text": "Split positions are valid when gcd and divisibility conditions hold, checked by enumeration."
+    },
+    {
+      "name": "Refine with prefix gcd",
+      "text": "Track gcd of prefixes."
     }
   ]
 }

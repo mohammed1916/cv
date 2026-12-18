@@ -15,8 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Rotate and compare",
-      "text": "Rotate in place up to four times."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rotation mapping; this is the baseline to beat."
+    },
+    {
+      "name": "Apply rotation mapping",
+      "text": "A 90-degree turn maps (i, j) to (j, n-1-i)."
     }
   ]
 }

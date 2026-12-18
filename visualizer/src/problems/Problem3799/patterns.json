@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all arrangements",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using word squares by prefix lookup; this is the baseline to beat."
     },
     {
-      "name": "Prefix backtracking",
-      "text": "Bounded by candidates."
+      "name": "Apply word squares by prefix lookup",
+      "text": "A word square needs each row and column to match, so a prefix map finds candidates for each position."
+    },
+    {
+      "name": "Refine with prefix index",
+      "text": "Index words by their prefixes."
     }
   ]
 }

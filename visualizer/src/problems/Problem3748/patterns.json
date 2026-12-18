@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray for inversions",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stable subarrays with no inversions; this is the baseline to beat."
     },
     {
-      "name": "Run-length counting",
-      "text": "Linear."
+      "name": "Apply stable subarrays with no inversions",
+      "text": "A stable subarray has no inversions, so it is non-decreasing and the longest runs give the count."
+    },
+    {
+      "name": "Refine with run lengths",
+      "text": "Count subarrays inside each non-decreasing run."
     }
   ]
 }

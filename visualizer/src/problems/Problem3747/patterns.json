@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute every image",
-      "text": "Linear in n with a set."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using distinct integers after removing zeros; this is the baseline to beat."
     },
     {
-      "name": "Digit counting",
-      "text": "Logarithmic states."
+      "name": "Apply distinct integers after removing zeros",
+      "text": "Removing zeros maps each number to a smaller set, and counting distinct images avoids duplicates."
+    },
+    {
+      "name": "Refine with digit-based counting",
+      "text": "Count numbers without zeros by digit DP."
     }
   ]
 }

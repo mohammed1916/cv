@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Double loop",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using enumeration; this is the baseline to beat."
     },
     {
-      "name": "Divide",
-      "text": "O(total/cost1)."
+      "name": "Apply enumeration",
+      "text": "Loop pens count and count pencils by division."
     }
   ]
 }

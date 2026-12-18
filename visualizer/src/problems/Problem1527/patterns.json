@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "LIKE start",
-      "text": "Misses later words."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using word-prefix match; this is the baseline to beat."
     },
     {
-      "name": "Two patterns",
-      "text": "Start or ' DIAB1'."
+      "name": "Apply word-prefix match",
+      "text": "Match code at start or after a space."
     }
   ]
 }

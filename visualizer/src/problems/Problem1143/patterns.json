@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Plain match-or-skip recursion is exponential."
-    },
-    {
       "name": "Memo table",
       "text": "Fill dp over prefix pairs bottom-up."
     },

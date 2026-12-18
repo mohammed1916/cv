@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Greedy adjacent pairing",
-      "text": "Matching neighbours wastes large values."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort and split; this is the baseline to beat."
     },
     {
-      "name": "Half split two pointers",
-      "text": "Matching small half to large half yields the maximum in O(n log n)."
+      "name": "Apply sort and split",
+      "text": "Pairing the smaller half with the larger half is optimal after sorting."
     }
   ]
 }

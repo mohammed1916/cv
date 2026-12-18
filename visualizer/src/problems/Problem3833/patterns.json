@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute averages per index",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using dominant indices by average; this is the baseline to beat."
     },
     {
-      "name": "Total and comparison",
-      "text": "Linear."
+      "name": "Apply dominant indices by average",
+      "text": "An element is dominant when it exceeds the average of the others, which uses a running sum."
+    },
+    {
+      "name": "Refine with prefix sums and total",
+      "text": "Compare each value with the average of the rest using the total."
     }
   ]
 }

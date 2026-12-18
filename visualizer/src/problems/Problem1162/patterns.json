@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "BFS per water cell",
-      "text": "Separate searches are too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using multi-source bfs; this is the baseline to beat."
     },
     {
-      "name": "Multi-source BFS",
-      "text": "Start from all land at once; the last layer is the answer."
+      "name": "Apply multi-source bfs",
+      "text": "Start from every land cell at once; the last water cell reached is farthest."
+    },
+    {
+      "name": "Refine with water distance layers",
+      "text": "BFS from all land fills distances outward."
     }
   ]
 }

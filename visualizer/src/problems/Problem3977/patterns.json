@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate routes",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shortest path with a power budget; this is the baseline to beat."
     },
     {
-      "name": "Dijkstra over power states",
-      "text": "Heap search."
+      "name": "Apply shortest path with a power budget",
+      "text": "The power limit adds a dimension to the search state."
+    },
+    {
+      "name": "Refine with power as state",
+      "text": "Track remaining power per node."
     }
   ]
 }

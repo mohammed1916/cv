@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try subsets",
-      "text": "Searching subsets is exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using take largest first; this is the baseline to beat."
     },
     {
-      "name": "Take largest first",
-      "text": "Greedy largest picks reach more than half fastest."
+      "name": "Apply take largest first",
+      "text": "Sort descending and pick until the chosen sum exceeds the rest."
     }
   ]
 }

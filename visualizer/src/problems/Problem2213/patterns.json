@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Rescan after update",
-      "text": "O(nq)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using segment tree; this is the baseline to beat."
     },
     {
-      "name": "Segment tree",
-      "text": "log n per update."
+      "name": "Apply segment tree",
+      "text": "Merge prefix run, suffix run and best run."
+    },
+    {
+      "name": "Refine with point update",
+      "text": "Recompute along the path."
     }
   ]
 }

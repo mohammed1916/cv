@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare single characters",
-      "text": "Fails when the current characters tie."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two pointers; this is the baseline to beat."
     },
     {
-      "name": "Compare remaining suffixes",
-      "text": "Resolves ties by looking ahead."
+      "name": "Apply two pointers",
+      "text": "Advance through both strings while building the merge."
     }
   ]
 }

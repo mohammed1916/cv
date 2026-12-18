@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Count length",
-      "text": "Two passes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using fast and slow pointers; this is the baseline to beat."
     },
     {
-      "name": "Two pointers",
-      "text": "One pass."
+      "name": "Apply fast and slow pointers",
+      "text": "Stop slow one before the middle."
     }
   ]
 }

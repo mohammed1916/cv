@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all partitions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimise the maximum subarray xor; this is the baseline to beat."
     },
     {
-      "name": "Binary search with greedy check",
-      "text": "Logarithmic checks with linear work."
+      "name": "Apply minimise the maximum subarray xor",
+      "text": "Partitioning into k parts minimises the largest XOR of any part, found by binary search on the answer."
+    },
+    {
+      "name": "Refine with feasibility by greedy cut",
+      "text": "Check how many parts a candidate limit allows."
     }
   ]
 }

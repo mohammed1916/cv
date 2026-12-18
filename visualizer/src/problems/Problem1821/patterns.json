@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All",
-      "text": "Too many."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using filter; this is the baseline to beat."
     },
     {
-      "name": "Filter",
-      "text": "Correct."
+      "name": "Apply filter",
+      "text": "Year and positive revenue."
     }
   ]
 }

@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Any order",
-      "text": "Merging arbitrarily gives extra cost."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using huffman merging; this is the baseline to beat."
     },
     {
-      "name": "Min-heap",
-      "text": "Repeatedly merge the two smallest and accumulate cost."
+      "name": "Apply huffman merging",
+      "text": "Always combine the two smallest pieces using a min-heap."
+    },
+    {
+      "name": "Refine with smallest pair first",
+      "text": "Merging the two smallest sticks minimises cost."
     }
   ]
 }

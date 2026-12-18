@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Try every subset",
-      "text": "Enumerating subsets is exponential."
-    },
-    {
       "name": "Observe prefix structure",
       "text": "Any valid selection must be a sorted prefix, reducing candidates to n plus one sizes."
     },

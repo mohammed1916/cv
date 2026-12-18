@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "Order both slot lists."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort and two pointers; this is the baseline to beat."
     },
     {
-      "name": "Two pointers",
-      "text": "Find the first overlap long enough."
+      "name": "Apply sort and two pointers",
+      "text": "Sort both slot lists and advance the one ending first."
     }
   ]
 }

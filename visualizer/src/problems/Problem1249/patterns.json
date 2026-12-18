@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Index stack",
-      "text": "Match parentheses."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using index stack; this is the baseline to beat."
     },
     {
-      "name": "Rebuild",
-      "text": "Skip unmatched ones."
+      "name": "Apply index stack",
+      "text": "Push open indices, pop on close, and mark unmatched closes for removal."
     }
   ]
 }

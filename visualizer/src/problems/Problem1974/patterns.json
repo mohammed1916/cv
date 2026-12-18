@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate rotations",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using circular distance; this is the baseline to beat."
     },
     {
-      "name": "Min distance formula",
-      "text": "Add min(d, 26-d)+1 per char."
+      "name": "Apply circular distance",
+      "text": "Move cost is min of clockwise and counter-clockwise."
     }
   ]
 }

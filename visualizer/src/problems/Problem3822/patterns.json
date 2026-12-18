@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan lists per operation",
-      "text": "Search a list for each operation."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using design with lookup maps; this is the baseline to beat."
     },
     {
-      "name": "Hash map index",
-      "text": "Use maps for constant-time operations."
+      "name": "Apply design with lookup maps",
+      "text": "Orders are stored in maps so creation, update and lookup stay fast."
+    },
+    {
+      "name": "Refine with id index",
+      "text": "Index orders by id for constant-time access."
     }
   ]
 }

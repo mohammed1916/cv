@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all removals",
-      "text": "Combinatorial."
-    },
-    {
       "name": "Split point view",
       "text": "Left n come from a prefix, right n from the suffix."
     },

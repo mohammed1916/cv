@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Index triples",
-      "text": "O(n^3)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using value counting; this is the baseline to beat."
     },
     {
-      "name": "Value triples",
-      "text": "Constant range with multiplicity counting."
+      "name": "Apply value counting",
+      "text": "Count frequencies of values 1..100."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Recursive definition",
-      "text": "Recomputing values recursively repeats work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using direct recurrence simulation; this is the baseline to beat."
     },
     {
-      "name": "Bottom-up array",
-      "text": "Filling indices in order computes each value once and tracks the max."
+      "name": "Apply direct recurrence simulation",
+      "text": "Fill the array where even indices copy their half and odd indices sum two neighbours of the half."
     }
   ]
 }

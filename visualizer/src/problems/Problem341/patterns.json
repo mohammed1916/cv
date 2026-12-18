@@ -12,7 +12,8 @@
         },
         {
           "name": "Reverse push variant",
-          "text": "Pushing elements in reverse order lets the top of the stack always be the next element."
+          "text": "Pushing elements in reverse order lets the top of the stack always be the next element.",
+          "subpatterns": []
         }
       ]
     },

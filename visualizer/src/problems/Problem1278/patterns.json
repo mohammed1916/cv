@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Costs",
-      "text": "Fill a cost table."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using change cost table; this is the baseline to beat."
     },
     {
-      "name": "Partition DP",
-      "text": "Split into k parts."
+      "name": "Apply change cost table",
+      "text": "Precompute edits needed to make each substring a palindrome."
+    },
+    {
+      "name": "Refine with change cost",
+      "text": "Precompute edits to make each substring a palindrome."
     }
   ]
 }

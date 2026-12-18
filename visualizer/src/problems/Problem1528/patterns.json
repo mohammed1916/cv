@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort by index",
-      "text": "Works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using direct placement; this is the baseline to beat."
     },
     {
-      "name": "Place",
-      "text": "O(n)."
+      "name": "Apply direct placement",
+      "text": "Write each char at its target index."
     }
   ]
 }

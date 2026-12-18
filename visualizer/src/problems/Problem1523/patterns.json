@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Loop",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using parity math; this is the baseline to beat."
     },
     {
-      "name": "Formula",
-      "text": "(high+1)/2 - low/2."
+      "name": "Apply parity math",
+      "text": "Count odds with integer arithmetic."
     }
   ]
 }

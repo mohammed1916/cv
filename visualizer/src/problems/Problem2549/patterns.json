@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Running the process works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using key observation; this is the baseline to beat."
     },
     {
-      "name": "Formula",
-      "text": "The answer is n-1, or 1 when n is 1."
+      "name": "Apply key observation",
+      "text": "n modulo n-1 is one, so n-1 always joins the board."
     }
   ]
 }

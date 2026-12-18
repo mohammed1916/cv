@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Graph BFS",
-      "text": "Convert to graph."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lca then depths; this is the baseline to beat."
     },
     {
-      "name": "LCA",
-      "text": "Single DFS."
+      "name": "Apply lca then depths",
+      "text": "Distance = depth p + depth q from LCA."
     }
   ]
 }

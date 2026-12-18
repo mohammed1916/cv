@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Search",
-      "text": "BFS."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using flood fill first island; this is the baseline to beat."
     },
     {
-      "name": "Flood",
-      "text": "Mark island."
+      "name": "Apply flood fill first island",
+      "text": "Mark one island with DFS."
     }
   ]
 }

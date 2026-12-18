@@ -10,8 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Two copies",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using concatenation; this is the baseline to beat."
+    },
+    {
+      "name": "Apply concatenation",
+      "text": "Copy the array twice."
     }
   ]
 }

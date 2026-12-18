@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic in word counts."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask encoding; this is the baseline to beat."
     },
     {
-      "name": "Mask set",
-      "text": "Each target checks at most 26 masks."
+      "name": "Apply bitmask encoding",
+      "text": "Letters are distinct, so each word is a 26-bit mask."
     }
   ]
 }

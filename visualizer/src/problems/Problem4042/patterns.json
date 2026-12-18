@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using k-unique subarrays with bits; this is the baseline to beat."
     },
     {
-      "name": "Window with bit flags",
-      "text": "Linear."
+      "name": "Apply k-unique subarrays with bits",
+      "text": "Windows with bounded distinct values use a sliding window and bit flags for presence."
+    },
+    {
+      "name": "Refine with bit flags",
+      "text": "Track distinct values with masks."
     }
   ]
 }

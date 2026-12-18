@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Repeated scanning",
-      "text": "Quadratic in the worst case."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stack-based pair removal; this is the baseline to beat."
     },
     {
-      "name": "Single stack pass",
-      "text": "Linear."
+      "name": "Apply stack-based pair removal",
+      "text": "Removing adjacent consecutive letters repeatedly is a stack that cancels matching neighbours."
+    },
+    {
+      "name": "Refine with push and pop",
+      "text": "Push each character and pop when it forms a removable pair."
     }
   ]
 }

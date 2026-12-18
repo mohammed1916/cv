@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Try all times",
-      "text": "1440 options."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy per position; this is the baseline to beat."
     },
     {
-      "name": "Greedy rules",
-      "text": "Constant time."
+      "name": "Apply greedy per position",
+      "text": "Fill each digit with the largest valid value given neighbours."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Search from each source",
-      "text": "Repeated work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using multi-source flood fill on a grid; this is the baseline to beat."
     },
     {
-      "name": "Single multi-source BFS",
-      "text": "Linear in cells."
+      "name": "Apply multi-source flood fill on a grid",
+      "text": "Several sources spread at once, so breadth-first search starts from all of them together."
+    },
+    {
+      "name": "Refine with multi-source queue",
+      "text": "Enqueue every source before expanding."
     }
   ]
 }

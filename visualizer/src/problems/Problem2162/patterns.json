@@ -19,12 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Search all 4-digit inputs",
-      "text": "Works but wasteful."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using enumeration; this is the baseline to beat."
     },
     {
-      "name": "Two splits only",
-      "text": "Reduces to computing cost of two candidates."
+      "name": "Apply enumeration",
+      "text": "Try every minutes/seconds split that equals the target time."
+    },
+    {
+      "name": "Refine with two candidates",
+      "text": "Only (m, s) and (m-1, s+60) are valid."
     }
   ]
 }

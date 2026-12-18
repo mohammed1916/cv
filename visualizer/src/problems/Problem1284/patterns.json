@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Bitmask state",
-      "text": "Encode the grid."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bitmask state; this is the baseline to beat."
     },
     {
-      "name": "BFS",
-      "text": "Find the fewest flips."
+      "name": "Apply bitmask state",
+      "text": "Encode the small matrix as an integer so flips are XOR with masks."
     }
   ]
 }

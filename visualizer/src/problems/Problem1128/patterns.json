@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Canonical key",
-      "text": "Order each domino's halves."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using canonical key; this is the baseline to beat."
     },
     {
-      "name": "Pairs from counts",
-      "text": "Add c*(c-1)/2 per key."
+      "name": "Apply canonical key",
+      "text": "Order each pair so rotated dominoes share a key."
     }
   ]
 }

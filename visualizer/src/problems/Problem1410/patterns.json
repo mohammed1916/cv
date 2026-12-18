@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Repeated replace",
-      "text": "Chained replacements can corrupt output."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using token scanning; this is the baseline to beat."
     },
     {
-      "name": "Single-pass scan",
-      "text": "Match entities at each ampersand and build output once."
+      "name": "Apply token scanning",
+      "text": "At each ampersand, test known entities and replace on match."
     }
   ]
 }

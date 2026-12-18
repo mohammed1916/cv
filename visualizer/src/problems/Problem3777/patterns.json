@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan each query",
-      "text": "Linear per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using deletions to make an alternating substring; this is the baseline to beat."
     },
     {
-      "name": "Prefix counts",
-      "text": "Constant per query."
+      "name": "Apply deletions to make an alternating substring",
+      "text": "Each query substring needs alternating letters, so runs of equal neighbours are counted with prefix sums."
+    },
+    {
+      "name": "Refine with equal neighbour prefix counts",
+      "text": "Count positions where neighbours match."
     }
   ]
 }

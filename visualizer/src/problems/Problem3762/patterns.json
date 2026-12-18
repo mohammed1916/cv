@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Sort each window",
-      "text": "k log k per window."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using equalising subarrays by a fixed step; this is the baseline to beat."
     },
     {
-      "name": "Sliding sorted structure",
-      "text": "Log per step."
+      "name": "Apply equalising subarrays by a fixed step",
+      "text": "Each subarray needs changes to a common target, so medians and absolute gaps decide the cost."
+    },
+    {
+      "name": "Refine with median target per window",
+      "text": "The median minimises total change."
     }
   ]
 }

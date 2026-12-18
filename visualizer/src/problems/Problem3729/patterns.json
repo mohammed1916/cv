@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting subarrays divisible by k in a sorted array; this is the baseline to beat."
     },
     {
-      "name": "Prefix remainder map",
-      "text": "Linear."
+      "name": "Apply counting subarrays divisible by k in a sorted array",
+      "text": "Sorted input means sums and remainders move in a predictable way, so prefix remainder counts with a map work."
+    },
+    {
+      "name": "Refine with prefix remainder counts",
+      "text": "Count equal remainders among prefix sums."
     }
   ]
 }

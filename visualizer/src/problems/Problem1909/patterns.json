@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Remove each index",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using single violation handling; this is the baseline to beat."
     },
     {
-      "name": "Fix at first drop",
-      "text": "Linear check of two options."
+      "name": "Apply single violation handling",
+      "text": "Find the first drop and try removing either side."
     }
   ]
 }

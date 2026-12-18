@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Copy blocks",
-      "text": "Build a new array per block; extra memory."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using block reversal; this is the baseline to beat."
     },
     {
-      "name": "In-place two pointers",
-      "text": "Reverse each block in place."
+      "name": "Apply block reversal",
+      "text": "Reversing consecutive blocks of size k is index arithmetic over fixed chunks."
+    },
+    {
+      "name": "Refine with two pointers inside a block",
+      "text": "Swap ends of each block toward the middle."
     }
   ]
 }

@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Nested scan",
-      "text": "Check each char in allowed string."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using allowed set; this is the baseline to beat."
     },
     {
-      "name": "Set lookup",
-      "text": "O(1) per char."
+      "name": "Apply allowed set",
+      "text": "Store allowed chars, check each word."
+    },
+    {
+      "name": "Refine with bitmask set",
+      "text": "26-bit mask for speed."
     }
   ]
 }

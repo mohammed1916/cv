@@ -20,16 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Pairwise gcd edges",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using union-find by factor; this is the baseline to beat."
     },
     {
-      "name": "Factor unions",
-      "text": "Near linear."
+      "name": "Apply union-find by factor",
+      "text": "Join numbers sharing a prime factor."
     },
     {
-      "name": "Compare with sorted",
-      "text": "Check component of each position."
+      "name": "Refine with sieve factors",
+      "text": "Use smallest prime factor sieve."
     }
   ]
 }

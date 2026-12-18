@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Check all substrings",
-      "text": "Enumerating substrings is quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using character value mapping; this is the baseline to beat."
     },
     {
-      "name": "Kadane",
-      "text": "A single pass finds the maximum cost in O(n)."
+      "name": "Apply character value mapping",
+      "text": "Map each character to its custom value or alphabet position."
     }
   ]
 }

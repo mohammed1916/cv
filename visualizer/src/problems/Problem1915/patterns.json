@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every substring",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using parity bitmask prefix; this is the baseline to beat."
     },
     {
-      "name": "Mask counts",
-      "text": "Linear times ten."
+      "name": "Apply parity bitmask prefix",
+      "text": "Prefix parity of ten letters is a mask."
+    },
+    {
+      "name": "Refine with count equal or one-bit-off masks",
+      "text": "Matching masks or masks differing in one bit form good substrings."
     }
   ]
 }

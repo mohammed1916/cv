@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using middle counting; this is the baseline to beat."
     },
     {
-      "name": "Prefix counts",
-      "text": "O(n)."
+      "name": "Apply middle counting",
+      "text": "For each middle, multiply opposite types left and right."
     }
   ]
 }

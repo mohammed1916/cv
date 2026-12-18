@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum pair with a prefix maximum; this is the baseline to beat."
     },
     {
-      "name": "Prefix maxima",
-      "text": "Linear."
+      "name": "Apply maximum pair with a prefix maximum",
+      "text": "A valid pair uses prefix maxima to find the best partner for each index."
+    },
+    {
+      "name": "Refine with prefix maximum array",
+      "text": "Store the best value to the left."
     }
   ]
 }

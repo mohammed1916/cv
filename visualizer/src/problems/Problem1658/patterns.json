@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all prefix/suffix pairs",
-      "text": "O(n^2) combinations."
-    },
-    {
       "name": "Reframe as middle subarray",
       "text": "Look for longest subarray summing to total-x."
     },

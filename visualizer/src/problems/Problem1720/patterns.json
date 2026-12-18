@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Know XOR self-inverse",
-      "text": "Undo encoding."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using xor inverse; this is the baseline to beat."
     },
     {
-      "name": "Linear decode",
-      "text": "One pass."
+      "name": "Apply xor inverse",
+      "text": "a[i+1]=enc[i]^a[i]."
     }
   ]
 }

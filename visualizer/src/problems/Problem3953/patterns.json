@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using coprime choices; this is the baseline to beat."
     },
     {
-      "name": "Greedy with gcd",
-      "text": "Choose elements by value under coprime constraints."
+      "name": "Apply coprime choices",
+      "text": "Elements must be coprime to combine, so gcd constraints restrict choices."
+    },
+    {
+      "name": "Refine with gcd check",
+      "text": "Test pairs with gcd equal one."
     }
   ]
 }

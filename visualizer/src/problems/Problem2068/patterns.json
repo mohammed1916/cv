@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Count separately",
-      "text": "Two maps."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency difference; this is the baseline to beat."
     },
     {
-      "name": "One difference array",
-      "text": "Single array of 26 differences."
+      "name": "Apply frequency difference",
+      "text": "Add for one string, subtract for the other, check each letter's gap."
     }
   ]
 }

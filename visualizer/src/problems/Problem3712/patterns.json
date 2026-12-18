@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recount per value",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sum of elements by frequency divisibility; this is the baseline to beat."
     },
     {
-      "name": "Single frequency map",
-      "text": "Linear."
+      "name": "Apply sum of elements by frequency divisibility",
+      "text": "Counting frequencies of each value, the values whose count is divisible by k are summed."
+    },
+    {
+      "name": "Refine with frequency map",
+      "text": "Count each value once."
     }
   ]
 }

@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Points column",
-      "text": "Calculate points per team."
-    },
-    {
       "name": "Window ranking",
       "text": "Apply RANK so ties receive the same position with gaps."
     },

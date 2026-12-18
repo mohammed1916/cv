@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare each suffix",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using z-function; this is the baseline to beat."
     },
     {
-      "name": "Z-array",
-      "text": "Linear sum."
+      "name": "Apply z-function",
+      "text": "Each suffix score is its Z value."
     }
   ]
 }

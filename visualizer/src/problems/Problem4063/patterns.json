@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest divisible subarray with a negation; this is the baseline to beat."
     },
     {
-      "name": "Remainder map with flag",
-      "text": "Linear."
+      "name": "Apply longest divisible subarray with a negation",
+      "text": "A subarray sum divisible by k, with at most one negation, uses prefix remainders with a flag."
+    },
+    {
+      "name": "Refine with prefix remainder map",
+      "text": "Store first index per remainder."
     }
   ]
 }

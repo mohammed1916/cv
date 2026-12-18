@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Pivot",
-      "text": "Use conditional sums per month."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pivot with conditional sums; this is the baseline to beat."
     },
     {
-      "name": "Group",
-      "text": "Produce one row per department."
+      "name": "Apply pivot with conditional sums",
+      "text": "Turn month rows into columns using a CASE expression per month."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "BFS",
-      "text": "Open boxes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bfs with pending; this is the baseline to beat."
     },
     {
-      "name": "Pending",
-      "text": "Unlock later boxes."
+      "name": "Apply bfs with pending",
+      "text": "Queue boxes that are both owned and open; keep closed ones waiting."
     }
   ]
 }

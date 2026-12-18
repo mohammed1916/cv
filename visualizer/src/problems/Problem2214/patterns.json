@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Total damage",
-      "text": "Sum +1."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy armor; this is the baseline to beat."
     },
     {
-      "name": "Subtract min(max, armor)",
-      "text": "Armor once."
+      "name": "Apply greedy armor",
+      "text": "Use armor on the largest hit."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all increment sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum and after increments; this is the baseline to beat."
     },
     {
-      "name": "Bit greedy with cost",
-      "text": "Polynomial in bits."
+      "name": "Apply maximum and after increments",
+      "text": "Increments raise values to set bits, so bits are decided from high to low with a budget."
+    },
+    {
+      "name": "Refine with bit greedy from high bit",
+      "text": "Try to set each high bit with the fewest increments."
     }
   ]
 }

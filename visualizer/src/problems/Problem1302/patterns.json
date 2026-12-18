@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Level BFS",
-      "text": "Sum the last level."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using level bfs; this is the baseline to beat."
     },
     {
-      "name": "DFS",
-      "text": "Track depth."
+      "name": "Apply level bfs",
+      "text": "The last level's sum is the answer."
     }
   ]
 }

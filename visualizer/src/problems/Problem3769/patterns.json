@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute keys in comparisons",
-      "text": "Slower."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort by binary reflection; this is the baseline to beat."
     },
     {
-      "name": "Precomputed keys then sort",
-      "text": "n log n."
+      "name": "Apply sort by binary reflection",
+      "text": "Each number's reflected value is a key, so sorting uses that key with a tie rule."
+    },
+    {
+      "name": "Refine with key function",
+      "text": "Compute the reflected binary value for each number."
     }
   ]
 }

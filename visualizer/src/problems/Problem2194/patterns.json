@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Generate cells",
-      "text": "Simple double loop."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using nested enumeration; this is the baseline to beat."
+    },
+    {
+      "name": "Apply nested enumeration",
+      "text": "Loop columns then rows."
     }
   ]
 }

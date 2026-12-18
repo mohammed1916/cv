@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Try partitions",
-      "text": "Exploring partitions is exponential."
-    },
-    {
       "name": "Sort values",
       "text": "Sorting reveals that groups should be contiguous ranges."
     },

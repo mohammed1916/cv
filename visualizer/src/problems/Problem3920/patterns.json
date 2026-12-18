@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all deletions",
-      "text": "Enumerate deletion sets; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using fixed points by dynamic programming; this is the baseline to beat."
     },
     {
-      "name": "Position DP",
-      "text": "Track kept count so each position's index is known."
+      "name": "Apply fixed points by dynamic programming",
+      "text": "Choosing which elements to delete affects which indices stay fixed, a DP over positions."
+    },
+    {
+      "name": "Refine with keep or delete",
+      "text": "Each index is either kept with its position or deleted."
     }
   ]
 }

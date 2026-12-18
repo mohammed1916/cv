@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using first matching character from both ends; this is the baseline to beat."
     },
     {
-      "name": "Two pointers",
-      "text": "Linear."
+      "name": "Apply first matching character from both ends",
+      "text": "Scanning from the two ends for the first letter that appears in both positions, two pointers find the smallest match."
+    },
+    {
+      "name": "Refine with two pointer scan",
+      "text": "Check the outer pair and move inward."
     }
   ]
 }

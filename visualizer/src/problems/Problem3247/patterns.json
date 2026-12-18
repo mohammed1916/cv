@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsets",
-      "text": "Listing every subsequence is exponential."
-    },
-    {
       "name": "Parity states",
       "text": "Carry even and odd counts through the array with modular updates."
     },

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Copy into arrays",
-      "text": "Extra space."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using linked list splice; this is the baseline to beat."
     },
     {
-      "name": "Pointer splice",
-      "text": "Two walks and three link changes."
+      "name": "Apply linked list splice",
+      "text": "Find node before a and node after b, connect second list."
     }
   ]
 }

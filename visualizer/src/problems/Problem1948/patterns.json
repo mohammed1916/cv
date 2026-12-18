@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare subtrees",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using trie of folders; this is the baseline to beat."
     },
     {
-      "name": "Serialise and count",
-      "text": "Linear-ish."
+      "name": "Apply trie of folders",
+      "text": "Build tree from paths."
     }
   ]
 }

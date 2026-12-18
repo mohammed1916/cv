@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Odd check",
-      "text": "Odd sums are impossible."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy; this is the baseline to beat."
     },
     {
-      "name": "Smallest distinct evens",
-      "text": "Maximises count; merge leftover into the largest."
+      "name": "Apply greedy",
+      "text": "Take 2, 4, 6... and fold the remainder into the last term."
     }
   ]
 }

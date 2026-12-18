@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Regex",
-      "text": "Concise."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using token validation; this is the baseline to beat."
     },
     {
-      "name": "Manual check",
-      "text": "Explicit rules."
+      "name": "Apply token validation",
+      "text": "Check hyphens and punctuation rules."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all rotations",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using pulse value after one rotation; this is the baseline to beat."
     },
     {
-      "name": "Prefix DP",
-      "text": "Linear."
+      "name": "Apply pulse value after one rotation",
+      "text": "A single subarray rotation changes the pulse value, which prefix sums and DP track."
+    },
+    {
+      "name": "Refine with prefix sums",
+      "text": "Compute totals before and after the rotation."
     }
   ]
 }

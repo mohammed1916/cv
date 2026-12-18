@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Group max",
-      "text": "Find latest date."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using max per group; this is the baseline to beat."
     },
     {
-      "name": "Join",
-      "text": "Return matching orders."
+      "name": "Apply max per group",
+      "text": "Latest date per product."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Scan all values",
-      "text": "Count each value linearly."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search with bit tricks; this is the baseline to beat."
     },
     {
-      "name": "Binary search boundaries",
-      "text": "Find first and last positions directly."
+      "name": "Apply binary search with bit tricks",
+      "text": "Keeping at most a limit of occurrences in a sorted array is a binary search over positions."
+    },
+    {
+      "name": "Refine with bit-level search",
+      "text": "Use bit operations to test candidate positions."
     }
   ]
 }

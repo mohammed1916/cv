@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Plain list",
-      "text": "Each fetch costs linear time."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using design; this is the baseline to beat."
     },
     {
-      "name": "Bucketed list",
-      "text": "Locate and remove in about sqrt(n) per fetch."
+      "name": "Apply design",
+      "text": "Fetching the k-th element moves it to the back."
     }
   ]
 }

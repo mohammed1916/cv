@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Plain LPS",
-      "text": "Ignores constraints."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using interval dp; this is the baseline to beat."
     },
     {
-      "name": "Add last-char state",
-      "text": "Enforce rules on even length and distinct neighbours."
+      "name": "Apply interval dp",
+      "text": "dp over ranges."
+    },
+    {
+      "name": "Refine with last chosen char",
+      "text": "Extra state avoids equal adjacent pairs."
     }
   ]
 }

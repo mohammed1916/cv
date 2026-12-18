@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Count both",
-      "text": "Two arrays of 26."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency difference; this is the baseline to beat."
     },
     {
-      "name": "Sum abs diff",
-      "text": "Each surplus needs one addition."
+      "name": "Apply frequency difference",
+      "text": "Sum absolute differences of letter counts."
     }
   ]
 }

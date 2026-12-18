@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate queue",
-      "text": "Slow for large k."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using champion streak; this is the baseline to beat."
     },
     {
-      "name": "One pass",
-      "text": "Max element wins if not earlier."
+      "name": "Apply champion streak",
+      "text": "Track current winner and win count."
     }
   ]
 }

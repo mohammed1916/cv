@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare each multiple against the array",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using smallest missing multiple; this is the baseline to beat."
     },
     {
-      "name": "Set and step scan",
-      "text": "Linear."
+      "name": "Apply smallest missing multiple",
+      "text": "Multiples of k are checked in order until one is absent from the set."
+    },
+    {
+      "name": "Refine with set membership",
+      "text": "Store the array values in a set."
     }
   ]
 }

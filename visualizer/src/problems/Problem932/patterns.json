@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "Permutations."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using divide and conquer; this is the baseline to beat."
     },
     {
-      "name": "Divide",
-      "text": "Construct recursively."
+      "name": "Apply divide and conquer",
+      "text": "Odd half then even half avoids middle averages."
     }
   ]
 }

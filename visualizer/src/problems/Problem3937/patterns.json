@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all changes",
-      "text": "Enumerate; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using modular alternation; this is the baseline to beat."
     },
     {
-      "name": "Two residue counts",
-      "text": "Count mismatches per class."
+      "name": "Apply modular alternation",
+      "text": "Alternating modulo values is a pattern over positions, checked with counts."
+    },
+    {
+      "name": "Refine with parity of positions",
+      "text": "Positions alternate between two residue classes."
     }
   ]
 }

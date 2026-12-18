@@ -13,10 +13,6 @@
   ],
   "mastery": [
     {
-      "name": "Try permutations",
-      "text": "Checking all orderings is factorial."
-    },
-    {
       "name": "Sort both",
       "text": "Sorted strings align the best matches."
     },

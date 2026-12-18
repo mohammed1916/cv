@@ -10,8 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Self joins",
-      "text": "Count common friends per pair."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using common neighbours; this is the baseline to beat."
+    },
+    {
+      "name": "Apply common neighbours",
+      "text": "Join friendships on shared friend and count."
     }
   ]
 }

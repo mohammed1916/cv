@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Excess counts",
-      "text": "Find letters over quota."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using excess outside window; this is the baseline to beat."
     },
     {
-      "name": "Window",
-      "text": "Shrink a window covering the excess."
+      "name": "Apply excess outside window",
+      "text": "The window to replace must contain all surplus; check counts outside it."
     }
   ]
 }

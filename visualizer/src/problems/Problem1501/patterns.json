@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Union both call sides",
-      "text": "Each call counts for caller and callee."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using join through phone prefix; this is the baseline to beat."
     },
     {
-      "name": "Compare averages",
-      "text": "HAVING avg > global."
+      "name": "Apply join through phone prefix",
+      "text": "Map callers to country by code."
     }
   ]
 }

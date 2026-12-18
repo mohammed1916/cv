@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate directions",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using direction assignments with exactly k visible people; this is the baseline to beat."
     },
     {
-      "name": "Binomial counting",
-      "text": "Polynomial."
+      "name": "Apply direction assignments with exactly k visible people",
+      "text": "Each person looks left or right, and visibility depends on the people taller in front, so binomial counts give the number of assignments."
+    },
+    {
+      "name": "Refine with visible count by combinations",
+      "text": "Choose positions among the others."
     }
   ]
 }

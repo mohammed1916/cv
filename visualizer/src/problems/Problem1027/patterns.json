@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All subsequences."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using map per index; this is the baseline to beat."
     },
     {
-      "name": "DP",
-      "text": "Map differences."
+      "name": "Apply map per index",
+      "text": "dp[i][diff] holds the longest chain ending at i with that difference."
     }
   ]
 }

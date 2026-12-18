@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every insertion",
-      "text": "Quadratic or worse."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subsequence counting after one insertion; this is the baseline to beat."
     },
     {
-      "name": "Prefix and suffix DP",
-      "text": "Linear per letter."
+      "name": "Apply subsequence counting after one insertion",
+      "text": "Inserting one letter adds subsequences that match a pattern, so counts are kept per position with and without the insertion."
+    },
+    {
+      "name": "Refine with prefix and suffix counts",
+      "text": "Count matches before and after each position."
     }
   ]
 }

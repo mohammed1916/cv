@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate arrays",
-      "text": "Enumerate all arrays; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using zigzag counting by recurrence; this is the baseline to beat."
     },
     {
-      "name": "DP with prefix sums",
-      "text": "Track counts by last value and direction, updating with prefix sums."
+      "name": "Apply zigzag counting by recurrence",
+      "text": "Zigzag arrays follow a recurrence over the last value and direction."
+    },
+    {
+      "name": "Refine with prefix sums",
+      "text": "Prefix sums over values make each step a range sum."
     }
   ]
 }

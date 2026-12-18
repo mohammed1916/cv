@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Triple loop",
-      "text": "O(n^3)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using index remapping; this is the baseline to beat."
     },
     {
-      "name": "Fix middle",
-      "text": "left*right per middle."
-    },
-    {
-      "name": "BIT counting",
-      "text": "O(n log n)."
+      "name": "Apply index remapping",
+      "text": "Map positions to nums2 order so the task becomes increasing triplets."
     }
   ]
 }

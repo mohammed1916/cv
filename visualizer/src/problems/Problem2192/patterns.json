@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "DFS from each",
-      "text": "O(n*(n+m)) and simple."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using graph traversal; this is the baseline to beat."
     },
     {
-      "name": "Sorted output",
-      "text": "Visit in index order to avoid sorting."
+      "name": "Apply graph traversal",
+      "text": "DFS from each node marks descendants."
     }
   ]
 }

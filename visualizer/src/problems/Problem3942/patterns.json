@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "BFS over states",
-      "text": "Search arrangements; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sorting by adjacent swaps; this is the baseline to beat."
     },
     {
-      "name": "Cycle counting",
-      "text": "Sum moves over cycles."
+      "name": "Apply sorting by adjacent swaps",
+      "text": "Sorting a permutation with operations that move elements is a BFS over arrangements or a cycle count."
+    },
+    {
+      "name": "Refine with cycle decomposition",
+      "text": "Count cycles of the permutation to find the moves."
     }
   ]
 }

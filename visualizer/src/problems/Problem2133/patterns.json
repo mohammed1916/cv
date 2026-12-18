@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort each line",
-      "text": "Works but costs a log factor."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using set checks; this is the baseline to beat."
     },
     {
-      "name": "Seen markers",
-      "text": "Linear check per line."
+      "name": "Apply set checks",
+      "text": "Each row and column must contain exactly the numbers 1 to n."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Select columns",
-      "text": "Wrong shape."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using unpivot; this is the baseline to beat."
     },
     {
-      "name": "UNION per store",
-      "text": "Row per store."
+      "name": "Apply unpivot",
+      "text": "Union a select per store column, dropping nulls."
     }
   ]
 }

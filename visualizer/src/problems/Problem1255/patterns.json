@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Subsets",
-      "text": "Try word subsets."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subset backtracking; this is the baseline to beat."
     },
     {
-      "name": "Budget",
-      "text": "Check letter counts."
+      "name": "Apply subset backtracking",
+      "text": "Try including or skipping each word while tracking remaining letter counts."
     }
   ]
 }

@@ -13,16 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Walk paths",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using 2d prefix factors; this is the baseline to beat."
     },
     {
-      "name": "Factor counts",
-      "text": "min(2s,5s)."
-    },
-    {
-      "name": "Prefix sums",
-      "text": "O(1) per corner."
+      "name": "Apply 2d prefix factors",
+      "text": "Prefix counts of 2s and 5s in rows and columns."
     }
   ]
 }

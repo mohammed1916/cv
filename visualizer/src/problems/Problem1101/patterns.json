@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort logs",
-      "text": "Process friendships in time order."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort events by time; this is the baseline to beat."
     },
     {
-      "name": "Union-find counter",
-      "text": "Merge groups and stop when one component remains."
+      "name": "Apply sort events by time",
+      "text": "Process friendships chronologically."
     }
   ]
 }

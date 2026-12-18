@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count soldiers",
-      "text": "Binary search each row."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count soldiers; this is the baseline to beat."
     },
     {
-      "name": "Pick k",
-      "text": "Heap or sort."
+      "name": "Apply count soldiers",
+      "text": "Because soldiers come first in each row, binary search finds the soldier count."
     }
   ]
 }

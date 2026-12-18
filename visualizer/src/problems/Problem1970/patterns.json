@@ -20,16 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "BFS each day",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on day; this is the baseline to beat."
     },
     {
-      "name": "Binary search plus BFS",
-      "text": "Log factor."
-    },
-    {
-      "name": "Reverse union-find",
-      "text": "Near linear."
+      "name": "Apply binary search on day",
+      "text": "Check reachability via BFS for a given day."
     }
   ]
 }

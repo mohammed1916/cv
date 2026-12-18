@@ -10,8 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Count and check",
-      "text": "One pass for counts, one check per letter."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using global character counts; this is the baseline to beat."
+    },
+    {
+      "name": "Apply global character counts",
+      "text": "Each character count must be divisible by the number of strings."
     }
   ]
 }

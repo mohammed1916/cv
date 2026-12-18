@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using alternating grid path with greedy choice; this is the baseline to beat."
     },
     {
-      "name": "Dijkstra with direction",
-      "text": "Heap search."
+      "name": "Apply alternating grid path with greedy choice",
+      "text": "Costs on alternating directions follow the shortest-path pattern with a greedy choice of direction."
+    },
+    {
+      "name": "Refine with direction state",
+      "text": "Track the next required direction."
     }
   ]
 }

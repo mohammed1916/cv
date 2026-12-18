@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every target",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using median target; this is the baseline to beat."
     },
     {
-      "name": "Median",
-      "text": "O(n log n)."
+      "name": "Apply median target",
+      "text": "Median minimises total distance."
+    },
+    {
+      "name": "Refine with remainder check",
+      "text": "All values must share remainder mod x."
     }
   ]
 }

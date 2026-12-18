@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Compute",
-      "text": "Sort stones."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using max via gaps; this is the baseline to beat."
     },
     {
-      "name": "Gaps",
-      "text": "Max moves."
-    },
-    {
-      "name": "Window",
-      "text": "Min moves."
+      "name": "Apply max via gaps",
+      "text": "Maximum moves fill all gaps except the smaller end gap."
     }
   ]
 }

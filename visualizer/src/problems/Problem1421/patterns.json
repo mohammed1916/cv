@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Left join",
-      "text": "Join queries to values on both keys."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using left join on key pair; this is the baseline to beat."
     },
     {
-      "name": "Default zero",
-      "text": "Coalesce missing values to zero."
+      "name": "Apply left join on key pair",
+      "text": "Join queries with NPV on id and year."
     }
   ]
 }

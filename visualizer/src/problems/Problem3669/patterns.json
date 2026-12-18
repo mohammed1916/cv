@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all factorisations",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using balanced factor decomposition; this is the baseline to beat."
     },
     {
-      "name": "Greedy divisor selection",
-      "text": "Divisor scan."
+      "name": "Apply balanced factor decomposition",
+      "text": "Splitting n into k factors with equal size uses divisors close to the k-th root."
+    },
+    {
+      "name": "Refine with divisor search",
+      "text": "Find divisors near the ideal size."
     }
   ]
 }

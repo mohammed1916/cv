@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "First login",
-      "text": "Find each user's earliest login."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using first login per user; this is the baseline to beat."
     },
     {
-      "name": "Window and count",
-      "text": "Filter recent first logins and count per date."
+      "name": "Apply first login per user",
+      "text": "Find each user's earliest login."
     }
   ]
 }

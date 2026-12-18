@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate heavy edge sets",
-      "text": "Enumerate; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using constrained shortest path; this is the baseline to beat."
     },
     {
-      "name": "Layered Dijkstra",
-      "text": "Search over node and heavy count states."
+      "name": "Apply constrained shortest path",
+      "text": "Limit on heavy edges adds a second dimension to the shortest path state."
+    },
+    {
+      "name": "Refine with state with edge count",
+      "text": "Track heavy edges used with each node."
     }
   ]
 }

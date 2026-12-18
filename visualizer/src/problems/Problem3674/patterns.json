@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try each operation",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using equalising by subarray operations; this is the baseline to beat."
     },
     {
-      "name": "Run count formula",
-      "text": "Linear."
+      "name": "Apply equalising by subarray operations",
+      "text": "Replacing a subarray by one value makes equal runs, so the answer is the number of distinct blocks adjusted."
+    },
+    {
+      "name": "Refine with run compression",
+      "text": "Collapse equal neighbours into runs."
     }
   ]
 }

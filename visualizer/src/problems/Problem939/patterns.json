@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All rectangles."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using diagonal pairs; this is the baseline to beat."
     },
     {
-      "name": "Diagonals",
-      "text": "Use pairs."
+      "name": "Apply diagonal pairs",
+      "text": "Treat two points as opposite corners."
     }
   ]
 }

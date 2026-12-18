@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Try every split",
-      "text": "Enumerating all partitions is exponential."
-    },
-    {
       "name": "Minimum score insight",
       "text": "The total score is minimised at the global AND, which is zero only if pieces can each reach zero."
     },

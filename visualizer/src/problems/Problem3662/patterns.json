@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count inside the loop",
-      "text": "Recount for each character; quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency filtering; this is the baseline to beat."
     },
     {
-      "name": "Count then rebuild",
-      "text": "Count once, then filter in order."
+      "name": "Apply frequency filtering",
+      "text": "Keep characters whose frequency satisfies the rule, which needs counts first."
+    },
+    {
+      "name": "Refine with count then filter",
+      "text": "Build a frequency map, then rebuild the string from characters that pass."
     }
   ]
 }

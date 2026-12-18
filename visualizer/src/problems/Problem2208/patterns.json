@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort repeatedly",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy max-heap; this is the baseline to beat."
     },
     {
-      "name": "Heap",
-      "text": "log n per operation."
+      "name": "Apply greedy max-heap",
+      "text": "Always halve the current largest."
     }
   ]
 }

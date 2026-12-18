@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all subsequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subsequence of fixed size with first and last; this is the baseline to beat."
     },
     {
-      "name": "Pair scan with sizes",
-      "text": "Quadratic or better with prefix bookkeeping."
+      "name": "Apply subsequence of fixed size with first and last",
+      "text": "The first and last chosen elements determine the product, and the middle is any valid subset."
+    },
+    {
+      "name": "Refine with sorted pairs",
+      "text": "Pairs with the best product can be found after sorting."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all coin sets",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using inverting a coin change table; this is the baseline to beat."
     },
     {
-      "name": "Inverse coin DP",
-      "text": "Recover denominations in increasing amounts."
+      "name": "Apply inverting a coin change table",
+      "text": "Given ways to make each amount, recover the coin denominations that produce them."
+    },
+    {
+      "name": "Refine with difference by amount",
+      "text": "Subtract the ways built from smaller coins to find the new coin count."
     }
   ]
 }

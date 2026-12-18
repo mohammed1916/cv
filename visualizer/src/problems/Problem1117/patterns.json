@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Counting semaphores",
-      "text": "Limit hydrogen and oxygen admissions."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting semaphores; this is the baseline to beat."
     },
     {
-      "name": "Barrier",
-      "text": "Release exactly two H and one O per molecule."
+      "name": "Apply counting semaphores",
+      "text": "Allow two hydrogen permits and one oxygen permit per molecule."
     }
   ]
 }

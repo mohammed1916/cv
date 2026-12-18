@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Parity",
-      "text": "Moving by two is free."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using parity classes; this is the baseline to beat."
     },
     {
-      "name": "Smaller group",
-      "text": "Move the smaller parity group."
+      "name": "Apply parity classes",
+      "text": "Two-step moves are free so only parity matters."
     }
   ]
 }

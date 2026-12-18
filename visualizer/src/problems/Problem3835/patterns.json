@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subarrays with bounded cost; this is the baseline to beat."
     },
     {
-      "name": "Two pointer window",
-      "text": "Linear."
+      "name": "Apply subarrays with bounded cost",
+      "text": "Cost is monotone over extensions, so a sliding window keeps subarrays within the bound."
+    },
+    {
+      "name": "Refine with window cost update",
+      "text": "Update cost as the window moves."
     }
   ]
 }

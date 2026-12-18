@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Repeated scanning",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using merge close equal characters; this is the baseline to beat."
     },
     {
-      "name": "Last position scan",
-      "text": "Linear."
+      "name": "Apply merge close equal characters",
+      "text": "Equal characters closer than k merge into one, using a stack-style scan."
+    },
+    {
+      "name": "Refine with last position of each letter",
+      "text": "Track where each letter last appeared."
     }
   ]
 }

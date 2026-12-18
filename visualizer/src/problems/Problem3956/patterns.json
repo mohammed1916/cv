@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subarrays",
-      "text": "Expensive."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using choose non-overlapping subarrays; this is the baseline to beat."
     },
     {
-      "name": "Two dimensional DP",
-      "text": "Over position and count."
+      "name": "Apply choose non-overlapping subarrays",
+      "text": "Sum of M non-overlapping subarrays is DP over count and position."
+    },
+    {
+      "name": "Refine with count dimension",
+      "text": "Track how many subarrays are chosen."
     }
   ]
 }

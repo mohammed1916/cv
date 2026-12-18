@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Repeat scans",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stack cancellation; this is the baseline to beat."
     },
     {
-      "name": "Stack",
-      "text": "One pass."
+      "name": "Apply stack cancellation",
+      "text": "Pop when case pair matches."
     }
   ]
 }

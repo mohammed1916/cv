@@ -20,10 +20,6 @@
   ],
   "mastery": [
     {
-      "name": "Simulate swaps",
-      "text": "Trying swap sequences is exponential."
-    },
-    {
       "name": "Sort each class",
       "text": "Sorting even and odd letters of both strings and comparing is correct."
     },

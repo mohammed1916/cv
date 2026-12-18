@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Search starting nodes",
-      "text": "Trying every start is O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using leaf pruning; this is the baseline to beat."
     },
     {
-      "name": "Prune empty leaves",
-      "text": "Topological peeling removes useless branches."
-    },
-    {
-      "name": "Trim two layers",
-      "text": "Counting remaining edges times two gives the answer in O(n)."
+      "name": "Apply leaf pruning",
+      "text": "Remove leaves with no coins repeatedly since they never need visiting."
     }
   ]
 }

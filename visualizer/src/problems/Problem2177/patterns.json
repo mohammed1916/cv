@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Search",
-      "text": "Unnecessary."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using arithmetic; this is the baseline to beat."
     },
     {
-      "name": "Divisibility",
-      "text": "Check num%3 and output x-1, x, x+1."
+      "name": "Apply arithmetic",
+      "text": "Three consecutive integers sum to 3x."
     }
   ]
 }

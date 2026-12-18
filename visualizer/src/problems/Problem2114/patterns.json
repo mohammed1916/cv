@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Split",
-      "text": "Simple."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using space counting; this is the baseline to beat."
     },
     {
-      "name": "Count spaces",
-      "text": "No allocation."
+      "name": "Apply space counting",
+      "text": "Words equal spaces plus one."
     }
   ]
 }

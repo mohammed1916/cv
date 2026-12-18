@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all quadrilaterals",
-      "text": "Quartic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting trapezoids by parallel pairs; this is the baseline to beat."
     },
     {
-      "name": "Group by height and combine",
-      "text": "Quadratic in groups."
+      "name": "Apply counting trapezoids by parallel pairs",
+      "text": "Horizontal trapezoids are pairs of parallel horizontal segments, counted by grouping points by y."
+    },
+    {
+      "name": "Refine with group by height",
+      "text": "Count pairs of points at each y value."
     }
   ]
 }

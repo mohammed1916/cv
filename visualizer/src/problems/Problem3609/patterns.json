@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Search forward",
-      "text": "Huge state space."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using reverse search from the target; this is the baseline to beat."
     },
     {
-      "name": "Reverse Euclid steps",
-      "text": "Logarithmic steps."
+      "name": "Apply reverse search from the target",
+      "text": "Moves double the larger coordinate, so working backwards from the target is simpler."
+    },
+    {
+      "name": "Refine with reverse step",
+      "text": "Undo the larger coordinate step."
     }
   ]
 }

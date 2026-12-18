@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Repeated passes",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stack merging; this is the baseline to beat."
     },
     {
-      "name": "Stack",
-      "text": "Each number merged into the top amortised O(n log)."
+      "name": "Apply stack merging",
+      "text": "Push and merge with top while gcd > 1."
     }
   ]
 }

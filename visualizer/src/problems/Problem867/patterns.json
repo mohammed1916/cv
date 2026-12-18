@@ -18,7 +18,8 @@
       "subpatterns": [
         {
           "name": "Square in-place variant",
-          "text": "For square matrices swapping across the diagonal works without extra space."
+          "text": "For square matrices swapping across the diagonal works without extra space.",
+          "subpatterns": []
         }
       ]
     }

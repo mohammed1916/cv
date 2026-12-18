@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Reference query",
-      "text": "Base response."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using group comparison; this is the baseline to beat."
     },
     {
-      "name": "Classify",
-      "text": "Swap one index each query."
+      "name": "Apply group comparison",
+      "text": "Compare query outcomes with a reference."
     }
   ]
 }

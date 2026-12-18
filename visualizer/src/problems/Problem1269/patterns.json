@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Try moves."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using position dp; this is the baseline to beat."
     },
     {
-      "name": "Position DP",
-      "text": "Bound positions and roll DP."
+      "name": "Apply position dp",
+      "text": "dp[step][pos] counts ways; move left, right or stay."
+    },
+    {
+      "name": "Refine with reachable bound",
+      "text": "Positions beyond steps/2 cannot return."
     }
   ]
 }

@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "String",
-      "text": "Extra."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using base conversion; this is the baseline to beat."
     },
     {
-      "name": "Divide",
-      "text": "Direct."
+      "name": "Apply base conversion",
+      "text": "Repeated division."
     }
   ]
 }

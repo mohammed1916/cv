@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "k steps."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using next permutation; this is the baseline to beat."
     },
     {
-      "name": "Count swaps",
-      "text": "Greedy."
+      "name": "Apply next permutation",
+      "text": "Apply k times."
     }
   ]
 }

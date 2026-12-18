@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Check all pairs",
-      "text": "O(n^2) comparisons are too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using divide and conquer closest pair; this is the baseline to beat."
     },
     {
-      "name": "Closest pair",
-      "text": "A split by coordinate with a strip check gives O(n log n)."
+      "name": "Apply divide and conquer closest pair",
+      "text": "Manhattan distances can use the classic closest-pair split."
     }
   ]
 }

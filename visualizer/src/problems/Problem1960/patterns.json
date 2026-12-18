@@ -20,16 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "Check all substring pairs",
-      "text": "Far too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using manacher; this is the baseline to beat."
     },
     {
-      "name": "Expand around centres",
-      "text": "Quadratic but simple."
-    },
-    {
-      "name": "Manacher plus prefix maxima",
-      "text": "Linear pass combines left and right best."
+      "name": "Apply manacher",
+      "text": "Find odd palindrome radii around every centre in linear time."
     }
   ]
 }

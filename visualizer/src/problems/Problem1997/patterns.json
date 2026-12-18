@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate visits",
-      "text": "Exponential days."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix-sum dp; this is the baseline to beat."
     },
     {
-      "name": "Recurrence",
-      "text": "dp[i+1] = 2*dp[i] - dp[next[i]] + 2 modulo."
+      "name": "Apply prefix-sum dp",
+      "text": "Days to reach i+1 depend on the days to come back from the jump target."
     }
   ]
 }

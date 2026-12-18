@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Pointers",
-      "text": "Intersect pairwise."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting across arrays; this is the baseline to beat."
     },
     {
-      "name": "Count table",
-      "text": "Linear."
+      "name": "Apply counting across arrays",
+      "text": "Count values appearing in every array."
     }
   ]
 }

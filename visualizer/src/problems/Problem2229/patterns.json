@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "O(n log n)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using set check; this is the baseline to beat."
     },
     {
-      "name": "Set",
-      "text": "O(n)."
+      "name": "Apply set check",
+      "text": "Distinct count n and max-min = n-1."
     }
   ]
 }

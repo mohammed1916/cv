@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate operations",
-      "text": "Searching adjustments is unbounded."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using remainder counting; this is the baseline to beat."
     },
     {
-      "name": "Count residues",
-      "text": "A count per residue tells how far each class can cover, giving O(n)."
+      "name": "Apply remainder counting",
+      "text": "Adding or subtracting value only changes a number within its class mod value."
     }
   ]
 }

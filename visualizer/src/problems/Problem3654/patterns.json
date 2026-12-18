@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try deletion orders",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy deletion of divisible segments; this is the baseline to beat."
     },
     {
-      "name": "Remainder stack",
-      "text": "Linear."
+      "name": "Apply greedy deletion of divisible segments",
+      "text": "Deleting a subarray with sum divisible by k keeps the remaining sum shape, so greedy stacking of prefix remainders works."
+    },
+    {
+      "name": "Refine with prefix remainder stack",
+      "text": "Track remainders of prefix sums on a stack."
     }
   ]
 }

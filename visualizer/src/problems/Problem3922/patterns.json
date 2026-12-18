@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try every flip set",
-      "text": "Enumerate flips; exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum flips with a greedy target; this is the baseline to beat."
     },
     {
-      "name": "Two targets with counts",
-      "text": "Count mismatches for both patterns in one pass."
+      "name": "Apply minimum flips with a greedy target",
+      "text": "A coherent binary string follows a pattern, and flips are counted against the nearest valid target."
+    },
+    {
+      "name": "Refine with two alternating targets",
+      "text": "Compare the string to both alternating patterns."
     }
   ]
 }

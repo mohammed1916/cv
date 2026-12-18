@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count commas per number",
-      "text": "Linear in n."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using commas in writing a range of integers; this is the baseline to beat."
     },
     {
-      "name": "Band formula",
-      "text": "Constant."
+      "name": "Apply commas in writing a range of integers",
+      "text": "Commas appear every three digits, so counting digits in each length band gives the total."
+    },
+    {
+      "name": "Refine with length bands",
+      "text": "Count numbers with one, two, and more digit groups."
     }
   ]
 }

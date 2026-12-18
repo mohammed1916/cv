@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Sum per user",
-      "text": "Left join and sum distances."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using left join sum; this is the baseline to beat."
     },
     {
-      "name": "Default and order",
-      "text": "Turn nulls into zero and sort by distance and name."
+      "name": "Apply left join sum",
+      "text": "Sum ride distances per user, keeping users without rides."
     }
   ]
 }

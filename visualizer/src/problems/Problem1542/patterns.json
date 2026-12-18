@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All substrings",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix parity mask; this is the baseline to beat."
     },
     {
-      "name": "Mask map",
-      "text": "Check same and one-bit masks."
+      "name": "Apply prefix parity mask",
+      "text": "Store earliest index of each mask."
     }
   ]
 }

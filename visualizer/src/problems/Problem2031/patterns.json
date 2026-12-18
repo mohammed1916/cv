@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix balance counts; this is the baseline to beat."
     },
     {
-      "name": "Balance counter",
-      "text": "Linear with running counts."
+      "name": "Apply prefix balance counts",
+      "text": "Count earlier prefixes lower than current."
     }
   ]
 }

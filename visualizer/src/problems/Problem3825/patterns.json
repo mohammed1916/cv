@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check all subsequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest increasing subsequence with a bit condition; this is the baseline to beat."
     },
     {
-      "name": "Filtered LIS DP",
-      "text": "Quadratic or n log n."
+      "name": "Apply longest increasing subsequence with a bit condition",
+      "text": "Adding a bitwise AND constraint restricts which chains are valid, so the LIS DP filters transitions."
+    },
+    {
+      "name": "Refine with patience sorting with filters",
+      "text": "Track tails per length while checking the AND."
     }
   ]
 }

@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subarrays",
-      "text": "Checking all subarrays is quadratic."
-    },
-    {
       "name": "Group into runs",
       "text": "Maximal zero runs each contribute a triangular number."
     },

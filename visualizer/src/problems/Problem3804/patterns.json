@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using centered subarrays by prefix sums; this is the baseline to beat."
     },
     {
-      "name": "Prefix hash counts",
-      "text": "Linear."
+      "name": "Apply centered subarrays by prefix sums",
+      "text": "A subarray is centered when its sum equals a value, so prefix sums and a map count matches."
+    },
+    {
+      "name": "Refine with prefix sum counts",
+      "text": "Count earlier prefixes with the needed value."
     }
   ]
 }

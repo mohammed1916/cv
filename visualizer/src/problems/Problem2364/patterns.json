@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Check every pair",
-      "text": "Testing all pairs is quadratic."
-    },
-    {
       "name": "Transform to equal keys",
       "text": "Rewriting the condition turns good pairs into equal keys."
     },

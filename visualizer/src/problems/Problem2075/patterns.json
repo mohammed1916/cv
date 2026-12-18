@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Build grid",
-      "text": "Fill 2D then read."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using matrix indexing; this is the baseline to beat."
     },
     {
-      "name": "Index directly",
-      "text": "Compute positions without a grid."
+      "name": "Apply matrix indexing",
+      "text": "Compute the grid width from length and rows, read diagonals."
     }
   ]
 }

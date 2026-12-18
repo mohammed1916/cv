@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every number",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using total waviness over a larger range; this is the baseline to beat."
     },
     {
-      "name": "Digit DP",
-      "text": "Logarithmic states."
+      "name": "Apply total waviness over a larger range",
+      "text": "The larger version uses the same waviness digit DP with a faster range count."
+    },
+    {
+      "name": "Refine with digit dp with memoisation",
+      "text": "Store states by position and direction."
     }
   ]
 }

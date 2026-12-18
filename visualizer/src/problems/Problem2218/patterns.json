@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using group knapsack; this is the baseline to beat."
     },
     {
-      "name": "DP by pile and coins",
-      "text": "Iterate prefix sizes."
+      "name": "Apply group knapsack",
+      "text": "From each pile take a prefix."
+    },
+    {
+      "name": "Refine with prefix sums",
+      "text": "Value of taking t coins."
     }
   ]
 }

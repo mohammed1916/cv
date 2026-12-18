@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all triples",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using maximum sum of three divisible by three; this is the baseline to beat."
     },
     {
-      "name": "Top values per residue",
-      "text": "n log n."
+      "name": "Apply maximum sum of three divisible by three",
+      "text": "Three values sum to a multiple of three when their residues combine, so the best picks come from residue classes."
+    },
+    {
+      "name": "Refine with residue classes",
+      "text": "Keep the largest values in each remainder class."
     }
   ]
 }

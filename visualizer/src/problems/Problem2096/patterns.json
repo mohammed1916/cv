@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Graph BFS",
-      "text": "Works with parent links."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using root paths; this is the baseline to beat."
     },
     {
-      "name": "Path strings",
-      "text": "Prefix trimming gives the answer."
+      "name": "Apply root paths",
+      "text": "Record directions from the root to each node."
     }
   ]
 }

@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix sum interval overlap; this is the baseline to beat."
     },
     {
-      "name": "Interval check",
-      "text": "O(1) per query."
+      "name": "Apply prefix sum interval overlap",
+      "text": "Compare [day+1, (day+1)*cap] with candy range."
     }
   ]
 }

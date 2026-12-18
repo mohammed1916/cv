@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using rewrite the expression; this is the baseline to beat."
     },
     {
-      "name": "Split terms",
-      "text": "Only need best earlier yj-xj."
-    },
-    {
-      "name": "Deque window",
-      "text": "Track it under the distance limit."
+      "name": "Apply rewrite the expression",
+      "text": "yi+yj+|xi-xj| becomes (yj-xj)+(yi+xi)."
     }
   ]
 }

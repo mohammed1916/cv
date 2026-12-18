@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Try each level with recount",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sorting; this is the baseline to beat."
     },
     {
-      "name": "Sorted closed form",
-      "text": "O(n log n) with total sum."
+      "name": "Apply sorting",
+      "text": "After sorting, keep all bags >= a chosen level."
     }
   ]
 }

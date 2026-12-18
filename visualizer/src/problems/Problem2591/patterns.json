@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Try distributions",
-      "text": "Enumerating allocations is unnecessary."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy allocation; this is the baseline to beat."
     },
     {
-      "name": "Arithmetic with cases",
-      "text": "Computing how many get eight and fixing the special cases answers in O(1)."
+      "name": "Apply greedy allocation",
+      "text": "Give each child one dollar, then hand out seven more to as many as possible."
     }
   ]
 }

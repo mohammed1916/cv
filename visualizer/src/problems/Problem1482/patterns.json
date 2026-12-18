@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Try each day",
-      "text": "Linear in range of days."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using binary search on answer; this is the baseline to beat."
     },
     {
-      "name": "Binary search days",
-      "text": "Halves the range with an O(n) check."
+      "name": "Apply binary search on answer",
+      "text": "Feasibility is monotonic in days."
+    },
+    {
+      "name": "Refine with greedy feasibility",
+      "text": "Count bouquets of k adjacent bloomed flowers."
     }
   ]
 }

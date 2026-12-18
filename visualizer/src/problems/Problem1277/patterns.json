@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Check squares",
-      "text": "Testing every square from every corner is slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using min-of-three dp; this is the baseline to beat."
     },
     {
-      "name": "Min-of-three DP",
-      "text": "Sum sizes."
+      "name": "Apply min-of-three dp",
+      "text": "Largest square ending at a cell is 1 plus the min of top, left, top-left."
+    },
+    {
+      "name": "Refine with square size table",
+      "text": "dp is the largest square ending at a cell."
     }
   ]
 }

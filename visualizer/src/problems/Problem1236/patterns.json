@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Traverse",
-      "text": "BFS over links."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using graph traversal; this is the baseline to beat."
     },
     {
-      "name": "Host filter",
-      "text": "Keep same-host URLs."
+      "name": "Apply graph traversal",
+      "text": "BFS or DFS from the start URL with a visited set."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort each query range",
-      "text": "Slow per query."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using per-value prefix counts; this is the baseline to beat."
     },
     {
-      "name": "Prefix counts",
-      "text": "Per query cost tied to value range."
+      "name": "Apply per-value prefix counts",
+      "text": "With few distinct values, store prefix counts per value."
     }
   ]
 }

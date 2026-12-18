@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Count greater for each value",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting values with enough greater elements; this is the baseline to beat."
     },
     {
-      "name": "Sort and binary search",
-      "text": "n log n."
+      "name": "Apply counting values with enough greater elements",
+      "text": "An element qualifies when at least k values exceed it, so sorting gives the count of larger elements."
+    },
+    {
+      "name": "Refine with sorted order statistics",
+      "text": "Find the count greater than each value."
     }
   ]
 }

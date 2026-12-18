@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compute powers directly",
-      "text": "Overflows."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using modular exponentiation sums; this is the baseline to beat."
     },
     {
-      "name": "Fast exponentiation",
-      "text": "Log per term."
+      "name": "Apply modular exponentiation sums",
+      "text": "Sum of decoded values uses modular powers computed by fast exponentiation."
+    },
+    {
+      "name": "Refine with fast power",
+      "text": "Square-and-multiply for large exponents."
     }
   ]
 }

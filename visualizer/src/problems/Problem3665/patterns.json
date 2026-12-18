@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using path counting with mirrors; this is the baseline to beat."
     },
     {
-      "name": "Direction DP over cells",
-      "text": "Linear in cells times directions."
+      "name": "Apply path counting with mirrors",
+      "text": "Mirrors reflect the robot's direction, so paths are counted by a DP over cells with direction state."
+    },
+    {
+      "name": "Refine with direction state",
+      "text": "Track the direction the robot faces at each cell."
     }
   ]
 }

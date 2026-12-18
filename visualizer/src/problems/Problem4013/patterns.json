@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Quadratic counting",
-      "text": "Too slow for large inputs."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using even odd ratio subarrays, larger input; this is the baseline to beat."
     },
     {
-      "name": "Balance map",
-      "text": "Linear."
+      "name": "Apply even odd ratio subarrays, larger input",
+      "text": "The larger version uses the same prefix balance idea with a faster counting structure."
+    },
+    {
+      "name": "Refine with balance buckets",
+      "text": "Count balances with a map or array."
     }
   ]
 }

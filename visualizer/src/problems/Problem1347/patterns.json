@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count",
-      "text": "Tally letters."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count diff; this is the baseline to beat."
     },
     {
-      "name": "Sum diffs",
-      "text": "Add surplus counts."
+      "name": "Apply count diff",
+      "text": "Count letters in both strings and subtract per letter."
     }
   ]
 }

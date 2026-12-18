@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Layered lists",
-      "text": "Keep linked levels."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using layered linked lists; this is the baseline to beat."
     },
     {
-      "name": "Random promotion",
-      "text": "Promote nodes by coin flips."
+      "name": "Apply layered linked lists",
+      "text": "Each level skips more nodes, allowing logarithmic search."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Fixed arity",
-      "text": "Hand-written currying is not general."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using argument accumulation; this is the baseline to beat."
     },
     {
-      "name": "Generic curry",
-      "text": "Recursion over collected args handles any arity."
+      "name": "Apply argument accumulation",
+      "text": "Collect arguments until reaching fn.length."
     }
   ]
 }

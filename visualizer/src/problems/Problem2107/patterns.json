@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Recount each window",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using fixed sliding window; this is the baseline to beat."
     },
     {
-      "name": "Slide counts",
-      "text": "O(1) update."
+      "name": "Apply fixed sliding window",
+      "text": "Remove k candies; count distinct outside."
     }
   ]
 }

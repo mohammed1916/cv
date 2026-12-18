@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all subsequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using alternating subsequence with distance at least k; this is the baseline to beat."
     },
     {
-      "name": "Fenwick DP",
-      "text": "n log n."
+      "name": "Apply alternating subsequence with distance at least k",
+      "text": "Chosen indices must be at least k apart, so DP over indices with a Fenwick tree for best values answers transitions."
+    },
+    {
+      "name": "Refine with fenwick over values",
+      "text": "Query the best earlier value on a range."
     }
   ]
 }

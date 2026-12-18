@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try orders",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum cost by greedy ordering; this is the baseline to beat."
     },
     {
-      "name": "Sort and sum",
-      "text": "Greedy."
+      "name": "Apply minimum cost by greedy ordering",
+      "text": "Processing elements with costs is greedy by a sorted key."
+    },
+    {
+      "name": "Refine with sort by cost",
+      "text": "Process cheaper items first."
     }
   ]
 }

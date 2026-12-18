@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Check each period",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using run length counting; this is the baseline to beat."
     },
     {
-      "name": "Running length",
-      "text": "Linear."
+      "name": "Apply run length counting",
+      "text": "Each day adds its run length."
     }
   ]
 }

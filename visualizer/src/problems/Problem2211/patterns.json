@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate stack",
-      "text": "Works."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using trim and count; this is the baseline to beat."
     },
     {
-      "name": "Counting insight",
-      "text": "Every moving car in the middle collides."
+      "name": "Apply trim and count",
+      "text": "Strip left-moving prefix and right-moving suffix; others collide."
     }
   ]
 }

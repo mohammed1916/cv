@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Cubic-ish."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest trionic subarray; this is the baseline to beat."
     },
     {
-      "name": "Run scan",
-      "text": "Linear."
+      "name": "Apply longest trionic subarray",
+      "text": "The longest contiguous piece with the trionic shape is found by scanning monotone runs."
+    },
+    {
+      "name": "Refine with run lengths",
+      "text": "Track the length of each monotone run."
     }
   ]
 }

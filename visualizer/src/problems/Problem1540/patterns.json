@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Track shifts",
-      "text": "Count each needed shift."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shift counting; this is the baseline to beat."
     },
     {
-      "name": "Check limit",
-      "text": "Max needed move within k."
+      "name": "Apply shift counting",
+      "text": "Each shift value repeats every 26 moves."
     }
   ]
 }

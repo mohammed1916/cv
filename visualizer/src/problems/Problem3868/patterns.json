@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try all swap sequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum cost to equalise arrays with swaps; this is the baseline to beat."
     },
     {
-      "name": "Sorted greedy matching",
-      "text": "n log n."
+      "name": "Apply minimum cost to equalise arrays with swaps",
+      "text": "Swaps move values between positions, so the cost is matched by sorted difference pairs."
+    },
+    {
+      "name": "Refine with sorted matching",
+      "text": "Pair sorted values to minimise total moves."
     }
   ]
 }

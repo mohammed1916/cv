@@ -21,10 +21,6 @@
     {
       "name": "Union through factors",
       "text": "Join each number with its prime factors."
-    },
-    {
-      "name": "Largest group",
-      "text": "Count members per root."
     }
   ]
 }

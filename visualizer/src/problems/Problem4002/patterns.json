@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate sequences",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting sequences; this is the baseline to beat."
     },
     {
-      "name": "Binomial formula",
-      "text": "Direct."
+      "name": "Apply counting sequences",
+      "text": "Valid sequences are counted with combinatorics over choices."
+    },
+    {
+      "name": "Refine with binomial coefficients",
+      "text": "Choose positions among steps."
     }
   ]
 }

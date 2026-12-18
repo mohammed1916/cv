@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Two separate sums",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using alternating sum by index parity; this is the baseline to beat."
     },
     {
-      "name": "Single signed pass",
-      "text": "Linear."
+      "name": "Apply alternating sum by index parity",
+      "text": "Even and odd indices are summed with opposite signs, so one pass applies the rule."
+    },
+    {
+      "name": "Refine with sign by parity",
+      "text": "Positive for even indices, negative for odd."
     }
   ]
 }

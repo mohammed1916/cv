@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Check all substrings",
-      "text": "Checking every substring is O(n^3)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using run-length counting; this is the baseline to beat."
     },
     {
-      "name": "Run counting",
-      "text": "Linear scan with two counters gives O(n)."
+      "name": "Apply run-length counting",
+      "text": "Track consecutive zeros followed by consecutive ones."
     }
   ]
 }

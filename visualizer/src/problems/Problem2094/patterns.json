@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Permute digits",
-      "text": "Many duplicates."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using digit counting; this is the baseline to beat."
     },
     {
-      "name": "Iterate 100..998 even",
-      "text": "Check with counts."
+      "name": "Apply digit counting",
+      "text": "Enumerate all even three digit numbers and check digit counts."
     }
   ]
 }

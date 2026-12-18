@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate deletes",
-      "text": "Index shifting."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy pairing; this is the baseline to beat."
     },
     {
-      "name": "Count kept length",
-      "text": "Odd/even tracking."
+      "name": "Apply greedy pairing",
+      "text": "Keep a pair only when the two differ."
     }
   ]
 }

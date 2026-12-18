@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate O(n^2)",
-      "text": "Fine for limits."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using simulation; this is the baseline to beat."
     },
     {
-      "name": "Binomial view",
-      "text": "Faster with mod-10 Lucas."
+      "name": "Apply simulation",
+      "text": "Repeatedly add adjacent mod 10."
     }
   ]
 }

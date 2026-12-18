@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Insert naively",
-      "text": "Skewed trees make this quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using ordered map of neighbours; this is the baseline to beat."
     },
     {
-      "name": "Ordered neighbours",
-      "text": "Depth from neighbours in log time."
+      "name": "Apply ordered map of neighbours",
+      "text": "A new key's parent is its predecessor or successor; depth is one more than the deeper."
     }
   ]
 }

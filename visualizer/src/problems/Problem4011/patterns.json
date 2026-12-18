@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using even odd ratio subarrays; this is the baseline to beat."
     },
     {
-      "name": "Prefix balance counts",
-      "text": "Linear."
+      "name": "Apply even odd ratio subarrays",
+      "text": "Subarrays with a ratio condition are counted from prefix counts of even and odd values."
+    },
+    {
+      "name": "Refine with prefix balance",
+      "text": "Track the difference of parity counts."
     }
   ]
 }

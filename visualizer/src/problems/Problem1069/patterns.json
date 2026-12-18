@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Group sales",
-      "text": "Group rows by product."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using group and sum; this is the baseline to beat."
     },
     {
-      "name": "Sum quantity",
-      "text": "Aggregate totals without needing the product table."
+      "name": "Apply group and sum",
+      "text": "Group rows by product and sum quantities."
     }
   ]
 }

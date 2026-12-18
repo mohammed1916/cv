@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Try roots",
-      "text": "Too slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using ancestor by degree; this is the baseline to beat."
     },
     {
-      "name": "Degree ordering",
-      "text": "Check subset relation per node."
+      "name": "Apply ancestor by degree",
+      "text": "Highest-degree node must be root; parents have neighbour superset."
     }
   ]
 }

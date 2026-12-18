@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Try all pairings",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sorted greedy; this is the baseline to beat."
     },
     {
-      "name": "Sorted count map",
-      "text": "Linear after sort."
+      "name": "Apply sorted greedy",
+      "text": "Smallest value must pair with its double."
     }
   ]
 }

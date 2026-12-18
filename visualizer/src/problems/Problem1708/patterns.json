@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare all windows",
-      "text": "O(nk)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using best start; this is the baseline to beat."
     },
     {
-      "name": "Max start",
-      "text": "O(n)."
+      "name": "Apply best start",
+      "text": "Distinct values: compare first element of each window."
     }
   ]
 }

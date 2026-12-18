@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Rescan classes",
-      "text": "n per student."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy with max-heap; this is the baseline to beat."
     },
     {
-      "name": "Heap of gains",
-      "text": "Log per student."
+      "name": "Apply greedy with max-heap",
+      "text": "Give each student to the class with the largest marginal gain."
     }
   ]
 }

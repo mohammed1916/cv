@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try sorts",
-      "text": "Expensive."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subsequence sort transform; this is the baseline to beat."
     },
     {
-      "name": "Prefix greedy",
-      "text": "Linear."
+      "name": "Apply subsequence sort transform",
+      "text": "Transforming a binary string with subsequence sorts is greedy on positions of ones."
+    },
+    {
+      "name": "Refine with prefix counts",
+      "text": "Use prefix sums of ones."
     }
   ]
 }

@@ -20,16 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "Brute",
-      "text": "All orders."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using overlap matrix; this is the baseline to beat."
     },
     {
-      "name": "Overlap",
-      "text": "Matrix."
-    },
-    {
-      "name": "DP",
-      "text": "Bitmask."
+      "name": "Apply overlap matrix",
+      "text": "Precompute overlap between each ordered pair."
     }
   ]
 }

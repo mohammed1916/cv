@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Split parts",
-      "text": "Day, month, year."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using string parsing; this is the baseline to beat."
     },
     {
-      "name": "Format",
-      "text": "Zero-pad and join."
+      "name": "Apply string parsing",
+      "text": "Strip suffix and map month names."
     }
   ]
 }

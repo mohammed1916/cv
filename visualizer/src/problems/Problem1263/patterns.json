@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Plain BFS",
-      "text": "Moves alone ignore pushes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using composite state; this is the baseline to beat."
     },
     {
-      "name": "Composite BFS",
-      "text": "0-1 BFS with player reachability checks."
+      "name": "Apply composite state",
+      "text": "State is box position plus player position; only box pushes cost a move."
+    },
+    {
+      "name": "Refine with box-player state",
+      "text": "State includes box and player positions."
     }
   ]
 }

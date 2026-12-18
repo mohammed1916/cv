@@ -8,7 +8,8 @@
       "subpatterns": [
         {
           "name": "Sorting variant",
-          "text": "Sort and read the same candidates from both ends."
+          "text": "Sort and read the same candidates from both ends.",
+          "subpatterns": []
         }
       ]
     },
@@ -19,10 +20,6 @@
     }
   ],
   "mastery": [
-    {
-      "name": "Triple loops",
-      "text": "Trying every triple is cubic."
-    },
     {
       "name": "Sort",
       "text": "Sorting exposes the candidates at both ends in n log n."

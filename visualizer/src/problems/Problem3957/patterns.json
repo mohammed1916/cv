@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Brute force",
-      "text": "Expensive for large input."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using non-overlapping subarray dp; this is the baseline to beat."
     },
     {
-      "name": "Optimised DP",
-      "text": "Use prefix maxima."
+      "name": "Apply non-overlapping subarray dp",
+      "text": "Like the previous variant, the answer is a DP over count and position with larger bounds."
+    },
+    {
+      "name": "Refine with prefix best",
+      "text": "Keep the best prefix value."
     }
   ]
 }

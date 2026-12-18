@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Filter",
-      "text": "Bounds inclusive."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using filtered aggregation; this is the baseline to beat."
     },
     {
-      "name": "Count distinct",
-      "text": "Users not purchases."
+      "name": "Apply filtered aggregation",
+      "text": "Filter by date range and amount then count distinct."
     }
   ]
 }

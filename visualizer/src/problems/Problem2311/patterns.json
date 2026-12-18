@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate subsequences",
-      "text": "Trying all subsequences is exponential."
-    },
-    {
       "name": "DP over length",
       "text": "A DP for minimum value per length is polynomial but heavier than needed."
     },

@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Swap search",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using greedy two pointers; this is the baseline to beat."
     },
     {
-      "name": "Greedy matching",
-      "text": "Fix ends one at a time."
+      "name": "Apply greedy two pointers",
+      "text": "Match the outer char with its partner and count swaps."
     },
     {
-      "name": "Fenwick speed-up",
-      "text": "Count displacements faster."
+      "name": "Refine with middle odd char",
+      "text": "Defer the unpaired letter."
     }
   ]
 }

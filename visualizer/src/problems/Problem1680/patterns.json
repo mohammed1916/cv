@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Build string",
-      "text": "Huge number."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using shift and add mod; this is the baseline to beat."
     },
     {
-      "name": "Rolling modulo",
-      "text": "Keep only result mod M."
+      "name": "Apply shift and add mod",
+      "text": "Shift by bit length of i and add i."
+    },
+    {
+      "name": "Refine with bit length update",
+      "text": "Length grows when i is a power of two."
     }
   ]
 }

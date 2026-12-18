@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Brute force placements",
-      "text": "Exponential in cells."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using broken profile dp; this is the baseline to beat."
     },
     {
-      "name": "Row-mask DP",
-      "text": "Enumerate row states, still heavy."
+      "name": "Apply broken profile dp",
+      "text": "Process cells in order with a profile of the last row."
     },
     {
-      "name": "Cell-by-cell profile",
-      "text": "Rolling profile of width n with counts remaining."
+      "name": "Refine with base-3 encoding",
+      "text": "Each profile cell is empty, introvert or extrovert."
     }
   ]
 }

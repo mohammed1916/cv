@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Repeated filtering",
-      "text": "Multiple passes."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using filter then sort by a key; this is the baseline to beat."
     },
     {
-      "name": "Filter once then sort",
-      "text": "n log n."
+      "name": "Apply filter then sort by a key",
+      "text": "Coupons are kept when they meet the conditions, then sorted by the business line and code."
+    },
+    {
+      "name": "Refine with multi-key sort",
+      "text": "Sort by the first key, then the second."
     }
   ]
 }

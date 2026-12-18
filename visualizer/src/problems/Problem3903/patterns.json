@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check ranges per index",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using smallest stable index by prefix maxima; this is the baseline to beat."
     },
     {
-      "name": "Prefix and suffix arrays",
-      "text": "Linear."
+      "name": "Apply smallest stable index by prefix maxima",
+      "text": "A stable index needs the prefix and suffix values to stay within k, so prefix maxima and suffix minima decide."
+    },
+    {
+      "name": "Refine with prefix maximum and suffix minimum",
+      "text": "Compare the two bounds at each index."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Counters",
-      "text": "Track lines."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using line counters; this is the baseline to beat."
     },
     {
-      "name": "Result",
-      "text": "Decide by move count."
+      "name": "Apply line counters",
+      "text": "Keep +1/-1 sums for rows, columns and diagonals; magnitude 3 means a win."
     }
   ]
 }

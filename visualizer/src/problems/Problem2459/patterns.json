@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "BFS over arrangements",
-      "text": "Searching states directly is exponential."
-    },
-    {
       "name": "Count cycle moves",
       "text": "Each cycle without the gap needs its length plus one moves, with the gap its length minus one."
     },

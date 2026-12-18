@@ -15,12 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Brute changes",
-      "text": "Too many."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using letter counts; this is the baseline to beat."
     },
     {
-      "name": "Counts + thresholds",
-      "text": "O(26) per condition."
+      "name": "Apply letter counts",
+      "text": "Only counts per letter matter."
+    },
+    {
+      "name": "Refine with boundary letter loop",
+      "text": "Try each threshold letter."
     }
   ]
 }

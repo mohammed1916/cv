@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Self join",
-      "text": "Link comments to posts."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using self join; this is the baseline to beat."
     },
     {
-      "name": "Distinct count",
-      "text": "Count distinct comments."
+      "name": "Apply self join",
+      "text": "Join posts to their replies by parent id."
     }
   ]
 }

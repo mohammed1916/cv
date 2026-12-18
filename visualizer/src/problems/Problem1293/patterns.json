@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Plain BFS",
-      "text": "Ignore eliminations."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using augmented bfs; this is the baseline to beat."
     },
     {
-      "name": "Augmented BFS",
-      "text": "Track k and prune."
+      "name": "Apply augmented bfs",
+      "text": "State is (row, col, eliminations left)."
+    },
+    {
+      "name": "Refine with elimination state",
+      "text": "Add remaining eliminations to the BFS state."
     }
   ]
 }

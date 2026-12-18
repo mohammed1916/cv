@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan rows",
-      "text": "O(mn)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using row counting; this is the baseline to beat."
     },
     {
-      "name": "Track best",
-      "text": "Update only on strict improvement."
+      "name": "Apply row counting",
+      "text": "Count ones per row."
     }
   ]
 }

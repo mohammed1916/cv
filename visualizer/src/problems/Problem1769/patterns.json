@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Sum distances per box",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix sweeps; this is the baseline to beat."
     },
     {
-      "name": "Two running sweeps",
-      "text": "Linear by updating cost incrementally."
+      "name": "Apply prefix sweeps",
+      "text": "Carry the count of balls and total cost left-to-right and right-to-left."
     }
   ]
 }

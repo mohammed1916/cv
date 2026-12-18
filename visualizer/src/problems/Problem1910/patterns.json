@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Repeated find and delete",
-      "text": "Restarts scans."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using stack with suffix match; this is the baseline to beat."
     },
     {
-      "name": "Stack",
-      "text": "Each character pushed and popped once (plus a part-length check)."
+      "name": "Apply stack with suffix match",
+      "text": "Push characters and pop when the top ends with the part."
     }
   ]
 }

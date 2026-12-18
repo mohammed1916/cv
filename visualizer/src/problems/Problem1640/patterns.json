@@ -20,12 +20,12 @@
   ],
   "mastery": [
     {
-      "name": "Try pieces in every order",
-      "text": "Permuting pieces is factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using index lookup by first element; this is the baseline to beat."
     },
     {
-      "name": "Map first values",
-      "text": "Distinct values make each step deterministic, giving a linear check."
+      "name": "Apply index lookup by first element",
+      "text": "Since values are distinct, a map from each piece's first value to the piece finds the only candidate in constant time."
     }
   ]
 }

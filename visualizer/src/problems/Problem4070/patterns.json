@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate rotations",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum rotations to dial a number; this is the baseline to beat."
     },
     {
-      "name": "Circular distance sum",
-      "text": "Linear."
+      "name": "Apply minimum rotations to dial a number",
+      "text": "Dialling requires rotating a dial between digits, so the cost sums circular distances."
+    },
+    {
+      "name": "Refine with circular distance",
+      "text": "Take the shorter direction on the dial."
     }
   ]
 }

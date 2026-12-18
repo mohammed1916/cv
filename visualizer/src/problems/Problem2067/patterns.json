@@ -19,16 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "All substrings",
-      "text": "Quadratic with checks."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using fixed-length sliding window; this is the baseline to beat."
     },
     {
-      "name": "Fix window length",
-      "text": "Only 26 lengths matter."
+      "name": "Apply fixed-length sliding window",
+      "text": "For each number of distinct letters u, windows have length u*count."
     },
     {
-      "name": "Slide with counters",
-      "text": "Update in O(1) per move."
+      "name": "Refine with iterate distinct count",
+      "text": "Try u from 1 to 26."
     }
   ]
 }

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every substring",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest balanced substring over a three-letter alphabet; this is the baseline to beat."
     },
     {
-      "name": "First occurrence hash of signatures",
-      "text": "Linear."
+      "name": "Apply longest balanced substring over a three-letter alphabet",
+      "text": "With three letters, the balance rule uses prefix count differences, which are hashed."
+    },
+    {
+      "name": "Refine with count difference signature",
+      "text": "Two prefix positions match when differences between letters agree."
     }
   ]
 }

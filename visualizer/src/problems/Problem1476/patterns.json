@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Overwrite grid",
-      "text": "Simple, costs area per update."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using lazy update log; this is the baseline to beat."
     },
     {
-      "name": "Update history",
-      "text": "Queries scan updates newest first; good when updates are few."
+      "name": "Apply lazy update log",
+      "text": "Store updates and resolve queries by checking latest covering update."
     }
   ]
 }

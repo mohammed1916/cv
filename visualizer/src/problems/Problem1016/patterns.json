@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Check numbers",
-      "text": "Brute."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using check each number; this is the baseline to beat."
     },
     {
-      "name": "Bound",
-      "text": "Limit length."
+      "name": "Apply check each number",
+      "text": "Convert each number to binary and test substring presence."
     }
   ]
 }

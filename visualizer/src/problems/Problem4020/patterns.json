@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Simulate each request",
-      "text": "Simple."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using elevator requests with bitmasks; this is the baseline to beat."
     },
     {
-      "name": "Bit operations",
-      "text": "Fast."
+      "name": "Apply elevator requests with bitmasks",
+      "text": "Requests are served in order, and bits represent pending floors."
+    },
+    {
+      "name": "Refine with bit set of pending requests",
+      "text": "Track requests as a bitmask."
     }
   ]
 }

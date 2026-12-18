@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate paths",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using longest palindromic path in a graph; this is the baseline to beat."
     },
     {
-      "name": "Pair DP with masks",
-      "text": "Exponential but bounded by the node limit."
+      "name": "Apply longest palindromic path in a graph",
+      "text": "The path labels must form a palindrome, so the search tracks both ends at once."
+    },
+    {
+      "name": "Refine with bitmask of visited nodes",
+      "text": "Track visited nodes in a mask."
     }
   ]
 }

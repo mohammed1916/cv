@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort list",
-      "text": "O(n log n)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using head insertion; this is the baseline to beat."
     },
     {
-      "name": "Move negatives",
-      "text": "Linear."
+      "name": "Apply head insertion",
+      "text": "Move negatives to the front."
     }
   ]
 }

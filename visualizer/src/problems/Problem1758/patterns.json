@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Build both targets",
-      "text": "Count mismatches twice."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using compare with targets; this is the baseline to beat."
     },
     {
-      "name": "One count",
-      "text": "Mismatches with the other target are n minus the first."
+      "name": "Apply compare with targets",
+      "text": "Only two alternating strings exist; count mismatches against one and derive the other."
     }
   ]
 }

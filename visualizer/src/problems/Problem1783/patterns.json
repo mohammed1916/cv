@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count each column",
-      "text": "Four separate queries."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using unpivot; this is the baseline to beat."
     },
     {
-      "name": "Union then group",
-      "text": "One aggregate."
+      "name": "Apply unpivot",
+      "text": "Union the four tournament columns into one column."
     }
   ]
 }

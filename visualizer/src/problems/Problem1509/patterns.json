@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort",
-      "text": "Extremes are known."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using sort and try ends; this is the baseline to beat."
     },
     {
-      "name": "Four splits",
-      "text": "Minimise range across choices."
+      "name": "Apply sort and try ends",
+      "text": "Remove three from ends in four ways."
     }
   ]
 }

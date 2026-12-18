@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Recount every split",
-      "text": "O(n^2) recounting."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix counting; this is the baseline to beat."
     },
     {
-      "name": "Running counts",
-      "text": "Update both sides by one element per move for O(n)."
+      "name": "Apply prefix counting",
+      "text": "Track zeros on the left and ones on the right as the split moves."
     }
   ]
 }

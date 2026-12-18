@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Enumerate orders",
-      "text": "Factorial."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tree topological counts; this is the baseline to beat."
     },
     {
-      "name": "Combine subtrees",
-      "text": "Multinomial merging per node."
-    },
-    {
-      "name": "Closed form",
-      "text": "n! over product of sizes."
+      "name": "Apply tree topological counts",
+      "text": "Orderings of a tree equal n! divided by product of subtree sizes."
     }
   ]
 }

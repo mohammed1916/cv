@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Try triangles",
-      "text": "Brute."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using interval dp on vertices; this is the baseline to beat."
     },
     {
-      "name": "Interval DP",
-      "text": "Split vertices."
+      "name": "Apply interval dp on vertices",
+      "text": "dp[i][j] is the best triangulation of polygon i..j."
+    },
+    {
+      "name": "Refine with vertex interval table",
+      "text": "Best cost for every polygon edge range."
     }
   ]
 }

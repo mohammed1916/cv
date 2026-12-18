@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Multiply the product",
-      "text": "The product overflows quickly."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prime factorisation; this is the baseline to beat."
     },
     {
-      "name": "Set of factors",
-      "text": "Collecting primes per value into one set avoids the product entirely."
+      "name": "Apply prime factorisation",
+      "text": "Trial-divide each value to find its prime factors."
     }
   ]
 }

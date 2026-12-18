@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Try each change",
-      "text": "Exponential."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using minimum operations for alternating parity; this is the baseline to beat."
     },
     {
-      "name": "Two pattern counts",
-      "text": "Linear."
+      "name": "Apply minimum operations for alternating parity",
+      "text": "Each position needs a parity pattern, so the cost is the count of mismatches for each starting parity, minimised."
+    },
+    {
+      "name": "Refine with two starting parities",
+      "text": "Compare both alternating patterns."
     }
   ]
 }

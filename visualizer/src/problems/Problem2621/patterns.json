@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Busy wait",
-      "text": "Spinning blocks the thread."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using promise wrapper; this is the baseline to beat."
     },
     {
-      "name": "Timer promise",
-      "text": "Resolving after setTimeout is non-blocking."
+      "name": "Apply promise wrapper",
+      "text": "Wrap setTimeout in a Promise to await a delay."
     }
   ]
 }

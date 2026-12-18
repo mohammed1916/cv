@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate days",
-      "text": "Day by day."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using arithmetic series; this is the baseline to beat."
     },
     {
-      "name": "Formula",
-      "text": "Sum weeks in closed form."
+      "name": "Apply arithmetic series",
+      "text": "Full weeks plus a partial week."
     }
   ]
 }

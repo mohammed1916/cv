@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Split into words",
-      "text": "Splitting gives pairs explicitly."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using adjacent pair check; this is the baseline to beat."
     },
     {
-      "name": "Check spaces in place",
-      "text": "Examining letters around each space avoids the split."
+      "name": "Apply adjacent pair check",
+      "text": "Compare each word's last letter to the next word's first."
     }
   ]
 }

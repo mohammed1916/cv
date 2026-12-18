@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Generate permutations",
-      "text": "Trying all rearrangements is factorial."
-    },
-    {
       "name": "Reduce to half",
       "text": "Only the first half is free, so work with it alone."
     },

@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using balanced subarray by distinct even count; this is the baseline to beat."
     },
     {
-      "name": "Sliding distinct counts",
-      "text": "Linear to n log n."
+      "name": "Apply balanced subarray by distinct even count",
+      "text": "A subarray is balanced when the distinct even and odd counts match, so a sweep tracks both as the window grows."
+    },
+    {
+      "name": "Refine with distinct counting window",
+      "text": "Track distinct counts with a map."
     }
   ]
 }

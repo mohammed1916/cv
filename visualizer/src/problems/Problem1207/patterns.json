@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Count values",
-      "text": "Tally occurrences."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using count then dedupe; this is the baseline to beat."
     },
     {
-      "name": "Check uniqueness",
-      "text": "Compare counts with a set."
+      "name": "Apply count then dedupe",
+      "text": "Count each value, then check the counts have no repeats via a set."
     }
   ]
 }

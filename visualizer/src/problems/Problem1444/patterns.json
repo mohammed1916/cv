@@ -23,10 +23,6 @@
       "text": "Trying every cut sequence recomputes states."
     },
     {
-      "name": "Memoised states",
-      "text": "Cache by corner and cuts."
-    },
-    {
       "name": "Suffix sums",
       "text": "Rectangle apple counts in constant time."
     }

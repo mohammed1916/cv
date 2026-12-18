@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Insert",
-      "text": "BST inserts."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using bounds recursion; this is the baseline to beat."
     },
     {
-      "name": "Bounds recursion",
-      "text": "Use limits."
-    },
-    {
-      "name": "Stack",
-      "text": "Build linearly."
+      "name": "Apply bounds recursion",
+      "text": "Consume values in order while they fit the allowed upper bound."
     }
   ]
 }

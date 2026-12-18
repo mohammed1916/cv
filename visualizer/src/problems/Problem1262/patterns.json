@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Remove smallest",
-      "text": "Drop the smallest values with fitting remainders."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using remainder dp; this is the baseline to beat."
     },
     {
-      "name": "Remainder DP",
-      "text": "Update three states per number."
+      "name": "Apply remainder dp",
+      "text": "Keep the best sum for each remainder 0,1,2 and update with every number."
+    },
+    {
+      "name": "Refine with remainder states",
+      "text": "Track the best sum for each remainder modulo 3."
     }
   ]
 }

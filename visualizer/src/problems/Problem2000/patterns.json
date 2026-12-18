@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Slice and join",
-      "text": "Simple."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two pointer reverse; this is the baseline to beat."
     },
     {
-      "name": "In-place swap",
-      "text": "Two pointers."
+      "name": "Apply two pointer reverse",
+      "text": "Find the first occurrence and reverse up to it."
     }
   ]
 }

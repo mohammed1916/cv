@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Recompute per node",
-      "text": "Repeated work."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using subtree finish times; this is the baseline to beat."
     },
     {
-      "name": "Single traversal",
-      "text": "One bottom-up pass."
+      "name": "Apply subtree finish times",
+      "text": "Like the previous task, finish times come from subtree structure via depth-first search."
+    },
+    {
+      "name": "Refine with combine children",
+      "text": "Take the maximum child time and add the node's work."
     }
   ]
 }

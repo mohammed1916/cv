@@ -25,10 +25,6 @@
   ],
   "mastery": [
     {
-      "name": "Try all merges",
-      "text": "Enumerating partitions is exponential."
-    },
-    {
       "name": "Quadratic DP",
       "text": "Checking every earlier split for each prefix with segment sums is correct but slow."
     },

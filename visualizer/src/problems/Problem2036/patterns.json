@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using two state kadane; this is the baseline to beat."
     },
     {
-      "name": "Two state DP",
-      "text": "Linear."
+      "name": "Apply two state kadane",
+      "text": "Track best ending with plus or minus."
     }
   ]
 }

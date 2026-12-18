@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Simulate placements",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using tetrahedral layers; this is the baseline to beat."
     },
     {
-      "name": "Triangular math",
-      "text": "Count floor boxes directly."
+      "name": "Apply tetrahedral layers",
+      "text": "Fill complete pyramids, then add a partial layer."
     }
   ]
 }

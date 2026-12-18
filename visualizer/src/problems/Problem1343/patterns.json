@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Window",
-      "text": "Slide the sum."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using fixed window; this is the baseline to beat."
     },
     {
-      "name": "Compare",
-      "text": "Sum against k times threshold."
+      "name": "Apply fixed window",
+      "text": "Slide a window of size k, adding the entering value and removing the leaving value."
     }
   ]
 }

@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Separate paths",
-      "text": "Overcounts shared edges."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using three dijkstras; this is the baseline to beat."
     },
     {
-      "name": "Junction node",
-      "text": "Paths merge at one node."
+      "name": "Apply three dijkstras",
+      "text": "From src1, from src2, and to dest on the reversed graph."
     },
     {
-      "name": "Three runs",
-      "text": "Combine distances."
+      "name": "Refine with meeting node",
+      "text": "Minimise sum over the junction node."
     }
   ]
 }

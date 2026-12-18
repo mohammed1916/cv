@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Union events",
-      "text": "Combine approvals and chargebacks."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using union events; this is the baseline to beat."
     },
     {
-      "name": "Group",
-      "text": "Aggregate by month and country."
+      "name": "Apply union events",
+      "text": "Combine approved transactions and chargebacks as separate tagged rows."
     }
   ]
 }

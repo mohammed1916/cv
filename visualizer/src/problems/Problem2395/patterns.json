@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs of sums",
-      "text": "Pairwise comparison is quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using set of window sums; this is the baseline to beat."
     },
     {
-      "name": "Hash the sums",
-      "text": "A set makes the check linear."
+      "name": "Apply set of window sums",
+      "text": "Compute each adjacent pair sum and check if it was seen before."
     }
   ]
 }

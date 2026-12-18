@@ -19,10 +19,6 @@
   ],
   "mastery": [
     {
-      "name": "Generate palindromes",
-      "text": "Enumerating arrangements is exponential."
-    },
-    {
       "name": "Pair counts greedily",
       "text": "Using digits 9 down to 0 for the left half maximises value."
     },

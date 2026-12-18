@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Nested loops",
-      "text": "O(nm) is fine."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using divisor counting; this is the baseline to beat."
     },
     {
-      "name": "Track best",
-      "text": "Single comparison logic."
+      "name": "Apply divisor counting",
+      "text": "Count divisible numbers for each divisor."
     }
   ]
 }

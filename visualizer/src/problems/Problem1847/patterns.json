@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan per query",
-      "text": "Slow."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using offline sorted queries; this is the baseline to beat."
     },
     {
-      "name": "Offline",
-      "text": "Log."
+      "name": "Apply offline sorted queries",
+      "text": "Insert rooms by size."
     }
   ]
 }

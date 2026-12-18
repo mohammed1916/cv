@@ -20,12 +20,16 @@
   ],
   "mastery": [
     {
-      "name": "Tokenise",
-      "text": "Split the text into words."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using token window; this is the baseline to beat."
     },
     {
-      "name": "Match pairs",
-      "text": "When the first two words match the pattern, collect the third."
+      "name": "Apply token window",
+      "text": "Split into words and slide a window of three."
+    },
+    {
+      "name": "Refine with three-word window",
+      "text": "Slide a window over consecutive word triples."
     }
   ]
 }

@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "Two subqueries",
-      "text": "Count each school separately."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using conditional counting; this is the baseline to beat."
     },
     {
-      "name": "Compare with CASE",
-      "text": "Output the label from the comparison."
+      "name": "Apply conditional counting",
+      "text": "Count students reaching the score threshold per school."
     }
   ]
 }

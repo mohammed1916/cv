@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Nested scans",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using finishing order by lookup; this is the baseline to beat."
     },
     {
-      "name": "Set lookup then filter",
-      "text": "Linear."
+      "name": "Apply finishing order by lookup",
+      "text": "Friends are listed in the order they finish, so the answer keeps the finishing order filtered by membership."
+    },
+    {
+      "name": "Refine with set membership",
+      "text": "Mark each friend in a set."
     }
   ]
 }

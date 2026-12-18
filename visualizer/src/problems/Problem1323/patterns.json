@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "First six",
-      "text": "Find the leftmost 6."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using first change; this is the baseline to beat."
     },
     {
-      "name": "Replace",
-      "text": "Change it to 9."
+      "name": "Apply first change",
+      "text": "Change the leftmost 6 to 9."
     }
   ]
 }

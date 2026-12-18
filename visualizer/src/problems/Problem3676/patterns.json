@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Check every subarray",
-      "text": "Cubic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting bowl subarrays by endpoints; this is the baseline to beat."
     },
     {
-      "name": "Monotonic stack counting",
-      "text": "Linear."
+      "name": "Apply counting bowl subarrays by endpoints",
+      "text": "A bowl is decided by its endpoints and the maximum inside, so a stack finds valid ends."
+    },
+    {
+      "name": "Refine with monotonic stack",
+      "text": "Find the nearest greater values on each side."
     }
   ]
 }

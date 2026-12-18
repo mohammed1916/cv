@@ -17,10 +17,6 @@
       "text": "A single column's spread ignores the combined performance."
     },
     {
-      "name": "Sum assignments",
-      "text": "Compute totals per student first."
-    },
-    {
       "name": "Max minus min",
       "text": "Take the difference of the extremes of those totals."
     }

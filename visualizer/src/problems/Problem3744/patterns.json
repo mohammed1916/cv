@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Build the whole string",
-      "text": "Expand everything; can be huge."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using expand run-length text; this is the baseline to beat."
     },
     {
-      "name": "Walk runs with prefix sums",
-      "text": "Locate the run containing the index without expanding."
+      "name": "Apply expand run-length text",
+      "text": "Expanded strings are read by index, so a position maps to a run in the compressed form."
+    },
+    {
+      "name": "Refine with prefix lengths",
+      "text": "Store cumulative lengths to locate a run in logarithmic time."
     }
   ]
 }

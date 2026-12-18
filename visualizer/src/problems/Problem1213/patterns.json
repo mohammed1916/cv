@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Hash counts",
-      "text": "Count values over arrays."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using three pointers; this is the baseline to beat."
     },
     {
-      "name": "Three pointers",
-      "text": "Advance the smallest to find common values."
+      "name": "Apply three pointers",
+      "text": "Advance the pointer at the smallest value; record when all match."
     }
   ]
 }

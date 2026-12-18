@@ -15,16 +15,16 @@
   ],
   "mastery": [
     {
-      "name": "Recursion",
-      "text": "Repeats subproblems."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using counting dp; this is the baseline to beat."
     },
     {
-      "name": "Memoise",
-      "text": "Polynomial states."
+      "name": "Apply counting dp",
+      "text": "Count ways with strictly decreasing row sizes."
     },
     {
-      "name": "Knapsack style",
-      "text": "Rows act as distinct items."
+      "name": "Refine with memo by cards and row cap",
+      "text": "State (remaining, max triangles)."
     }
   ]
 }

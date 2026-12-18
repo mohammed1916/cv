@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "Build string",
-      "text": "Exponential size."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using recursive mirroring; this is the baseline to beat."
     },
     {
-      "name": "Recurse",
-      "text": "Reduce k each level."
+      "name": "Apply recursive mirroring",
+      "text": "Map right half to left half inverted."
     }
   ]
 }

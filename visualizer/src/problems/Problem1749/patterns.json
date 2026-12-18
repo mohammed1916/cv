@@ -13,12 +13,12 @@
   ],
   "mastery": [
     {
-      "name": "All subarrays",
-      "text": "O(n^2)."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix extremes; this is the baseline to beat."
     },
     {
-      "name": "Kadane twice",
-      "text": "O(n)."
+      "name": "Apply prefix extremes",
+      "text": "Answer = max prefix - min prefix."
     }
   ]
 }

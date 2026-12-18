@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Compare all pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix connected groups by union-find; this is the baseline to beat."
     },
     {
-      "name": "Prefix buckets with union-find",
-      "text": "Near-linear."
+      "name": "Apply prefix connected groups by union-find",
+      "text": "Words connect when they share a prefix of length k, so union-find over groups counts components."
+    },
+    {
+      "name": "Refine with prefix buckets",
+      "text": "Group words by each length-k prefix."
     }
   ]
 }

@@ -15,12 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "In-order",
-      "text": "Get sorted lists."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using inorder to sorted; this is the baseline to beat."
     },
     {
-      "name": "Merge",
-      "text": "Combine with two pointers."
+      "name": "Apply inorder to sorted",
+      "text": "Inorder traversal of a BST is sorted."
     }
   ]
 }

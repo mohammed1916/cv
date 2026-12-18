@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Sort values",
-      "text": "Loses order."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using top-k selection; this is the baseline to beat."
     },
     {
-      "name": "Sort indices",
-      "text": "Keep order by re-sorting by index."
+      "name": "Apply top-k selection",
+      "text": "Sort indices by value, keep k, restore original order."
     }
   ]
 }

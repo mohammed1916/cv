@@ -9,8 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Scan pairs",
-      "text": "Count and take the max."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using frequency map; this is the baseline to beat."
+    },
+    {
+      "name": "Apply frequency map",
+      "text": "Count followers of each key occurrence."
     }
   ]
 }

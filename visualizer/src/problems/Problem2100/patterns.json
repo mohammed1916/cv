@@ -9,12 +9,12 @@
   ],
   "mastery": [
     {
-      "name": "Check each day",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix run lengths; this is the baseline to beat."
     },
     {
-      "name": "Two run arrays",
-      "text": "Linear check."
+      "name": "Apply prefix run lengths",
+      "text": "Count non-increasing days ending at i and non-decreasing starting at i."
     }
   ]
 }

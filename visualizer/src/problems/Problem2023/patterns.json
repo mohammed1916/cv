@@ -10,12 +10,12 @@
   ],
   "mastery": [
     {
-      "name": "All pairs",
-      "text": "Quadratic."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using prefix-suffix hashing; this is the baseline to beat."
     },
     {
-      "name": "Hash lookup",
-      "text": "Linear."
+      "name": "Apply prefix-suffix hashing",
+      "text": "Count pairs whose concatenation is target."
     }
   ]
 }

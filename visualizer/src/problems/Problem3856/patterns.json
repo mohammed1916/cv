@@ -26,12 +26,16 @@
   ],
   "mastery": [
     {
-      "name": "Rebuild the string",
-      "text": "Linear."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using trim trailing vowels; this is the baseline to beat."
     },
     {
-      "name": "Trim from the end",
-      "text": "Linear in trimmed letters."
+      "name": "Apply trim trailing vowels",
+      "text": "Vowels at the end are removed, so the string is scanned from the back until a consonant."
+    },
+    {
+      "name": "Refine with scan from the end",
+      "text": "Stop at the first non-vowel from the right."
     }
   ]
 }

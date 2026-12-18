@@ -15,16 +15,12 @@
   ],
   "mastery": [
     {
-      "name": "Spans",
-      "text": "First/last per char."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using closure intervals; this is the baseline to beat."
     },
     {
-      "name": "Expand",
-      "text": "Close over inner chars."
-    },
-    {
-      "name": "Greedy",
-      "text": "Pick non-overlapping."
+      "name": "Apply closure intervals",
+      "text": "Expand each char's span to include contained chars."
     }
   ]
 }

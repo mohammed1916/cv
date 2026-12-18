@@ -8,7 +8,8 @@
       "subpatterns": [
         {
           "name": "Version check",
-          "text": "Compare the popped entry with the dictionary to tell stale entries from current ones."
+          "text": "Compare the popped entry with the dictionary to tell stale entries from current ones.",
+          "subpatterns": []
         }
       ]
     },

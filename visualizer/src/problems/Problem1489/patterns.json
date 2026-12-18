@@ -19,12 +19,16 @@
   ],
   "mastery": [
     {
-      "name": "Base MST",
-      "text": "Find optimal weight."
+      "name": "Naive check of every candidate",
+      "text": "Try each candidate directly without using kruskal with union-find; this is the baseline to beat."
     },
     {
-      "name": "Per-edge experiments",
-      "text": "Rerun Kruskal excluding or forcing each edge."
+      "name": "Apply kruskal with union-find",
+      "text": "Build MST weight."
+    },
+    {
+      "name": "Refine with exclude edge test",
+      "text": "If weight rises without edge, it is critical."
     }
   ]
 }
