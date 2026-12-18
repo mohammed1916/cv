@@ -16,6 +16,8 @@ import { createPortal } from 'react-dom'
 import LuminoDockPanel from '../LuminoDockPanel'
 import PlaybackControls from '../PlaybackControls'
 import AlgorithmCodePanel from './AlgorithmCodePanel'
+import ApproachMethodSwitch from './ApproachMethodSwitch'
+import { getAlternatives } from '../../problemData/alternates'
 import FloatingPanel from './FloatingPanel'
 import CompactPlayback from './CompactPlayback'
 import './TabSwitch.css'
@@ -210,7 +212,9 @@ function AlgorithmWorkspaceContent({ definition, renderVisual, renderReasoning, 
   if (run) Object.assign(views, {
     visual: withGoal(adaptive ? <AdaptiveStage visuals={visuals} definition={definition} run={run} step={step}
       previousStep={run.frames[frameIndex-1]} mode={tutorialMode} beat={beat} /> : renderVisual({ run, step }), adaptive ? shownAdaptiveStep : step),
-    code: <AlgorithmCodePanel key={definition.number} definition={definition} step={step} input={draft} />,
+    code: <ApproachMethodSwitch alternatives={getAlternatives(definition.number)} definition={definition} run={run} input={draft}>
+      <AlgorithmCodePanel key={definition.number} definition={definition} step={step} input={draft} />
+    </ApproachMethodSwitch>,
   })
   const inputPanel = <form className="algorithm-workspace__input" onSubmit={event => { event.preventDefault(); execute(draft) }}>
     <JsonInputField id="algorithm-input" title="Input parameters" helper={definition.inputLabel} value={draft} onChange={setDraft} fallback={definition.examples[0].input} />

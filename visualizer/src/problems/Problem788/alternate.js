@@ -2,7 +2,10 @@ import { countUpTo, digitsOf } from '../families/digitDp/digitDp.js';
 
 // Alternate method: digit DP. The state records whether a rotated digit has changed the number so far.
 export const alternate = {
+  id: 'digit-dp',
   method: 'Digit DP',
+  time: 'O(log n)',
+  space: 'O(log n)',
   summary: 'Each digit is checked once. 3, 4 and 7 can never be rotated, so they end the branch. 2, 5, 6 and 9 change the number, so they set a flag. Count numbers that end with the flag set.',
   python: `def rotated_digits(n):
     digits = list(map(int, str(n)))

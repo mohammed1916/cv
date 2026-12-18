@@ -3,7 +3,10 @@ import { quickselect } from '../families/quickselect/quickselect.js';
 // Alternate method: quickselect on squared distance, then keep the first k. Only the k smallest
 // need to be in order relative to the rest, so a full sort is unnecessary.
 export const alternate = {
+  id: 'quickselect',
   method: 'Quickselect',
+  time: 'O(n) expected',
+  space: 'O(n)',
   summary: 'Compare squared distances, partition so the k closest points come first, and return that prefix. Ties at the boundary may be any valid choice.',
   python: `def k_closest(points, k):
     d = lambda p: p[0] * p[0] + p[1] * p[1]

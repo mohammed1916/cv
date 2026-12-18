@@ -2,7 +2,10 @@ import { quickselect, quickselectPython } from '../families/quickselect/quicksel
 
 // Alternate method: quickselect for the median, then sum the distances to it.
 export const alternate = {
+  id: 'quickselect',
   method: 'Quickselect',
+  time: 'O(n) expected',
+  space: 'O(n)',
   summary: 'The median minimises the total distance. Select the middle element with quickselect instead of sorting, then add the absolute differences to it.',
   python: quickselectPython
     .replace('def quickselect(a, k):', 'def min_moves(nums):\n    a = list(nums)\n    k = len(a) // 2')

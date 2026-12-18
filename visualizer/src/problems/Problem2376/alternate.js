@@ -2,7 +2,10 @@ import { countUpTo, digitsOf } from '../families/digitDp/digitDp.js';
 
 // Alternate method: digit DP. The state is the set of digits already used (a bitmask).
 export const alternate = {
+  id: 'digit-dp',
   method: 'Digit DP',
+  time: 'O(log n · 2^10 · 10)',
+  space: 'O(log n · 2^10)',
   summary: 'Walk the digits of n from the most significant end. The state is the set of digits used so far; a digit already in the set ends the branch. Count every completed string that is at most n.',
   python: `def count_special(n):
     digits = list(map(int, str(n)))

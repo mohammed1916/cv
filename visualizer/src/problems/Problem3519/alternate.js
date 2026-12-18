@@ -2,7 +2,10 @@ import { countUpTo, digitsOf } from '../families/digitDp/digitDp.js';
 
 // Alternate method: digit DP in base b. The state is the last digit; each digit must be at least the one before.
 export const alternate = {
+  id: 'digit-dp',
   method: 'Digit DP',
+  time: 'O(log_b r · b)',
+  space: 'O(log_b r · b)',
   summary: 'Walk the base-b digits of the bound. The state is the last digit placed, and the next digit may not drop below it. Count numbers up to r and up to l-1, then take the difference modulo 10^9+7.',
   python: `def count_non_decreasing_upto(bound, b):
     digits = []

@@ -2,7 +2,10 @@ import { countUpTo, digitsOf } from '../families/digitDp/digitDp.js';
 
 // Alternate method: digit DP. The state holds (even digits minus odd digits, value mod k).
 export const alternate = {
+  id: 'digit-dp',
   method: 'Digit DP',
+  time: 'O(log n · (log n · k) · 10)',
+  space: 'O(log n · (log n · k))',
   summary: 'Track the running balance of even minus odd digits and the remainder of the prefix modulo k. A number is beautiful when both end at zero. Count up to high and up to low-1.',
   python: `def count_beautiful_upto(bound, k):
     digits = list(map(int, str(bound)))

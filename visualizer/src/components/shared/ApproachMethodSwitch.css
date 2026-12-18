@@ -1,0 +1,10 @@
+.approach-switch { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.approach-switch__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.approach-switch__tabs button { border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; background: transparent; color: inherit; cursor: pointer; font-size: 0.85rem; opacity: 0.75; }
+.approach-switch__tabs button[aria-pressed='true'] { opacity: 1; font-weight: 600; }
+.approach-switch__body { display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+.approach-switch__cost { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+.approach-switch__check { margin: 0; padding: 6px 8px; border-radius: 6px; font-size: 0.9rem; }
+.approach-switch__check.is-ok { background: rgba(34, 197, 94, 0.15); }
+.approach-switch__check.is-off { background: rgba(239, 68, 68, 0.15); }
+.approach-switch__code { margin: 0; overflow: auto; white-space: pre; font-size: 0.85rem; }

@@ -2,7 +2,10 @@ import { countUpTo, digitsOf } from '../families/digitDp/digitDp.js';
 
 // Alternate method: digit DP. The state is the last digit placed; a stepping number changes it by exactly 1.
 export const alternate = {
+  id: 'digit-dp',
   method: 'Digit DP',
+  time: 'O(log n · 10 · 10)',
+  space: 'O(log n · 10)',
   summary: 'Count stepping numbers up to high and up to low, then take the difference and add low itself if it is stepping. The state is the last digit; each next digit must differ from it by exactly 1.',
   python: `def count_stepping_upto(bound):
     digits = list(map(int, str(bound)))

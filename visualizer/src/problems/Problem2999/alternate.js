@@ -3,7 +3,10 @@ import { countUpTo, digitsOf } from '../families/digitDp/digitDp.js';
 // Alternate method: digit DP on the prefix. A powerful integer is p followed by the fixed suffix s,
 // so count prefixes p whose digits are all at most limit and whose number stays within the bound.
 export const alternate = {
+  id: 'digit-dp',
   method: 'Digit DP',
+  time: 'O(log n · 10)',
+  space: 'O(log n)',
   summary: 'Since s is a fixed suffix, every powerful number is p·10^len(s) + s. Count the prefixes p with digits at most limit that keep the number within the bound, then take the difference between finish and start-1.',
   python: `def count_powerful_upto(bound, limit, s):
     if any(int(c) > limit for c in s):
