@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3539",
+  "patterns": [
+    {
+      "name": "Bit-count dynamic programming",
+      "text": "The sum of powers of two has k set bits, so track how many bits are set as a count in the state.",
+      "subpatterns": [
+        {
+          "name": "Digit state",
+          "text": "Process indices as digits of a base-two number and track the bit count."
+        }
+      ]
+    },
+    {
+      "name": "Product accumulation",
+      "text": "The product for each chosen sequence multiplies the corresponding values, so DP can carry weighted sums.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "List every sequence and test bit counts; exponential."
+    },
+    {
+      "name": "Digit dynamic programming with weights",
+      "text": "Carry counts and weighted sums in a table over positions and bit totals."
+    }
+  ]
+}

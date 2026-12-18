@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3533",
+  "patterns": [
+    {
+      "name": "Subset bitmask over permutations",
+      "text": "Build the answer left to right, so the state is the set of used numbers plus the residue modulo k.",
+      "subpatterns": [
+        {
+          "name": "Residue tracking",
+          "text": "Extending by a number multiplies the current value by a power of ten and adds the number, reduced modulo k."
+        }
+      ]
+    },
+    {
+      "name": "Lexicographic construction",
+      "text": "Choose the smallest feasible next number at each step, which gives the lexicographically smallest order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Enumerate all permutations and test divisibility; factorial."
+    },
+    {
+      "name": "Bitmask with residues",
+      "text": "Memoise feasibility over used-set and residue; exponential in n but far less than n factorial."
+    }
+  ]
+}

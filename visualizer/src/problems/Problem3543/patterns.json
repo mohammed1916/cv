@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3543",
+  "patterns": [
+    {
+      "name": "Layered DAG dynamic programming",
+      "text": "The constraint on exactly k edges is handled by a DP indexed by node and edge count.",
+      "subpatterns": [
+        {
+          "name": "Topological order",
+          "text": "Process nodes in topological order so each state is final when used."
+        }
+      ]
+    },
+    {
+      "name": "Weight threshold",
+      "text": "The second constraint t limits weight or count in each state, so states carry both values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Enumerate all paths; exponential."
+    },
+    {
+      "name": "Layered DP",
+      "text": "Store best sums per node and edge count in topological order."
+    }
+  ]
+}

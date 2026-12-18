@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3536",
+  "patterns": [
+    {
+      "name": "Two largest digits",
+      "text": "The maximum product of two digits comes from the two largest digit values, because products of non-negative numbers grow with each factor.",
+      "subpatterns": [
+        {
+          "name": "Digit extraction",
+          "text": "Read digits with repeated modulo and division by ten."
+        }
+      ]
+    },
+    {
+      "name": "Repetition allowed",
+      "text": "The same digit may be used twice, so duplicate maxima count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all pairs",
+      "text": "Multiply every pair of digit positions; quadratic in the digit count."
+    },
+    {
+      "name": "Top two digits",
+      "text": "Sort the digits or track the top two; linear."
+    }
+  ]
+}

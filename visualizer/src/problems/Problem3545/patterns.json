@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3545",
+  "patterns": [
+    {
+      "name": "Keep most frequent letters",
+      "text": "Keeping k distinct letters means keeping the letters with the largest counts, so deletions are the other letters.",
+      "subpatterns": [
+        {
+          "name": "Sort counts",
+          "text": "Sort letter frequencies descending and remove the smallest groups."
+        }
+      ]
+    },
+    {
+      "name": "Greedy selection",
+      "text": "Choosing the most frequent letters maximises kept characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try letter subsets",
+      "text": "Try all subsets of letters; exponential in alphabet size."
+    },
+    {
+      "name": "Sorted greedy",
+      "text": "Count letters, sort, keep the top k; linear plus alphabet sort."
+    }
+  ]
+}

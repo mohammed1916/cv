@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3528",
+  "patterns": [
+    {
+      "name": "Tree of conversions",
+      "text": "The unit links form a tree rooted at unit 0, so every unit's base value is a product along its root path.",
+      "subpatterns": [
+        {
+          "name": "Breadth-first propagation",
+          "text": "Visit units from the root, multiplying the parent's factor by each edge's conversion factor."
+        }
+      ]
+    },
+    {
+      "name": "Modular products",
+      "text": "Keep each product modulo 1000000007 at every step to avoid overflow.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each path",
+      "text": "Walk to the root for every unit; correct but repeats shared prefixes."
+    },
+    {
+      "name": "Top-down propagation",
+      "text": "Compute each node from its parent in one traversal; each edge is processed once."
+    }
+  ]
+}

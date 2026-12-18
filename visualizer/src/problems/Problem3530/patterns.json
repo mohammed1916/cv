@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "3530",
+  "patterns": [
+    {
+      "name": "Subset dynamic programming",
+      "text": "The position of a node in the order depends on which nodes came before it, so the state is the set of processed nodes.",
+      "subpatterns": [
+        {
+          "name": "Bitmask states",
+          "text": "Index states by a bitmask of processed nodes and extend only with nodes whose predecessors are present."
+        }
+      ]
+    },
+    {
+      "name": "Topological validity",
+      "text": "A node can be added only when all its in-edges are already placed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Position-weighted score",
+      "text": "The score contribution depends on the 1-based position, so DP tracks the step number implicitly through the mask size.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all orders",
+      "text": "Enumerate every topological order; exponential in n."
+    },
+    {
+      "name": "Mask DP over topological prefixes",
+      "text": "Reach each valid prefix set once; exponential but bounded by subsets."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "3527",
+  "patterns": [
+    {
+      "name": "Per-day deduplication",
+      "text": "Convert each day's list to a set first so one day contributes each response at most once.",
+      "subpatterns": [
+        {
+          "name": "Set per group",
+          "text": "Use a set per day so repeated answers inside a day do not inflate the count."
+        }
+      ]
+    },
+    {
+      "name": "Frequency with tie-break",
+      "text": "Count each response across days, then choose the maximum count and the lexicographically smallest string among ties.",
+      "subpatterns": [
+        {
+          "name": "Tuple comparison",
+          "text": "Compare (-count, response) so the best answer is the minimum tuple."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Raw counting",
+      "text": "Count every occurrence, forgetting the per-day rule; wrong when a day repeats a response."
+    },
+    {
+      "name": "Set then counter",
+      "text": "Deduplicate each day, then count with a hash map; linear in total input size."
+    }
+  ]
+}

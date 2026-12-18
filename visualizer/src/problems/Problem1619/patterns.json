@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "1619",
+  "patterns": [
+    {
+      "name": "Sort then trim by percentage",
+      "text": "Sorting puts the smallest and largest values at the ends, so the trimmed block is a contiguous middle slice.",
+      "subpatterns": [
+        {
+          "name": "Count to remove",
+          "text": "Remove floor(5% of n) from each end, using integer arithmetic on the length."
+        }
+      ]
+    },
+    {
+      "name": "Slice average",
+      "text": "After trimming, the mean is the sum of the middle slice divided by its length.",
+      "subpatterns": [
+        {
+          "name": "Running sum",
+          "text": "Accumulate the slice in one pass instead of building a new array."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort and slice",
+      "text": "Sort the whole array, then average the middle; O(n log n) and easy to verify."
+    },
+    {
+      "name": "Selection of extremes",
+      "text": "Repeatedly remove minimum and maximum with heaps; correct but more work than sorting once."
+    }
+  ]
+}

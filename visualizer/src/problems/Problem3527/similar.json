@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3527",
+  "similar": [
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "similar_to",
+      "pattern": "frequency counting and taking the most frequent item"
+    },
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "similar_to",
+      "pattern": "grouping strings by a canonical key"
+    },
+    {
+      "number": 383,
+      "title": "Ransom Note",
+      "relation": "similar_to",
+      "pattern": "counting characters before comparing"
+    }
+  ]
+}

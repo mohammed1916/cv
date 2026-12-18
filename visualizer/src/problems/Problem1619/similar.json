@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "1619",
+  "similar": [
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "order statistics obtained by sorting or selection"
+    },
+    {
+      "number": 347,
+      "title": "Top K Frequent Elements",
+      "relation": "similar_to",
+      "pattern": "ranking values by a sorted scan"
+    },
+    {
+      "number": 88,
+      "title": "Merge Sorted Array",
+      "relation": "similar_to",
+      "pattern": "merging ordered values taken from sorted arrays"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3537",
+  "patterns": [
+    {
+      "name": "Recursive quadrant ordering",
+      "text": "The required ordering of quadrants is fixed, so the grid is filled by recursing into the four quadrants in a set order.",
+      "subpatterns": [
+        {
+          "name": "Base case",
+          "text": "A 2x2 block takes four consecutive values in the required order."
+        }
+      ]
+    },
+    {
+      "name": "Offset by quadrant size",
+      "text": "Each quadrant receives an offset equal to the number of cells already filled before it.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try placements",
+      "text": "Search placements with backtracking; infeasible for large n."
+    },
+    {
+      "name": "Recursive fill",
+      "text": "Fill each quadrant recursively with its offset; linear in cell count."
+    }
+  ]
+}

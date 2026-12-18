@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3542",
+  "similar": [
+    {
+      "number": 84,
+      "title": "Largest Rectangle in Histogram",
+      "relation": "similar_to",
+      "pattern": "monotonic stack for range minima"
+    },
+    {
+      "number": 739,
+      "title": "Daily Temperatures",
+      "relation": "similar_to",
+      "pattern": "monotonic stack over positions"
+    },
+    {
+      "number": 496,
+      "title": "Next Greater Element I",
+      "relation": "similar_to",
+      "pattern": "next-smaller values with a stack"
+    }
+  ]
+}

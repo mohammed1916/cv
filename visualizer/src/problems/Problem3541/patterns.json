@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3541",
+  "patterns": [
+    {
+      "name": "Split by category",
+      "text": "Vowels and consonants are counted separately, so the answer needs two maxima over disjoint sets.",
+      "subpatterns": [
+        {
+          "name": "Frequency array",
+          "text": "Count each letter in a 26-slot array."
+        }
+      ]
+    },
+    {
+      "name": "Sum of maxima",
+      "text": "Return the sum of the two maximum counts, with ties not changing the value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated scans",
+      "text": "Scan the string for each letter; quadratic-ish in the alphabet."
+    },
+    {
+      "name": "Single counting pass",
+      "text": "One pass fills the counts; then take two maxima."
+    }
+  ]
+}

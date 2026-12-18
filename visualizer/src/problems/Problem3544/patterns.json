@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3544",
+  "patterns": [
+    {
+      "name": "Tree parity dynamic programming",
+      "text": "Whether a node is inverted affects its subtree, so DP keeps the best value for each inversion parity.",
+      "subpatterns": [
+        {
+          "name": "Two states per node",
+          "text": "State is the node's inversion status, combined with child results."
+        }
+      ]
+    },
+    {
+      "name": "Rooted traversal",
+      "text": "Compute children before the parent so each subtree result is ready.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Try all inversion subsets; exponential."
+    },
+    {
+      "name": "Tree DP with two states",
+      "text": "Combine children per parity; linear in nodes."
+    }
+  ]
+}

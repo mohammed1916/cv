@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3547",
+  "patterns": [
+    {
+      "name": "Cycles and paths",
+      "text": "Every node has degree at most two, so the graph is a union of cycles and paths whose structure fixes the edge products.",
+      "subpatterns": [
+        {
+          "name": "Endpoints first",
+          "text": "Path endpoints have one neighbour and are handled separately from cycle nodes."
+        }
+      ]
+    },
+    {
+      "name": "Greedy assignment",
+      "text": "Assigning the largest values to the nodes that create the largest products minimises the sum greedily.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try assignments",
+      "text": "Permute values over nodes; factorial."
+    },
+    {
+      "name": "Greedy by structure",
+      "text": "Traverse components and assign values by sorted structure; near-linear."
+    }
+  ]
+}

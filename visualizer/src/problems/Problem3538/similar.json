@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3538",
+  "similar": [
+    {
+      "number": 1000,
+      "title": "Minimum Cost to Merge Stones",
+      "relation": "similar_to",
+      "pattern": "merging adjacent groups with a cumulative cost"
+    },
+    {
+      "number": 1039,
+      "title": "Minimum Score Triangulation of Polygon",
+      "relation": "similar_to",
+      "pattern": "interval dynamic programming with merged costs"
+    },
+    {
+      "number": 96,
+      "title": "Unique Binary Search Trees",
+      "relation": "similar_to",
+      "pattern": "interval partitioning with a cost per split"
+    }
+  ]
+}

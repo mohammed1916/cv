@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3534",
+  "patterns": [
+    {
+      "name": "Sorted components with jumps",
+      "text": "Sorting makes components contiguous, and a path between two indices can move only to the next sorted position within maxDiff.",
+      "subpatterns": [
+        {
+          "name": "Jump table",
+          "text": "Precompute for each index the farthest reachable index on one step."
+        }
+      ]
+    },
+    {
+      "name": "Minimax path weight",
+      "text": "The answer for a query is the largest adjacent gap on the best path, which binary lifting minimises over powers of two.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Dijkstra per query",
+      "text": "Run a shortest-path search per query; slow with many queries."
+    },
+    {
+      "name": "Binary lifting",
+      "text": "Precompute jump tables with maximum edge weights, then answer each query in logarithmic time."
+    }
+  ]
+}

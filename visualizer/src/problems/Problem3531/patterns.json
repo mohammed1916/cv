@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3531",
+  "patterns": [
+    {
+      "name": "Extremes per row and column",
+      "text": "A building is covered when it has a building on both sides in its row and column, which is decided by row and column min and max.",
+      "subpatterns": [
+        {
+          "name": "Min and max arrays",
+          "text": "Store the leftmost and rightmost coordinate in each row and the top and bottom in each column."
+        }
+      ]
+    },
+    {
+      "name": "Strict inequality check",
+      "text": "Coverage needs a neighbour strictly on each side, so equal extremes fail.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each building by scanning",
+      "text": "Scan all directions for each building; quadratic in the number of buildings."
+    },
+    {
+      "name": "Row and column extremes",
+      "text": "Precompute min and max per row and column, then check each building in constant time."
+    }
+  ]
+}

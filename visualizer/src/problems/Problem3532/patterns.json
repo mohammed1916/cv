@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "3532",
+  "patterns": [
+    {
+      "name": "Sorted-window components",
+      "text": "After sorting, nodes within maxDiff form contiguous runs, so components are intervals of the sorted array.",
+      "subpatterns": [
+        {
+          "name": "Component id by scan",
+          "text": "Start a new component whenever the adjacent difference exceeds maxDiff."
+        }
+      ]
+    },
+    {
+      "name": "Query by component",
+      "text": "Two nodes are connected exactly when they share a component id.",
+      "subpatterns": [
+        {
+          "name": "Lookup per query",
+          "text": "Answer each query by comparing two precomputed ids."
+        }
+      ]
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search per query",
+      "text": "Run a graph search for every query; repeated work."
+    },
+    {
+      "name": "Component labels",
+      "text": "Label components once, then answer every query in constant time."
+    }
+  ]
+}

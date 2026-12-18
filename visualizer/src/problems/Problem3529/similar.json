@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3529",
+  "similar": [
+    {
+      "number": 79,
+      "title": "Word Search",
+      "relation": "similar_to",
+      "pattern": "backtracking over grid cells to match a string"
+    },
+    {
+      "number": 212,
+      "title": "Word Search II",
+      "relation": "similar_to",
+      "pattern": "pattern matching across grid directions"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "scanning for a target match with index lookups"
+    }
+  ]
+}

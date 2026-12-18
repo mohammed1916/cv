@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "number": "3529",
+  "patterns": [
+    {
+      "name": "Wrapping grid walk",
+      "text": "A horizontal substring wraps to the next row, so index math on a flattened position reproduces the walk.",
+      "subpatterns": [
+        {
+          "name": "Flattened index",
+          "text": "Map (row, col) to row*n+col and read characters in that order within the row band."
+        }
+      ]
+    },
+    {
+      "name": "Vertical scan",
+      "text": "Vertical substrings read down a column without wrapping, so each column is checked independently.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count overlaps",
+      "text": "A cell counts once per matching occurrence, so the answer sums matches over both directions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each start",
+      "text": "Try every start and every direction, comparing up to the pattern length."
+    },
+    {
+      "name": "Precomputed matches",
+      "text": "Precompute which starts match in each direction, then intersect the two sets."
+    }
+  ]
+}

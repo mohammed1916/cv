@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3528",
+  "similar": [
+    {
+      "number": 399,
+      "title": "Evaluate Division",
+      "relation": "similar_to",
+      "pattern": "multiplying edge weights along a path in a graph"
+    },
+    {
+      "number": 1514,
+      "title": "Path with Maximum Probability",
+      "relation": "similar_to",
+      "pattern": "multiplicative values propagated through a graph"
+    },
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "single-source propagation through weighted edges"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "number": "3546",
+  "patterns": [
+    {
+      "name": "Prefix sums on cuts",
+      "text": "A cut is valid when the prefix sum on one side is half the total, so prefix sums answer each cut in constant time.",
+      "subpatterns": [
+        {
+          "name": "Total parity",
+          "text": "The total must be even before a cut can split it evenly."
+        }
+      ]
+    },
+    {
+      "name": "Both directions",
+      "text": "Check horizontal and vertical cuts separately; both must be non-empty.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute sums per cut",
+      "text": "Sum each side for every cut; quadratic."
+    },
+    {
+      "name": "Running prefix sums",
+      "text": "Precompute row and column prefix sums; linear."
+    }
+  ]
+}
