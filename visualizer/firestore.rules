@@ -11,6 +11,15 @@ service cloud.firestore {
         && request.resource.data.problems.size() <= 5000;
       allow delete: if false;
     }
+    // Mastery quest progress: one base64 bitset per user, { bits, version, updatedAt }. Own document only.
+    match /users/{userId}/progress/mastery {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['bits', 'version', 'updatedAt'])
+        && request.resource.data.bits is string
+        && request.resource.data.bits.size() <= 20000;
+      allow delete: if false;
+    }
     // All access, usage and billing data is owned by the authenticated backend.
     match /{document=**} { allow read, write: if false; }
   }

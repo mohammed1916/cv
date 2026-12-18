@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
 import { ALL_PROBLEMS } from '../data/problemRoutes';
+import { auth } from '../access/firebase';
+import { createProgressStore, firebaseRemote } from '../quest/progressSync';
 
 // Mastery quest: pick a pattern family, learn its sub-patterns (any depth) first,
 // then work through its problems from the naive step to the refined one.
+// Ticks are local-first (one bit each) and sync to the account in the background.
 // The generated map (scripts/build-prerequisite-map.mjs) is loaded only when this page opens.
-const STORAGE_KEY = 'mastery-quest-done';
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function useMap() {
@@ -58,10 +61,23 @@ export default function MasteryQuest({ onSelect, onBack, utilityControls = null 
   const index = useMemo(() => (map ? buildIndex(map) : null), [map]);
   const [query, setQuery] = useState('');
   const [family, setFamily] = useState(null);
-  const [done, setDone] = useState(() => {
-    try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')); } catch { return new Set(); }
-  });
-  useEffect(() => { localStorage.setItem(STORAGE_KEY, JSON.stringify([...done])); }, [done]);
+  const [store] = useState(() => createProgressStore());
+  const [, setVersion] = useState(0);
+  useEffect(() => store.subscribe(() => setVersion(v => v + 1)), [store]);
+  // Signed in: pull the account copy once and merge. Signed out: local-only, nothing leaves the device.
+  useEffect(() => {
+    let live = true;
+    const off = onAuthStateChanged(auth, async user => {
+      if (!user) { store.attach(null); return; }
+      const remote = await firebaseRemote(user.uid);
+      if (!live) return;
+      store.attach(remote);
+      store.sync();
+    });
+    const flushOnHide = () => { if (document.visibilityState === 'hidden') store.flush(); };
+    document.addEventListener('visibilitychange', flushOnHide);
+    return () => { live = false; off(); document.removeEventListener('visibilitychange', flushOnHide); store.flush(); };
+  }, [store]);
 
   const problemByNumber = useMemo(() => new Map(ALL_PROBLEMS.map(p => [String(p.number), p])), []);
   const families = useMemo(() => (map ? map.families : []), [map]);
@@ -81,7 +97,14 @@ export default function MasteryQuest({ onSelect, onBack, utilityControls = null 
     return { root: root?.id, problems, links: [...links.entries()] };
   }, [family, index]);
 
-  const toggle = id => setDone(prev => { const next = new Set(prev); next.has(id) ? next.delete(id) : next.add(id); return next; });
+  const stepDone = s => store.has(s.problem, s.order);
+  const toggle = s => store.set(s.problem, s.order, !stepDone(s));
+  const familyProgress = (family) => {
+    if (!index) return { done: 0, total: 0 };
+    let done = 0, total = 0;
+    for (const num of family.problems) for (const s of index.mastery.get(num) || []) { total++; if (store.has(s.problem, s.order)) done++; }
+    return { done, total };
+  };
 
   return <main className="mq-page">
     <header className="mq-head">
@@ -93,7 +116,7 @@ export default function MasteryQuest({ onSelect, onBack, utilityControls = null 
     {map && !family && <section className="mq-picker">
       <input type="search" placeholder="Search pattern families" value={query} onChange={e => setQuery(e.target.value)} aria-label="Search pattern families" />
       <p className="mq-note">{families.length} families connect problems that share a pattern. Pick one to start its quest.</p>
-      <ul className="mq-families">{shown.map(f => <li key={f.id}><button onClick={() => setFamily(f)}>{f.name} <small>{f.problems.length} problems</small></button></li>)}</ul>
+      <ul className="mq-families">{shown.map(f => { const p = familyProgress(f); return <li key={f.id}><button onClick={() => setFamily(f)}>{f.name} <small>{f.problems.length} problems{p.total ? ` · ${p.done}/${p.total} steps` : ''}</small></button></li>; })}</ul>
     </section>}
     {map && family && selected && <>
       <button className="mq-back" onClick={() => setFamily(null)}>← All families</button>
@@ -109,7 +132,7 @@ export default function MasteryQuest({ onSelect, onBack, utilityControls = null 
             <button onClick={() => { const real = problemByNumber.get(p.num); if (real) onSelect(real); }}>#{p.num} {p.title} ↗</button>
           </div>
           <ol className="mq-ladder">{p.ladder.map(s => <li key={s.id}>
-            <label><input type="checkbox" checked={done.has(s.id)} onChange={() => toggle(s.id)} /> <strong>{s.name}</strong></label>
+            <label><input type="checkbox" checked={stepDone(s)} onChange={() => toggle(s)} /> <strong>{s.name}</strong></label>
             <p>{s.text}</p>
           </li>)}</ol>
         </li>)}</ol>
