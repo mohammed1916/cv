@@ -11,6 +11,7 @@ import PrerequisiteDrawer from './components/PrerequisiteDrawer';
 import ProgressPage from './components/shared/ProgressPage';
 // Learning map on the home page; lazy so the map's code loads only when it is shown.
 const PrerequisiteMap = lazy(() => import('./components/PrerequisitesPage'));
+const MasteryQuest = lazy(() => import('./components/MasteryQuest'));
 import './components/shared/FluidMotion.css';
 import './components/shared/RecoveredVisualizerTheme.css';
 import LiveTutorial from './access/LiveTutorial';
@@ -144,7 +145,7 @@ class ErrorBoundary extends Component {
 /* ── Sub-components ──────────────────────────────────────────────────── */
 
 // One help control: a question-mark trigger that opens Help & Tutorial and About & Info.
-function HelpMenu({ onTutorial, onAbout, onProgress }) {
+function HelpMenu({ onTutorial, onAbout, onProgress, onQuest }) {
   const ref = useRef(null);
   useEffect(() => {
     const close = (event) => {
@@ -178,6 +179,7 @@ function HelpMenu({ onTutorial, onAbout, onProgress }) {
           </svg>
           Help &amp; Tutorial
         </button>
+        <button type="button" role="menuitem" onClick={() => choose(onQuest)}>Mastery quest</button>
         <button type="button" role="menuitem" onClick={() => choose(onProgress)}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 20V10" />
@@ -581,6 +583,7 @@ export default function App() {
   const [track, setTrack] = useState(TRACKS.LEETCODE);
   const [showPrerequisites, setShowPrerequisites] = useState(() => window.location.hash === '#prerequisites');
   const [showProgress, setShowProgress] = useState(() => window.location.hash === '#progress');
+  const [showQuest, setShowQuest] = useState(() => window.location.hash === '#quest');
   useEffect(() => {
     const path = showPrerequisites ? '/prerequisites' : showPlayground ? '/playground' : active ? `/problems/${active.slug}` : '/';
     const title = showPrerequisites ? 'Learning prerequisites' : showPlayground ? 'Code playground' : active ? `${active.number || ''} ${active.title}`.trim() : 'Algorithm catalogue';
@@ -605,6 +608,7 @@ export default function App() {
       setShowPlayground(window.location.hash === "#playground");
       setShowPrerequisites(window.location.hash === '#prerequisites');
       setShowProgress(window.location.hash === '#progress');
+      setShowQuest(window.location.hash === '#quest');
     };
     window.addEventListener("popstate", onPop);
     window.addEventListener("hashchange", onPop);
@@ -654,6 +658,19 @@ export default function App() {
   const closeProgress = () => {
     setShowProgress(false);
     if (window.location.hash === '#progress') window.history.replaceState({}, '', window.location.pathname + window.location.search);
+  };
+  // Mastery quest is a full page like progress: opening it clears the active problem.
+  const openQuest = () => {
+    setShowPrerequisites(false);
+    window.history.pushState({ view: "quest" }, "", "#quest");
+    setActive(null);
+    setShowPlayground(false);
+    setShowProgress(false);
+    setShowQuest(true);
+  };
+  const closeQuest = () => {
+    setShowQuest(false);
+    if (window.location.hash === '#quest') window.history.replaceState({}, '', window.location.pathname + window.location.search);
   };
 
   const openPlayground = () => {
@@ -770,6 +787,7 @@ export default function App() {
           onTutorial={() => navigateTour(0)}
           onAbout={() => setAboutOpen(true)}
           onProgress={openProgress}
+          onQuest={openQuest}
         />
       </div>
     </>
@@ -780,7 +798,17 @@ export default function App() {
   });
   const utilityControls = renderUtilityControls();
 
-  const pageContent = showProgress ? (
+  const pageContent = showQuest ? (
+    <div key="quest-page" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
+      <Suspense fallback={null}>
+        <MasteryQuest
+          onBack={closeQuest}
+          utilityControls={utilityControls}
+          onSelect={problem => { closeQuest(); selectProblem(problem); }}
+        />
+      </Suspense>
+    </div>
+  ) : showProgress ? (
     <div
       key="progress-page"
       style={{
