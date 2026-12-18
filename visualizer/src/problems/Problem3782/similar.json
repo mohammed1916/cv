@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3782",
+  "similar": [
+    {
+      "number": 390,
+      "title": "Elimination Game",
+      "relation": "similar_to",
+      "pattern": "elimination game"
+    },
+    {
+      "number": 1823,
+      "title": "Find the Winner of the Circular Game",
+      "relation": "similar_to",
+      "pattern": "survivor of a circle"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "position arithmetic"
+    }
+  ]
+}

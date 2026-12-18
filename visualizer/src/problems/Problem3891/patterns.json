@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3891",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum increase to maximise special indices",
+      "text": "Special indices depend on neighbours, so DP over indices chooses which increases pay off.",
+      "subpatterns": [
+        {
+          "name": "Neighbour conditions",
+          "text": "A special index needs both neighbours to be smaller."
+        }
+      ]
+    },
+    {
+      "name": "Greedy increases",
+      "text": "Raise the cheapest needed values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Total cost",
+      "text": "Sum the increases.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all increases",
+      "text": "Exponential."
+    },
+    {
+      "name": "Neighbour DP",
+      "text": "Linear."
+    }
+  ]
+}

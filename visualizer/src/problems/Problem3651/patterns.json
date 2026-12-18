@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3651",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest path with teleport budget",
+      "text": "Teleports are limited, so the search state includes teleports used and the cost so far.",
+      "subpatterns": [
+        {
+          "name": "Layered states",
+          "text": "Keep one layer per teleport count."
+        }
+      ]
+    },
+    {
+      "name": "Priority search",
+      "text": "Heap orders states by cost.",
+      "subpatterns": []
+    },
+    {
+      "name": "Grid boundaries",
+      "text": "Stay inside the grid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Dijkstra over teleport layers",
+      "text": "Heap search."
+    }
+  ]
+}

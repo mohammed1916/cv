@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3813",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Score from vowels and consonants",
+      "text": "Letters are classified as vowels or consonants, and the score combines the two counts.",
+      "subpatterns": [
+        {
+          "name": "Classify characters",
+          "text": "Vowels form one set and other letters form the other."
+        }
+      ]
+    },
+    {
+      "name": "Single scan",
+      "text": "Count both classes in one pass.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ignore other characters",
+      "text": "Spaces and digits do not count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count twice",
+      "text": "Fine."
+    },
+    {
+      "name": "Single pass classification",
+      "text": "Linear."
+    }
+  ]
+}

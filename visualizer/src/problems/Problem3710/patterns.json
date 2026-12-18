@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3710",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Partition factor by binary search",
+      "text": "The best factor splits points into two groups, and binary search checks whether a factor is achievable.",
+      "subpatterns": [
+        {
+          "name": "Feasibility by graph colouring",
+          "text": "Points too close must go to different groups."
+        }
+      ]
+    },
+    {
+      "name": "Bipartite check",
+      "text": "Conflicts form a graph that must be two-coloured.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distance threshold",
+      "text": "Pairs within the threshold conflict.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Binary search with bipartite check",
+      "text": "Polynomial."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3634",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sliding window with max over min ratio",
+      "text": "An array is balanced when the maximum is at most k times the minimum, so a window over sorted values is kept.",
+      "subpatterns": [
+        {
+          "name": "Sorted values",
+          "text": "Sort then extend the window while the ratio holds."
+        }
+      ]
+    },
+    {
+      "name": "Minimum removals",
+      "text": "Removals are the elements outside the best window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two pointers",
+      "text": "Move the left pointer when the ratio breaks.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sort and two pointers",
+      "text": "n log n."
+    }
+  ]
+}

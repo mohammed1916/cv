@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3689",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum total from chosen subarrays",
+      "text": "Choosing exactly k subarrays with the largest total value uses greedy selection on best segments.",
+      "subpatterns": [
+        {
+          "name": "Best segments",
+          "text": "Find the best segments and take k."
+        }
+      ]
+    },
+    {
+      "name": "Kadane style",
+      "text": "Track the best segment ending at each index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Heap of segments",
+      "text": "A heap keeps the best k candidates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all k-tuples of subarrays",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy best segments with heap",
+      "text": "n log n."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3863",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum operations to sort a string",
+      "text": "Sorting by moving a character to a chosen place is a shortest-path search over strings or a counting argument.",
+      "subpatterns": [
+        {
+          "name": "Breadth-first search over states",
+          "text": "Small states can be searched level by level."
+        }
+      ]
+    },
+    {
+      "name": "Counting of misplaced letters",
+      "text": "Count how many characters are out of order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sorted target",
+      "text": "The target is the sorted string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all strings",
+      "text": "Exponential."
+    },
+    {
+      "name": "Count-based formula",
+      "text": "Linear."
+    }
+  ]
+}

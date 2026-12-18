@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3894",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Traffic signal colour from a timer",
+      "text": "The colour depends on which phase the remaining time falls in, a direct case check.",
+      "subpatterns": [
+        {
+          "name": "Phase thresholds",
+          "text": "Compare the timer with phase boundaries."
+        }
+      ]
+    },
+    {
+      "name": "Modulo cycle",
+      "text": "A cycle length repeats the phases.",
+      "subpatterns": []
+    },
+    {
+      "name": "Return the colour",
+      "text": "Output the matching name.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate the cycle",
+      "text": "Linear in time."
+    },
+    {
+      "name": "Direct case check",
+      "text": "Constant."
+    }
+  ]
+}

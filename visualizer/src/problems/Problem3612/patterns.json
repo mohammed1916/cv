@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3612",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "String processing with special operations",
+      "text": "Special symbols delete or duplicate characters, so a stack or builder processes the string in order.",
+      "subpatterns": [
+        {
+          "name": "Build with a stack",
+          "text": "Push letters and pop on a special operation."
+        }
+      ]
+    },
+    {
+      "name": "Left-to-right rules",
+      "text": "Each symbol acts on what was built so far.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output",
+      "text": "Return the final built string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild on each operation",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single stack pass",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3842",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Toggling bulbs by divisibility",
+      "text": "Each bulb toggles once for every divisor of its number, so the final state is the parity of divisors.",
+      "subpatterns": [
+        {
+          "name": "Perfect squares are on",
+          "text": "Only squares have an odd number of divisors."
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "text": "Toggle the listed bulbs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Result list",
+      "text": "Return the bulbs that are on.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate every toggle",
+      "text": "Linear in bulbs times toggles."
+    },
+    {
+      "name": "Parity of toggles",
+      "text": "Constant per bulb."
+    }
+  ]
+}

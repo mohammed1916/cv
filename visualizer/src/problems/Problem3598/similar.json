@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3598",
+  "similar": [
+    {
+      "number": 14,
+      "title": "Longest Common Prefix",
+      "relation": "similar_to",
+      "pattern": "longest common prefix"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pair values"
+    },
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "prefix structure"
+    }
+  ]
+}

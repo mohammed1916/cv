@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3584",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "pair products"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pair search"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pairs by value"
+    }
+  ]
+}

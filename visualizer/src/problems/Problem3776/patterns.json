@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3776",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Balancing a circular array by transfers",
+      "text": "Moves between neighbours on a circle balance the total, so prefix balances and the median give the cost.",
+      "subpatterns": [
+        {
+          "name": "Prefix balance",
+          "text": "Each cut carries the running surplus."
+        }
+      ]
+    },
+    {
+      "name": "Median of cut points",
+      "text": "Choose the offset that minimises the sum of absolute values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Circular wrap",
+      "text": "Handle the wrap-around explicitly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each starting point",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix balances with median",
+      "text": "n log n."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "number": "3883",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Non-decreasing arrays with given digit sums",
+      "text": "Each value must have a given digit sum and the array must not decrease, so DP over candidate values with a monotone transition.",
+      "subpatterns": [
+        {
+          "name": "Smallest value with a digit sum",
+          "text": "Candidate values per digit sum are listed."
+        },
+        {
+          "name": "Prefix sums of counts",
+          "text": "Speed the transitions with prefix sums."
+        }
+      ]
+    },
+    {
+      "name": "Monotone DP",
+      "text": "Store counts by last value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular total",
+      "text": "Reduce modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate arrays",
+      "text": "Exponential."
+    },
+    {
+      "name": "Monotone DP with prefix sums",
+      "text": "Polynomial."
+    }
+  ]
+}

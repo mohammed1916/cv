@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3805",
+  "similar": [
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "similar_to",
+      "pattern": "grouping by a canonical key"
+    },
+    {
+      "number": 249,
+      "title": "Group Shifted Strings",
+      "relation": "similar_to",
+      "pattern": "shifted strings"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "hash counts"
+    }
+  ]
+}

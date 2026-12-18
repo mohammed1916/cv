@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3576",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Flipping adjacent pairs to equalise",
+      "text": "Each operation flips two neighbours, so the parity of flips per position decides reachability.",
+      "subpatterns": [
+        {
+          "name": "Flip parity",
+          "text": "Track whether each position has been flipped an odd number of times."
+        }
+      ]
+    },
+    {
+      "name": "Greedy left-to-right fix",
+      "text": "Fix the first mismatch and move on.",
+      "subpatterns": []
+    },
+    {
+      "name": "Budget check",
+      "text": "Compare the forced flips with the limit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all flip sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy scan",
+      "text": "Linear with parity bookkeeping."
+    }
+  ]
+}

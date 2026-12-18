@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3678",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Smallest absent value above the average",
+      "text": "Averages are compared with positive integers, so the scan finds the first missing candidate above the threshold.",
+      "subpatterns": [
+        {
+          "name": "Set membership",
+          "text": "Store present values in a set."
+        }
+      ]
+    },
+    {
+      "name": "Average threshold",
+      "text": "Compute the average once.",
+      "subpatterns": []
+    },
+    {
+      "name": "Increasing scan",
+      "text": "Check candidates in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check candidates by scanning the array",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Set and ordered scan",
+      "text": "Linear."
+    }
+  ]
+}

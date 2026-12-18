@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3821",
+  "similar": [
+    {
+      "number": 191,
+      "title": "Number of 1 Bits",
+      "relation": "similar_to",
+      "pattern": "counting set bits"
+    },
+    {
+      "number": 1415,
+      "title": "The k-th Lexicographical String of All Happy Strings of Length n",
+      "relation": "similar_to",
+      "pattern": "k-th smallest by bit construction"
+    },
+    {
+      "number": 77,
+      "title": "Combinations",
+      "relation": "similar_to",
+      "pattern": "combinations"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3875",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Construct a uniform parity array",
+      "text": "Each value is mapped to one of two parity classes, so the construction chooses parities that match a rule.",
+      "subpatterns": [
+        {
+          "name": "Parity assignment",
+          "text": "Assign parity to each element by its position."
+        }
+      ]
+    },
+    {
+      "name": "Counting parity",
+      "text": "Count how many values have each parity.",
+      "subpatterns": []
+    },
+    {
+      "name": "Feasibility check",
+      "text": "Test whether the counts allow the construction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all parity patterns",
+      "text": "Exponential."
+    },
+    {
+      "name": "Count parity then check",
+      "text": "Linear."
+    }
+  ]
+}

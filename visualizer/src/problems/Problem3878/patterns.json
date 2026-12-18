@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3878",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Count good subarrays by OR value",
+      "text": "The OR of a subarray only gains bits as it grows, so the distinct OR values ending at each index are few.",
+      "subpatterns": [
+        {
+          "name": "Distinct OR per end",
+          "text": "Keep the set of ORs for subarrays ending at each index."
+        }
+      ]
+    },
+    {
+      "name": "Counting",
+      "text": "Count subarrays with good ORs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bit limits",
+      "text": "Bits bound the number of distinct values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Distinct OR sets per end",
+      "text": "Linear times bits."
+    }
+  ]
+}

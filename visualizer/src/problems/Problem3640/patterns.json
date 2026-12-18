@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3640",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest trionic subarray",
+      "text": "The longest contiguous piece with the trionic shape is found by scanning monotone runs.",
+      "subpatterns": [
+        {
+          "name": "Run lengths",
+          "text": "Track the length of each monotone run."
+        }
+      ]
+    },
+    {
+      "name": "Combining runs",
+      "text": "Adjacent runs that fit the pattern combine into a window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum length",
+      "text": "Keep the longest valid window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Cubic-ish."
+    },
+    {
+      "name": "Run scan",
+      "text": "Linear."
+    }
+  ]
+}

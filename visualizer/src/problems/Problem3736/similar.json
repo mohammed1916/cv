@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3736",
+  "similar": [
+    {
+      "number": 453,
+      "title": "Minimum Moves to Equal Array Elements",
+      "relation": "similar_to",
+      "pattern": "median target"
+    },
+    {
+      "number": 462,
+      "title": "Minimum Moves to Equal Array Elements II",
+      "relation": "similar_to",
+      "pattern": "equalising values"
+    },
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "sum arithmetic"
+    }
+  ]
+}

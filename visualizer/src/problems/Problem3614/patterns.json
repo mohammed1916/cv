@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3614",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "String processing with index queries",
+      "text": "Like the first version, the operations build a string, and the k-th character is found by tracking lengths.",
+      "subpatterns": [
+        {
+          "name": "Length tracking",
+          "text": "Track the resulting length to locate index k."
+        }
+      ]
+    },
+    {
+      "name": "Reverse traversal",
+      "text": "Walk back through operations to find a character.",
+      "subpatterns": []
+    },
+    {
+      "name": "Character lookup",
+      "text": "Return the character at the index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the full string",
+      "text": "Can be huge."
+    },
+    {
+      "name": "Length-based backtracking",
+      "text": "Logarithmic in operations."
+    }
+  ]
+}

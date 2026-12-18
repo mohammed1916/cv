@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3866",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "First unique even element",
+      "text": "Counts of each value are taken first, then the first even value with count one is returned.",
+      "subpatterns": [
+        {
+          "name": "Frequency map",
+          "text": "Count occurrences per value."
+        }
+      ]
+    },
+    {
+      "name": "Order preservation",
+      "text": "Scan in the original order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity filter",
+      "text": "Only even values qualify.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount for each element",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Count then scan",
+      "text": "Linear."
+    }
+  ]
+}

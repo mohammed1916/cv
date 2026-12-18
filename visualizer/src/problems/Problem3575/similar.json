@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3575",
+  "similar": [
+    {
+      "number": 337,
+      "title": "House Robber III",
+      "relation": "similar_to",
+      "pattern": "tree dynamic programming with selections"
+    },
+    {
+      "number": 968,
+      "title": "Binary Tree Cameras",
+      "relation": "similar_to",
+      "pattern": "tree state combination"
+    },
+    {
+      "number": 78,
+      "title": "Subsets",
+      "relation": "similar_to",
+      "pattern": "subsets with masks"
+    }
+  ]
+}

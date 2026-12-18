@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3558",
+  "similar": [
+    {
+      "number": 3559,
+      "title": "Number of Ways to Assign Edge Weights II",
+      "relation": "variation_of",
+      "pattern": "the larger version of the same problem"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "tree structure counting"
+    },
+    {
+      "number": 124,
+      "title": "Binary Tree Maximum Path Sum",
+      "relation": "similar_to",
+      "pattern": "rooted tree traversal"
+    }
+  ]
+}

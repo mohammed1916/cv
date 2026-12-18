@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3668",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "lookup by value"
+    },
+    {
+      "number": 349,
+      "title": "Intersection of Two Arrays",
+      "relation": "similar_to",
+      "pattern": "intersection of arrays"
+    },
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "similar_to",
+      "pattern": "membership check"
+    }
+  ]
+}

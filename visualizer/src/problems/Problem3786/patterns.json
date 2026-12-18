@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3786",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree interaction cost by edge contributions",
+      "text": "Each edge's contribution depends on subtree sizes, so the total sums edge costs over the tree.",
+      "subpatterns": [
+        {
+          "name": "Subtree sizes",
+          "text": "Count nodes below each edge."
+        }
+      ]
+    },
+    {
+      "name": "Depth-first traversal",
+      "text": "Compute sizes in one traversal.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair contributions",
+      "text": "Each pair adds through the edges between them.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute each pair path",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Edge contributions by sizes",
+      "text": "Linear."
+    }
+  ]
+}

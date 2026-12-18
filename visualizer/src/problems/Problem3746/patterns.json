@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3746",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Balanced removals with a stack",
+      "text": "Removing balanced pairs of a and b reduces the string, and a stack counts what remains.",
+      "subpatterns": [
+        {
+          "name": "Stack cancellation",
+          "text": "Cancel an a against a matching b on the stack."
+        }
+      ]
+    },
+    {
+      "name": "Length counting",
+      "text": "The final length is the stack size.",
+      "subpatterns": []
+    },
+    {
+      "name": "Left-to-right scan",
+      "text": "One pass suffices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated removal",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Stack scan",
+      "text": "Linear."
+    }
+  ]
+}

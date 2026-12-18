@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3556",
+  "similar": [
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "counting primes with a sieve"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "sieve of primes"
+    },
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "k-th largest selection"
+    }
+  ]
+}

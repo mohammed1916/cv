@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3582",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Camel case conversion",
+      "text": "Words are joined by capitalising each after the first, which is a string transform.",
+      "subpatterns": [
+        {
+          "name": "Word splitting",
+          "text": "Split on spaces and handle empty pieces."
+        }
+      ]
+    },
+    {
+      "name": "Prefix character",
+      "text": "Add a fixed prefix after the transform.",
+      "subpatterns": []
+    },
+    {
+      "name": "Length limit",
+      "text": "Truncate to the maximum length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build with repeated concatenation",
+      "text": "Slow for long strings."
+    },
+    {
+      "name": "Single pass builder",
+      "text": "Linear."
+    }
+  ]
+}

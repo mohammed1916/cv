@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3887",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Even-weighted cycles with union-find and parity",
+      "text": "Each edge has a parity weight, so union-find with parity detects when a new edge closes an even cycle.",
+      "subpatterns": [
+        {
+          "name": "Parity in union-find",
+          "text": "Store the parity to the root with each node."
+        }
+      ]
+    },
+    {
+      "name": "Query handling",
+      "text": "Answer queries in order as edges arrive.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cycle detection",
+      "text": "A conflicting parity marks an even cycle.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search for cycles each query",
+      "text": "Slow."
+    },
+    {
+      "name": "Union-find with parity",
+      "text": "Near-linear."
+    }
+  ]
+}

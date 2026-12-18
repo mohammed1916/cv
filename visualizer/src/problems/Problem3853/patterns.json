@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3853",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Merge close equal characters",
+      "text": "Equal characters closer than k merge into one, using a stack-style scan.",
+      "subpatterns": [
+        {
+          "name": "Last position of each letter",
+          "text": "Track where each letter last appeared."
+        }
+      ]
+    },
+    {
+      "name": "Distance check",
+      "text": "Compare the gap to k.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rebuild string",
+      "text": "Output the merged result.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated scanning",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Last position scan",
+      "text": "Linear."
+    }
+  ]
+}

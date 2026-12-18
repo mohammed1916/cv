@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3550",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Digit sum as a function of value",
+      "text": "The digit sum of each element is computed once per index, then compared with the index.",
+      "subpatterns": [
+        {
+          "name": "Digit extraction",
+          "text": "Repeated modulo and division by ten yields the digits."
+        }
+      ]
+    },
+    {
+      "name": "First match scan",
+      "text": "The smallest index is found by scanning left to right and stopping at the first match.",
+      "subpatterns": []
+    },
+    {
+      "name": "Default answer",
+      "text": "If no index matches, the answer is a sentinel value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute digit sums repeatedly",
+      "text": "Recalculate per check; fine for small input."
+    },
+    {
+      "name": "Single scan with early exit",
+      "text": "Stop at the first index that satisfies the rule."
+    }
+  ]
+}

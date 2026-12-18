@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3679",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Discards to keep inventory balanced",
+      "text": "Each arrival of a type must fit a window of size w, so discards are chosen greedily when a type exceeds its limit.",
+      "subpatterns": [
+        {
+          "name": "Sliding window counts",
+          "text": "Track counts of each type inside the window."
+        }
+      ]
+    },
+    {
+      "name": "Greedy discard choice",
+      "text": "Discard the item that expires soonest.",
+      "subpatterns": []
+    },
+    {
+      "name": "Queue of days",
+      "text": "A queue keeps days within the window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each window",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding counts with a queue",
+      "text": "Linear."
+    }
+  ]
+}

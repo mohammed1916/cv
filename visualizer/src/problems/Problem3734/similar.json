@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3734",
+  "similar": [
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "similar_to",
+      "pattern": "next permutation"
+    },
+    {
+      "number": 3720,
+      "title": "Lexicographically Smallest Permutation Greater Than Target",
+      "relation": "similar_to",
+      "pattern": "next permutation above a target"
+    },
+    {
+      "number": 9,
+      "title": "Palindrome Number",
+      "relation": "similar_to",
+      "pattern": "palindrome numbers"
+    }
+  ]
+}

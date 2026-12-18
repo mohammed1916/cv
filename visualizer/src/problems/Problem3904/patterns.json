@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3904",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Smallest stable index, second version",
+      "text": "The second version uses the same prefix maximum and suffix minimum idea with a different bound.",
+      "subpatterns": [
+        {
+          "name": "Prefix maximum and suffix minimum",
+          "text": "Compare the two bounds at each index."
+        }
+      ]
+    },
+    {
+      "name": "Single scan",
+      "text": "Check each index in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Smallest index",
+      "text": "Return the first stable index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check ranges per index",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix and suffix arrays",
+      "text": "Linear."
+    }
+  ]
+}

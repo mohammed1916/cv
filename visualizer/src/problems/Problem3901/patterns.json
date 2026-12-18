@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3901",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Good subsequence queries by DP",
+      "text": "Subsequences counted for each query use DP over positions with the modulus p.",
+      "subpatterns": [
+        {
+          "name": "Modular subsequence DP",
+          "text": "Track counts per residue modulo p."
+        }
+      ]
+    },
+    {
+      "name": "Query reuse",
+      "text": "Precompute to answer many queries.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Sum valid counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per query",
+      "text": "Slow."
+    },
+    {
+      "name": "Residue DP precomputed",
+      "text": "Linear per query."
+    }
+  ]
+}

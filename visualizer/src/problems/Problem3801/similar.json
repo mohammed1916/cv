@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3801",
+  "similar": [
+    {
+      "number": 23,
+      "title": "Merge K Sorted Lists",
+      "relation": "similar_to",
+      "pattern": "merging sorted lists"
+    },
+    {
+      "number": 1167,
+      "title": "Minimum Cost to Connect Sticks",
+      "relation": "similar_to",
+      "pattern": "minimum cost to connect sticks"
+    },
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "heap selection"
+    }
+  ]
+}

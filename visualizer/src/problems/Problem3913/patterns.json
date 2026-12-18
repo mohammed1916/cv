@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3913",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sort vowels by frequency",
+      "text": "Vowels are reordered by how often they appear, while consonants keep their positions.",
+      "subpatterns": [
+        {
+          "name": "Vowel frequency sort",
+          "text": "Count vowels and place them in sorted order."
+        }
+      ]
+    },
+    {
+      "name": "Position preservation",
+      "text": "Only vowel slots change.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stable tie order",
+      "text": "Ties follow the rule.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort vowel pairs repeatedly",
+      "text": "Slow."
+    },
+    {
+      "name": "Count then fill slots",
+      "text": "n log n."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3556",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Enumerate substrings and test primes",
+      "text": "All substrings are generated, their numeric values checked for primality, and unique primes collected.",
+      "subpatterns": [
+        {
+          "name": "Sieve for primality",
+          "text": "Precompute primes up to the maximum value to test quickly."
+        }
+      ]
+    },
+    {
+      "name": "Set for uniqueness",
+      "text": "A set removes duplicate primes before taking the top three.",
+      "subpatterns": []
+    },
+    {
+      "name": "Top-k selection",
+      "text": "The three largest values are taken from the sorted set.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test each substring by trial division",
+      "text": "Slow for long strings."
+    },
+    {
+      "name": "Sieve plus set",
+      "text": "Precompute primes, collect unique values, sort."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3800",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Equalising binary strings by flips and swaps",
+      "text": "Mismatches are fixed by flips or pairwise swaps, and the cheaper option per pair decides cost.",
+      "subpatterns": [
+        {
+          "name": "Pair mismatches",
+          "text": "Pair positions where the strings differ in opposite ways."
+        }
+      ]
+    },
+    {
+      "name": "Greedy choice per pair",
+      "text": "Use a swap for paired mismatches when cheaper.",
+      "subpatterns": []
+    },
+    {
+      "name": "Total cost",
+      "text": "Sum the chosen costs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all combinations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Pair greedy",
+      "text": "Linear."
+    }
+  ]
+}

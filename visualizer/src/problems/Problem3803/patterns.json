@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3803",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Residue prefixes of a string",
+      "text": "A prefix is a residue when its letters repeat in a fixed pattern, so counts per letter decide the prefix.",
+      "subpatterns": [
+        {
+          "name": "Letter count per prefix",
+          "text": "Track counts and check equal counts."
+        }
+      ]
+    },
+    {
+      "name": "Prefix scan",
+      "text": "Check each prefix in one pass.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Count the qualifying prefixes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each prefix",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Running counts",
+      "text": "Linear."
+    }
+  ]
+}

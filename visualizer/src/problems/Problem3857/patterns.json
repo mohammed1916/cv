@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3857",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum split cost to ones",
+      "text": "Splitting a number into parts costs a value per split, so DP over values finds the cheapest tree of splits.",
+      "subpatterns": [
+        {
+          "name": "Split recurrence",
+          "text": "Each value splits into two parts that combine their costs."
+        }
+      ]
+    },
+    {
+      "name": "Memoised DP",
+      "text": "Store results for repeated values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Keep the least cost.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive splitting",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Table DP over values",
+      "text": "Polynomial."
+    }
+  ]
+}

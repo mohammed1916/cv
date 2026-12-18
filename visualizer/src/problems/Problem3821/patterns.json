@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3821",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Nth smallest integer with k set bits",
+      "text": "Counting integers with a fixed bit count uses binomial coefficients, and the nth is built bit by bit.",
+      "subpatterns": [
+        {
+          "name": "Build the answer bit by bit",
+          "text": "Count completions with binomial sums and fix bits from the top."
+        }
+      ]
+    },
+    {
+      "name": "Combinatorics",
+      "text": "Choose positions for ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search or greedy",
+      "text": "Locate the target by counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate integers in order",
+      "text": "Slow."
+    },
+    {
+      "name": "Bit construction with binomials",
+      "text": "Logarithmic."
+    }
+  ]
+}

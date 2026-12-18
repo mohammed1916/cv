@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3756",
+  "similar": [
+    {
+      "number": 3754,
+      "title": "Concatenate Non-Zero Digits and Multiply by Sum I",
+      "relation": "variation_of",
+      "pattern": "the first version of the digit concatenation problem"
+    },
+    {
+      "number": 307,
+      "title": "Range Sum Query - Mutable",
+      "relation": "similar_to",
+      "pattern": "range queries"
+    },
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "digit arithmetic"
+    }
+  ]
+}

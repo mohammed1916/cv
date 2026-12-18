@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3590",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Kth smallest path XOR",
+      "text": "Path XORs from the root are prefix XORs, so the kth smallest uses a heap over values.",
+      "subpatterns": [
+        {
+          "name": "Prefix XOR per node",
+          "text": "Store the XOR from the root to each node."
+        }
+      ]
+    },
+    {
+      "name": "Heap selection",
+      "text": "A min-heap gives the k-th smallest without sorting everything.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bit operations",
+      "text": "XOR combines bits.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect all path XORs and sort",
+      "text": "n log n."
+    },
+    {
+      "name": "Heap of candidate paths",
+      "text": "Pop k times."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3627",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy triples for median sums",
+      "text": "Taking the largest median from each triple maximises the sum, so sorting and pairing from the ends works.",
+      "subpatterns": [
+        {
+          "name": "Sort then pair",
+          "text": "Sort values and take groups from one end."
+        }
+      ]
+    },
+    {
+      "name": "Median of a triple",
+      "text": "The median is the middle value of the chosen three.",
+      "subpatterns": []
+    },
+    {
+      "name": "Removal in steps",
+      "text": "Each step removes three values, so the order is fixed by greedy choice.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every triple grouping",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sorted greedy grouping",
+      "text": "n log n."
+    }
+  ]
+}

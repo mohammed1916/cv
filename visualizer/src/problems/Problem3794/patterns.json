@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3794",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Reverse a prefix of a string",
+      "text": "Reversing the first k characters is index arithmetic over a prefix.",
+      "subpatterns": [
+        {
+          "name": "Prefix reversal",
+          "text": "Swap characters from both ends of the prefix."
+        }
+      ]
+    },
+    {
+      "name": "String rebuild",
+      "text": "Join the reversed prefix with the rest.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounds",
+      "text": "Handle k larger than the string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build a reversed copy",
+      "text": "Linear."
+    },
+    {
+      "name": "In-place style two pointers",
+      "text": "Linear."
+    }
+  ]
+}

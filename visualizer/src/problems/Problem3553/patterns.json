@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3553",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree distances with binary lifting",
+      "text": "Path weights between nodes come from a root-based distance table, and lifting gives ancestors quickly.",
+      "subpatterns": [
+        {
+          "name": "Ancestor jump table",
+          "text": "Store the 2^k-th ancestor of every node."
+        }
+      ]
+    },
+    {
+      "name": "Minimum connecting structure",
+      "text": "The minimum weight subgraph containing required paths is found by combining path lengths.",
+      "subpatterns": []
+    },
+    {
+      "name": "Offline queries",
+      "text": "Queries are answered after preprocessing the tree.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute each path by walking",
+      "text": "Walk up for each query; linear per query."
+    },
+    {
+      "name": "Binary lifting",
+      "text": "Logarithmic per query after preprocessing."
+    }
+  ]
+}

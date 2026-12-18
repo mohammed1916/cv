@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3588",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Largest triangle area with a side condition",
+      "text": "The area is maximised over point triples, with a side-parallel constraint checked by sorting.",
+      "subpatterns": [
+        {
+          "name": "Cross product area",
+          "text": "Twice the area is the cross product of two edges."
+        }
+      ]
+    },
+    {
+      "name": "Extremes per coordinate",
+      "text": "The best triangles use extreme coordinates.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sorting",
+      "text": "Sort points by coordinate to find candidates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Extremes with cross products",
+      "text": "Quadratic or better."
+    }
+  ]
+}

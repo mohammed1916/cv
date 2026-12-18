@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3777",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Deletions to make an alternating substring",
+      "text": "Each query substring needs alternating letters, so runs of equal neighbours are counted with prefix sums.",
+      "subpatterns": [
+        {
+          "name": "Equal neighbour prefix counts",
+          "text": "Count positions where neighbours match."
+        }
+      ]
+    },
+    {
+      "name": "Range query answers",
+      "text": "Each query reads prefix differences.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum deletions",
+      "text": "Each mismatch costs one deletion.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan each query",
+      "text": "Linear per query."
+    },
+    {
+      "name": "Prefix counts",
+      "text": "Constant per query."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3745",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum expression from three distinct elements",
+      "text": "The best expression pairs the largest values with the right signs, so sorting or top-three tracking finds it.",
+      "subpatterns": [
+        {
+          "name": "Top three values",
+          "text": "Track the largest and smallest values."
+        }
+      ]
+    },
+    {
+      "name": "Expression structure",
+      "text": "The formula picks specific positions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "Compute the best per role.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Track extremes",
+      "text": "Linear."
+    }
+  ]
+}

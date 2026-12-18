@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3648",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sensor covering by Chebyshev distance",
+      "text": "Each sensor covers a square of side 2k+1, so tiling the grid with squares gives the minimum count.",
+      "subpatterns": [
+        {
+          "name": "Greedy square placement",
+          "text": "Place a sensor at the first uncovered corner."
+        }
+      ]
+    },
+    {
+      "name": "Boundary cells",
+      "text": "Edges need sensors shifted inward.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Count the squares needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try placements",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy square tiling",
+      "text": "Linear in rows and columns."
+    }
+  ]
+}

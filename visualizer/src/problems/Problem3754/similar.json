@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3754",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "digit arithmetic"
+    },
+    {
+      "number": 3726,
+      "title": "Remove Zeros in Decimal Representation",
+      "relation": "similar_to",
+      "pattern": "removing zeros from a number"
+    },
+    {
+      "number": 66,
+      "title": "Plus One",
+      "relation": "similar_to",
+      "pattern": "digit operations"
+    }
+  ]
+}

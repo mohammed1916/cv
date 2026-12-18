@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3871",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Commas in writing a larger range",
+      "text": "The larger version uses the same length bands with a faster total.",
+      "subpatterns": [
+        {
+          "name": "Length bands with sums",
+          "text": "Sum the band counts directly."
+        }
+      ]
+    },
+    {
+      "name": "Arithmetic series",
+      "text": "Closed forms per band.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounds",
+      "text": "Limit by n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per number",
+      "text": "Too slow."
+    },
+    {
+      "name": "Band sums",
+      "text": "Constant."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3825",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest increasing subsequence with a bit condition",
+      "text": "Adding a bitwise AND constraint restricts which chains are valid, so the LIS DP filters transitions.",
+      "subpatterns": [
+        {
+          "name": "Patience sorting with filters",
+          "text": "Track tails per length while checking the AND."
+        }
+      ]
+    },
+    {
+      "name": "Bit masks",
+      "text": "AND of chain members must be non-zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming",
+      "text": "Store best length per end value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Filtered LIS DP",
+      "text": "Quadratic or n log n."
+    }
+  ]
+}

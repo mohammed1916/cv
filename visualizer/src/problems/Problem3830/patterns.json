@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3830",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest alternating subarray after one removal",
+      "text": "Removing one element can join two alternating runs, so prefix and suffix alternating lengths decide the answer.",
+      "subpatterns": [
+        {
+          "name": "Prefix and suffix alternating lengths",
+          "text": "Measure runs on both sides of each removal point."
+        }
+      ]
+    },
+    {
+      "name": "Bridging a removal",
+      "text": "Join runs across the removed element.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum",
+      "text": "Keep the best total length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each removal",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix and suffix runs",
+      "text": "Linear."
+    }
+  ]
+}

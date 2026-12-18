@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3707",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Equal score substrings by prefix sums",
+      "text": "A substring's score is a difference of position-weighted prefix sums, so equal halves are found with a hash of prefixes.",
+      "subpatterns": [
+        {
+          "name": "Prefix score differences",
+          "text": "Compare prefix values at two boundaries."
+        }
+      ]
+    },
+    {
+      "name": "Hash map of prefixes",
+      "text": "Store earlier prefix values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting equal pairs",
+      "text": "Each matching pair is a valid substring.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all substrings",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix hash lookup",
+      "text": "Linear."
+    }
+  ]
+}

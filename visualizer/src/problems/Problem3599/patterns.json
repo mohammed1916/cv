@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3599",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimise the maximum subarray XOR",
+      "text": "Partitioning into k parts minimises the largest XOR of any part, found by binary search on the answer.",
+      "subpatterns": [
+        {
+          "name": "Feasibility by greedy cut",
+          "text": "Check how many parts a candidate limit allows."
+        }
+      ]
+    },
+    {
+      "name": "Prefix XOR",
+      "text": "XOR of a subarray is a difference of prefixes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming on cuts",
+      "text": "Track the best number of parts used so far.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Binary search with greedy check",
+      "text": "Logarithmic checks with linear work."
+    }
+  ]
+}

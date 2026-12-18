@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3873",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum points activated by one addition",
+      "text": "Adding one point joins components, so union-find on coordinates keeps the best merged group.",
+      "subpatterns": [
+        {
+          "name": "Union by shared coordinates",
+          "text": "Points sharing a row or column connect."
+        }
+      ]
+    },
+    {
+      "name": "Component sizes",
+      "text": "Track sizes to pick the best addition.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum",
+      "text": "Keep the largest total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each addition",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Union-find with sizes",
+      "text": "Near-linear."
+    }
+  ]
+}

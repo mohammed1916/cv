@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3766",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum operations to a binary palindrome",
+      "text": "Each number can move toward a palindrome in bit form, so the cost is found by checking nearby palindromes.",
+      "subpatterns": [
+        {
+          "name": "Nearest palindrome in binary",
+          "text": "Search palindromes around the value."
+        }
+      ]
+    },
+    {
+      "name": "Bit reversal",
+      "text": "Compare bits from both ends.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum cost per element",
+      "text": "Sum the costs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every target",
+      "text": "Slow."
+    },
+    {
+      "name": "Nearby palindrome search",
+      "text": "Logarithmic."
+    }
+  ]
+}

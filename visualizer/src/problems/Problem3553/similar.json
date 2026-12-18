@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3553",
+  "similar": [
+    {
+      "number": 236,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "lowest common ancestor by lifting"
+    },
+    {
+      "number": 1483,
+      "title": "Kth Ancestor of a Tree Node",
+      "relation": "similar_to",
+      "pattern": "k-th ancestor queries"
+    },
+    {
+      "number": 787,
+      "title": "Cheapest Flights Within K Stops",
+      "relation": "similar_to",
+      "pattern": "shortest paths with structure"
+    }
+  ]
+}

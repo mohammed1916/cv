@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3622",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Divisibility by digit sum and product",
+      "text": "The digit sum and digit product are computed, then n is tested for divisibility.",
+      "subpatterns": [
+        {
+          "name": "Digit extraction",
+          "text": "Use modulo and division to read digits."
+        }
+      ]
+    },
+    {
+      "name": "Zero product case",
+      "text": "A zero digit makes the product zero, which needs care.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single test",
+      "text": "One divisibility check gives the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert to string and loop",
+      "text": "Fine."
+    },
+    {
+      "name": "Arithmetic digit loop",
+      "text": "Direct."
+    }
+  ]
+}

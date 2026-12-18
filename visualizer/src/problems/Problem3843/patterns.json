@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3843",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "First element with unique frequency",
+      "text": "Frequencies are counted first, then the first element whose frequency is unique is returned.",
+      "subpatterns": [
+        {
+          "name": "Frequency of frequencies",
+          "text": "Count how many values share each frequency."
+        }
+      ]
+    },
+    {
+      "name": "Scan in order",
+      "text": "Walk the array from the start.",
+      "subpatterns": []
+    },
+    {
+      "name": "Return first match",
+      "text": "Stop at the first qualifying element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per element",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two maps then scan",
+      "text": "Linear."
+    }
+  ]
+}

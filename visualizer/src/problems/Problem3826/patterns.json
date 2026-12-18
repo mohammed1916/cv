@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3826",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum partition score",
+      "text": "Splitting into k subarrays with a score on each, the best cut positions come from dynamic programming over prefixes.",
+      "subpatterns": [
+        {
+          "name": "Segment cost by prefix",
+          "text": "Store each segment's score from prefix values."
+        }
+      ]
+    },
+    {
+      "name": "Layered DP",
+      "text": "Use one layer per part count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Keep the least total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Layered DP",
+      "text": "Polynomial."
+    }
+  ]
+}

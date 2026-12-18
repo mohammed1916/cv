@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3884",
+  "similar": [
+    {
+      "number": 125,
+      "title": "Valid Palindrome",
+      "relation": "similar_to",
+      "pattern": "two pointer string check"
+    },
+    {
+      "number": 5,
+      "title": "Longest Palindromic Substring",
+      "relation": "similar_to",
+      "pattern": "palindrome ends"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pair matching"
+    }
+  ]
+}

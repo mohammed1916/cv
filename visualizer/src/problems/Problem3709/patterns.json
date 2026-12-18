@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3709",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Design a scores tracker with range sums",
+      "text": "Scores are appended with times, and queries sum within a time range, so a sorted list with prefix sums answers queries.",
+      "subpatterns": [
+        {
+          "name": "Binary search for range bounds",
+          "text": "Find positions for start and end times."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Maintain prefix totals as scores are added.",
+      "subpatterns": []
+    },
+    {
+      "name": "Design operations",
+      "text": "Each method updates or reads the structure.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum the list per query",
+      "text": "Linear per query."
+    },
+    {
+      "name": "Sorted list with prefix sums",
+      "text": "Logarithmic queries."
+    }
+  ]
+}

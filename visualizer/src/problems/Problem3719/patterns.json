@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3719",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Balanced subarray by distinct even count",
+      "text": "A subarray is balanced when the distinct even and odd counts match, so a sweep tracks both as the window grows.",
+      "subpatterns": [
+        {
+          "name": "Distinct counting window",
+          "text": "Track distinct counts with a map."
+        }
+      ]
+    },
+    {
+      "name": "Prefix difference",
+      "text": "Difference of distinct counts gives balance.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Count balanced subarrays.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding distinct counts",
+      "text": "Linear to n log n."
+    }
+  ]
+}

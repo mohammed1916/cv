@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3847",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Score difference by alternating turns",
+      "text": "Points alternate between two players, so the difference is a signed sum over positions.",
+      "subpatterns": [
+        {
+          "name": "Signed accumulation",
+          "text": "Add points on one turn and subtract on the other."
+        }
+      ]
+    },
+    {
+      "name": "Parity of positions",
+      "text": "Turn order follows index parity.",
+      "subpatterns": []
+    },
+    {
+      "name": "Final value",
+      "text": "Return the total difference.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate turns",
+      "text": "Linear."
+    },
+    {
+      "name": "Signed sum by parity",
+      "text": "Linear."
+    }
+  ]
+}

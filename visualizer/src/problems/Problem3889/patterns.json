@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3889",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Mirror frequency distance",
+      "text": "Each character maps to its mirror in the alphabet or digits, and the distance compares frequencies.",
+      "subpatterns": [
+        {
+          "name": "Mirror mapping",
+          "text": "Map each character to its mirror value."
+        }
+      ]
+    },
+    {
+      "name": "Frequency counting",
+      "text": "Count characters first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distance",
+      "text": "Compare counts of mirrored characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount for each character",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Count then mirror",
+      "text": "Linear."
+    }
+  ]
+}

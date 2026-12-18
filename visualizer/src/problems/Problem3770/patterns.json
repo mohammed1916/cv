@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3770",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Largest prime from consecutive prime sums",
+      "text": "Sums of consecutive primes are checked against the bound, and the largest prime result is kept.",
+      "subpatterns": [
+        {
+          "name": "Prime sieve and prefix sums",
+          "text": "Precompute primes and their prefix sums."
+        }
+      ]
+    },
+    {
+      "name": "Prime test",
+      "text": "Test candidates for primality.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum",
+      "text": "Track the largest valid sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all windows",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sieve with prefix sums",
+      "text": "Linear after sieve."
+    }
+  ]
+}

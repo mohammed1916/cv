@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3889",
+  "similar": [
+    {
+      "number": 387,
+      "title": "First Unique Character in String",
+      "relation": "similar_to",
+      "pattern": "frequency counting"
+    },
+    {
+      "number": 383,
+      "title": "Ransom Note",
+      "relation": "similar_to",
+      "pattern": "character counts"
+    },
+    {
+      "number": 3662,
+      "title": "Filter Characters by Frequency",
+      "relation": "similar_to",
+      "pattern": "frequency filtering"
+    }
+  ]
+}

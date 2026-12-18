@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3755",
+  "similar": [
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "subarray sums with prefix counts"
+    },
+    {
+      "number": 1310,
+      "title": "XOR Queries of a Subarray",
+      "relation": "similar_to",
+      "pattern": "XOR of ranges"
+    },
+    {
+      "number": 974,
+      "title": "Subarray Sums Divisible by K",
+      "relation": "similar_to",
+      "pattern": "prefix values"
+    }
+  ]
+}

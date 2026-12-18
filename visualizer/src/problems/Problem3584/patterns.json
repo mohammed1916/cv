@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3584",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subsequence of fixed size with first and last",
+      "text": "The first and last chosen elements determine the product, and the middle is any valid subset.",
+      "subpatterns": [
+        {
+          "name": "Sorted pairs",
+          "text": "Pairs with the best product can be found after sorting."
+        }
+      ]
+    },
+    {
+      "name": "Greedy best pair",
+      "text": "Keep the maximum product seen while scanning.",
+      "subpatterns": []
+    },
+    {
+      "name": "Size constraint",
+      "text": "Middle elements must fill the size.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Pair scan with sizes",
+      "text": "Quadratic or better with prefix bookkeeping."
+    }
+  ]
+}

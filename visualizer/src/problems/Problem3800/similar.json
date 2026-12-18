@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3800",
+  "similar": [
+    {
+      "number": 1758,
+      "title": "Minimum Changes To Make Alternating Binary String",
+      "relation": "similar_to",
+      "pattern": "flip counts for binary strings"
+    },
+    {
+      "number": 921,
+      "title": "Minimum Add to Make Parentheses Valid",
+      "relation": "similar_to",
+      "pattern": "flips for alternating"
+    },
+    {
+      "number": 995,
+      "title": "Minimum Number of K Consecutive Bit Flips",
+      "relation": "similar_to",
+      "pattern": "flip operations"
+    }
+  ]
+}

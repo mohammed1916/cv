@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3781",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum score after binary swaps",
+      "text": "Swaps move ones and zeros in the binary string, and the best arrangement is chosen greedily by weight.",
+      "subpatterns": [
+        {
+          "name": "Weight ordering",
+          "text": "Assign the largest values to the best positions."
+        }
+      ]
+    },
+    {
+      "name": "Greedy exchange",
+      "text": "Each swap changes the score by a known gain.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum of chosen values",
+      "text": "Sum the result.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all swap sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy exchange by gain",
+      "text": "n log n."
+    }
+  ]
+}

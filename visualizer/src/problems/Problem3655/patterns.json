@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3655",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Range multiplication on XOR, larger input",
+      "text": "The larger version keeps the same update idea with an efficient structure for the many queries.",
+      "subpatterns": [
+        {
+          "name": "Batched updates",
+          "text": "Group updates by step size."
+        }
+      ]
+    },
+    {
+      "name": "XOR of final values",
+      "text": "Output the XOR of the final array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular multiplication",
+      "text": "Reduce modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Apply each query",
+      "text": "Slow."
+    },
+    {
+      "name": "Batched structure",
+      "text": "Faster for many queries."
+    }
+  ]
+}

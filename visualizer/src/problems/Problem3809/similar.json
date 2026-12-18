@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3809",
+  "similar": [
+    {
+      "number": 149,
+      "title": "Max Points on a Line",
+      "relation": "similar_to",
+      "pattern": "geometry on points"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "point lookup"
+    },
+    {
+      "number": 1642,
+      "title": "Furthest Building You Can Reach",
+      "relation": "similar_to",
+      "pattern": "nearest point"
+    }
+  ]
+}

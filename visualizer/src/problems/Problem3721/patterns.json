@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3721",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Balanced subarray, larger input",
+      "text": "The larger version keeps the distinct count balance with a faster structure.",
+      "subpatterns": [
+        {
+          "name": "Segment tree of counts",
+          "text": "Track differences over ranges."
+        }
+      ]
+    },
+    {
+      "name": "Prefix differences",
+      "text": "Balance is a difference of prefix values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Count balanced subarrays.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Structure for distinct counts",
+      "text": "n log n."
+    }
+  ]
+}

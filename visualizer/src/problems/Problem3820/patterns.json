@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3820",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Pythagorean distance nodes in a tree",
+      "text": "Node distances from the root form triples, so distances are computed and checked for right-angle conditions.",
+      "subpatterns": [
+        {
+          "name": "Distances from a source",
+          "text": "Compute depth or distance per node."
+        }
+      ]
+    },
+    {
+      "name": "Depth-first traversal",
+      "text": "Walk the tree once.",
+      "subpatterns": []
+    },
+    {
+      "name": "Condition check",
+      "text": "Test the Pythagorean relation per node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute distances per pair",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single traversal then check",
+      "text": "Linear."
+    }
+  ]
+}

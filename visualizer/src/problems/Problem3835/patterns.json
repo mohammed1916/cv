@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3835",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subarrays with bounded cost",
+      "text": "Cost is monotone over extensions, so a sliding window keeps subarrays within the bound.",
+      "subpatterns": [
+        {
+          "name": "Window cost update",
+          "text": "Update cost as the window moves."
+        }
+      ]
+    },
+    {
+      "name": "Counting windows",
+      "text": "Add window lengths per end.",
+      "subpatterns": []
+    },
+    {
+      "name": "Monotone two pointers",
+      "text": "Move the start forward when cost exceeds k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two pointer window",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3720",
+  "similar": [
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "similar_to",
+      "pattern": "next permutation"
+    },
+    {
+      "number": 60,
+      "title": "Permutation Sequence",
+      "relation": "similar_to",
+      "pattern": "permutation sequence"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "letter lookup"
+    }
+  ]
+}

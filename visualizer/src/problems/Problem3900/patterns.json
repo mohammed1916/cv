@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3900",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest balanced substring after one swap",
+      "text": "A swap can fix one imbalance, so prefix counts of zeros and ones decide the best window.",
+      "subpatterns": [
+        {
+          "name": "Prefix count differences",
+          "text": "Track zero and one differences."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window",
+      "text": "Extend while at most one swap is needed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum length",
+      "text": "Keep the best window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix counts with window",
+      "text": "Linear."
+    }
+  ]
+}

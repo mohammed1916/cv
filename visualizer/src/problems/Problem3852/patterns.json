@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3852",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Smallest pair with different frequencies",
+      "text": "Frequencies of the two chosen values must differ, so counts are compared for candidate pairs in sorted order.",
+      "subpatterns": [
+        {
+          "name": "Sorted frequency comparison",
+          "text": "Scan values in order and compare neighbours."
+        }
+      ]
+    },
+    {
+      "name": "Frequency map",
+      "text": "Count occurrences.",
+      "subpatterns": []
+    },
+    {
+      "name": "Lexicographic pair",
+      "text": "Take the smallest pair.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort values then scan",
+      "text": "n log n."
+    }
+  ]
+}

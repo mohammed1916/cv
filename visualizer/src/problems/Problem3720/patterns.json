@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3720",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Next lexicographic permutation above a target",
+      "text": "The smallest permutation above target is found by the next permutation rule with a suffix search.",
+      "subpatterns": [
+        {
+          "name": "Suffix search",
+          "text": "Find the longest suffix that can still increase."
+        }
+      ]
+    },
+    {
+      "name": "Counting letters",
+      "text": "Letter counts constrain the choices.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fill the rest sorted",
+      "text": "Remaining letters are placed in increasing order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Suffix rule with counts",
+      "text": "Linear in letters."
+    }
+  ]
+}

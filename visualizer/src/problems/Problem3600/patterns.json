@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3600",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Spanning tree with forced edges and upgrades",
+      "text": "Forced edges must be used, and optional upgrades raise strengths, so a greedy Kruskal-style choice chooses the best edges.",
+      "subpatterns": [
+        {
+          "name": "Sort by strength",
+          "text": "Process edges in order of strength."
+        }
+      ]
+    },
+    {
+      "name": "Union-find connectivity",
+      "text": "Union-find tracks which components are already joined.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum bottleneck",
+      "text": "The stability is the smallest edge strength in the tree.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all upgrade sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy union-find with sorting",
+      "text": "Near-linear after sorting."
+    }
+  ]
+}

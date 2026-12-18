@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3713",
+  "similar": [
+    {
+      "number": 3714,
+      "title": "Longest Balanced Substring II",
+      "relation": "variation_of",
+      "pattern": "the second version of the balanced substring problem"
+    },
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "longest substring with a rule"
+    },
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "prefix sums"
+    }
+  ]
+}

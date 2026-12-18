@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3683",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Earliest finish of one task",
+      "text": "Each task finishes at start plus duration, so the answer is the minimum over tasks.",
+      "subpatterns": [
+        {
+          "name": "Scan for minimum",
+          "text": "Take the smallest finish time."
+        }
+      ]
+    },
+    {
+      "name": "Interval endpoints",
+      "text": "A task has a start window and a duration.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "One scan suffices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Minimum scan",
+      "text": "Linear."
+    }
+  ]
+}

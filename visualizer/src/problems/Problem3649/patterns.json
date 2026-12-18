@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3649",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Perfect pairs by value conditions",
+      "text": "Pairs are counted when a condition on min and max of the values holds, so values are grouped and compared.",
+      "subpatterns": [
+        {
+          "name": "Sorted values",
+          "text": "Sort values so ranges are easy to scan."
+        }
+      ]
+    },
+    {
+      "name": "Two pointers",
+      "text": "Count valid pairs in one sweep.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair count",
+      "text": "Each valid pair adds one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sorted sweep",
+      "text": "n log n."
+    }
+  ]
+}

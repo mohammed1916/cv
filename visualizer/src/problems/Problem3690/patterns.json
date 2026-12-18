@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3690",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Split and merge to transform arrays",
+      "text": "A split and merge moves a block, so the minimum operations follow from matching blocks.",
+      "subpatterns": [
+        {
+          "name": "Longest matching block",
+          "text": "Find long aligned segments that stay in place."
+        }
+      ]
+    },
+    {
+      "name": "Greedy alignment",
+      "text": "Keep as many aligned elements as possible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Operation count",
+      "text": "Each misplaced block costs one operation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all operations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Longest aligned segments",
+      "text": "Linear to quadratic."
+    }
+  ]
+}

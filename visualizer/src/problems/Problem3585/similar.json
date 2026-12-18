@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3585",
+  "similar": [
+    {
+      "number": 1245,
+      "title": "Tree Diameter",
+      "relation": "similar_to",
+      "pattern": "tree diameter with weights"
+    },
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "shortest path with a heap"
+    },
+    {
+      "number": 124,
+      "title": "Binary Tree Maximum Path Sum",
+      "relation": "similar_to",
+      "pattern": "tree path values"
+    }
+  ]
+}

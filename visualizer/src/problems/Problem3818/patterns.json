@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3818",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest prefix removal for increasing arrays",
+      "text": "Removing a prefix leaves a suffix that must be strictly increasing, so the last non-increasing position sets the cut.",
+      "subpatterns": [
+        {
+          "name": "Last violation",
+          "text": "Find where the increasing pattern breaks from the right."
+        }
+      ]
+    },
+    {
+      "name": "Suffix check",
+      "text": "Check suffixes in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count of removals",
+      "text": "The answer is the cut length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each prefix",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Scan from the right",
+      "text": "Linear."
+    }
+  ]
+}

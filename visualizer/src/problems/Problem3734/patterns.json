@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3734",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Next palindromic permutation above target",
+      "text": "Palindromic permutations are built from half the letters, so the next one above target is found by searching the first half.",
+      "subpatterns": [
+        {
+          "name": "Half counts",
+          "text": "Use half the letter counts to build the first half."
+        }
+      ]
+    },
+    {
+      "name": "Next permutation rule",
+      "text": "Find the next arrangement greater than target.",
+      "subpatterns": []
+    },
+    {
+      "name": "Feasibility check",
+      "text": "Odd letter counts make palindromes impossible.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Half-based next arrangement",
+      "text": "Polynomial in letters."
+    }
+  ]
+}

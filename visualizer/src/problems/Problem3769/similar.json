@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3769",
+  "similar": [
+    {
+      "number": 179,
+      "title": "Largest Number",
+      "relation": "similar_to",
+      "pattern": "sorting by a custom key"
+    },
+    {
+      "number": 976,
+      "title": "Largest Perimeter Triangle",
+      "relation": "similar_to",
+      "pattern": "custom sort"
+    },
+    {
+      "number": 3667,
+      "title": "Sort Array By Absolute Value",
+      "relation": "similar_to",
+      "pattern": "sort by absolute value"
+    }
+  ]
+}

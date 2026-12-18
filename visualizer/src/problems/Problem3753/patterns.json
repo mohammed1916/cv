@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3753",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Total waviness over a larger range",
+      "text": "The larger version uses the same waviness digit DP with a faster range count.",
+      "subpatterns": [
+        {
+          "name": "Digit DP with memoisation",
+          "text": "Store states by position and direction."
+        }
+      ]
+    },
+    {
+      "name": "Range difference",
+      "text": "Subtract the count up to the lower bound.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit sums",
+      "text": "Sum waviness over the range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every number",
+      "text": "Too slow."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Logarithmic states."
+    }
+  ]
+}

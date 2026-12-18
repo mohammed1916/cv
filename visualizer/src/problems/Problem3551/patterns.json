@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "number": "3551",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sort by a derived key",
+      "text": "Elements are ordered by their digit sum, with the value itself as a tie-breaker, so the key is a pair.",
+      "subpatterns": [
+        {
+          "name": "Composite key",
+          "text": "Build (digit sum, value) pairs before sorting."
+        }
+      ]
+    },
+    {
+      "name": "Minimum swaps as cycles",
+      "text": "The swap count to reach a permutation equals the number of elements minus the cycles.",
+      "subpatterns": [
+        {
+          "name": "Cycle counting",
+          "text": "Follow each position to its target and count cycles."
+        }
+      ]
+    },
+    {
+      "name": "Index mapping",
+      "text": "Map each value to its sorted position before counting cycles.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bubble-style swaps",
+      "text": "Simulate adjacent swaps; quadratic."
+    },
+    {
+      "name": "Sort then count cycles",
+      "text": "Sort once to get target positions, then count cycles in linear time."
+    }
+  ]
+}

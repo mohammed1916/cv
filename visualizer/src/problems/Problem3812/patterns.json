@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3812",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum toggles on a tree",
+      "text": "Each node must reach a target value by toggling edges, so a bottom-up pass decides which edges toggle.",
+      "subpatterns": [
+        {
+          "name": "Parity from the leaves",
+          "text": "A subtree needs toggles according to its parity."
+        }
+      ]
+    },
+    {
+      "name": "Depth-first traversal",
+      "text": "Compute results from children up to the parent.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count of toggles",
+      "text": "Sum the required toggles.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all toggle sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bottom-up parity DP",
+      "text": "Linear."
+    }
+  ]
+}

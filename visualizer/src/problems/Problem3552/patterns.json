@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3552",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest path with teleport cells",
+      "text": "Moves between cells cost one step, and special cells let the walker jump, so breadth-first search covers both.",
+      "subpatterns": [
+        {
+          "name": "Teleport edges",
+          "text": "Connect each teleport cell to all cells sharing its label."
+        }
+      ]
+    },
+    {
+      "name": "Level-by-level search",
+      "text": "Each level of the search is one extra step.",
+      "subpatterns": []
+    },
+    {
+      "name": "Blocked cells",
+      "text": "Walls are never entered.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all jump sequences",
+      "text": "Exponential without pruning."
+    },
+    {
+      "name": "Breadth-first search with visited cells",
+      "text": "Each cell is expanded once; linear in cells plus teleports."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3589",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Prime-count balanced subarrays",
+      "text": "Subarrays with a prime count and a gap condition are counted by sliding over prime positions.",
+      "subpatterns": [
+        {
+          "name": "Prime sieve",
+          "text": "Mark primes up to the maximum value."
+        }
+      ]
+    },
+    {
+      "name": "Window extremes",
+      "text": "Track the maximum and minimum inside the window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Each valid window adds one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding window with deques",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3688",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Bitwise OR of selected elements",
+      "text": "Bitwise OR is applied to even numbers only, so the filter comes first and then OR accumulates.",
+      "subpatterns": [
+        {
+          "name": "Parity filter",
+          "text": "Keep values whose last bit is zero."
+        }
+      ]
+    },
+    {
+      "name": "Identity for empty",
+      "text": "With no even values the answer is zero.",
+      "subpatterns": []
+    },
+    {
+      "name": "Accumulate",
+      "text": "Fold OR across the filtered values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build a filtered array",
+      "text": "Extra memory."
+    },
+    {
+      "name": "Single pass accumulation",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3579",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum cost conversion by partitions",
+      "text": "Dividing the word into substrings with costs is a DP over prefix positions.",
+      "subpatterns": [
+        {
+          "name": "Substring cost per segment",
+          "text": "Compute the cost of converting each segment."
+        }
+      ]
+    },
+    {
+      "name": "Operation costs",
+      "text": "Replace, insert and delete have fixed costs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy merges",
+      "text": "Adjacent segments may be merged greedily when cheaper.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Prefix DP over segments",
+      "text": "Polynomial."
+    }
+  ]
+}

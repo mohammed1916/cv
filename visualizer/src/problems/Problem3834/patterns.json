@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3834",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Merge adjacent equal elements",
+      "text": "Merging equal neighbours repeatedly is a stack that merges when the top matches.",
+      "subpatterns": [
+        {
+          "name": "Stack merging",
+          "text": "Merge the new value with the top when equal."
+        }
+      ]
+    },
+    {
+      "name": "Repeated merges",
+      "text": "Merges can cascade.",
+      "subpatterns": []
+    },
+    {
+      "name": "Result",
+      "text": "Return the final array.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rescan after each merge",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Stack merge",
+      "text": "Linear."
+    }
+  ]
+}

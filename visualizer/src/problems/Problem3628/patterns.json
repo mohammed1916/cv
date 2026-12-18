@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3628",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subsequence counting after one insertion",
+      "text": "Inserting one letter adds subsequences that match a pattern, so counts are kept per position with and without the insertion.",
+      "subpatterns": [
+        {
+          "name": "Prefix and suffix counts",
+          "text": "Count matches before and after each position."
+        }
+      ]
+    },
+    {
+      "name": "Best insertion position",
+      "text": "Choose the insertion that adds the most.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subsequence DP",
+      "text": "Track counts of matched prefixes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every insertion",
+      "text": "Quadratic or worse."
+    },
+    {
+      "name": "Prefix and suffix DP",
+      "text": "Linear per letter."
+    }
+  ]
+}

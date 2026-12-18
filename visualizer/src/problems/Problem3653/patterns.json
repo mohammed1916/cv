@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3653",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Range multiplication on XOR",
+      "text": "Multiplying a range of values by a factor modulo a prime changes each element, so updates are applied per element.",
+      "subpatterns": [
+        {
+          "name": "Per-index operations",
+          "text": "Apply each query to its indices in order."
+        }
+      ]
+    },
+    {
+      "name": "XOR of final values",
+      "text": "The answer is the XOR of the updated array.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular multiplication",
+      "text": "Keep values reduced modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Apply each query directly",
+      "text": "Queries times range length."
+    },
+    {
+      "name": "Difference arrays for updates",
+      "text": "Faster updates in batches."
+    }
+  ]
+}

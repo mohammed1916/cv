@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3577",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting permutations with a unlock rule",
+      "text": "A permutation is valid when each element's complexity is smaller than the first, which is a counting argument.",
+      "subpatterns": [
+        {
+          "name": "Prefix minimum condition",
+          "text": "The first computer must have the strictly smallest complexity."
+        }
+      ]
+    },
+    {
+      "name": "Factorial product",
+      "text": "Remaining positions can be arranged freely, giving a product of factorials.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular counting",
+      "text": "Reduce the product modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Count with factorials",
+      "text": "Linear after precomputing products."
+    }
+  ]
+}

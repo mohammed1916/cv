@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3587",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "parity arrangements"
+    },
+    {
+      "number": 283,
+      "title": "Move Zeroes",
+      "relation": "similar_to",
+      "pattern": "moving elements with swaps"
+    },
+    {
+      "number": 1247,
+      "title": "Minimum Swaps to Make Strings Equal",
+      "relation": "similar_to",
+      "pattern": "minimum swaps"
+    }
+  ]
+}

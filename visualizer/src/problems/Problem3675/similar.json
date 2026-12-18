@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3675",
+  "similar": [
+    {
+      "number": 72,
+      "title": "Edit Distance",
+      "relation": "similar_to",
+      "pattern": "string transformation"
+    },
+    {
+      "number": 583,
+      "title": "Delete Operation for Two Strings",
+      "relation": "similar_to",
+      "pattern": "character operations"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pair checks"
+    }
+  ]
+}

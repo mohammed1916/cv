@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3665",
+  "similar": [
+    {
+      "number": 62,
+      "title": "Unique Paths",
+      "relation": "similar_to",
+      "pattern": "grid path counting"
+    },
+    {
+      "number": 63,
+      "title": "Unique Paths II",
+      "relation": "similar_to",
+      "pattern": "paths with obstacles"
+    },
+    {
+      "number": 980,
+      "title": "Unique Paths III",
+      "relation": "similar_to",
+      "pattern": "grid path counts"
+    }
+  ]
+}

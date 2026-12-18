@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3828",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Final element after subarray deletions",
+      "text": "Players remove subarrays alternately, so the final element depends on the parity of moves and the extreme values.",
+      "subpatterns": [
+        {
+          "name": "Parity of turns",
+          "text": "The last move decides the surviving value."
+        }
+      ]
+    },
+    {
+      "name": "Game reasoning",
+      "text": "Optimal play reduces to simple choices.",
+      "subpatterns": []
+    },
+    {
+      "name": "Extremes",
+      "text": "The largest or smallest value often wins.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate game trees",
+      "text": "Exponential."
+    },
+    {
+      "name": "Parity and extremes",
+      "text": "Linear."
+    }
+  ]
+}

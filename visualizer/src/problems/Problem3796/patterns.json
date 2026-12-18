@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3796",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum value under pairwise difference limits",
+      "text": "Each position is capped by neighbours through the difference array, so the best value propagates from both ends.",
+      "subpatterns": [
+        {
+          "name": "Two-pass bound propagation",
+          "text": "Tighten bounds left to right, then right to left."
+        }
+      ]
+    },
+    {
+      "name": "Restrictions as limits",
+      "text": "Restrictions set upper limits per index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum",
+      "text": "Pick the largest feasible value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try value assignments",
+      "text": "Exponential."
+    },
+    {
+      "name": "Two-pass propagation",
+      "text": "Linear."
+    }
+  ]
+}

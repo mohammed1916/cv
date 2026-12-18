@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3905",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Multi-source flood fill on a grid",
+      "text": "Several sources spread at once, so breadth-first search starts from all of them together.",
+      "subpatterns": [
+        {
+          "name": "Multi-source queue",
+          "text": "Enqueue every source before expanding."
+        }
+      ]
+    },
+    {
+      "name": "Distance levels",
+      "text": "Each level is one more step.",
+      "subpatterns": []
+    },
+    {
+      "name": "Grid output",
+      "text": "Return the distance grid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search from each source",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Single multi-source BFS",
+      "text": "Linear in cells."
+    }
+  ]
+}

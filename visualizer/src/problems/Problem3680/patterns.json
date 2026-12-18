@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3680",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Round robin schedule construction",
+      "text": "Each team plays every other team twice, which is a balanced pairing arrangement built round by round.",
+      "subpatterns": [
+        {
+          "name": "Round pairing",
+          "text": "Pair teams using a rotating circle."
+        }
+      ]
+    },
+    {
+      "name": "Constraint checks",
+      "text": "Each pairing must respect the schedule rules.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output format",
+      "text": "Return the matches in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search arrangements",
+      "text": "Exponential."
+    },
+    {
+      "name": "Round robin rotation",
+      "text": "Quadratic in teams."
+    }
+  ]
+}

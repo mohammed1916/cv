@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3750",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum flips to reverse a binary string",
+      "text": "Reversing the bits within a width needs flips at mismatched positions, counted with a mirror comparison.",
+      "subpatterns": [
+        {
+          "name": "Mirror pairs",
+          "text": "Compare each bit with its mirror."
+        }
+      ]
+    },
+    {
+      "name": "Counting mismatches",
+      "text": "Each mismatched pair needs one flip.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary representation",
+      "text": "Work on the bits without leading zeros.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the reversed string",
+      "text": "Linear."
+    },
+    {
+      "name": "Count mirror mismatches",
+      "text": "Linear."
+    }
+  ]
+}

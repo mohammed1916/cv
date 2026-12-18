@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3643",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Flipping a submatrix vertically",
+      "text": "Reversing rows inside a square block is index mapping over the block.",
+      "subpatterns": [
+        {
+          "name": "Row index mapping",
+          "text": "Map each row to its mirror inside the block."
+        }
+      ]
+    },
+    {
+      "name": "In-place swaps",
+      "text": "Swap pairs of rows within the block.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounds",
+      "text": "Keep the block inside the grid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy the block",
+      "text": "Extra memory."
+    },
+    {
+      "name": "Swap in place",
+      "text": "Linear in block cells."
+    }
+  ]
+}

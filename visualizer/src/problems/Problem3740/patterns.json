@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3740",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum distance between equal triples",
+      "text": "Triples of equal values are tightest when consecutive, so the answer scans each value's positions.",
+      "subpatterns": [
+        {
+          "name": "Consecutive positions",
+          "text": "Check every three consecutive occurrences of a value."
+        }
+      ]
+    },
+    {
+      "name": "Position lists",
+      "text": "Store positions per value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum span",
+      "text": "Keep the smallest distance found.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Consecutive triples per value",
+      "text": "Linear."
+    }
+  ]
+}

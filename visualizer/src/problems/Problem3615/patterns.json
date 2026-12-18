@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3615",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest palindromic path in a graph",
+      "text": "The path labels must form a palindrome, so the search tracks both ends at once.",
+      "subpatterns": [
+        {
+          "name": "Bitmask of visited nodes",
+          "text": "Track visited nodes in a mask."
+        }
+      ]
+    },
+    {
+      "name": "Meet from both ends",
+      "text": "Two pointers walk inward from both ends of the path.",
+      "subpatterns": []
+    },
+    {
+      "name": "Dynamic programming on pairs",
+      "text": "Store best lengths for pairs of nodes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Pair DP with masks",
+      "text": "Exponential but bounded by the node limit."
+    }
+  ]
+}

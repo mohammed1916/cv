@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3783",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Reverse digits and take the gap",
+      "text": "The reversal of an integer is found by digit extraction, then the absolute difference is taken.",
+      "subpatterns": [
+        {
+          "name": "Digit reversal",
+          "text": "Rebuild the number from its digits in reverse."
+        }
+      ]
+    },
+    {
+      "name": "Absolute difference",
+      "text": "Compare the value with its reversal.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "One digit loop suffices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Convert to string and reverse",
+      "text": "Fine."
+    },
+    {
+      "name": "Arithmetic digit reversal",
+      "text": "Linear in digits."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3695",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum alternating sum with swaps",
+      "text": "Swaps let values move between even and odd positions, so the best placement is chosen greedily.",
+      "subpatterns": [
+        {
+          "name": "Sort by value",
+          "text": "Place large values in positive positions."
+        }
+      ]
+    },
+    {
+      "name": "Greedy assignment",
+      "text": "Assign values to positions with the largest gain.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum",
+      "text": "Return the alternating sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all arrangements",
+      "text": "Factorial."
+    },
+    {
+      "name": "Sorted greedy placement",
+      "text": "n log n."
+    }
+  ]
+}

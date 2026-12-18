@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3646",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Next special palindrome by digit counts",
+      "text": "A special number has each digit k appearing k times, so the search builds palindromes with fixed digit counts.",
+      "subpatterns": [
+        {
+          "name": "Digit count constraints",
+          "text": "Digit k must appear exactly k times."
+        }
+      ]
+    },
+    {
+      "name": "Smallest larger candidate",
+      "text": "Build the next value above n by filling digits from the middle.",
+      "subpatterns": []
+    },
+    {
+      "name": "Palindrome mirror",
+      "text": "Half the digits determine the palindrome.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every number above n",
+      "text": "Slow for large gaps."
+    },
+    {
+      "name": "Construct from digit counts",
+      "text": "Enumerate count patterns and build the smallest."
+    }
+  ]
+}

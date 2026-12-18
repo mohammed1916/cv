@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3664",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Card pairs by letters",
+      "text": "Cards pair up when their letters match the rule, so counting letters decides the maximum pairs.",
+      "subpatterns": [
+        {
+          "name": "Letter counting",
+          "text": "Count each letter across both sides of the card."
+        }
+      ]
+    },
+    {
+      "name": "Greedy pairing",
+      "text": "Pair the most common matches first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subset choice",
+      "text": "Only cards containing the given letter count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all pairings",
+      "text": "Exponential."
+    },
+    {
+      "name": "Count and pair greedily",
+      "text": "Linear in letters."
+    }
+  ]
+}

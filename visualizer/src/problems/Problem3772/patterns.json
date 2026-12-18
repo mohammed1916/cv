@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3772",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum subgraph score in a tree",
+      "text": "Choosing a connected subgraph with the best score is a tree DP that takes or skips each node.",
+      "subpatterns": [
+        {
+          "name": "Take or skip with connection",
+          "text": "Track whether the node is included with its parent."
+        }
+      ]
+    },
+    {
+      "name": "Bottom-up merge",
+      "text": "Combine children results.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum score",
+      "text": "Keep the best score per state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subgraphs",
+      "text": "Exponential."
+    },
+    {
+      "name": "Tree DP with two states",
+      "text": "Linear."
+    }
+  ]
+}

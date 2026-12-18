@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3598",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Common prefix after removal",
+      "text": "Removing one word changes only the neighbouring pair whose prefix matters, so prefix lengths between neighbours are precomputed.",
+      "subpatterns": [
+        {
+          "name": "Adjacent prefix lengths",
+          "text": "Store the common prefix of each neighbouring pair."
+        }
+      ]
+    },
+    {
+      "name": "Prefix and suffix maxima",
+      "text": "Best pairs outside the removed index come from prefix and suffix arrays.",
+      "subpatterns": []
+    },
+    {
+      "name": "Edge cases",
+      "text": "The first and last indices have one neighbour fewer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute for each removal",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix and suffix arrays",
+      "text": "Linear."
+    }
+  ]
+}

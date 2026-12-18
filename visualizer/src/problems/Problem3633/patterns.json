@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3633",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Earliest finish across two ride types",
+      "text": "Choosing one land ride and one water ride, the finish time depends on waiting until each opens.",
+      "subpatterns": [
+        {
+          "name": "Waiting until open",
+          "text": "The start is the later of arrival and opening time."
+        }
+      ]
+    },
+    {
+      "name": "Minimum over pairs",
+      "text": "Pick the combination with the earliest finish.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sorting by start",
+      "text": "Sort rides so the earliest feasible choice is found.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix minimum over sorted rides",
+      "text": "n log n."
+    }
+  ]
+}

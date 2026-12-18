@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3718",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Smallest missing multiple",
+      "text": "Multiples of k are checked in order until one is absent from the set.",
+      "subpatterns": [
+        {
+          "name": "Set membership",
+          "text": "Store the array values in a set."
+        }
+      ]
+    },
+    {
+      "name": "Increasing candidates",
+      "text": "Start from k and step by k.",
+      "subpatterns": []
+    },
+    {
+      "name": "First gap",
+      "text": "Return the first missing multiple.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare each multiple against the array",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Set and step scan",
+      "text": "Linear."
+    }
+  ]
+}

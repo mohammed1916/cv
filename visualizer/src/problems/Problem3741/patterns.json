@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3741",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum distance between equal triples, larger input",
+      "text": "The larger version uses the same consecutive-triple idea with a faster scan.",
+      "subpatterns": [
+        {
+          "name": "Sliding over positions",
+          "text": "Move a window over each value's positions."
+        }
+      ]
+    },
+    {
+      "name": "Position lists",
+      "text": "Store positions per value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum span",
+      "text": "Keep the smallest span.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Sliding window over positions",
+      "text": "Linear."
+    }
+  ]
+}

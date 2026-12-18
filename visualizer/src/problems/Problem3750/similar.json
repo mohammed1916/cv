@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3750",
+  "similar": [
+    {
+      "number": 191,
+      "title": "Number of 1 Bits",
+      "relation": "similar_to",
+      "pattern": "bit manipulation"
+    },
+    {
+      "number": 7,
+      "title": "Reverse Integer",
+      "relation": "similar_to",
+      "pattern": "reversing digits"
+    },
+    {
+      "number": 9,
+      "title": "Palindrome Number",
+      "relation": "similar_to",
+      "pattern": "palindrome check"
+    }
+  ]
+}

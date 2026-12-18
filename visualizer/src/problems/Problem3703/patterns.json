@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3703",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Removing balanced blocks with a stack",
+      "text": "Blocks of k consecutive opening brackets matched by closings are removed greedily with a stack-style scan.",
+      "subpatterns": [
+        {
+          "name": "Run lengths",
+          "text": "Track consecutive open brackets."
+        }
+      ]
+    },
+    {
+      "name": "Repeated removal",
+      "text": "Removals can create new balanced blocks, so the scan repeats.",
+      "subpatterns": []
+    },
+    {
+      "name": "Result string",
+      "text": "Return what remains.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Remove and rescan",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single stack pass",
+      "text": "Linear."
+    }
+  ]
+}

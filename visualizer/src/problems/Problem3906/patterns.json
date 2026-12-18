@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3906",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Count good integers on a grid path",
+      "text": "The path's digits form integers, so digit DP tracks the value within bounds along directions.",
+      "subpatterns": [
+        {
+          "name": "Digit DP along a path",
+          "text": "Track position on the path and the digits so far."
+        }
+      ]
+    },
+    {
+      "name": "Range bounds",
+      "text": "Count between l and r.",
+      "subpatterns": []
+    },
+    {
+      "name": "Grid moves",
+      "text": "Directions fix the moves.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths and numbers",
+      "text": "Expensive."
+    },
+    {
+      "name": "Digit DP over path states",
+      "text": "Polynomial."
+    }
+  ]
+}

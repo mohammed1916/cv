@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3587",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Alternating parity by adjacent swaps",
+      "text": "Arranging parities alternately needs swaps counted by how far each element moves.",
+      "subpatterns": [
+        {
+          "name": "Parity classes",
+          "text": "Separate even and odd values into ordered lists."
+        }
+      ]
+    },
+    {
+      "name": "Greedy target choice",
+      "text": "Try both starting parities and keep the cheaper.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distance sum",
+      "text": "The swap count is the sum of displacements.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate swaps",
+      "text": "Slow."
+    },
+    {
+      "name": "Two targets with displacement",
+      "text": "Linear after sorting by parity."
+    }
+  ]
+}

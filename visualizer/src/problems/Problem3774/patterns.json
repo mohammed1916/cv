@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3774",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Difference between top and bottom k sums",
+      "text": "Sorting exposes the k largest and k smallest, and their sums give the difference.",
+      "subpatterns": [
+        {
+          "name": "Sorted extremes",
+          "text": "Take the first and last k values after sorting."
+        }
+      ]
+    },
+    {
+      "name": "Sum of slices",
+      "text": "Add the chosen slices.",
+      "subpatterns": []
+    },
+    {
+      "name": "Absolute value",
+      "text": "Report the absolute difference.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort then sum",
+      "text": "n log n."
+    },
+    {
+      "name": "Heaps for extremes",
+      "text": "n log k."
+    }
+  ]
+}

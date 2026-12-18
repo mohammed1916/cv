@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3671",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Beautiful subsequences by divisors",
+      "text": "For each g, the beauty counts strictly increasing subsequences of multiples of g, summed over g.",
+      "subpatterns": [
+        {
+          "name": "Multiples of g",
+          "text": "Restrict the array to multiples of g."
+        }
+      ]
+    },
+    {
+      "name": "Longest increasing subsequence counting",
+      "text": "Count increasing subsequences with a Fenwick tree.",
+      "subpatterns": []
+    },
+    {
+      "name": "Harmonic sums",
+      "text": "Summing over multiples costs n log n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each g by brute force",
+      "text": "Slow."
+    },
+    {
+      "name": "Multiples plus Fenwick counts",
+      "text": "n log n."
+    }
+  ]
+}

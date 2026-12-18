@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3867",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sum of GCDs of formed pairs",
+      "text": "Prefix gcds are sorted and paired, so the sum of gcds over pairs follows from the sorted prefix values.",
+      "subpatterns": [
+        {
+          "name": "Prefix gcd sequence",
+          "text": "Compute the running gcd from the left."
+        }
+      ]
+    },
+    {
+      "name": "Sorting",
+      "text": "Sort the prefix gcds.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair sums",
+      "text": "Add gcds of paired entries.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute all pair gcds",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sorted prefix gcds with pairing",
+      "text": "n log n."
+    }
+  ]
+}

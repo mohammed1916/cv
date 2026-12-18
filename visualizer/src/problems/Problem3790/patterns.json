@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3790",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Smallest multiple of k with digits 0 and 1",
+      "text": "Building numbers from digits zero and one with remainder states finds the smallest multiple.",
+      "subpatterns": [
+        {
+          "name": "Remainder BFS",
+          "text": "Search over remainders modulo k, appending digits."
+        }
+      ]
+    },
+    {
+      "name": "Shortest first",
+      "text": "Breadth-first search finds the shortest, then smallest, number.",
+      "subpatterns": []
+    },
+    {
+      "name": "Visited remainders",
+      "text": "Each remainder is expanded once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try numbers in order",
+      "text": "Can be huge."
+    },
+    {
+      "name": "Remainder BFS",
+      "text": "Linear in k."
+    }
+  ]
+}

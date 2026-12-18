@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3612",
+  "similar": [
+    {
+      "number": 844,
+      "title": "Backspace String Compare",
+      "relation": "similar_to",
+      "pattern": "backspace string comparison"
+    },
+    {
+      "number": 20,
+      "title": "Valid Parentheses",
+      "relation": "similar_to",
+      "pattern": "stack processing"
+    },
+    {
+      "number": 1047,
+      "title": "Remove All Adjacent Duplicates In String",
+      "relation": "similar_to",
+      "pattern": "removing with a stack"
+    }
+  ]
+}

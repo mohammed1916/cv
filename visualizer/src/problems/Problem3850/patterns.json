@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3850",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting sequences reaching a target",
+      "text": "Each step multiplies or adds, so counts of sequences leading to k come from DP over values.",
+      "subpatterns": [
+        {
+          "name": "Value states",
+          "text": "Track counts per reachable value."
+        }
+      ]
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Reduce counts modulo the prime.",
+      "subpatterns": []
+    },
+    {
+      "name": "Target count",
+      "text": "Read the count for k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate sequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Value DP",
+      "text": "Polynomial."
+    }
+  ]
+}

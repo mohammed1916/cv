@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3884",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "First matching character from both ends",
+      "text": "Scanning from the two ends for the first letter that appears in both positions, two pointers find the smallest match.",
+      "subpatterns": [
+        {
+          "name": "Two pointer scan",
+          "text": "Check the outer pair and move inward."
+        }
+      ]
+    },
+    {
+      "name": "Character set",
+      "text": "Compare characters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Smallest result",
+      "text": "Return the smallest matching letter.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3801",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum cost to merge sorted lists",
+      "text": "Merging lists costs the sum of sizes, so merging the smallest first is optimal, using a heap.",
+      "subpatterns": [
+        {
+          "name": "Heap of sizes",
+          "text": "Repeatedly take the two smallest lists."
+        }
+      ]
+    },
+    {
+      "name": "Huffman-style merging",
+      "text": "The merge tree is built greedily.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cost accumulation",
+      "text": "Add each merge cost.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try merge orders",
+      "text": "Exponential."
+    },
+    {
+      "name": "Heap based greedy merge",
+      "text": "n log n."
+    }
+  ]
+}

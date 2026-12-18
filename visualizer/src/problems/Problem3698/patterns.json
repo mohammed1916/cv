@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3698",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Split point with monotone parts",
+      "text": "The left part must increase and the right must decrease, so prefix and suffix monotonicity define the valid splits.",
+      "subpatterns": [
+        {
+          "name": "Increasing prefix and suffix runs",
+          "text": "Measure how far each side stays monotone."
+        }
+      ]
+    },
+    {
+      "name": "Minimum difference",
+      "text": "Choose the split with the smallest difference.",
+      "subpatterns": []
+    },
+    {
+      "name": "Two-sided scan",
+      "text": "Scan from both ends.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every split",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix and suffix monotone runs",
+      "text": "Linear."
+    }
+  ]
+}

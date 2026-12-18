@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3674",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Equalising by subarray operations",
+      "text": "Replacing a subarray by one value makes equal runs, so the answer is the number of distinct blocks adjusted.",
+      "subpatterns": [
+        {
+          "name": "Run compression",
+          "text": "Collapse equal neighbours into runs."
+        }
+      ]
+    },
+    {
+      "name": "Greedy merge",
+      "text": "Merging runs reduces operations.",
+      "subpatterns": []
+    },
+    {
+      "name": "Target value",
+      "text": "Choose the value that needs the fewest operations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each operation",
+      "text": "Slow."
+    },
+    {
+      "name": "Run count formula",
+      "text": "Linear."
+    }
+  ]
+}

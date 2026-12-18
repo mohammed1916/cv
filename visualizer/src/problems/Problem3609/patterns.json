@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3609",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Reverse search from the target",
+      "text": "Moves double the larger coordinate, so working backwards from the target is simpler.",
+      "subpatterns": [
+        {
+          "name": "Reverse step",
+          "text": "Undo the larger coordinate step."
+        }
+      ]
+    },
+    {
+      "name": "Euclid-like reduction",
+      "text": "Repeated subtraction of coordinates behaves like the Euclidean algorithm.",
+      "subpatterns": []
+    },
+    {
+      "name": "Breadth-first check",
+      "text": "Small cases can be checked by search.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search forward",
+      "text": "Huge state space."
+    },
+    {
+      "name": "Reverse Euclid steps",
+      "text": "Logarithmic steps."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3563",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Lexicographically smallest by removals",
+      "text": "Removing consecutive alphabet neighbours greedily keeps the string smallest, which a stack handles.",
+      "subpatterns": [
+        {
+          "name": "Stack comparison",
+          "text": "Keep the smallest reachable prefix on the stack."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming on intervals",
+      "text": "Whether a substring can be fully removed is an interval property.",
+      "subpatterns": []
+    },
+    {
+      "name": "Alphabet adjacency",
+      "text": "Letters are adjacent when they differ by one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all removal orders",
+      "text": "Exponential."
+    },
+    {
+      "name": "Interval DP plus stack",
+      "text": "Polynomial."
+    }
+  ]
+}

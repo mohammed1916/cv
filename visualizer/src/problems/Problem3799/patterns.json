@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3799",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Word squares by prefix lookup",
+      "text": "A word square needs each row and column to match, so a prefix map finds candidates for each position.",
+      "subpatterns": [
+        {
+          "name": "Prefix index",
+          "text": "Index words by their prefixes."
+        }
+      ]
+    },
+    {
+      "name": "Backtracking",
+      "text": "Build rows and check columns.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct words",
+      "text": "Each word is used at most once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all arrangements",
+      "text": "Factorial."
+    },
+    {
+      "name": "Prefix backtracking",
+      "text": "Bounded by candidates."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3728",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Stable subarrays with equal boundary and interior sums",
+      "text": "Stability compares boundary values with the interior sum, so prefix sums give the interior quickly.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums for interior",
+          "text": "Interior sums are differences of prefixes."
+        }
+      ]
+    },
+    {
+      "name": "Counting matching pairs",
+      "text": "Count pairs of endpoints whose conditions match.",
+      "subpatterns": []
+    },
+    {
+      "name": "Length at least three",
+      "text": "Subarrays must be long enough.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Cubic."
+    },
+    {
+      "name": "Prefix sums with hash counts",
+      "text": "Quadratic or better."
+    }
+  ]
+}

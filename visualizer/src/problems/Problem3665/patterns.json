@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3665",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Path counting with mirrors",
+      "text": "Mirrors reflect the robot's direction, so paths are counted by a DP over cells with direction state.",
+      "subpatterns": [
+        {
+          "name": "Direction state",
+          "text": "Track the direction the robot faces at each cell."
+        }
+      ]
+    },
+    {
+      "name": "Reflection rule",
+      "text": "A mirror turns the direction by a fixed rule.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting paths",
+      "text": "Sum the counts into each cell.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Direction DP over cells",
+      "text": "Linear in cells times directions."
+    }
+  ]
+}

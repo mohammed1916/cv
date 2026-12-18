@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3566",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subset product with bitmasks",
+      "text": "Splitting values into two equal-product groups uses subset enumeration over products.",
+      "subpatterns": [
+        {
+          "name": "Product as a sum of logs",
+          "text": "Turn products into sums to compare groups."
+        }
+      ]
+    },
+    {
+      "name": "Meet in the middle",
+      "text": "Large sets split into halves whose subset results are combined.",
+      "subpatterns": []
+    },
+    {
+      "name": "Backtracking with pruning",
+      "text": "Skip branches that cannot reach the target.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every partition",
+      "text": "Exponential."
+    },
+    {
+      "name": "Subset search with pruning",
+      "text": "Prune by product bounds."
+    }
+  ]
+}

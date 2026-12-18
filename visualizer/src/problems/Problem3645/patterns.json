@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3645",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum total from optimal activation order",
+      "text": "Activating items in a good order maximises total value under limits, a greedy choice with sorting.",
+      "subpatterns": [
+        {
+          "name": "Sort by value and limit",
+          "text": "Order candidates by a ratio of value to limit."
+        }
+      ]
+    },
+    {
+      "name": "Feasibility",
+      "text": "Each activation must respect its limit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy total",
+      "text": "Accumulate the chosen values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Greedy sorted order",
+      "text": "n log n."
+    }
+  ]
+}

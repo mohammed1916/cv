@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3914",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum operations to make array non-decreasing",
+      "text": "Each operation fixes a descent over a subarray, so greedy choices cover the descents with the fewest operations.",
+      "subpatterns": [
+        {
+          "name": "Descent coverage",
+          "text": "Count the descents to cover."
+        }
+      ]
+    },
+    {
+      "name": "Greedy scan",
+      "text": "Fix descents left to right.",
+      "subpatterns": []
+    },
+    {
+      "name": "Total operations",
+      "text": "Sum the operations needed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try operation sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy descent scan",
+      "text": "Linear."
+    }
+  ]
+}

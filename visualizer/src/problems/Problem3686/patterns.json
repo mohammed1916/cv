@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3686",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting stable subsequences by parity",
+      "text": "A subsequence is stable when no three consecutive elements share parity, so the state is the last two parities.",
+      "subpatterns": [
+        {
+          "name": "Parity state",
+          "text": "Track the last two parities chosen."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming",
+      "text": "Count subsequences per state.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular count",
+      "text": "Reduce the count modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Parity state DP",
+      "text": "Linear."
+    }
+  ]
+}

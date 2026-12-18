@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3704",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting no-zero pairs by digit DP",
+      "text": "Pairs with digit sum n and no zero digits are counted by digit DP over the two numbers.",
+      "subpatterns": [
+        {
+          "name": "Digit DP states",
+          "text": "Track carry and zero-free constraints."
+        }
+      ]
+    },
+    {
+      "name": "Carry propagation",
+      "text": "Digit sums combine with a carry.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count result",
+      "text": "Sum over digit choices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate pairs",
+      "text": "Quadratic in n."
+    },
+    {
+      "name": "Digit DP with carry",
+      "text": "Logarithmic states."
+    }
+  ]
+}

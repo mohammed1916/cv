@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3677",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting binary palindromes up to a bound",
+      "text": "Palindromes in binary are built by mirroring the first half, so counts follow from the length of the representation.",
+      "subpatterns": [
+        {
+          "name": "Half-length construction",
+          "text": "Free choices fill the first half and the rest mirrors it."
+        }
+      ]
+    },
+    {
+      "name": "Length-by-length counting",
+      "text": "Count palindromes of each bit length and sum those within the bound.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundary length",
+      "text": "The top length is limited by the bound.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every number",
+      "text": "Linear in the bound."
+    },
+    {
+      "name": "Count by bit length",
+      "text": "Logarithmic."
+    }
+  ]
+}

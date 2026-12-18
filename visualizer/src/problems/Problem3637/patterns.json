@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3637",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Trionic shape by segments",
+      "text": "A trionic array is increasing, then decreasing, then increasing, so the array is cut into three monotone parts.",
+      "subpatterns": [
+        {
+          "name": "Monotone run detection",
+          "text": "Find where the direction changes."
+        }
+      ]
+    },
+    {
+      "name": "Direction changes",
+      "text": "Check the run boundaries against the required pattern.",
+      "subpatterns": []
+    },
+    {
+      "name": "Strict inequality",
+      "text": "Equal neighbours break the pattern.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all split points",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single scan of runs",
+      "text": "Linear."
+    }
+  ]
+}

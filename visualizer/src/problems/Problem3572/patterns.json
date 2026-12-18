@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3572",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Best triplet with distinct labels",
+      "text": "Choosing three values with distinct labels is a greedy search over the top values per label.",
+      "subpatterns": [
+        {
+          "name": "Top value per label",
+          "text": "Keep the best value for each label."
+        }
+      ]
+    },
+    {
+      "name": "Sorting by value",
+      "text": "Sorting helps find the largest candidates quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Combination check",
+      "text": "Test whether the chosen labels are pairwise distinct.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all triplets",
+      "text": "Cubic."
+    },
+    {
+      "name": "Top per label then choose",
+      "text": "Sort and pick the best three distinct labels."
+    }
+  ]
+}

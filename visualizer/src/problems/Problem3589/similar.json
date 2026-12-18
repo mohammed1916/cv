@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3589",
+  "similar": [
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "sieve of primes"
+    },
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "sliding window"
+    },
+    {
+      "number": 239,
+      "title": "Sliding Window Maximum",
+      "relation": "similar_to",
+      "pattern": "sliding window extremes"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3885",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Event manager with priorities",
+      "text": "Events are stored by id with priorities, and the top event is kept in a heap with lazy updates.",
+      "subpatterns": [
+        {
+          "name": "Priority heap with updates",
+          "text": "Mark stale entries and skip them when reading."
+        }
+      ]
+    },
+    {
+      "name": "Hash map of events",
+      "text": "Look up events by id.",
+      "subpatterns": []
+    },
+    {
+      "name": "Design operations",
+      "text": "Each method updates the state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort on each query",
+      "text": "Slow."
+    },
+    {
+      "name": "Heap with lazy deletion",
+      "text": "Logarithmic."
+    }
+  ]
+}

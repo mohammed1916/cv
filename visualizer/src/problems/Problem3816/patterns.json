@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3816",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Smallest string after deleting duplicates",
+      "text": "Deleting duplicates keeps the lexicographically smallest subsequence, which a monotone stack builds.",
+      "subpatterns": [
+        {
+          "name": "Last occurrence and stack",
+          "text": "Pop larger letters when a later copy exists."
+        }
+      ]
+    },
+    {
+      "name": "Seen set",
+      "text": "Track characters already used.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy",
+      "text": "Keep the earliest smallest choice.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Monotone stack with last occurrence",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3880",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "value pairs"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pair search"
+    },
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "window of values"
+    }
+  ]
+}

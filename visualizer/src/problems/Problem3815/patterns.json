@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3815",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Auction bids with real-time ranking",
+      "text": "Bids arrive over time and the leader changes, so a heap or ordered structure tracks the best bid per auction.",
+      "subpatterns": [
+        {
+          "name": "Highest bid structure",
+          "text": "Keep the highest bid with a heap that handles updates."
+        }
+      ]
+    },
+    {
+      "name": "Design operations",
+      "text": "Each method updates or reads state.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie handling",
+      "text": "Earlier bids win ties.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all bids per query",
+      "text": "Linear per query."
+    },
+    {
+      "name": "Heap with lazy deletion",
+      "text": "Logarithmic."
+    }
+  ]
+}

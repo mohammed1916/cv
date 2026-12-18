@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3585",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Weighted median on a tree",
+      "text": "The weighted median node is found by accumulating weights from the root along paths.",
+      "subpatterns": [
+        {
+          "name": "Subtree weights",
+          "text": "Sum the weights below each node."
+        }
+      ]
+    },
+    {
+      "name": "Heap for path distances",
+      "text": "Shortest distances come from a heap-based search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Half-weight threshold",
+      "text": "The median is the first node whose subtree reaches half the total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute median per query",
+      "text": "Repeated traversal."
+    },
+    {
+      "name": "Single traversal with weights",
+      "text": "Linear after one pass."
+    }
+  ]
+}

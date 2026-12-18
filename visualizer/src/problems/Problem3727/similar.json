@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3727",
+  "similar": [
+    {
+      "number": 561,
+      "title": "Array Partition I",
+      "relation": "similar_to",
+      "pattern": "greedy pairing"
+    },
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "sorted selection"
+    },
+    {
+      "number": 1431,
+      "title": "Kids With the Greatest Number of Candies",
+      "relation": "similar_to",
+      "pattern": "greedy choice"
+    }
+  ]
+}

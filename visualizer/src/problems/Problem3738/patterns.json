@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3738",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest non-decreasing after one replacement",
+      "text": "One replacement can bridge a break, so the answer uses prefix and suffix non-decreasing lengths.",
+      "subpatterns": [
+        {
+          "name": "Prefix and suffix runs",
+          "text": "Measure the non-decreasing run ending and starting at each position."
+        }
+      ]
+    },
+    {
+      "name": "Bridging a break",
+      "text": "Replace the element at a break to join two runs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum length",
+      "text": "Keep the best bridged length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every replacement",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix and suffix runs",
+      "text": "Linear."
+    }
+  ]
+}

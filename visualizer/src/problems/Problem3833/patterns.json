@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3833",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Dominant indices by average",
+      "text": "An element is dominant when it exceeds the average of the others, which uses a running sum.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums and total",
+          "text": "Compare each value with the average of the rest using the total."
+        }
+      ]
+    },
+    {
+      "name": "Count",
+      "text": "Count dominant indices.",
+      "subpatterns": []
+    },
+    {
+      "name": "Integer comparison",
+      "text": "Avoid division by comparing products.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute averages per index",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Total and comparison",
+      "text": "Linear."
+    }
+  ]
+}

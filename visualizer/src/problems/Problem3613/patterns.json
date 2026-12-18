@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3613",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimise the maximum component cost",
+      "text": "Removing edges to form components with minimal maximum weight is a minimax search over thresholds.",
+      "subpatterns": [
+        {
+          "name": "Binary search on cost",
+          "text": "Check if a threshold gives enough components."
+        }
+      ]
+    },
+    {
+      "name": "Sorting edges",
+      "text": "Edges are considered in increasing weight.",
+      "subpatterns": []
+    },
+    {
+      "name": "Union-find",
+      "text": "Components merge as edges are added.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try removal sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Binary search with union-find",
+      "text": "Logarithmic checks."
+    }
+  ]
+}

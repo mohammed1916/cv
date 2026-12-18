@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3828",
+  "similar": [
+    {
+      "number": 292,
+      "title": "Nim Game",
+      "relation": "similar_to",
+      "pattern": "game with parity"
+    },
+    {
+      "number": 877,
+      "title": "Stone Game",
+      "relation": "similar_to",
+      "pattern": "stone game"
+    },
+    {
+      "number": 1025,
+      "title": "Divisor Game",
+      "relation": "similar_to",
+      "pattern": "game of turns"
+    }
+  ]
+}

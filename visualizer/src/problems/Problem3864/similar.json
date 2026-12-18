@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3864",
+  "similar": [
+    {
+      "number": 1039,
+      "title": "Minimum Score Triangulation of Polygon",
+      "relation": "similar_to",
+      "pattern": "interval partition costs"
+    },
+    {
+      "number": 1043,
+      "title": "Partition Array for Maximum Sum",
+      "relation": "similar_to",
+      "pattern": "partition DP"
+    },
+    {
+      "number": 410,
+      "title": "Split Array Largest Sum",
+      "relation": "similar_to",
+      "pattern": "segment DP"
+    }
+  ]
+}

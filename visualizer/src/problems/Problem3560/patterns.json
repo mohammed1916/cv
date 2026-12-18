@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3560",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Cutting to fit capacity",
+      "text": "Logs are cut into pieces so each fits the truck capacity, with cost counted per cut.",
+      "subpatterns": [
+        {
+          "name": "Pieces per log",
+          "text": "Compute how many pieces each log needs."
+        }
+      ]
+    },
+    {
+      "name": "Greedy assignment",
+      "text": "Assign the largest pieces to trucks first to minimise cuts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bit reasoning",
+      "text": "Bit patterns can encode which pieces go to which truck.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every cut",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy count of cuts",
+      "text": "Linear with arithmetic per log."
+    }
+  ]
+}

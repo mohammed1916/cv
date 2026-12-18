@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3699",
+  "similar": [
+    {
+      "number": 3916,
+      "title": "Number of ZigZag Arrays III",
+      "relation": "similar_to",
+      "pattern": "zigzag counting with prefix sums"
+    },
+    {
+      "number": 1611,
+      "title": "Minimum One Bit Operations to Make Integers Zero",
+      "relation": "similar_to",
+      "pattern": "counting with recurrence"
+    },
+    {
+      "number": 2000,
+      "title": "Reverse Prefix of Word",
+      "relation": "similar_to",
+      "pattern": "prefix sums counting"
+    }
+  ]
+}

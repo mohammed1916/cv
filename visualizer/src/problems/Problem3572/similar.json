@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3572",
+  "similar": [
+    {
+      "number": 15,
+      "title": "3Sum",
+      "relation": "similar_to",
+      "pattern": "triplets with a rule"
+    },
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "top values selection"
+    },
+    {
+      "number": 561,
+      "title": "Array Partition I",
+      "relation": "similar_to",
+      "pattern": "greedy pairing by value"
+    }
+  ]
+}

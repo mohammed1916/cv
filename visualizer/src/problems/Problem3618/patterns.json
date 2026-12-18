@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3618",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Split by index parity of primes",
+      "text": "Elements at prime indices go to one array and the rest to another, so the sums come from a prime sieve.",
+      "subpatterns": [
+        {
+          "name": "Prime index sieve",
+          "text": "Mark prime indices up to the length."
+        }
+      ]
+    },
+    {
+      "name": "Running sums",
+      "text": "Accumulate sums per group.",
+      "subpatterns": []
+    },
+    {
+      "name": "Absolute difference",
+      "text": "Report the gap between the two sums.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test each index for primality",
+      "text": "Slow for many indices."
+    },
+    {
+      "name": "Sieve then sum",
+      "text": "Linear."
+    }
+  ]
+}

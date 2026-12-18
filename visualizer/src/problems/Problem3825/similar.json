@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3825",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "longest increasing subsequence"
+    },
+    {
+      "number": 673,
+      "title": "Number of Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "LIS counting"
+    },
+    {
+      "number": 338,
+      "title": "Counting Bits",
+      "relation": "similar_to",
+      "pattern": "bit masks"
+    }
+  ]
+}

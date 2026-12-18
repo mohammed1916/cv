@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3605",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest stable subarray by gcd",
+      "text": "A subarray is stable when its gcd is at least two, and removals of at most a limit change the answer.",
+      "subpatterns": [
+        {
+          "name": "gcd of a window",
+          "text": "gcd only shrinks as the window grows."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window",
+      "text": "Extend while the constraint holds.",
+      "subpatterns": []
+    },
+    {
+      "name": "Factor reduction",
+      "text": "Limited removals relax the constraint.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding window with gcd",
+      "text": "Linear with gcd updates."
+    }
+  ]
+}

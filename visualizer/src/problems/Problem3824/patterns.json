@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3824",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum K to reduce array within limit",
+      "text": "The count of non-positive values after subtracting k is monotone in k, so binary search finds the smallest valid k.",
+      "subpatterns": [
+        {
+          "name": "Monotone feasibility",
+          "text": "Larger k keeps more values non-positive."
+        }
+      ]
+    },
+    {
+      "name": "Counting",
+      "text": "Count values after subtraction.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search on answer",
+      "text": "Search k over its range.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each k",
+      "text": "Linear in range."
+    },
+    {
+      "name": "Binary search on k",
+      "text": "Logarithmic checks."
+    }
+  ]
+}

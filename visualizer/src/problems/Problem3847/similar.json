@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3847",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "alternating sums"
+    },
+    {
+      "number": 3828,
+      "title": "Final Element After Subarray Deletions",
+      "relation": "similar_to",
+      "pattern": "alternating game"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pair sums"
+    }
+  ]
+}

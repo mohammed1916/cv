@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3765",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Complete prime by prefixes and suffixes",
+      "text": "Every prefix and suffix must be prime, so the number's digits are tested from both ends.",
+      "subpatterns": [
+        {
+          "name": "Prime check of pieces",
+          "text": "Test each prefix and suffix for primality."
+        }
+      ]
+    },
+    {
+      "name": "Sieve",
+      "text": "Precompute primes for quick tests.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit extraction",
+      "text": "Build prefixes by digit operations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Trial division per piece",
+      "text": "Fine for small inputs."
+    },
+    {
+      "name": "Sieve based checks",
+      "text": "Constant per piece."
+    }
+  ]
+}

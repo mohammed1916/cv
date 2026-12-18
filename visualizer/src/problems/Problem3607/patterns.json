@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3607",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Union-find on power grid stations",
+      "text": "Stations are connected by cables, and maintenance queries ask about connected components.",
+      "subpatterns": [
+        {
+          "name": "Component membership",
+          "text": "Track which station belongs to which component."
+        }
+      ]
+    },
+    {
+      "name": "Offline query handling",
+      "text": "Queries are processed in an order that keeps the structure valid.",
+      "subpatterns": []
+    },
+    {
+      "name": "Smallest station rule",
+      "text": "Maintenance follows the smallest available id in a component.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search per query",
+      "text": "Repeated traversal."
+    },
+    {
+      "name": "Union-find with ordered sets",
+      "text": "Near-linear."
+    }
+  ]
+}

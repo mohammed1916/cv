@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3701",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Alternating sum by index parity",
+      "text": "Even and odd indices are summed with opposite signs, so one pass applies the rule.",
+      "subpatterns": [
+        {
+          "name": "Sign by parity",
+          "text": "Positive for even indices, negative for odd."
+        }
+      ]
+    },
+    {
+      "name": "Accumulate",
+      "text": "Keep a running sum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Return the total",
+      "text": "The result is the accumulated value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Two separate sums",
+      "text": "Linear."
+    },
+    {
+      "name": "Single signed pass",
+      "text": "Linear."
+    }
+  ]
+}

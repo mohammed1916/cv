@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3577",
+  "similar": [
+    {
+      "number": 46,
+      "title": "Permutations",
+      "relation": "similar_to",
+      "pattern": "permutation counting"
+    },
+    {
+      "number": 60,
+      "title": "Permutation Sequence",
+      "relation": "similar_to",
+      "pattern": "permutations with constraints"
+    },
+    {
+      "number": 62,
+      "title": "Unique Paths",
+      "relation": "similar_to",
+      "pattern": "counting arrangements"
+    }
+  ]
+}

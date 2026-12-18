@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3685",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subsequence sum after capping",
+      "text": "Capping values at x changes sums, so the best x is found by checking thresholds.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums of capped values",
+          "text": "Compute sums for each cap in order."
+        }
+      ]
+    },
+    {
+      "name": "Subset sum check",
+      "text": "Test whether a target sum is reachable.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search on cap",
+      "text": "Feasibility is monotone in the cap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each cap and subset",
+      "text": "Exponential."
+    },
+    {
+      "name": "Binary search with subset sums",
+      "text": "Polynomial."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3561",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Stack-based pair removal",
+      "text": "Removing adjacent consecutive letters repeatedly is a stack that cancels matching neighbours.",
+      "subpatterns": [
+        {
+          "name": "Push and pop",
+          "text": "Push each character and pop when it forms a removable pair."
+        }
+      ]
+    },
+    {
+      "name": "Left-to-right reduction",
+      "text": "The final string is produced in one pass.",
+      "subpatterns": []
+    },
+    {
+      "name": "Order of removals",
+      "text": "The leftmost-first rule fixes which pairs are removed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated scanning",
+      "text": "Quadratic in the worst case."
+    },
+    {
+      "name": "Single stack pass",
+      "text": "Linear."
+    }
+  ]
+}

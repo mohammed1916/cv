@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3573",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Stock trading with bit state",
+      "text": "Multiple buy and sell options with a bit mask state form a DP over days and holdings.",
+      "subpatterns": [
+        {
+          "name": "Holding as a bit",
+          "text": "Use one bit to indicate whether a stock is held."
+        }
+      ]
+    },
+    {
+      "name": "Best profit per state",
+      "text": "Keep the maximum profit for each state.",
+      "subpatterns": []
+    },
+    {
+      "name": "Transitions per day",
+      "text": "Each day moves the state forward.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every trade sequence",
+      "text": "Exponential."
+    },
+    {
+      "name": "State DP over days",
+      "text": "Linear in days times states."
+    }
+  ]
+}

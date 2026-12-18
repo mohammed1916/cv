@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3578",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Partition DP with a range window",
+      "text": "Segments are valid when max minus min stays within k, so DP extends a window of valid starts.",
+      "subpatterns": [
+        {
+          "name": "Monotonic deques",
+          "text": "Track the running maximum and minimum of the window."
+        }
+      ]
+    },
+    {
+      "name": "Prefix counts of partitions",
+      "text": "Count partitions ending at each index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular total",
+      "text": "Reduce the count modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all segments",
+      "text": "Cubic-ish."
+    },
+    {
+      "name": "DP with sliding window extremes",
+      "text": "Linear with deques."
+    }
+  ]
+}

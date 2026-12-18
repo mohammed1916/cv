@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3848",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Digitorial numbers by factorial sums",
+      "text": "A digitorial number equals the sum of factorials of its digits, so candidates are checked digit by digit.",
+      "subpatterns": [
+        {
+          "name": "Precomputed factorials",
+          "text": "Store factorials of digits 0 to 9."
+        }
+      ]
+    },
+    {
+      "name": "Enumeration",
+      "text": "Check numbers in a range.",
+      "subpatterns": []
+    },
+    {
+      "name": "Recursion",
+      "text": "Build candidates by recursion.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every number",
+      "text": "Linear in range."
+    },
+    {
+      "name": "Digit recursion with factorials",
+      "text": "Few candidates."
+    }
+  ]
+}

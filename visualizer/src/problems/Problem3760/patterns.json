@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3760",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Substrings with distinct starts",
+      "text": "Choosing non-overlapping substrings that start with distinct letters is a greedy interval choice.",
+      "subpatterns": [
+        {
+          "name": "Earliest end greedy",
+          "text": "Close each substring as early as possible."
+        }
+      ]
+    },
+    {
+      "name": "Last occurrence tracking",
+      "text": "The last position of each letter bounds the substring.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Count the chosen substrings.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy with last occurrence",
+      "text": "Linear."
+    }
+  ]
+}

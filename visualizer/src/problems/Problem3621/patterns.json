@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3621",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Popcount depth counting",
+      "text": "The depth of a number is the steps to reach a fixed point under popcount, so values are grouped by depth.",
+      "subpatterns": [
+        {
+          "name": "Depth table",
+          "text": "Precompute depth for small popcounts."
+        }
+      ]
+    },
+    {
+      "name": "Combinatorics of bit counts",
+      "text": "Count numbers with a given popcount using binomial coefficients.",
+      "subpatterns": []
+    },
+    {
+      "name": "Range counting",
+      "text": "Count up to a bound with digit reasoning.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each number",
+      "text": "Too slow for large n."
+    },
+    {
+      "name": "Combinatorial counting by popcount",
+      "text": "Binomial sums."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3650",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum path cost with edge reversals",
+      "text": "Reversing an edge costs extra, so each edge becomes two directed options and shortest path applies.",
+      "subpatterns": [
+        {
+          "name": "Reverse edges as extra options",
+          "text": "Add a reversed copy with its cost."
+        }
+      ]
+    },
+    {
+      "name": "Dijkstra",
+      "text": "A heap orders nodes by cost.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reachability",
+      "text": "Unreachable targets need a sentinel.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all reversal sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Dijkstra over doubled edges",
+      "text": "Heap search."
+    }
+  ]
+}

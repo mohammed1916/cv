@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3722",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Lexicographically smallest after one reversal",
+      "text": "Exactly one reversal is chosen, and the best reversal is found by comparing candidate strings in a greedy order.",
+      "subpatterns": [
+        {
+          "name": "Candidate reversals",
+          "text": "Only some segments can improve the prefix."
+        }
+      ]
+    },
+    {
+      "name": "Prefix comparison",
+      "text": "Compare the candidates by their first differing character.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single operation",
+      "text": "Exactly one operation is applied.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all reversals",
+      "text": "Cubic."
+    },
+    {
+      "name": "Greedy candidate choice",
+      "text": "Quadratic or better."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3829",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Ride sharing with matching",
+      "text": "Riders are matched to drivers by distance and availability, which needs ordered structures.",
+      "subpatterns": [
+        {
+          "name": "Nearest available driver",
+          "text": "Find the closest free driver with an ordered set."
+        }
+      ]
+    },
+    {
+      "name": "Design operations",
+      "text": "Requests and availability update the state.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie handling",
+      "text": "Ties follow the stated rule.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all drivers",
+      "text": "Linear per request."
+    },
+    {
+      "name": "Ordered set matching",
+      "text": "Logarithmic."
+    }
+  ]
+}

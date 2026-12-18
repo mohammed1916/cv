@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3729",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting subarrays divisible by k in a sorted array",
+      "text": "Sorted input means sums and remainders move in a predictable way, so prefix remainder counts with a map work.",
+      "subpatterns": [
+        {
+          "name": "Prefix remainder counts",
+          "text": "Count equal remainders among prefix sums."
+        }
+      ]
+    },
+    {
+      "name": "Pair counting",
+      "text": "Each matching pair of prefixes is one subarray.",
+      "subpatterns": []
+    },
+    {
+      "name": "Duplicate handling",
+      "text": "Repeated values change counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix remainder map",
+      "text": "Linear."
+    }
+  ]
+}

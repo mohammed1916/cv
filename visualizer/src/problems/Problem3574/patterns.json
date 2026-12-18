@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3574",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Doubling as a budgeted choice",
+      "text": "Doubling an element increases the score of subarrays containing it, so the choice is which elements to double within the budget.",
+      "subpatterns": [
+        {
+          "name": "Gain per doubling",
+          "text": "Compare how much each doubling improves the best subarray."
+        }
+      ]
+    },
+    {
+      "name": "gcd of a window",
+      "text": "The score uses gcd, which stays the same or shrinks as a window grows.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy selection under a limit",
+      "text": "Spend the operations on the most valuable choices first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all doubling sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy with gcd windows",
+      "text": "Score candidate windows and spend operations on the best."
+    }
+  ]
+}

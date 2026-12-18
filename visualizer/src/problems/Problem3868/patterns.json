@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3868",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum cost to equalise arrays with swaps",
+      "text": "Swaps move values between positions, so the cost is matched by sorted difference pairs.",
+      "subpatterns": [
+        {
+          "name": "Sorted matching",
+          "text": "Pair sorted values to minimise total moves."
+        }
+      ]
+    },
+    {
+      "name": "Frequency of mismatches",
+      "text": "Count values that must move.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cost choice",
+      "text": "Take the cheaper of two operation types.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all swap sequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sorted greedy matching",
+      "text": "n log n."
+    }
+  ]
+}

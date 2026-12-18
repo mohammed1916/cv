@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3829",
+  "similar": [
+    {
+      "number": 1642,
+      "title": "Furthest Building You Can Reach",
+      "relation": "similar_to",
+      "pattern": "nearest point"
+    },
+    {
+      "number": 295,
+      "title": "Find Median from Data Stream",
+      "relation": "similar_to",
+      "pattern": "design with heaps"
+    },
+    {
+      "number": 355,
+      "title": "Design Twitter",
+      "relation": "similar_to",
+      "pattern": "design with maps"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3644",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum K to sort a permutation by swaps",
+      "text": "Swaps allowed only within a bound can sort the permutation, so the bound is the largest gap a value must move.",
+      "subpatterns": [
+        {
+          "name": "Displacement",
+          "text": "Measure how far each value sits from its place."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on k",
+      "text": "Check feasibility for each candidate bound.",
+      "subpatterns": []
+    },
+    {
+      "name": "Union-find groups",
+      "text": "Positions reachable together form groups.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each bound by simulation",
+      "text": "Slow."
+    },
+    {
+      "name": "Binary search with union-find",
+      "text": "Logarithmic checks."
+    }
+  ]
+}

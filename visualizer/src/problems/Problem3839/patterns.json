@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3839",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Prefix connected groups by union-find",
+      "text": "Words connect when they share a prefix of length k, so union-find over groups counts components.",
+      "subpatterns": [
+        {
+          "name": "Prefix buckets",
+          "text": "Group words by each length-k prefix."
+        }
+      ]
+    },
+    {
+      "name": "Hash grouping",
+      "text": "Map prefixes to a representative.",
+      "subpatterns": []
+    },
+    {
+      "name": "Component count",
+      "text": "Count distinct components.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix buckets with union-find",
+      "text": "Near-linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3840",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Robbery on a circle of houses by DP",
+      "text": "Robbing adjacent houses is forbidden, so DP tracks take or skip with a cost per house.",
+      "subpatterns": [
+        {
+          "name": "Take or skip with adjacency",
+          "text": "Taking a house forbids the next one."
+        }
+      ]
+    },
+    {
+      "name": "Maximum value",
+      "text": "Keep the best total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundary cases",
+      "text": "The ends may conflict.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Take or skip DP",
+      "text": "Linear."
+    }
+  ]
+}

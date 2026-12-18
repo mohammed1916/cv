@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3880",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum absolute difference between two values",
+      "text": "Two pointers over values 0, 1 and 2 find the closest pair of different values.",
+      "subpatterns": [
+        {
+          "name": "Last seen positions",
+          "text": "Track the last index of each value and compare."
+        }
+      ]
+    },
+    {
+      "name": "Single scan",
+      "text": "Update the closest distance as you go.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Keep the smallest difference.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Last seen tracking",
+      "text": "Linear."
+    }
+  ]
+}

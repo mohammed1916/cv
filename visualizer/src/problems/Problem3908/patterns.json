@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3908",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Valid digit number check",
+      "text": "A number is valid when it contains a given digit and meets the stated count, checked by scanning digits.",
+      "subpatterns": [
+        {
+          "name": "Digit occurrence count",
+          "text": "Count the target digit."
+        }
+      ]
+    },
+    {
+      "name": "String check",
+      "text": "Convert to string and test.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boolean output",
+      "text": "Return true or false.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count digits repeatedly",
+      "text": "Fine."
+    },
+    {
+      "name": "Single digit scan",
+      "text": "Linear."
+    }
+  ]
+}

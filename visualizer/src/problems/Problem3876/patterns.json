@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3876",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Construct a uniform parity array, larger input",
+      "text": "The larger version uses the same parity counts with a faster feasibility test.",
+      "subpatterns": [
+        {
+          "name": "Parity count check",
+          "text": "Compare counts against the target pattern."
+        }
+      ]
+    },
+    {
+      "name": "Counting",
+      "text": "Count parities.",
+      "subpatterns": []
+    },
+    {
+      "name": "Construction",
+      "text": "Build the array from counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all patterns",
+      "text": "Exponential."
+    },
+    {
+      "name": "Count check",
+      "text": "Linear."
+    }
+  ]
+}

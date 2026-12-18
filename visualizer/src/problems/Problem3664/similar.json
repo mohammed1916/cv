@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3664",
+  "similar": [
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "similar_to",
+      "pattern": "frequency counting"
+    },
+    {
+      "number": 561,
+      "title": "Array Partition I",
+      "relation": "similar_to",
+      "pattern": "greedy pairing"
+    },
+    {
+      "number": 383,
+      "title": "Ransom Note",
+      "relation": "similar_to",
+      "pattern": "letter counting"
+    }
+  ]
+}

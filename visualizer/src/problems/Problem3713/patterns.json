@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3713",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest balanced substring by counts",
+      "text": "A substring is balanced when all distinct letters appear equally, so counts per letter decide the window.",
+      "subpatterns": [
+        {
+          "name": "Equal count condition",
+          "text": "Compare counts of each letter inside the window."
+        }
+      ]
+    },
+    {
+      "name": "Prefix count differences",
+      "text": "Differences of prefix counts give substring counts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash of count vectors",
+      "text": "Store prefix count signatures.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Quadratic times alphabet."
+    },
+    {
+      "name": "Prefix signatures with a hash",
+      "text": "Linear times alphabet."
+    }
+  ]
+}

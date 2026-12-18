@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3782",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Last remaining after alternating deletions",
+      "text": "Alternating deletions remove every other element, so the survivor is found by tracking the position with halving.",
+      "subpatterns": [
+        {
+          "name": "Halving positions",
+          "text": "Each round halves the count and flips the side."
+        }
+      ]
+    },
+    {
+      "name": "Recursive reduction",
+      "text": "Reduce the problem to a smaller size.",
+      "subpatterns": []
+    },
+    {
+      "name": "Closed form",
+      "text": "Powers of two give the answer.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate deletions",
+      "text": "Linear."
+    },
+    {
+      "name": "Halving formula",
+      "text": "Logarithmic."
+    }
+  ]
+}

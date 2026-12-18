@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3871",
+  "similar": [
+    {
+      "number": 3870,
+      "title": "Count Commas in Range",
+      "relation": "variation_of",
+      "pattern": "the first version of the comma count"
+    },
+    {
+      "number": 233,
+      "title": "Number of Digit One",
+      "relation": "similar_to",
+      "pattern": "digit counting"
+    },
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "digit arithmetic"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3731",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Missing values from a range with gaps",
+      "text": "Values from a range are missing when they are absent from the set, found by scanning the sorted array.",
+      "subpatterns": [
+        {
+          "name": "Gap scan",
+          "text": "Look at differences between consecutive sorted values."
+        }
+      ]
+    },
+    {
+      "name": "Sorting",
+      "text": "Sort to expose the gaps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output order",
+      "text": "Report the missing values in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each candidate",
+      "text": "Linear per candidate."
+    },
+    {
+      "name": "Sorted gap scan",
+      "text": "n log n."
+    }
+  ]
+}

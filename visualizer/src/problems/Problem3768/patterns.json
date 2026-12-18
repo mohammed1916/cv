@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3768",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum inversions in fixed windows",
+      "text": "Each window of fixed length needs its inversion count, which slides with insertions and removals.",
+      "subpatterns": [
+        {
+          "name": "Sliding inversion count",
+          "text": "Update counts by the element leaving and entering."
+        }
+      ]
+    },
+    {
+      "name": "Order statistics structure",
+      "text": "A Fenwick tree counts smaller values in the window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum over windows",
+      "text": "Keep the smallest count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count inversions per window",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding Fenwick counts",
+      "text": "n log n."
+    }
+  ]
+}

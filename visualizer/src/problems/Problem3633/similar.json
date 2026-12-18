@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3633",
+  "similar": [
+    {
+      "number": 3635,
+      "title": "Earliest Finish Time for Land and Water Rides II",
+      "relation": "variation_of",
+      "pattern": "the second version of the same ride problem"
+    },
+    {
+      "number": 1229,
+      "title": "Meeting Scheduler",
+      "relation": "similar_to",
+      "pattern": "meeting scheduling"
+    },
+    {
+      "number": 56,
+      "title": "Merge Intervals",
+      "relation": "similar_to",
+      "pattern": "sorted intervals"
+    }
+  ]
+}

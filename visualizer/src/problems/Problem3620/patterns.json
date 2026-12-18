@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3620",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest recovery path in a DAG with bounded cost",
+      "text": "Paths through a DAG with cost limits use dynamic programming in topological order.",
+      "subpatterns": [
+        {
+          "name": "Topological order",
+          "text": "Process nodes so predecessors come first."
+        }
+      ]
+    },
+    {
+      "name": "Bitwise cost pruning",
+      "text": "Costs can be pruned by bits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum path cost",
+      "text": "Keep the cheapest path per node.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "DAG DP in topological order",
+      "text": "Linear in edges."
+    }
+  ]
+}

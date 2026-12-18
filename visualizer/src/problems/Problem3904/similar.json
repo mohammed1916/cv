@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3904",
+  "similar": [
+    {
+      "number": 3903,
+      "title": "Smallest Stable Index I",
+      "relation": "variation_of",
+      "pattern": "the first version of the stable index problem"
+    },
+    {
+      "number": 238,
+      "title": "Product of Array Except Self",
+      "relation": "similar_to",
+      "pattern": "prefix and suffix arrays"
+    },
+    {
+      "number": 53,
+      "title": "Maximum Subarray",
+      "relation": "similar_to",
+      "pattern": "prefix scanning"
+    }
+  ]
+}

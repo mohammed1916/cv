@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3779",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Removing prefixes until distinct",
+      "text": "Removing a prefix of three at a time until all values are distinct, found by checking the last duplicate index.",
+      "subpatterns": [
+        {
+          "name": "Last duplicate position",
+          "text": "Find the furthest index that repeats a value."
+        }
+      ]
+    },
+    {
+      "name": "Counting operations",
+      "text": "Each step removes three elements.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct check",
+      "text": "Use a set to test distinctness.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate removals",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Last duplicate index",
+      "text": "Linear."
+    }
+  ]
+}

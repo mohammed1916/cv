@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3653",
+  "similar": [
+    {
+      "number": 3655,
+      "title": "XOR After Range Multiplication Queries II",
+      "relation": "variation_of",
+      "pattern": "the second version of the same query problem"
+    },
+    {
+      "number": 1310,
+      "title": "XOR Queries of a Subarray",
+      "relation": "similar_to",
+      "pattern": "XOR over ranges"
+    },
+    {
+      "number": 307,
+      "title": "Range Sum Query - Mutable",
+      "relation": "similar_to",
+      "pattern": "range updates"
+    }
+  ]
+}

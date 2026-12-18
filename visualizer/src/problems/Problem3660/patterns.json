@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3660",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Reachability with jump constraints",
+      "text": "Jumps depend on neighbouring values, so reachability is a graph search over allowed jumps.",
+      "subpatterns": [
+        {
+          "name": "Monotone stack bounds",
+          "text": "Next greater and smaller indices define the allowed jumps."
+        }
+      ]
+    },
+    {
+      "name": "Breadth-first search",
+      "text": "Explore reachable indices level by level.",
+      "subpatterns": []
+    },
+    {
+      "name": "Visited set",
+      "text": "Avoid revisiting indices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every pair of indices",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Monotone stacks with BFS",
+      "text": "Linear to n log n."
+    }
+  ]
+}

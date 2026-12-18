@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3592",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Inverting a coin change table",
+      "text": "Given ways to make each amount, recover the coin denominations that produce them.",
+      "subpatterns": [
+        {
+          "name": "Difference by amount",
+          "text": "Subtract the ways built from smaller coins to find the new coin count."
+        }
+      ]
+    },
+    {
+      "name": "Coin change DP",
+      "text": "The forward recurrence over coins is reversed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Unique solution check",
+      "text": "Only one valid set of coins may exist.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all coin sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Inverse coin DP",
+      "text": "Recover denominations in increasing amounts."
+    }
+  ]
+}

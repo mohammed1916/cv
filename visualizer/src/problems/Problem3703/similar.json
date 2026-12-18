@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3703",
+  "similar": [
+    {
+      "number": 20,
+      "title": "Valid Parentheses",
+      "relation": "similar_to",
+      "pattern": "matching brackets with a stack"
+    },
+    {
+      "number": 1249,
+      "title": "Minimum Remove to Make Valid Parentheses",
+      "relation": "similar_to",
+      "pattern": "removing invalid brackets"
+    },
+    {
+      "number": 1047,
+      "title": "Remove All Adjacent Duplicates In String",
+      "relation": "similar_to",
+      "pattern": "removing adjacent items"
+    }
+  ]
+}

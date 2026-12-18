@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3897",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum value of concatenated binary segments",
+      "text": "Concatenation order changes the value, so segments are ordered by an exchange argument.",
+      "subpatterns": [
+        {
+          "name": "Exchange comparison",
+          "text": "Compare two adjacent segments by which order gives more."
+        }
+      ]
+    },
+    {
+      "name": "Greedy sort",
+      "text": "Sort by the comparison key.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary value",
+      "text": "Compute the value with powers of two.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Exchange-sorted greedy",
+      "text": "n log n."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3548",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Cut feasibility by prefix sums",
+      "text": "A straight cut splits the grid into two parts whose sums must match, so prefix sums over rows and columns answer each cut quickly.",
+      "subpatterns": [
+        {
+          "name": "Total parity check",
+          "text": "The total must be even before any cut can balance it."
+        }
+      ]
+    },
+    {
+      "name": "Two-sided sum comparison",
+      "text": "Each candidate cut is accepted when the prefix side equals half the total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Edge case of one cell",
+      "text": "A cut must leave both sides non-empty, which excludes the first and last positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each side",
+      "text": "Sum both halves for every cut; quadratic."
+    },
+    {
+      "name": "Running prefix totals",
+      "text": "Precompute row and column prefix sums, then test each cut in constant time."
+    }
+  ]
+}

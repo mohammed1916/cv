@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3762",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Equalising subarrays by a fixed step",
+      "text": "Each subarray needs changes to a common target, so medians and absolute gaps decide the cost.",
+      "subpatterns": [
+        {
+          "name": "Median target per window",
+          "text": "The median minimises total change."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window",
+      "text": "Move a window of size k.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sorted window",
+      "text": "Keep the window sorted to read the median.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort each window",
+      "text": "k log k per window."
+    },
+    {
+      "name": "Sliding sorted structure",
+      "text": "Log per step."
+    }
+  ]
+}

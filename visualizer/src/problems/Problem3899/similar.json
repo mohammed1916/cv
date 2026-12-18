@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3899",
+  "similar": [
+    {
+      "number": 593,
+      "title": "Valid Square",
+      "relation": "similar_to",
+      "pattern": "triangle geometry"
+    },
+    {
+      "number": 812,
+      "title": "Largest Triangle Area",
+      "relation": "similar_to",
+      "pattern": "triangle area"
+    },
+    {
+      "number": 149,
+      "title": "Max Points on a Line",
+      "relation": "similar_to",
+      "pattern": "geometry checks"
+    }
+  ]
+}

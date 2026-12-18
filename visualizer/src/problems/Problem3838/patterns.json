@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3838",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Weighted word mapping by a lookup",
+      "text": "Each word maps to a value through a weight table, so the mapping is a simulation with per-letter weights.",
+      "subpatterns": [
+        {
+          "name": "Letter weights",
+          "text": "Precompute the weight of each letter."
+        }
+      ]
+    },
+    {
+      "name": "Modular sums",
+      "text": "Reduce each word's total modulo the base.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output concatenation",
+      "text": "Join the mapped characters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute weights per letter",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Precomputed weight table",
+      "text": "Linear."
+    }
+  ]
+}

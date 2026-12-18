@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3557",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Interval dynamic programming over positions",
+      "text": "Choosing non-intersecting substrings with matching endpoints is a DP over prefixes.",
+      "subpatterns": [
+        {
+          "name": "Take or skip a position",
+          "text": "Each position either ends a chosen substring or is skipped."
+        }
+      ]
+    },
+    {
+      "name": "Greedy earliest end",
+      "text": "Ending substrings early leaves more room for later choices.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum length constraint",
+      "text": "Substrings shorter than the limit are excluded.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all substring sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy by earliest end",
+      "text": "Scan once, taking the first valid substring that ends each time."
+    }
+  ]
+}

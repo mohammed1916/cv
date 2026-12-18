@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3836",
+  "similar": [
+    {
+      "number": 1035,
+      "title": "Uncrossed Lines",
+      "relation": "similar_to",
+      "pattern": "matching lines with DP"
+    },
+    {
+      "number": 1143,
+      "title": "Longest Common Subsequence",
+      "relation": "similar_to",
+      "pattern": "two sequence DP"
+    },
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "similar_to",
+      "pattern": "choice DP"
+    }
+  ]
+}

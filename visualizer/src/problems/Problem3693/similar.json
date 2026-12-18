@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3693",
+  "similar": [
+    {
+      "number": 70,
+      "title": "Climbing Stairs",
+      "relation": "similar_to",
+      "pattern": "climbing stairs"
+    },
+    {
+      "number": 746,
+      "title": "Min Cost Climbing Stairs",
+      "relation": "similar_to",
+      "pattern": "min cost climbing stairs"
+    },
+    {
+      "number": 198,
+      "title": "House Robber",
+      "relation": "similar_to",
+      "pattern": "house robber recurrence"
+    }
+  ]
+}

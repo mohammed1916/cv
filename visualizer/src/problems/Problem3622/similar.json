@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3622",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "digit arithmetic"
+    },
+    {
+      "number": 258,
+      "title": "Add Digits",
+      "relation": "similar_to",
+      "pattern": "digit sum"
+    },
+    {
+      "number": 7,
+      "title": "Reverse Integer",
+      "relation": "similar_to",
+      "pattern": "digit operations"
+    }
+  ]
+}

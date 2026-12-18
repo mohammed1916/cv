@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3558",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Depth parity on a tree",
+      "text": "Edge weight choices depend on the depth of each node, so parity of depth decides valid assignments.",
+      "subpatterns": [
+        {
+          "name": "Root-based depth",
+          "text": "Compute each node's depth with a traversal from the root."
+        }
+      ]
+    },
+    {
+      "name": "Counting with powers of two",
+      "text": "Each free choice doubles the count, giving a power-of-two total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular result",
+      "text": "The answer is reduced modulo the required prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate weights",
+      "text": "Exponential in edges."
+    },
+    {
+      "name": "Depth-based counting",
+      "text": "One traversal then a power formula."
+    }
+  ]
+}

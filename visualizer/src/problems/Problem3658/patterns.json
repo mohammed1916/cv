@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3658",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sums of odd and even numbers",
+      "text": "The first n odd numbers sum to n squared and the first n even numbers sum to n times n plus one, so the gcd is a closed form.",
+      "subpatterns": [
+        {
+          "name": "Closed form sums",
+          "text": "Use formulas instead of adding terms."
+        }
+      ]
+    },
+    {
+      "name": "Euclid gcd",
+      "text": "Compute the gcd of the two sums.",
+      "subpatterns": []
+    },
+    {
+      "name": "Small cases",
+      "text": "Small n shows the pattern.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Add terms directly",
+      "text": "Linear in n."
+    },
+    {
+      "name": "Formulas with gcd",
+      "text": "Constant time."
+    }
+  ]
+}

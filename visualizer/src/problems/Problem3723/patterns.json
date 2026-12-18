@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3723",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximising sum of squared digits",
+      "text": "With a fixed digit sum, squares are largest when digits are concentrated, so the greedy choice packs nines.",
+      "subpatterns": [
+        {
+          "name": "Pack large digits first",
+          "text": "Use as many nines as possible."
+        }
+      ]
+    },
+    {
+      "name": "Digit count constraint",
+      "text": "The number of digits is limited.",
+      "subpatterns": []
+    },
+    {
+      "name": "Remainder digit",
+      "text": "Place the leftover value in one digit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all digit strings",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy digit packing",
+      "text": "Linear."
+    }
+  ]
+}

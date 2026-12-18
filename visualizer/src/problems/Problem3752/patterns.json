@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3752",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Smallest negated permutation with sum",
+      "text": "Choosing signs on a permutation to hit a target sum is a greedy choice on values in order.",
+      "subpatterns": [
+        {
+          "name": "Greedy signs",
+          "text": "Negate the largest values first to reach the sum."
+        }
+      ]
+    },
+    {
+      "name": "Lexicographic minimum",
+      "text": "Build the smallest array among valid options.",
+      "subpatterns": []
+    },
+    {
+      "name": "Feasibility",
+      "text": "Check whether the target is reachable.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all sign choices",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy sign choice",
+      "text": "Linear in n."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3684",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy distinct selection",
+      "text": "Choosing distinct values up to k with the largest sum is greedy from the top.",
+      "subpatterns": [
+        {
+          "name": "Sorted distinct values",
+          "text": "Take the largest distinct values first."
+        }
+      ]
+    },
+    {
+      "name": "Set for distinctness",
+      "text": "Repeated values are skipped.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count limit",
+      "text": "Stop after k items.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sort, dedupe, take top k",
+      "text": "n log n."
+    }
+  ]
+}

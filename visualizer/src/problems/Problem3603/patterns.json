@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3603",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Cheapest path with waiting",
+      "text": "Waiting in a cell costs extra, so shortest path over cells includes an option to wait.",
+      "subpatterns": [
+        {
+          "name": "Wait versus move",
+          "text": "Compare the cost of waiting with the cost of moving."
+        }
+      ]
+    },
+    {
+      "name": "Priority search",
+      "text": "A heap orders cells by total cost.",
+      "subpatterns": []
+    },
+    {
+      "name": "Alternating directions",
+      "text": "Moves alternate, so the state includes the next direction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Dijkstra with state",
+      "text": "Heap-based search."
+    }
+  ]
+}

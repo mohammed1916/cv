@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3805",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Caesar cipher pairs",
+      "text": "Two words form a pair when one is a shift of the other, so each word is normalised by its shift.",
+      "subpatterns": [
+        {
+          "name": "Canonical shift key",
+          "text": "Shift each word so its first letter is a, then compare keys."
+        }
+      ]
+    },
+    {
+      "name": "Hash grouping",
+      "text": "Count pairs with equal keys.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair counting",
+      "text": "Each group of size c gives combinations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Canonical key grouping",
+      "text": "Linear."
+    }
+  ]
+}

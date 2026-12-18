@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3756",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Range queries on digit concatenations",
+      "text": "Each query needs sums over a substring of digits, so prefix values of the concatenation and digit sums answer it.",
+      "subpatterns": [
+        {
+          "name": "Prefix values mod a prime",
+          "text": "Store prefix concatenations and digit counts."
+        }
+      ]
+    },
+    {
+      "name": "Multiplication by sum",
+      "text": "The product of the concatenated value and the digit sum uses modular arithmetic.",
+      "subpatterns": []
+    },
+    {
+      "name": "Zero digit handling",
+      "text": "Zeros are skipped in the concatenation.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild each query",
+      "text": "Linear per query."
+    },
+    {
+      "name": "Prefix tables",
+      "text": "Constant per query."
+    }
+  ]
+}

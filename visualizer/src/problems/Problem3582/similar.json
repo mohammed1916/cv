@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3582",
+  "similar": [
+    {
+      "number": 68,
+      "title": "Text Justification",
+      "relation": "similar_to",
+      "pattern": "string formatting"
+    },
+    {
+      "number": 151,
+      "title": "Reverse Words in a String",
+      "relation": "similar_to",
+      "pattern": "reversing words"
+    },
+    {
+      "number": 58,
+      "title": "Length of Last Word",
+      "relation": "similar_to",
+      "pattern": "string word processing"
+    }
+  ]
+}

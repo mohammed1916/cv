@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3666",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Equalising a binary string by flips",
+      "text": "Each operation flips exactly k positions, so parity and the number of zeros decide feasibility.",
+      "subpatterns": [
+        {
+          "name": "Parity invariant",
+          "text": "Count of ones changes by a fixed amount each step."
+        }
+      ]
+    },
+    {
+      "name": "Breadth-first search over counts",
+      "text": "Track the number of ones reachable in each step.",
+      "subpatterns": []
+    },
+    {
+      "name": "Feasibility check",
+      "text": "Compare the target with reachable counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate all flip sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Count-level search",
+      "text": "Linear in length."
+    }
+  ]
+}

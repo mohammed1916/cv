@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3736",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Equalising by increments",
+      "text": "Raising every element to the maximum needs the sum of differences to the maximum.",
+      "subpatterns": [
+        {
+          "name": "Target is the maximum",
+          "text": "Raising to the largest value is the cheapest target."
+        }
+      ]
+    },
+    {
+      "name": "Sum of gaps",
+      "text": "Add up the differences.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "Find the maximum then sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each target",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Maximum then sum",
+      "text": "Linear."
+    }
+  ]
+}

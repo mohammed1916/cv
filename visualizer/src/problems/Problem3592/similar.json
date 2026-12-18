@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3592",
+  "similar": [
+    {
+      "number": 322,
+      "title": "Coin Change",
+      "relation": "similar_to",
+      "pattern": "coin change"
+    },
+    {
+      "number": 518,
+      "title": "Coin Change 2",
+      "relation": "similar_to",
+      "pattern": "coin combinations"
+    },
+    {
+      "number": 279,
+      "title": "Perfect Squares",
+      "relation": "similar_to",
+      "pattern": "sums with items"
+    }
+  ]
+}

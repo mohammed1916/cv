@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3892",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum operations for k peaks on a circle",
+      "text": "Peaks on a circle depend on neighbours, so DP chooses which positions to change to reach k peaks.",
+      "subpatterns": [
+        {
+          "name": "Circular DP",
+          "text": "Handle the wrap by fixing the first choice."
+        }
+      ]
+    },
+    {
+      "name": "Peak conditions",
+      "text": "A peak exceeds both neighbours.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum cost",
+      "text": "Track the least operations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all change sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Circular DP",
+      "text": "Polynomial."
+    }
+  ]
+}

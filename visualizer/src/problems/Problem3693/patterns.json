@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3693",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Climbing with costs and jumps",
+      "text": "Each step has a cost depending on its index, so dynamic programming over positions gives the minimum cost.",
+      "subpatterns": [
+        {
+          "name": "Index dependent cost",
+          "text": "The step cost depends on the step index."
+        }
+      ]
+    },
+    {
+      "name": "Recurrence",
+      "text": "Each position is reached from one or two previous ones.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Keep the best cost per position.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive search",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bottom-up DP",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3604",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Time-dependent edges in a directed graph",
+      "text": "Edges usable only in windows mean the arrival time matters, so search over earliest arrival.",
+      "subpatterns": [
+        {
+          "name": "Earliest arrival",
+          "text": "Track the earliest time each node is reached."
+        }
+      ]
+    },
+    {
+      "name": "Priority search by time",
+      "text": "A heap processes nodes in time order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Waiting allowed",
+      "text": "Waiting at a node is allowed before using an edge.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all departure times",
+      "text": "Slow."
+    },
+    {
+      "name": "Earliest-arrival Dijkstra",
+      "text": "Heap-based search."
+    }
+  ]
+}

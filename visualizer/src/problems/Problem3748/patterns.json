@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3748",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Stable subarrays with no inversions",
+      "text": "A stable subarray has no inversions, so it is non-decreasing and the longest runs give the count.",
+      "subpatterns": [
+        {
+          "name": "Run lengths",
+          "text": "Count subarrays inside each non-decreasing run."
+        }
+      ]
+    },
+    {
+      "name": "Counting subarrays in a run",
+      "text": "A run of length m contains m times m plus one over two subarrays.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundary breaks",
+      "text": "A descent starts a new run.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray for inversions",
+      "text": "Cubic."
+    },
+    {
+      "name": "Run-length counting",
+      "text": "Linear."
+    }
+  ]
+}

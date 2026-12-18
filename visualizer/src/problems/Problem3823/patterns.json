@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3823",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Reverse letters then special characters",
+      "text": "Letters and special characters are reversed separately, so positions are recorded and refilled.",
+      "subpatterns": [
+        {
+          "name": "Two sequences",
+          "text": "Collect letters and specials in order, reverse each, then place back."
+        }
+      ]
+    },
+    {
+      "name": "Two pointers",
+      "text": "Reverse each sequence with pointers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rebuild",
+      "text": "Join the parts in place.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild by search",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Two sequences reversed",
+      "text": "Linear."
+    }
+  ]
+}

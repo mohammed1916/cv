@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3659",
+  "similar": [
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "similar_to",
+      "pattern": "frequency counting"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "group pairs"
+    },
+    {
+      "number": 846,
+      "title": "Hand of Straights",
+      "relation": "similar_to",
+      "pattern": "hand of cards by groups"
+    }
+  ]
+}

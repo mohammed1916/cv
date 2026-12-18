@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3811",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Alternating XOR partitions by prefix states",
+      "text": "Partitions alternate between two target XOR values, so prefix XOR states with a parity flag count valid cuts.",
+      "subpatterns": [
+        {
+          "name": "Prefix XOR with state",
+          "text": "Track whether the last cut met target one or target two."
+        }
+      ]
+    },
+    {
+      "name": "Counting cuts by DP",
+      "text": "Each position adds the counts of earlier matching prefixes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular total",
+      "text": "Reduce the count modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Prefix state DP",
+      "text": "Linear with a map."
+    }
+  ]
+}

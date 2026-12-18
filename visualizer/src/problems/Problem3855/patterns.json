@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3855",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sum of k-digit numbers in a range",
+      "text": "The sum over numbers with exactly k digits is a combinatorial formula over digit positions.",
+      "subpatterns": [
+        {
+          "name": "Digit position contributions",
+          "text": "Each place value contributes its count times its digit."
+        }
+      ]
+    },
+    {
+      "name": "Modular sums",
+      "text": "Reduce the total modulo the prime.",
+      "subpatterns": []
+    },
+    {
+      "name": "Range bounds",
+      "text": "Limit by l and r.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sum each number",
+      "text": "Too slow for large ranges."
+    },
+    {
+      "name": "Digit position formula",
+      "text": "Logarithmic."
+    }
+  ]
+}

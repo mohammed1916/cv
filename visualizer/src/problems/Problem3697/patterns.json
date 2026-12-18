@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3697",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Decimal form by single digit products",
+      "text": "Each term is a digit times a power of ten, so the number is written as a sum of such terms.",
+      "subpatterns": [
+        {
+          "name": "Digit by position",
+          "text": "Read the digit at each place value."
+        }
+      ]
+    },
+    {
+      "name": "Place values",
+      "text": "Powers of ten give the positions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Concatenation",
+      "text": "Join the terms in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build the string",
+      "text": "Linear."
+    },
+    {
+      "name": "Digit positions",
+      "text": "Direct."
+    }
+  ]
+}

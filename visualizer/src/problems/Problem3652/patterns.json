@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3652",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Stock strategy by prefix sums",
+      "text": "Each day's profit depends on a strategy value, so prefix sums of profit and of the modified profit give any window quickly.",
+      "subpatterns": [
+        {
+          "name": "Window best",
+          "text": "Choose a window of days that maximises profit."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window",
+      "text": "Slide over days to update the strategy sum.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum total",
+      "text": "Keep the best total seen.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each window",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix sums with a sliding window",
+      "text": "Linear."
+    }
+  ]
+}

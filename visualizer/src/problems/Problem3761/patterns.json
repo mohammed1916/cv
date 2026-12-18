@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3761",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum distance between mirror pairs",
+      "text": "A mirror pair links a value to its digit reversal, so a map of reversed values finds the closest pair.",
+      "subpatterns": [
+        {
+          "name": "Reversed value map",
+          "text": "Store the last index of each reversed value."
+        }
+      ]
+    },
+    {
+      "name": "Closest index scan",
+      "text": "Scan left to right for the nearest partner.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum distance",
+      "text": "Keep the smallest distance.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Hash of reversed values",
+      "text": "Linear."
+    }
+  ]
+}

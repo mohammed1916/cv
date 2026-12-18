@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3747",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Distinct integers after removing zeros",
+      "text": "Removing zeros maps each number to a smaller set, and counting distinct images avoids duplicates.",
+      "subpatterns": [
+        {
+          "name": "Digit-based counting",
+          "text": "Count numbers without zeros by digit DP."
+        }
+      ]
+    },
+    {
+      "name": "Set of images",
+      "text": "Store the distinct results.",
+      "subpatterns": []
+    },
+    {
+      "name": "Range bound",
+      "text": "Only numbers up to n count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute every image",
+      "text": "Linear in n with a set."
+    },
+    {
+      "name": "Digit counting",
+      "text": "Logarithmic states."
+    }
+  ]
+}

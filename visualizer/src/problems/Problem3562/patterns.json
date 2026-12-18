@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3562",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree dynamic programming with budget",
+      "text": "Choosing employees under a budget with discount rules is a tree DP over the hierarchy.",
+      "subpatterns": [
+        {
+          "name": "Take or skip with budget",
+          "text": "Each node is taken or skipped, tracking budget used."
+        }
+      ]
+    },
+    {
+      "name": "Bottom-up combination",
+      "text": "Children are combined before the parent.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum profit",
+      "text": "Keep the best profit per state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate selections",
+      "text": "Exponential."
+    },
+    {
+      "name": "Tree knapsack",
+      "text": "Polynomial in nodes times budget."
+    }
+  ]
+}

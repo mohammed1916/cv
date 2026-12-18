@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3869",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Count fancy numbers in a range by digit DP",
+      "text": "Fancy numbers have strictly monotone digits, so digit DP tracks the last digit and direction within bounds.",
+      "subpatterns": [
+        {
+          "name": "Digit DP with monotone state",
+          "text": "Track the last digit and whether it rises or falls."
+        }
+      ]
+    },
+    {
+      "name": "Range difference",
+      "text": "Subtract the count up to l minus one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leading zeros",
+      "text": "Shorter numbers need separate handling.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every integer",
+      "text": "Linear in range."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Logarithmic states."
+    }
+  ]
+}

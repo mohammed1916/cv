@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3733",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum time for two drones with rates",
+      "text": "Each drone delivers at its rate, so the total time is minimised by splitting work with a binary search.",
+      "subpatterns": [
+        {
+          "name": "Binary search on time",
+          "text": "Check whether a time delivers enough."
+        }
+      ]
+    },
+    {
+      "name": "Rate sums",
+      "text": "Combined rates add up.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ceiling division",
+      "text": "Round up partial deliveries.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate deliveries",
+      "text": "Slow."
+    },
+    {
+      "name": "Binary search with feasibility",
+      "text": "Logarithmic."
+    }
+  ]
+}

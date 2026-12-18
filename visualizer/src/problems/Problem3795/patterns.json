@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3795",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest subarray with distinct sum at least k",
+      "text": "Sums of distinct values over a window need the distinct set, and a sliding window keeps the minimal length.",
+      "subpatterns": [
+        {
+          "name": "Window with distinct set",
+          "text": "Track distinct values and their sum."
+        }
+      ]
+    },
+    {
+      "name": "Minimum window",
+      "text": "Shrink while the condition holds.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Compare sums quickly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding window with distinct sum",
+      "text": "Linear."
+    }
+  ]
+}

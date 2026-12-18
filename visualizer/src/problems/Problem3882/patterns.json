@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3882",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum XOR path in a grid",
+      "text": "XOR accumulates along a path, so DP over cells keeps the set of reachable XOR values.",
+      "subpatterns": [
+        {
+          "name": "Reachable XOR sets",
+          "text": "Store the XOR values reachable at each cell."
+        }
+      ]
+    },
+    {
+      "name": "Grid moves",
+      "text": "Paths move right and down.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Keep the least XOR at the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Reachable XOR DP",
+      "text": "Cells times values."
+    }
+  ]
+}

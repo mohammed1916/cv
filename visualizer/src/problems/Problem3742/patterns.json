@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3742",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum path score in a grid with budget",
+      "text": "Cells add scores, and the budget k limits how many costly cells can be used, so DP tracks score by budget.",
+      "subpatterns": [
+        {
+          "name": "Budget state",
+          "text": "Track the budget used at each cell."
+        }
+      ]
+    },
+    {
+      "name": "Grid moves",
+      "text": "Paths move right and down.",
+      "subpatterns": []
+    },
+    {
+      "name": "Best score per state",
+      "text": "Keep the maximum score per cell and budget.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Cell and budget DP",
+      "text": "Polynomial."
+    }
+  ]
+}

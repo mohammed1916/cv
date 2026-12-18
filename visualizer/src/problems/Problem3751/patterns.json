@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3751",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Total waviness over a range",
+      "text": "Waviness counts peaks and valleys in digits, so digit DP tracks the last two digits and direction.",
+      "subpatterns": [
+        {
+          "name": "Digit DP with direction",
+          "text": "Track whether the last step rose or fell."
+        }
+      ]
+    },
+    {
+      "name": "Range counting",
+      "text": "Count up to the bound and subtract.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit sums",
+      "text": "Each digit contributes to the waviness.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every number",
+      "text": "Linear in range."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Logarithmic states."
+    }
+  ]
+}

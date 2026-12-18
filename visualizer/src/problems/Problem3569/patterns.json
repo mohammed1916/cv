@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3569",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Prefix and suffix prime counts",
+      "text": "Splitting the array needs the number of distinct primes on each side, so prefix and suffix counts are maintained.",
+      "subpatterns": [
+        {
+          "name": "Distinct prime sets",
+          "text": "Track which primes appear on each side."
+        }
+      ]
+    },
+    {
+      "name": "Point updates",
+      "text": "Each query changes one element, updating the affected prime counts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximising a split",
+      "text": "Choose the split point with the largest total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per query",
+      "text": "Full recount each query; slow."
+    },
+    {
+      "name": "Incremental prime bookkeeping",
+      "text": "Update counts on each change and read the best split."
+    }
+  ]
+}

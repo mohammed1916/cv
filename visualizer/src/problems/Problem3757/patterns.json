@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3757",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Effective subsequences by bitwise OR",
+      "text": "Subsequences are effective when their OR reaches the target, which counts subsets by the bits they cover.",
+      "subpatterns": [
+        {
+          "name": "Bit coverage",
+          "text": "Track which bits are covered."
+        }
+      ]
+    },
+    {
+      "name": "Inclusion exclusion",
+      "text": "Subtract subsets missing a bit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular count",
+      "text": "Reduce the count modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Mask counting with inclusion exclusion",
+      "text": "Polynomial in bits."
+    }
+  ]
+}

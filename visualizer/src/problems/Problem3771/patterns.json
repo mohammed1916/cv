@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3771",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Total score of dungeon runs",
+      "text": "Each run's score depends on requirements met along the path, so a sorted sweep accumulates scores.",
+      "subpatterns": [
+        {
+          "name": "Sorted requirements",
+          "text": "Sort requirements and damages to scan."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums of scores",
+      "text": "Accumulate running totals.",
+      "subpatterns": []
+    },
+    {
+      "name": "Health tracking",
+      "text": "Track hit points as the run continues.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each run",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sorted sweep with prefix sums",
+      "text": "n log n."
+    }
+  ]
+}

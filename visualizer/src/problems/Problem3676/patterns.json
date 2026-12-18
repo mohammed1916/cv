@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3676",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting bowl subarrays by endpoints",
+      "text": "A bowl is decided by its endpoints and the maximum inside, so a stack finds valid ends.",
+      "subpatterns": [
+        {
+          "name": "Monotonic stack",
+          "text": "Find the nearest greater values on each side."
+        }
+      ]
+    },
+    {
+      "name": "Distinct elements",
+      "text": "Distinct values simplify the bounds.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting pairs of ends",
+      "text": "Each valid end pair gives one bowl.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Cubic."
+    },
+    {
+      "name": "Monotonic stack counting",
+      "text": "Linear."
+    }
+  ]
+}

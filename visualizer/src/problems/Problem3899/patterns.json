@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3899",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Angles of a triangle from sides",
+      "text": "Triangle validity checks the triangle inequality, and angles follow from the law of cosines.",
+      "subpatterns": [
+        {
+          "name": "Triangle inequality",
+          "text": "The two smaller sides must sum to more than the largest."
+        }
+      ]
+    },
+    {
+      "name": "Law of cosines",
+      "text": "Angles come from side ratios.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output format",
+      "text": "Return the angles in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute and check angles",
+      "text": "Constant."
+    },
+    {
+      "name": "Inequality first, then angles",
+      "text": "Constant."
+    }
+  ]
+}

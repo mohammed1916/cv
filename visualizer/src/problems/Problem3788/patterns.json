@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3788",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Best split by prefix and suffix values",
+      "text": "The split score uses prefix and suffix quantities, which can be computed in one pass each.",
+      "subpatterns": [
+        {
+          "name": "Prefix and suffix arrays",
+          "text": "Store the best prefix and suffix values."
+        }
+      ]
+    },
+    {
+      "name": "Maximum score",
+      "text": "Take the best split point.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single scan",
+      "text": "Compute both sides then compare.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each side",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix and suffix arrays",
+      "text": "Linear."
+    }
+  ]
+}

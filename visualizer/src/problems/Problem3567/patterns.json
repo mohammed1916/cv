@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3567",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sliding window of minimum gaps",
+      "text": "Each k by k block needs the smallest difference between its values, so sorting each window gives the gap.",
+      "subpatterns": [
+        {
+          "name": "Sorted window values",
+          "text": "Keep values sorted and take adjacent differences."
+        }
+      ]
+    },
+    {
+      "name": "Window slide update",
+      "text": "Moving the window changes one row and one column of values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum adjacent difference",
+      "text": "After sorting, the minimum difference is between neighbours.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Sort each block",
+      "text": "Sort every window from scratch."
+    },
+    {
+      "name": "Incremental sorted structure",
+      "text": "Update a sorted set as the window slides."
+    }
+  ]
+}

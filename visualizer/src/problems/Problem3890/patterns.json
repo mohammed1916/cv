@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3890",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Integers as sums of two cubes in two ways",
+      "text": "Integers with two representations as sums of two cubes are found by enumerating cube pairs and counting repeats.",
+      "subpatterns": [
+        {
+          "name": "Pair enumeration with a counter",
+          "text": "Count each sum over pairs of cubes."
+        }
+      ]
+    },
+    {
+      "name": "Sorting results",
+      "text": "Sort the matching integers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bound",
+      "text": "Limit the cubes by n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every integer",
+      "text": "Expensive."
+    },
+    {
+      "name": "Enumerate cube pairs",
+      "text": "Near-linear in the bound."
+    }
+  ]
+}

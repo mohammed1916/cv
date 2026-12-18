@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3669",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Balanced factor decomposition",
+      "text": "Splitting n into k factors with equal size uses divisors close to the k-th root.",
+      "subpatterns": [
+        {
+          "name": "Divisor search",
+          "text": "Find divisors near the ideal size."
+        }
+      ]
+    },
+    {
+      "name": "Greedy factor choice",
+      "text": "Take the smallest feasible factor each time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Product constraint",
+      "text": "Factors must multiply back to n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all factorisations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy divisor selection",
+      "text": "Divisor scan."
+    }
+  ]
+}

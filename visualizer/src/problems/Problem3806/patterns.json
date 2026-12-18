@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3806",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum AND after increments",
+      "text": "Increments raise values to set bits, so bits are decided from high to low with a budget.",
+      "subpatterns": [
+        {
+          "name": "Bit greedy from high bit",
+          "text": "Try to set each high bit with the fewest increments."
+        }
+      ]
+    },
+    {
+      "name": "Budget tracking",
+      "text": "Stop when operations run out.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sorting",
+      "text": "Sort values to cost bit targets.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all increment sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bit greedy with cost",
+      "text": "Polynomial in bits."
+    }
+  ]
+}

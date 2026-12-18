@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3849",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum XOR after rearrangement",
+      "text": "Rearranging bits in one string to maximise XOR with another puts ones where they help, decided greedily from the top bit.",
+      "subpatterns": [
+        {
+          "name": "Greedy bit placement",
+          "text": "Set high bits first where the partner bit differs."
+        }
+      ]
+    },
+    {
+      "name": "Counting ones and zeros",
+      "text": "Only counts matter.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary result",
+      "text": "Return the XOR string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Greedy bit placement",
+      "text": "Linear."
+    }
+  ]
+}

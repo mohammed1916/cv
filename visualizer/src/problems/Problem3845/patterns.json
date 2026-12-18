@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3845",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum subarray XOR within a range",
+      "text": "The XOR of a subarray is a prefix XOR difference, and the range bound limits which prefixes pair.",
+      "subpatterns": [
+        {
+          "name": "Prefix XOR window",
+          "text": "Keep prefix values within the allowed span."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window",
+      "text": "Move the window with a deque.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bit trie",
+      "text": "Find the largest XOR with stored prefixes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding prefix trie",
+      "text": "n log bits."
+    }
+  ]
+}

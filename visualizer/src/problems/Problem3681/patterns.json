@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3681",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum XOR from two subsequences",
+      "text": "The best XOR uses linear basis reasoning over bits from the highest down.",
+      "subpatterns": [
+        {
+          "name": "Linear basis",
+          "text": "Build a basis of bit vectors to maximise XOR."
+        }
+      ]
+    },
+    {
+      "name": "Bit greedy",
+      "text": "Set high bits first when possible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Subsequence freedom",
+      "text": "Subsequences can share or skip elements.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all pairs of subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Linear basis",
+      "text": "Polynomial in bits."
+    }
+  ]
+}

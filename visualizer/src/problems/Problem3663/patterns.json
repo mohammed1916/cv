@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3663",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Least frequent digit",
+      "text": "Count the digits of the number and pick the smallest count, breaking ties by value.",
+      "subpatterns": [
+        {
+          "name": "Digit counting",
+          "text": "Read digits and count occurrences."
+        }
+      ]
+    },
+    {
+      "name": "Tie breaking",
+      "text": "Among equal counts, the smallest digit wins.",
+      "subpatterns": []
+    },
+    {
+      "name": "Single pass",
+      "text": "One scan gives all counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per digit by scanning",
+      "text": "Ten scans."
+    },
+    {
+      "name": "Single counting pass",
+      "text": "Linear in digits."
+    }
+  ]
+}

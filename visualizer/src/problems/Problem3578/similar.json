@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3578",
+  "similar": [
+    {
+      "number": 1438,
+      "title": "Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit",
+      "relation": "similar_to",
+      "pattern": "sliding window with max and min"
+    },
+    {
+      "number": 239,
+      "title": "Sliding Window Maximum",
+      "relation": "similar_to",
+      "pattern": "sliding window maximum"
+    },
+    {
+      "number": 1696,
+      "title": "Jump Game VI",
+      "relation": "similar_to",
+      "pattern": "partition DP"
+    }
+  ]
+}

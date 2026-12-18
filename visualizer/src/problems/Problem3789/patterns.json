@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3789",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Cheapest way to acquire needed items",
+      "text": "Items can be bought singly or in bundles, so the cost is minimised over how many bundles to use.",
+      "subpatterns": [
+        {
+          "name": "Bundle count choice",
+          "text": "Try the number of bundles and buy the rest singly."
+        }
+      ]
+    },
+    {
+      "name": "Linear choice",
+      "text": "The optimum sits at one of a few breakpoints.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Keep the cheapest total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all bundle counts",
+      "text": "Linear in need."
+    },
+    {
+      "name": "Breakpoint choice",
+      "text": "Constant."
+    }
+  ]
+}

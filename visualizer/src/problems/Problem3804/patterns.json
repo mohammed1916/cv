@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3804",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Centered subarrays by prefix sums",
+      "text": "A subarray is centered when its sum equals a value, so prefix sums and a map count matches.",
+      "subpatterns": [
+        {
+          "name": "Prefix sum counts",
+          "text": "Count earlier prefixes with the needed value."
+        }
+      ]
+    },
+    {
+      "name": "Hash map",
+      "text": "Store prefix frequencies.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Add matches for each end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix hash counts",
+      "text": "Linear."
+    }
+  ]
+}

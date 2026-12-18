@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3602",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Base conversion and concatenation",
+      "text": "Each value is converted to a base and the two strings are joined.",
+      "subpatterns": [
+        {
+          "name": "Repeated division",
+          "text": "Digits come from repeated division by the base."
+        }
+      ]
+    },
+    {
+      "name": "Powers before conversion",
+      "text": "Compute the powers first, then convert.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit mapping",
+      "text": "Digits above nine use letters.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build strings digit by digit",
+      "text": "Linear in digits."
+    },
+    {
+      "name": "Library conversion",
+      "text": "Use built-in base conversion."
+    }
+  ]
+}

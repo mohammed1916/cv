@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3594",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Boat crossing with cyclic conditions",
+      "text": "Crossing time depends on the stage, so greedy batch choices and a shortest-path search over states.",
+      "subpatterns": [
+        {
+          "name": "Stage as state",
+          "text": "Track the stage with the number of people across."
+        }
+      ]
+    },
+    {
+      "name": "Capacity limit",
+      "text": "Each trip carries at most k people.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum time",
+      "text": "Choose the fastest feasible trip.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all trip sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "State search with a heap",
+      "text": "Polynomial in individuals and stages."
+    }
+  ]
+}

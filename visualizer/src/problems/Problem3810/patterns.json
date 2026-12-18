@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3810",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum operations to reach a target array",
+      "text": "Each operation changes values toward the target, so the count is the sum of required changes with grouping.",
+      "subpatterns": [
+        {
+          "name": "Differences to target",
+          "text": "Count positions where values differ."
+        }
+      ]
+    },
+    {
+      "name": "Greedy grouping",
+      "text": "Batch changes that share a value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Total",
+      "text": "Sum the operations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each operation",
+      "text": "Slow."
+    },
+    {
+      "name": "Count differences then group",
+      "text": "Linear."
+    }
+  ]
+}

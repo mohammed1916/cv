@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3654",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy deletion of divisible segments",
+      "text": "Deleting a subarray with sum divisible by k keeps the remaining sum shape, so greedy stacking of prefix remainders works.",
+      "subpatterns": [
+        {
+          "name": "Prefix remainder stack",
+          "text": "Track remainders of prefix sums on a stack."
+        }
+      ]
+    },
+    {
+      "name": "Minimum remaining sum",
+      "text": "The answer is the total left after all deletions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Remainder matching",
+      "text": "Equal remainders mark deletable segments.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try deletion orders",
+      "text": "Exponential."
+    },
+    {
+      "name": "Remainder stack",
+      "text": "Linear."
+    }
+  ]
+}

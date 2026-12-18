@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3606",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Filter then sort by a key",
+      "text": "Coupons are kept when they meet the conditions, then sorted by the business line and code.",
+      "subpatterns": [
+        {
+          "name": "Multi-key sort",
+          "text": "Sort by the first key, then the second."
+        }
+      ]
+    },
+    {
+      "name": "Validation rules",
+      "text": "Each rule checks a field of a record.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stable output",
+      "text": "Ties keep a predictable order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated filtering",
+      "text": "Multiple passes."
+    },
+    {
+      "name": "Filter once then sort",
+      "text": "n log n."
+    }
+  ]
+}

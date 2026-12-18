@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3877",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum removals to reach a target XOR",
+      "text": "Removing elements changes the XOR, so DP over the XOR values reachable with the fewest removals.",
+      "subpatterns": [
+        {
+          "name": "XOR state DP",
+          "text": "Track the best count per XOR value."
+        }
+      ]
+    },
+    {
+      "name": "Bit operations",
+      "text": "XOR combines bitwise.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Keep the least removals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all removal sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "XOR DP",
+      "text": "Polynomial in value range."
+    }
+  ]
+}

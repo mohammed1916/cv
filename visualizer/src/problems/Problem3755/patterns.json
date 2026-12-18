@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3755",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest balanced XOR subarray",
+      "text": "A subarray with zero XOR is a pair of equal prefix XORs, so the longest one is found by first occurrence.",
+      "subpatterns": [
+        {
+          "name": "First occurrence of prefix XOR",
+          "text": "Store the first index of each prefix value."
+        }
+      ]
+    },
+    {
+      "name": "Balance condition",
+      "text": "The condition on equal counts is checked alongside.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum length",
+      "text": "Keep the largest span.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix XOR with first occurrence",
+      "text": "Linear."
+    }
+  ]
+}

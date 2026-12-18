@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3784",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Delete characters to make equal at minimum cost",
+      "text": "Keeping one letter means deleting every other letter at its cost, so the cheapest kept letter wins.",
+      "subpatterns": [
+        {
+          "name": "Total cost minus kept maximum",
+          "text": "Keep the letter with the largest total cost."
+        }
+      ]
+    },
+    {
+      "name": "Frequency cost sums",
+      "text": "Sum costs per letter.",
+      "subpatterns": []
+    },
+    {
+      "name": "Result is one letter",
+      "text": "All characters become one kind.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each target letter by scanning",
+      "text": "Linear per letter."
+    },
+    {
+      "name": "Sum costs per letter once",
+      "text": "Linear."
+    }
+  ]
+}

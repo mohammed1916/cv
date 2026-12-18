@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3864",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum cost to partition a binary string",
+      "text": "Each segment is either encoded at a cost or split into flat pieces, so DP over prefixes chooses the cheapest.",
+      "subpatterns": [
+        {
+          "name": "Segment cost choice",
+          "text": "Compare encoding a segment against flat costs."
+        }
+      ]
+    },
+    {
+      "name": "Divide and conquer",
+      "text": "Split halves to share work.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix DP",
+      "text": "Keep the best cost up to each index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Prefix DP",
+      "text": "Quadratic or better."
+    }
+  ]
+}

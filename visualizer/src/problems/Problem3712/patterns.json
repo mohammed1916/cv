@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3712",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sum of elements by frequency divisibility",
+      "text": "Counting frequencies of each value, the values whose count is divisible by k are summed.",
+      "subpatterns": [
+        {
+          "name": "Frequency map",
+          "text": "Count each value once."
+        }
+      ]
+    },
+    {
+      "name": "Divisibility test",
+      "text": "Check each count with modulo.",
+      "subpatterns": []
+    },
+    {
+      "name": "Weighted sum",
+      "text": "Add value times count for valid values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per value",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single frequency map",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3588",
+  "similar": [
+    {
+      "number": 812,
+      "title": "Largest Triangle Area",
+      "relation": "similar_to",
+      "pattern": "triangle area from points"
+    },
+    {
+      "number": 149,
+      "title": "Max Points on a Line",
+      "relation": "similar_to",
+      "pattern": "geometry on points"
+    },
+    {
+      "number": 469,
+      "title": "Convex Polygon",
+      "relation": "similar_to",
+      "pattern": "convex geometry"
+    }
+  ]
+}

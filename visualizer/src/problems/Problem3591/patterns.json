@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3591",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Prime frequencies",
+      "text": "Counting how often each value appears, then checking whether any count is prime.",
+      "subpatterns": [
+        {
+          "name": "Small prime test",
+          "text": "Frequencies are small, so trial division is enough."
+        }
+      ]
+    },
+    {
+      "name": "Frequency map",
+      "text": "Count values in a hash map.",
+      "subpatterns": []
+    },
+    {
+      "name": "Any check",
+      "text": "Return true as soon as one count is prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount per value",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Single count then primality",
+      "text": "Linear."
+    }
+  ]
+}

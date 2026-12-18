@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3597",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy segmentation by uniqueness",
+      "text": "Each segment grows until a new unseen string appears, so the partition is built greedily.",
+      "subpatterns": [
+        {
+          "name": "Seen set",
+          "text": "Keep a set of segments already produced."
+        }
+      ]
+    },
+    {
+      "name": "Left-to-right scan",
+      "text": "One pass forms the partition.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output the segments",
+      "text": "Return the segments in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Re-check each prefix",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Set based greedy",
+      "text": "Linear with hashing."
+    }
+  ]
+}

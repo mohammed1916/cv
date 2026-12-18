@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3646",
+  "similar": [
+    {
+      "number": 9,
+      "title": "Palindrome Number",
+      "relation": "similar_to",
+      "pattern": "palindrome numbers"
+    },
+    {
+      "number": 5,
+      "title": "Longest Palindromic Substring",
+      "relation": "similar_to",
+      "pattern": "palindromes"
+    },
+    {
+      "number": 31,
+      "title": "Next Permutation",
+      "relation": "similar_to",
+      "pattern": "next larger permutation"
+    }
+  ]
+}

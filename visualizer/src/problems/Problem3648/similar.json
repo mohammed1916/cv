@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3648",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "covering with positions"
+    },
+    {
+      "number": 1267,
+      "title": "Count Servers that Communicate",
+      "relation": "similar_to",
+      "pattern": "covering a grid with shapes"
+    },
+    {
+      "number": 1001,
+      "title": "Grid Illumination",
+      "relation": "similar_to",
+      "pattern": "grid covering"
+    }
+  ]
+}

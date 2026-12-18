@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3767",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximising points choosing k tasks",
+      "text": "Each task gives points from one of two techniques, so choosing k tasks is a greedy or DP over differences.",
+      "subpatterns": [
+        {
+          "name": "Gain from switching",
+          "text": "Compare the two techniques per task."
+        }
+      ]
+    },
+    {
+      "name": "Sorting by difference",
+      "text": "Sort tasks by the difference between techniques.",
+      "subpatterns": []
+    },
+    {
+      "name": "Top k selection",
+      "text": "Take the best k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all choices",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sort by gain and take k",
+      "text": "n log n."
+    }
+  ]
+}

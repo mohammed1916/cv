@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3759",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting values with enough greater elements",
+      "text": "An element qualifies when at least k values exceed it, so sorting gives the count of larger elements.",
+      "subpatterns": [
+        {
+          "name": "Sorted order statistics",
+          "text": "Find the count greater than each value."
+        }
+      ]
+    },
+    {
+      "name": "Binary search on sorted values",
+      "text": "Locate the threshold position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Equal values",
+      "text": "Ties need care.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count greater for each value",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort and binary search",
+      "text": "n log n."
+    }
+  ]
+}

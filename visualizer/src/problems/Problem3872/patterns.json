@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3872",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest arithmetic run with one change",
+      "text": "Changing one element can join two arithmetic runs, so prefix and suffix run lengths decide the answer.",
+      "subpatterns": [
+        {
+          "name": "Run lengths on both sides",
+          "text": "Measure arithmetic runs ending and starting at each index."
+        }
+      ]
+    },
+    {
+      "name": "Bridging",
+      "text": "Replace the middle to join.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum",
+      "text": "Keep the best length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each change",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix and suffix runs",
+      "text": "Linear."
+    }
+  ]
+}

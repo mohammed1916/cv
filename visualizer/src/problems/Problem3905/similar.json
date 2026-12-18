@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3905",
+  "similar": [
+    {
+      "number": 994,
+      "title": "Rotting Oranges",
+      "relation": "similar_to",
+      "pattern": "rotting oranges multi-source"
+    },
+    {
+      "number": 542,
+      "title": "01 Matrix",
+      "relation": "similar_to",
+      "pattern": "distance from gates"
+    },
+    {
+      "number": 1091,
+      "title": "Shortest Path in Binary Matrix",
+      "relation": "similar_to",
+      "pattern": "grid breadth-first search"
+    }
+  ]
+}

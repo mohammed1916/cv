@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3661",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Robots destroying walls with intervals",
+      "text": "Each robot covers a range of walls in each direction, so intervals decide which walls can be destroyed.",
+      "subpatterns": [
+        {
+          "name": "Sorted robots and walls",
+          "text": "Sort robot positions and walls to scan."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming over robots",
+      "text": "Choose a side for each robot to maximise walls destroyed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Overlap handling",
+      "text": "Walls covered by two robots count once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all directions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sorted DP over robots",
+      "text": "n log n."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3670",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum product with no common bits",
+      "text": "Two values share no set bits when their AND is zero, so bit masks define the candidates.",
+      "subpatterns": [
+        {
+          "name": "Subset of bits",
+          "text": "Largest values whose bits fit inside the complement of another."
+        }
+      ]
+    },
+    {
+      "name": "Pair search",
+      "text": "Check candidate pairs for disjoint masks.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum product",
+      "text": "Keep the largest product found.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Mask-based search",
+      "text": "Subset DP over bits."
+    }
+  ]
+}

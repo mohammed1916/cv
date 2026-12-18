@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3836",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum score using exactly k pairs",
+      "text": "Choosing k pairs across two arrays is a DP over indices with the number of pairs used.",
+      "subpatterns": [
+        {
+          "name": "Pair count state",
+          "text": "Track pairs chosen so far."
+        }
+      ]
+    },
+    {
+      "name": "Sorting or DP",
+      "text": "Sorted options speed the search.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum sum",
+      "text": "Keep the best score.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all pair sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "DP over indices and pairs",
+      "text": "Polynomial."
+    }
+  ]
+}

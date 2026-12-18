@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3862",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Smallest balanced index by prefix and suffix",
+      "text": "Balance compares sums on each side, and suffix products define the other side's condition.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums and suffix products",
+          "text": "Precompute both sides for each index."
+        }
+      ]
+    },
+    {
+      "name": "Single scan",
+      "text": "Check each index.",
+      "subpatterns": []
+    },
+    {
+      "name": "Smallest index",
+      "text": "Return the first balanced index.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute each side",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix and suffix arrays",
+      "text": "Linear."
+    }
+  ]
+}

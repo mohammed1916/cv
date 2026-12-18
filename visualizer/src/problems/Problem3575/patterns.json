@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3575",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree subsets with digit coverage",
+      "text": "A subset is good when its values cover every digit, a set-cover condition on a tree.",
+      "subpatterns": [
+        {
+          "name": "Digit bitmask",
+          "text": "Represent digit coverage as a ten-bit mask."
+        }
+      ]
+    },
+    {
+      "name": "Subtree combination",
+      "text": "Each subtree contributes masks that combine with its ancestors.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum score",
+      "text": "Keep the best score per mask.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Mask DP over subtrees",
+      "text": "Combine masks bottom-up."
+    }
+  ]
+}

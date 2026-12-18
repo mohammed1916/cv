@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3854",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum operations for alternating parity",
+      "text": "Each position needs a parity pattern, so the cost is the count of mismatches for each starting parity, minimised.",
+      "subpatterns": [
+        {
+          "name": "Two starting parities",
+          "text": "Compare both alternating patterns."
+        }
+      ]
+    },
+    {
+      "name": "Greedy count",
+      "text": "Count changes per position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Take the smaller total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each change",
+      "text": "Exponential."
+    },
+    {
+      "name": "Two pattern counts",
+      "text": "Linear."
+    }
+  ]
+}

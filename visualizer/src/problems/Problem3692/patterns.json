@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3692",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Frequency groups of characters",
+      "text": "Characters are grouped by how often they appear, so the answer picks the group with the most members.",
+      "subpatterns": [
+        {
+          "name": "Frequency of frequencies",
+          "text": "Count how many characters share each frequency."
+        }
+      ]
+    },
+    {
+      "name": "Tie handling",
+      "text": "Equal group sizes use the rule from the problem.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output characters",
+      "text": "Return the characters in the chosen group.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare groups by scanning",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Frequency map then group",
+      "text": "Linear."
+    }
+  ]
+}

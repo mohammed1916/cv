@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3819",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Rotate the non-negative subsequence",
+      "text": "Only non-negative elements move, so they are extracted, rotated, and placed back into their slots.",
+      "subpatterns": [
+        {
+          "name": "Extract and reinsert",
+          "text": "Keep negative positions fixed while rotating the others."
+        }
+      ]
+    },
+    {
+      "name": "Modular rotation",
+      "text": "Rotation by k uses modulo the count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index mapping",
+      "text": "Map each slot to its new value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild by shifting each step",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Extract then rotate",
+      "text": "Linear."
+    }
+  ]
+}

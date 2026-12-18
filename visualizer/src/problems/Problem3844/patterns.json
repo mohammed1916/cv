@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3844",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest almost-palindrome by centre expansion",
+      "text": "An almost palindrome allows one mismatch, so centre expansion tracks whether the mismatch was spent.",
+      "subpatterns": [
+        {
+          "name": "Single mismatch allowance",
+          "text": "Keep one skip available while expanding."
+        }
+      ]
+    },
+    {
+      "name": "Two pointers",
+      "text": "Compare ends moving inward.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum length",
+      "text": "Keep the longest span.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Cubic."
+    },
+    {
+      "name": "Centre expansion with one mismatch",
+      "text": "Quadratic."
+    }
+  ]
+}

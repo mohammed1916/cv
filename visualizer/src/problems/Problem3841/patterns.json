@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3841",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Palindromic path queries in a tree",
+      "text": "A path string is a palindrome when its characters match from both ends, so hashes of path strings from the root answer queries.",
+      "subpatterns": [
+        {
+          "name": "Root path hashes",
+          "text": "Store hashes of strings from the root in both directions."
+        }
+      ]
+    },
+    {
+      "name": "Lowest common ancestor",
+      "text": "Paths split at the ancestor.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash comparison",
+      "text": "Compare forward and reverse hashes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build each path string",
+      "text": "Linear per query."
+    },
+    {
+      "name": "Hash and LCA",
+      "text": "Logarithmic per query."
+    }
+  ]
+}

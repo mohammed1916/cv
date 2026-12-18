@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3640",
+  "similar": [
+    {
+      "number": 3637,
+      "title": "Trionic Array I",
+      "relation": "variation_of",
+      "pattern": "the first version of the trionic shape problem"
+    },
+    {
+      "number": 53,
+      "title": "Maximum Subarray",
+      "relation": "similar_to",
+      "pattern": "longest subarray scanning"
+    },
+    {
+      "number": 845,
+      "title": "Longest Mountain in Array",
+      "relation": "similar_to",
+      "pattern": "mountain structure"
+    }
+  ]
+}

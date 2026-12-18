@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3689",
+  "similar": [
+    {
+      "number": 53,
+      "title": "Maximum Subarray",
+      "relation": "similar_to",
+      "pattern": "maximum subarray"
+    },
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "top k selection"
+    },
+    {
+      "number": 3691,
+      "title": "Maximum Total Subarray Value II",
+      "relation": "variation_of",
+      "pattern": "the second version of the same subarray value problem"
+    }
+  ]
+}

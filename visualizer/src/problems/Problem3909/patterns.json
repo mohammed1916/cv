@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3909",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Compare sums of bitonic parts",
+      "text": "A bitonic array rises then falls, so the two parts are identified by the peak and summed separately.",
+      "subpatterns": [
+        {
+          "name": "Find the peak",
+          "text": "Locate the maximum to split the parts."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Sums of each part come from prefix sums.",
+      "subpatterns": []
+    },
+    {
+      "name": "Comparison",
+      "text": "Report which part is larger.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan and sum",
+      "text": "Linear."
+    },
+    {
+      "name": "Prefix sums at the peak",
+      "text": "Linear."
+    }
+  ]
+}

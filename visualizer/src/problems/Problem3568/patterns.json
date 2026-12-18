@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3568",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest route collecting items",
+      "text": "Collecting all litter with minimum moves is a shortest path over positions and collected sets.",
+      "subpatterns": [
+        {
+          "name": "Bitmask of collected items",
+          "text": "Track which litter cells have been collected."
+        }
+      ]
+    },
+    {
+      "name": "Breadth-first search by moves",
+      "text": "Each move increases the step count by one.",
+      "subpatterns": []
+    },
+    {
+      "name": "Obstacles",
+      "text": "Walls block movement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all collection orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Search over position and mask",
+      "text": "Exponential in litter count but bounded."
+    }
+  ]
+}

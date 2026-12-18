@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3737",
+  "similar": [
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "subarray sums with prefix sums"
+    },
+    {
+      "number": 169,
+      "title": "Majority Element",
+      "relation": "similar_to",
+      "pattern": "majority element"
+    },
+    {
+      "number": 3739,
+      "title": "Count Subarrays With Majority Element II",
+      "relation": "variation_of",
+      "pattern": "the second version of the majority count"
+    }
+  ]
+}

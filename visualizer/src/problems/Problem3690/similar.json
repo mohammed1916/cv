@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3690",
+  "similar": [
+    {
+      "number": 72,
+      "title": "Edit Distance",
+      "relation": "similar_to",
+      "pattern": "edit operations"
+    },
+    {
+      "number": 1143,
+      "title": "Longest Common Subsequence",
+      "relation": "similar_to",
+      "pattern": "longest common subsequence"
+    },
+    {
+      "number": 583,
+      "title": "Delete Operation for Two Strings",
+      "relation": "similar_to",
+      "pattern": "transformation cost"
+    }
+  ]
+}

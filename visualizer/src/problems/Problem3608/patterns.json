@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3608",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Smallest removal time to get k components",
+      "text": "Removing edges in order of time, union-find tracks the component count, and binary search finds the time.",
+      "subpatterns": [
+        {
+          "name": "Binary search on time",
+          "text": "Check whether a time gives enough components."
+        }
+      ]
+    },
+    {
+      "name": "Sorting edges by time",
+      "text": "Process edges in time order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Component counting",
+      "text": "Count components with union-find.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each removal set",
+      "text": "Exponential."
+    },
+    {
+      "name": "Binary search plus union-find",
+      "text": "Logarithmic checks."
+    }
+  ]
+}

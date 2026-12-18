@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3814",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum capacity within budget",
+      "text": "Choosing items under a budget to maximise capacity is a knapsack over costs.",
+      "subpatterns": [
+        {
+          "name": "Budget table",
+          "text": "Store the best capacity for each budget."
+        }
+      ]
+    },
+    {
+      "name": "Sorted greedy check",
+      "text": "Sorting by ratio helps pruning.",
+      "subpatterns": []
+    },
+    {
+      "name": "Limit",
+      "text": "Stay within the budget.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Budget DP",
+      "text": "Polynomial."
+    }
+  ]
+}

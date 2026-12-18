@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3842",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "counting by value"
+    },
+    {
+      "number": 319,
+      "title": "Bulb Switcher",
+      "relation": "similar_to",
+      "pattern": "bulb switching"
+    },
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "divisor arithmetic"
+    }
+  ]
+}

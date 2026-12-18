@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3896",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Alternating prime array with greedy changes",
+      "text": "Positions alternate between prime and composite-like rules, so greedy changes at mismatches reach the target.",
+      "subpatterns": [
+        {
+          "name": "Next prime search",
+          "text": "Find the nearest prime for each position."
+        }
+      ]
+    },
+    {
+      "name": "Sieve",
+      "text": "Precompute primes for fast tests.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum operations",
+      "text": "Count changes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test primality repeatedly",
+      "text": "Slow."
+    },
+    {
+      "name": "Sieve with greedy changes",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3795",
+  "similar": [
+    {
+      "number": 209,
+      "title": "Minimum Size Subarray Sum",
+      "relation": "similar_to",
+      "pattern": "minimum size subarray sum"
+    },
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "sliding window"
+    },
+    {
+      "number": 424,
+      "title": "Longest Repeating Character Replacement",
+      "relation": "similar_to",
+      "pattern": "window with a bound"
+    }
+  ]
+}

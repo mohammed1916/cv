@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3798",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Largest even number by deletion",
+      "text": "Deleting characters to make the largest even number keeps the longest valid prefix ending in a 2.",
+      "subpatterns": [
+        {
+          "name": "Last even digit",
+          "text": "Keep the largest number of digits ending with two."
+        }
+      ]
+    },
+    {
+      "name": "Greedy keep",
+      "text": "Keep as many ones as possible before the final two.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Count the digits kept.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all deletions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy from the right",
+      "text": "Linear."
+    }
+  ]
+}

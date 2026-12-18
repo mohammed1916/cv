@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3898",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Degree of each vertex from adjacency matrix",
+      "text": "A vertex degree is the count of ones in its row, so one pass over the matrix gives all degrees.",
+      "subpatterns": [
+        {
+          "name": "Row sums",
+          "text": "Sum each row of the matrix."
+        }
+      ]
+    },
+    {
+      "name": "Matrix scan",
+      "text": "Read each entry once.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output",
+      "text": "Return the degree list.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per vertex by full scan",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Row sums in one pass",
+      "text": "Quadratic in size of matrix."
+    }
+  ]
+}

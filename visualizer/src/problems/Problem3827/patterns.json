@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3827",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting monobit integers",
+      "text": "A monobit number has all bits equal, so the count within a bound is the number of all-zero or all-one patterns.",
+      "subpatterns": [
+        {
+          "name": "Bit length enumeration",
+          "text": "Each length gives one or two values."
+        }
+      ]
+    },
+    {
+      "name": "Range counting",
+      "text": "Count values up to n.",
+      "subpatterns": []
+    },
+    {
+      "name": "Closed form",
+      "text": "Count lengths directly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each integer",
+      "text": "Linear in n."
+    },
+    {
+      "name": "Enumerate by length",
+      "text": "Logarithmic."
+    }
+  ]
+}

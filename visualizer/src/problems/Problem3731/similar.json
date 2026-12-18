@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3731",
+  "similar": [
+    {
+      "number": 41,
+      "title": "First Missing Positive",
+      "relation": "similar_to",
+      "pattern": "first missing positive"
+    },
+    {
+      "number": 163,
+      "title": "Missing Ranges",
+      "relation": "similar_to",
+      "pattern": "missing ranges"
+    },
+    {
+      "number": 268,
+      "title": "Missing Number",
+      "relation": "similar_to",
+      "pattern": "missing number"
+    }
+  ]
+}

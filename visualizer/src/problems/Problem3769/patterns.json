@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3769",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sort by binary reflection",
+      "text": "Each number's reflected value is a key, so sorting uses that key with a tie rule.",
+      "subpatterns": [
+        {
+          "name": "Key function",
+          "text": "Compute the reflected binary value for each number."
+        }
+      ]
+    },
+    {
+      "name": "Stable tie breaking",
+      "text": "Equal keys sort by the original value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Custom sort",
+      "text": "Use a comparator on the key.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute keys in comparisons",
+      "text": "Slower."
+    },
+    {
+      "name": "Precomputed keys then sort",
+      "text": "n log n."
+    }
+  ]
+}

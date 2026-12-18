@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3714",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest balanced substring over a three-letter alphabet",
+      "text": "With three letters, the balance rule uses prefix count differences, which are hashed.",
+      "subpatterns": [
+        {
+          "name": "Count difference signature",
+          "text": "Two prefix positions match when differences between letters agree."
+        }
+      ]
+    },
+    {
+      "name": "Earliest occurrence map",
+      "text": "Store the first index for each signature.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum span",
+      "text": "Keep the longest matching span.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every substring",
+      "text": "Quadratic."
+    },
+    {
+      "name": "First occurrence hash of signatures",
+      "text": "Linear."
+    }
+  ]
+}

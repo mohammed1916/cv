@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3809",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Best reachable tower by distance",
+      "text": "Each tower reaches points within a distance, so the best reachable tower is the one maximising quality with distance limits.",
+      "subpatterns": [
+        {
+          "name": "Distance comparison",
+          "text": "Compare coordinates with the reach condition."
+        }
+      ]
+    },
+    {
+      "name": "Scan towers",
+      "text": "Check each tower against the query.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie handling",
+      "text": "Break ties by coordinates.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every tower per query",
+      "text": "Linear per query."
+    },
+    {
+      "name": "Spatial sorting",
+      "text": "Faster queries."
+    }
+  ]
+}

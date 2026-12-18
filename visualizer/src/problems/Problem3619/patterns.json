@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3619",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Island sums divisible by k",
+      "text": "Islands are connected components whose sums are checked against a divisor, so flood fill computes each sum.",
+      "subpatterns": [
+        {
+          "name": "Component sums",
+          "text": "Accumulate values while exploring a component."
+        }
+      ]
+    },
+    {
+      "name": "Flood fill",
+      "text": "Explore four-way neighbours.",
+      "subpatterns": []
+    },
+    {
+      "name": "Divisibility test",
+      "text": "Count components whose total is a multiple of k.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute sums per island",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Single flood fill pass",
+      "text": "Linear in cells."
+    }
+  ]
+}

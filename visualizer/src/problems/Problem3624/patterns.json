@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3624",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Popcount depth over an array",
+      "text": "Each element has a depth, and counting needs many values, so precomputation by depth helps.",
+      "subpatterns": [
+        {
+          "name": "Depth precomputation",
+          "text": "Compute depths for small values once."
+        }
+      ]
+    },
+    {
+      "name": "Counting with binomial sums",
+      "text": "Count numbers reaching a target depth.",
+      "subpatterns": []
+    },
+    {
+      "name": "Range queries",
+      "text": "Answer queries over ranges.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute depth per element",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Precomputed depth counts",
+      "text": "Fast queries."
+    }
+  ]
+}

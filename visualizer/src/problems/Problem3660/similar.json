@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3660",
+  "similar": [
+    {
+      "number": 496,
+      "title": "Next Greater Element I",
+      "relation": "similar_to",
+      "pattern": "next greater element"
+    },
+    {
+      "number": 1654,
+      "title": "Minimum Jumps to Reach Home",
+      "relation": "similar_to",
+      "pattern": "jump games"
+    },
+    {
+      "number": 45,
+      "title": "Jump Game II",
+      "relation": "similar_to",
+      "pattern": "jump game II"
+    }
+  ]
+}

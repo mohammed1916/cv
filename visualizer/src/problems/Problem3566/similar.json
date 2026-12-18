@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3566",
+  "similar": [
+    {
+      "number": 416,
+      "title": "Partition Equal Subset Sum",
+      "relation": "similar_to",
+      "pattern": "partition into equal sums"
+    },
+    {
+      "number": 698,
+      "title": "Partition to K Equal Sum Subsets",
+      "relation": "similar_to",
+      "pattern": "partition into equal subsets"
+    },
+    {
+      "number": 78,
+      "title": "Subsets",
+      "relation": "similar_to",
+      "pattern": "subset enumeration"
+    }
+  ]
+}

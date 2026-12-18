@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3870",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Commas in writing a range of integers",
+      "text": "Commas appear every three digits, so counting digits in each length band gives the total.",
+      "subpatterns": [
+        {
+          "name": "Length bands",
+          "text": "Count numbers with one, two, and more digit groups."
+        }
+      ]
+    },
+    {
+      "name": "Arithmetic series",
+      "text": "Each band is a count times the comma count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bounds",
+      "text": "Limit the top band by n.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count commas per number",
+      "text": "Linear in n."
+    },
+    {
+      "name": "Band formula",
+      "text": "Constant."
+    }
+  ]
+}

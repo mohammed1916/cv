@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3816",
+  "similar": [
+    {
+      "number": 316,
+      "title": "Remove Duplicate Letters",
+      "relation": "similar_to",
+      "pattern": "remove duplicate letters"
+    },
+    {
+      "number": 1081,
+      "title": "Smallest Subsequence of Distinct Characters",
+      "relation": "similar_to",
+      "pattern": "lexicographic greedy"
+    },
+    {
+      "number": 402,
+      "title": "Remove K Digits",
+      "relation": "similar_to",
+      "pattern": "remove digits for smallest"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3780",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum sum of three divisible by three",
+      "text": "Three values sum to a multiple of three when their residues combine, so the best picks come from residue classes.",
+      "subpatterns": [
+        {
+          "name": "Residue classes",
+          "text": "Keep the largest values in each remainder class."
+        }
+      ]
+    },
+    {
+      "name": "Sorting by residue",
+      "text": "Sort each class to take the top values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Combination check",
+      "text": "Test residue combinations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all triples",
+      "text": "Cubic."
+    },
+    {
+      "name": "Top values per residue",
+      "text": "n log n."
+    }
+  ]
+}

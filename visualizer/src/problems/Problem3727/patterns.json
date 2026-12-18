@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3727",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Alternating sum of squares by arrangement",
+      "text": "The alternating score is maximised by placing large squares in the right slots, found by sorting.",
+      "subpatterns": [
+        {
+          "name": "Sort and alternate",
+          "text": "Interleave the largest and smallest values."
+        }
+      ]
+    },
+    {
+      "name": "Greedy placement",
+      "text": "Assign values to slots greedily.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum",
+      "text": "Return the total score.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all arrangements",
+      "text": "Factorial."
+    },
+    {
+      "name": "Sorted alternation",
+      "text": "n log n."
+    }
+  ]
+}

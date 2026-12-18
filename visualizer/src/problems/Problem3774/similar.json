@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3774",
+  "similar": [
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "k-th largest"
+    },
+    {
+      "number": 561,
+      "title": "Array Partition I",
+      "relation": "similar_to",
+      "pattern": "sorted pairs"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pair sums"
+    }
+  ]
+}

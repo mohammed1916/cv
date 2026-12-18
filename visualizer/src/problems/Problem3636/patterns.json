@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3636",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Majority queries on ranges",
+      "text": "A value is a majority in a range when its count passes a threshold, which can be answered with randomised or count-based methods.",
+      "subpatterns": [
+        {
+          "name": "Frequency per value",
+          "text": "Store positions per value and binary search counts."
+        }
+      ]
+    },
+    {
+      "name": "Range counting",
+      "text": "Count occurrences in a range using sorted positions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Threshold check",
+      "text": "Compare counts with the threshold.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan each query",
+      "text": "Linear per query."
+    },
+    {
+      "name": "Positions with binary search",
+      "text": "Logarithmic per candidate."
+    }
+  ]
+}

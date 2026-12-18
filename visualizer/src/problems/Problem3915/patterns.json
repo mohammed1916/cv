@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3915",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Alternating subsequence with distance at least k",
+      "text": "Chosen indices must be at least k apart, so DP over indices with a Fenwick tree for best values answers transitions.",
+      "subpatterns": [
+        {
+          "name": "Fenwick over values",
+          "text": "Query the best earlier value on a range."
+        }
+      ]
+    },
+    {
+      "name": "Alternating sign state",
+      "text": "Track whether the last step rose or fell.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum sum",
+      "text": "Keep the best total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Fenwick DP",
+      "text": "n log n."
+    }
+  ]
+}

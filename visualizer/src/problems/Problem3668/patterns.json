@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3668",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Finishing order by lookup",
+      "text": "Friends are listed in the order they finish, so the answer keeps the finishing order filtered by membership.",
+      "subpatterns": [
+        {
+          "name": "Set membership",
+          "text": "Mark each friend in a set."
+        }
+      ]
+    },
+    {
+      "name": "Order preservation",
+      "text": "Keep the order from the first list.",
+      "subpatterns": []
+    },
+    {
+      "name": "Filtering",
+      "text": "Output only the matching elements.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested scans",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Set lookup then filter",
+      "text": "Linear."
+    }
+  ]
+}

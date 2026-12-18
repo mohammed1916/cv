@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3661",
+  "similar": [
+    {
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "relation": "similar_to",
+      "pattern": "choosing non-overlapping ranges"
+    },
+    {
+      "number": 435,
+      "title": "Non-overlapping Intervals",
+      "relation": "similar_to",
+      "pattern": "covering intervals"
+    },
+    {
+      "number": 1011,
+      "title": "Capacity To Ship Packages Within D Days",
+      "relation": "similar_to",
+      "pattern": "greedy with bounds"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3858",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum bitwise OR from one per row",
+      "text": "Choosing one value per row to minimise the OR is greedy from the high bits down.",
+      "subpatterns": [
+        {
+          "name": "High-bit greedy",
+          "text": "Clear high bits when some row allows it."
+        }
+      ]
+    },
+    {
+      "name": "Row choice",
+      "text": "Each row contributes exactly one value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bitwise OR",
+      "text": "Combine choices with OR.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all row choices",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bit greedy",
+      "text": "Polynomial in bits."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3754",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Concatenate non-zero digits and multiply by sum",
+      "text": "Removing zeros then concatenating gives a number, and multiplying by the digit sum gives the result.",
+      "subpatterns": [
+        {
+          "name": "Digit extraction",
+          "text": "Read digits in order and skip zeros."
+        }
+      ]
+    },
+    {
+      "name": "Digit sum",
+      "text": "Add the digits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Large product",
+      "text": "Keep the product within the required type.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String build then parse",
+      "text": "Fine."
+    },
+    {
+      "name": "Single digit pass",
+      "text": "Linear."
+    }
+  ]
+}

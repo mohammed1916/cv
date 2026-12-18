@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3560",
+  "similar": [
+    {
+      "number": 1247,
+      "title": "Minimum Swaps to Make Strings Equal",
+      "relation": "similar_to",
+      "pattern": "minimum operations with capacity"
+    },
+    {
+      "number": 1011,
+      "title": "Capacity To Ship Packages Within D Days",
+      "relation": "similar_to",
+      "pattern": "greedy assignment with a limit"
+    },
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "arithmetic on lengths"
+    }
+  ]
+}

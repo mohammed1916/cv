@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3895",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Count digit appearances in numbers",
+      "text": "Each number's digits are scanned and occurrences of the target digit are summed.",
+      "subpatterns": [
+        {
+          "name": "Digit scan",
+          "text": "Read digits by modulo."
+        }
+      ]
+    },
+    {
+      "name": "Accumulate",
+      "text": "Add counts over the array.",
+      "subpatterns": []
+    },
+    {
+      "name": "String option",
+      "text": "Strings make digit checks easy.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count per number by string search",
+      "text": "Fine."
+    },
+    {
+      "name": "Digit loop",
+      "text": "Linear."
+    }
+  ]
+}

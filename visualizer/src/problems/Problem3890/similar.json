@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3890",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pair sums"
+    },
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "similar_to",
+      "pattern": "counting repeated values"
+    },
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "enumeration"
+    }
+  ]
+}

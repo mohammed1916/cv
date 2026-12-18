@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3638",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Balanced shipments with prefix sums",
+      "text": "Shipments are contiguous ranges, so prefix sums give their weights and dynamic programming picks the best count.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums of weights",
+          "text": "Compute any range weight in constant time."
+        }
+      ]
+    },
+    {
+      "name": "Greedy end point",
+      "text": "Ending a shipment as early as possible allows more shipments.",
+      "subpatterns": []
+    },
+    {
+      "name": "Balance condition",
+      "text": "Each shipment must meet a balance rule.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Prefix sums with greedy",
+      "text": "Linear or n log n."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3715",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Perfect square ancestors by tree traversal",
+      "text": "Each node counts ancestors whose values are perfect squares, so a depth-first walk carries a count.",
+      "subpatterns": [
+        {
+          "name": "Carry ancestor state",
+          "text": "Pass the count of square ancestors down."
+        }
+      ]
+    },
+    {
+      "name": "Square check",
+      "text": "Test whether a value is a perfect square.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum of counts",
+      "text": "Add the counts for all nodes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Walk to the root per node",
+      "text": "Quadratic in depth."
+    },
+    {
+      "name": "Single traversal carrying state",
+      "text": "Linear."
+    }
+  ]
+}

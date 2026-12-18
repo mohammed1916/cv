@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3775",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Reverse words with equal vowel counts",
+      "text": "Each word's vowel count decides whether it is reversed, so a count per word is computed first.",
+      "subpatterns": [
+        {
+          "name": "Vowel count per word",
+          "text": "Count vowels in each word."
+        }
+      ]
+    },
+    {
+      "name": "String rebuild",
+      "text": "Join the transformed words.",
+      "subpatterns": []
+    },
+    {
+      "name": "Word splitting",
+      "text": "Split on single spaces.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Count again per check",
+      "text": "Slow."
+    },
+    {
+      "name": "Count once then rebuild",
+      "text": "Linear."
+    }
+  ]
+}

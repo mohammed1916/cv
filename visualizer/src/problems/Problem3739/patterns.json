@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3739",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Majority subarrays, larger input",
+      "text": "The larger version uses the same plus-minus transform with a faster counting structure.",
+      "subpatterns": [
+        {
+          "name": "Balance counting structure",
+          "text": "Count prefix balances with a Fenwick tree."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Count subarrays with positive balance.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash of prefixes",
+      "text": "Store prefix values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Fenwick tree counts",
+      "text": "n log n."
+    }
+  ]
+}

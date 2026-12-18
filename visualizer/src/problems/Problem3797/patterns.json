@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3797",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting routes up a grid",
+      "text": "Routes climb cell by cell, so a DP over cells counts ways from the bottom.",
+      "subpatterns": [
+        {
+          "name": "Obstacles and moves",
+          "text": "Blocked cells remove options."
+        }
+      ]
+    },
+    {
+      "name": "Path counting",
+      "text": "Each cell sums the routes from below.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular result",
+      "text": "Reduce modulo the prime.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate routes",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bottom-up grid DP",
+      "text": "Linear in cells."
+    }
+  ]
+}

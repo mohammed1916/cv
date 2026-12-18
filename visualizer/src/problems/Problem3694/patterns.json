@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3694",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Reachable points after removing a substring",
+      "text": "Removing a substring removes moves, so the reachable set is the set of endpoints from the remaining moves.",
+      "subpatterns": [
+        {
+          "name": "Prefix and suffix positions",
+          "text": "Positions before and after the removed part combine."
+        }
+      ]
+    },
+    {
+      "name": "Set of visited points",
+      "text": "Count distinct positions reached.",
+      "subpatterns": []
+    },
+    {
+      "name": "Move arithmetic",
+      "text": "Each move shifts coordinates by one.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every removal and simulate",
+      "text": "Cubic."
+    },
+    {
+      "name": "Prefix and suffix positions",
+      "text": "Quadratic or better."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3785",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Swaps to avoid forbidden values",
+      "text": "Each position has forbidden values, so swaps move values to allowed positions with greedy matching.",
+      "subpatterns": [
+        {
+          "name": "Count conflicts per value",
+          "text": "Track how many positions block each value."
+        }
+      ]
+    },
+    {
+      "name": "Greedy matching",
+      "text": "Pair conflicts with free positions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum swaps",
+      "text": "Count the needed swaps.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all swap orders",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy conflict pairing",
+      "text": "Linear with counts."
+    }
+  ]
+}

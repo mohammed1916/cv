@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3910",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Connected subgraphs with even node sum",
+      "text": "Counting connected subgraphs with an even sum is enumeration over small node sets, using bitmask and connectivity checks.",
+      "subpatterns": [
+        {
+          "name": "Bitmask enumeration",
+          "text": "Each subset is a candidate subgraph."
+        }
+      ]
+    },
+    {
+      "name": "Connectivity check",
+      "text": "Test that the subset is connected.",
+      "subpatterns": []
+    },
+    {
+      "name": "Parity of sums",
+      "text": "Count subsets with even totals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all subsets",
+      "text": "Exponential in n."
+    },
+    {
+      "name": "Bitmask DP for connectivity",
+      "text": "Exponential but bounded."
+    }
+  ]
+}

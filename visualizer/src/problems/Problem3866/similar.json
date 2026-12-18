@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3866",
+  "similar": [
+    {
+      "number": 387,
+      "title": "First Unique Character in String",
+      "relation": "similar_to",
+      "pattern": "first unique character"
+    },
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "similar_to",
+      "pattern": "frequency counting"
+    },
+    {
+      "number": 3843,
+      "title": "First Element with Unique Frequency",
+      "relation": "similar_to",
+      "pattern": "first element with unique frequency"
+    }
+  ]
+}

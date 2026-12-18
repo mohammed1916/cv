@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3630",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Partition for maximum XOR and AND",
+      "text": "Each element is placed in one of three groups, and the objective combines XOR and AND of the groups.",
+      "subpatterns": [
+        {
+          "name": "Bit-by-bit reasoning",
+          "text": "Decide the high bits first."
+        }
+      ]
+    },
+    {
+      "name": "Greedy by bits",
+      "text": "Assign values to groups to set high bits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Empty groups",
+      "text": "Empty groups change the AND and must be handled.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all assignments",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bit greedy",
+      "text": "Linear in bits times values."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3625",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Trapezoids by grouping parallel slopes",
+      "text": "Unique trapezoids come from pairs of parallel sides, so points are grouped by slope and counted as pairs.",
+      "subpatterns": [
+        {
+          "name": "Slope normalisation",
+          "text": "Reduce each slope to a canonical fraction."
+        }
+      ]
+    },
+    {
+      "name": "Pair counting",
+      "text": "Combine groups of parallel segments.",
+      "subpatterns": []
+    },
+    {
+      "name": "Duplicate removal",
+      "text": "Count each shape once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all quadrilaterals",
+      "text": "Quartic."
+    },
+    {
+      "name": "Slope groups and pair products",
+      "text": "Quadratic in points."
+    }
+  ]
+}

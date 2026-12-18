@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3743",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Cyclic partition with maximum score",
+      "text": "Cutting a cycle into at most k segments chooses cut points to maximise total score.",
+      "subpatterns": [
+        {
+          "name": "Linear unrolling",
+          "text": "Double the array to handle the cycle."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming over segments",
+      "text": "Track the number of segments used.",
+      "subpatterns": []
+    },
+    {
+      "name": "Segment scores",
+      "text": "Each segment's score is computed from prefix sums.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all cuts",
+      "text": "Exponential."
+    },
+    {
+      "name": "DP over cuts with prefix sums",
+      "text": "Polynomial."
+    }
+  ]
+}

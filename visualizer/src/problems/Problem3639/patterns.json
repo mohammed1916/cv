@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3639",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Time to activate by permutation order",
+      "text": "Activating positions in a given order, the time is the first moment a condition holds, found by binary search or simulation.",
+      "subpatterns": [
+        {
+          "name": "Monotone condition",
+          "text": "Once active enough, the condition stays true."
+        }
+      ]
+    },
+    {
+      "name": "Prefix counts of active positions",
+      "text": "Track counts as positions activate.",
+      "subpatterns": []
+    },
+    {
+      "name": "Earliest time",
+      "text": "Return the first qualifying time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each time step",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Binary search with prefix counts",
+      "text": "n log n."
+    }
+  ]
+}

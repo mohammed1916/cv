@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3911",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "K-th smallest remaining even integer in ranges",
+      "text": "Even integers not yet removed are counted in each range, so binary search on value finds the kth.",
+      "subpatterns": [
+        {
+          "name": "Counting remaining evens",
+          "text": "Subtract the removed evens from the range count."
+        }
+      ]
+    },
+    {
+      "name": "Binary search",
+      "text": "Search over the answer.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sorted array",
+      "text": "The sorted order allows counting.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate evens",
+      "text": "Slow."
+    },
+    {
+      "name": "Binary search with counts",
+      "text": "Logarithmic."
+    }
+  ]
+}

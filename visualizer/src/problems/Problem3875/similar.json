@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3875",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "parity arithmetic"
+    },
+    {
+      "number": 3876,
+      "title": "Construct Uniform Parity Array II",
+      "relation": "variation_of",
+      "pattern": "the second version of the parity construction"
+    },
+    {
+      "number": 283,
+      "title": "Move Zeroes",
+      "relation": "similar_to",
+      "pattern": "parity counting"
+    }
+  ]
+}
