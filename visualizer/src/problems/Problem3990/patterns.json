@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3990",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Grid paths with exact count, variant",
+      "text": "Constructing exactly k paths follows the earlier version with a different limit.",
+      "subpatterns": [
+        {
+          "name": "Path counting",
+          "text": "Count paths per cell."
+        }
+      ]
+    },
+    {
+      "name": "Binary decomposition",
+      "text": "k splits into powers of two.",
+      "subpatterns": []
+    },
+    {
+      "name": "Construction",
+      "text": "Place obstacles to control counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search",
+      "text": "Exponential."
+    },
+    {
+      "name": "Constructive build",
+      "text": "Direct."
+    }
+  ]
+}

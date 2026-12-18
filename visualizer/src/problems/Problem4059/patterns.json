@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4059",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Lexicographically largest powers",
+      "text": "Arranging values into powers is greedy by sorting bits and values.",
+      "subpatterns": [
+        {
+          "name": "Bit sorting",
+          "text": "Order by bit patterns."
+        }
+      ]
+    },
+    {
+      "name": "Greedy choice",
+      "text": "Pick the largest feasible value first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output",
+      "text": "Return the arrangement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Greedy sort",
+      "text": "n log n."
+    }
+  ]
+}

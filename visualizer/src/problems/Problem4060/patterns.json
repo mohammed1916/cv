@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4060",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Evenly good integers by digit DP",
+      "text": "Good integers with even digit properties are counted by digit DP over positions.",
+      "subpatterns": [
+        {
+          "name": "Digit states",
+          "text": "Track parity and bounds."
+        }
+      ]
+    },
+    {
+      "name": "Range counting",
+      "text": "Count up to a bound and subtract.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular",
+      "text": "Reduce counts modulo the requirement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every integer",
+      "text": "Too slow."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Logarithmic states."
+    }
+  ]
+}

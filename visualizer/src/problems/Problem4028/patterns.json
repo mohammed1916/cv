@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4028",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Rotated palindrome with enumeration",
+      "text": "Small input allows enumerating rotations and checking palindrome changes.",
+      "subpatterns": [
+        {
+          "name": "Rotation enumeration",
+          "text": "Try each shift."
+        }
+      ]
+    },
+    {
+      "name": "Greedy changes",
+      "text": "Minimal changes at mismatches.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count",
+      "text": "Report the smallest count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate all",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Greedy",
+      "text": "Linear."
+    }
+  ]
+}

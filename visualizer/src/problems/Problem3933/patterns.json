@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3933",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Window maximum over a grid",
+      "text": "Local values are maxima of neighbourhoods, computed with a sliding window over rows and columns.",
+      "subpatterns": [
+        {
+          "name": "Neighbourhood scan",
+          "text": "Scan the 3x3 block around each cell."
+        }
+      ]
+    },
+    {
+      "name": "Separable maxima",
+      "text": "Maxima over rows then columns can be combined.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output shape",
+      "text": "The result is smaller than the input by a border.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan each block",
+      "text": "Look at each 3x3 block directly; fine."
+    },
+    {
+      "name": "Row then column maxima",
+      "text": "Separate passes reduce the work."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4004",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy circular balancing",
+      "text": "Moves on a circular array are balanced greedily by carrying surplus forward.",
+      "subpatterns": [
+        {
+          "name": "Running surplus",
+          "text": "Track the balance passed to the next index."
+        }
+      ]
+    },
+    {
+      "name": "Circular wrap",
+      "text": "Handle the wrap-around explicitly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum moves",
+      "text": "Sum the absolute balances.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try starting points",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix balance",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4037",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Valid split positions with prefix gcd",
+      "text": "Like the first version, prefix structures make each split check fast.",
+      "subpatterns": [
+        {
+          "name": "Prefix structure",
+          "text": "Precompute prefix values."
+        }
+      ]
+    },
+    {
+      "name": "Counting",
+      "text": "Count valid positions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Gcd",
+      "text": "Use gcd of prefixes.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each split",
+      "text": "Slow."
+    },
+    {
+      "name": "Prefix precomputation",
+      "text": "Linear."
+    }
+  ]
+}

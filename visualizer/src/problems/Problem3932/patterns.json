@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3932",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting roots in a range",
+      "text": "Counting k-th roots uses integer roots of bounds found by binary search.",
+      "subpatterns": [
+        {
+          "name": "Integer root by binary search",
+          "text": "Find the largest integer whose k-th power stays below the bound."
+        }
+      ]
+    },
+    {
+      "name": "Range counting",
+      "text": "The count in a range is the difference of two prefix counts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Overflow care",
+      "text": "Compare powers without overflowing.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each number",
+      "text": "Test every number; slow."
+    },
+    {
+      "name": "Binary search on roots",
+      "text": "Compute integer roots directly."
+    }
+  ]
+}

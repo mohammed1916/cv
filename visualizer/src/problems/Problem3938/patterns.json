@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3938",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Path DP on a grid",
+      "text": "Maximum intersection sums over paths follow dynamic programming along the grid.",
+      "subpatterns": [
+        {
+          "name": "Cell value accumulation",
+          "text": "Add a cell's value only when the path visits it."
+        }
+      ]
+    },
+    {
+      "name": "Two-path interaction",
+      "text": "Shared cells complicate simple DP.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundary handling",
+      "text": "Start and end cells are special.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate path pairs",
+      "text": "Enumerate pairs of paths; expensive."
+    },
+    {
+      "name": "Layered DP",
+      "text": "Track both paths in one table."
+    }
+  ]
+}

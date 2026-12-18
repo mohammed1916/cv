@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3974",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy top-k sum",
+      "text": "Choosing k elements for maximum sum is greedy by sorted value.",
+      "subpatterns": [
+        {
+          "name": "Sort descending",
+          "text": "Take the largest values first."
+        }
+      ]
+    },
+    {
+      "name": "Selection constraints",
+      "text": "Constraints restrict which elements can be chosen.",
+      "subpatterns": []
+    },
+    {
+      "name": "Accumulation",
+      "text": "Sum the chosen values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sort and take",
+      "text": "Greedy."
+    }
+  ]
+}

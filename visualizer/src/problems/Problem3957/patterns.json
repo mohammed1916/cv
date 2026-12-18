@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3957",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Non-overlapping subarray DP",
+      "text": "Like the previous variant, the answer is a DP over count and position with larger bounds.",
+      "subpatterns": [
+        {
+          "name": "Prefix best",
+          "text": "Keep the best prefix value."
+        }
+      ]
+    },
+    {
+      "name": "Linear transitions",
+      "text": "Each step uses constant work.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum over choices",
+      "text": "Take the best option per state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "Expensive for large input."
+    },
+    {
+      "name": "Optimised DP",
+      "text": "Use prefix maxima."
+    }
+  ]
+}

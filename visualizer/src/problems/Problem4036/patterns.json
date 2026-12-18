@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4036",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Lexicographically largest by pair transformations",
+      "text": "Pair operations improve the string greedily from the front.",
+      "subpatterns": [
+        {
+          "name": "Greedy front choice",
+          "text": "Choose the best character at each position."
+        }
+      ]
+    },
+    {
+      "name": "Bit masks of operations",
+      "text": "Operations may be tracked by bits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Result construction",
+      "text": "Build the string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all transformations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy",
+      "text": "Linear."
+    }
+  ]
+}

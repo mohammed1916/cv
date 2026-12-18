@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3947",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Knapsack with two limits",
+      "text": "Sale items with two constraints form a two dimensional knapsack.",
+      "subpatterns": [
+        {
+          "name": "Two-dimensional table",
+          "text": "Store best counts per pair of limits."
+        }
+      ]
+    },
+    {
+      "name": "Maximising items",
+      "text": "The answer is the best count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Order independent",
+      "text": "Each item is used at most once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Two-dimensional DP",
+      "text": "Table over both limits."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3879",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree path enumeration",
+      "text": "Distinct path sums come from root-to-leaf or node-to-node paths, enumerated by depth-first search.",
+      "subpatterns": [
+        {
+          "name": "Backtracking with sets",
+          "text": "Track values along the current path and keep distinct sums."
+        }
+      ]
+    },
+    {
+      "name": "Binary tree traversal",
+      "text": "Recursion visits each node once per path.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum tracking",
+      "text": "Keep the largest distinct sum seen.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Collect all sums",
+      "text": "Store every path sum; memory heavy."
+    },
+    {
+      "name": "DFS with best",
+      "text": "Track the best value on the fly."
+    }
+  ]
+}

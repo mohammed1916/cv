@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3948",
+  "similar": [
+    {
+      "number": 2873,
+      "title": "Maximum Value of an Ordered Triplet I",
+      "relation": "similar_to",
+      "pattern": "mex of a prefix"
+    },
+    {
+      "number": 1509,
+      "title": "Minimum Difference Between Largest and Smallest Value in Three Moves",
+      "relation": "similar_to",
+      "pattern": "mex based choices"
+    },
+    {
+      "number": 769,
+      "title": "Max Chunks To Make Sorted",
+      "relation": "similar_to",
+      "pattern": "hash sets for membership"
+    }
+  ]
+}

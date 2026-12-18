@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3984",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Divisibility game by dynamic programming",
+      "text": "Winning positions depend on divisibility, which is tracked by DP over states.",
+      "subpatterns": [
+        {
+          "name": "Winning states",
+          "text": "Mark states from which the first player wins."
+        }
+      ]
+    },
+    {
+      "name": "Divisor enumeration",
+      "text": "Moves are divisors.",
+      "subpatterns": []
+    },
+    {
+      "name": "Game recursion",
+      "text": "Win/lose propagates backward.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive game search",
+      "text": "Repeated states."
+    },
+    {
+      "name": "Bottom-up winning table",
+      "text": "Linear."
+    }
+  ]
+}

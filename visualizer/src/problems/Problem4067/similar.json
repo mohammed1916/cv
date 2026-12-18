@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4067",
+  "similar": [
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "longest valid window"
+    },
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "longest subsequence"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "pair constraints"
+    }
+  ]
+}

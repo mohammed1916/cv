@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3953",
+  "similar": [
+    {
+      "number": 1071,
+      "title": "Greatest Common Divisor of Strings",
+      "relation": "similar_to",
+      "pattern": "gcd-based selection"
+    },
+    {
+      "number": 1979,
+      "title": "Find Greatest Common Divisor of Array",
+      "relation": "similar_to",
+      "pattern": "gcd of values"
+    },
+    {
+      "number": 2652,
+      "title": "Sum Multiples",
+      "relation": "similar_to",
+      "pattern": "coprime pairs"
+    }
+  ]
+}

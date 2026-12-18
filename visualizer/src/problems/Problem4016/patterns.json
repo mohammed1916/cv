@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4016",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Two squares in a matrix",
+      "text": "Two non-overlapping squares are found with prefix maxima of square areas.",
+      "subpatterns": [
+        {
+          "name": "Largest square ending at a cell",
+          "text": "DP gives the largest square per cell."
+        }
+      ]
+    },
+    {
+      "name": "Prefix best",
+      "text": "Keep the best square seen so far.",
+      "subpatterns": []
+    },
+    {
+      "name": "Overlap check",
+      "text": "Squares must not overlap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try square pairs",
+      "text": "Quartic-ish."
+    },
+    {
+      "name": "Prefix maxima",
+      "text": "Linear."
+    }
+  ]
+}

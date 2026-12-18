@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4035",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Valid split positions by number theory",
+      "text": "Split positions are valid when gcd and divisibility conditions hold, checked by enumeration.",
+      "subpatterns": [
+        {
+          "name": "Prefix gcd",
+          "text": "Track gcd of prefixes."
+        }
+      ]
+    },
+    {
+      "name": "Enumeration",
+      "text": "Check each position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count",
+      "text": "Count valid positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each split",
+      "text": "Gcd per split."
+    },
+    {
+      "name": "Prefix gcd",
+      "text": "Linear."
+    }
+  ]
+}

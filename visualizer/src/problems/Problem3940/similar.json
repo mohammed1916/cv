@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3940",
+  "similar": [
+    {
+      "number": 34,
+      "title": "Find First and Last Position",
+      "relation": "similar_to",
+      "pattern": "first and last positions in a sorted array"
+    },
+    {
+      "number": 35,
+      "title": "Search Insert Position",
+      "relation": "similar_to",
+      "pattern": "binary search for insertion"
+    },
+    {
+      "number": 1351,
+      "title": "Count Negative Numbers in a Sorted Matrix",
+      "relation": "similar_to",
+      "pattern": "counting in sorted data"
+    }
+  ]
+}

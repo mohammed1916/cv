@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4039",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Modular exponentiation sums",
+      "text": "Sum of decoded values uses modular powers computed by fast exponentiation.",
+      "subpatterns": [
+        {
+          "name": "Fast power",
+          "text": "Square-and-multiply for large exponents."
+        }
+      ]
+    },
+    {
+      "name": "Digit decoding",
+      "text": "Each character maps to a number.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular sum",
+      "text": "Add results modulo the requirement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute powers directly",
+      "text": "Overflows."
+    },
+    {
+      "name": "Fast exponentiation",
+      "text": "Log per term."
+    }
+  ]
+}

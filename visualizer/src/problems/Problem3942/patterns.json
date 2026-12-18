@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3942",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sorting by adjacent swaps",
+      "text": "Sorting a permutation with operations that move elements is a BFS over arrangements or a cycle count.",
+      "subpatterns": [
+        {
+          "name": "Cycle decomposition",
+          "text": "Count cycles of the permutation to find the moves."
+        }
+      ]
+    },
+    {
+      "name": "Breadth-first search",
+      "text": "Small cases can be searched with BFS.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum moves",
+      "text": "Count moves per cycle.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "BFS over states",
+      "text": "Search arrangements; exponential."
+    },
+    {
+      "name": "Cycle counting",
+      "text": "Sum moves over cycles."
+    }
+  ]
+}

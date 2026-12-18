@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3860",
+  "similar": [
+    {
+      "number": 929,
+      "title": "Unique Email Addresses",
+      "relation": "similar_to",
+      "pattern": "normalising strings before comparing"
+    },
+    {
+      "number": 49,
+      "title": "Group Anagrams",
+      "relation": "similar_to",
+      "pattern": "grouping strings by a key"
+    },
+    {
+      "number": 890,
+      "title": "Find and Replace Pattern",
+      "relation": "similar_to",
+      "pattern": "matching strings by a pattern key"
+    }
+  ]
+}

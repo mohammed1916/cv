@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3993",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Alternating sequence maximum",
+      "text": "The maximum value of an alternating sequence comes from greedy choices of peaks and valleys.",
+      "subpatterns": [
+        {
+          "name": "Peak and valley",
+          "text": "Alternate taking maxima and minima."
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "text": "Walk the sequence applying the rule.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum tracking",
+      "text": "Accumulate the value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all alternations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy alternation",
+      "text": "Linear."
+    }
+  ]
+}

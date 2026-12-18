@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3917",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Parity counting",
+      "text": "Indices with opposite parity are counted by comparing the parity of each value to its neighbours.",
+      "subpatterns": [
+        {
+          "name": "Prefix parity counts",
+          "text": "Store running counts of each parity."
+        }
+      ]
+    },
+    {
+      "name": "Single pass",
+      "text": "One scan produces all counts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Index conditions",
+      "text": "The index parity and value parity are compared.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Nested scan",
+      "text": "Count per index; quadratic."
+    },
+    {
+      "name": "Running parity counts",
+      "text": "Track parities in one pass."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3851",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy under a limit",
+      "text": "Maximising requests while staying under the limit favours the cheapest requests first.",
+      "subpatterns": [
+        {
+          "name": "Sort by cost",
+          "text": "Sort requests and take them in order while the limit holds."
+        }
+      ]
+    },
+    {
+      "name": "Sliding window check",
+      "text": "Windows of time or positions bound how many requests can be taken.",
+      "subpatterns": []
+    },
+    {
+      "name": "Early stop",
+      "text": "Stop as soon as the next request breaks the limit.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Try every subset; exponential."
+    },
+    {
+      "name": "Greedy with window",
+      "text": "Take requests greedily while the window check holds."
+    }
+  ]
+}

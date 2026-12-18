@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3951",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy sorted allocation",
+      "text": "Minimum energy to keep brightness is met by using the cheapest sources first in sorted order.",
+      "subpatterns": [
+        {
+          "name": "Sort by cost",
+          "text": "Order sources by energy per unit."
+        }
+      ]
+    },
+    {
+      "name": "Prefix coverage",
+      "text": "Accumulate coverage until the requirement is met.",
+      "subpatterns": []
+    },
+    {
+      "name": "Early stop",
+      "text": "Stop once the target is reached.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sort and accumulate",
+      "text": "Greedy in sorted order."
+    }
+  ]
+}

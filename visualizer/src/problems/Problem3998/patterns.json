@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3998",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subsequence sort transform",
+      "text": "Transforming a binary string with subsequence sorts is greedy on positions of ones.",
+      "subpatterns": [
+        {
+          "name": "Prefix counts",
+          "text": "Use prefix sums of ones."
+        }
+      ]
+    },
+    {
+      "name": "Greedy choice",
+      "text": "Choose the best segment to sort.",
+      "subpatterns": []
+    },
+    {
+      "name": "Target string",
+      "text": "The result is a sorted target.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try sorts",
+      "text": "Expensive."
+    },
+    {
+      "name": "Prefix greedy",
+      "text": "Linear."
+    }
+  ]
+}

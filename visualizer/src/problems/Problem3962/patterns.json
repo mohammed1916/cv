@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3962",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subarray sum with swaps",
+      "text": "Swaps move values, so the best subarray is chosen greedily in sorted order.",
+      "subpatterns": [
+        {
+          "name": "Sorted values",
+          "text": "Take largest values first."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Prefix sums measure subarray totals.",
+      "subpatterns": []
+    },
+    {
+      "name": "Swap budget",
+      "text": "At most k swaps limit gains.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all swaps",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy with sorting",
+      "text": "Greedy by value."
+    }
+  ]
+}

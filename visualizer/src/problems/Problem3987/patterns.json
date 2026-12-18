@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3987",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum cost by greedy ordering",
+      "text": "Processing elements with costs is greedy by a sorted key.",
+      "subpatterns": [
+        {
+          "name": "Sort by cost",
+          "text": "Process cheaper items first."
+        }
+      ]
+    },
+    {
+      "name": "Accumulation",
+      "text": "Add the cost of each step.",
+      "subpatterns": []
+    },
+    {
+      "name": "Math check",
+      "text": "Use arithmetic to confirm totals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Sort and sum",
+      "text": "Greedy."
+    }
+  ]
+}

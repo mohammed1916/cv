@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3935",
+  "similar": [
+    {
+      "number": 215,
+      "title": "Kth Largest Element in an Array",
+      "relation": "similar_to",
+      "pattern": "k-th largest with heaps"
+    },
+    {
+      "number": 703,
+      "title": "Kth Largest Element in a Stream",
+      "relation": "similar_to",
+      "pattern": "k-th largest in a stream"
+    },
+    {
+      "number": 1046,
+      "title": "Last Stone Weight",
+      "relation": "similar_to",
+      "pattern": "sorted updates"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3930",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maintain a k-th largest",
+      "text": "Insertions change the k-th largest value, so a heap or sorted structure tracks it.",
+      "subpatterns": [
+        {
+          "name": "Min-heap of size k",
+          "text": "Keep the k largest values in a heap."
+        }
+      ]
+    },
+    {
+      "name": "Power updates",
+      "text": "Each insertion updates values by a power rule.",
+      "subpatterns": []
+    },
+    {
+      "name": "Simulation",
+      "text": "Apply the updates in the stated order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Resort after each insert",
+      "text": "Sort after every step; slow."
+    },
+    {
+      "name": "Heap of size k",
+      "text": "Maintain the k-th largest with a heap."
+    }
+  ]
+}

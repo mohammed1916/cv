@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3973",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Paths to an ancestor in a DAG",
+      "text": "Counting distinct gate paths to a common ancestor uses reachability and path counts.",
+      "subpatterns": [
+        {
+          "name": "Lowest common ancestor",
+          "text": "Find the ancestor shared by the paths."
+        }
+      ]
+    },
+    {
+      "name": "DP over topological order",
+      "text": "Path counts flow along edges.",
+      "subpatterns": []
+    },
+    {
+      "name": "Distinct paths",
+      "text": "Avoid double counting shared edges.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Path DP",
+      "text": "Propagate counts."
+    }
+  ]
+}

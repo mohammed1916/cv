@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4043",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Rotations with equal adjacent pairs",
+      "text": "Counting rotations with exactly k equal adjacent pairs uses cyclic counts of pairs.",
+      "subpatterns": [
+        {
+          "name": "Cyclic pair count",
+          "text": "Count adjacent equal pairs in each rotation."
+        }
+      ]
+    },
+    {
+      "name": "Simulation of rotations",
+      "text": "Rotate and count.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix trick",
+      "text": "Double the string to handle wrap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rotate and recount",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Doubled string counts",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3954",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Compatible numbers by bit patterns",
+      "text": "Compatibility depends on matching bits, so counting uses masks.",
+      "subpatterns": [
+        {
+          "name": "Mask matching",
+          "text": "Compare bits with AND and XOR."
+        }
+      ]
+    },
+    {
+      "name": "Range counting",
+      "text": "Count compatible numbers in a range.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic over ranges",
+      "text": "Sums use arithmetic series formulas.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each number",
+      "text": "Linear over the range."
+    },
+    {
+      "name": "Bitwise counting",
+      "text": "Count by bit positions."
+    }
+  ]
+}

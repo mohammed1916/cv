@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4008",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Binary search on minimum strength",
+      "text": "The minimum strength is the smallest value that passes a feasibility check, found by binary search.",
+      "subpatterns": [
+        {
+          "name": "Feasibility simulation",
+          "text": "Simulate defeats for a candidate strength."
+        }
+      ]
+    },
+    {
+      "name": "Monotone check",
+      "text": "Larger strength always passes if smaller does.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sorting monsters",
+      "text": "Fight the weakest first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each strength",
+      "text": "Linear search."
+    },
+    {
+      "name": "Binary search",
+      "text": "Logarithmic checks."
+    }
+  ]
+}

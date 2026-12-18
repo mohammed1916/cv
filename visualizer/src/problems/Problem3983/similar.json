@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3983",
+  "similar": [
+    {
+      "number": 300,
+      "title": "Longest Increasing Subsequence",
+      "relation": "similar_to",
+      "pattern": "longest increasing subsequence"
+    },
+    {
+      "number": 1143,
+      "title": "Longest Common Subsequence",
+      "relation": "similar_to",
+      "pattern": "longest common subsequence"
+    },
+    {
+      "number": 516,
+      "title": "Longest Palindromic Subsequence",
+      "relation": "similar_to",
+      "pattern": "subsequence with one change"
+    }
+  ]
+}

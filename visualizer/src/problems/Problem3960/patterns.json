@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3960",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sliding frequency balance",
+      "text": "Frequency balance over subarrays uses counts that update as the window slides.",
+      "subpatterns": [
+        {
+          "name": "Count balance",
+          "text": "Track the difference between counts."
+        }
+      ]
+    },
+    {
+      "name": "Hash tables",
+      "text": "Counts are stored in a map.",
+      "subpatterns": []
+    },
+    {
+      "name": "Window bounds",
+      "text": "Maintain the window as it moves.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount each window",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Incremental counts",
+      "text": "Linear sliding."
+    }
+  ]
+}

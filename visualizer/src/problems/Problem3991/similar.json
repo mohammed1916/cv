@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3991",
+  "similar": [
+    {
+      "number": 969,
+      "title": "Pancake Sorting",
+      "relation": "similar_to",
+      "pattern": "pancake sorting"
+    },
+    {
+      "number": 60,
+      "title": "Permutation Sequence",
+      "relation": "similar_to",
+      "pattern": "permutations"
+    },
+    {
+      "number": 780,
+      "title": "Reaching Points",
+      "relation": "similar_to",
+      "pattern": "sorting by operations"
+    }
+  ]
+}

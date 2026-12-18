@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3969",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subarrays with matching digit sums",
+      "text": "Matching digit sums use prefix sums of digit totals.",
+      "subpatterns": [
+        {
+          "name": "Digit sum per value",
+          "text": "Precompute digit sums."
+        }
+      ]
+    },
+    {
+      "name": "Prefix counting",
+      "text": "Count pairs of prefix values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash counts",
+      "text": "Store prefix frequencies.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix hash counts",
+      "text": "Linear."
+    }
+  ]
+}

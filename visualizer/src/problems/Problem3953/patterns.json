@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3953",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Coprime choices",
+      "text": "Elements must be coprime to combine, so gcd constraints restrict choices.",
+      "subpatterns": [
+        {
+          "name": "gcd check",
+          "text": "Test pairs with gcd equal one."
+        }
+      ]
+    },
+    {
+      "name": "Bitwise scoring",
+      "text": "Scores combine bit operations.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice",
+      "text": "Take the largest feasible element.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy with gcd",
+      "text": "Choose elements by value under coprime constraints."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3967",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subtree finish times",
+      "text": "Like the previous task, finish times come from subtree structure via depth-first search.",
+      "subpatterns": [
+        {
+          "name": "Combine children",
+          "text": "Take the maximum child time and add the node's work."
+        }
+      ]
+    },
+    {
+      "name": "Sorted processing",
+      "text": "Children may be processed in a chosen order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bottom-up values",
+      "text": "Values are finalised before parents use them.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per node",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Single traversal",
+      "text": "One bottom-up pass."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3983",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subsequence after one change",
+      "text": "One replacement changes the subsequence structure, so DP stores states with and without the change.",
+      "subpatterns": [
+        {
+          "name": "Two states",
+          "text": "Track whether the replacement was used."
+        }
+      ]
+    },
+    {
+      "name": "Prefix DP",
+      "text": "Build from the left.",
+      "subpatterns": []
+    },
+    {
+      "name": "Best length",
+      "text": "Keep the longest valid subsequence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each replacement",
+      "text": "Quadratic."
+    },
+    {
+      "name": "State DP",
+      "text": "Linear with two states."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3956",
+  "similar": [
+    {
+      "number": 1031,
+      "title": "Maximum Sum of Two Non-Overlapping Subarrays",
+      "relation": "similar_to",
+      "pattern": "maximum sum of two non-overlapping subarrays"
+    },
+    {
+      "number": 53,
+      "title": "Maximum Subarray",
+      "relation": "similar_to",
+      "pattern": "maximum subarray sum"
+    },
+    {
+      "number": 689,
+      "title": "Maximum Sum of 3 Non-Overlapping Subarrays",
+      "relation": "similar_to",
+      "pattern": "subarray sums with a count"
+    }
+  ]
+}

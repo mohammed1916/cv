@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4018",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Interaction cost over tree groups",
+      "text": "Costs between groups depend on subtree sizes, so counting uses subtree totals.",
+      "subpatterns": [
+        {
+          "name": "Subtree counts",
+          "text": "Count group members per subtree."
+        }
+      ]
+    },
+    {
+      "name": "Rooted DFS",
+      "text": "Compute counts bottom-up.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair contributions",
+      "text": "Each pair adds a cost.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Subtree aggregation",
+      "text": "Linear."
+    }
+  ]
+}

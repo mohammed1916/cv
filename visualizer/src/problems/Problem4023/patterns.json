@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4023",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Elevator interval DP",
+      "text": "Serving requests over intervals is interval DP with cost per range.",
+      "subpatterns": [
+        {
+          "name": "Interval states",
+          "text": "Store best cost per interval."
+        }
+      ]
+    },
+    {
+      "name": "Partition",
+      "text": "Split requests into groups.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum cost",
+      "text": "Take the best split.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try partitions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Interval DP",
+      "text": "Polynomial."
+    }
+  ]
+}

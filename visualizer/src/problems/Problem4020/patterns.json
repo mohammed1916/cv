@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4020",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Elevator requests with bitmasks",
+      "text": "Requests are served in order, and bits represent pending floors.",
+      "subpatterns": [
+        {
+          "name": "Bit set of pending requests",
+          "text": "Track requests as a bitmask."
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "text": "Move the elevator and clear served bits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count of moves",
+      "text": "Count movements.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate each request",
+      "text": "Simple."
+    },
+    {
+      "name": "Bit operations",
+      "text": "Fast."
+    }
+  ]
+}

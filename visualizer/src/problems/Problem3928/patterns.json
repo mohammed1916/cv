@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3928",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest path with purchase costs",
+      "text": "Buying apples at nodes adds cost along a graph, so shortest path with weights applies.",
+      "subpatterns": [
+        {
+          "name": "Dijkstra",
+          "text": "Track minimum cost to reach each node."
+        }
+      ]
+    },
+    {
+      "name": "Cost per edge",
+      "text": "Edges carry costs that compound.",
+      "subpatterns": []
+    },
+    {
+      "name": "Unreachable nodes",
+      "text": "Mark unreachable costs with a sentinel.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all routes",
+      "text": "Enumerate routes; exponential."
+    },
+    {
+      "name": "Dijkstra",
+      "text": "Heap-based shortest path."
+    }
+  ]
+}

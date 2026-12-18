@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4024",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Nearest available drone",
+      "text": "The nearest drone is found by comparing distances to each available drone.",
+      "subpatterns": [
+        {
+          "name": "Distance metric",
+          "text": "Use the problem's distance measure."
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "text": "Update availability over time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Tie breaking",
+      "text": "Ties follow the stated rule.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all drones",
+      "text": "Linear per request."
+    },
+    {
+      "name": "Heap of available drones",
+      "text": "Log per request."
+    }
+  ]
+}

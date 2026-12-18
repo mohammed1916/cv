@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4042",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "K-unique subarrays with bits",
+      "text": "Windows with bounded distinct values use a sliding window and bit flags for presence.",
+      "subpatterns": [
+        {
+          "name": "Bit flags",
+          "text": "Track distinct values with masks."
+        }
+      ]
+    },
+    {
+      "name": "Window shrink",
+      "text": "Shrink to restore the limit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count",
+      "text": "Add window counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Window with bit flags",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3973",
+  "similar": [
+    {
+      "number": 236,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "relation": "similar_to",
+      "pattern": "lowest common ancestor"
+    },
+    {
+      "number": 1257,
+      "title": "Smallest Common Region",
+      "relation": "similar_to",
+      "pattern": "paths in a DAG"
+    },
+    {
+      "number": 207,
+      "title": "Course Schedule",
+      "relation": "similar_to",
+      "pattern": "directed graph reachability"
+    }
+  ]
+}

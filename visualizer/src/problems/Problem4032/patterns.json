@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4032",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest subarray with prime factor limit",
+      "text": "The constraint on distinct prime factors is tracked with a sliding window and factor counts.",
+      "subpatterns": [
+        {
+          "name": "Factor counts per value",
+          "text": "Precompute prime factors of each value."
+        }
+      ]
+    },
+    {
+      "name": "Window shrink",
+      "text": "Shrink when the limit is exceeded.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum length",
+      "text": "Record the longest valid window.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Linear."
+    }
+  ]
+}

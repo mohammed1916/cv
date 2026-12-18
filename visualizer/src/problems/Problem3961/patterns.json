@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3961",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy maximisation of ratings",
+      "text": "Maximum sum of device ratings is achieved by pairing or choosing greedily.",
+      "subpatterns": [
+        {
+          "name": "Sort and pair",
+          "text": "Pair largest with smallest."
+        }
+      ]
+    },
+    {
+      "name": "Selection under limit",
+      "text": "Only a fixed number can be chosen.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum tracking",
+      "text": "Accumulate chosen ratings.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try selections",
+      "text": "Exponential."
+    },
+    {
+      "name": "Sort and greedy",
+      "text": "Linear after sorting."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4050",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum days to score exactly N points",
+      "text": "Scoring exactly N is a coin-style DP over days and point values.",
+      "subpatterns": [
+        {
+          "name": "Exact sum table",
+          "text": "Store minimum days per exact score."
+        }
+      ]
+    },
+    {
+      "name": "Unbounded choices",
+      "text": "Each day gives a fixed point option.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum count",
+      "text": "Track the least days.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all combinations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Coin DP",
+      "text": "Linear in N times options."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3893",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Interval overlap grouping",
+      "text": "A team is a set of intervals that all overlap, which is a clique check on intervals.",
+      "subpatterns": [
+        {
+          "name": "Sweep with overlap count",
+          "text": "Sort endpoints and track active intervals."
+        }
+      ]
+    },
+    {
+      "name": "Maximum active count",
+      "text": "The largest team is the peak number of overlapping intervals.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy sorting",
+      "text": "Sorting by start gives a sweep order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Check every pair of intervals; quadratic."
+    },
+    {
+      "name": "Sweep line",
+      "text": "Track the peak overlap in one sorted pass."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3846",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Distance on a keyboard path",
+      "text": "Typing with one finger costs the distance moved between consecutive letters, a sum over adjacent pairs.",
+      "subpatterns": [
+        {
+          "name": "Position lookup",
+          "text": "Map each letter to its grid coordinates."
+        }
+      ]
+    },
+    {
+      "name": "Accumulate moves",
+      "text": "Add each step's distance to a running total.",
+      "subpatterns": []
+    },
+    {
+      "name": "Start position",
+      "text": "The finger starts at a fixed position, so the first move counts too.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute positions",
+      "text": "Look up coordinates repeatedly; fine for small input."
+    },
+    {
+      "name": "Single pass",
+      "text": "Track the current position while accumulating distance."
+    }
+  ]
+}

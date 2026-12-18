@@ -13,12 +13,6 @@
       "title": "Calculate Money in Leetcode Bank",
       "relation": "similar_to",
       "pattern": "counting operations until a state settles"
-    },
-    {
-      "number": 2037,
-      "title": "Minimum Number of Moves to Seat Everyone",
-      "relation": "similar_to",
-      "pattern": "sequential swaps over an array"
     }
   ]
 }

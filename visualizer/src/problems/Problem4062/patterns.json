@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4062",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Constructive transform by pairs",
+      "text": "Transforming an array by pair operations is a constructive argument about invariants.",
+      "subpatterns": [
+        {
+          "name": "Invariant",
+          "text": "Find a quantity that pair operations preserve."
+        }
+      ]
+    },
+    {
+      "name": "Divisibility",
+      "text": "Use modular facts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Construction",
+      "text": "Build the target step by step.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search operations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Invariant construction",
+      "text": "Direct."
+    }
+  ]
+}

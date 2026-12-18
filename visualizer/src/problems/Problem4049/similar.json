@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4049",
+  "similar": [
+    {
+      "number": 4048,
+      "title": "Count Values With Equally Spaced Occurrences I",
+      "relation": "variation_of",
+      "pattern": "the first version of the same spacing problem"
+    },
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "hash positions"
+    },
+    {
+      "number": 217,
+      "title": "Contains Duplicate",
+      "relation": "similar_to",
+      "pattern": "frequency counting"
+    }
+  ]
+}

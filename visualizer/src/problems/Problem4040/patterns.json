@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4040",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subset sum with minimum operations",
+      "text": "Forming a target subset sum with operations is DP over achievable sums with a count.",
+      "subpatterns": [
+        {
+          "name": "Bit DP on sums",
+          "text": "Store reachable sums as bits."
+        }
+      ]
+    },
+    {
+      "name": "Bit operations",
+      "text": "Reachability uses bit shifts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum count",
+      "text": "Track the least operations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bitset DP",
+      "text": "Polynomial."
+    }
+  ]
+}

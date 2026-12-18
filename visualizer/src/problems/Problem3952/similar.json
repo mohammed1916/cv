@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3952",
+  "similar": [
+    {
+      "number": 198,
+      "title": "House Robber",
+      "relation": "similar_to",
+      "pattern": "take-or-skip dynamic programming"
+    },
+    {
+      "number": 1049,
+      "title": "Last Stone Weight II",
+      "relation": "similar_to",
+      "pattern": "maximum sum with constraints"
+    },
+    {
+      "number": 152,
+      "title": "Maximum Product Subarray",
+      "relation": "similar_to",
+      "pattern": "best product over positions"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4048",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Values with equally spaced occurrences",
+      "text": "Values whose occurrences are equally spaced are found by recording positions per value.",
+      "subpatterns": [
+        {
+          "name": "Position lists",
+          "text": "Store positions per value."
+        }
+      ]
+    },
+    {
+      "name": "Spacing check",
+      "text": "Compare consecutive gaps.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count",
+      "text": "Count qualifying values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each value by scanning",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Position map",
+      "text": "Linear."
+    }
+  ]
+}

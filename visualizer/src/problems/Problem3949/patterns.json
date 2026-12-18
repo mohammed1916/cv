@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3949",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree inversion sums",
+      "text": "Inversions in a tree affect subtrees, so tree DP tracks an inversion parity per node.",
+      "subpatterns": [
+        {
+          "name": "Two states",
+          "text": "Track the value with and without inversion at each node."
+        }
+      ]
+    },
+    {
+      "name": "Rooted traversal",
+      "text": "Children are processed before parents.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum optimisation",
+      "text": "Keep the best total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets of nodes",
+      "text": "Exponential."
+    },
+    {
+      "name": "Tree DP",
+      "text": "Two states per node."
+    }
+  ]
+}

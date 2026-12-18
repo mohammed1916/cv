@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4069",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Stock trading with cooldown",
+      "text": "Cooldown after selling is a state machine over buying, holding and cooling states.",
+      "subpatterns": [
+        {
+          "name": "State machine",
+          "text": "Track held, sold and rest states."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming",
+      "text": "Best profit per state.",
+      "subpatterns": []
+    },
+    {
+      "name": "Transitions",
+      "text": "Each day moves between states.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all trades",
+      "text": "Exponential."
+    },
+    {
+      "name": "State DP",
+      "text": "Linear."
+    }
+  ]
+}

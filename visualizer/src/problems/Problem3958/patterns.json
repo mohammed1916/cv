@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3958",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Splitting into ones by DP",
+      "text": "Minimum cost to split into ones is DP over the value with a cost per split.",
+      "subpatterns": [
+        {
+          "name": "Split recurrence",
+          "text": "Each value splits into two parts."
+        }
+      ]
+    },
+    {
+      "name": "Math structure",
+      "text": "Costs depend on the value's factorisation.",
+      "subpatterns": []
+    },
+    {
+      "name": "Table fill",
+      "text": "Fill from small values upward.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recursive split",
+      "text": "Repeated subproblems; slow."
+    },
+    {
+      "name": "Table DP",
+      "text": "Bottom-up table."
+    }
+  ]
+}

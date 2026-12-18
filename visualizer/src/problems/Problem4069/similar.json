@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4069",
+  "similar": [
+    {
+      "number": 309,
+      "title": "Best Time to Buy and Sell Stock with Cooldown",
+      "relation": "similar_to",
+      "pattern": "cooldown stock trading"
+    },
+    {
+      "number": 122,
+      "title": "Best Time to Buy and Sell Stock II",
+      "relation": "similar_to",
+      "pattern": "stock trading with transactions"
+    },
+    {
+      "number": 714,
+      "title": "Best Time to Buy and Sell Stock with Transaction Fee",
+      "relation": "similar_to",
+      "pattern": "stock trading with fees"
+    }
+  ]
+}

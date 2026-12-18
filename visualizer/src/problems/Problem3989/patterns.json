@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3989",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum consistent columns",
+      "text": "Columns that stay consistent across rows are found by comparing values row by row.",
+      "subpatterns": [
+        {
+          "name": "Column signature",
+          "text": "Compare columns as signatures."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming over columns",
+      "text": "Choose a consistent subset.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count result",
+      "text": "Return the largest count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all column sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Column DP",
+      "text": "Polynomial."
+    }
+  ]
+}

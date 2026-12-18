@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3936",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Two pointers for zeros",
+      "text": "Non-zero elements keep relative order while zeros move to the end, so two pointers fit.",
+      "subpatterns": [
+        {
+          "name": "Stable partition",
+          "text": "Move non-zeros forward and count swaps needed."
+        }
+      ]
+    },
+    {
+      "name": "Swap count",
+      "text": "Minimum swaps equals the number of zeros moved past non-zeros.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice",
+      "text": "Each zero is moved once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Bubble zeros",
+      "text": "Swap adjacent pairs repeatedly; quadratic."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Count swaps in one pass."
+    }
+  ]
+}

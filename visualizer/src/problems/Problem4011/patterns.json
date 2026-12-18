@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4011",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Even odd ratio subarrays",
+      "text": "Subarrays with a ratio condition are counted from prefix counts of even and odd values.",
+      "subpatterns": [
+        {
+          "name": "Prefix balance",
+          "text": "Track the difference of parity counts."
+        }
+      ]
+    },
+    {
+      "name": "Hash counting",
+      "text": "Count matching prefix balances.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting subarrays",
+      "text": "Each matching pair is one subarray.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix balance counts",
+      "text": "Linear."
+    }
+  ]
+}

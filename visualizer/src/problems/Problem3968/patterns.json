@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3968",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum distance by moves",
+      "text": "Manhattan distance after moves is tracked as the coordinates change.",
+      "subpatterns": [
+        {
+          "name": "Position tracking",
+          "text": "Update coordinates step by step."
+        }
+      ]
+    },
+    {
+      "name": "Max tracking",
+      "text": "Keep the largest distance seen.",
+      "subpatterns": []
+    },
+    {
+      "name": "Direction parsing",
+      "text": "Map each character to a move.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compute distance per step",
+      "text": "Linear work; direct."
+    },
+    {
+      "name": "Track max once",
+      "text": "Single pass."
+    }
+  ]
+}

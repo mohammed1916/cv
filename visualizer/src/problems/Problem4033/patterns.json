@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4033",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "K-unique subarrays by counting",
+      "text": "Subarrays where each value appears a bounded number of times are counted with a window.",
+      "subpatterns": [
+        {
+          "name": "Count per value",
+          "text": "Track counts in a map."
+        }
+      ]
+    },
+    {
+      "name": "Window check",
+      "text": "Grow and shrink the window.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count result",
+      "text": "Add the valid lengths.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Window with counts",
+      "text": "Linear."
+    }
+  ]
+}

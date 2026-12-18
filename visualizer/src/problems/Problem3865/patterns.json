@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3865",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Block reversal",
+      "text": "Reversing consecutive blocks of size k is index arithmetic over fixed chunks.",
+      "subpatterns": [
+        {
+          "name": "Two pointers inside a block",
+          "text": "Swap ends of each block toward the middle."
+        }
+      ]
+    },
+    {
+      "name": "Chunk iteration",
+      "text": "Walk the array in steps of k.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leftover block",
+      "text": "A final partial block is handled by its own bounds.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Copy blocks",
+      "text": "Build a new array per block; extra memory."
+    },
+    {
+      "name": "In-place two pointers",
+      "text": "Reverse each block in place."
+    }
+  ]
+}

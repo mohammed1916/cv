@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3956",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Choose non-overlapping subarrays",
+      "text": "Sum of M non-overlapping subarrays is DP over count and position.",
+      "subpatterns": [
+        {
+          "name": "Count dimension",
+          "text": "Track how many subarrays are chosen."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Subarray sums come from prefix sums.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy choice",
+      "text": "The best subarrays are chosen in order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subarrays",
+      "text": "Expensive."
+    },
+    {
+      "name": "Two dimensional DP",
+      "text": "Over position and count."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4012",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Queue simulation of tasks",
+      "text": "Tasks are processed in shifts, which a queue simulation tracks.",
+      "subpatterns": [
+        {
+          "name": "Shift updates",
+          "text": "Each shift removes or adds tasks."
+        }
+      ]
+    },
+    {
+      "name": "Counting unfinished",
+      "text": "Count tasks left after each shift.",
+      "subpatterns": []
+    },
+    {
+      "name": "Order of events",
+      "text": "Process events in the stated order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild per shift",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Queue update",
+      "text": "Incremental."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3940",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Binary search with bit tricks",
+      "text": "Keeping at most a limit of occurrences in a sorted array is a binary search over positions.",
+      "subpatterns": [
+        {
+          "name": "Bit-level search",
+          "text": "Use bit operations to test candidate positions."
+        }
+      ]
+    },
+    {
+      "name": "Sorted structure",
+      "text": "Sorted arrays allow searching for the boundary of each value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count occurrences",
+      "text": "Counts come from the two boundaries.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan all values",
+      "text": "Count each value linearly."
+    },
+    {
+      "name": "Binary search boundaries",
+      "text": "Find first and last positions directly."
+    }
+  ]
+}

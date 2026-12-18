@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4061",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Queen moves on a grid",
+      "text": "Queen moves combine rook and bishop directions, so shortest moves are a breadth-first search.",
+      "subpatterns": [
+        {
+          "name": "Eight directions",
+          "text": "Expand in all straight and diagonal directions."
+        }
+      ]
+    },
+    {
+      "name": "Geometry",
+      "text": "Target lines define reachable cells.",
+      "subpatterns": []
+    },
+    {
+      "name": "Level search",
+      "text": "Count moves by levels.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try move sequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "BFS",
+      "text": "Linear in cells."
+    }
+  ]
+}

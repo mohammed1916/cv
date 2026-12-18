@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4019",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Merging close characters",
+      "text": "Characters closer than a limit are merged, which a stack or scan handles.",
+      "subpatterns": [
+        {
+          "name": "Distance check",
+          "text": "Compare with the last kept position."
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "text": "Apply merges in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output",
+      "text": "Build the result string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Repeated merges",
+      "text": "Repeated scanning."
+    },
+    {
+      "name": "Single scan",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4053",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Palindromic elements by operations",
+      "text": "Making every element palindromic relates each value to its digits and a binary search on a target.",
+      "subpatterns": [
+        {
+          "name": "Binary search on target",
+          "text": "Search the value of the palindrome."
+        }
+      ]
+    },
+    {
+      "name": "Digit palindromes",
+      "text": "Palindrome checks on digits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Cost sum",
+      "text": "Sum the operation costs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each target",
+      "text": "Slow."
+    },
+    {
+      "name": "Binary search",
+      "text": "Log."
+    }
+  ]
+}

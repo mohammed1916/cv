@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3998",
+  "similar": [
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "string operations"
+    },
+    {
+      "number": 921,
+      "title": "Minimum Add to Make Parentheses Valid",
+      "relation": "similar_to",
+      "pattern": "binary string transforms"
+    },
+    {
+      "number": 1758,
+      "title": "Minimum Changes To Make Alternating Binary String",
+      "relation": "similar_to",
+      "pattern": "binary string changes"
+    }
+  ]
+}

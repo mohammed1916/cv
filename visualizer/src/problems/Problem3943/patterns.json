@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3943",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Pair counting after increment",
+      "text": "Increments change which pairs match, so counts are updated per change.",
+      "subpatterns": [
+        {
+          "name": "Frequency map",
+          "text": "Track counts of each value."
+        }
+      ]
+    },
+    {
+      "name": "Delta updates",
+      "text": "Each increment changes only some counts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair formula",
+      "text": "Pairs from counts use combinations.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount all pairs",
+      "text": "Recount after each change."
+    },
+    {
+      "name": "Incremental counts",
+      "text": "Apply the delta to the pair count."
+    }
+  ]
+}

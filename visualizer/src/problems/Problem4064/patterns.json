@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4064",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest divisible subarray, larger input",
+      "text": "Like the first version, prefix remainders with one negation allowed, now at larger scale.",
+      "subpatterns": [
+        {
+          "name": "Remainder first index",
+          "text": "Record first positions per remainder."
+        }
+      ]
+    },
+    {
+      "name": "State with negation",
+      "text": "Track whether the negation was used.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum",
+      "text": "Keep the longest span.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quadratic check",
+      "text": "Too slow."
+    },
+    {
+      "name": "Remainder map",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4006",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting valid prefixes",
+      "text": "Prefixes that satisfy a rule are counted by scanning with running counts.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums",
+          "text": "Store running totals of counts."
+        }
+      ]
+    },
+    {
+      "name": "Count per prefix",
+      "text": "Each prefix contributes one count when valid.",
+      "subpatterns": []
+    },
+    {
+      "name": "Frequency",
+      "text": "Track character frequencies.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recheck each prefix",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Running counts",
+      "text": "Linear."
+    }
+  ]
+}

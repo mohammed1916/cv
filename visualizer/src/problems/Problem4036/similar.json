@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4036",
+  "similar": [
+    {
+      "number": 1081,
+      "title": "Smallest Subsequence of Distinct Characters",
+      "relation": "similar_to",
+      "pattern": "lexicographic choices"
+    },
+    {
+      "number": 925,
+      "title": "Long Pressed Name",
+      "relation": "similar_to",
+      "pattern": "lexicographic greedy"
+    },
+    {
+      "number": 767,
+      "title": "Reorganize String",
+      "relation": "similar_to",
+      "pattern": "string greedy"
+    }
+  ]
+}

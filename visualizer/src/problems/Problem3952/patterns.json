@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3952",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subarray DP with covered indices",
+      "text": "Covered indices form a set chosen across the string, which DP over positions handles.",
+      "subpatterns": [
+        {
+          "name": "Take or skip index",
+          "text": "Each index is taken or skipped with a value."
+        }
+      ]
+    },
+    {
+      "name": "Prefix states",
+      "text": "Keep the best value so far.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum total",
+      "text": "The answer is the best total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Position DP",
+      "text": "Linear with two states."
+    }
+  ]
+}

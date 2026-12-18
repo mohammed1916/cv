@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3977",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest path with a power budget",
+      "text": "The power limit adds a dimension to the search state.",
+      "subpatterns": [
+        {
+          "name": "Power as state",
+          "text": "Track remaining power per node."
+        }
+      ]
+    },
+    {
+      "name": "Priority search",
+      "text": "A heap orders states by time.",
+      "subpatterns": []
+    },
+    {
+      "name": "Target check",
+      "text": "Stop when the target is reached.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate routes",
+      "text": "Exponential."
+    },
+    {
+      "name": "Dijkstra over power states",
+      "text": "Heap search."
+    }
+  ]
+}

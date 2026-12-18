@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4058",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Pulse value after one rotation",
+      "text": "A single subarray rotation changes the pulse value, which prefix sums and DP track.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums",
+          "text": "Compute totals before and after the rotation."
+        }
+      ]
+    },
+    {
+      "name": "Best split",
+      "text": "Choose the rotation point maximising the value.",
+      "subpatterns": []
+    },
+    {
+      "name": "DP state",
+      "text": "Track whether the rotation has been used.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all rotations",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix DP",
+      "text": "Linear."
+    }
+  ]
+}

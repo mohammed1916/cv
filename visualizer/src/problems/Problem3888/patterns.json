@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3888",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum moves to equalise",
+      "text": "Making all grid values equal requires a common target, and the cost is a sum of distances to it.",
+      "subpatterns": [
+        {
+          "name": "Median target",
+          "text": "The cost is minimised at the median of the values."
+        }
+      ]
+    },
+    {
+      "name": "Divisibility feasibility",
+      "text": "All values must share a remainder modulo the step size, or the task is impossible.",
+      "subpatterns": []
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Prefix sums give the cost of shifting ranges quickly.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every target",
+      "text": "Test each target value; slower."
+    },
+    {
+      "name": "Median with feasibility",
+      "text": "Check the remainder condition, then use the median target."
+    }
+  ]
+}

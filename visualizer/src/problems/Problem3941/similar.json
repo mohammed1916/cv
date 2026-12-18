@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3941",
+  "similar": [
+    {
+      "number": 678,
+      "title": "Valid Parenthesis String",
+      "relation": "similar_to",
+      "pattern": "string validity rules"
+    },
+    {
+      "number": 420,
+      "title": "Strong Password Checker",
+      "relation": "similar_to",
+      "pattern": "strong password requirements"
+    },
+    {
+      "number": 20,
+      "title": "Valid Parentheses",
+      "relation": "similar_to",
+      "pattern": "rule checking in strings"
+    }
+  ]
+}

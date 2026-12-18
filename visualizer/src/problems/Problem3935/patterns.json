@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3935",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Heap-based update",
+      "text": "Insertions move the k-th largest, so a heap tracks the boundary.",
+      "subpatterns": [
+        {
+          "name": "Size-k heap",
+          "text": "Maintain k entries."
+        }
+      ]
+    },
+    {
+      "name": "Power rule",
+      "text": "Updates depend on powers of values.",
+      "subpatterns": []
+    },
+    {
+      "name": "Simulation order",
+      "text": "Apply each step in sequence.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Full sort each step",
+      "text": "Sort after each insert."
+    },
+    {
+      "name": "Heap",
+      "text": "Track the boundary incrementally."
+    }
+  ]
+}

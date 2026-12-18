@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4063",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest divisible subarray with a negation",
+      "text": "A subarray sum divisible by k, with at most one negation, uses prefix remainders with a flag.",
+      "subpatterns": [
+        {
+          "name": "Prefix remainder map",
+          "text": "Store first index per remainder."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming state",
+      "text": "Track whether the negation was used.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum length",
+      "text": "Keep the longest valid span.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Remainder map with flag",
+      "text": "Linear."
+    }
+  ]
+}

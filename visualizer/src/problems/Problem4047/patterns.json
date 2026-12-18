@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4047",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "XOR zero with operations",
+      "text": "Making the XOR of all elements zero needs bit-level reasoning about each position.",
+      "subpatterns": [
+        {
+          "name": "Bit counts",
+          "text": "Count set bits per position."
+        }
+      ]
+    },
+    {
+      "name": "Minimum operations",
+      "text": "Choose operations that flip the most bits.",
+      "subpatterns": []
+    },
+    {
+      "name": "Search",
+      "text": "Breadth-first search over small states.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all operations",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bit counting",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3976",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum subarray sum with multiplier",
+      "text": "A multiplier changes subarray sums, so DP tracks the best sum with and without applying it.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums",
+          "text": "Prefix sums give subarray totals."
+        }
+      ]
+    },
+    {
+      "name": "Kadane style DP",
+      "text": "Extend or restart the subarray.",
+      "subpatterns": []
+    },
+    {
+      "name": "Best state",
+      "text": "Keep the best value per state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Kadane with state",
+      "text": "Linear."
+    }
+  ]
+}

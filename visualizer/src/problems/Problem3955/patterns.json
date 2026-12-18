@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3955",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Binary strings under cost limit",
+      "text": "Counting valid strings with a cost limit is DP over position and accumulated cost.",
+      "subpatterns": [
+        {
+          "name": "Cost state",
+          "text": "Track total cost as a state."
+        }
+      ]
+    },
+    {
+      "name": "Recurrence",
+      "text": "Each position extends shorter strings.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular counting",
+      "text": "Results may need reduction.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate strings",
+      "text": "Exponential."
+    },
+    {
+      "name": "Cost DP",
+      "text": "Table over length and cost."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4045",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Robot groups by sorting",
+      "text": "Groups of robots are formed by sorting and grouping adjacent values under a rule.",
+      "subpatterns": [
+        {
+          "name": "Sorted groups",
+          "text": "Scan sorted values for group boundaries."
+        }
+      ]
+    },
+    {
+      "name": "Math condition",
+      "text": "Group membership uses divisibility or sums.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count groups",
+      "text": "Report the number of groups.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort and scan",
+      "text": "Linear after sorting."
+    }
+  ]
+}

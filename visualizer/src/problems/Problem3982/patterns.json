@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3982",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy digit range",
+      "text": "Maximum digit range is chosen greedily over integers in the range.",
+      "subpatterns": [
+        {
+          "name": "Digit maxima",
+          "text": "Track largest and smallest digits."
+        }
+      ]
+    },
+    {
+      "name": "Sum over chosen values",
+      "text": "Sum the chosen integers.",
+      "subpatterns": []
+    },
+    {
+      "name": "Math formulas",
+      "text": "Use arithmetic series for sums.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each integer",
+      "text": "Linear."
+    },
+    {
+      "name": "Formula with greedy choice",
+      "text": "Direct."
+    }
+  ]
+}

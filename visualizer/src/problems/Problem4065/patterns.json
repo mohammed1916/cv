@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4065",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Rearranging by removing distinct values",
+      "text": "Distinct values are removed in rounds, which a counting and sorting simulation handles.",
+      "subpatterns": [
+        {
+          "name": "Frequency rounds",
+          "text": "Remove one copy of each distinct value per round."
+        }
+      ]
+    },
+    {
+      "name": "Sorting",
+      "text": "Order by frequency or value.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output",
+      "text": "Return the arranged array.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate removals one by one",
+      "text": "Slow."
+    },
+    {
+      "name": "Counting rounds",
+      "text": "Efficient."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4067",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Longest subarray with restricted pair sums",
+      "text": "Restricting pair sums forbids certain adjacent pairs, so a DP tracks the last value.",
+      "subpatterns": [
+        {
+          "name": "Last value state",
+          "text": "Track the last element used."
+        }
+      ]
+    },
+    {
+      "name": "Window of valid pairs",
+      "text": "Valid runs form windows.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum length",
+      "text": "Record the best length.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Quadratic."
+    },
+    {
+      "name": "DP on last element",
+      "text": "Linear."
+    }
+  ]
+}

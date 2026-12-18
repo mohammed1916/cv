@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3997",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Dominant nodes in a tree",
+      "text": "A node is dominant when a condition on its subtree holds, checked by tree DP.",
+      "subpatterns": [
+        {
+          "name": "Subtree values",
+          "text": "Compute subtree summaries."
+        }
+      ]
+    },
+    {
+      "name": "Rooted traversal",
+      "text": "Children first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count result",
+      "text": "Count nodes meeting the rule.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each subtree",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Single DFS",
+      "text": "Linear."
+    }
+  ]
+}

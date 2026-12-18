@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4007",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Widest fence by sorting and counting",
+      "text": "The widest fence is the largest gap among sorted values, found by sorting then scanning.",
+      "subpatterns": [
+        {
+          "name": "Gap computation",
+          "text": "Difference between adjacent sorted values."
+        }
+      ]
+    },
+    {
+      "name": "Frequency",
+      "text": "Counts decide ties.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum tracking",
+      "text": "Keep the best gap.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise differences",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sort and scan",
+      "text": "Linear after sorting."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4071",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Dialling with prefix sums",
+      "text": "Like the first version, circular distances summed by prefix totals over a longer input.",
+      "subpatterns": [
+        {
+          "name": "Prefix totals",
+          "text": "Accumulate costs with prefix sums."
+        }
+      ]
+    },
+    {
+      "name": "Circular distance",
+      "text": "Use the shorter direction.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum",
+      "text": "Add the costs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute costs",
+      "text": "Slow."
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Linear."
+    }
+  ]
+}

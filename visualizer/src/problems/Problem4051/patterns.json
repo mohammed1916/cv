@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4051",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Subarrays with distant sums",
+      "text": "Sums far apart are counted with prefix sums and sorted search.",
+      "subpatterns": [
+        {
+          "name": "Sorted prefixes",
+          "text": "Keep prefix sums sorted for binary search."
+        }
+      ]
+    },
+    {
+      "name": "Binary search",
+      "text": "Count prefixes in a range.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting",
+      "text": "Each valid pair is one subarray.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All subarrays",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sorted prefix search",
+      "text": "n log n."
+    }
+  ]
+}

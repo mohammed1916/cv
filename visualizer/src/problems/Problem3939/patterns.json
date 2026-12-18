@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3939",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree subsets without adjacency",
+      "text": "Choosing nodes with no parent-child pair is a tree DP with a take or skip state.",
+      "subpatterns": [
+        {
+          "name": "Take or skip per node",
+          "text": "Track the best count with and without the node."
+        }
+      ]
+    },
+    {
+      "name": "Backtracking",
+      "text": "Enumerating subsets is possible for small trees.",
+      "subpatterns": []
+    },
+    {
+      "name": "Rooted order",
+      "text": "Process children before parents.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsets",
+      "text": "Try all subsets; exponential."
+    },
+    {
+      "name": "Tree DP",
+      "text": "Combine child results with two states."
+    }
+  ]
+}

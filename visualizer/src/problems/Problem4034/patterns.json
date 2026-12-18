@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4034",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Bishop moves on a matrix",
+      "text": "Bishops move diagonally, so the shortest path is a breadth-first search over cells.",
+      "subpatterns": [
+        {
+          "name": "Diagonal moves",
+          "text": "Expand along the four diagonals."
+        }
+      ]
+    },
+    {
+      "name": "Level search",
+      "text": "Each level is one more move.",
+      "subpatterns": []
+    },
+    {
+      "name": "Target check",
+      "text": "Stop when the target is reached.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try move sequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "BFS",
+      "text": "Linear in cells."
+    }
+  ]
+}

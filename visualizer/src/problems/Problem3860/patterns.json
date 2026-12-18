@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3860",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Group by normalised key",
+      "text": "Emails that map to the same canonical form belong to one group, so a normalising key groups them.",
+      "subpatterns": [
+        {
+          "name": "Canonical form",
+          "text": "Remove dots and drop suffixes after the plus sign before comparing."
+        }
+      ]
+    },
+    {
+      "name": "Hash grouping",
+      "text": "A hash map collects each group in one pass.",
+      "subpatterns": []
+    },
+    {
+      "name": "Group output",
+      "text": "Report groups that have more than one member.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Compare every pair of emails; quadratic."
+    },
+    {
+      "name": "Canonical key map",
+      "text": "Map each email to its key and group."
+    }
+  ]
+}

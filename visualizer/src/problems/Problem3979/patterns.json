@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3979",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum pair with a prefix maximum",
+      "text": "A valid pair uses prefix maxima to find the best partner for each index.",
+      "subpatterns": [
+        {
+          "name": "Prefix maximum array",
+          "text": "Store the best value to the left."
+        }
+      ]
+    },
+    {
+      "name": "Single scan",
+      "text": "One pass computes prefix maxima.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair sum",
+      "text": "Maximise the pair sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Prefix maxima",
+      "text": "Linear."
+    }
+  ]
+}

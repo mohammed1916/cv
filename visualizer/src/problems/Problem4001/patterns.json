@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4001",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Aggregating two series by time",
+      "text": "Two time series are joined on time and aggregated per period.",
+      "subpatterns": [
+        {
+          "name": "Time alignment",
+          "text": "Match timestamps across the two series."
+        }
+      ]
+    },
+    {
+      "name": "Group aggregate",
+      "text": "Sum or average per bucket.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output ordering",
+      "text": "Sort by time.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise matching",
+      "text": "Slow."
+    },
+    {
+      "name": "Join and aggregate",
+      "text": "Direct."
+    }
+  ]
+}

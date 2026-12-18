@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4003",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Alternating grid path with greedy choice",
+      "text": "Costs on alternating directions follow the shortest-path pattern with a greedy choice of direction.",
+      "subpatterns": [
+        {
+          "name": "Direction state",
+          "text": "Track the next required direction."
+        }
+      ]
+    },
+    {
+      "name": "Priority search",
+      "text": "Explore cheapest states first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundaries",
+      "text": "Stay inside the grid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Dijkstra with direction",
+      "text": "Heap search."
+    }
+  ]
+}

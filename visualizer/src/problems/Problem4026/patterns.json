@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4026",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Maximum gap between stations",
+      "text": "The largest gap between stations is found by scanning adjacent pairs and tracking the maximum.",
+      "subpatterns": [
+        {
+          "name": "Two pointers",
+          "text": "Compare the ends of a segment."
+        }
+      ]
+    },
+    {
+      "name": "Greedy",
+      "text": "Choose the best split.",
+      "subpatterns": []
+    },
+    {
+      "name": "String positions",
+      "text": "Positions are read from the string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "All pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Scan with max",
+      "text": "Linear."
+    }
+  ]
+}

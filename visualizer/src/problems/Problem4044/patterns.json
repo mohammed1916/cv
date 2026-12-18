@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4044",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Good cyclic rotations by window",
+      "text": "Rotations that satisfy a rule are counted with a sliding window over the doubled array.",
+      "subpatterns": [
+        {
+          "name": "Doubled array",
+          "text": "Handle the cycle by doubling."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Window sums come from prefixes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count",
+      "text": "Count valid windows.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each rotation",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sliding window",
+      "text": "Linear."
+    }
+  ]
+}

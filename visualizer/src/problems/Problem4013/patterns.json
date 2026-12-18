@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4013",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Even odd ratio subarrays, larger input",
+      "text": "The larger version uses the same prefix balance idea with a faster counting structure.",
+      "subpatterns": [
+        {
+          "name": "Balance buckets",
+          "text": "Count balances with a map or array."
+        }
+      ]
+    },
+    {
+      "name": "Prefix sums",
+      "text": "Prefix values give subarray tests.",
+      "subpatterns": []
+    },
+    {
+      "name": "Linear scan",
+      "text": "One pass for all counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Quadratic counting",
+      "text": "Too slow for large inputs."
+    },
+    {
+      "name": "Balance map",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4029",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Elevator bitmask with transitions",
+      "text": "States are sets of requests with transitions between floors.",
+      "subpatterns": [
+        {
+          "name": "Mask transitions",
+          "text": "Add or remove requests with bit operations."
+        }
+      ]
+    },
+    {
+      "name": "Dynamic programming",
+      "text": "Store the best cost per state.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Find the minimum over reachable states.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search all states",
+      "text": "Exponential."
+    },
+    {
+      "name": "Bitmask DP",
+      "text": "Polynomial in states."
+    }
+  ]
+}

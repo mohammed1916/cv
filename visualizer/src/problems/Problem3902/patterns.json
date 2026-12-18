@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3902",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Level-by-level zigzag",
+      "text": "Level sums alternate direction in the traversal, so each level is processed in order.",
+      "subpatterns": [
+        {
+          "name": "Level sums",
+          "text": "Accumulate values per depth."
+        }
+      ]
+    },
+    {
+      "name": "Breadth-first search",
+      "text": "A queue visits each level in turn.",
+      "subpatterns": []
+    },
+    {
+      "name": "Alternating result",
+      "text": "Results are reported per level in the requested order.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Depth-first with depth arrays",
+      "text": "Pass depth down and sum; works."
+    },
+    {
+      "name": "Level BFS",
+      "text": "Sum each level as it is dequeued."
+    }
+  ]
+}

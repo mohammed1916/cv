@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4070",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum rotations to dial a number",
+      "text": "Dialling requires rotating a dial between digits, so the cost sums circular distances.",
+      "subpatterns": [
+        {
+          "name": "Circular distance",
+          "text": "Take the shorter direction on the dial."
+        }
+      ]
+    },
+    {
+      "name": "Digit by digit",
+      "text": "Each digit transition is independent.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum",
+      "text": "Add the per-digit costs.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate rotations",
+      "text": "Slow."
+    },
+    {
+      "name": "Circular distance sum",
+      "text": "Linear."
+    }
+  ]
+}

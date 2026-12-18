@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3941",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Scoring by rules",
+      "text": "Password strength is a score from several checks on characters.",
+      "subpatterns": [
+        {
+          "name": "Character classes",
+          "text": "Test for lowercase, uppercase, digits and symbols."
+        }
+      ]
+    },
+    {
+      "name": "Length and repetition rules",
+      "text": "Length thresholds and repeated substrings adjust the score.",
+      "subpatterns": []
+    },
+    {
+      "name": "Score accumulation",
+      "text": "Add rule points in a single pass.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each rule separately",
+      "text": "Multiple passes; fine."
+    },
+    {
+      "name": "Single pass score",
+      "text": "Accumulate points with one scan."
+    }
+  ]
+}

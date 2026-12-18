@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4021",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Rotated palindrome by greedy changes",
+      "text": "Rotations that form palindromes are reached by greedy changes at mismatched positions.",
+      "subpatterns": [
+        {
+          "name": "Rotation check",
+          "text": "Test rotations for palindromes."
+        }
+      ]
+    },
+    {
+      "name": "Counting changes",
+      "text": "Count changes needed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum",
+      "text": "Take the smallest count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each rotation",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Greedy minimal changes",
+      "text": "Linear."
+    }
+  ]
+}

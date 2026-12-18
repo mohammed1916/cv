@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3948",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy MEX construction",
+      "text": "The lexicographically largest MEX array is built by choosing values greedily.",
+      "subpatterns": [
+        {
+          "name": "MEX tracking",
+          "text": "Track the smallest missing value as the array grows."
+        }
+      ]
+    },
+    {
+      "name": "Hash membership",
+      "text": "Membership of values is tested with a set.",
+      "subpatterns": []
+    },
+    {
+      "name": "Ordering choice",
+      "text": "Choose the largest allowed value at each step.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute MEX each step",
+      "text": "Scan after each choice."
+    },
+    {
+      "name": "Set with pointer",
+      "text": "Track the MEX incrementally."
+    }
+  ]
+}

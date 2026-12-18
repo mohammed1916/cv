@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4038",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Values appearing in a single block",
+      "text": "A value counts when all its occurrences fall in one block, which is tracked by first and last positions.",
+      "subpatterns": [
+        {
+          "name": "First and last index",
+          "text": "Record the block of first and last occurrence."
+        }
+      ]
+    },
+    {
+      "name": "Hash counting",
+      "text": "Map values to their blocks.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count",
+      "text": "Count qualifying values.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Scan per value",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Map first and last",
+      "text": "Linear."
+    }
+  ]
+}

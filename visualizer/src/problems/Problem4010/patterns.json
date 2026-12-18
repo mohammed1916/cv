@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4010",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Pairs maximising GCD strength",
+      "text": "The pair strength depends on gcd, so pairs are grouped by divisors.",
+      "subpatterns": [
+        {
+          "name": "Divisor grouping",
+          "text": "Count values by divisor."
+        }
+      ]
+    },
+    {
+      "name": "Greedy pairing",
+      "text": "Pair values to keep large gcds.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sorted order",
+      "text": "Sorting helps greedy choices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Divisor count",
+      "text": "Efficient."
+    }
+  ]
+}

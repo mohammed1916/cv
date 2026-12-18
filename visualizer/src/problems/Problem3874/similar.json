@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3874",
+  "similar": [
+    {
+      "number": 845,
+      "title": "Longest Mountain in Array",
+      "relation": "similar_to",
+      "pattern": "mountain array structure"
+    },
+    {
+      "number": 941,
+      "title": "Valid Mountain Array",
+      "relation": "similar_to",
+      "pattern": "valid mountain arrays"
+    },
+    {
+      "number": 1763,
+      "title": "Longest Nice Substring",
+      "relation": "similar_to",
+      "pattern": "counting valid subarrays by shape"
+    }
+  ]
+}

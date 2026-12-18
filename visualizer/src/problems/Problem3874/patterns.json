@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3874",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Peak structure over a range",
+      "text": "A valid subarray has exactly one peak, so the shape is up then down with one maximum.",
+      "subpatterns": [
+        {
+          "name": "Peak counting",
+          "text": "Count peaks in each window and keep windows with exactly one."
+        }
+      ]
+    },
+    {
+      "name": "Monotone runs",
+      "text": "Runs of increasing and decreasing steps locate peaks.",
+      "subpatterns": []
+    },
+    {
+      "name": "Counting subarrays",
+      "text": "Each valid range contributes one count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every subarray",
+      "text": "Test each subarray shape; cubic-ish."
+    },
+    {
+      "name": "Peak runs",
+      "text": "Use run boundaries to count valid subarrays in linear time."
+    }
+  ]
+}

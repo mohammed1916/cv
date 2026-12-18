@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3865",
+  "similar": [
+    {
+      "number": 25,
+      "title": "Reverse Nodes in k-Group",
+      "relation": "similar_to",
+      "pattern": "reversing groups of nodes in steps"
+    },
+    {
+      "number": 344,
+      "title": "Reverse String",
+      "relation": "similar_to",
+      "pattern": "two pointer reversal"
+    },
+    {
+      "number": 189,
+      "title": "Rotate Array",
+      "relation": "similar_to",
+      "pattern": "rotation by index arithmetic"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3986",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Time difference in seconds",
+      "text": "Elapsed seconds between two times is a difference of parsed components.",
+      "subpatterns": [
+        {
+          "name": "Parse times",
+          "text": "Split hours, minutes and seconds."
+        }
+      ]
+    },
+    {
+      "name": "Normalisation",
+      "text": "Handle wraparound across midnight if needed.",
+      "subpatterns": []
+    },
+    {
+      "name": "Arithmetic",
+      "text": "Convert to seconds and subtract.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Manual subtraction",
+      "text": "Error prone."
+    },
+    {
+      "name": "Convert to seconds",
+      "text": "Direct."
+    }
+  ]
+}

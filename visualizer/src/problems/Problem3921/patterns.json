@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3921",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Rule checking on strings",
+      "text": "A score is valid when each token obeys the rules, which is a scan with validators.",
+      "subpatterns": [
+        {
+          "name": "Token classes",
+          "text": "Classify each token before scoring."
+        }
+      ]
+    },
+    {
+      "name": "Simulation of scoring",
+      "text": "Accumulate the score following the rules in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Early rejection",
+      "text": "Stop as soon as a rule fails.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Validate then recheck",
+      "text": "Validate in multiple passes; slower."
+    },
+    {
+      "name": "Single scan simulation",
+      "text": "Validate and score in one pass."
+    }
+  ]
+}

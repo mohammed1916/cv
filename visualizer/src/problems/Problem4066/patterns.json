@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4066",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Equal adjacent pairs after one replacement",
+      "text": "One replacement changes adjacent equal pairs, so counts before and after the change decide the best.",
+      "subpatterns": [
+        {
+          "name": "Pair counts",
+          "text": "Count equal adjacent pairs and the effect of each value change."
+        }
+      ]
+    },
+    {
+      "name": "Greedy best value",
+      "text": "Choose the value with the largest gain.",
+      "subpatterns": []
+    },
+    {
+      "name": "Hash counting",
+      "text": "Track values in a map.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each replacement",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Gain counts",
+      "text": "Linear."
+    }
+  ]
+}

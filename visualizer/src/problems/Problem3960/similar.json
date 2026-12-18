@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3960",
+  "similar": [
+    {
+      "number": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "relation": "similar_to",
+      "pattern": "sliding window counts"
+    },
+    {
+      "number": 424,
+      "title": "Longest Repeating Character Replacement",
+      "relation": "similar_to",
+      "pattern": "window with counts"
+    },
+    {
+      "number": 1004,
+      "title": "Max Consecutive Ones III",
+      "relation": "similar_to",
+      "pattern": "window with frequency limits"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3975",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Interval filtering",
+      "text": "Occupied intervals are filtered by overlap, which is a sorted sweep.",
+      "subpatterns": [
+        {
+          "name": "Sorted intervals",
+          "text": "Sort by start before scanning."
+        }
+      ]
+    },
+    {
+      "name": "Merge intervals",
+      "text": "Overlapping intervals combine.",
+      "subpatterns": []
+    },
+    {
+      "name": "Filter output",
+      "text": "Keep intervals meeting the rule.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Pairwise checks",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Sorted sweep",
+      "text": "Linear after sorting."
+    }
+  ]
+}

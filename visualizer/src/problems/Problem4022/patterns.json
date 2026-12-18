@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4022",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Digit in an infinite string",
+      "text": "The k-th digit is found by binary search over cumulative digit counts of blocks.",
+      "subpatterns": [
+        {
+          "name": "Block lengths",
+          "text": "Count digits in blocks of numbers."
+        }
+      ]
+    },
+    {
+      "name": "Arithmetic",
+      "text": "Locate the number and the digit within it.",
+      "subpatterns": []
+    },
+    {
+      "name": "Binary search",
+      "text": "Find the block.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Generate string",
+      "text": "Too large."
+    },
+    {
+      "name": "Binary search on blocks",
+      "text": "Log."
+    }
+  ]
+}

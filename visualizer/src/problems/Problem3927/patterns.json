@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3927",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Divisibility-driven replacement",
+      "text": "Replacing values by divisors reduces the sum, so the choice follows divisibility.",
+      "subpatterns": [
+        {
+          "name": "Greatest common divisor",
+          "text": "Use gcd to test whether a replacement is allowed."
+        }
+      ]
+    },
+    {
+      "name": "Greedy reduction",
+      "text": "Repeatedly apply the largest saving first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum tracking",
+      "text": "Keep the running sum after each replacement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all replacements",
+      "text": "Search all sequences; exponential."
+    },
+    {
+      "name": "Greedy with gcd",
+      "text": "Apply the largest saving using gcd checks."
+    }
+  ]
+}

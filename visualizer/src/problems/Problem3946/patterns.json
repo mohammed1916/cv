@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3946",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Sale items by dynamic programming",
+      "text": "Maximum items from a sale is a knapsack-like choice under a budget.",
+      "subpatterns": [
+        {
+          "name": "Budget table",
+          "text": "Store best counts per budget."
+        }
+      ]
+    },
+    {
+      "name": "Price ordering",
+      "text": "Cheaper items are considered first.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count output",
+      "text": "Report the largest count.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Enumerate; exponential."
+    },
+    {
+      "name": "Budget DP",
+      "text": "Fill a table over budget."
+    }
+  ]
+}

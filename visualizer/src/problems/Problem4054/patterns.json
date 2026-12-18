@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4054",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shadow pairs with a monotonic stack",
+      "text": "Counting shadow pairs uses next greater or smaller values from a monotonic stack.",
+      "subpatterns": [
+        {
+          "name": "Next greater",
+          "text": "Find the next larger value for each position."
+        }
+      ]
+    },
+    {
+      "name": "Pair counting",
+      "text": "Each pair is counted once per position.",
+      "subpatterns": []
+    },
+    {
+      "name": "Stack pop",
+      "text": "Pop when a larger value arrives.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3925",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Concatenation by indexing",
+      "text": "The result is a sequence followed by its reverse, so index arithmetic gives each element.",
+      "subpatterns": [
+        {
+          "name": "Mirror index",
+          "text": "Map positions past the midpoint to mirrored indices."
+        }
+      ]
+    },
+    {
+      "name": "Construct directly",
+      "text": "Build the array without extra passes.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundary cases",
+      "text": "Empty and single-element inputs follow the same rule.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Append reversed copy",
+      "text": "Create the reversed array and join; fine."
+    },
+    {
+      "name": "Index mapping",
+      "text": "Compute each element from its index."
+    }
+  ]
+}

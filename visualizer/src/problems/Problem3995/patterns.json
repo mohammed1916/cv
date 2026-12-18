@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3995",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "String conversion by DP",
+      "text": "Minimum cost to convert a string is DP over positions and operations.",
+      "subpatterns": [
+        {
+          "name": "Edit cost",
+          "text": "Cost depends on character pairs."
+        }
+      ]
+    },
+    {
+      "name": "Shortest path between letters",
+      "text": "Conversions form a graph of letters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Accumulation",
+      "text": "Sum costs over positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try conversions",
+      "text": "Exponential."
+    },
+    {
+      "name": "Letter graph plus DP",
+      "text": "Polynomial."
+    }
+  ]
+}

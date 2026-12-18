@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3919",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest path on index graph",
+      "text": "Moves between indices form a graph with weighted edges, so shortest path applies.",
+      "subpatterns": [
+        {
+          "name": "Dijkstra with a heap",
+          "text": "Track best distances with a priority queue."
+        }
+      ]
+    },
+    {
+      "name": "Cost structure",
+      "text": "Moving costs depend on the index pair.",
+      "subpatterns": []
+    },
+    {
+      "name": "Reachability",
+      "text": "Unreachable targets need a sentinel.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all paths",
+      "text": "Enumerate paths; exponential."
+    },
+    {
+      "name": "Dijkstra",
+      "text": "Search with a heap; polynomial."
+    }
+  ]
+}

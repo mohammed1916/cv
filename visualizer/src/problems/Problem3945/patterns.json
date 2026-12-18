@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3945",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Bit-level digit sum",
+      "text": "Digit frequency score follows the binary digits of values.",
+      "subpatterns": [
+        {
+          "name": "Bit counting",
+          "text": "Count set bits per position."
+        }
+      ]
+    },
+    {
+      "name": "Accumulate scores",
+      "text": "Each position contributes a score.",
+      "subpatterns": []
+    },
+    {
+      "name": "Loop over bits",
+      "text": "Process bits from low to high.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Build strings",
+      "text": "Convert to strings and count; fine."
+    },
+    {
+      "name": "Bit loop",
+      "text": "Shift and mask."
+    }
+  ]
+}

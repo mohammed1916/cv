@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4071",
+  "similar": [
+    {
+      "number": 4070,
+      "title": "Minimum Rotations to Dial a Number I",
+      "relation": "variation_of",
+      "pattern": "the first version of the same dialling problem"
+    },
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "digit operations"
+    },
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "prefix sums"
+    }
+  ]
+}

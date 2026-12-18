@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4052",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Cyclic shifts of rows and columns",
+      "text": "Shifting rows and columns cyclically is index arithmetic on the grid.",
+      "subpatterns": [
+        {
+          "name": "Modular indices",
+          "text": "Map positions with modulo."
+        }
+      ]
+    },
+    {
+      "name": "Bit representation",
+      "text": "Bit tricks can encode shifts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Apply in order",
+      "text": "Apply the shifts sequentially.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Rebuild grid each shift",
+      "text": "Slow."
+    },
+    {
+      "name": "Index mapping",
+      "text": "Direct."
+    }
+  ]
+}

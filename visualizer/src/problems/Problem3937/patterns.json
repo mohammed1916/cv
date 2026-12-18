@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3937",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Modular alternation",
+      "text": "Alternating modulo values is a pattern over positions, checked with counts.",
+      "subpatterns": [
+        {
+          "name": "Parity of positions",
+          "text": "Positions alternate between two residue classes."
+        }
+      ]
+    },
+    {
+      "name": "Enumerate small choices",
+      "text": "Each operation has few options.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum operations",
+      "text": "Count changes needed for each choice.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all changes",
+      "text": "Enumerate; exponential."
+    },
+    {
+      "name": "Two residue counts",
+      "text": "Count mismatches per class."
+    }
+  ]
+}

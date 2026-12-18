@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3942",
+  "similar": [
+    {
+      "number": 780,
+      "title": "Reaching Points",
+      "relation": "similar_to",
+      "pattern": "reaching a target arrangement by moves"
+    },
+    {
+      "number": 60,
+      "title": "Permutation Sequence",
+      "relation": "similar_to",
+      "pattern": "permutations by steps"
+    },
+    {
+      "number": 1247,
+      "title": "Minimum Swaps to Make Strings Equal",
+      "relation": "similar_to",
+      "pattern": "permutation swaps"
+    }
+  ]
+}

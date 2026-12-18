@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3965",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree DP over task finish times",
+      "text": "Finish time of a task depends on its subtree, so a depth-first search computes times bottom-up.",
+      "subpatterns": [
+        {
+          "name": "Child aggregation",
+          "text": "Combine child finish times with the node's duration."
+        }
+      ]
+    },
+    {
+      "name": "Maximum over children",
+      "text": "The root's time is the latest child time plus work.",
+      "subpatterns": []
+    },
+    {
+      "name": "Traversal order",
+      "text": "Children are processed first.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per task",
+      "text": "Repeated subtree work."
+    },
+    {
+      "name": "Single DFS",
+      "text": "Compute bottom-up once."
+    }
+  ]
+}

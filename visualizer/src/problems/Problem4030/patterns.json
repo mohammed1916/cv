@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4030",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "ASCII palindrome check",
+      "text": "Checking palindromes over ASCII characters uses two pointers on codes.",
+      "subpatterns": [
+        {
+          "name": "Character codes",
+          "text": "Compare character codes at mirrored positions."
+        }
+      ]
+    },
+    {
+      "name": "Case handling",
+      "text": "Case may matter.",
+      "subpatterns": []
+    },
+    {
+      "name": "Early exit",
+      "text": "Stop at the first mismatch.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Reverse and compare",
+      "text": "Extra memory."
+    },
+    {
+      "name": "Two pointers",
+      "text": "Linear, no copy."
+    }
+  ]
+}

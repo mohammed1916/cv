@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3970",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest path with run limits",
+      "text": "Limiting consecutive identical characters adds a run counter to the path state.",
+      "subpatterns": [
+        {
+          "name": "State with run length",
+          "text": "Track the current run length as part of the state."
+        }
+      ]
+    },
+    {
+      "name": "Weighted search",
+      "text": "Costs are minimised with Dijkstra.",
+      "subpatterns": []
+    },
+    {
+      "name": "Transitions",
+      "text": "Each move extends or resets the run.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate paths",
+      "text": "Exponential."
+    },
+    {
+      "name": "Layered Dijkstra",
+      "text": "Search over cell and run states."
+    }
+  ]
+}

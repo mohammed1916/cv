@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3978",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Middle element of duplicates",
+      "text": "The unique middle is found by counting values and checking positions.",
+      "subpatterns": [
+        {
+          "name": "Count and position",
+          "text": "Count occurrences, then locate the middle."
+        }
+      ]
+    },
+    {
+      "name": "Sorting",
+      "text": "Sorting exposes the middle.",
+      "subpatterns": []
+    },
+    {
+      "name": "Uniqueness check",
+      "text": "Only one value qualifies.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each value",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Count then select",
+      "text": "Linear."
+    }
+  ]
+}

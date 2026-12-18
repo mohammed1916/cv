@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "number": "3918",
+  "similar": [
+    {
+      "number": 204,
+      "title": "Count Primes",
+      "relation": "similar_to",
+      "pattern": "counting primes with a sieve"
+    },
+    {
+      "number": 2523,
+      "title": "Closest Prime Numbers in Range",
+      "relation": "similar_to",
+      "pattern": "prime sums in a range"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3931",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Adjacent pair check",
+      "text": "The rule compares each digit with its neighbour, so one scan suffices.",
+      "subpatterns": [
+        {
+          "name": "Difference test",
+          "text": "Compare absolute differences to the limit."
+        }
+      ]
+    },
+    {
+      "name": "Character to digit",
+      "text": "Convert characters to numbers before comparing.",
+      "subpatterns": []
+    },
+    {
+      "name": "Output per pair",
+      "text": "Report the result per adjacent pair.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare by index lookup",
+      "text": "Index each comparison separately."
+    },
+    {
+      "name": "Single adjacent scan",
+      "text": "Walk pairs once."
+    }
+  ]
+}

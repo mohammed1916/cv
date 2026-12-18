@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4046",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shortest path with turn limit",
+      "text": "Turns add a dimension to the search state, so Dijkstra tracks turns used.",
+      "subpatterns": [
+        {
+          "name": "State with turns",
+          "text": "Track turns per cell."
+        }
+      ]
+    },
+    {
+      "name": "Priority search",
+      "text": "Heap orders states by cost.",
+      "subpatterns": []
+    },
+    {
+      "name": "Boundaries",
+      "text": "Stay in the grid.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate routes",
+      "text": "Exponential."
+    },
+    {
+      "name": "Dijkstra with turn state",
+      "text": "Heap search."
+    }
+  ]
+}

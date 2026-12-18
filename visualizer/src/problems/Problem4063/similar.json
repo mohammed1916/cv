@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4063",
+  "similar": [
+    {
+      "number": 523,
+      "title": "Continuous Subarray Sum",
+      "relation": "similar_to",
+      "pattern": "subarray sums divisible by k"
+    },
+    {
+      "number": 974,
+      "title": "Subarray Sums Divisible by K",
+      "relation": "similar_to",
+      "pattern": "prefix remainders"
+    },
+    {
+      "number": 560,
+      "title": "Subarray Sum Equals K",
+      "relation": "similar_to",
+      "pattern": "subarray sums with prefixes"
+    }
+  ]
+}

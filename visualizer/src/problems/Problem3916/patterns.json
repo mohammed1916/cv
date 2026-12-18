@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3916",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Zigzag counting by recurrence",
+      "text": "Zigzag arrays follow a recurrence over the last value and direction.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums",
+          "text": "Prefix sums over values make each step a range sum."
+        }
+      ]
+    },
+    {
+      "name": "Combinatorics",
+      "text": "Counts for fixed lengths can be combined with binomial coefficients.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Reduce counts modulo the required value.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate arrays",
+      "text": "Enumerate all arrays; exponential."
+    },
+    {
+      "name": "DP with prefix sums",
+      "text": "Track counts by last value and direction, updating with prefix sums."
+    }
+  ]
+}

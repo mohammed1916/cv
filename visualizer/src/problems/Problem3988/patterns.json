@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3988",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Grid paths with exact count",
+      "text": "Creating a grid with exactly k paths is a constructive problem over path counts.",
+      "subpatterns": [
+        {
+          "name": "Path counting",
+          "text": "Count paths through each cell."
+        }
+      ]
+    },
+    {
+      "name": "Binary representation",
+      "text": "k can be built from powers of two.",
+      "subpatterns": []
+    },
+    {
+      "name": "Construction",
+      "text": "Place obstacles to tune counts.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Search grids",
+      "text": "Exponential."
+    },
+    {
+      "name": "Constructive DP",
+      "text": "Direct build."
+    }
+  ]
+}

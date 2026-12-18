@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3964",
+  "similar": [
+    {
+      "number": 55,
+      "title": "Jump Game",
+      "relation": "similar_to",
+      "pattern": "greedy reach"
+    },
+    {
+      "number": 45,
+      "title": "Jump Game II",
+      "relation": "similar_to",
+      "pattern": "greedy coverage"
+    },
+    {
+      "number": 435,
+      "title": "Non-overlapping Intervals",
+      "relation": "similar_to",
+      "pattern": "covering intervals greedily"
+    }
+  ]
+}

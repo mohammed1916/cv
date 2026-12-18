@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4037",
+  "similar": [
+    {
+      "number": 4035,
+      "title": "Maximum Valid Split Positions I",
+      "relation": "variation_of",
+      "pattern": "the first version of the same split problem"
+    },
+    {
+      "number": 1071,
+      "title": "Greatest Common Divisor of Strings",
+      "relation": "similar_to",
+      "pattern": "gcd checks"
+    },
+    {
+      "number": 1979,
+      "title": "Find Greatest Common Divisor of Array",
+      "relation": "similar_to",
+      "pattern": "gcd of values"
+    }
+  ]
+}

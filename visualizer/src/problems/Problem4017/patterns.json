@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4017",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Peaks in an array with updates",
+      "text": "Peak counts with updates are answered by a segment tree over positions.",
+      "subpatterns": [
+        {
+          "name": "Range query",
+          "text": "Query peak counts over a range."
+        }
+      ]
+    },
+    {
+      "name": "Point updates",
+      "text": "Changes affect neighbouring peaks.",
+      "subpatterns": []
+    },
+    {
+      "name": "Lazy structure",
+      "text": "Sums update efficiently.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recount peaks per query",
+      "text": "Slow."
+    },
+    {
+      "name": "Segment tree",
+      "text": "Logarithmic per query."
+    }
+  ]
+}

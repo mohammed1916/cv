@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4000",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy digit sum",
+      "text": "The largest integer with a digit sum is built by placing the largest digits first.",
+      "subpatterns": [
+        {
+          "name": "Fill from the right",
+          "text": "Use nines and then the remainder."
+        }
+      ]
+    },
+    {
+      "name": "Length maximisation",
+      "text": "More digits make a larger number, so the length is maximised first.",
+      "subpatterns": []
+    },
+    {
+      "name": "String output",
+      "text": "Return the constructed digits as a string.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all numbers",
+      "text": "Too many."
+    },
+    {
+      "name": "Greedy construction",
+      "text": "Linear in digit count."
+    }
+  ]
+}

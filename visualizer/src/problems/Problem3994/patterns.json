@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3994",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Partition by counting swaps",
+      "text": "Partitioning with adjacent swaps is counted by gaps between positions of a value.",
+      "subpatterns": [
+        {
+          "name": "Position counting",
+          "text": "Count elements before the partition point."
+        }
+      ]
+    },
+    {
+      "name": "Greedy move",
+      "text": "Move elements in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Sum of distances",
+      "text": "Swap cost equals distances moved.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate swaps",
+      "text": "Slow."
+    },
+    {
+      "name": "Count distances",
+      "text": "Linear."
+    }
+  ]
+}

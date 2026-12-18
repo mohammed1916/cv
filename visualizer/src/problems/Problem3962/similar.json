@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3962",
+  "similar": [
+    {
+      "number": 53,
+      "title": "Maximum Subarray",
+      "relation": "similar_to",
+      "pattern": "maximum subarray sum"
+    },
+    {
+      "number": 561,
+      "title": "Array Partition I",
+      "relation": "similar_to",
+      "pattern": "greedy with limits"
+    },
+    {
+      "number": 1099,
+      "title": "Two Sum Less Than K",
+      "relation": "similar_to",
+      "pattern": "sum under swap limits"
+    }
+  ]
+}

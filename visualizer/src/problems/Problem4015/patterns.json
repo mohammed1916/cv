@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4015",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Tree weighted sum",
+      "text": "A weighted sum over a tree is computed by traversal with depth or subtree contributions.",
+      "subpatterns": [
+        {
+          "name": "Subtree sizes",
+          "text": "Contributions depend on subtree sizes."
+        }
+      ]
+    },
+    {
+      "name": "Depth-first search",
+      "text": "Traverse to accumulate.",
+      "subpatterns": []
+    },
+    {
+      "name": "Array values",
+      "text": "Node values weight the sum.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Recompute per node",
+      "text": "Repeated work."
+    },
+    {
+      "name": "Single traversal",
+      "text": "Linear."
+    }
+  ]
+}

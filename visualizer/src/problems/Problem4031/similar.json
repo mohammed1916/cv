@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4031",
+  "similar": [
+    {
+      "number": 1,
+      "title": "Two Sum",
+      "relation": "similar_to",
+      "pattern": "scanning for matching values"
+    },
+    {
+      "number": 2,
+      "title": "Add Two Numbers",
+      "relation": "similar_to",
+      "pattern": "digit operations"
+    },
+    {
+      "number": 1011,
+      "title": "Capacity To Ship Packages Within D Days",
+      "relation": "similar_to",
+      "pattern": "greedy with bounds"
+    }
+  ]
+}

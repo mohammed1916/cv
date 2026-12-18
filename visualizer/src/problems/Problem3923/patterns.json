@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3923",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Breadth-first generations",
+      "text": "The minimum generations are levels of a breadth-first search from the start to the target.",
+      "subpatterns": [
+        {
+          "name": "Frontier expansion",
+          "text": "Expand each level into the next reachable positions."
+        }
+      ]
+    },
+    {
+      "name": "Simulation of spreads",
+      "text": "Each generation applies the rule to all current positions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Visited set",
+      "text": "Avoid revisiting positions.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Simulate all steps",
+      "text": "Simulate until the target; slow."
+    },
+    {
+      "name": "Level BFS",
+      "text": "Expand frontiers with a visited set."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3959",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Check digit condition",
+      "text": "A good integer satisfies a condition on its digits, checked by a simulation.",
+      "subpatterns": [
+        {
+          "name": "Digit iteration",
+          "text": "Read digits with modulo."
+        }
+      ]
+    },
+    {
+      "name": "Simulation rules",
+      "text": "Apply rules in order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Early reject",
+      "text": "Stop when a rule fails.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "String conversion",
+      "text": "Work on the string; fine."
+    },
+    {
+      "name": "Digit loop",
+      "text": "Arithmetic only."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3999",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum generating strings by transforms",
+      "text": "Grouping strings reachable by rotations is union-find or hashing of canonical forms.",
+      "subpatterns": [
+        {
+          "name": "Canonical form",
+          "text": "Choose a canonical rotation for each string."
+        }
+      ]
+    },
+    {
+      "name": "Hash grouping",
+      "text": "Count distinct canonical forms.",
+      "subpatterns": []
+    },
+    {
+      "name": "Set output",
+      "text": "Report the number of groups.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Compare all pairs",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Canonical hashing",
+      "text": "Linear."
+    }
+  ]
+}

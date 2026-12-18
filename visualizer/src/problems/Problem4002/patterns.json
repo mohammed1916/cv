@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4002",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting sequences",
+      "text": "Valid sequences are counted with combinatorics over choices.",
+      "subpatterns": [
+        {
+          "name": "Binomial coefficients",
+          "text": "Choose positions among steps."
+        }
+      ]
+    },
+    {
+      "name": "Recurrence",
+      "text": "Counts follow a recurrence over length.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular result",
+      "text": "Reduce counts modulo the requirement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate sequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Binomial formula",
+      "text": "Direct."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3981",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting target formations",
+      "text": "Forming a target from two strings is counting subsequence matches.",
+      "subpatterns": [
+        {
+          "name": "Subsequence DP",
+          "text": "Track matched prefix lengths."
+        }
+      ]
+    },
+    {
+      "name": "Bit state",
+      "text": "Track which characters are used.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular counting",
+      "text": "Reduce counts modulo the requirement.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate subsequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Subsequence DP",
+      "text": "Polynomial."
+    }
+  ]
+}

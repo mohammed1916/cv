@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3980",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum operations on a binary string",
+      "text": "Transforming a binary string uses greedy changes at the first mismatch.",
+      "subpatterns": [
+        {
+          "name": "Mismatch count",
+          "text": "Count positions that differ from the target."
+        }
+      ]
+    },
+    {
+      "name": "Bit operations",
+      "text": "Flipping bits changes counts.",
+      "subpatterns": []
+    },
+    {
+      "name": "Greedy scan",
+      "text": "Apply the cheapest change.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all sequences",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy scan",
+      "text": "Linear."
+    }
+  ]
+}

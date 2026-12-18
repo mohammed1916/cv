@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3992",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Avoid forbidden adjacent pair",
+      "text": "Arranging characters so a pair never appears together is a greedy or counting construction.",
+      "subpatterns": [
+        {
+          "name": "Frequency ordering",
+          "text": "Place the most frequent characters first to spread them."
+        }
+      ]
+    },
+    {
+      "name": "Counting",
+      "text": "Track counts of characters.",
+      "subpatterns": []
+    },
+    {
+      "name": "Validity check",
+      "text": "Check the forbidden pair at the end.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try permutations",
+      "text": "Factorial."
+    },
+    {
+      "name": "Greedy frequency",
+      "text": "Linear with a heap."
+    }
+  ]
+}

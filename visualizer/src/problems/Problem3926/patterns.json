@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3926",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Bitmask of word properties",
+      "text": "A word's valid occurrences are determined by bits for each property, so counting uses masks.",
+      "subpatterns": [
+        {
+          "name": "Subset counting",
+          "text": "Count words whose mask contains a given subset."
+        }
+      ]
+    },
+    {
+      "name": "Frequency tables",
+      "text": "Counts per mask give totals quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Inclusion-exclusion",
+      "text": "Overlaps are removed by alternating sums.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check each word",
+      "text": "Test each word against each pattern."
+    },
+    {
+      "name": "Mask counts",
+      "text": "Aggregate masks and count supersets."
+    }
+  ]
+}

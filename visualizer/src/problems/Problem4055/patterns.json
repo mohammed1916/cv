@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4055",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Shadow pairs with an ordered set",
+      "text": "The larger version needs an ordered structure to count values in a range.",
+      "subpatterns": [
+        {
+          "name": "Ordered set counting",
+          "text": "Count values in a range with a balanced structure."
+        }
+      ]
+    },
+    {
+      "name": "Monotonic stack",
+      "text": "Stack ideas still apply.",
+      "subpatterns": []
+    },
+    {
+      "name": "Pair counting",
+      "text": "Each pair counted once.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Brute force",
+      "text": "Quadratic."
+    },
+    {
+      "name": "Ordered set plus stack",
+      "text": "n log n."
+    }
+  ]
+}

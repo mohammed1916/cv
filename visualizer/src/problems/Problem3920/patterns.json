@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3920",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Fixed points by dynamic programming",
+      "text": "Choosing which elements to delete affects which indices stay fixed, a DP over positions.",
+      "subpatterns": [
+        {
+          "name": "Keep or delete",
+          "text": "Each index is either kept with its position or deleted."
+        }
+      ]
+    },
+    {
+      "name": "Shifted indices",
+      "text": "Deleting earlier elements shifts later positions.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum count",
+      "text": "Track the best count of fixed points.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all deletions",
+      "text": "Enumerate deletion sets; exponential."
+    },
+    {
+      "name": "Position DP",
+      "text": "Track kept count so each position's index is known."
+    }
+  ]
+}

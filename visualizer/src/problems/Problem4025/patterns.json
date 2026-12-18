@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4025",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimax waiting at lights",
+      "text": "Minimising the maximum waiting time is a binary search with a greedy feasibility check.",
+      "subpatterns": [
+        {
+          "name": "Greedy schedule",
+          "text": "Set each light to clear waiting cars."
+        }
+      ]
+    },
+    {
+      "name": "Monotone feasibility",
+      "text": "Larger limits pass more easily.",
+      "subpatterns": []
+    },
+    {
+      "name": "Math",
+      "text": "Use integer arithmetic on times.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all schedules",
+      "text": "Exponential."
+    },
+    {
+      "name": "Binary search with greedy",
+      "text": "Log times linear."
+    }
+  ]
+}

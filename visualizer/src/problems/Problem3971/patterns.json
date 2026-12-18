@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3971",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy maximum value",
+      "text": "Maximum total value is built by choosing items with the best ratio greedily.",
+      "subpatterns": [
+        {
+          "name": "Ratio ordering",
+          "text": "Sort by value per unit."
+        }
+      ]
+    },
+    {
+      "name": "Capacity limit",
+      "text": "Fill up to a limit.",
+      "subpatterns": []
+    },
+    {
+      "name": "Fractional choices",
+      "text": "Partial items may be allowed.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try subsets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Ratio greedy",
+      "text": "Sort and fill."
+    }
+  ]
+}

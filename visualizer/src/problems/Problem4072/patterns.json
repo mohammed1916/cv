@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4072",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Alternating subarray sums with a deletion",
+      "text": "Maximum alternating sums with one deletion use DP with states for the deletion used.",
+      "subpatterns": [
+        {
+          "name": "Two states",
+          "text": "Track whether a deletion was used."
+        }
+      ]
+    },
+    {
+      "name": "Greedy alternation",
+      "text": "Alternate signs.",
+      "subpatterns": []
+    },
+    {
+      "name": "Maximum",
+      "text": "Keep the best total.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try each deletion",
+      "text": "Quadratic."
+    },
+    {
+      "name": "State DP",
+      "text": "Linear."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4058",
+  "similar": [
+    {
+      "number": 53,
+      "title": "Maximum Subarray",
+      "relation": "similar_to",
+      "pattern": "maximum subarray"
+    },
+    {
+      "number": 152,
+      "title": "Maximum Product Subarray",
+      "relation": "similar_to",
+      "pattern": "best product subarray"
+    },
+    {
+      "number": 918,
+      "title": "Maximum Sum Circular Subarray",
+      "relation": "similar_to",
+      "pattern": "circular subarray"
+    }
+  ]
+}

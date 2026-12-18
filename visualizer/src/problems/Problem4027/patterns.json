@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4027",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Elevator bit DP",
+      "text": "Requests as bitmasks are served through DP over subsets.",
+      "subpatterns": [
+        {
+          "name": "Subset states",
+          "text": "Store cost per subset."
+        }
+      ]
+    },
+    {
+      "name": "Minimum cost",
+      "text": "Choose the cheapest order.",
+      "subpatterns": []
+    },
+    {
+      "name": "Bit operations",
+      "text": "Use masks for requests.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try orders",
+      "text": "Factorial."
+    },
+    {
+      "name": "Subset DP",
+      "text": "Exponential but small."
+    }
+  ]
+}

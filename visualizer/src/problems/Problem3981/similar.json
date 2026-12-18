@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3981",
+  "similar": [
+    {
+      "number": 115,
+      "title": "Distinct Subsequences",
+      "relation": "similar_to",
+      "pattern": "distinct subsequences"
+    },
+    {
+      "number": 583,
+      "title": "Delete Operation for Two Strings",
+      "relation": "similar_to",
+      "pattern": "subsequence counting"
+    },
+    {
+      "number": 1143,
+      "title": "Longest Common Subsequence",
+      "relation": "similar_to",
+      "pattern": "longest common subsequence"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3991",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Prefix reversal sorting",
+      "text": "Sorting with prefix reversals is a search over arrangements, bounded by small size.",
+      "subpatterns": [
+        {
+          "name": "Breadth-first search",
+          "text": "Explore reversal states level by level."
+        }
+      ]
+    },
+    {
+      "name": "Pancake structure",
+      "text": "Each reversal fixes one element.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count of flips",
+      "text": "Report the number of reversals.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all reversals",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy placement",
+      "text": "Fix the largest value each step."
+    }
+  ]
+}

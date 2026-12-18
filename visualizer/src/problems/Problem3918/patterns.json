@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3918",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Prime sieve over a range",
+      "text": "Sums of primes in a range come from a sieve over the interval.",
+      "subpatterns": [
+        {
+          "name": "Reverse of a number",
+          "text": "Compute the reverse of the boundary number to define the range."
+        }
+      ]
+    },
+    {
+      "name": "Range sum",
+      "text": "Prefix sums over primes answer range sums quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Digit reversal",
+      "text": "Reverse digits with modulo and division.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Test primality per number",
+      "text": "Test each number in range; slow for large ranges."
+    },
+    {
+      "name": "Sieve with prefix sums",
+      "text": "Sieve once, then answer ranges."
+    }
+  ]
+}

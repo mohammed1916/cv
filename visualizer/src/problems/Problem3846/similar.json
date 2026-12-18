@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3846",
+  "similar": [
+    {
+      "number": 1138,
+      "title": "Alphabet Board Path",
+      "relation": "similar_to",
+      "pattern": "distance on a keyboard layout"
+    },
+    {
+      "number": 1163,
+      "title": "Last Substring in Lexicographical Order",
+      "relation": "similar_to",
+      "pattern": "sequence costs over adjacent values"
+    },
+    {
+      "number": 1037,
+      "title": "Valid Boomerang",
+      "relation": "similar_to",
+      "pattern": "moves on a grid"
+    }
+  ]
+}

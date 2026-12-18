@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3924",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Constrained shortest path",
+      "text": "Limit on heavy edges adds a second dimension to the shortest path state.",
+      "subpatterns": [
+        {
+          "name": "State with edge count",
+          "text": "Track heavy edges used with each node."
+        }
+      ]
+    },
+    {
+      "name": "Minimax threshold",
+      "text": "The answer can be a threshold on the path's largest edge.",
+      "subpatterns": []
+    },
+    {
+      "name": "Priority search",
+      "text": "Use a heap on the state.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate heavy edge sets",
+      "text": "Enumerate; exponential."
+    },
+    {
+      "name": "Layered Dijkstra",
+      "text": "Search over node and heavy count states."
+    }
+  ]
+}

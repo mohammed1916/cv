@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "4014",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy minimum total price",
+      "text": "Discounts are applied greedily to minimise the total price.",
+      "subpatterns": [
+        {
+          "name": "Sort by price",
+          "text": "Apply discounts to the highest prices first."
+        }
+      ]
+    },
+    {
+      "name": "Budget use",
+      "text": "Limits restrict how many discounts apply.",
+      "subpatterns": []
+    },
+    {
+      "name": "Total",
+      "text": "Sum the final prices.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try discount sets",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy sorted",
+      "text": "Linear after sorting."
+    }
+  ]
+}

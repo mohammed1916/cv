@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "4068",
+  "similar": [
+    {
+      "number": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "relation": "similar_to",
+      "pattern": "maximum profit in job scheduling"
+    },
+    {
+      "number": 646,
+      "title": "Maximum Length of Pair Chain",
+      "relation": "similar_to",
+      "pattern": "weighted interval choices"
+    },
+    {
+      "number": 435,
+      "title": "Non-overlapping Intervals",
+      "relation": "similar_to",
+      "pattern": "non-overlapping intervals"
+    }
+  ]
+}

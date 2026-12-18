@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3963",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Grid with one path",
+      "text": "Counting grids with a single path is DP over structure.",
+      "subpatterns": [
+        {
+          "name": "Path count per cell",
+          "text": "Track number of paths to each cell."
+        }
+      ]
+    },
+    {
+      "name": "Constructive setup",
+      "text": "Build the grid to force one path.",
+      "subpatterns": []
+    },
+    {
+      "name": "Modular arithmetic",
+      "text": "Large counts reduced modulo.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Enumerate grids",
+      "text": "Exponential."
+    },
+    {
+      "name": "Path DP",
+      "text": "Count per cell."
+    }
+  ]
+}

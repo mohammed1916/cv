@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3929",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Partition DP with prefix sums",
+      "text": "Splitting the array into parts with score costs is a DP over the end of each part.",
+      "subpatterns": [
+        {
+          "name": "Prefix sums for part scores",
+          "text": "Compute part scores from prefix sums."
+        }
+      ]
+    },
+    {
+      "name": "Minimise total score",
+      "text": "The answer is the minimum over split points.",
+      "subpatterns": []
+    },
+    {
+      "name": "Transition ranges",
+      "text": "Each transition considers the valid part lengths.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try all partitions",
+      "text": "Enumerate partitions; exponential."
+    },
+    {
+      "name": "Prefix-sum DP",
+      "text": "Fill a table over split points."
+    }
+  ]
+}

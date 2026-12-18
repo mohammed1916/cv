@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3922",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Minimum flips with a greedy target",
+      "text": "A coherent binary string follows a pattern, and flips are counted against the nearest valid target.",
+      "subpatterns": [
+        {
+          "name": "Two alternating targets",
+          "text": "Compare the string to both alternating patterns."
+        }
+      ]
+    },
+    {
+      "name": "Prefix counts",
+      "text": "Prefix counts of mismatches let each split be evaluated quickly.",
+      "subpatterns": []
+    },
+    {
+      "name": "Minimum over choices",
+      "text": "Take the smaller of the two options.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try every flip set",
+      "text": "Enumerate flips; exponential."
+    },
+    {
+      "name": "Two targets with counts",
+      "text": "Count mismatches for both patterns in one pass."
+    }
+  ]
+}

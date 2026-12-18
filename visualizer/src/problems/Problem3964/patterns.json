@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3964",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Greedy covering",
+      "text": "Lights cover intervals on a road, so a greedy scan places lights at the farthest useful point.",
+      "subpatterns": [
+        {
+          "name": "Farthest reach",
+          "text": "Each light covers a range around it."
+        }
+      ]
+    },
+    {
+      "name": "Sorted positions",
+      "text": "Sorting positions drives the scan.",
+      "subpatterns": []
+    },
+    {
+      "name": "Count output",
+      "text": "Report the number of lights.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Try placements",
+      "text": "Exponential."
+    },
+    {
+      "name": "Greedy scan",
+      "text": "Place lights at farthest reach."
+    }
+  ]
+}

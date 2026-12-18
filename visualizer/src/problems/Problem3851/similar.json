@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3851",
+  "similar": [
+    {
+      "number": 1696,
+      "title": "Jump Game VI",
+      "relation": "similar_to",
+      "pattern": "greedy selection under a budget"
+    },
+    {
+      "number": 1423,
+      "title": "Maximum Points You Can Obtain from Cards",
+      "relation": "similar_to",
+      "pattern": "maximum items within a constraint"
+    },
+    {
+      "number": 2402,
+      "title": "Meeting Rooms III",
+      "relation": "similar_to",
+      "pattern": "scheduling with a capacity"
+    }
+  ]
+}

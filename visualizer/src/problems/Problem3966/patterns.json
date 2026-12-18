@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "number": "3966",
+  "basis": "inferred-from-title-and-tags",
+  "patterns": [
+    {
+      "name": "Counting good integers in a range",
+      "text": "Good integers in a range are counted by digit constraints, which digit DP handles.",
+      "subpatterns": [
+        {
+          "name": "Digit DP states",
+          "text": "Track position, tight bound and the constraint state."
+        }
+      ]
+    },
+    {
+      "name": "Range difference",
+      "text": "Count up to the upper bound minus count up to the lower bound.",
+      "subpatterns": []
+    },
+    {
+      "name": "Leading zeros",
+      "text": "Leading zeros need separate handling.",
+      "subpatterns": []
+    }
+  ],
+  "mastery": [
+    {
+      "name": "Check every integer",
+      "text": "Linear over the range; too slow for large bounds."
+    },
+    {
+      "name": "Digit DP",
+      "text": "Count over digit states."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "number": "3970",
+  "similar": [
+    {
+      "number": 1514,
+      "title": "Path with Maximum Probability",
+      "relation": "similar_to",
+      "pattern": "shortest path with state"
+    },
+    {
+      "number": 743,
+      "title": "Network Delay Time",
+      "relation": "similar_to",
+      "pattern": "weighted shortest path"
+    },
+    {
+      "number": 787,
+      "title": "Cheapest Flights Within K Stops",
+      "relation": "similar_to",
+      "pattern": "paths with limited moves"
+    }
+  ]
+}
